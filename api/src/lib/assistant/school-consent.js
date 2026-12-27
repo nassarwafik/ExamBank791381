@@ -47,11 +47,26 @@ async function readSchoolConsent(container, schoolId, deps = {}) {
   return readConsentDocument(doc, schoolId);
 }
 
-/** Every stored consent, by school id (the owner's list). Throws on a storage error. */
+/**
+ * Every stored consent, for the owner's list (display only — the governing read is readSchoolConsent). Keyed by the FILE name: a
+ * document whose content names another school reads "invalid" for the school of its file, never shown on another card. A document
+ * that does not parse marks only its own school "invalid", so one damaged record never hides the other schools. A storage error of
+ * the listing or of a download is thrown (the caller answers 503).
+ */
 async function listSchoolConsents(container, deps = {}) {
-  const docs = await (deps.listJson || storage.listJson)(container, CONSENT_PREFIX);
+  const names = await (deps.listBlobNames || storage.listBlobNames)(container, CONSENT_PREFIX);
+  const dl = deps.downloadJsonOrNull || storage.downloadJsonOrNull;
+  const ids = names.filter(n => n.startsWith(CONSENT_PREFIX) && n.endsWith(".json")).map(n => n.slice(CONSENT_PREFIX.length, -".json".length)).filter(isSchoolId);
+  const docs = await (deps.mapConcurrent || storage.mapConcurrent)(ids, storage.getReadConcurrency(), async schoolId => {
+    try { return { doc: await dl(container, consentDocName(schoolId)) }; }
+    catch (e) { if (e instanceof SyntaxError) return { unparsable: true }; throw e; }
+  });
   const out = new Map();
-  for (const d of docs) if (isDoc(d) && isSchoolId(d.schoolId)) out.set(d.schoolId, readConsentDocument(d, d.schoolId));
+  ids.forEach((schoolId, i) => {
+    const r = docs[i];
+    const consent = !r || r.unparsable ? { state: "invalid", parentsInformed: false, recordedAt: "" } : readConsentDocument(r.doc, schoolId);
+    if (consent.state !== "absent") out.set(schoolId, consent);
+  });
   return out;
 }
 

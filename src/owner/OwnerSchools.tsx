@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { IconPlus, IconWarning } from "../icons";
 import { ownerSchoolsApi, ownerTeachersApi, ownerSchoolLogoUrl, type ApiResult, type AssistantConsent, type ManagedSchool, type ManagedTeacher } from "./ownerApi";
@@ -202,12 +202,15 @@ function formatDate(iso: string): string {
 function AssistantConsentControl({ school, consent, busy, onConsent }: { school: ManagedSchool; consent: AssistantConsent; busy: boolean; onConsent: (granted: boolean, parentsInformed: boolean) => void }) {
   const [asking, setAsking] = useState<"grant" | "withdraw" | null>(null);
   const [informed, setInformed] = useState(false);
+  const statusRef = useRef<HTMLParagraphElement>(null);
   const granted = consent.state === "granted";
   const date = formatDate(consent.recordedAt);
-  const close = () => { setAsking(null); setInformed(false); };
+  // The confirmation box is removed on confirm or cancel: focus goes to this card's status line (announced when it changes), never
+  // back to the top of the page.
+  const close = () => { statusRef.current?.focus(); setAsking(null); setInformed(false); };
   return (
     <div className="eb-owner-school-consent" role="group" aria-label={"المساعد التعليمي — " + school.name}>
-      <p className="eb-owner-hint" role="status">{CONSENT_TEXT[consent.state]}{date && (consent.state === "granted" || consent.state === "withdrawn") ? " (" + date + ")" : ""}</p>
+      <p className="eb-owner-hint" role="status" tabIndex={-1} ref={statusRef}>{CONSENT_TEXT[consent.state]}{date && (consent.state === "granted" || consent.state === "withdrawn") ? " (" + date + ")" : ""}</p>
       {asking === "grant" ? (
         <div className="eb-owner-confirm" role="group" aria-label={"تأكيد موافقة " + school.name}>
           <p>تسمح الموافقة لمعلمي هذه المدرسة بتفعيل المساعد التعليمي لصفوفهم، للتدرّب في القارئ فقط. تُسجَّل باسمك في سجل المالك.</p>

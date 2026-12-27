@@ -188,6 +188,50 @@ describe("H7-3a — the owner records the school's consent (owner session, step-
     expect(ctx.mem.names(CONSENT_PREFIX)).toEqual([]);
   });
 
+  it("RF1 I2 — the list carries exactly { state, recordedAt } for a recorded consent: no parentsInformed, recordedBy or any other field", async () => {
+    const ctx = ownerCtx({ [consentDocName(SCHOOL)]: consent("granted", { note: "x" }) });
+    const listed = (await ctx.list()).jsonBody.schools;
+    expect(listed).toHaveLength(1);
+    expect(Object.keys(listed[0]).sort()).toEqual(["assistantConsent", "logo", "name", "schoolId", "teachers"]);
+    expect(listed[0].assistantConsent).toEqual({ state: "granted", recordedAt: "2026-12-20T09:00:00.000Z" });
+    const w = ownerCtx({ [consentDocName(SCHOOL)]: consent("withdrawn", { parentsInformed: false }) });
+    expect((await w.list()).jsonBody.schools[0].assistantConsent).toEqual({ state: "withdrawn", recordedAt: "2026-12-20T09:00:00.000Z" });
+  });
+
+  it("RF1 I4 — one consent record that does not parse marks only ITS school unreadable; the rest of the list is served (no 503)", async () => {
+    const ctx = ownerCtx({ [schoolDocName(OTHER_SCHOOL)]: schoolDoc(OTHER_SCHOOL), [consentDocName(OTHER_SCHOOL)]: consent("granted", { schoolId: OTHER_SCHOOL }) });
+    ctx.mem.store.set(consentDocName(SCHOOL), { content: Buffer.from("{ not json"), etag: "x" });
+    const r = await ctx.list();
+    expect(r.status).toBe(200);
+    const by = Object.fromEntries(r.jsonBody.schools.map(s => [s.schoolId, s]));
+    expect(by[SCHOOL].assistantConsent).toEqual({ state: "invalid", recordedAt: "" });
+    expect(by[OTHER_SCHOOL].assistantConsent).toEqual({ state: "granted", recordedAt: "2026-12-20T09:00:00.000Z" });
+    expect(by[SCHOOL].teachers).toBe(0);
+    // the governing read stays fail-closed: that school's classes cannot be switched on (409 CONSENT_INVALID is not reached — 503)
+    await expect(readSchoolConsent(ctx.mem.container, SCHOOL)).rejects.toThrow();
+  });
+
+  it("RF1 I4 — a storage failure (not a damaged record) still fails the whole list closed (503)", async () => {
+    const ctx = ownerCtx({ [consentDocName(SCHOOL)]: consent() });
+    const getBlobClient = ctx.mem.container.getBlobClient.bind(ctx.mem.container);
+    ctx.mem.container.getBlobClient = name => {
+      const client = getBlobClient(name);
+      if (String(name).startsWith(CONSENT_PREFIX)) client.download = async () => { throw Object.assign(new Error("storage down"), { statusCode: 500 }); };
+      return client;
+    };
+    expect((await ctx.list()).status).toBe(503);
+  });
+
+  it("RF1 I5 — the list keys a consent by its FILE: a record whose content names another school is unreadable for its own school, and never shown on the other school's card", async () => {
+    const ctx = ownerCtx({ [schoolDocName(OTHER_SCHOOL)]: schoolDoc(OTHER_SCHOOL), [consentDocName(SCHOOL)]: consent("granted", { schoolId: OTHER_SCHOOL }) });
+    const by = Object.fromEntries((await ctx.list()).jsonBody.schools.map(s => [s.schoolId, s.assistantConsent]));
+    expect(by).toEqual({ [SCHOOL]: { state: "invalid", recordedAt: "" }, [OTHER_SCHOOL]: { state: "absent", recordedAt: "" } });
+    const map = await consentLib.listSchoolConsents(ctx.mem.container);
+    expect([...map.keys()]).toEqual([SCHOOL]);
+    ctx.mem.setJson(CONSENT_PREFIX + "not-a-school.json", consent());
+    expect([...(await consentLib.listSchoolConsents(ctx.mem.container)).keys()]).toEqual([SCHOOL]);
+  });
+
   it("withdrawal needs no parents flag; a repeat of the current state writes and records nothing", async () => {
     const ctx = ownerCtx({ [consentDocName(SCHOOL)]: consent() });
     const again = await ctx.call({ schoolId: SCHOOL, granted: true, parentsInformed: true });
@@ -204,7 +248,7 @@ describe("H7-3a — the owner records the school's consent (owner session, step-
 function teacherCtx(seed = {}) {
   const mem = createMemoryContainer({ [schoolDocName(SCHOOL)]: schoolDoc(), [CLASS("c1")]: cls("c1", "teacher-a"), [CLASS("c2")]: cls("c2", "teacher-a", { assistantEnabled: true }), [CLASS("cX")]: cls("cX", "teacher-b"), [CLASS("cOld")]: cls("cOld", "teacher-a", { status: "archived", active: false }), ...seed });
   const deps = (sub = "teacher-a", extra = {}) => ({ requireBuilderAuth: () => ({ ok: true, user: { sub, am: "multi-user" } }), container: mem.container, ...extra });
-  const set = (classId, enabled, sub, extra) => classrooms({ method: "POST", url: "https://x/api/classrooms", json: async () => ({ action: "setAssistant", classId, enabled }) }, deps(sub, extra));
+  const set = (classId, enabled, sub, extra, more = {}) => classrooms({ method: "POST", url: "https://x/api/classrooms", json: async () => ({ action: "setAssistant", classId, enabled, ...more }) }, deps(sub, extra));
   const list = async sub => (await classrooms({ method: "GET", url: "https://x/api/classrooms" }, deps(sub))).jsonBody.classes;
   return { mem, set, list };
 }
@@ -216,6 +260,16 @@ describe("H7-3a — the teacher's class switch (setAssistant)", () => {
     const r = await ctx.set("c1", true);
     expect([r.status, r.jsonBody.code, r.jsonBody.reason]).toEqual([409, "ASSISTANT_CONSENT_MISSING", "CONSENT_ABSENT"]);
     expect(r.jsonBody.error).toMatch(/موافقة المدرسة/);
+    expect(snapshot(ctx.mem)).toBe(before);
+  });
+
+  it("RF1 L2 — the school is the class's STAMP, never the request's: a consenting school named in the body changes nothing (409, no write)", async () => {
+    const ctx = teacherCtx({ [schoolDocName(OTHER_SCHOOL)]: schoolDoc(OTHER_SCHOOL), [consentDocName(OTHER_SCHOOL)]: consent("granted", { schoolId: OTHER_SCHOOL }) });
+    const before = snapshot(ctx.mem);
+    for (const more of [{ schoolId: OTHER_SCHOOL }, { schoolId: OTHER_SCHOOL, school: { schoolId: OTHER_SCHOOL } }, { classroom: { schoolId: OTHER_SCHOOL } }]) {
+      const r = await ctx.set("c1", true, "teacher-a", {}, more);
+      expect([r.status, r.jsonBody.code, r.jsonBody.reason], JSON.stringify(more)).toEqual([409, "ASSISTANT_CONSENT_MISSING", "CONSENT_ABSENT"]);
+    }
     expect(snapshot(ctx.mem)).toBe(before);
   });
 

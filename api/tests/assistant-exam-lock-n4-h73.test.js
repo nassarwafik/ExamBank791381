@@ -233,3 +233,24 @@ describe("N4 — which exams are candidates (extensionCandidate, unit)", () => {
     expect(extensionCandidate(backwards, mine, NOW + 2 * HOUR)).toBe(true);
   });
 });
+
+describe("N4 — reason precedence (RF1 I1)", () => {
+  // A classmate's open extension is a DEFINITE lock (OPEN_EXAM_WINDOW); it outranks an unknown-state reason the student's own reads
+  // produce on ANOTHER assignment. The N4 scan is skipped only when the student's own verdict is already a definite lock.
+  for (const [label, bad] of [
+    ["an unparsable window", exam("e0", { dueAt: "not a date" })],
+    ["an unknown type label", exam("e0", { assignmentType: "mystery" })],
+    ["an unknown schema version", exam("e0", { schemaVersion: 9 })]
+  ]) {
+    it("a classmate's open extension is reported as OPEN_EXAM_WINDOW even beside " + label + " on another assignment", async () => {
+      const { result, rc } = await decide({ assignments: [bad, exam("e1")], submissions: [submitted("e1", "stu-1"), extension("e1", "stu-2", iso(NOW + HOUR))] });
+      expect(result).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
+      expect(rc.listsUnder(SP + "e1/")).toBe(1);
+    });
+  }
+  it("without the classmate's extension the unknown state is the reason (still locked, never open)", async () => {
+    const { result } = await decide({ assignments: [exam("e0", { dueAt: "not a date" }), exam("e1")], submissions: [submitted("e1", "stu-1")] });
+    expect(result).toEqual(lockedBy("WINDOW_INVALID"));
+  });
+});
+

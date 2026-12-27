@@ -443,7 +443,8 @@ async function handler(request, deps = {}, obs = null) {
     // change is recorded in the audit log BEFORE it is written (strict: no record → 503, nothing changes). The same storage rules as
     // setLabMode: CAS on the class document, ONLY assistantEnabled + updatedAt are touched, an archived class is read-only (403), the
     // current value writes and records nothing, and a missing or non-boolean value is refused (400). The switch alone opens nothing for a
-    // student: the consent, the capability and the exam lock are checked again on every request (lib/assistant/class-access.js).
+    // student: the switch, the consent and the capability are checked again on every request by the class gate
+    // (lib/assistant/class-access.js), and the exam lock (lib/assistant/exam-lock.js) by the student route (H7-3b).
     if (action === "setassistant") {
       const classId = String(body?.classId || "").trim();
       if (!classId) return { status: 400, jsonBody: { ok: false, error: "classId is required." } };

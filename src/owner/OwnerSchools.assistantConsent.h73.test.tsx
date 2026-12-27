@@ -4,7 +4,7 @@
 // «أُبلغ الأهل» is ticked; a withdrawal asks first; a change asks for the second-factor code when needed and is retried; an older API
 // answer without the field shows no control. The server decides everything.
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
-import { render, cleanup, screen, fireEvent, within } from "@testing-library/react";
+import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-library/react";
 import OwnerApp from "./OwnerApp";
 import { OWNER_TOKEN_KEY } from "./ownerApi";
 
@@ -96,6 +96,26 @@ describe("H7-3a — the school's consent to the student assistant in «المد�
     fireEvent.click(within(again).getByRole("checkbox"));
     fireEvent.click(within(again).getByRole("button", { name: "تأكيد: تسجيل الموافقة" }));
     expect((await screen.findByRole("alert")).textContent).toContain("تُسجَّل موافقة المدرسة فقط بعد إبلاغ الأهل.");
+  });
+
+  it("RF1 I6 — after confirming (or cancelling), focus is on the card's status line, never lost to the page; the new state is read there", async () => {
+    routes["POST /api/owner-schools/assistant-consent"] = c => ({ status: 200, body: { ok: true, schoolId: c.body?.schoolId, assistantConsent: { state: "granted", recordedAt: "2026-12-26T10:00:00.000Z" } } });
+    await open();
+    const status = () => within(consentBox("مدرسة النور")).getByRole("status");
+    fireEvent.click(within(consentBox("مدرسة النور")).getByRole("button", { name: "تسجيل موافقة المدرسة" }));
+    fireEvent.click(within(screen.getByRole("group", { name: "تأكيد موافقة مدرسة النور" })).getByRole("button", { name: "إلغاء" }));
+    expect(document.activeElement).toBe(status());
+    fireEvent.click(within(consentBox("مدرسة النور")).getByRole("button", { name: "تسجيل موافقة المدرسة" }));
+    const confirm = screen.getByRole("group", { name: "تأكيد موافقة مدرسة النور" });
+    fireEvent.click(within(confirm).getByRole("checkbox"));
+    fireEvent.click(within(confirm).getByRole("button", { name: "تأكيد: تسجيل الموافقة" }));
+    expect(document.activeElement).toBe(status());
+    expect(document.activeElement).not.toBe(document.body);
+    routes["GET /api/owner-schools"] = () => ({ status: 200, body: { ok: true, schools: [AMAL, { ...NOUR, assistantConsent: { state: "granted", recordedAt: "2026-12-26T10:00:00.000Z" } }] } });
+    await screen.findByText("سُجّلت موافقة مدرسة النور على المساعد التعليمي.");
+    await waitFor(() => expect(status().textContent).toMatch(/^موافقة المدرسة على المساعد التعليمي مسجّلة/));
+    expect(document.activeElement).toBe(status());
+    expect(status().getAttribute("tabindex")).toBe("-1");   // focusable by the page, not an extra Tab stop
   });
 
   it("an unreadable record says so; an older API answer without the field shows no control", async () => {

@@ -260,14 +260,31 @@ describe("AI1 isolation — API-only, no provider, no route, no client path", ()
     }
   });
 
+  // H7-3a RF1 (I3): the two allowed specifiers are stripped only WHOLE, from opening to closing quote of the same kind — a module whose
+  // name merely starts like an allowed one (class-setting-retrieval) is still reach.
+  const REACH = /lib\/assistant\/|assistant\/retrieval-|retrieval-index|retrieval-text|ASSISTANT_RETRIEVAL_INDEX/;
+  const NOT_RETRIEVAL = /(["'`])\.\.\/lib\/assistant\/(?:class-setting|school-consent)\1/g;
+  const routeReach = text => text.replace(NOT_RETRIEVAL, "");
+
+  it("the route check strips exactly the two allowed specifiers, whole, and nothing that only starts like them", () => {
+    for (const q of ['"', "'", "`"]) {
+      expect(routeReach("require(" + q + "../lib/assistant/class-setting" + q + ")")).not.toMatch(REACH);
+      expect(routeReach("require(" + q + "../lib/assistant/school-consent" + q + ")")).not.toMatch(REACH);
+    }
+    for (const evasion of [
+      'require("../lib/assistant/class-setting-retrieval")', 'require("../lib/assistant/school-consent/../retrieval-index")',
+      'require("../lib/assistant/class-setting.js/x")', "require('../lib/assistant/class-setting\")", 'require("../lib/assistant/class-access")',
+      'require("../lib/assistant/exam-lock")', 'require("../lib/assistant/retrieval-index")'
+    ]) expect(routeReach(evasion), evasion).toMatch(REACH);
+  });
+
   it("no route and no web-app file reaches the retrieval index (AI1 adds no route and no student-facing change)", () => {
     const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? (e.name === "node_modules" ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]));
-    const reach = /lib\/assistant\/|assistant\/retrieval-|retrieval-index|retrieval-text|ASSISTANT_RETRIEVAL_INDEX/;
+    const reach = REACH;
     // H7-3a: two routes import an assistant module that is NOT retrieval — the class switch and the school's consent
     // (lib/assistant/class-setting, lib/assistant/school-consent; their exact closures, without retrieval, are pinned in
     // assistant-guard-h73.test.js). Every other mention of an assistant module in a route still fails here.
-    const NOT_RETRIEVAL = /\.\.\/lib\/assistant\/(class-setting|school-consent)\b/g;
-    for (const f of walk(path.join(ROOT, "api/src/functions"))) expect(code(fs.readFileSync(f, "utf8")).replace(NOT_RETRIEVAL, ""), f).not.toMatch(reach);
+    for (const f of walk(path.join(ROOT, "api/src/functions"))) expect(routeReach(code(fs.readFileSync(f, "utf8"))), f).not.toMatch(REACH);
     for (const f of walk(path.join(ROOT, "src")).filter(f => /\.(ts|tsx|js|mjs|cjs)$/.test(f))) expect(code(fs.readFileSync(f, "utf8")), f).not.toMatch(reach);
     for (const f of walk(path.join(ROOT, "public"))) expect(fs.readFileSync(f).includes(Buffer.from(INDEX_FORMAT)), f).toBe(false);
   });
