@@ -90,6 +90,21 @@ Object.assign(MODULES, {
   // the one provider module: the existing client, and that client's own package (taken from the client's imports below)
   "provider-call.js": { direct: ["../quality-fix-ai-client"], closure: ["assistant/provider-call.js", "quality-fix-ai-client.js"], externals: null, providerModule: true }
 });
+// H7-3b-2: the similarity check. Its text side is pure; its read side reaches exactly what the exam lock reaches (it reads the student's
+// classes with the lock's own rules) plus the text side. The one FORBIDDEN-looking file is the exam form TEMPLATE module the lock reads
+// (project-tracker/exam-form.js: pure, never the service that writes), pinned by the H7-2 guard.
+const EXAM_LOCK_CLOSURE = ["assignment-availability.js", "assignment-lifecycle.js", "assignment-type.js", "assistant/exam-lock.js", "blob-names.js", "class-assignment-index.js",
+  "class-lifecycle.js", "late-policy.js", "platform-storage.js", "project-794589-template.js", "project-tracker/class-programs.js", "project-tracker/exam-form.js",
+  "project-tracker/registry.js", "shared-finalization/assessmentActivityPolicy.js"];
+Object.assign(MODULES, {
+  "similarity-text.js": { direct: [], closure: ["assistant/similarity-text.js"], externals: [] },
+  "assignment-similarity.js": {
+    direct: ["../assignment-availability", "../assignment-lifecycle", "../class-assignment-index", "../late-policy", "./exam-lock", "./similarity-text"],
+    closure: [...EXAM_LOCK_CLOSURE, "assistant/assignment-similarity.js", "assistant/similarity-text.js"].sort(),
+    externals: ["@azure/storage-blob", "fs", "node:crypto", "path"],
+    allowed: ["project-tracker/exam-form.js"]
+  }
+});
 const FORBIDDEN = /grading|submission|attempt|draft-answers|coding\/|import-ai|quality-fix-ai|ai-rate|ai-composer|ai-pseudonyms|provider|notification|event-push|exam-form|audit|results-release|student-exam/;
 /** What the provider module alone may reach of FORBIDDEN: itself and the platform's existing AI client — nothing else. */
 const PROVIDER_ALLOWED = ["assistant/provider-call.js", "quality-fix-ai-client.js"];
@@ -105,7 +120,7 @@ describe("H7-3a assistant guard — what each new module loads (static and runti
       const { files, externals } = closure(entry);
       expect(files).toEqual(expected.closure);
       expect(runtimeGraph(entry).files).toEqual(expected.closure);
-      for (const f of files) if (!(expected.providerModule && PROVIDER_ALLOWED.includes(f))) expect(f).not.toMatch(FORBIDDEN);
+      for (const f of files) if (!(expected.providerModule && PROVIDER_ALLOWED.includes(f)) && !(expected.allowed || []).includes(f)) expect(f).not.toMatch(FORBIDDEN);
       // an exact allow-list: a new package (a network client, a provider's library) must be reviewed here. The provider module's one
       // package is the existing client's own (the same list as the client's imports), so no new provider or SDK can arrive through it.
       const allowed = expected.providerModule ? closure(path.join(LIB, "quality-fix-ai-client.js")).externals : expected.externals;
@@ -121,13 +136,14 @@ describe("H7-3a assistant guard — the allowed writers, by name", () => {
   const ALLOWED = {
     "school-consent.js": ["mutateJsonWithRetry", "mutateJsonWithRetry"],   // (deps.mutateJsonWithRetry || storage.mutateJsonWithRetry) on its own document
     "exam-lock.js": ["mutateJsonWithRetry"],                                // the key of the always-refusing write function given to the index reader
+    "assignment-similarity.js": ["mutateJsonWithRetry"],                    // H7-3b-2: the same refusing write function, for the same reader
     // H7-3b: the buckets and the monthly ledger (reserve, settle), and the counters — each `deps.mutateJsonWithRetry || storage.…`
     "ask-limits.js": ["mutateJsonWithRetry", "mutateJsonWithRetry", "mutateJsonWithRetry", "mutateJsonWithRetry", "mutateJsonWithRetry", "mutateJsonWithRetry"],
     "ask-usage.js": ["mutateJsonWithRetry", "mutateJsonWithRetry"]
   };
   it("every file of api/src/lib/assistant names exactly its allowed writers, and nothing else", () => {
     const files = fs.readdirSync(ASSISTANT).filter(f => f.endsWith(".js")).sort();
-    expect(files).toEqual(["ask-limits.js", "ask-prompt.js", "ask-usage.js", "class-access.js", "class-setting.js", "exam-lock.js", "provider-call.js", "retrieval-index.js", "retrieval-text.js", "school-consent.js"]);
+    expect(files).toEqual(["ask-limits.js", "ask-prompt.js", "ask-usage.js", "assignment-similarity.js", "class-access.js", "class-setting.js", "exam-lock.js", "provider-call.js", "retrieval-index.js", "retrieval-text.js", "school-consent.js", "similarity-text.js"]);
     for (const f of files) expect({ f, writers: code(fs.readFileSync(path.join(ASSISTANT, f), "utf8")).match(WRITERS) || [] }).toEqual({ f, writers: ALLOWED[f] || [] });
   });
   it("the consent store writes only its own document, through the consent document name", () => {
@@ -139,6 +155,7 @@ describe("H7-3a assistant guard — the allowed writers, by name", () => {
     const limits = code(fs.readFileSync(path.join(ASSISTANT, "ask-limits.js"), "utf8"));
     expect(limits.match(/const mut = deps\.mutateJsonWithRetry \|\| storage\.mutateJsonWithRetry;/g)).toHaveLength(3);
     expect(limits).toMatch(/await mut\(container, bucketName\(scope, id\), current =>/);
+    expect(limits).toMatch(/if \(!r\.allowed\) throw new BucketEmpty\(r\);/);   // H7-3b-2 (L2): a refused bucket writes nothing
     expect(limits.match(/await mut\(container, costDocName\(month\), current =>/g)).toHaveLength(2);
     expect(limits).toMatch(/const BUCKET_PREFIX = "platform\/throttle\/assistant-";/);
     expect(limits).toMatch(/const COST_PREFIX = "platform\/assistant\/cost\/";/);
@@ -163,7 +180,7 @@ describe("H7-3a assistant guard — who reaches the assistant modules", () => {
     expect(users).toEqual({
       "manage-classrooms.js": ["../lib/assistant/class-setting", "../lib/assistant/school-consent"],
       "owner-schools.js": ["../lib/assistant/school-consent"],
-      "student-assistant.js": ["../lib/assistant/ask-limits", "../lib/assistant/ask-prompt", "../lib/assistant/ask-usage", "../lib/assistant/class-access", "../lib/assistant/exam-lock", "../lib/assistant/provider-call", "../lib/assistant/retrieval-index"]
+      "student-assistant.js": ["../lib/assistant/ask-limits", "../lib/assistant/ask-prompt", "../lib/assistant/ask-usage", "../lib/assistant/assignment-similarity", "../lib/assistant/class-access", "../lib/assistant/exam-lock", "../lib/assistant/provider-call", "../lib/assistant/retrieval-index"]
     });
   });
   it("H7-3b — the provider module is imported by the student route alone, and by no other module of the API", () => {

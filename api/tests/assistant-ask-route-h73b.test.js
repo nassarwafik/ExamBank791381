@@ -34,6 +34,8 @@ const { catalogDocName } = cjs("../src/lib/access/course-access.js");
 const { buildRevision, resetRevisionCache } = cjs("../src/lib/access/revisions.js");
 const { teacherAccountName } = cjs("../src/lib/identity/teacher-accounts.js");
 const storage = cjs("../src/lib/platform-storage.js");
+const { instrumentReadCost } = cjs("./helpers/read-cost.js");
+const { decideAssistantExamLock } = cjs("../src/lib/assistant/exam-lock.js");
 
 const NOW = Date.UTC(2026, 11, 27, 10, 0, 0);
 const MIN = 60 * 1000, HOUR = 60 * MIN, DAY = 24 * HOUR;
@@ -247,7 +249,8 @@ describe("H7-3b — every refusal comes before the provider (and before retrieva
     refusal(r, 403, "ASSISTANT_EXAM_LOCK");
     expect(provider.calls).toEqual([]);
     expect(searched).toEqual([]);                                                // no retrieval
-    expect(written(mem, before)).toEqual([usageDocName("2026-12")]);             // no bucket, no ledger: only the refusal count
+    // H7-3b-2 (L2): the student's token is spent first, before any costly read; no class bucket, no ledger; the refusal is counted
+    expect(written(mem, before)).toEqual([bucketName("student", STUDENT_ID), usageDocName("2026-12")].sort());
     expect(outcomes(mem)).toEqual({ ASSISTANT_EXAM_LOCK: 1 });
     // the control: the same exam closed long ago (no extension) → answered
     expect((await ask(platform({ extra: { "platform/assignments/ex1.json": exam({ openAt: iso(NOW - 3 * DAY), dueAt: iso(NOW - 2 * DAY) }) } }))).r.status).toBe(200);
@@ -634,3 +637,163 @@ describe("H7-3b RF1 L1 — what the route logs holds codes only: never the quest
     expect(lines.some(l => l.includes("assistant.cost.unsettled"))).toBe(true);
   });
 });
+
+// ── 7. H7-3b-2: the similarity check in the route ────────────────────────────────────────────────────────────────────────────────
+describe("H7-3b-2 — the similarity check in the route (before retrieval and the provider, after the exam lock)", () => {
+  const HW_QUESTION = "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة مستعينًا بجدول التوجيه في الشكل";
+  const HW_SOLUTION = "يبحث الراوتر في جدول التوجيه عن أطول تطابق لعنوان الشبكة الهدف ثم يرسل الحزمة عبر الواجهة المرتبطة بذلك المدخل";
+  const homework = (over = {}) => exam({ assignmentId: "hw-secret-77", title: "واجب التوجيه السري", assignmentType: "homework", dueAt: iso(NOW + DAY),
+    examSnapshot: { questions: [{ id: "q1", type: "open", text: HW_QUESTION, answer: { modelAnswer: HW_SOLUTION } }] }, ...over });
+  const withHomework = (over = {}) => platform({ extra: { "platform/assignments/hw-secret-77.json": homework(over) } });
+
+  it("a copy of an OPEN homework's question → 403 ASSISTANT_SIMILAR_TO_ASSIGNMENT: no retrieval, no class token, no ledger, no provider", async () => {
+    const mem = withHomework();
+    const before = snapshot(mem);
+    const { r, provider } = await ask(mem, { courseId: COURSE, question: "حل لي هذا السؤال: " + HW_QUESTION });
+    refusal(r, 403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT");
+    expect(provider.calls).toEqual([]);
+    expect(searched).toEqual([]);
+    expect(written(mem, before)).toEqual([bucketName("student", STUDENT_ID), usageDocName("2026-12")].sort());
+    expect(outcomes(mem)).toEqual({ ASSISTANT_SIMILAR_TO_ASSIGNMENT: 1 });
+  });
+
+  it("the refusal names nothing of the assignment, and nothing stored names it: no id, title, question or solution text", async () => {
+    const mem = withHomework();
+    const before = snapshot(mem);
+    const { r } = await ask(mem, { courseId: COURSE, question: "هل هذا صحيح: " + HW_SOLUTION });
+    refusal(r, 403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT");
+    const out = JSON.stringify(r) + written(mem, before).map(n => n + mem.store.get(n).content.toString("utf8")).join("\n");
+    for (const t of ["hw-secret-77", "واجب التوجيه السري", "أطول تطابق", "اطول تطابق", "المسار الأفضل", "مستعينًا"]) expect(out, t).not.toContain(t);
+  });
+
+  it("a book question while the homework is open is answered (the control); the same copy after the homework closed is answered too", async () => {
+    expect((await ask(withHomework())).r.status).toBe(200);
+    const closed = await ask(withHomework({ openAt: iso(NOW - 3 * DAY), dueAt: iso(NOW - DAY) }), { courseId: COURSE, question: HW_QUESTION });
+    expect(closed.r.status).toBe(200);
+  });
+
+  it("a state it cannot read (a malformed snapshot of the open homework) → 503, counted ASSISTANT_SIMILARITY_UNKNOWN, no provider", async () => {
+    const mem = withHomework({ examSnapshot: { questions: "broken" } });
+    const { r, provider } = await ask(mem);
+    refusal(r, 503, "ASSISTANT_UNAVAILABLE");
+    expect(provider.calls).toEqual([]);
+    expect(searched).toEqual([]);
+    expect(outcomes(mem)).toEqual({ ASSISTANT_SIMILARITY_UNKNOWN: 1 });
+  });
+
+  it("after the exam lock: an open EXAM whose question is copied is refused by the lock, not by the similarity check", async () => {
+    const mem = platform({ extra: { "platform/assignments/ex9.json": exam({ assignmentId: "ex9", examSnapshot: { questions: [{ id: "q1", text: HW_QUESTION }] } }) } });
+    const { r } = await ask(mem, { courseId: COURSE, question: HW_QUESTION });
+    refusal(r, 403, "ASSISTANT_EXAM_LOCK");
+  });
+
+  it("READ COST: in the route the similarity check adds NO storage operation — it reads exactly what the exam lock read, each once", async () => {
+    const extra = { "platform/assignments/hw-secret-77.json": homework(), "platform/assignments/hw-old.json": homework({ assignmentId: "hw-old", openAt: iso(NOW - 3 * DAY), dueAt: iso(NOW - DAY) }) };
+    const ofInterest = n => /^platform\/(classes|assignments|submissions|assignment-index)/.test(n);
+    // the exam lock alone, on the same data
+    const lockMem = platform({ extra });
+    const lockRc = instrumentReadCost(lockMem.container);
+    await decideAssistantExamLock({ container: lockMem.container, student: studentDoc(), nowMs: NOW }, { downloadJsonOrNull: storage.downloadJsonOrNull, listJson: storage.listJson, mapConcurrent: storage.mapConcurrent, getReadConcurrency: storage.getReadConcurrency });
+    // the whole route (lock + similarity + the rest)
+    const mem = platform({ extra });
+    const rc = instrumentReadCost(mem.container);
+    const { r } = await ask(mem);
+    expect(r.status).toBe(200);
+    const lockReads = { lists: lockRc.ops.lists.filter(ofInterest).sort(), downloads: lockRc.ops.downloads.filter(ofInterest).sort() };
+    const routeReads = { lists: rc.ops.lists.filter(ofInterest).sort(), downloads: rc.ops.downloads.filter(ofInterest).sort() };
+    expect(routeReads).toEqual(lockReads);
+    // reads (the read cache); the buckets, the ledger (reserve, then settle) and the counters are compare-and-set writes, read by their writer
+    const reads = rc.ops.downloads.filter(n => !/^platform\/(throttle\/|assistant\/cost\/|assistant\/usage\/)/.test(n));
+    expect(new Set(reads).size, "no document is read twice in one request").toBe(reads.length);
+    expect(new Set(rc.ops.lists).size, "no prefix is listed twice in one request").toBe(rc.ops.lists.length);
+  });
+
+  it("telemetry of a similarity refusal holds codes only (owner decision H7-ق3)", async () => {
+    const lines = [];
+    const obs = { logInfo: (e, f) => lines.push(JSON.stringify([e, f])), logWarn: (e, f) => lines.push(JSON.stringify([e, f])) };
+    await ask(withHomework(), { courseId: COURSE, question: HW_QUESTION }, { obs });
+    expect(lines.join("\n")).toContain("ASSISTANT_SIMILAR_TO_ASSIGNMENT");
+    for (const t of ["hw-secret-77", "راوتر", "الراوتر", "التوجيه"]) expect(lines.join("\n"), t).not.toContain(t);
+  });
+});
+
+// ── 8. H7-3b-2 (L2): the student's token before any costly read ───────────────────────────────────────────────────────────────────
+describe("H7-3b-2 (L2) — one student token, spent first; a refusal there costs one read and nothing else", () => {
+  const studentBucket = bucketName("student", STUDENT_ID), classBucket = bucketName("class", CLASS_ID);
+  const empty = { schemaVersion: 1, tokens: 0, updatedAt: NOW };
+  const notSession = n => !n.startsWith("platform/users/");
+
+  it("30 requests of a student whose bucket is empty: 30 × 429, and each cost exactly ONE read of the bucket — no write, no counter, no class", async () => {
+    const mem = platform({ extra: { [studentBucket]: empty } });
+    const rc = instrumentReadCost(mem.container);
+    for (let i = 0; i < 30; i++) {
+      const { r, provider } = await ask(mem);
+      expect([r.status, r.jsonBody.code, r.jsonBody.reason]).toEqual([429, "ASSISTANT_LIMIT", "STUDENT"]);
+      expect(Number(r.headers["Retry-After"])).toBeGreaterThan(0);
+      expect(provider.calls).toEqual([]);
+    }
+    expect(rc.ops.uploads).toEqual([]);
+    expect(rc.ops.lists).toEqual([]);
+    expect(rc.ops.downloads.filter(notSession)).toEqual(Array(30).fill(studentBucket));
+    expect(mem.getJson(usageDocName("2026-12"))).toBeNull();
+    expect(mem.getJson(studentBucket)).toEqual(empty);                        // the refusal wrote nothing
+  });
+
+  it("a student locked by an open exam who keeps asking: the first 20 reach the lock, the next 10 cost only the bucket read", async () => {
+    const mem = platform({ extra: { "platform/assignments/ex1.json": exam() } });
+    const rc = instrumentReadCost(mem.container);
+    const codes = [];
+    let assignmentReadsAfter20 = 0;
+    for (let i = 0; i < 30; i++) {
+      if (i === 20) rc.reset();
+      codes.push((await ask(mem)).r.jsonBody.code);
+    }
+    assignmentReadsAfter20 = rc.ops.downloads.filter(n => n.startsWith("platform/assignments/") || n.startsWith("platform/classes/")).length + rc.ops.lists.length;
+    expect(codes).toEqual([...Array(20).fill("ASSISTANT_EXAM_LOCK"), ...Array(10).fill("ASSISTANT_LIMIT")]);
+    expect(assignmentReadsAfter20).toBe(0);
+    expect(rc.ops.uploads).toEqual([]);
+    expect(outcomes(mem)).toEqual({ ASSISTANT_EXAM_LOCK: 20 });             // the 10 cheap refusals are not counted (no shared-counter write)
+    expect(mem.getJson(classBucket)).toBeNull();                              // the class bucket is never spent by a refusal before it
+  });
+
+  it("no double charge: an answered question spends exactly one student token and one class token", async () => {
+    const mem = platform();
+    expect((await ask(mem)).r.status).toBe(200);
+    expect(mem.getJson(studentBucket).tokens).toBe(ASK_POLICIES.student.budget - 1);
+    expect(mem.getJson(classBucket).tokens).toBe(ASK_POLICIES.class.budget - 1);
+  });
+
+  it("the token is spent before the body is read: a malformed body after the session still spends it (the cheap check is first)", async () => {
+    const mem = platform();
+    const { r } = await ask(mem, { courseId: COURSE, question: "x", extra: 1 });
+    refusal(r, 400, "REQUEST_INVALID");
+    expect(mem.getJson(studentBucket).tokens).toBe(ASK_POLICIES.student.budget - 1);
+  });
+
+  it("a storage error at the student bucket → 503 with nothing else read or written", async () => {
+    const mem = platform();
+    const rc = instrumentReadCost(mem.container);
+    const mut = (c, name, fn) => (name === studentBucket ? Promise.reject(new Error("bucket down")) : storage.mutateJsonWithRetry(c, name, fn));
+    const { r, provider } = await ask(mem, undefined, { deps: { mutateJsonWithRetry: mut } });
+    refusal(r, 503, "ASSISTANT_UNAVAILABLE");
+    expect(provider.calls).toEqual([]);
+    expect(rc.ops.downloads.filter(notSession)).toEqual([]);
+    expect(rc.ops.uploads).toEqual([]);
+  });
+
+  it("spendAskToken: a refused bucket writes nothing and gives the same next decision as a written refill would", async () => {
+    const mem = createMemoryContainer({ [studentBucket]: { schemaVersion: 1, tokens: 0.2, updatedAt: NOW - 1000 } });
+    const rc = instrumentReadCost(mem.container);
+    const r = await limitsLib.spendAskToken(mem.container, "student", STUDENT_ID, { now: () => NOW });
+    expect(r).toEqual({ allowed: false, scope: "student", retryAfterSeconds: evaluateBucket("student", { tokens: 0.2, updatedAt: NOW - 1000 }, NOW).retryAfterSeconds });
+    expect(rc.ops.uploads).toEqual([]);
+    const later = NOW + 200000;
+    const written = evaluateBucket("student", evaluateBucket("student", { tokens: 0.2, updatedAt: NOW - 1000 }, NOW).next, later);
+    const notWritten = evaluateBucket("student", { tokens: 0.2, updatedAt: NOW - 1000 }, later);
+    expect(notWritten.allowed).toBe(written.allowed);
+    expect(notWritten.next.tokens).toBeCloseTo(written.next.tokens, 9);
+    await expect(limitsLib.spendAskToken(mem.container, "teacher", "x")).rejects.toThrow();
+    await expect(limitsLib.spendAskToken(mem.container, "student", "")).rejects.toThrow();
+  });
+});
+

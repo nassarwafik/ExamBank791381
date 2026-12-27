@@ -14,7 +14,9 @@ const storage = require("../platform-storage");
 const USAGE_PREFIX = "platform/assistant/usage/";
 const OUTCOMES = Object.freeze([
   "ANSWERED", "ASSISTANT_NO_SOURCE", "ASSISTANT_EXAM_LOCK", "ASSISTANT_DISABLED", "ASSISTANT_CONSENT_MISSING", "ASSISTANT_BOOK_UNAVAILABLE",
-  "ASSISTANT_LIMIT", "ASSISTANT_MONTHLY_CAP", "ASSISTANT_UNAVAILABLE", "ASSISTANT_PROVIDER_ERROR"
+  "ASSISTANT_LIMIT", "ASSISTANT_MONTHLY_CAP", "ASSISTANT_UNAVAILABLE", "ASSISTANT_PROVIDER_ERROR",
+  // H7-3b-2: a question refused by the similarity check, and a similarity state that could not be read (503); never which assignment
+  "ASSISTANT_SIMILAR_TO_ASSIGNMENT", "ASSISTANT_SIMILARITY_UNKNOWN"
 ]);
 const MAX_SOURCE_KEYS = 2000;
 const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
