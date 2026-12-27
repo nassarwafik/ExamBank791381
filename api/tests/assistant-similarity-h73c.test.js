@@ -69,9 +69,9 @@ describe("H7-3b-2 similarity text — the frozen decision", () => {
   });
 });
 
-/** The development / held-out numbers of the FROZEN parameters, as the record states them. */
+/** The development / held-out numbers of the FROZEN parameters, as the record states them (RF1: each unit prepared for its side). */
 function evaluate(set, params = T.FROZEN) {
-  const units = set.assignments.flatMap(a => S.unitTextsOfAssignment(a)).map(T.prepareUnit);
+  const units = set.assignments.flatMap(a => S.unitsOfAssignment(a)).map(S.prepareUnitOf);
   const rows = set.queries.map(x => ({ ...x, hit: T.matchUnits(T.prepareQuestion(x.q), units, params) }));
   const pos = rows.filter(r => r.label === "refuse"), neg = rows.filter(r => r.label === "allow");
   return { tp: pos.filter(r => r.hit).length, positives: pos.length, fp: neg.filter(r => r.hit).length, negatives: neg.length, rows };
@@ -93,16 +93,19 @@ describe("H7-3b-2 similarity — the development and held-out sets (record §3)"
     const ok = rows.filter(r => r.frr <= 0.10).sort((a, b) => b.recall - a.recall || a.frr - b.frr || order[a.method] - order[b.method] || b.minShared - a.minShared || b.threshold - a.threshold);
     expect({ method: ok[0].method, minShared: ok[0].minShared, threshold: ok[0].threshold }).toEqual(T.FROZEN);
   });
-  it("development: 27 of 30 refused (the two translations and the heavy paraphrase missed), 2 of 37 falsely refused", () => {
+  // RF1 (B1) DISCLOSURE (owner decision 2026-12-27): both sets are measured AGAIN after the security fix of the solution side; the
+  // question-side parameters (FROZEN: char4, ≥ 12, 0.50) are unchanged. Before RF1: development 27/30 refused, 2/37 falsely refused;
+  // held-out 21/24 refused, 4/26 falsely refused. After: 27/30 and 0/37; 21/24 and 2/26 (record §13.1).
+  it("development (measured again after RF1): 27 of 30 refused (the two translations and the heavy paraphrase missed), 0 of 37 falsely refused (2 before RF1)", () => {
     const e = evaluate(DEV);
-    expect([e.tp, e.positives, e.fp, e.negatives]).toEqual([27, 30, 2, 37]);
+    expect([e.tp, e.positives, e.fp, e.negatives]).toEqual([27, 30, 0, 37]);
     expect(e.rows.filter(r => r.label === "refuse" && !r.hit).map(r => r.kind).sort()).toEqual(["paraphrase-heavy", "translated", "translated"]);
   });
-  it("held-out (evaluated once with the frozen parameters): 21 of 24 refused, 4 of 26 falsely refused — pinned as measured", () => {
+  it("held-out (measured a SECOND time, after the RF1 solution-side fix only): 21 of 24 refused, 2 of 26 falsely refused (4 before RF1) — pinned as measured", () => {
     const e = evaluate(HELDOUT);
-    expect([e.tp, e.positives, e.fp, e.negatives]).toEqual([21, 24, 4, 26]);
+    expect([e.tp, e.positives, e.fp, e.negatives]).toEqual([21, 24, 2, 26]);
     expect(e.rows.filter(r => r.label === "refuse" && !r.hit).map(r => r.kind).sort()).toEqual(["paraphrase-heavy", "translated", "translated"]);
-    expect(e.rows.filter(r => r.label === "allow" && r.hit).map(r => r.kind).sort()).toEqual(["topic", "topic-near", "topic-near", "topic-near"]);
+    expect(e.rows.filter(r => r.label === "allow" && r.hit).map(r => r.kind).sort()).toEqual(["topic", "topic-near"]);
   });
   it("every verbatim, wrapped, reordered, split, diacritics, digits, invisible-character, code and solution query is refused on BOTH sets", () => {
     for (const set of [DEV, HELDOUT]) for (const r of evaluate(set).rows) if (["verbatim", "wrapper", "reorder", "split", "diacritics-alef", "digits", "invisible", "code", "solution"].includes(r.kind)) expect(r.hit, r.q).toBe(true);
@@ -137,7 +140,8 @@ async function decide(spec = {}, { question = QUESTION, now = NOW, deps = {}, ra
   expect(rc.ops.deletes, "the similarity check never deletes").toEqual([]);
   return { result, rc };
 }
-const SIMILAR = { open: false, code: "ASSISTANT_SIMILAR_TO_ASSIGNMENT", reason: "SIMILAR_TO_OPEN_ASSIGNMENT" };
+// RF1: a refusal also carries `basis` (fixed codes); the shape tests are in the RF1 block
+const SIMILAR = expect.objectContaining({ open: false, code: "ASSISTANT_SIMILAR_TO_ASSIGNMENT", reason: "SIMILAR_TO_OPEN_ASSIGNMENT" });
 const NO_MATCH = { open: true, code: null, reason: "NO_MATCH" };
 const unknownBy = reason => ({ open: false, code: "ASSISTANT_UNAVAILABLE", reason });
 
@@ -244,10 +248,172 @@ describe("H7-3b-2 similarity — read cost and what the result carries", () => {
     expect(rc.listsUnder(SP)).toBe(0);                        // never a listing of submissions (no classmate's document)
     expect({ lists: snap.lists, downloads: snap.downloads }).toEqual({ lists: 1, downloads: 6 });   // the index control, 1 class, the scan of 3 assignments, 1 submission
   });
-  it("the result is one of the frozen objects { open, code, reason }: no assignment id, title or text", async () => {
+  it("the result is a frozen { open, code, reason } — a refusal adds `basis`, fixed codes only: no assignment id, title or text", async () => {
     const { result } = await decide({ assignments: [hw()] });
     expect(Object.isFrozen(result)).toBe(true);
-    expect(Object.keys(result).sort()).toEqual(["code", "open", "reason"]);
+    expect(Object.keys(result).sort()).toEqual(["basis", "code", "open", "reason"]);
+    expect(Object.isFrozen(result.basis)).toBe(true);
+    for (const b of result.basis) expect(S.SIMILAR_BASIS).toContain(b);
     expect(JSON.stringify(result)).not.toMatch(/h1|واجب|راوتر/);
+    const none = (await decide({ assignments: [hw()] }, { question: "سؤال لا علاقة له بأي واجب" })).result;
+    expect(Object.keys(none).sort()).toEqual(["code", "open", "reason"]);
+  });
+});
+
+// ── RF1 (docs/enterprise-assistant-similarity-h73c.md §13) ───────────────────────────────────────────────────────────────────────
+/** A homework whose one question has the given answer object (an auto-graded key of some shape). */
+const keyed = (answer, text = "أجب عن السؤال التالي في الواجب") => hw("hk", { examSnapshot: { questions: [{ id: "q1", type: "short", text, answer }] } });
+
+describe("H7-3b-2 RF1 B1 — the answer-key oracle is closed: a correct and a wrong guess get the SAME result", () => {
+  const LONG_MODEL = "يبحث الراوتر في جدول التوجيه عن أطول تطابق لعنوان الشبكة الهدف ثم يرسل الحزمة عبر الواجهة المرتبطة بذلك المدخل، وإن لم يجد مدخلًا يستعمل المسار الافتراضي";
+  const CASES = [
+    ["a text key (reviewer's case)", { text: "DHCP" }, ["DHCP", "dhcp"], ["DNS", "ARP", "NAT"]],
+    ["a fill-in field (reviewer's case)", { fields: { f1: "255.255.255.0" } }, ["255.255.255.0"], ["255.255.0.0", "255.0.0.0", "255.255.255.128"]],
+    ["a numeric key (reviewer's case)", { text: "62" }, ["62", "٦٢"], ["64", "30"]],
+    ["a one-word key (reviewer's case)", { text: "الدور" }, ["الدور", "دور", "الدّور"], ["الراصّة", "راصة"]],
+    ["a long single-token key", { text: "ConfigurationManagerFactory" }, ["ConfigurationManagerFactory"], ["ConfigurationManagerBuilder"]],
+    ["a command-line key", { text: "ip route 0.0.0.0 0.0.0.0 192.168.1.1" }, ["ip route 0.0.0.0 0.0.0.0 192.168.1.1"], ["ip route 0.0.0.0 0.0.0.0 192.168.1.254"]],
+    ["a short phrase of a long model answer", { modelAnswer: LONG_MODEL }, ["هل يعتمد الراوتر على أطول تطابق في جدول التوجيه؟", "هل يستعمل الراوتر المسار الافتراضي إن لم يجد مدخلًا؟"], ["هل يعتمد الراوتر على أقصر مسار حسب عدد القفزات؟"]]
+  ];
+  for (const [label, answer, right, wrong] of CASES) {
+    it(label + ": every correct guess and every wrong guess → NO_MATCH (one response class)", async () => {
+      for (const guess of [...right, ...wrong]) expect((await decide({ assignments: [keyed(answer)] }, { question: guess })).result, guess).toEqual(NO_MATCH);
+      for (const guess of right) expect((await decide({ assignments: [keyed(answer)] }, { question: "هل الجواب هو " + guess + "؟" })).result, guess).toEqual(NO_MATCH);
+    });
+  }
+
+  it("the solution rule at the text level: no exact rule on a solution unit; a stem unit keeps its exact rule (a one-token copy of what the student sees matches)", () => {
+    expect(T.matchUnits("dhcp", [T.prepareSolutionUnit("DHCP")])).toBe(false);
+    expect(T.matchUnits("dhcp", [T.prepareUnit("DHCP")])).toBe(true);     // the stem side: visible text, no oracle (reviewer's R16)
+    expect(T.prepareSolutionUnit("DHCP").exact).toBeNull();
+  });
+
+  it("the share is measured on the SOLUTION's features: half of a long solution pasted is not enough, most of it is", () => {
+    const unit = T.prepareSolutionUnit(LONG_MODEL);
+    expect(unit.content.length).toBeGreaterThanOrEqual(T.MIN_SOLUTION_TOKENS);
+    const words = LONG_MODEL.split(" ");
+    expect(T.matchUnits(words.slice(0, Math.floor(words.length / 3)).join(" "), [unit])).toBe(false);
+    expect(T.matchUnits("هل هذا صحيح؟ " + words.slice(0, words.length - 2).join(" "), [unit])).toBe(true);
+    expect(T.matchUnits("هل هذا صحيح؟ " + LONG_MODEL, [unit])).toBe(true);
+  });
+
+  it("a solution under MIN_SOLUTION_TOKENS content tokens is never compared, even pasted whole", () => {
+    expect(T.MIN_SOLUTION_TOKENS).toBe(12);
+    const short = "router ospf 1 ثم network 10.0.0.0 0.0.0.255 area 0";
+    expect(T.contentTokens(short).length).toBeLessThan(T.MIN_SOLUTION_TOKENS);
+    expect(T.matchUnits(short, [T.prepareSolutionUnit(short)])).toBe(false);
+  });
+
+  it("a pasted model answer is still refused, with basis SIMILAR_SOLUTION", async () => {
+    const { result } = await decide({ assignments: [keyed({ modelAnswer: LONG_MODEL }, "سؤال لا يشبه الحل")] }, { question: "هل هذا صحيح؟ " + LONG_MODEL });
+    expect(result).toEqual({ ...S.RESULTS.SIMILAR, basis: ["SIMILAR_SOLUTION"] });
+  });
+
+  it("PROPERTY — for every solution of BOTH sets, a guess equal to its shortest content token is not refused (against every unit of its set)", () => {
+    let checked = 0;
+    for (const set of [DEV, HELDOUT]) {
+      const units = set.assignments.flatMap(a => S.unitsOfAssignment(a));
+      const prepared = units.map(S.prepareUnitOf);
+      for (const u of units.filter(x => x.side === "solution")) {
+        const tokens = T.contentTokens(u.text);
+        if (!tokens.length) continue;
+        const shortest = tokens.reduce((a, b) => (b.length < a.length ? b : a));
+        expect(T.matchUnits(shortest, prepared), shortest).toBe(false);
+        checked += 1;
+      }
+    }
+    expect(checked).toBe(28);
+  });
+});
+
+describe("H7-3b-2 RF1 M1 — what the student never sees is not compared; the bound is derived from the code limits", () => {
+  const LIMITS = cjs("../src/lib/shared-finalization/codingQuestion.js");
+  const hiddenTests = n => Array.from({ length: 10 }, (_, i) => ({ id: "h" + n + "_" + i, title: "اختبار", input: "1 ".repeat(6500), expectedOutput: "خرج" + n + "\n".repeat(6500), weight: 1 }));
+  const codingQ = n => ({ id: "q" + n, type: "coding", text: "اكتب برنامجًا يقرأ الأعداد ويطبع مجموعها رقم " + n, marks: 5, answer: { gradingMode: "hiddenTests", comparator: "exact", compileErrorPolicy: "manualReview", hiddenTests: hiddenTests(n) } });
+
+  it("the reviewer's case: two coding questions at the legal test-data size (≈ 520 000 characters of hidden tests) → compared, NOT TEXT_LIMIT", async () => {
+    const a = hw("hc", { examSnapshot: { questions: [codingQ(1), codingQ(2)] } });
+    const bytes = codingQ(1).answer.hiddenTests.reduce((s, t) => s + Buffer.byteLength(t.input) + Buffer.byteLength(t.expectedOutput), 0);
+    expect(bytes).toBeLessThanOrEqual(LIMITS.CODING_TEST_LIMITS.totalBytes);
+    expect(S.unitsOfAssignment(a).reduce((s, u) => s + u.text.length, 0)).toBeLessThan(1000);
+    expect((await decide({ assignments: [a] }, { question: "سؤال لا علاقة له بأي واجب" })).result).toEqual(NO_MATCH);
+    expect((await decide({ assignments: [a] }, { question: "اكتب برنامجًا يقرأ الأعداد ويطبع مجموعها رقم 1" })).result).toEqual(SIMILAR);
+  });
+
+  it("hidden tests, the comparator, grading modes and policies, patterns, ids and weights are never compared (NEVER_SHOWN_KEYS)", () => {
+    const q = { id: "QID-SECRET-1", text: "نص السؤال", answer: { modelAnswer: "الحل النموذجي", hiddenTests: [{ id: "T-SECRET", input: "IN-SECRET", expectedOutput: "OUT-SECRET", weight: 3 }], comparator: "CMP-SECRET", gradingMode: "GM-SECRET", compileErrorPolicy: "CEP-SECRET", scoringPolicy: "SP-SECRET", acceptedPatterns: ["PAT-SECRET"], regex: "RX-SECRET" } };
+    const { stem, solution } = S.textsOfQuestion(q);
+    expect(stem).toBe("نص السؤال");
+    expect(solution).toBe("الحل النموذجي");
+    for (const k of ["hiddenTests", "comparator", "gradingMode", "compileErrorPolicy", "scoringPolicy", "acceptedPatterns", "regex", "id", "weight"]) expect(S.NEVER_SHOWN_KEYS.has(k), k).toBe(true);
+  });
+
+  it("MAX_TEXT_CHARS is the derived bound: two coding questions' visible code at the legal maximum (2 × 3 languages × CODE_SOURCE_MAX_BYTES each) fit, with room for other text", () => {
+    const perQuestion = 2 * LIMITS.CODING_LANGUAGES.length * LIMITS.CODE_SOURCE_MAX_BYTES;
+    expect(perQuestion).toBe(393216);
+    expect(S.MAX_TEXT_CHARS).toBe(1000000);
+    expect(S.MAX_TEXT_CHARS - 2 * perQuestion).toBe(213568);
+  });
+
+  it("the bound is the TOTAL of all open assignments, not per unit: two assignments each under it, together over it → TEXT_LIMIT (reviewer's R8)", async () => {
+    const part = "نص طويل جدا للواجب ".repeat(Math.ceil(0.6 * S.MAX_TEXT_CHARS / 19));
+    expect(part.length).toBeLessThan(S.MAX_TEXT_CHARS);
+    const a1 = hw("h1", { examSnapshot: { questions: [{ id: "q1", text: part }] } }), a2 = hw("h2", { examSnapshot: { questions: [{ id: "q1", text: part }] } });
+    expect((await decide({ assignments: [a1] }, { question: "سؤال قصير عن شيء آخر تماما" })).result).toEqual(NO_MATCH);
+    expect((await decide({ assignments: [a1, a2] }, { question: "سؤال قصير عن شيء آخر تماما" })).result).toEqual(unknownBy("TEXT_LIMIT"));
+  });
+});
+
+describe("H7-3b-2 RF1 L1 — text deeper than MAX_DEPTH fails closed", () => {
+  const nested = (wraps, leaf) => { let node = leaf; for (let i = 0; i < wraps; i++) node = { sub: node }; return { id: "q1", ...node }; };
+  it("text at depth MAX_DEPTH is read; one level deeper → TEXT_DEPTH (never left out)", async () => {
+    expect(S.MAX_DEPTH).toBe(16);
+    const at = nested(S.MAX_DEPTH - 1, { text: QUESTION });
+    expect(S.textsOfQuestion(at).stem).toBe(QUESTION);
+    expect((await decide({ assignments: [hw("h1", { examSnapshot: { questions: [at] } })] })).result).toEqual(SIMILAR);
+    const deeper = nested(S.MAX_DEPTH, { text: QUESTION });
+    expect((await decide({ assignments: [hw("h1", { examSnapshot: { questions: [deeper] } })] })).result).toEqual(unknownBy("TEXT_DEPTH"));
+  });
+  it("the reviewer's case: thirty parts nested in parts → TEXT_DEPTH, not a partial read", async () => {
+    let part = { text: "الجزء الأخير" };
+    for (let i = 0; i < 30; i++) part = { text: "جزء " + i, parts: [part] };
+    expect((await decide({ assignments: [hw("h1", { examSnapshot: { questions: [{ id: "q1", ...part }] } })] }, { question: "سؤال لا علاقة له" })).result).toEqual(unknownBy("TEXT_DEPTH"));
+  });
+  it("a NUMBER one level below the bound is not text: only a string, list or object there fails", () => {
+    expect(() => S.textsOfQuestion(nested(S.MAX_DEPTH, { n: 5, flag: true, none: null }))).not.toThrow();
+    expect(() => S.textsOfQuestion(nested(S.MAX_DEPTH, { list: [] }))).toThrow("TEXT_DEPTH");
+  });
+});
+
+describe("H7-3b-2 RF1 L2 — the reviewer's surviving mutants", () => {
+  it("R10 — a home class WITHOUT a document still has its assignments compared (the exam lock's own rule)", async () => {
+    expect((await decide({ classes: [], assignments: [hw()] })).result).toEqual(SIMILAR);
+  });
+  it("R11 — the word joiner and the invisible operators (U+2060–206F) are removed, so a copy split by one still matches", async () => {
+    expect(T.normalizeText("القا\u2060ئمة الم\u2063ترابطة")).toBe("القايمه المترابطه");
+    const split = QUESTION.split(" ").map(w => w.slice(0, 2) + "\u2060" + w.slice(2)).join(" ");
+    expect((await decide({ assignments: [hw()] }, { question: split })).result).toEqual(SIMILAR);
+  });
+});
+
+describe("H7-3b-2 RF1 — the refusal basis (owner decision 2026-12-27: undated and practice assignments stay compared, counted)", () => {
+  const basisOf = async (assignments, question = QUESTION) => (await decide({ assignments }, { question })).result.basis;
+  it("a dated homework's question → SIMILAR_STEM only", async () => {
+    expect(await basisOf([hw()])).toEqual(["SIMILAR_STEM"]);
+  });
+  it("an undated one → SIMILAR_UNDATED and SIMILAR_ONLY_UNDATED_OR_PRACTICE; a practice one → SIMILAR_PRACTICE and SIMILAR_ONLY_UNDATED_OR_PRACTICE", async () => {
+    expect(await basisOf([hw("h1", { dueAt: "" })])).toEqual(["SIMILAR_STEM", "SIMILAR_UNDATED", "SIMILAR_ONLY_UNDATED_OR_PRACTICE"]);
+    expect(await basisOf([hw("h1", { assignmentType: "practice" })])).toEqual(["SIMILAR_STEM", "SIMILAR_PRACTICE", "SIMILAR_ONLY_UNDATED_OR_PRACTICE"]);
+  });
+  it("a dated homework AND an undated practice both matching → not ONLY: the refusal would stay without them", async () => {
+    expect(await basisOf([hw("h1"), hw("h2", { dueAt: "", assignmentType: "practice" })])).toEqual(["SIMILAR_STEM", "SIMILAR_UNDATED", "SIMILAR_PRACTICE"]);
+  });
+  it("an assignment that does NOT match does not enter the basis", async () => {
+    const other = hw("h2", { dueAt: "", examSnapshot: { questions: [{ id: "q1", text: "سؤال مختلف تماما عن البروتوكولات اللاسلكية والترددات" }] } });
+    expect(await basisOf([hw("h1"), other])).toEqual(["SIMILAR_STEM"]);
+  });
+  it("the counters' reason list is exactly the bases and SIMILARITY_ + every unknown reason", () => {
+    const { REASONS } = cjs("../src/lib/assistant/ask-usage.js");
+    expect([...REASONS].sort()).toEqual([...S.SIMILAR_BASIS, ...S.UNKNOWN_REASONS.map(r => "SIMILARITY_" + r)].sort());
   });
 });
