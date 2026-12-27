@@ -1002,7 +1002,7 @@ const m28: ContentModule = {
           blocks: [
             {
               id: "m28-l04-p02-cli", type: "code", origin: "book", language: "cli",
-              code: "Device(config)# vlan 10 / name SALES\nDevice(config)# interface range fa0/1-10\nDevice(config)# switchport mode access\nDevice(config)# switchport access vlan 10\nDevice(config)# switchport mode trunk\nDevice(config)# switchport trunk allowed vlan 10,20,30",
+              code: "Device(config)# vlan 10 / name SALES\nDevice(config)# interface range fa0/1-10\nDevice(config-if-range)# switchport mode access\nDevice(config-if-range)# switchport access vlan 10\nDevice(config-if)# switchport mode trunk\nDevice(config-if)# switchport trunk allowed vlan 10,20,30",
             },
             {
               id: "m28-l04-p02-cmds", type: "table", origin: "book",
@@ -1012,10 +1012,10 @@ const m28: ContentModule = {
               rows: [
                 ["Device(config)# vlan 10 / name SALES", "إنشاء VLAN وتسميتها"],
                 ["Device(config)# interface range fa0/1-10", "تحديد عدة منافذ"],
-                ["Device(config)# switchport mode access", "وضع Access لربط VLAN واحدة"],
-                ["Device(config)# switchport access vlan 10", "ربط المنفذ بـ VLAN 10"],
-                ["Device(config)# switchport mode trunk", "وضع Trunk لنقل عدة VLANs"],
-                ["Device(config)# switchport trunk allowed vlan 10,20,30", "تحديد VLANs المسموحة"],
+                ["Device(config-if-range)# switchport mode access", "وضع Access لربط VLAN واحدة"],
+                ["Device(config-if-range)# switchport access vlan 10", "ربط المنفذ بـ VLAN 10"],
+                ["Device(config-if)# switchport mode trunk", "وضع Trunk لنقل عدة VLANs"],
+                ["Device(config-if)# switchport trunk allowed vlan 10,20,30", "تحديد VLANs المسموحة"],
               ],
             },
             {
@@ -1145,7 +1145,7 @@ const m28: ContentModule = {
           blocks: [
             {
               id: "m28-l04-p04-cli", type: "code", origin: "book", language: "cli",
-              code: "Device(config)# interface gi0/0 / no shutdown\nDevice(config)# interface gi0/0.10\nDevice(config)# encapsulation dot1Q 10\nDevice(config)# ip address 192.168.10.1 255.255.255.0",
+              code: "Device(config)# interface gi0/0 / no shutdown\nDevice(config)# interface gi0/0.10\nDevice(config-subif)# encapsulation dot1Q 10\nDevice(config-subif)# ip address 192.168.10.1 255.255.255.0",
             },
             {
               id: "m28-l04-p04-cmds", type: "table", origin: "book",
@@ -1155,8 +1155,8 @@ const m28: ContentModule = {
               rows: [
                 ["Device(config)# interface gi0/0 / no shutdown", "تشغيل المنفذ الفيزيائي"],
                 ["Device(config)# interface gi0/0.10", "واجهة فرعية لـ VLAN 10"],
-                ["Device(config)# encapsulation dot1Q 10", "ترميز 802.1Q"],
-                ["Device(config)# ip address 192.168.10.1 255.255.255.0", "Gateway لأجهزة VLAN 10"],
+                ["Device(config-subif)# encapsulation dot1Q 10", "ترميز 802.1Q"],
+                ["Device(config-subif)# ip address 192.168.10.1 255.255.255.0", "Gateway لأجهزة VLAN 10"],
               ],
             },
             {
@@ -1610,7 +1610,7 @@ const m28: ContentModule = {
           blocks: [
             {
               id: "m28-l06-p02-cli", type: "code", origin: "book", language: "cli",
-              code: "Device(config)# switchport mode access\nDevice(config)# switchport port-security\nDevice(config)# switchport port-security maximum 2\nDevice(config)# switchport port-security mac-address sticky\nDevice(config)# switchport port-security violation shutdown",
+              code: "Device(config-if)# switchport mode access\nDevice(config-if)# switchport port-security\nDevice(config-if)# switchport port-security maximum 2\nDevice(config-if)# switchport port-security mac-address sticky\nDevice(config-if)# switchport port-security violation shutdown",
             },
             {
               id: "m28-l06-p02-cmds", type: "table", origin: "book",
@@ -1618,11 +1618,11 @@ const m28: ContentModule = {
               headers: ["الأمر", "ماذا يفعل"],
               columnDirs: ["ltr", "rtl"],
               rows: [
-                ["Device(config)# switchport mode access", "مطلوب لتفعيل الأمان"],
-                ["Device(config)# switchport port-security", "تفعيل الميزة"],
-                ["Device(config)# switchport port-security maximum 2", "عدد الأجهزة المسموح"],
-                ["Device(config)# switchport port-security mac-address sticky", "تعلّم MAC تلقائيًّا"],
-                ["Device(config)# switchport port-security violation shutdown", "الإجراء عند المخالفة"],
+                ["Device(config-if)# switchport mode access", "مطلوب لتفعيل الأمان"],
+                ["Device(config-if)# switchport port-security", "تفعيل الميزة"],
+                ["Device(config-if)# switchport port-security maximum 2", "عدد الأجهزة المسموح"],
+                ["Device(config-if)# switchport port-security mac-address sticky", "تعلّم MAC تلقائيًّا"],
+                ["Device(config-if)# switchport port-security violation shutdown", "الإجراء عند المخالفة"],
               ],
             },
             {
@@ -1641,7 +1641,7 @@ const m28: ContentModule = {
             },
             {
               id: "m28-l06-p02-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("الأوامر الخمسة تُكتب داخل المنفذ (وضع الواجهة) رغم أن الكتاب يختصر البادئة. المحاكي ينفّذ الإجراء الذي يطبعه الكتاب ("), L("violation shutdown"), T(")؛ أما "), L("Restrict"), T(" و "), L("Protect"), T(" فتفرّق بينهما في التدريب أدناه: كلاهما يُسقط الإطارات المخالفة، والفرق في التنبيه.")],
+              spans: [T("الأوامر الخمسة تُكتب داخل المنفذ (وضع الواجهة "), L("Device(config-if)#"), T("). المحاكي ينفّذ الإجراء الذي يطبعه الكتاب ("), L("violation shutdown"), T(")؛ أما "), L("Restrict"), T(" و "), L("Protect"), T(" فتفرّق بينهما في التدريب أدناه: كلاهما يُسقط الإطارات المخالفة، والفرق في التنبيه.")],
             },
             {
               id: "m28-l06-p02-sim", type: "simulation", origin: "teacher-enrichment",

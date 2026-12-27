@@ -20,6 +20,13 @@
 //                         submitted or not (owner decision D3, 2026-12-26): open from openAt (or from publication, without one) until
 //                         the hard close. An exam-type assignment WITHOUT a window end (no due date) never locks the class: it locks
 //                         only a student with a live attempt on it, through rule 1 (owner decision D2, 2026-12-26);
+//      N4 (owner decision, 2026-12-26): the class's window ends at the LAST personal extension among the class's students, not at the
+//                         class's own hard close. A student whose own window closed (submitted or not) stays locked while any classmate's
+//                         extension (dueAtOverride, plus the late window) on that exam is still open: those students may be mid-exam. The
+//                         extensions live on each student's submission document only, so for an exam-type assignment with a class due
+//                         date whose class window has closed for this student, every submission under platform/submissions/<id>/ is read
+//                         with the caller's listJson (server-side only; only dueAtOverride is used; nothing of it leaves this module). An
+//                         unreadable or malformed one locks (DOCUMENT_CORRUPT, WINDOW_INVALID). An exam without a class due date keeps D2;
 //   3. OPEN_PROJECT_EXAM_FORM  an open class of the student runs a project whose exam form («استمارة امتحان المشروع») the teacher has
 //                         opened for that class (owner decision D1, 2026-12-26). A student writes a draft or submits only while the class
 //                         form is "open" (project-tracker/exam-form-service.js writeStudentForm), so an open form covers every
@@ -62,6 +69,8 @@ const UNKNOWN_STATE_REASONS = Object.freeze([
   "STORAGE_TIMEOUT",            // the reads did not finish within the deadline
   "STORAGE_ERROR",              // a read failed (including an unparsable document), a reader is missing, or the evaluation threw
   "PARTIAL_READ",               // the class index reader or the submission reads did not answer for every class / assignment
+  "EXTENSION_SCAN_LIMIT",       // N4 would have to read the submissions of more than MAX_EXTENSION_CANDIDATES closed exams, counted
+                                //   across ALL the student's open classes together, over the whole school year (L1, RF1 L3)
   "CLASS_UNREADABLE",           // a class document that exists but is not a document
   "PROJECT_FORM_UNKNOWN",       // a project exam form of the class that exists but is not a document, or is neither open nor closed
   "DOCUMENT_CORRUPT",           // an assignment with an unsafe id, a submission that is not a document, a malformed active attempt
@@ -83,6 +92,17 @@ const MIN_TRUSTED_NOW_MS = Date.UTC(2025, 0, 1);
 const MAX_TRUSTED_NOW_MS = Date.UTC(2100, 0, 1);
 /** The deadline of all reads of one decision (ms); a slower storage locks with STORAGE_TIMEOUT. */
 const DEFAULT_TIMEOUT_MS = 5000;
+/**
+ * L1 (H7-3b, docs/enterprise-assistant-route-h73.md §13) — the most closed exams whose classmates' extensions one decision reads (N4).
+ * The count is over ALL the student's open classes together (home and shared), and it grows over the school year: every dated
+ * exam-type assignment whose window has closed is a candidate, quizzes included, in any of the student's classes (RF1 L3). A student
+ * in two classes with 9 closed exams each is above the bound.
+ * Each costs one listing and one download per stored submission. Measured with a simulated 30 ms per storage operation and a class of 35:
+ * 16 candidates take about 0.6 s with the platform's read concurrency, and at most about 2.2 s if the storage served only 8 operations at
+ * a time, inside the 5 s deadline with room for the other reads. Above the bound the decision locks (EXTENSION_SCAN_LIMIT) WITHOUT
+ * listing any submission: never a partial scan that could miss an open extension.
+ */
+const MAX_EXTENSION_CANDIDATES = 16;
 
 /** Known stored versions: assignment schemaVersion (absent, 1, 2) and attemptModelVersion (absent / 0 legacy, 1, 2 B2A, 3 Phase 7A). */
 const KNOWN_ASSIGNMENT_SCHEMA_VERSIONS = Object.freeze([1, 2]);
@@ -245,6 +265,38 @@ function assignmentVerdict(assignment, submission, nowMs) {
   return null;
 }
 
+/**
+ * N4 — whether this assignment's class window must be checked against the classmates' personal extensions: an EXAM-TYPE assignment
+ * with a CLASS due date (D2: an undated exam never locks the class), whose window has opened, and whose window has closed for this
+ * student (otherwise assignmentVerdict already locks). Called only for an assignment whose own verdict is null, so it is validated.
+ */
+function extensionCandidate(assignment, submission, nowMs) {
+  if (!isExamType(assignment)) return false;
+  const classWindow = getAssignmentAvailability(assignment, null, nowMs);
+  if (!classWindow.closeMs) return false;
+  if (classWindow.openMs && nowMs < classWindow.openMs - CLOCK_MARGIN_MS) return false;
+  const own = getAssignmentAvailability(assignment, submission || null, nowMs);
+  return !!own.closeMs && nowMs > own.closeMs + CLOCK_MARGIN_MS;
+}
+
+/**
+ * N4 — the verdict of the classmates' extensions on one candidate exam: OPEN_EXAM_WINDOW while the latest personal close (each
+ * student's dueAtOverride, extension-only, plus the late window) has not passed beyond the guard band; a lock reason for anything
+ * the module cannot read with certainty; null otherwise. `submissions` is every submission document stored for the assignment.
+ */
+function extensionVerdict(assignment, submissions, nowMs) {
+  if (!Array.isArray(submissions)) return "PARTIAL_READ";
+  let open = false;
+  for (const s of submissions) {
+    if (!isDoc(s)) return "DOCUMENT_CORRUPT";
+    if (badInstant(s.dueAtOverride)) return "WINDOW_INVALID";
+    if (absent(s.dueAtOverride)) continue;
+    const close = getAssignmentAvailability(assignment, s, nowMs).closeMs;
+    if (close && nowMs <= close + CLOCK_MARGIN_MS) open = true;
+  }
+  return open ? "OPEN_EXAM_WINDOW" : null;
+}
+
 /** The reason that the decision reports when several assignments lock: definite first, then the unknown states in their order. */
 function strongest(reasons) {
   for (const r of LOCK_REASONS) if (reasons.has(r)) return r;
@@ -256,7 +308,10 @@ function strongest(reasons) {
  *
  *   input  { container, student, nowMs }   student: the document requireActiveStudentSession loaded (never a body value);
  *                                          nowMs: the server's time (Date.now() when omitted)
- *   deps   { downloadJsonOrNull, listJson, mapConcurrent, getReadConcurrency }   the platform-storage READ functions (required)
+ *   deps   { downloadJsonOrNull, listJson, mapConcurrent, getReadConcurrency }   the platform-storage READ functions (required);
+ *                                                                               listJson also lists an exam's submissions (N4): a
+ *                                                                               caller may pass an ETag-verified reader with the same
+ *                                                                               (container, prefix) → documents contract
  *          { timeoutMs }                                                          optional deadline (default DEFAULT_TIMEOUT_MS)
  *          { loadPublishedAssignmentsForClasses }                                 test seam only
  *
@@ -284,7 +339,7 @@ async function decideAssistantExamLock(input, deps) {
       const formNames = formsToRead(openList);
       const forms = await mc(formNames, limit, name => dl(container, name));
       if (!Array.isArray(forms) || forms.length !== formNames.length) fail("PARTIAL_READ");
-      if (!open.length) return { open, selected: [], submissions: [], forms };
+      if (!open.length) return { open, selected: [], own: [], candidates: [], extensions: [], forms };
       // The repository's per-class published-assignment reader (index or legacy scan; every document re-validated), read-only.
       const idx = await load(container, open, { downloadJsonOrNull: dl, listJson: ls, mapConcurrent: mc, getReadConcurrency: rc, mutateJsonWithRetry: refuseWrite }, null);
       const byClass = idx && idx.byClass instanceof Map ? idx.byClass : null;
@@ -303,13 +358,22 @@ async function decideAssistantExamLock(input, deps) {
       }
       const submissions = await mc(selected, limit, a => dl(container, SUBMISSION_PREFIX + a.assignmentId + "/" + student.userId + ".json"));
       if (!Array.isArray(submissions) || submissions.length !== selected.length) fail("PARTIAL_READ");
-      return { open, selected, submissions, forms };
+      const own = selected.map((a, i) => assignmentVerdict(a, submissions[i], nowMs));
+      // N4 — the classmates' extensions, for each exam whose class window closed for this student. Skipped when an own window or a
+      // live attempt already locks: the extensions can then only add OPEN_EXAM_WINDOW or a lower-ranked reason, never change the answer.
+      const settled = own.includes("LIVE_ATTEMPT") || own.includes("OPEN_EXAM_WINDOW");
+      const candidates = settled ? [] : selected.filter((a, i) => own[i] === null && extensionCandidate(a, submissions[i], nowMs));
+      if (candidates.length > MAX_EXTENSION_CANDIDATES) fail("EXTENSION_SCAN_LIMIT");
+      const extensions = await mc(candidates, limit, a => ls(container, SUBMISSION_PREFIX + a.assignmentId + "/"));
+      if (!Array.isArray(extensions) || extensions.length !== candidates.length) fail("PARTIAL_READ");
+      return { open, selected, own, candidates, extensions, forms };
     })();
 
     const state = await withDeadline(reads, timeoutMs);
     if (state === TIMEOUT) return lockedFor("STORAGE_TIMEOUT");
     const reasons = new Set();
-    state.selected.forEach((a, i) => { const r = assignmentVerdict(a, state.submissions[i], nowMs); if (r) reasons.add(r); });
+    for (const r of state.own || []) if (r) reasons.add(r);
+    (state.candidates || []).forEach((a, i) => { const r = extensionVerdict(a, state.extensions[i], nowMs); if (r) reasons.add(r); });
     for (const form of state.forms) { const r = formVerdict(form); if (r) reasons.add(r); }
     const reason = strongest(reasons);
     return reason ? lockedFor(reason) : UNLOCKED;
@@ -319,7 +383,7 @@ async function decideAssistantExamLock(input, deps) {
 }
 
 module.exports = {
-  LOCK_CODE, LOCK_REASONS, DEFINITE_REASONS, UNKNOWN_STATE_REASONS, UNLOCKED_REASON, CLOCK_MARGIN_MS, DEFAULT_TIMEOUT_MS,
+  LOCK_CODE, LOCK_REASONS, DEFINITE_REASONS, UNKNOWN_STATE_REASONS, UNLOCKED_REASON, CLOCK_MARGIN_MS, DEFAULT_TIMEOUT_MS, MAX_EXTENSION_CANDIDATES,
   MIN_TRUSTED_NOW_MS, MAX_TRUSTED_NOW_MS, EXAM_TYPE_LABELS,
-  decideAssistantExamLock, assignmentVerdict, isExamType, formVerdict
+  decideAssistantExamLock, assignmentVerdict, isExamType, formVerdict, extensionCandidate, extensionVerdict
 };

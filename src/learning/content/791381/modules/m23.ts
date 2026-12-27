@@ -3,11 +3,11 @@
 // NEW stable id m23, reading `order` 21: after m22 («بروتوكول DHCP», order 20) and before m24 («حماية أجهزة Cisco»,
 // order 22). Book-derived blocks are origin:"book": the PDF 180 definition + facts + «تذكّر», the PDF 181 scenario
 // diagram roles + facts + «الفكرة», the PDF 182 / 183 / 184 «Cisco CLI» boxes (as `code` blocks with the book's
-// exact command lines and its generic `Device(config)#` prompt + the annotation tables) + «تذكّر» / «متى؟».
+// exact command lines, each under the prompt of the mode it runs in (CF1) + the annotation tables) + «تذكّر» / «متى؟».
 // INTERACTIVE CLI: PDF 182 guided example, PDF 183 command challenge, PDF 184 multi-step task (final state). The
-// book prints every port command under the generic prompt `Device(config)#`; the simulator (and the clarification
-// note) places them where a real switch accepts them — inside the selected interface — which is exactly the book's
-// own first line `interface f0/1`.
+// printed book wrote every port command under the generic prompt `Device(config)#`; since CF1 the boxes (like the
+// simulator and the clarification note) place them where a real switch accepts them — inside the selected interface,
+// `Device(config-if)#` — which is exactly the book's own first line `interface f0/1`.
 // Technical tokens (Port Security, MAC Address, Switch, PC0, PC1, Sticky, the commands, 00A0.1234.5678, f0/1,
 // Access, violation shutdown) are LTR spans; no arrow glyphs.
 // SOURCE LEVEL: the book gives the definition, one scenario and seven command lines — no violation protect /
@@ -198,7 +198,7 @@ const m23: ContentModule = {
           blocks: [
             {
               id: "m23-l02-p01-cli", type: "code", origin: "book", language: "cli",
-              code: `Device(config)# interface f0/1\nDevice(config)# switchport mode access\nDevice(config)# switchport port-security mac-address ${MAC}\nDevice(config)# switchport port-security violation shutdown`,
+              code: `Device(config)# interface f0/1\nDevice(config-if)# switchport mode access\nDevice(config-if)# switchport port-security mac-address ${MAC}\nDevice(config-if)# switchport port-security violation shutdown`,
             },
             {
               id: "m23-l02-p01-cmds", type: "table", origin: "book",
@@ -207,9 +207,9 @@ const m23: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Device(config)# interface f0/1", "نحدّد المنفذ"],
-                ["Device(config)# switchport mode access", "نجعله Access"],
-                [`Device(config)# switchport port-security mac-address ${MAC}`, "نسمح فقط للـ MAC المكتوب"],
-                ["Device(config)# switchport port-security violation shutdown", "يغلق المنفذ عند المخالفة"],
+                ["Device(config-if)# switchport mode access", "نجعله Access"],
+                [`Device(config-if)# switchport port-security mac-address ${MAC}`, "نسمح فقط للـ MAC المكتوب"],
+                ["Device(config-if)# switchport port-security violation shutdown", "يغلق المنفذ عند المخالفة"],
               ],
             },
             {
@@ -218,7 +218,7 @@ const m23: ContentModule = {
             },
             {
               id: "m23-l02-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("الكتاب يكتب كل السطور تحت المؤشّر العام "), L("Device(config)#"), T(" للاختصار؛ على الجهاز الحقيقي — وفي المحاكي — أوامر "), L("switchport"), T(" تُكتب بعد اختيار المنفذ، أي تحت "), L("Switch(config-if)#"), T("، وهذا ما يفعله السطر الأول "), L("interface f0/1"), T(".")],
+              spans: [T("أوامر "), L("switchport"), T(" تُكتب بعد اختيار المنفذ، أي تحت "), L("Device(config-if)#"), T(" على الجهاز الحقيقي وفي المحاكي، وهذا ما يفعله السطر الأول "), L("interface f0/1"), T(".")],
             },
             {
               id: "m23-l02-p01-sim", type: "simulation", origin: "teacher-enrichment",
@@ -278,7 +278,7 @@ const m23: ContentModule = {
           blocks: [
             {
               id: "m23-l02-p02-cli", type: "code", origin: "book", language: "cli",
-              code: "Device(config)# switchport port-security\nDevice(config)# switchport port-security mac-address sticky",
+              code: "Device(config-if)# switchport port-security\nDevice(config-if)# switchport port-security mac-address sticky",
             },
             {
               id: "m23-l02-p02-cmds", type: "table", origin: "book",
@@ -286,8 +286,8 @@ const m23: ContentModule = {
               headers: ["الأمر", "ماذا يفعل"],
               columnDirs: ["ltr", "rtl"],
               rows: [
-                ["Device(config)# switchport port-security", "يفعّل الحماية على المنفذ"],
-                ["Device(config)# switchport port-security mac-address sticky", "يتعلّم MAC تلقائيًا"],
+                ["Device(config-if)# switchport port-security", "يفعّل الحماية على المنفذ"],
+                ["Device(config-if)# switchport port-security mac-address sticky", "يتعلّم MAC تلقائيًا"],
               ],
             },
             {
@@ -345,7 +345,7 @@ const m23: ContentModule = {
           blocks: [
             {
               id: "m23-l02-p03-cli", type: "code", origin: "book", language: "cli",
-              code: "Device(config)# switchport port-security maximum 3\nDevice(config)# switchport port-security violation shutdown",
+              code: "Device(config-if)# switchport port-security maximum 3\nDevice(config-if)# switchport port-security violation shutdown",
             },
             {
               id: "m23-l02-p03-cmds", type: "table", origin: "book",
@@ -353,8 +353,8 @@ const m23: ContentModule = {
               headers: ["الأمر", "ماذا يفعل"],
               columnDirs: ["ltr", "rtl"],
               rows: [
-                ["Device(config)# switchport port-security maximum 3", "يسمح بثلاثة أجهزة فقط"],
-                ["Device(config)# switchport port-security violation shutdown", "يغلق المنفذ عند الزيادة"],
+                ["Device(config-if)# switchport port-security maximum 3", "يسمح بثلاثة أجهزة فقط"],
+                ["Device(config-if)# switchport port-security violation shutdown", "يغلق المنفذ عند الزيادة"],
               ],
             },
             {

@@ -3,6 +3,8 @@ import { IconCheck, IconClose } from "../../icons";
 import type { PracticeQuestion, StructuredQuestionKind } from "../content/types";
 import type { LearningResponse } from "../practice/evaluator";
 import type { StudyReveal } from "../study/types";
+import ChoiceText from "./ChoiceText";
+import { choiceTextDir } from "./choiceDirection";
 
 // 791381s Phase 3 — the answering surfaces of the STRUCTURED kinds (owner request: مخزن كلمات، وصل، ترتيب، تصنيف). Each one
 // keeps its own draft (the learner's work in progress) and hands a complete response to PracticeBlockView with «تحقّق»; the
@@ -123,7 +125,7 @@ function MatchingInput({ question, labelledBy, locked, partOf, revealed, onSubmi
           const v = partOf(l.id);
           return (
             <li key={l.id} className={"learning-practice-row" + partClass(v)}>
-              <label className="learning-practice-rowlabel" htmlFor={labelledBy + "-m-" + l.id}>{l.text}</label>
+              <label className="learning-practice-rowlabel" htmlFor={labelledBy + "-m-" + l.id}><ChoiceText text={l.text} /></label>
               <select
                 id={labelledBy + "-m-" + l.id}
                 className="learning-practice-select"
@@ -132,10 +134,10 @@ function MatchingInput({ question, labelledBy, locked, partOf, revealed, onSubmi
                 onChange={e => { setChoice(c => ({ ...c, [l.id]: e.target.value })); if (judged) onEdit(); }}
               >
                 <option value="" disabled>اختر…</option>
-                {question.right.map(r => <option key={r.id} value={r.id}>{r.text}</option>)}
+                {question.right.map(r => <option key={r.id} value={r.id} dir={choiceTextDir(r.text)}>{r.text}</option>)}
               </select>
               <PartMark verdict={v} />
-              {v === "wrong" && right?.[l.id] && <span className="learning-practice-fix">الصحيح: {textOf(right[l.id])}</span>}
+              {v === "wrong" && right?.[l.id] && <span className="learning-practice-fix">الصحيح: <ChoiceText text={textOf(right[l.id])} /></span>}
             </li>
           );
         })}
@@ -166,7 +168,7 @@ function OrderingInput({ question, locked, partOf, revealed, onSubmit, onEdit }:
           return (
             <li key={id} className={"learning-practice-row" + partClass(v)}>
               <span className="learning-practice-pos" aria-hidden="true">{i + 1}</span>
-              <span className="learning-practice-rowlabel">{textOf(id)}</span>
+              <span className="learning-practice-rowlabel"><ChoiceText text={textOf(id)} /></span>
               <PartMark verdict={v} />
               {!locked && (
                 <span className="learning-practice-move">
@@ -181,7 +183,7 @@ function OrderingInput({ question, locked, partOf, revealed, onSubmit, onEdit }:
       {right && right.some((id, i) => order[i] !== id) && (
         <div className="learning-practice-fixlist">
           <p className="learning-practice-fix">الترتيب الصحيح:</p>
-          <ol>{right.map(id => <li key={id}>{textOf(id)}</li>)}</ol>
+          <ol>{right.map(id => <li key={id}><ChoiceText text={textOf(id)} /></li>)}</ol>
         </div>
       )}
       <CheckButton locked={locked} disabled={false} onClick={() => onSubmit({ kind: "ordering", order: [...order] })} />
@@ -202,7 +204,7 @@ function ClassifyInput({ question, labelledBy, locked, partOf, revealed, onSubmi
           const v = partOf(it.id);
           return (
             <li key={it.id} className={"learning-practice-row" + partClass(v)}>
-              <span className="learning-practice-rowlabel" id={labelledBy + "-c-" + it.id}>{it.text}</span>
+              <span className="learning-practice-rowlabel" id={labelledBy + "-c-" + it.id}><ChoiceText text={it.text} /></span>
               <span className="learning-practice-groups" role="radiogroup" aria-labelledby={labelledBy + "-c-" + it.id}>
                 {question.groups.map(g => (
                   <button

@@ -122,7 +122,7 @@ describe("Batch 7 — validation, identities, mapping PDF 140–157, covers PDF 
     expect(json).not.toMatch(/\bDMZ\b|Wi-?Fi|wireless|لاسلكي|\bSSID\b|\bWEP\b|\bWPA\d?\b|Access Point|نقطة الوصول|IPv6|\bDHCP\b|dhcp|default-router|dns-server|\bpool\b|المنطقة العازلة|منافذ مهمة|\bACL\b|access-list/i);
     for (const b of allBlocks) if (b.type === "code") {
       expect(b.language, b.id).toBe("cli");
-      for (const line of b.code.split("\n")) expect(line, b.id).toMatch(/^(Switch|Router)(\(config\)#|\(config-subif\)#) \S/);
+      for (const line of b.code.split("\n")) expect(line, b.id).toMatch(/^(Switch|Router)(\(config\)#|\(config-subif\)#|\(config-if\)#|\(config-if-range\)#) \S/);
       expect(b.code, b.id).not.toMatch(/%|\bshow\b|Building configuration|\[OK\]|Enter configuration|copy running|no shutdown|\bexit\b|\bend\b/);
     }
     expect(json).not.toMatch(/\bshow (vlan|vtp|running|interfaces)\b|\bhostname\b|write memory|copy run|spanning-tree|ip routing|ip default-gateway|\bsecret\b|\bline (vty|console)|vtp version|vtp pruning|transparent|revision/i);
@@ -180,7 +180,7 @@ describe("Batch 7 — key source facts as printed (CLI boxes, tables, definition
     expect(spans(M04 + "-l01-p03", "m04-l01-p03-def")).toBe("Trunk هو رابط ينقل عدة VLAN عبر نفس الكابل.");
     expect(items(M04 + "-l01-p03", "m04-l01-p03-facts")!.map(i => i[1])).toEqual(["يُستخدم غالبًا بين سويتش وسويتش أو سويتش وراوتر.", "الحزم تحمل Tag حتى نعرف لأي VLAN تنتمي.", "بدون Trunk نحتاج كابلًا منفصلًا لكل VLAN."]);
     expect(spans(M04 + "-l01-p03", "m04-l01-p03-remember")).toBe("Access لجهاز واحد، و Trunk لنقل عدة VLAN عبر كابل واحد.");
-    expect(code(M04 + "-l01-p01", "m04-l01-p01-cli")).toBe("Switch(config)# interface range f0/23-24\nSwitch(config)# switchport mode trunk");
+    expect(code(M04 + "-l01-p01", "m04-l01-p01-cli")).toBe("Switch(config)# interface range f0/23-24\nSwitch(config-if-range)# switchport mode trunk");
     expect(table(M04 + "-l01-p01", "m04-l01-p01-cmds")[2].map(r => r[1])).toEqual(["يحدّد عدة منافذ معًا", "يحوّلها إلى Trunk"]);
     expect(spans(M04 + "-l01-p01", "m04-l01-p01-remember")).toBe("نكتب الأمر على كل سويتش في منافذ الربط بين السويتشات.");
     expect(items(M04 + "-l01-p04", "m04-l01-p04-facts")!.map(i => i[1])).toEqual(["المهم أن يكون المنفذ المقابل Trunk أيضًا.", "بهذا تمرّ VLAN بين السويتشات بسلاسة.", "Trunk يجب أن يكون متّفقًا من الجهتين."]);
@@ -195,7 +195,7 @@ describe("Batch 7 — key source facts as printed (CLI boxes, tables, definition
     expect(spans(M04 + "-l02-p02", "m04-l02-p02-def")).toBe("Dot1Q هو معيار يضع Tag للحزمة.");
     expect(items(M04 + "-l02-p02", "m04-l02-p02-facts")!.map(i => i[1])).toEqual(["الـ Tag يحمل رقم VLAN.", "يسمح بتمييز عدة VLAN على نفس رابط Trunk.", "يُستخدم في Trunk وبين السويتش والراوتر."]);
     expect(spans(M04 + "-l02-p02", "m04-l02-p02-idea")).toBe("Dot1Q يخبر الجهاز: هذه الحزمة تابعة لأي VLAN؟");
-    expect(code(M04 + "-l02-p03", "m04-l02-p03-cli")).toBe("Switch(config)# interface g0/1\nSwitch(config)# switchport mode trunk\nSwitch(config)# switchport trunk allowed vlan 10,20,30");
+    expect(code(M04 + "-l02-p03", "m04-l02-p03-cli")).toBe("Switch(config)# interface g0/1\nSwitch(config-if)# switchport mode trunk\nSwitch(config-if)# switchport trunk allowed vlan 10,20,30");
     expect(table(M04 + "-l02-p03", "m04-l02-p03-cmds")[2].map(r => r[1])).toEqual(["نحدّد منفذ GigabitEthernet0/1", "نجعله Trunk", "نسمح بمرور VLAN 10 و 20 و 30"]);
     expect(spans(M04 + "-l02-p03", "m04-l02-p03-note")).toBe("بعض أجهزة Cisco الحديثة تستخدم Dot1Q تلقائيًا دون أمر إضافي.");
     expect(code(M04 + "-l02-p04", "m04-l02-p04-cli")).toBe("Router(config)# interface g0/0.10\nRouter(config-subif)# encapsulation dot1Q 10\nRouter(config-subif)# ip address 192.168.10.254 255.255.255.0\nRouter(config-subif)# interface g0/0.20");
