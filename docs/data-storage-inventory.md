@@ -209,3 +209,7 @@ harmless, repairable state:
   submissions stay (`docs/enterprise-classes-students-hardening.md`, known limitations).
 - **Backups** depend on Azure settings the owner turns on (`docs/operations-backup-restore.md`); the repository cannot tell
   whether they are on.
+- **Protection inventory (DR1).** Every prefix the API writes, classified for restore (source of truth, regenerable or
+  operational; criticality; writer; write mode), is data in `scripts/lib/restore-verify/inventory.mjs`, kept complete by
+  `scripts/storage-inventory.dr1.test.mjs`; the restore verifier compares a restored copy with the original against it
+  (`docs/enterprise-dr1-restore-verifier.md`).

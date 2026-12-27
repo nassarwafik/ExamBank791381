@@ -97,6 +97,10 @@ Use a throw-away container so no real data is touched:
 
 Record the date and result of each drill (the owner's operations notes). A failed step means a setting is off.
 
+A fuller drill — the production settings read **read-only**, an isolated temporary account with **synthetic** data, four
+loss-and-restore scenarios, and every restore proven document by document with `scripts/restore-verify.mjs` — is written in
+`docs/operations-restore-drill.md` (phase DR2, not yet executed; design record `docs/enterprise-dr1-restore-verifier.md`).
+
 ## 4. What this does not cover
 
 - **Region loss or account deletion.** Soft delete does not survive deleting the Storage account. Protection against
