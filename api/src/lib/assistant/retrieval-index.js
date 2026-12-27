@@ -28,6 +28,15 @@ const isId = v => typeof v === "string" && ID.test(v);
 /** Passage bounds (characters of the returned text). A block longer than MAX is cut at a sentence, else a word, boundary. */
 const TARGET_PASSAGE_CHARS = 800;
 const MAX_PASSAGE_CHARS = 1000;
+/**
+ * CF1 — notes stay with what they explain: a RUN of consecutive text or callout blocks (NOTE_BLOCKS) that directly follows a code,
+ * table, diagram or visual block (EXPLAINED_BLOCKS) in the same passage stays in that passage even past TARGET, as long as the passage
+ * stays within MAX. Hard cap: a note that would pass MAX starts a new passage and ends the run. Without it, a few characters added to
+ * a code box or a table move a boundary and a note loses the words it explains. Structural (block types only), the same for every
+ * page; chosen on the development questions only (docs/enterprise-assistant-retrieval-ai1.md §10).
+ */
+const EXPLAINED_BLOCKS = new Set(["code", "table", "diagram", "visual"]);
+const NOTE_BLOCKS = new Set(["text", "callout"]);
 /** Results: k defaults to 3 and is clamped to 1..MAX_K. */
 const DEFAULT_K = 3;
 const MAX_K = 10;
@@ -100,6 +109,9 @@ const GIVEN_TYPES = new Set(["code", "table", "diagram", "interactive-diagram", 
  *  of EXAM_PAGE_LABELS; every other solved example is a solved question (whole words: «مثالان» is not «مثال»). */
 const WORKED_EXAMPLE_LABELS = ["مثال"];
 const EXAM_PAGE_LABELS = ["بجروت"];
+/** Blocks that draw a machine or a figure: one whose title begins with the title of an exercise solved in a window earlier on the page
+ *  draws that exercise's solution (solvedDrawing), wherever it stands after the window. */
+const DRAWING_BLOCKS = new Set(["simulation", "visual", "diagram", "interactive-diagram"]);
 /** Blocks that are an exercise the learner answers: a reveal window right after one is its answer. */
 const EXERCISE_BLOCKS = new Set(["practice", "practice-table", "exam-item"]);
 /** The indexed text of a solved question: its statement only. */
@@ -191,12 +203,16 @@ function splitLong(text, max) {
  * code, table or figure right after the statement stays. Not before «الحل» itself nor a solution WINDOW: on a solved tracing page
  * «الحل» follows the question's given code, and a window holds its whole solution. `examPage`: the page is an exam page
  * (EXAM_PAGE_LABELS), whose every solved example is a solved question. Reasons: solutionWindow, solutionLabel, inSolutionSection,
- * answerBeforeLabel, answerReveal; inlineSolution and solvedQuestion mark a block that keeps its question part (pagePassages).
+ * answerBeforeLabel, answerReveal, solvedDrawing (a drawing titled with the title of an exercise solved in a window earlier on the
+ * page: the window's solution drawn, wherever it stands after it); inlineSolution and solvedQuestion mark a block that keeps its
+ * question part (pagePassages).
  */
 function solutionBlocks(blocks, examPage = false) {
   const out = new Map();
   const isSolvedQuestion = b => b.type === "example" && b.mode === "solved" && (examPage || !isSolutionLabel(b.title, WORKED_EXAMPLE_LABELS));
   let inSolution = false, statementAt = -1;
+  // The titles (labelWords) of the exercises solved in a window so far on this page.
+  const solvedInWindow = [];
   // The answer between an exercise statement and the trace / checklist that follows it: from the first block that is not given
   // material (the explanation of the answer), or from the last code block (the answer code), whichever comes first. Code, a table
   // or a figure shown right after the statement and before either is the question's given material and stays.
@@ -212,12 +228,15 @@ function solutionBlocks(blocks, examPage = false) {
     if (opensSolution(b) || cut === 0) {
       const window = b.type === "guided" && SOLUTION_WINDOWS.has(b.guidedType);
       out.set(i, window ? "solutionWindow" : "solutionLabel");
+      if (window && statementAt >= 0 && labelWords(blocks[statementAt].title)) solvedInWindow.push(labelWords(blocks[statementAt].title));
       // A window holds its whole solution (what precedes it on an assignment page is the statement); a trace or a checklist
       // follows its answer.
       if (!window && statementAt >= 0 && isSolutionLabel(b.type === "heading" ? b.text : b.title, ANSWER_FOLLOWS_LABELS)) markAnswer(statementAt + 1, i);
       inSolution = !isSolutionLabel(b.title, SELF_CONTAINED_LABELS); statementAt = -1;
       return;
     }
+    // The machine or figure of an exercise solved in a window, drawn after the window (owner decision 2026-12-26: it never comes before it).
+    if (DRAWING_BLOCKS.has(b.type) && solvedInWindow.length && isSolutionLabel(b.title, solvedInWindow)) { out.set(i, "solvedDrawing"); return; }
     if (b.type === "heading") { inSolution = false; statementAt = -1; return; }
     // A reveal window right after an exercise is that exercise's answer.
     if (isAnswerReveal(blocks, i)) { out.set(i, "answerReveal"); return; }
@@ -240,18 +259,19 @@ function pageSolutionBlocks(page) {
 }
 
 /**
- * The passages of one page: its blocks in reading order, grouped into passages of about TARGET characters (never more than MAX). A
+ * The passages of one page: its blocks in reading order, grouped into passages of about TARGET characters (never more than MAX; a run
+ * of notes right after a code, table, diagram or visual block stays in its passage, EXPLAINED_BLOCKS). A
  * passage's id is "<courseId>/<pageId>/<first block id>" (a cut block's later pieces add "~2", "~3"…), stable while the book is.
  * Solution blocks (solutionBlocks, or the whole page when its title labels it a solution page) are never indexed; `tally`, when
  * given, counts them by reason.
  */
 function pagePassages(page, tally) {
   const out = [];
-  let buf = [], first = null;
+  let buf = [], first = null, explained = false;
   // A passage carries its text and, apart, the text of its statement blocks (STATEMENT_BOOST); `statement` is never returned to a caller.
   const flush = () => {
     if (buf.length) out.push({ blockId: first, text: buf.map(([t]) => t).join("\n"), statement: buf.filter(([, st]) => st).map(([t]) => t).join("\n") });
-    buf = []; first = null;
+    buf = []; first = null; explained = false;
   };
   const blocks = Array.isArray(page.blocks) ? page.blocks : [];
   const solution = pageSolutionBlocks(page);
@@ -269,9 +289,12 @@ function pagePassages(page, tally) {
       continue;
     }
     const size = buf.reduce((n, [t]) => n + t.length + 1, 0);
-    if (buf.length && size + text.length > TARGET_PASSAGE_CHARS) flush();
+    // `explained`: the passage ends with explained material or with a run of notes right after it.
+    const note = explained && NOTE_BLOCKS.has(b.type) && size + text.length <= MAX_PASSAGE_CHARS;
+    if (buf.length && size + text.length > TARGET_PASSAGE_CHARS && !note) flush();
     if (!buf.length) first = b.id;
     buf.push([text, statement]);
+    explained = EXPLAINED_BLOCKS.has(b.type) || (explained && NOTE_BLOCKS.has(b.type));
   }
   flush();
   return out;
@@ -457,7 +480,7 @@ function indexStats(index) {
 }
 
 module.exports = {
-  INDEX_FORMAT, DATA_DIR, TARGET_PASSAGE_CHARS, SOLUTION_LABELS, SOLUTION_PAGE_LABELS, ANSWER_FOLLOWS_LABELS, SELF_CONTAINED_LABELS, WORKED_EXAMPLE_LABELS, EXAM_PAGE_LABELS, EXERCISE_BLOCKS, STATEMENT_BOOST, isSolutionLabel, solutionCut, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS, MAX_QUERY_TERMS,
+  INDEX_FORMAT, DATA_DIR, TARGET_PASSAGE_CHARS, EXPLAINED_BLOCKS, NOTE_BLOCKS, SOLUTION_LABELS, SOLUTION_PAGE_LABELS, ANSWER_FOLLOWS_LABELS, SELF_CONTAINED_LABELS, WORKED_EXAMPLE_LABELS, EXAM_PAGE_LABELS, EXERCISE_BLOCKS, STATEMENT_BOOST, isSolutionLabel, solutionCut, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS, MAX_QUERY_TERMS,
   blockText, pagePassages, solutionBlocks, pageSolutionBlocks, readModules, readCourseModules, courseIds, buildIndex, courseIndex, cachedCourseCount, searchPassages, scopeKeys,
   indexStats,
 };

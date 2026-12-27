@@ -792,7 +792,7 @@ const m03: ContentModule = {
           blocks: [
             {
               id: "m03-l03-p02-cli", type: "code", origin: "book", language: "cli",
-              code: "Switch(config)# interface range f0/1-10\nSwitch(config)# switchport mode access\nSwitch(config)# switchport access vlan 10",
+              code: "Switch(config)# interface range f0/1-10\nSwitch(config-if-range)# switchport mode access\nSwitch(config-if-range)# switchport access vlan 10",
             },
             {
               id: "m03-l03-p02-cmds", type: "table", origin: "book",
@@ -801,8 +801,8 @@ const m03: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Switch(config)# interface range f0/1-10", "يحدّد مجموعة منافذ"],
-                ["Switch(config)# switchport mode access", "المنفذ لجهاز عادي"],
-                ["Switch(config)# switchport access vlan 10", "يربط المنافذ بـ VLAN 10"],
+                ["Switch(config-if-range)# switchport mode access", "المنفذ لجهاز عادي"],
+                ["Switch(config-if-range)# switchport access vlan 10", "يربط المنافذ بـ VLAN 10"],
               ],
             },
             {
@@ -811,7 +811,7 @@ const m03: ContentModule = {
             },
             {
               id: "m03-l03-p02-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("هذه هي الخطوات الثلاث من صفحة برمجة المنافذ، لكن بالأوامر: "), L("interface range f0/1-10"), T(" يحدّد المنافذ من "), L("F0/1"), T(" إلى "), L("F0/10"), T(" (الخطوة الأولى)، "), L("switchport mode access"), T(" يجعلها منافذ "), L("Access"), T(" (الخطوة الثانية)، "), L("switchport access vlan 10"), T(" يربطها بـ "), L("VLAN 10"), T(" (الخطوة الثالثة). الكتاب يكتب الموجّه مختصرًا "), L("Switch(config)#"), T(" أمام الأوامر الثلاثة؛ في الجهاز الحقيقي يتغيّر الموجّه بعد أمر "), L("interface"), T(" ليدلّ على أنك داخل إعداد المنفذ، كما تغيّر إلى "), L("(config-vlan)#"), T(" في الصفحة السابقة.")],
+              spans: [T("هذه هي الخطوات الثلاث من صفحة برمجة المنافذ، لكن بالأوامر: "), L("interface range f0/1-10"), T(" يحدّد المنافذ من "), L("F0/1"), T(" إلى "), L("F0/10"), T(" (الخطوة الأولى)، "), L("switchport mode access"), T(" يجعلها منافذ "), L("Access"), T(" (الخطوة الثانية)، "), L("switchport access vlan 10"), T(" يربطها بـ "), L("VLAN 10"), T(" (الخطوة الثالثة). بعد أمر "), L("interface range"), T(" يتغيّر الموجّه إلى "), L("Switch(config-if-range)#"), T(" ليدلّ على أنك داخل إعداد مجموعة المنافذ، كما تغيّر إلى "), L("(config-vlan)#"), T(" في الصفحة السابقة.")],
             },
             {
               id: "m03-l03-p02-match", type: "practice-table", origin: "teacher-enrichment",
@@ -935,7 +935,7 @@ const m03: ContentModule = {
           blocks: [
             {
               id: "m03-l03-p04-cli", type: "code", origin: "book", language: "cli",
-              code: "Switch(config)# interface vlan 10\nSwitch(config)# ip address 192.168.10.254 255.255.255.0\nSwitch(config)# no shutdown",
+              code: "Switch(config)# interface vlan 10\nSwitch(config-if)# ip address 192.168.10.254 255.255.255.0\nSwitch(config-if)# no shutdown",
             },
             {
               id: "m03-l03-p04-cmds", type: "table", origin: "book",
@@ -944,8 +944,8 @@ const m03: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Switch(config)# interface vlan 10", "واجهة افتراضية داخل السويتش"],
-                ["Switch(config)# ip address 192.168.10.254 255.255.255.0", "عنوان IP لإدارة VLAN"],
-                ["Switch(config)# no shutdown", "يشغّل الواجهة"],
+                ["Switch(config-if)# ip address 192.168.10.254 255.255.255.0", "عنوان IP لإدارة VLAN"],
+                ["Switch(config-if)# no shutdown", "يشغّل الواجهة"],
               ],
             },
             {
@@ -964,7 +964,7 @@ const m03: ContentModule = {
                 feedback: {
                   hints: ["افحص السطر الثالث في جدول الأوامر.", "«يشغّل الواجهة»."],
                   correctFeedback: "أحسنت — no shutdown يشغّل الواجهة.",
-                  incorrectFeedback: "افحص جدول الأوامر: «Switch(config)# no shutdown — يشغّل الواجهة».",
+                  incorrectFeedback: "افحص جدول الأوامر: «Switch(config-if)# no shutdown — يشغّل الواجهة».",
                   explanation: "interface vlan 10 يدخل إلى الواجهة، و ip address يعطيها عنوانًا.",
                 },
               },
@@ -1152,7 +1152,7 @@ const m03: ContentModule = {
           blocks: [
             {
               id: "m03-l04-p02-cli", type: "code", origin: "book", language: "cli",
-              code: "Switch(config)# interface f0/24\nSwitch(config)# switchport mode trunk\nSwitch(config)# switchport trunk native vlan 99",
+              code: "Switch(config)# interface f0/24\nSwitch(config-if)# switchport mode trunk\nSwitch(config-if)# switchport trunk native vlan 99",
             },
             {
               id: "m03-l04-p02-cmds", type: "table", origin: "book",
@@ -1161,8 +1161,8 @@ const m03: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Switch(config)# interface f0/24", "نحدّد منفذ Trunk"],
-                ["Switch(config)# switchport mode trunk", "نجعله Trunk"],
-                ["Switch(config)# switchport trunk native vlan 99", "نجعل VLAN 99 هي Native"],
+                ["Switch(config-if)# switchport mode trunk", "نجعله Trunk"],
+                ["Switch(config-if)# switchport trunk native vlan 99", "نجعل VLAN 99 هي Native"],
               ],
             },
             {
@@ -1181,7 +1181,7 @@ const m03: ContentModule = {
                 feedback: {
                   hints: ["افحص السطر الثاني في جدول الأوامر.", "«نجعله Trunk»."],
                   correctFeedback: "أحسنت — switchport mode trunk.",
-                  incorrectFeedback: "افحص جدول الأوامر: «Switch(config)# switchport mode trunk — نجعله Trunk».",
+                  incorrectFeedback: "افحص جدول الأوامر: «Switch(config-if)# switchport mode trunk — نجعله Trunk».",
                   explanation: "interface f0/24 يحدّد المنفذ أولًا، ثم mode trunk يحدّد نوعه.",
                 },
               },
@@ -1221,7 +1221,7 @@ const m03: ContentModule = {
           blocks: [
             {
               id: "m03-l04-p03-cli", type: "code", origin: "book", language: "cli",
-              code: "Switch(config)# interface f0/24\nSwitch(config)# switchport mode trunk\nSwitch(config)# switchport trunk allowed vlan 10,20",
+              code: "Switch(config)# interface f0/24\nSwitch(config-if)# switchport mode trunk\nSwitch(config-if)# switchport trunk allowed vlan 10,20",
             },
             {
               id: "m03-l04-p03-cmds", type: "table", origin: "book",
@@ -1230,8 +1230,8 @@ const m03: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Switch(config)# interface f0/24", "منفذ الوصلة"],
-                ["Switch(config)# switchport mode trunk", "Trunk يسمح بمرور عدة VLAN"],
-                ["Switch(config)# switchport trunk allowed vlan 10,20", "يسمح فقط لـ VLAN 10 و 20"],
+                ["Switch(config-if)# switchport mode trunk", "Trunk يسمح بمرور عدة VLAN"],
+                ["Switch(config-if)# switchport trunk allowed vlan 10,20", "يسمح فقط لـ VLAN 10 و 20"],
               ],
             },
             {
@@ -1290,7 +1290,7 @@ const m03: ContentModule = {
           blocks: [
             {
               id: "m03-l04-p04-cli", type: "code", origin: "book", language: "cli",
-              code: "Switch(config)# interface f0/1\nSwitch(config)# switchport mode access\nSwitch(config)# switchport access vlan 10",
+              code: "Switch(config)# interface f0/1\nSwitch(config-if)# switchport mode access\nSwitch(config-if)# switchport access vlan 10",
             },
             {
               id: "m03-l04-p04-cmds", type: "table", origin: "book",
@@ -1299,8 +1299,8 @@ const m03: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Switch(config)# interface f0/1", "منفذ لجهاز نهائي مثل حاسوب"],
-                ["Switch(config)# switchport mode access", "المنفذ ينتمي إلى VLAN واحدة"],
-                ["Switch(config)# switchport access vlan 10", "الجهاز يرسل ويستقبل بدون Tag"],
+                ["Switch(config-if)# switchport mode access", "المنفذ ينتمي إلى VLAN واحدة"],
+                ["Switch(config-if)# switchport access vlan 10", "الجهاز يرسل ويستقبل بدون Tag"],
               ],
             },
             {
