@@ -7,10 +7,16 @@ import { courseIndex } from "../src/lib/assistant/retrieval-index.js";
 // the index's rules.
 const passagesOf = (courseId, pageId) => courseIndex(courseId).passages.filter(p => p.pageId === pageId).map(p => p.text).join("\n");
 const PIN = [
-  ["899271", "899271-m09-l01-p01", ["على الأوتومات أن يخمّن أين المنتصف", "يكفي أوتومات حتمي"],
-    ["برهن أن اللغة L = {wcR(w) | w فوق {a,b}} خالية من السياق.", "لا يوجد أوتومات مكدّس حتمي يقبل لغة «المرآة غير المعلّمة»"]],
-  ["899271", "899271-m03-l05-p01", ["q4 حالة مصيدة: تتذكّر أن الكلمة لم تبدأ كما يجب.", "q2 تتذكّر أن الكلمة بدأت كما يجب بـ ab، لكنها لا تنتهي بـ a."],
-    ["ابنِ أوتومات منتهيًا حتميًا يقبل لغة كل الكلمات فوق {a,b,c} التي تبدأ بـ ab وتنتهي بـ a.", "صمّم الآلة: المهمة الإضافية 1"]],
+  // RF1 (LOW-1): the book's «خلاصة» states the result the exercise asks to prove: it follows the window and is out with it.
+  ["899271", "899271-m09-l01-p01", ["على الأوتومات أن يخمّن أين المنتصف", "يكفي أوتومات حتمي", "لا يوجد أوتومات مكدّس حتمي يقبل لغة «المرآة غير المعلّمة»"],
+    ["برهن أن اللغة L = {wcR(w) | w فوق {a,b}} خالية من السياق.", "ثم برهن أن اللغة L = {wR(w) | w فوق {a,b}} خالية من السياق."]],
+  // RF1 (LOW-2): the solution machine of «المهمة 8», drawn at the end of the page, is out of the index as on the baseline.
+  ["899271", "899271-m03-l05-p01", ["q4 حالة مصيدة: تتذكّر أن الكلمة لم تبدأ كما يجب.", "q2 تتذكّر أن الكلمة بدأت كما يجب بـ ab، لكنها لا تنتهي بـ a.",
+    "المهمة 8: تبدأ بـ ab وتنتهي بـ a", "DFA بحالات q0، q1، q2، q3، q4"],
+    ["ابنِ أوتومات منتهيًا حتميًا يقبل لغة كل الكلمات فوق {a,b,c} التي تبدأ بـ ab وتنتهي بـ a.", "صمّم الآلة: المهمة الإضافية 1", "صمّم الآلة: المهمة الإضافية 2"]],
+  // RF1 (LOW-1): the bounded aⁿbⁿ machine and the sentence before it hint at L2 and L3: they follow the window and are out with it.
+  ["899271", "899271-m06-l02-p01", ["L2 منتظمة لأنها منتهية", "الأوتومات الحتمي لا يتذكّر إلا بحالاته", "aⁿbⁿ حتى n = 3 فقط: حالة لكل عدد"],
+    ["أمامك 4 لغات. لكل لغة حدّد هل هي منتظمة أم غير منتظمة، وعلّل", "لغة غير منتظمة هي لغة لا يمكن وصفها بأوتومات منتهٍ حتمي كامل."]],
   ["899271", "899271-m03-l06-p03", ["الخروج عن المجال", "بجروت 2018: الحل"], ["انتبه: لا يجوز إضافة حالات.", "أمثلة للغات إضافية"]],
   ["899271", "899271-m10-l02-p03", ["ونستمر يمينًا حتى نجد c فنعلّمه بـ C"],
     ["آلة تورنغ تقبلها — فهي أقوى من أوتومات المكدّس.", "ابنِ آلة تورنغ لتمييز اللغة: L = {aⁿbⁿcⁿ | n ≥ 0}"]],
@@ -22,7 +28,7 @@ const PIN = [
 ];
 
 describe("CF1 — the moved solutions are out of the index, the statements and the teaching stay in", () => {
-  it("PIN (independent): nine pages CF1 changed", () => {
+  it("PIN (independent): ten pages CF1 changed", () => {
     for (const [courseId, pageId, absent, present] of PIN) {
       const t = passagesOf(courseId, pageId);
       expect(t.length, pageId).toBeGreaterThan(0);

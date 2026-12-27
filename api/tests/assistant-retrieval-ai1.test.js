@@ -604,7 +604,9 @@ describe("AI1 RF2 — solved questions, «✅ الحل:», given material and th
     ["899371", "899371-m06-l01-p04", ["✅ الحل", "Count of positive numbers", "int max = int.MinValue;"],
       ["اكتب برنامجًا يستقبل أعدادًا صحيحة من المستخدم، ويعدّ كم عدد الأعداد الموجبة"]],
     ["899271", "899271-m04-l01-p03", ["غير صحيح: ab ∈ L1"], ["تابع المثال 2: لكل ادعاء حدّد هل هو صحيح، وعلّل."]],
-    ["899271", "899271-m06-l02-p01", ["L1 منتظمة (لا مقارنة"], ["الأوتومات الحتمي لا يتذكّر إلا بحالاته"]],
+    // CF1 RF1 (owner decision (a)): the sentence and the bounded machine that hint at L2 / L3 now follow the solution window, so they
+    // are out with it; the exercise's statement is the text that stays.
+    ["899271", "899271-m06-l02-p01", ["L1 منتظمة (لا مقارنة", "الأوتومات الحتمي لا يتذكّر إلا بحالاته"], ["أمامك 4 لغات. لكل لغة حدّد هل هي منتظمة أم غير منتظمة"]],
     ["899271", "899271-m03-l06-p01", ["نختار القيم الصغرى للمعاملات", "بجروت 2010: الحل"], ["أمامك اللغة L فوق الأبجدية {0,$}"]],
     ["899271", "899271-m05-l04-p01", ["الكلمة 001001 في اللغة"], ["ما أقصر طول لكلمة يقبلها الأوتومات"]],
     ["899271d", "899271d-m01-l06-p01", ["تفحص هل الرقم ⁦x⁩ يظهر بين منازل العدد", "* * * * *"],
@@ -873,6 +875,15 @@ describe("CF1 — notes stay with the code, table or figure they explain (passag
   it("never across pages: the notes opening the next page are never packed with the previous page's code", () => {
     const ix = buildIndex([mod("Z", "Z-m1", [page("Z-p1", "أ", [note("a", 100), code("c", 500)]), page("Z-p2", "ب", [note("n", 300), note("m", 200)])])]);
     expect(ix.passages.map(p => [p.pageId, p.text.length])).toEqual([["Z-p1", 601], ["Z-p2", 501]]);
+  });
+
+  it("an excluded block is passed over: it neither joins a run nor ends it (§10.2)", () => {
+    // «الحلول: …» is a self-contained answer list: excluded, and what follows it is not a solution section.
+    const answers = { id: "s", type: "callout", title: "الحلول", spans: [{ text: "1) الجواب السري" }] };
+    const out = pagePassages(page("P", "t", [code("c", 500), answers, note("n", 400)]));
+    expect(out.map(p => [p.blockId, p.text.length])).toEqual([["c", 901]]);
+    expect(out[0].text.includes("الجواب السري")).toBe(false);
+    expect(sizes([code("c", 500), answers, note("n1", 250), answers, note("n2", 200)])).toEqual([952]);
   });
 
   it("an excluded solution block never joins a run, and the passages hold no solution text", () => {

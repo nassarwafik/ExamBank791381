@@ -83,6 +83,26 @@ describe("CF1 — answers shown only on demand (899271)", () => {
     expect(at(b, x => isWindow(x) && shown(x).includes("يخمّن"))).toBeGreaterThan(st);
   });
 
+  // RF1 (review LOW-1): what hints at the answer — the bounded aⁿbⁿ machine and the sentence that leads to it (L2 is regular because
+  // it is finite; L3 needs a state per count), the book's «خلاصة» that states the result the proof asks for — comes after the window.
+  it("CA-02 (RF1): the bounded aⁿbⁿ machine and its lead-in sentence come after the window", () => {
+    const b = page("899271-m06-l02-p01");
+    const w = at(b, isWindow);
+    const lead = at(b, x => x.type === "text" && shown(x).includes("الأوتومات الحتمي لا يتذكّر إلا بحالاته"));
+    const sim = at(b, x => x.type === "simulation" && shown(x).includes("حتى n = 3"));
+    expect(w).toBeGreaterThan(at(b, isStatement));
+    expect(lead).toBeGreaterThan(w);
+    expect(sim).toBeGreaterThan(lead);
+  });
+
+  it("CA-08 (RF1): the «خلاصة» that states the result of the proof comes after the window", () => {
+    const b = page("899271-m09-l01-p01");
+    const w = at(b, isWindow);
+    const sum = at(b, x => shown(x).includes("لا يوجد أوتومات مكدّس حتمي يقبل لغة «المرآة غير المعلّمة»"));
+    expect(w).toBeGreaterThan(at(b, isStatement));
+    expect(sum).toBeGreaterThan(w);
+  });
+
   for (const [id, step, machine] of [
     ["899271-m09-l01-p02", "لـ aa الأول ندفع S", "أوتومات مكدّس حتمي"],
     ["899271-m03-l05-p01", "q4 حالة مصيدة", "المهمة 8"],

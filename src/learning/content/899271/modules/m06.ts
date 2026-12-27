@@ -300,6 +300,120 @@ const m06: ContentModule = {
             },
             {
               "id": "m06-l02-p01-b06",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال: منتظمة أم غير منتظمة؟",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "L1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " منتظمة (لا مقارنة: حلقة على "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ")."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "L2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " منتظمة لأنها "
+                    },
+                    {
+                      "text": "منتهية",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " ("
+                    },
+                    {
+                      "text": "n ≤ 100",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ")."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "L3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " غير منتظمة: مقارنة بين عدد "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وعدد "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " بلا حدّ."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "L4",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " غير منتظمة: مقارنة بين عدد "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وعدد "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " بلا حدّ."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {},
+              "fallback": {
+                "text": "حل السؤال: L1 منتظمة (لا مقارنة: حلقة على a). L2 منتظمة لأنها منتهية (n ≤ 100). L3 غير منتظمة: مقارنة بين عدد a وعدد b بلا حدّ. L4 غير منتظمة: مقارنة بين عدد a وعدد b بلا حدّ."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-b07",
               "type": "text",
               "spans": [
                 {
@@ -330,7 +444,7 @@ const m06: ContentModule = {
               "origin": "book"
             },
             {
-              "id": "m06-l02-p01-b07",
+              "id": "m06-l02-p01-b08",
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
@@ -462,120 +576,6 @@ const m06: ContentModule = {
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3، p2، p1، p0، t."
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m06-l02-p01-b08",
-              "type": "guided",
-              "guidedType": "ds-solution",
-              "version": 1,
-              "title": "حل السؤال: منتظمة أم غير منتظمة؟",
-              "steps": [
-                {
-                  "id": "s1",
-                  "text": [
-                    {
-                      "text": "L1",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " منتظمة (لا مقارنة: حلقة على "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": ")."
-                    }
-                  ]
-                },
-                {
-                  "id": "s2",
-                  "text": [
-                    {
-                      "text": "L2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " منتظمة لأنها "
-                    },
-                    {
-                      "text": "منتهية",
-                      "style": "strong"
-                    },
-                    {
-                      "text": " ("
-                    },
-                    {
-                      "text": "n ≤ 100",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": ")."
-                    }
-                  ]
-                },
-                {
-                  "id": "s3",
-                  "text": [
-                    {
-                      "text": "L3",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " غير منتظمة: مقارنة بين عدد "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " وعدد "
-                    },
-                    {
-                      "text": "b",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " بلا حدّ."
-                    }
-                  ]
-                },
-                {
-                  "id": "s4",
-                  "text": [
-                    {
-                      "text": "L4",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " غير منتظمة: مقارنة بين عدد "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " وعدد "
-                    },
-                    {
-                      "text": "b",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " بلا حدّ."
-                    }
-                  ]
-                }
-              ],
-              "capabilities": {
-                "interactive": true
-              },
-              "config": {},
-              "fallback": {
-                "text": "حل السؤال: L1 منتظمة (لا مقارنة: حلقة على a). L2 منتظمة لأنها منتهية (n ≤ 100). L3 غير منتظمة: مقارنة بين عدد a وعدد b بلا حدّ. L4 غير منتظمة: مقارنة بين عدد a وعدد b بلا حدّ."
               },
               "origin": "teacher-enrichment"
             }
