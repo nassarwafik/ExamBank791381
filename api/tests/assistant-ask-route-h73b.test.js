@@ -796,4 +796,3 @@ describe("H7-3b-2 (L2) — one student token, spent first; a refusal there costs
     await expect(limitsLib.spendAskToken(mem.container, "student", "")).rejects.toThrow();
   });
 });
-
