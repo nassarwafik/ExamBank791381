@@ -6,7 +6,7 @@
 // pros / cons + «متى نستعمله؟», the PDF 212 Distance Vector / Link-State cards + «للطالب», the PDF 213 METRIC
 // cards + the AD values, the PDF 214 / 218 protocol facts + «تذكّر», the PDF 215 / 219 example set-ups (the
 // topology of the book's figure as a table) + «الفكرة», the four «Cisco CLI» boxes (PDF 216, 217, 220, 221 — as
-// `code` blocks with the book's exact lines and its generic `Device(config)#` prompt + the annotation tables;
+// `code` blocks with the book's exact lines, each under the prompt of the mode it runs in (CF1) + the annotation tables;
 // the visible wildcard of the shared /30 link on PDF 216 / 217 is 0.0.0.3) + «تذكّر» / «انتبه», and the PDF 222
 // `show ip route` sample output + its four explanations.
 // INTERACTIVE CLI: PDF 216 guided (R1 OSPF), PDF 217 challenge (R2 OSPF), PDF 220 guided (R1 EIGRP), PDF 221
@@ -437,7 +437,7 @@ const m27: ContentModule = {
           blocks: [
             {
               id: "m27-l02-p03-cli", type: "code", origin: "book", language: "cli",
-              code: `Device(config)# router ospf 1\nDevice(config)# network ${NET1} ${WC24} area 0\nDevice(config)# network ${LINK} ${WC30} area 0`,
+              code: `Device(config)# router ospf 1\nDevice(config-router)# network ${NET1} ${WC24} area 0\nDevice(config-router)# network ${LINK} ${WC30} area 0`,
             },
             {
               id: "m27-l02-p03-cmds", type: "table", origin: "book",
@@ -446,8 +446,8 @@ const m27: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Device(config)# router ospf 1", "تفعيل OSPF برقم العملية 1"],
-                [`Device(config)# network ${NET1} ${WC24} area 0`, "إعلان الشبكة الأولى"],
-                [`Device(config)# network ${LINK} ${WC30} area 0`, "إعلان الشبكة الثانية"],
+                [`Device(config-router)# network ${NET1} ${WC24} area 0`, "إعلان الشبكة الأولى"],
+                [`Device(config-router)# network ${LINK} ${WC30} area 0`, "إعلان الشبكة الثانية"],
               ],
             },
             {
@@ -456,7 +456,7 @@ const m27: ContentModule = {
             },
             {
               id: "m27-l02-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("بعد "), L("router ospf 1"), T(" يتغيّر المؤشّر إلى "), L("R1(config-router)#"), T(" وهناك تُكتب سطور "), L("network"), T("؛ الكتاب يختصر ويكتبها تحت "), L("Device(config)#"), T(". الرقم "), L("1"), T(" هو رقم العملية داخل الراوتر، و "), L("0.0.0.3"), T(" هو "), L("wildcard"), T(" الوصلة "), L("/30"), T(".")],
+              spans: [T("بعد "), L("router ospf 1"), T(" يتغيّر المؤشّر إلى "), L("Device(config-router)#"), T(" وهناك تُكتب سطور "), L("network"), T("، كما في الصندوق. الرقم "), L("1"), T(" هو رقم العملية داخل الراوتر، و "), L("0.0.0.3"), T(" هو "), L("wildcard"), T(" الوصلة "), L("/30"), T(".")],
             },
             {
               id: "m27-l02-p03-sim", type: "simulation", origin: "teacher-enrichment",
@@ -516,7 +516,7 @@ const m27: ContentModule = {
           blocks: [
             {
               id: "m27-l02-p04-cli", type: "code", origin: "book", language: "cli",
-              code: `Device(config)# router ospf 1\nDevice(config)# network ${NET2} ${WC24} area 0\nDevice(config)# network ${LINK} ${WC30} area 0`,
+              code: `Device(config)# router ospf 1\nDevice(config-router)# network ${NET2} ${WC24} area 0\nDevice(config-router)# network ${LINK} ${WC30} area 0`,
             },
             {
               id: "m27-l02-p04-cmds", type: "table", origin: "book",
@@ -525,8 +525,8 @@ const m27: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Device(config)# router ospf 1", "نفس رقم العملية"],
-                [`Device(config)# network ${NET2} ${WC24} area 0`, "شبكة R2 الأولى"],
-                [`Device(config)# network ${LINK} ${WC30} area 0`, "الشبكة المشتركة"],
+                [`Device(config-router)# network ${NET2} ${WC24} area 0`, "شبكة R2 الأولى"],
+                [`Device(config-router)# network ${LINK} ${WC30} area 0`, "الشبكة المشتركة"],
               ],
             },
             {
@@ -722,7 +722,7 @@ const m27: ContentModule = {
           blocks: [
             {
               id: "m27-l03-p03-cli", type: "code", origin: "book", language: "cli",
-              code: `Device(config)# router eigrp 100\nDevice(config)# network ${NET1}\nDevice(config)# network ${LINK}`,
+              code: `Device(config)# router eigrp 100\nDevice(config-router)# network ${NET1}\nDevice(config-router)# network ${LINK}`,
             },
             {
               id: "m27-l03-p03-cmds", type: "table", origin: "book",
@@ -731,8 +731,8 @@ const m27: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Device(config)# router eigrp 100", "تفعيل EIGRP برقم AS 100"],
-                [`Device(config)# network ${NET1}`, "إعلان الشبكة الأولى"],
-                [`Device(config)# network ${LINK}`, "إعلان الشبكة المشتركة"],
+                [`Device(config-router)# network ${NET1}`, "إعلان الشبكة الأولى"],
+                [`Device(config-router)# network ${LINK}`, "إعلان الشبكة المشتركة"],
               ],
             },
             {
@@ -801,7 +801,7 @@ const m27: ContentModule = {
           blocks: [
             {
               id: "m27-l03-p04-cli", type: "code", origin: "book", language: "cli",
-              code: `Device(config)# router eigrp 100\nDevice(config)# network ${NET2}\nDevice(config)# network ${LINK}`,
+              code: `Device(config)# router eigrp 100\nDevice(config-router)# network ${NET2}\nDevice(config-router)# network ${LINK}`,
             },
             {
               id: "m27-l03-p04-cmds", type: "table", origin: "book",
@@ -810,8 +810,8 @@ const m27: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Device(config)# router eigrp 100", "نفس رقم AS"],
-                [`Device(config)# network ${NET2}`, "شبكة R2"],
-                [`Device(config)# network ${LINK}`, "الشبكة المشتركة"],
+                [`Device(config-router)# network ${NET2}`, "شبكة R2"],
+                [`Device(config-router)# network ${LINK}`, "الشبكة المشتركة"],
               ],
             },
             {

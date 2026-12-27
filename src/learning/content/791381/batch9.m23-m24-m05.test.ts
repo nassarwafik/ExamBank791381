@@ -171,27 +171,27 @@ describe("Batch 9 — validation, identities, mapping PDF 180–199, m05 complet
 
 describe("Batch 9 — source fidelity (facts, cards, the twelve CLI boxes)", () => {
   const CODE: Record<string, string> = {
-    [M23 + "-l02-p01"]: "Device(config)# interface f0/1\nDevice(config)# switchport mode access\nDevice(config)# switchport port-security mac-address 00A0.1234.5678\nDevice(config)# switchport port-security violation shutdown",
-    [M23 + "-l02-p02"]: "Device(config)# switchport port-security\nDevice(config)# switchport port-security mac-address sticky",
-    [M23 + "-l02-p03"]: "Device(config)# switchport port-security maximum 3\nDevice(config)# switchport port-security violation shutdown",
-    [M24 + "-l02-p01"]: "Device(config)# line vty 0 4\nDevice(config)# password cisco123\nDevice(config)# login",
-    [M24 + "-l02-p02"]: "Device(config)# line console 0\nDevice(config)# password cisco123\nDevice(config)# login",
+    [M23 + "-l02-p01"]: "Device(config)# interface f0/1\nDevice(config-if)# switchport mode access\nDevice(config-if)# switchport port-security mac-address 00A0.1234.5678\nDevice(config-if)# switchport port-security violation shutdown",
+    [M23 + "-l02-p02"]: "Device(config-if)# switchport port-security\nDevice(config-if)# switchport port-security mac-address sticky",
+    [M23 + "-l02-p03"]: "Device(config-if)# switchport port-security maximum 3\nDevice(config-if)# switchport port-security violation shutdown",
+    [M24 + "-l02-p01"]: "Device(config)# line vty 0 4\nDevice(config-line)# password cisco123\nDevice(config-line)# login",
+    [M24 + "-l02-p02"]: "Device(config)# line console 0\nDevice(config-line)# password cisco123\nDevice(config-line)# login",
     [M24 + "-l02-p03"]: "Device(config)# service password-encryption\nDevice(config)# enable secret cisco123",
-    [M24 + "-l02-p04"]: "Device(config)# show running-config\nDevice(config)# show startup-config",
-    [M05 + "-l01-p01"]: "Device(config)# enable\nDevice(config)# hostname SW1\nDevice(config)# banner motd #...#\nDevice(config)# no shutdown",
-    [M05 + "-l01-p02"]: "Device(config)# interface range f0/1-10\nDevice(config)# vlan 10\nDevice(config)# switchport access vlan 10\nDevice(config)# switchport mode trunk",
+    [M24 + "-l02-p04"]: "Device# show running-config\nDevice# show startup-config",
+    [M05 + "-l01-p01"]: "Device> enable\nDevice(config)# hostname SW1\nSW1(config)# banner motd #...#\nSW1(config-if)# no shutdown",
+    [M05 + "-l01-p02"]: "Device(config)# interface range f0/1-10\nDevice(config)# vlan 10\nDevice(config-if)# switchport access vlan 10\nDevice(config-if)# switchport mode trunk",
     [M05 + "-l02-p01"]: "Device(config)# vtp mode server\nDevice(config)# vtp mode client\nDevice(config)# enable secret cisco123\nDevice(config)# line console 0 / line vty 0 4",
-    [M05 + "-l02-p02"]: "Device(config)# interface g0/0.10\nDevice(config)# encapsulation dot1Q 10\nDevice(config)# ip address 192.168.10.254 255.255.255.0",
-    [M05 + "-l02-p03"]: "Device(config)# interface f0/1\nDevice(config)# switchport mode access\nDevice(config)# switchport port-security maximum 2\nDevice(config)# switchport port-security violation shutdown",
+    [M05 + "-l02-p02"]: "Device(config)# interface g0/0.10\nDevice(config-subif)# encapsulation dot1Q 10\nDevice(config-subif)# ip address 192.168.10.254 255.255.255.0",
+    [M05 + "-l02-p03"]: "Device(config)# interface f0/1\nDevice(config-if)# switchport mode access\nDevice(config-if)# switchport port-security maximum 2\nDevice(config-if)# switchport port-security violation shutdown",
   };
-  it("every «Cisco CLI» box is a `code` block that OPENS its page with the book's exact lines and generic Device(config)# prompt, followed by the annotation table whose first column repeats those lines; no other page has a code block", () => {
+  it("every «Cisco CLI» box is a `code` block that OPENS its page with the book's exact lines, each under the prompt of its mode (CF1), followed by the annotation table whose first column repeats those lines; no other page has a code block", () => {
     for (const [id, code] of Object.entries(CODE)) {
       const p = pageBy(id);
       const c = p.blocks[0];
       expect([c.type, c.origin, c.type === "code" && c.language, c.type === "code" && c.code], id).toEqual(["code", "book", "cli", code]);
       const t = p.blocks[1];
       expect(t.type === "table" && [t.origin, t.columnDirs, t.rows.map(r => r[0])], id).toEqual(["book", ["ltr", "rtl"], code.split("\n")]);
-      for (const line of code.split("\n")) expect(line).toMatch(/^Device\(config\)# \S/);
+      for (const line of code.split("\n")) expect(line).toMatch(/^(Device|SW1)(>|#|\(config(-if|-subif|-line)?\)#) \S/);
     }
     expect(pages.filter(p => p.blocks.some(b => b.type === "code")).map(p => p.id).sort()).toEqual(Object.keys(CODE).sort());
   });

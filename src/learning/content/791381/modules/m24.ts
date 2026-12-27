@@ -4,11 +4,11 @@
 // («Port Security», order 21) and before m05 («مرجع أوامر Cisco», order 23, completed in place).
 // Book-derived blocks are origin:"book": the PDF 185 definition + facts + «تذكّر», the PDF 186 three access cards
 // (Console / VTY / Enable with their commands) + «تذكّر», the PDF 187 / 188 / 189 / 190 «Cisco CLI» boxes (as
-// `code` blocks with the book's exact lines and its generic `Device(config)#` prompt + the annotation tables) +
+// `code` blocks with the book's exact lines, each under the prompt of the mode it runs in (CF1) + the annotation tables) +
 // «تذكّر» / «متى؟», the PDF 191 four training cards + «ملاحظة».
 // INTERACTIVE CLI: PDF 187 guided example, PDF 188 command challenge, PDF 189 multi-step hardening task (final
-// state), PDF 190 show-command challenge. The book prints the line commands under the generic `Device(config)#`;
-// the simulator (and the clarification notes) enters the line mode `(config-line)#` after `line console 0` /
+// state), PDF 190 show-command challenge. The printed book wrote the line commands under the generic `Device(config)#`;
+// since CF1 the boxes, like the simulator (and the clarification notes), enter the line mode `(config-line)#` after `line console 0` /
 // `line vty 0 4`, as a real device does.
 // Technical tokens (Cisco, Console, VTY, Enable, Telnet, SSH, the commands, cisco123, Packet Tracer) are LTR
 // spans; no arrow glyphs. Trainings T23–T26 are the book's QR trainings: static cards with a conversionNote, not
@@ -187,7 +187,7 @@ const m24: ContentModule = {
           blocks: [
             {
               id: "m24-l02-p01-cli", type: "code", origin: "book", language: "cli",
-              code: `Device(config)# line vty 0 4\nDevice(config)# password ${PW}\nDevice(config)# login`,
+              code: `Device(config)# line vty 0 4\nDevice(config-line)# password ${PW}\nDevice(config-line)# login`,
             },
             {
               id: "m24-l02-p01-cmds", type: "table", origin: "book",
@@ -196,8 +196,8 @@ const m24: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Device(config)# line vty 0 4", "يسمح بالدخول عن بُعد"],
-                [`Device(config)# password ${PW}`, "كلمة مرور لمنع الدخول العشوائي"],
-                ["Device(config)# login", "يجعل الجهاز يطلب كلمة المرور"],
+                [`Device(config-line)# password ${PW}`, "كلمة مرور لمنع الدخول العشوائي"],
+                ["Device(config-line)# login", "يجعل الجهاز يطلب كلمة المرور"],
               ],
             },
             {
@@ -206,7 +206,7 @@ const m24: ContentModule = {
             },
             {
               id: "m24-l02-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("بعد "), L("line vty 0 4"), T(" يتغيّر المؤشّر على الجهاز الحقيقي إلى "), L("Switch(config-line)#"), T("، وهناك تُكتب "), L("password"), T(" ثم "), L("login"), T(". الكتاب يكتب السطور الثلاثة تحت المؤشّر العام للاختصار، وفي المحاكي سترى تغيّر المؤشّر بنفسك.")],
+              spans: [T("بعد "), L("line vty 0 4"), T(" يتغيّر المؤشّر على الجهاز الحقيقي إلى "), L("Device(config-line)#"), T("، وهناك تُكتب "), L("password"), T(" ثم "), L("login"), T("، كما في الصندوق. وفي المحاكي سترى تغيّر المؤشّر بنفسك.")],
             },
             {
               id: "m24-l02-p01-sim", type: "simulation", origin: "teacher-enrichment",
@@ -266,7 +266,7 @@ const m24: ContentModule = {
           blocks: [
             {
               id: "m24-l02-p02-cli", type: "code", origin: "book", language: "cli",
-              code: `Device(config)# line console 0\nDevice(config)# password ${PW}\nDevice(config)# login`,
+              code: `Device(config)# line console 0\nDevice(config-line)# password ${PW}\nDevice(config-line)# login`,
             },
             {
               id: "m24-l02-p02-cmds", type: "table", origin: "book",
@@ -275,8 +275,8 @@ const m24: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Device(config)# line console 0", "منفذ الدخول المباشر للجهاز"],
-                [`Device(config)# password ${PW}`, "كلمة مرور للحماية"],
-                ["Device(config)# login", "يطلب كلمة المرور عند الدخول"],
+                [`Device(config-line)# password ${PW}`, "كلمة مرور للحماية"],
+                ["Device(config-line)# login", "يطلب كلمة المرور عند الدخول"],
               ],
             },
             {
@@ -413,7 +413,7 @@ const m24: ContentModule = {
           blocks: [
             {
               id: "m24-l02-p04-cli", type: "code", origin: "book", language: "cli",
-              code: "Device(config)# show running-config\nDevice(config)# show startup-config",
+              code: "Device# show running-config\nDevice# show startup-config",
             },
             {
               id: "m24-l02-p04-cmds", type: "table", origin: "book",
@@ -421,8 +421,8 @@ const m24: ContentModule = {
               headers: ["الأمر", "ماذا يفعل"],
               columnDirs: ["ltr", "rtl"],
               rows: [
-                ["Device(config)# show running-config", "يعرض الإعدادات الحالية"],
-                ["Device(config)# show startup-config", "يعرض الإعدادات المحفوظة عند التشغيل"],
+                ["Device# show running-config", "يعرض الإعدادات الحالية"],
+                ["Device# show startup-config", "يعرض الإعدادات المحفوظة عند التشغيل"],
               ],
             },
             {

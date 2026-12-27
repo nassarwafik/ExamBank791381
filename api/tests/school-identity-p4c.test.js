@@ -115,7 +115,8 @@ describe("P4-C owner school management", () => {
     expect(c.jsonBody.school).toEqual({ schoolId: id, name: "مدرسة النور", logo: null, teachers: 0 });
     expect((await school(ctx, "rename", { schoolId: id, name: "مدرسة النور الثانوية" })).jsonBody.school.name).toBe("مدرسة النور الثانوية");
     await school(ctx, "link", { accountId: SARA, schoolId: id });
-    expect((await list(ctx)).jsonBody.schools).toEqual([{ schoolId: id, name: "مدرسة النور الثانوية", logo: null, teachers: 1 }]);
+    // H7-3a — each school also carries the owner's assistant-consent state (none recorded here)
+    expect((await list(ctx)).jsonBody.schools).toEqual([{ schoolId: id, name: "مدرسة النور الثانوية", logo: null, teachers: 1, assistantConsent: { state: "absent", recordedAt: "" } }]);
     expect(audits(ctx).map(e => e.action).sort()).toEqual(["owner.school.created", "owner.school.linked", "owner.school.renamed"]);
     expect(audits(ctx).find(e => e.action === "owner.school.linked").details).toEqual({ from: null, to: id });
   });

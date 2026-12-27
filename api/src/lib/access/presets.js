@@ -41,7 +41,8 @@ const VOLUNTEER = TEACHER_CAPABILITIES.filter(c => c.startsWith("volunteer."));
 // «every teacher capability but these», so without this exclusion it would enter every teacher's access silently — and a published
 // preset version never changes. The owner grants it per teacher. (legacy-full stays what it is by definition: today's behaviour of the
 // identities that predate the Owner Console — every teacher capability.)
-const LATER_PAID = ["learning.automatonImage.use"];
+// H7-3a — the student assistant's class switch (learning.assistant.use) is excluded for the same reason: granted by name only.
+const LATER_PAID = ["learning.automatonImage.use", "learning.assistant.use"];
 const NOT_IN_TEACHING = new Set(["classes.class.create", "classes.class.manage", "students.student.delete", ...BAGRUT, ...VOLUNTEER, ...LATER_PAID]);
 const NOT_IN_TEACHING_V2 = new Set(["students.student.delete", ...BAGRUT, ...VOLUNTEER, ...LATER_PAID]);
 

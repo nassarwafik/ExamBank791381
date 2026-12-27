@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { IconPlus, IconWarning } from "../icons";
-import { ownerSchoolsApi, ownerTeachersApi, ownerSchoolLogoUrl, type ApiResult, type ManagedSchool, type ManagedTeacher } from "./ownerApi";
+import { ownerSchoolsApi, ownerTeachersApi, ownerSchoolLogoUrl, type ApiResult, type AssistantConsent, type ManagedSchool, type ManagedTeacher } from "./ownerApi";
 import StepUpPrompt from "./StepUpPrompt";
 import DataTable, { type DataColumn } from "../ui/DataTable";
 import SchoolBadge from "../ui/SchoolBadge";
@@ -14,6 +14,8 @@ import { useProfilePhoto } from "../ui/useProfilePhoto";
  *     top of the page of every teacher linked to the school AND of their students; the preview shows exactly that badge;
  *   - «المعلمون والمدارس»: each teacher's school (or none), saved on change;
  *   - every change needs a recent second-factor check (asked inline, then retried). The server decides everything; 401 signs out.
+ *   - H7-3a (owner decision H7-ق5): each school card records or withdraws the school's consent to the student assistant. A consent asks
+ *     first and needs «أُبلغ الأهل» ticked; without a recorded consent no teacher can switch the assistant on for a class of the school.
  */
 
 const ACCEPTED = ["image/jpeg", "image/png", "image/webp"];
@@ -108,6 +110,7 @@ export default function OwnerSchools({ token, onSignedOut }: { token: string; on
             onRename={name => send(() => ownerSchoolsApi.rename(token, s.schoolId, name), () => { setNotice("حُفظ اسم المدرسة."); reload(); })}
             onLogo={dataUrl => send(() => ownerSchoolsApi.uploadLogo(token, s.schoolId, dataUrl), () => { setNotice("حُفظ الشعار."); reload(); })}
             onRemoveLogo={() => send(() => ownerSchoolsApi.removeLogo(token, s.schoolId), () => { setNotice("أُزيل الشعار."); reload(); })}
+            onConsent={(granted, parentsInformed) => send(() => ownerSchoolsApi.assistantConsent(token, s.schoolId, granted, parentsInformed), () => { setNotice(granted ? "سُجّلت موافقة " + s.name + " على المساعد التعليمي." : "سُحبت موافقة " + s.name + " على المساعد التعليمي."); reload(); })}
             onError={setError} />)}
         </ul>
       )}
@@ -119,8 +122,9 @@ export default function OwnerSchools({ token, onSignedOut }: { token: string; on
   );
 }
 
-function SchoolCard({ school, token, busy, onRename, onLogo, onRemoveLogo, onError }: {
-  school: ManagedSchool; token: string; busy: boolean; onRename: (name: string) => void; onLogo: (dataUrl: string) => void; onRemoveLogo: () => void; onError: (m: string) => void;
+function SchoolCard({ school, token, busy, onRename, onLogo, onRemoveLogo, onConsent, onError }: {
+  school: ManagedSchool; token: string; busy: boolean; onRename: (name: string) => void; onLogo: (dataUrl: string) => void; onRemoveLogo: () => void;
+  onConsent: (granted: boolean, parentsInformed: boolean) => void; onError: (m: string) => void;
 }) {
   const [renaming, setRenaming] = useState(false);
   const [name, setName] = useState(school.name);
@@ -177,6 +181,61 @@ function SchoolCard({ school, token, busy, onRename, onLogo, onRemoveLogo, onErr
         </div>
       )}
       <small className="eb-owner-hint">الشعار: JPEG أو PNG أو WebP حتى 3 ميغابايت. يُحفظ بنسخة آمنة دون قصّ.</small>
+      {school.assistantConsent && <AssistantConsentControl school={school} consent={school.assistantConsent} busy={busy} onConsent={onConsent} />}
     </li>
+  );
+}
+
+const CONSENT_TEXT: Record<AssistantConsent["state"], string> = {
+  granted: "موافقة المدرسة على المساعد التعليمي مسجّلة.",
+  withdrawn: "سُحبت موافقة المدرسة على المساعد التعليمي.",
+  absent: "لم تُسجَّل موافقة المدرسة على المساعد التعليمي بعد.",
+  invalid: "سجل موافقة المدرسة غير مقروء، فيُعامل كأنه لا موافقة. سجّل القرار من جديد.",
+  damaged: "سجل موافقة المدرسة تالف، فالمساعد التعليمي مغلق في صفوفها. لا يمكن تسجيل القرار من جديد من هذه اللوحة: يحتاج السجل إصلاحًا من المشغّل."
+};
+
+function formatDate(iso: string): string {
+  const d = new Date(iso);
+  return iso && !Number.isNaN(d.getTime()) ? d.toLocaleDateString("ar", { dateStyle: "medium" }) : "";
+}
+
+/** H7-3a — the school's consent to the student assistant: its state, and the owner's one recorded step to give or withdraw it. */
+function AssistantConsentControl({ school, consent, busy, onConsent }: { school: ManagedSchool; consent: AssistantConsent; busy: boolean; onConsent: (granted: boolean, parentsInformed: boolean) => void }) {
+  const [asking, setAsking] = useState<"grant" | "withdraw" | null>(null);
+  const [informed, setInformed] = useState(false);
+  const statusRef = useRef<HTMLParagraphElement>(null);
+  const granted = consent.state === "granted";
+  const date = formatDate(consent.recordedAt);
+  // The confirmation box is removed on confirm or cancel: focus goes to this card's status line (announced when it changes), never
+  // back to the top of the page.
+  const close = () => { statusRef.current?.focus(); setAsking(null); setInformed(false); };
+  return (
+    <div className="eb-owner-school-consent" role="group" aria-label={"المساعد التعليمي — " + school.name}>
+      <p className="eb-owner-hint" role="status" tabIndex={-1} ref={statusRef}>{CONSENT_TEXT[consent.state]}{date && (consent.state === "granted" || consent.state === "withdrawn") ? " (" + date + ")" : ""}</p>
+      {asking === "grant" ? (
+        <div className="eb-owner-confirm" role="group" aria-label={"تأكيد موافقة " + school.name}>
+          <p>تسمح الموافقة لمعلمي هذه المدرسة بتفعيل المساعد التعليمي لصفوفهم، للتدرّب في القارئ فقط. تُسجَّل باسمك في سجل المالك.</p>
+          <label className="eb-owner-check"><input type="checkbox" checked={informed} onChange={e => setInformed(e.target.checked)} /> أُبلغ الأهل بالمساعد التعليمي</label>
+          <div className="eb-owner-actions">
+            <button type="button" className="eb-owner-secondary" disabled={busy || !informed} onClick={() => { close(); onConsent(true, true); }}>تأكيد: تسجيل الموافقة</button>
+            <button type="button" className="eb-owner-secondary" onClick={close}>إلغاء</button>
+          </div>
+        </div>
+      ) : asking === "withdraw" ? (
+        <div className="eb-owner-confirm" role="group" aria-label={"تأكيد سحب موافقة " + school.name}>
+          <p>يتوقف المساعد التعليمي فورًا لطلاب كل صفوف هذه المدرسة، ولا يستطيع المعلمون تفعيله حتى تُسجَّل موافقة جديدة.</p>
+          <div className="eb-owner-actions">
+            <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy} onClick={() => { close(); onConsent(false, false); }}>تأكيد: سحب الموافقة</button>
+            <button type="button" className="eb-owner-secondary" onClick={close}>إلغاء</button>
+          </div>
+        </div>
+      ) : consent.state === "damaged" ? null : (
+        <div className="eb-owner-actions">
+          {granted
+            ? <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy} onClick={() => setAsking("withdraw")}>سحب موافقة المدرسة</button>
+            : <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => setAsking("grant")}>تسجيل موافقة المدرسة</button>}
+        </div>
+      )}
+    </div>
   );
 }
