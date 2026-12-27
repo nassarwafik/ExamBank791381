@@ -15,6 +15,9 @@
 // pinned by name. A change to a criterion's text or severity, or a consistent rewrite of the G column, fails the test BY NAME; it can
 // only pass again by an owner decision that updates the pin in a reviewed pull request (the owner's rule: acceptance criteria are not
 // changed to raise the score).
+// Review Fix 1b of G2: committed evidence never points to a temporary session file (a path under /tmp/, a session scratch folder);
+// a reviewer or the owner cannot open one. Measurements made outside the repository's tests are kept, with their method, head and
+// date, in docs/development/quality-scorecard-g2-evidence.md, and every evidence string citing that file names a section it has.
 import { describe, it, expect } from "vitest";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -24,6 +27,10 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_FILE = "docs/development/quality-scorecard-g.json";
 const MD_FILE = "docs/development/quality-scorecard-g.md";
+const PLAN_FILE = "docs/development/master-execution-plan-97.md";
+const EVIDENCE_FILE = "docs/development/quality-scorecard-g2-evidence.md";
+/** Strings that only a temporary session file can carry. */
+const SESSION_PATHS = ["/tmp/", "scratchpad", "G2-ev/", "G2-audit/"];
 const read = rel => (fs.existsSync(path.join(ROOT, rel)) ? fs.readFileSync(path.join(ROOT, rel), "utf8") : "");
 
 const HEADER = ["id", "domain", "description", "severity", "measurement_method", "pass_condition", "status_main", "evidence",
@@ -314,5 +321,28 @@ describe("Phase G2 re-score — the criteria and the G column are pinned", () =>
   it("the G status column is the one merged in G (digest pinned)", () => {
     const now = JSON.stringify(raw.map(r => [r?.id, gStatus[r?.id]]));
     expect(sha256(now), "G status digest: the G column was rewritten").toBe(G_STATUS_DIGEST);
+  });
+});
+
+describe("Phase G2 re-score — evidence lives in committed files", () => {
+  it("no committed scorecard, plan or evidence file points to a temporary session path (/tmp/)", () => {
+    for (const rel of [DATA_FILE, MD_FILE, PLAN_FILE, EVIDENCE_FILE]) {
+      const text = read(rel);
+      expect(text.length, rel + " exists").toBeGreaterThan(0);
+      for (const bad of SESSION_PATHS) expect(text.includes(bad), rel + " contains " + bad).toBe(false);
+    }
+  });
+
+  it("every evidence string citing the committed evidence file names a section that file has", () => {
+    const evidence = read(EVIDENCE_FILE);
+    const sections = new Set([...evidence.matchAll(/^#{2,3} (\d+(?:\.\d+)?)\.? /gm)].map(m => m[1]));
+    const citing = [...raw.map(r => [r?.id, r?.evidence]), ...g2Changes.map(c => ["change " + c?.id, c?.evidence])]
+      .filter(([, ev]) => typeof ev === "string" && ev.includes(EVIDENCE_FILE));
+    expect(citing.length, "rows citing " + EVIDENCE_FILE).toBeGreaterThan(0);
+    for (const [id, ev] of citing) {
+      const cited = [...ev.slice(ev.indexOf(EVIDENCE_FILE)).matchAll(/§(\d+(?:\.\d+)?)/g)].map(m => m[1]);
+      expect(cited.length, id + " names a section of " + EVIDENCE_FILE).toBeGreaterThan(0);
+      for (const sec of cited) expect(sections.has(sec), id + " cites §" + sec + " which " + EVIDENCE_FILE + " has").toBe(true);
+    }
   });
 });
