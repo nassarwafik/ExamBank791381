@@ -190,6 +190,14 @@ describe("H7-3b — every refusal comes before the provider (and before retrieva
     refusal(r, 403, "ASSISTANT_BOOK_UNAVAILABLE");
   });
 
+  it("the book is checked FIRST, from the student's classes: a class without the book is refused as such before the gate and the lock read anything", async () => {
+    const mem = platform({ cls: classDoc({ learningMaterials: [], assistantEnabled: false }), extra: { "platform/assignments/ex1.json": exam() } });
+    const { r, provider } = await ask(mem);
+    refusal(r, 403, "ASSISTANT_BOOK_UNAVAILABLE");                                // not ASSISTANT_DISABLED, not ASSISTANT_EXAM_LOCK
+    expect(provider.calls).toEqual([]);
+    expect(searched).toEqual([]);
+  });
+
   it("the class gate in EVERY access mode: the switch off → 403 ASSISTANT_DISABLED (never open in legacy merely because enforcement is off)", async () => {
     for (const mode of [null, "legacy", "observe", "enforce"]) {
       for (const cls of [classDoc({ assistantEnabled: false }), classDoc({ assistantEnabled: "true" }), classDoc({ assistantEnabled: undefined })]) {
@@ -316,6 +324,16 @@ describe("H7-3b — the per-student and per-class limits", () => {
     const { r, provider } = await ask(mem, undefined, { deps: { mutateJsonWithRetry: failing } });
     refusal(r, 503, "ASSISTANT_UNAVAILABLE");
     expect(provider.calls).toEqual([]);
+  });
+
+  it("a storage failure of the BUCKETS only (the ledger and counters work) → 503, no retrieval, no reservation, no provider", async () => {
+    const mem = platform();
+    const mut = (c, name, fn) => (name.startsWith("platform/throttle/assistant-") ? Promise.reject(Object.assign(new Error("buckets down"), { statusCode: 500 })) : storage.mutateJsonWithRetry(c, name, fn));
+    const { r, provider } = await ask(mem, undefined, { deps: { mutateJsonWithRetry: mut } });
+    refusal(r, 503, "ASSISTANT_UNAVAILABLE");
+    expect(provider.calls).toEqual([]);
+    expect(searched).toEqual([]);
+    expect(mem.getJson(costDocName("2026-12"))).toBeNull();
   });
 });
 

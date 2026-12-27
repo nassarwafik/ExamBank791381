@@ -122,12 +122,15 @@ describe("H7-3a — the school's consent to the student assistant in «المد�
     routes["POST /api/owner-schools/assistant-consent"] = c => ({ status: 200, body: { ok: true, schoolId: c.body?.schoolId, assistantConsent: { state: "withdrawn", recordedAt: "2026-12-26T10:00:00.000Z" } } });
     await open();
     const status = () => within(consentBox("مدرسة الأمل")).getByRole("status");
-    fireEvent.click(within(consentBox("مدرسة الأمل")).getByRole("button", { name: "سحب موافقة المدرسة" }));
-    fireEvent.click(within(screen.getByRole("group", { name: "تأكيد سحب موافقة مدرسة الأمل" })).getByRole("button", { name: "إلغاء" }));
+    // a click does not move focus in the test DOM: each button is focused first, as a keyboard user's would be, so a confirmation
+    // that does not move focus leaves it on a removed button (the page), never on the status line by accident
+    const press = (button: HTMLElement) => { button.focus(); expect(document.activeElement).toBe(button); fireEvent.click(button); };
+    press(within(consentBox("مدرسة الأمل")).getByRole("button", { name: "سحب موافقة المدرسة" }));
+    press(within(screen.getByRole("group", { name: "تأكيد سحب موافقة مدرسة الأمل" })).getByRole("button", { name: "إلغاء" }));
     expect(document.activeElement).toBe(status());
     expect(posted()).toEqual([]);
-    fireEvent.click(within(consentBox("مدرسة الأمل")).getByRole("button", { name: "سحب موافقة المدرسة" }));
-    fireEvent.click(within(screen.getByRole("group", { name: "تأكيد سحب موافقة مدرسة الأمل" })).getByRole("button", { name: "تأكيد: سحب الموافقة" }));
+    press(within(consentBox("مدرسة الأمل")).getByRole("button", { name: "سحب موافقة المدرسة" }));
+    press(within(screen.getByRole("group", { name: "تأكيد سحب موافقة مدرسة الأمل" })).getByRole("button", { name: "تأكيد: سحب الموافقة" }));
     expect(document.activeElement).toBe(status());
     expect(document.activeElement).not.toBe(document.body);
     await waitFor(() => expect(posted().map(c => c.body)).toEqual([{ schoolId: AMAL.schoolId, granted: false, parentsInformed: false }]));
