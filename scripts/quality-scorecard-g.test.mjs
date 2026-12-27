@@ -5,6 +5,11 @@
 // ones, scores a PASS without evidence, changes a status after an approved phase without naming the phase, or when the
 // totals and the lists of open critical / high items written in the markdown no longer match the table.
 // NOT TESTED is never counted as a pass.
+// Phase G2 (re-score on a later main): the table now scores the G2 baseline; the G statuses stay in the data (`g_status`) and in the
+// markdown (block scorecard-totals-g), and every status that differs from G is listed in `g2_changes` with its G status, its G2
+// status, its evidence and the merged pull request(s) behind it. The test fails BY NAME when a status changes without such an entry,
+// when an entry does not match the table, names no merged pull request or carries no evidence, or when the G totals or the list of
+// changes written in the markdown no longer match the data.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -23,7 +28,8 @@ const SEVERITIES = ["حرجة", "عالية", "متوسطة", "منخفضة"];
 const HIGH = new Set(["حرجة", "عالية"]);
 const PRIORITIES = ["P0", "P1", "P2", "P3", "—"];
 const PER_DOMAIN = 20;
-const BASELINE = "d394eae077653b65b4b9a416360b54402ad8f0e3";
+const BASELINE = "f4fcd38a32d4e8f58bfb807af417d36f35843d1b"; // G2: main measured by the re-score (merge of #1015)
+const G_BASELINE = "d394eae077653b65b4b9a416360b54402ad8f0e3"; // G: main measured by the first score (merge of #977)
 
 const dataText = read(DATA_FILE);
 const md = read(MD_FILE);
@@ -35,6 +41,8 @@ const records = raw.map(r => Object.fromEntries(HEADER.map(h => [h, typeof r?.[h
 const approved = Array.isArray(data.approved_phases) ? data.approved_phases : [];
 const merged = Array.isArray(data.merged_phases) ? data.merged_phases : [];
 const inReview = Array.isArray(data.in_review_phases) ? data.in_review_phases : [];
+const gStatus = data.g_status && typeof data.g_status === "object" && !Array.isArray(data.g_status) ? data.g_status : {};
+const g2Changes = Array.isArray(data.g2_changes) ? data.g2_changes : [];
 /** Evidence that only says «nothing» — a dash, «لا يوجد», «لا شيء», N/A — is no evidence. */
 const PLACEHOLDER = /^(?:[-–—_.…\s]*|لا يوجد|لا شيء|لا دليل|n\/?a|none|tbd)$/i;
 /** Evidence must point at something checkable: a code span (a path, a SHA, a workflow), a run id, or a NAMED phase report
@@ -58,8 +66,11 @@ describe("Phase G scorecard — the data table", () => {
     expect(md.length, MD_FILE + " is missing or empty").toBeGreaterThan(0);
     expect(parseError, "JSON parse error").toBe("");
     expect(data.phase).toBe("G");
+    expect(data.rescore).toBe("G2");
     expect(data.baseline).toBe(BASELINE);
+    expect(data.g_baseline).toBe(G_BASELINE);
     expect(md).toContain(BASELINE);
+    expect(md).toContain(G_BASELINE);
   });
 
   it("the field list names the ten owner fields plus domain and fix reference, in order", () => {
@@ -204,5 +215,61 @@ describe("Phase G scorecard — the markdown agrees with the table", () => {
   it("the list of critical / high criteria still NOT TESTED on main is exact", () => {
     const want = records.filter(r => HIGH.has(r.severity) && r.status_main === "NOT TESTED").map(r => r.id).sort();
     expect(idsIn(block("scorecard-untested-high"))).toEqual(want);
+  });
+});
+
+describe("Phase G2 re-score — the G column stays and every change is named", () => {
+  it("the G status of all 160 criteria is kept, in table order, with the four allowed statuses", () => {
+    expect(Object.keys(gStatus), "g_status ids").toEqual(records.map(r => r.id));
+    expect(Object.entries(gStatus).filter(([, s]) => !STATUSES.includes(s)).map(([id, s]) => id + ": " + s)).toEqual([]);
+  });
+
+  it("every status that differs from G has exactly one change entry, and every entry is such a status", () => {
+    const differs = records.filter(r => gStatus[r.id] !== r.status_main).map(r => r.id).sort();
+    const listed = g2Changes.map(c => c && c.id).sort();
+    expect(listed, "changes listed vs statuses that differ from G").toEqual(differs);
+    expect(new Set(listed).size, "a criterion listed twice").toBe(listed.length);
+  });
+
+  it("each change names its G status, its G2 status, real evidence and merged pull requests", () => {
+    const byId = Object.fromEntries(records.map(r => [r.id, r]));
+    const mergedPrs = new Set(merged.map(p => p.pr));
+    const bad = g2Changes.filter(c => !c || c.g !== gStatus[c.id] || c.g2 !== byId[c.id]?.status_main || !STATUSES.includes(c.g2)
+      || !hasEvidence(c.evidence) || !Array.isArray(c.prs) || c.prs.length === 0 || c.prs.some(n => !Number.isInteger(n) || !mergedPrs.has(n)));
+    expect(bad.map(c => (c && c.id) || "?"), "change entries that do not match the table, lack evidence or name no merged pull request").toEqual([]);
+  });
+
+  it("a status raised to PASS carries the same evidence in its row as in its change entry", () => {
+    const byId = Object.fromEntries(records.map(r => [r.id, r]));
+    const bad = g2Changes.filter(c => c && c.g2 === "PASS" && byId[c.id]?.evidence !== c.evidence);
+    expect(bad.map(c => c.id)).toEqual([]);
+  });
+
+  it("the G totals block in the markdown matches the kept G statuses (NOT TESTED is not a pass)", () => {
+    const lines = block("scorecard-totals-g").split("\n").map(l => l.trim()).filter(l => l.startsWith("|"))
+      .map(l => l.split("|").slice(1, -1).map(c => c.trim())).filter(cells => /^`[A-Z]+`$/.test(cells[1] || ""));
+    const byCode = Object.fromEntries(lines.map(cells => [cells[1].replace(/`/g, ""), cells]));
+    expect(Object.keys(byCode).sort()).toEqual([...DOMAINS, "ALL"].sort());
+    const g = id => gStatus[id];
+    for (const d of DOMAINS) {
+      const ids = records.filter(r => r.domain === d).map(r => r.id);
+      const n = s => ids.filter(id => g(id) === s).length;
+      expect((byCode[d] || []).slice(2, 7).map(Number), "G domain " + d).toEqual([n("PASS"), n("FAIL"), n("PARTIAL"), n("NOT TESTED"), score(n("PASS"))]);
+    }
+    const all = s => records.filter(r => g(r.id) === s).length;
+    const mean = DOMAINS.map(d => score(records.filter(r => r.domain === d && g(r.id) === "PASS").length)).reduce((a, b) => a + b, 0) / DOMAINS.length;
+    expect((byCode.ALL || []).slice(2, 7).map(Number), "G overall").toEqual([all("PASS"), all("FAIL"), all("PARTIAL"), all("NOT TESTED"), mean]);
+  });
+
+  it("the markdown lists exactly the changed criteria, each with its G status, its G2 status and its pull requests", () => {
+    const text = block("scorecard-g2-changes");
+    expect(idsIn(text), "criteria in the changes block").toEqual(g2Changes.map(c => c.id).sort());
+    const rows = text.split("\n").map(l => l.trim()).filter(l => l.startsWith("|")).map(l => l.split("|").slice(1, -1).map(c => c.trim()));
+    for (const c of g2Changes) {
+      const row = rows.find(cells => cells[0] === c.id) || [];
+      expect(row[1], c.id + " G status").toBe("`" + c.g + "`");
+      expect(row[2], c.id + " G2 status").toBe("`" + c.g2 + "`");
+      for (const n of c.prs) expect(row.join(" "), c.id + " names #" + n).toMatch(new RegExp("(?<![0-9])" + n + "(?![0-9])"));
+    }
   });
 });
