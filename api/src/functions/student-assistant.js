@@ -25,7 +25,9 @@
 //  10. the monthly cost cap: unusable cost settings → 503; the cost bound of THIS request reserved in the month's ledger, or 429
 //      ASSISTANT_LIMIT (reason MONTHLY_CAP) when it would pass the cap; a storage error → 503 — all before the provider;
 //  11. the provider call (provider-call.js, through the platform's existing client); a failure → 503, the reservation stays charged;
-//  12. the answer check: it must cite at least one SENT passage, else «لم أجد هذا في كتابك» (ASSISTANT_NO_SOURCE);
+//  12. the answer check: it must cite at least one SENT passage, else «لم أجد هذا في كتابك» (ASSISTANT_NO_SOURCE); H7-3b-2b: display
+//      controls are removed from the answer, and an answer that echoes the fixed instructions is WITHHELD — the student gets the same
+//      «لم أجد هذا في كتابك», counted ASSISTANT_ANSWER_WITHHELD (docs/enterprise-assistant-adversarial-h73d.md);
 //  13. the ledger settled to the reported usage; the outcome COUNTED (ask-usage.js: codes and cited book places, never text) —
 //      both best-effort after the answer is known: a failure there never changes the answer and never under-counts the cost.
 //
@@ -188,8 +190,8 @@ async function handler(request, deps = {}, obs = null) {
   }
 
   const requestId = (d.randomId || crypto.randomUUID)();
-  const noSource = async () => {
-    await count("ASSISTANT_NO_SOURCE");
+  const noSource = async (outcome = "ASSISTANT_NO_SOURCE") => {
+    await count(outcome);
     return reply(200, { ok: true, answered: false, code: "ASSISTANT_NO_SOURCE", answer: NO_SOURCE_ANSWER, sources: [], requestId });
   };
 
@@ -228,7 +230,11 @@ async function handler(request, deps = {}, obs = null) {
 
   // 12. the answer must cite a sent passage
   const checked = checkAnswer(out && out.result, req.labels);
-  if (!checked.ok) return noSource();
+  if (!checked.ok) {
+    if (checked.reason !== "INSTRUCTION_ECHO") return noSource();
+    log("assistant.withheld", { outcome: "ASSISTANT_ANSWER_WITHHELD" });
+    return noSource("ASSISTANT_ANSWER_WITHHELD");   // the same answer as «not found»: it names no check
+  }
   const sources = checked.cited.map(placeOf);
   // 13b. counted: the outcome and the cited places (book ids only)
   await count("ANSWERED", sources);

@@ -16,7 +16,9 @@ const OUTCOMES = Object.freeze([
   "ANSWERED", "ASSISTANT_NO_SOURCE", "ASSISTANT_EXAM_LOCK", "ASSISTANT_DISABLED", "ASSISTANT_CONSENT_MISSING", "ASSISTANT_BOOK_UNAVAILABLE",
   "ASSISTANT_LIMIT", "ASSISTANT_MONTHLY_CAP", "ASSISTANT_UNAVAILABLE", "ASSISTANT_PROVIDER_ERROR",
   // H7-3b-2: a question refused by the similarity check, and a similarity state that could not be read (503); never which assignment
-  "ASSISTANT_SIMILAR_TO_ASSIGNMENT", "ASSISTANT_SIMILARITY_UNKNOWN"
+  "ASSISTANT_SIMILAR_TO_ASSIGNMENT", "ASSISTANT_SIMILARITY_UNKNOWN",
+  // H7-3b-2b: an answer withheld by an output check (it echoed the fixed instructions); the student got «لم أجد هذا في كتابك»
+  "ASSISTANT_ANSWER_WITHHELD"
 ]);
 const MAX_SOURCE_KEYS = 2000;
 const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;

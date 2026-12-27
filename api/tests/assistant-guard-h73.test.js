@@ -86,7 +86,7 @@ const STORAGE_CLOSURE = ["blob-names.js", "platform-storage.js"];
 Object.assign(MODULES, {
   "ask-limits.js": { direct: ["../platform-storage", "crypto"], closure: ["assistant/ask-limits.js", ...STORAGE_CLOSURE], externals: ["@azure/storage-blob", "crypto"] },
   "ask-usage.js": { direct: ["../platform-storage"], closure: ["assistant/ask-usage.js", ...STORAGE_CLOSURE], externals: ["@azure/storage-blob"] },
-  "ask-prompt.js": { direct: [], closure: ["assistant/ask-prompt.js"], externals: [] },
+  "ask-prompt.js": { direct: ["./similarity-text"], closure: ["assistant/ask-prompt.js", "assistant/similarity-text.js"], externals: [] },   // H7-3b-2b: the instruction-echo check uses the pure normalization
   // the one provider module: the existing client, and that client's own package (taken from the client's imports below)
   "provider-call.js": { direct: ["../quality-fix-ai-client"], closure: ["assistant/provider-call.js", "quality-fix-ai-client.js"], externals: null, providerModule: true }
 });
