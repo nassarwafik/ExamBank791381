@@ -10,7 +10,13 @@
 // status, its evidence and the merged pull request(s) behind it. The test fails BY NAME when a status changes without such an entry,
 // when an entry does not match the table, names no merged pull request or carries no evidence, or when the G totals or the list of
 // changes written in the markdown no longer match the data.
+// Review Fix 1 of G2: the criteria themselves (description, measurement method, pass condition, severity, in table order) and the
+// G status column are pinned by SHA-256 digests taken from the G table as merged (610d3bb4), and the critical and high criteria are
+// pinned by name. A change to a criterion's text or severity, or a consistent rewrite of the G column, fails the test BY NAME; it can
+// only pass again by an owner decision that updates the pin in a reviewed pull request (the owner's rule: acceptance criteria are not
+// changed to raise the score).
 import { describe, it, expect } from "vitest";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,6 +36,20 @@ const PRIORITIES = ["P0", "P1", "P2", "P3", "—"];
 const PER_DOMAIN = 20;
 const BASELINE = "f4fcd38a32d4e8f58bfb807af417d36f35843d1b"; // G2: main measured by the re-score (merge of #1015)
 const G_BASELINE = "d394eae077653b65b4b9a416360b54402ad8f0e3"; // G: main measured by the first score (merge of #977)
+
+/** SHA-256 of JSON.stringify(rows.map(r => [id, domain, description, measurement_method, pass_condition, severity])), as in G. */
+const CRITERIA_DIGEST = "b0fbf47ee1cc4f18c170465ff3e3836911e9521244a914fa05affd4c5154867b";
+/** SHA-256 of JSON.stringify(rows.map(r => [id, g_status[id]])): the G statuses as merged in G (status_main of 610d3bb4). */
+const G_STATUS_DIGEST = "17b67ee5e7883cabe1aec9f74f6777e45e6c5c9ec97d17bafbc6d70da4b53035";
+const CRITICAL_IDS = ["EX-01", "EX-02", "EX-03", "EX-14", "EX-16", "EX-20", "GR-01", "GR-04", "GR-07", "GR-08", "GR-09", "GR-10",
+  "GR-11", "PR-01", "PR-02", "PR-04", "PR-06", "PR-07", "PR-08", "PR-10", "PR-19", "PF-10", "LB-01", "LB-02", "LB-03", "LB-17",
+  "OP-01", "OP-02"];
+const HIGH_IDS = ["EX-04", "EX-05", "EX-07", "EX-08", "EX-09", "EX-10", "EX-11", "EX-13", "EX-15", "EX-18", "GR-02", "GR-03",
+  "GR-05", "GR-06", "GR-12", "GR-13", "GR-14", "GR-15", "GR-16", "GR-20", "PR-03", "PR-05", "PR-09", "PR-11", "PR-13", "PR-16",
+  "PR-18", "PR-20", "PF-01", "PF-06", "PF-07", "PF-11", "PF-12", "PF-13", "PF-14", "PF-15", "TE-01", "TE-09", "TE-15", "ST-01",
+  "ST-03", "ST-04", "ST-12", "ST-14", "ST-15", "ST-17", "ST-18", "LB-04", "LB-05", "LB-06", "LB-07", "LB-08", "LB-13", "LB-19",
+  "OP-07", "OP-08", "OP-10", "OP-11", "OP-12", "OP-14", "OP-15", "OP-19"];
+const sha256 = text => crypto.createHash("sha256").update(text, "utf8").digest("hex");
 
 const dataText = read(DATA_FILE);
 const md = read(MD_FILE);
@@ -239,6 +259,12 @@ describe("Phase G2 re-score — the G column stays and every change is named", (
     expect(bad.map(c => (c && c.id) || "?"), "change entries that do not match the table, lack evidence or name no merged pull request").toEqual([]);
   });
 
+  it("each pull request a change names is cited in that change's own evidence («الطلب N»)", () => {
+    const missing = g2Changes.flatMap(c => (Array.isArray(c?.prs) ? c.prs : [])
+      .filter(n => !new RegExp("الطلب " + n + "(?![0-9])").test(String(c.evidence || ""))).map(n => c.id + " #" + n));
+    expect(missing, "pull requests named by a change but not cited in its evidence").toEqual([]);
+  });
+
   it("a status raised to PASS carries the same evidence in its row as in its change entry", () => {
     const byId = Object.fromEntries(records.map(r => [r.id, r]));
     const bad = g2Changes.filter(c => c && c.g2 === "PASS" && byId[c.id]?.evidence !== c.evidence);
@@ -271,5 +297,22 @@ describe("Phase G2 re-score — the G column stays and every change is named", (
       expect(row[2], c.id + " G2 status").toBe("`" + c.g2 + "`");
       for (const n of c.prs) expect(row.join(" "), c.id + " names #" + n).toMatch(new RegExp("(?<![0-9])" + n + "(?![0-9])"));
     }
+  });
+});
+
+describe("Phase G2 re-score — the criteria and the G column are pinned", () => {
+  it("no criterion's description, measurement method, pass condition or severity changed since G (digest pinned)", () => {
+    const now = JSON.stringify(raw.map(r => [r?.id, r?.domain, r?.description, r?.measurement_method, r?.pass_condition, r?.severity]));
+    expect(sha256(now), "criteria digest: a criterion's text or severity changed; only an owner decision may update the pin").toBe(CRITERIA_DIGEST);
+  });
+
+  it("the critical and the high criteria are exactly the pinned ones", () => {
+    expect(raw.filter(r => r?.severity === "حرجة").map(r => r.id), "critical criteria").toEqual(CRITICAL_IDS);
+    expect(raw.filter(r => r?.severity === "عالية").map(r => r.id), "high criteria").toEqual(HIGH_IDS);
+  });
+
+  it("the G status column is the one merged in G (digest pinned)", () => {
+    const now = JSON.stringify(raw.map(r => [r?.id, gStatus[r?.id]]));
+    expect(sha256(now), "G status digest: the G column was rewritten").toBe(G_STATUS_DIGEST);
   });
 });

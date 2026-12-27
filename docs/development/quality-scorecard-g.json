@@ -392,7 +392,7 @@
       "id": "PR-17",
       "g": "PARTIAL",
       "g2": "PASS",
-      "evidence": "قرار المالك المكتوب في شكل النسخة ومدتها: `docs/enterprise-shared-device-protection-b3.md:186-195` (القرارات O1 وO2 وO3 في 2026-12-23: اسم معتم لا يحمل معرّف الطالب ولا الواجب، وبقاء النسخة حتى آخر موعد معروف للمحاولة وثلاثة أيام، وحد احتياطي 30 يومًا لمحاولة بلا موعد، وخروج الطالب يزيل نسخه هو بعد السؤال)، و`docs/enterprise-school-lab-mode-o4.md:199-210` (القرارات O4-Q1 إلى O4-Q5 في 2026-12-24: «وضع مختبر المدرسة» بمفتاح لكل صف يبقي النسخة في التبويب وحده). التنفيذ: `src/student/exam/answerJournal.ts:11-30`، والاختباران `src/student/exam/deviceCopies.b3.test.ts` و`src/student/exam/labMode.o4.test.ts`، نجحا في «Quality Gate — Tests & Build» في `azure-static-web-apps-white-grass-0ce642c10.yml` على `f4fcd38a` (التشغيل 52013615607، المحاولة 1). المرحلتان B3 (الطلب 985، `6caef274`) وO4 (الطلب 1003، `a222f0a1`).",
+      "evidence": "قرار المالك المكتوب في مدة النسخة وفي مكانها على الجهاز المشترك: `docs/enterprise-shared-device-protection-b3.md:186-196` (القرارات O1 وO2 وO3 في 2026-12-23: خروج الطالب يزيل نسخه هو وكل نسخة لم تعد لازمة بعد السؤال، وبقاء النسخة حتى آخر موعد معروف للمحاولة وثلاثة أيام، وحد احتياطي 30 يومًا لمحاولة بلا موعد؛ وقرار O4 أن يكون «وضع مختبر المدرسة» بمفتاح لكل صف في مرحلة لاحقة)، و`docs/enterprise-school-lab-mode-o4.md:199-210` (القرارات O4-Q1 وQ2 وQ3 وQ5 في 2026-12-24: في وضع المختبر تبقى النسخة في التبويب وحده، والخروج يسأل أولًا، ولا تُقصَّر المدد، ومعلم الصف يغيّر الإعداد). وقبل المالك بقرارات O1 إلى O4 أن تبقى الإجابات مقروءة بأدوات المطور ما دامت النسخة باقية (`docs/enterprise-shared-device-protection-b3.md:73-80`). أما الاسم المعتم الذي لا يحمل معرّف الطالب ولا الواجب، وربط النسخة بالطالب والمحاولة، فتصميم تقني في B3 (`docs/enterprise-shared-device-protection-b3.md:48-71`)، لا قرار مالك. يبقى خارج الشرط: تشفير النسخة بمفتاح عند الخادم (القرار O5) غير مقرر، وتوصية الوثيقة «ليس الآن» (`:206`). التنفيذ: `src/student/exam/answerJournal.ts:11-30`، والاختباران `src/student/exam/deviceCopies.b3.test.ts` و`src/student/exam/labMode.o4.test.ts`، نجحا في «Quality Gate — Tests & Build» في `azure-static-web-apps-white-grass-0ce642c10.yml` على `f4fcd38a` (التشغيل 52013615607، المحاولة 1). المرحلتان B3 (الطلب 985، `6caef274`) وO4 (الطلب 1003، `a222f0a1`).",
       "prs": [
         985,
         1003
@@ -652,7 +652,7 @@
       "pass_condition": "رسالة خاصة بالبدء، وإعادة محاولة تلقائية، ولا محاولة مكررة.",
       "status_main": "FAIL",
       "evidence": "`api/src/functions/student-submission.js:37` و`:193`: الرد `503` بنص الحفظ عند انشغال قفل الواجب أثناء البدء، والواجهة لا تعيد المحاولة (`docs/performance-scalability-baseline-d.md:256`). B2 (الطلب 982) أضاف إعادة محاولة آلية للحفظ لا للبدء؛ رد البدء لم يتغير.",
-      "improvement_needed": "مرحلة البدء عند الجرس (H4-2 في خطة H): رد التكرار دون قفل، وإعادة محاولة، ورسالة خاصة.",
+      "improvement_needed": "H4-2 في الخطة الرئيسية (البدء عند الجرس في خطة H4): رد التكرار دون قفل، وإعادة محاولة، ورسالة خاصة.",
       "priority": "P1",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -694,7 +694,7 @@
       "pass_condition": "صفر إجابة مؤكدة مفقودة، وكل تسليم حرج ينجح.",
       "status_main": "NOT TESTED",
       "evidence": "لا دليل في المستودع على تمرين بأجهزة حقيقية؛ الموجود محاكاة في كروميوم واختبارات وحدة.",
-      "improvement_needed": "تجربة E6 الميدانية بإذن المالك على بيئة معزولة.",
+      "improvement_needed": "FD1 في الخطة الرئيسية (تجربة E6 في خريطة الطريق) بإذن المالك على بيئة معزولة.",
       "priority": "P1",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -946,7 +946,7 @@
       "pass_condition": "لكل سؤال صعوبة وتمييز وتوزيع بدائل بحد أدنى للمحاولات.",
       "status_main": "PARTIAL",
       "evidence": "الجزء المتحقق: `api/src/functions/assignment-item-analysis.js` يحسب لكل سؤال نسبة الإجابة الصحيحة ومتوسط العلامة والصعوبة (`:18` و`:78`)، وتعرضها `src/assignments/AssignmentDetail.tsx:35` و`:92-93` و`:101` («الأصعب أولًا» وشارة سهل أو متوسط أو صعب). الناقص: معامل التمييز، وتوزيع البدائل، والحد الأدنى للمحاولات قبل عرض الحكم.",
-      "improvement_needed": "مرحلة تحليلات تعليمية (H6 في خطة H): معامل التمييز وتوزيع البدائل بحد أدنى 10 محاولات.",
+      "improvement_needed": "H6-3 (معامل التمييز وتوزيع البدائل بحد أدنى 10 محاولات) وH6-4 (تنبيه السؤال المعيب) في خطة H6.",
       "priority": "P2",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -960,7 +960,7 @@
       "pass_condition": "اقتراح تمرين لكل موضوع ضعيف يقبله المعلم أو يرفضه.",
       "status_main": "FAIL",
       "evidence": "لا مسار ولا واجهة لذلك في `api/src` أو `src` (البحث عن الربط العلاجي لا يجد شيئًا).",
-      "improvement_needed": "مرحلة تحليلات تعليمية (H6)؛ اقتراح للمعلم لا تطبيق آلي.",
+      "improvement_needed": "H6-5 في خطة H6 (الربط العلاجي)؛ اقتراح للمعلم لا تطبيق آلي.",
       "priority": "P3",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -974,7 +974,7 @@
       "pass_condition": "صفر اختلاف، وكل حالة تعذّر تقني محالة للمراجعة.",
       "status_main": "NOT TESTED",
       "evidence": "لا عيّنة حقيقية في المستودع؛ الموجود اختبارات اصطناعية.",
-      "improvement_needed": "مراجعة E7 بعيّنة من الإنتاج يقرها المالك.",
+      "improvement_needed": "FD2 في الخطة الرئيسية (مراجعة E7) بعيّنة من الإنتاج يقرها المالك.",
       "priority": "P1",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -1170,7 +1170,7 @@
       "pass_condition": "اسم مشتق بمفتاح سري، وأقفال بلا أثر دائم.",
       "status_main": "FAIL",
       "evidence": "`api/src/lib/student-auth.js:41-43` بصمة بلا ملح لرمز يساوي رقم الهوية؛ `api/src/lib/login-throttle.js:92-94` قفل باسم البصمة نفسها لا يُحذف؛ تقرير `G-login-hash-design.md` (الخطورة منخفضة إلى متوسطة، تصميم فقط).",
-      "improvement_needed": "قرار المالك ثم مرحلة تنفيذ تصميم G-login (اسم بمفتاح سري وهجرة بدفتر).",
+      "improvement_needed": "قرار المالك ثم PRV1 في الخطة الرئيسية: تصميم G-login (اسم بمفتاح سري وهجرة بدفتر).",
       "priority": "P2",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -1184,7 +1184,7 @@
       "pass_condition": "لا رقم هوية ولا اسم بعد الحذف إلا بقرار احتفاظ مكتوب.",
       "status_main": "FAIL",
       "evidence": "`api/src/functions/student-submission.js:70` ينسخ رقم الهوية (`studentCode`) والاسم إلى كل تسليم، ويبقيان بعد حذف الطالب (تقرير C §0 البند 7).",
-      "improvement_needed": "قرار المالك في الاحتفاظ ثم مرحلة تقليل البيانات.",
+      "improvement_needed": "قرار المالك في الاحتفاظ ثم PRV2 في الخطة الرئيسية (تقليل البيانات).",
       "priority": "P2",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -1211,7 +1211,7 @@
       "measurement_method": "قراءة الشيفرة ومراجعة قرار الخصوصية.",
       "pass_condition": "قرار مالك مكتوب في شكل النسخة ومدتها.",
       "status_main": "PASS",
-      "evidence": "قرار المالك المكتوب في شكل النسخة ومدتها: `docs/enterprise-shared-device-protection-b3.md:186-195` (القرارات O1 وO2 وO3 في 2026-12-23: اسم معتم لا يحمل معرّف الطالب ولا الواجب، وبقاء النسخة حتى آخر موعد معروف للمحاولة وثلاثة أيام، وحد احتياطي 30 يومًا لمحاولة بلا موعد، وخروج الطالب يزيل نسخه هو بعد السؤال)، و`docs/enterprise-school-lab-mode-o4.md:199-210` (القرارات O4-Q1 إلى O4-Q5 في 2026-12-24: «وضع مختبر المدرسة» بمفتاح لكل صف يبقي النسخة في التبويب وحده). التنفيذ: `src/student/exam/answerJournal.ts:11-30`، والاختباران `src/student/exam/deviceCopies.b3.test.ts` و`src/student/exam/labMode.o4.test.ts`، نجحا في «Quality Gate — Tests & Build» في `azure-static-web-apps-white-grass-0ce642c10.yml` على `f4fcd38a` (التشغيل 52013615607، المحاولة 1). المرحلتان B3 (الطلب 985، `6caef274`) وO4 (الطلب 1003، `a222f0a1`).",
+      "evidence": "قرار المالك المكتوب في مدة النسخة وفي مكانها على الجهاز المشترك: `docs/enterprise-shared-device-protection-b3.md:186-196` (القرارات O1 وO2 وO3 في 2026-12-23: خروج الطالب يزيل نسخه هو وكل نسخة لم تعد لازمة بعد السؤال، وبقاء النسخة حتى آخر موعد معروف للمحاولة وثلاثة أيام، وحد احتياطي 30 يومًا لمحاولة بلا موعد؛ وقرار O4 أن يكون «وضع مختبر المدرسة» بمفتاح لكل صف في مرحلة لاحقة)، و`docs/enterprise-school-lab-mode-o4.md:199-210` (القرارات O4-Q1 وQ2 وQ3 وQ5 في 2026-12-24: في وضع المختبر تبقى النسخة في التبويب وحده، والخروج يسأل أولًا، ولا تُقصَّر المدد، ومعلم الصف يغيّر الإعداد). وقبل المالك بقرارات O1 إلى O4 أن تبقى الإجابات مقروءة بأدوات المطور ما دامت النسخة باقية (`docs/enterprise-shared-device-protection-b3.md:73-80`). أما الاسم المعتم الذي لا يحمل معرّف الطالب ولا الواجب، وربط النسخة بالطالب والمحاولة، فتصميم تقني في B3 (`docs/enterprise-shared-device-protection-b3.md:48-71`)، لا قرار مالك. يبقى خارج الشرط: تشفير النسخة بمفتاح عند الخادم (القرار O5) غير مقرر، وتوصية الوثيقة «ليس الآن» (`:206`). التنفيذ: `src/student/exam/answerJournal.ts:11-30`، والاختباران `src/student/exam/deviceCopies.b3.test.ts` و`src/student/exam/labMode.o4.test.ts`، نجحا في «Quality Gate — Tests & Build» في `azure-static-web-apps-white-grass-0ce642c10.yml` على `f4fcd38a` (التشغيل 52013615607، المحاولة 1). المرحلتان B3 (الطلب 985، `6caef274`) وO4 (الطلب 1003، `a222f0a1`).",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1240,7 +1240,7 @@
       "pass_condition": "الإعدادات مفعّلة، والتمرين يعيد البيانات بلا فقد.",
       "status_main": "NOT TESTED",
       "evidence": "`docs/operations-backup-restore.md` يصف الإعدادات فقط؛ تمرين E9 (`api/tests/school-recovery-e9.test.js`) اصطناعي في الذاكرة، ويقول `docs/operations-school-recovery-e9.md` إنه لا يثبت الاحتفاظ في السحابة ولا زمن الاسترجاع.",
-      "improvement_needed": "المالك يؤكد الإعدادات، ثم تمرين استرجاع معزول (E9، الأسبوع 24).",
+      "improvement_needed": "المالك يؤكد الإعدادات (قراءة فقط)، ثم DR1 وDR2 في الخطة الرئيسية: أداة تحقق ثم تمرين استرجاع معزول (E9 في خريطة الطريق).",
       "priority": "P0",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -1296,7 +1296,7 @@
       "pass_condition": "الشاشات غير اللازمة للدخول خارج الرسم الأولي.",
       "status_main": "FAIL",
       "evidence": "`src/main.tsx:7` يستورد `src/App.tsx` مباشرة، والملف 8190 سطرًا. نقلت P2 (الطلب 983) غلاف المعلم وكتالوج الأسئلة خارج الرسم الأولي، لكن `src/App.tsx` نفسه وبناء الامتحان فيه ما زالا في الرسم الأولي.",
-      "improvement_needed": "تقسيم تدريجي مسبوق باختبارات السلوك (H2).",
+      "improvement_needed": "H2-0 ثم H2-1 إلى H2-5 في خطة H2: تقسيم تدريجي مسبوق باختبارات السلوك.",
       "priority": "P2",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -1338,7 +1338,7 @@
       "pass_condition": "القراءة بمفتاح الصف والمعلم، والكلفة لا تنمو ببيانات الآخرين.",
       "status_main": "FAIL",
       "evidence": "`api/src/functions/assignment-results.js:101` و`:144`؛ `api/src/functions/assignment-progress.js:42`؛ `api/src/functions/manage-students.js:189`؛ `api/src/functions/assignment-item-analysis.js:33`؛ `api/src/functions/manage-classrooms.js:221` و`:244` و`:705`؛ `docs/performance-scalability-baseline-d.md:185-191` (المرحلة D مدموجة في `0af1f461` (الطلب 976)): 12610 و11002 و12607 تنزيلًا عند 500 طالب و20 معلمًا آخر. لم يغيّر أي طلب مدموج بعد `d394eae0` هذه القراءات.",
-      "improvement_needed": "تخفيف بالذاكرة المؤقتة ثم فهرس أعضاء بلا نتائج سلبية خاطئة (H1-1 وH1-3) بقرار المالك، يشمل كل المواضع السبعة المذكورة.",
+      "improvement_needed": "H1-1 (تخفيف بالذاكرة المؤقتة) ثم H1-2 وH1-3 (فهرس أعضاء بلا نتائج سلبية خاطئة) ثم H1-4 (تحويل القراءات، يعتمده المالك)، يشمل كل المواضع السبعة المذكورة.",
       "priority": "P1",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -1366,7 +1366,7 @@
       "pass_condition": "قراءة واحدة لمستند الواجب.",
       "status_main": "FAIL",
       "evidence": "`docs/performance-scalability-baseline-d.md:91`: الحفظ يقرأ 30.5 ك.ب ليكتب 1.6 ك.ب لأنه ينزّل مستند الواجب كاملًا مرتين.",
-      "improvement_needed": "تحسين صغير بعد المرحلة B (صفحة الامتحان أولًا).",
+      "improvement_needed": "H4-3 في خطة H4: الحفظ ينزّل مستند الواجب مرة واحدة.",
       "priority": "P3",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -1408,7 +1408,7 @@
       "pass_condition": "تقرير لكل حمل بالأزمنة والأخطاء والكلفة.",
       "status_main": "PARTIAL",
       "evidence": "الجزء المتحقق: خط أساس محلي قابل للإعادة حتى 50 طالبًا متزامنًا بالأزمنة والأخطاء وعدد عمليات التخزين (`docs/performance-scalability-baseline-d.md` §2 و§1، وطريقة الإعادة فيه؛ `api/tests/exam-path-storage-counts-d.test.js`). المرحلة D مدموجة في `0af1f461` (الطلب 976). الناقص: لا 150 ولا 500، ولا بيئة غير الإنتاج بقفل التخزين الحقيقي، ولا كلفة.",
-      "improvement_needed": "قياس E2 على بيئة معزولة بعد قرار المالك في الحمل المعتمد.",
+      "improvement_needed": "H1-5 في الخطة الرئيسية (قياس E2) على بيئة معزولة يوفرها المالك، بعُدّة LD0.",
       "priority": "P1",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -1422,7 +1422,7 @@
       "pass_condition": "المئين 95 أقل من ثانيتين.",
       "status_main": "NOT TESTED",
       "evidence": "لا قياس زمني على بيئة حقيقية في المستودع.",
-      "improvement_needed": "قياس E2.",
+      "improvement_needed": "قياس H1-5 (E2).",
       "priority": "P1",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -1436,7 +1436,7 @@
       "pass_condition": "المئين 95 أقل من ثانية.",
       "status_main": "NOT TESTED",
       "evidence": "لا قياس زمني على بيئة حقيقية في المستودع.",
-      "improvement_needed": "قياس E2.",
+      "improvement_needed": "قياس H1-5 (E2).",
       "priority": "P1",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -1450,7 +1450,7 @@
       "pass_condition": "صفر `503` ظاهر والمئين 95 أقل من 3 ثوانٍ.",
       "status_main": "NOT TESTED",
       "evidence": "لا قياس حقيقي؛ نموذج المرحلة D (`docs/performance-scalability-baseline-d.md` §2c، ليس قياس إنتاج) يتوقع انتظار نحو 8 ثوانٍ وردود `503` لجزء من الطلاب.",
-      "improvement_needed": "قياس في الإنتاج بإذن المالك ثم مرحلة البدء دون قفل (H4-2د).",
+      "improvement_needed": "قياس H1-5 على بيئة معزولة (أو في الإنتاج بإذن المالك)، ثم H4-2د (البدء دون قفل) إن لزم.",
       "priority": "P1",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -1478,7 +1478,7 @@
       "pass_condition": "تقرير السلّم بلا خطأ عزل ولا صفر.",
       "status_main": "NOT TESTED",
       "evidence": "عُدّة الشهادة موجودة (`runner/tests/load/`)، ولا تقرير تشغيل على بيئة حقيقية في المستودع؛ قياسات `runner/deploy/azure-vm/smoke-matrix.md:57` على حاوية تطوير.",
-      "improvement_needed": "تشغيل الشهادة على بيئة تجريبية بإذن المالك.",
+      "improvement_needed": "LD2 في الخطة الرئيسية: تشغيل الشهادة على آلة تجريبية بإذن المالك.",
       "priority": "P2",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -1520,7 +1520,7 @@
       "pass_condition": "حد بالبايت وإزالة الخانات القديمة.",
       "status_main": "FAIL",
       "evidence": "`docs/read-cost-baseline-perf1.md:113-115`: الحد يعدّ المحارف لا البايتات (حتى نحو 64 م.ب لكل عنوان تخزين)، وكل تدوير لتوقيع الوصول المشترك يترك خانة لا تُحرر.",
-      "improvement_needed": "مرحلة صغيرة لحد بالبايت وإزالة الخانات القديمة.",
+      "improvement_needed": "MC1 في الخطة الرئيسية: حد بالبايت وإزالة الخانات القديمة.",
       "priority": "P2",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -1534,7 +1534,7 @@
       "pass_condition": "الحد المتفق عليه متحقق.",
       "status_main": "NOT TESTED",
       "evidence": "لا قياس على هاتف في المستودع.",
-      "improvement_needed": "قياس E6 على أجهزة حقيقية.",
+      "improvement_needed": "PFM1 في الخطة الرئيسية (قياس E6) بالحد الذي يقرره المالك (ق15).",
       "priority": "P2",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -1548,7 +1548,7 @@
       "pass_condition": "24 محاولة ناجحة من 25 على الأقل، وصفر نشر غير مقصود.",
       "status_main": "NOT TESTED",
       "evidence": "لا سجل اختبار استعمال في المستودع.",
-      "improvement_needed": "تجربة E5 الميدانية.",
+      "improvement_needed": "FD3 = H4-7 (تجربة E5 الميدانية).",
       "priority": "P1",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -1590,7 +1590,7 @@
       "pass_condition": "كل زر صف له وصف بالنص المرئي، ولا مخالفة `label-content-name-mismatch`.",
       "status_main": "PARTIAL",
       "evidence": "الجزء المتحقق: المرحلة E مدموجة في `17649d18` (الطلب 972)، وكل زر صف موصوف بنصه المرئي: `src/teacher/TeacherTodayHub.tsx:132` و`:167` و`:199` و`:446` (`aria-describedby`)، واختبار `src/teacher/TeacherTodayHub.rowDescription.e.test.tsx:58` و`:71` و`:96`. الباقي: الاسم المسموع لا يبدأ بالنص المرئي، فتبقى قاعدة `label-content-name-mismatch` في `axe-core` 4.14.1 (تقرير المرحلة E §4 العيب 2).",
-      "improvement_needed": "قرار المالك في صياغة الأسماء لتبدأ بالنص المرئي.",
+      "improvement_needed": "قرار المالك في صياغة الأسماء (ق11) ثم H3-2 في خطة H3.",
       "priority": "P2",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -1604,7 +1604,7 @@
       "pass_condition": "اختصار مع النص الكامل في التلميح والجدول.",
       "status_main": "FAIL",
       "evidence": "تقرير المرحلة E §4 العيب 3؛ `src/TeacherDashboard.tsx:180-186` و`:167-173`.",
-      "improvement_needed": "قرار المالك في طول الاختصار ثم إصلاح بنمط `src/reports/insights.ts:104`.",
+      "improvement_needed": "قرار المالك في طول الاختصار (ق11) ثم H3-4 في خطة H3، بنمط `src/reports/insights.ts:104`.",
       "priority": "P3",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -1771,7 +1771,7 @@
       "measurement_method": "جولة لوحة مفاتيح في كروميوم.",
       "pass_condition": "صفر محطة بلا مؤشر.",
       "status_main": "PASS",
-      "evidence": "تقرير المرحلة E §3: صفر محطات بلا مؤشر، ورابط التجاوز أولًا، والدرج يحصر التركيز 40 ضغطة ويغلق بالهروب. الدليل خارج المستودع ولا يُعاد إنتاجه منه؛ مراجعته `review-E-rr1.md` نظيفة؛ وأُعيد القياس في G2 على بناء `f4fcd38a` (محليًا، خارج المستودع: `G2-audit/shots/g2-probe-light/record.json` و`g2-probe2-light/record.json`): 84 و69 و73 محطة على المقاسات الثلاثة كلها بمؤشر تركيز، ورابط «تجاوز إلى المحتوى» أول محطة وينقل التركيز إلى `#eb-main`، والدرج على 360 و768 بكسل نافذة حوار تحصر التركيز (صفر محطة خارجها) وتعيده إلى زر القائمة عند الإغلاق",
+      "evidence": "تقرير المرحلة E §3: صفر محطات بلا مؤشر، ورابط التجاوز أولًا، والدرج يحصر التركيز 40 ضغطة ويغلق بالهروب. الدليل خارج المستودع ولا يُعاد إنتاجه منه؛ مراجعته `review-E-rr1.md` نظيفة؛ وأُعيد القياس في G2 على بناء `f4fcd38a` (محليًا، خارج المستودع: `G2-audit/shots/g2-probe-light/record.json` و`g2-probe2-light/record.json`): 83 و68 و72 محطة على المقاسات الثلاثة كلها بمؤشر تركيز (والمحطة الأخيرة التي تعيد التركيز إلى الصفحة نفسها لا تُعد)، ورابط «تجاوز إلى المحتوى» أول محطة وينقل التركيز إلى `#eb-main`، والدرج على 360 و768 بكسل نافذة حوار تحصر التركيز (صفر محطة خارجها) وتعيده إلى زر القائمة عند الإغلاق",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1800,7 +1800,7 @@
       "pass_condition": "تقرير زمني قبل وبعد.",
       "status_main": "NOT TESTED",
       "evidence": "لا قياس لزمن المهام في المستودع.",
-      "improvement_needed": "ضمن تجربة E5.",
+      "improvement_needed": "FD3 بجولتين قبل التحسين وبعده (تجربة E5).",
       "priority": "P2",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -1898,7 +1898,7 @@
       "pass_condition": "صفر مخالفات في بوابة تشمل صفحة الامتحان وبوابة الطالب ولوحة المعلم.",
       "status_main": "PARTIAL",
       "evidence": "التدقيق في بوابات `classes-students-browser-u1.yml` و`learning-reader-browser-l8.yml` و`owner-dashboard-e2e.yml` وغيرها؛ البوابة البصرية تلتقط بلا تدقيق (`scripts/ux-visual-gate.mjs:38`: `AUDIT: \"\"`)، فلا بوابة لصفحة الامتحان ولوحة المعلم؛ المرحلة E قاست صفرًا محليًا بالإصدار 4.10.2.",
-      "improvement_needed": "إضافة التدقيق إلى البوابة البصرية لصفحات الطالب والمعلم، وترقية `axe-core` بقرار المالك.",
+      "improvement_needed": "A11Y1 في الخطة الرئيسية (التدقيق داخل البوابة البصرية لصفحات الطالب والمعلم) وH3-3 (ترقية `axe-core`)، بموافقة المالك على تغيير البوابة (ق12).",
       "priority": "P2",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -1954,7 +1954,7 @@
       "pass_condition": "لا محتوى مقصوص ولا زر محجوب.",
       "status_main": "NOT TESTED",
       "evidence": "لا قياس للتكبير في المستودع ولا في تقرير E.",
-      "improvement_needed": "تدقيق E4 بالتكبير.",
+      "improvement_needed": "H3-8 في خطة H3 (تدقيق E4 بالتكبير).",
       "priority": "P2",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -1968,7 +1968,7 @@
       "pass_condition": "إكمال الامتحان وسماع حالة الحفظ.",
       "status_main": "NOT TESTED",
       "evidence": "الموجود شجرة الوصول في كروميوم فقط.",
-      "improvement_needed": "تدقيق E4 بقارئ شاشة.",
+      "improvement_needed": "FD5 في الخطة الرئيسية (تدقيق E4 بقارئ شاشة).",
       "priority": "P2",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -2010,7 +2010,7 @@
       "pass_condition": "نجاح كل المحاولات الحرجة.",
       "status_main": "NOT TESTED",
       "evidence": "الموجود محاكاة مقاس الهاتف في كروميوم فقط.",
-      "improvement_needed": "تجربة E6.",
+      "improvement_needed": "FD4 = H5-6 (تجربة E6).",
       "priority": "P1",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -2024,7 +2024,7 @@
       "pass_condition": "38 محاولة ناجحة من 40 على الأقل.",
       "status_main": "NOT TESTED",
       "evidence": "لا سجل اختبار استعمال.",
-      "improvement_needed": "تجربة E6.",
+      "improvement_needed": "FD4 = H5-6 (تجربة E6).",
       "priority": "P1",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -2261,8 +2261,8 @@
       "measurement_method": "سير العمل على رأس الفرع الرئيسي.",
       "pass_condition": "كل بوابة شُغلت ونجحت على الرأس نفسه.",
       "status_main": "PARTIAL",
-      "evidence": "البوابات موجودة ونجحت في آخر تشغيل لكل منها على رؤوس طلبات دمج أقدم (مثل `automata-lab-browser.yml` على `9480407e`، و`interactive-3d-browser-21c.yml` على `12beb3aa`)، ولم تُشغَّل على `57f7303e` بسبب مرشح المسارات.",
-      "improvement_needed": "تشغيل دوري أسبوعي لكل البوابات على الفرع الرئيسي (تغيير سير عمل يحتاج موافقة).",
+      "evidence": "البوابات موجودة ونجحت في آخر تشغيل لكل منها على رؤوس طلبات دمج أقدم (مثل `automata-lab-browser.yml` على `9480407e`، و`interactive-3d-browser-21c.yml` على `12beb3aa`)، ولم تُشغَّل أي بوابة منها على `f4fcd38a` (ولا على `57f7303e` في G) بسبب مرشح المسارات.",
+      "improvement_needed": "LBG1 في الخطة الرئيسية: تشغيل دوري لكل البوابات على الفرع الرئيسي، أو قرار المالك في الصياغة (ق22).",
       "priority": "P3",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -2276,7 +2276,7 @@
       "pass_condition": "48 من 50 صحيحة المحتوى.",
       "status_main": "NOT TESTED",
       "evidence": "لا سجل مراجعة بشرية في المستودع.",
-      "improvement_needed": "مراجعة E8 بمعلمين.",
+      "improvement_needed": "FD6 في الخطة الرئيسية (مراجعة E8 بمعلمين).",
       "priority": "P1",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -2290,7 +2290,7 @@
       "pass_condition": "كل مثال يعطي مخرجه الموثق.",
       "status_main": "PARTIAL",
       "evidence": "`api/tests/learning-run-899371.test.js` و`api/tests/coding-lab-899371.test.js` تغطي كتابًا واحدًا؛ إثبات `prove:ds-course` يحتاج بيئة .NET وليس في التكامل المستمر.",
-      "improvement_needed": "تعميم اختبار المخرجات على كل الكتب.",
+      "improvement_needed": "LBX1 في الخطة الرئيسية: تعميم اختبار المخرجات على كل الكتب.",
       "priority": "P3",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -2430,7 +2430,7 @@
       "pass_condition": "ميزانية مكتوبة تنقص في كل مرحلة.",
       "status_main": "FAIL",
       "evidence": "233 تحذيرًا على `f4fcd38a` (التشغيل 52013615607، المحاولة 1؛ كانت 231 على `d394eae0`) ولا ميزانية لها في `package.json` ولا في `scripts/`.",
-      "improvement_needed": "ميزانية تحذيرات لا تزيد، ثم تنقص.",
+      "improvement_needed": "LNT1 في الخطة الرئيسية: ميزانية تحذيرات لا تزيد، ثم تنقص.",
       "priority": "P3",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -2444,7 +2444,7 @@
       "pass_condition": "`strict` مفعّل للواجهة.",
       "status_main": "FAIL",
       "evidence": "`tsconfig.app.json` بلا `strict`.",
-      "improvement_needed": "تفعيل تدريجي لكل مجلد (H2).",
+      "improvement_needed": "H2-6 في خطة H2: تفعيل تدريجي لكل مجلد.",
       "priority": "P2",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -2458,7 +2458,7 @@
       "pass_condition": "كل جزء في وحدة مستقلة باختبارات سلوك.",
       "status_main": "PARTIAL",
       "evidence": "الطلب 957 أخرج فحوص جودة الامتحان إلى `src/examDraftQualityChecks.ts`؛ ما زال `src/App.tsx` 8190 سطرًا على `f4fcd38a`، ومكوّن `App` وحده من السطر 458 إلى آخر الملف.",
-      "improvement_needed": "مرحلة E3 تدريجية (H2).",
+      "improvement_needed": "H2-0 ثم H2-2 إلى H2-5 في خطة H2 (E3).",
       "priority": "P2",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -2486,7 +2486,7 @@
       "pass_condition": "آخر تشغيل ناجح، وتشغيل فعلي بالتواتر المجدول تقريبًا.",
       "status_main": "PARTIAL",
       "evidence": "الجزء المتحقق: `production-health.yml` مجدول `13,43 * * * *` (`.github/workflows/production-health.yml:11`)، وآخر تشغيل مجدول نجح (التشغيل 52044837672، المحاولة 1، على `f4fcd38a`)؛ `docs/operations-monitoring.md` §6 و§8. الناقص: أعدتُ القياس في النافذة من `2026-12-20T02:31Z` إلى `2026-12-27T02:31Z`: المتوقع نحو 336 تشغيلًا، والفعلي 29 (نحو 8.6٪)، كلها نجحت؛ الفاصل الوسيط 6.0 ساعات وأكبر فجوة 10.1 ساعة (`/tmp/claude-0/s/674713314006/scratchpad/G2-ev/runs-production-health.yml.tsv`). قرار المالك 16 أُخذ في 2026-12-22 (مسبار مدفوع رخيص)، ولا دليل في المستودع على أنه أُعدّ.",
-      "improvement_needed": "المالك يُعدّ المسبار حسب `docs/operations-monitoring.md` §8.5 ويبلّغ اسمه وفاصله ومواقعه، ثم مرحلة توثيق تسجّل تشغيلًا فعليًا بفاصل ثابت أسبوعًا كاملًا.",
+      "improvement_needed": "المالك يُعدّ المسبار حسب `docs/operations-monitoring.md` §8.5 ويبلّغ اسمه وفاصله ومواقعه، ثم OPS1 في الخطة الرئيسية: مرحلة توثيق تسجّل تشغيلًا فعليًا بفاصل ثابت أسبوعًا كاملًا.",
       "priority": "P1",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -2528,7 +2528,7 @@
       "pass_condition": "آخر تشغيل ناجح، وتشغيل فعلي بالتواتر المجدول تقريبًا.",
       "status_main": "PARTIAL",
       "evidence": "الجزء المتحقق: `coding-grading-recovery.yml` مجدول كل 10 دقائق (`.github/workflows/coding-grading-recovery.yml:13`)، وآخر تشغيل مجدول نجح (التشغيل 52046905596، المحاولة 1، على `f4fcd38a`). وثّقت O1 (الطلب 980) الفاصل الفعلي وحدود المسح ودليل التشغيل (`docs/operations-monitoring.md` §6 و§7)، وعرضت R1 (الطلب 981) «إعادة المحاولة الجماعية» على المعلم لهدف عالق عشر دقائق (`src/assignments/codingRecovery.ts`). الناقص: أعدتُ القياس في النافذة من `2026-12-20T02:51Z` إلى `2026-12-27T02:51Z`: المتوقع نحو 1008 تشغيلات، والفعلي 31 (نحو 3.1٪)، كلها نجحت؛ الفاصل الوسيط 5.6 ساعات وأكبر فجوة 9.9 ساعة (`/tmp/claude-0/s/674713314006/scratchpad/G2-ev/runs-coding-grading-recovery.yml.tsv`). وكل مسح محدود (`api/src/lib/coding/grading-recovery.js:33`). الأثر تأخير فقط، لا صفر ولا علامة خاطئة.",
-      "improvement_needed": "قرار المالك 15 (قبول الفاصل وتوثيقه) نُفّذ توثيقه في O1، ولا يغلق الشرط. يبلغ المعيار `PASS` فقط إن أذن المالك بمشغّل بفاصل ثابت (تغيير سير عمل أو خدمة، يحتاج تفويضًا مكتوبًا، `AGENTS.md` §11)، أو أعاد صياغة المعيار (قرار في الخطة الرئيسية).",
+      "improvement_needed": "قرار المالك 15 (قبول الفاصل وتوثيقه) نُفّذ توثيقه في O1، ولا يغلق الشرط. يبلغ المعيار `PASS` فقط إن أذن المالك بمشغّل بفاصل ثابت (تغيير سير عمل أو خدمة، يحتاج تفويضًا مكتوبًا، `AGENTS.md` §11)، أو أعاد صياغة المعيار (القرار ق14 في الخطة الرئيسية).",
       "priority": "P1",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -2570,7 +2570,7 @@
       "pass_condition": "دليل وسجل تمرين ناجح.",
       "status_main": "PARTIAL",
       "evidence": "`runner/deploy/azure-vm/rollback.md` موجود؛ لا سجل تمرين تراجع في المستودع، ولا دليل تراجع لتطبيق الويب.",
-      "improvement_needed": "تمرين تراجع معزول (E9، الأسبوع 24).",
+      "improvement_needed": "RB1 في الخطة الرئيسية: دليل تراجع الويب وتمرين تراجع معزول (E9).",
       "priority": "P1",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -2626,7 +2626,7 @@
       "pass_condition": "سجل تغييرات لكل إصدار.",
       "status_main": "PARTIAL",
       "evidence": "كل تغيير يدخل بطلب دمج وسجل مرحلة في `docs/`؛ لا سجل تغييرات موجه للمستخدمين (لا ملف `CHANGELOG`).",
-      "improvement_needed": "سجل إصدار مختصر لكل نشر.",
+      "improvement_needed": "OPS5 في الخطة الرئيسية: سجل إصدار مختصر لكل نشر.",
       "priority": "P3",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -2640,7 +2640,7 @@
       "pass_condition": "سجل سبعة أيام بلا إخفاق حرج.",
       "status_main": "NOT TESTED",
       "evidence": "لا إطلاق بعد ولا سجل متابعة.",
-      "improvement_needed": "الأسبوع 26 من الخطة.",
+      "improvement_needed": "OPS7 وFD8 بعد الإطلاق (الأسبوع 26 في خريطة الطريق).",
       "priority": "P2",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -2654,7 +2654,7 @@
       "pass_condition": "دليلان مختصران محدثان.",
       "status_main": "FAIL",
       "evidence": "لا دليل للمعلم أو الطالب في `docs/`.",
-      "improvement_needed": "كتابة الدليلين قبل الإطلاق.",
+      "improvement_needed": "OPS6 في الخطة الرئيسية: الدليلان قبل الإطلاق.",
       "priority": "P2",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
