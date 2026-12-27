@@ -6,6 +6,7 @@ import type { ComponentType } from "react";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { expect, vi } from "vitest";
 import type { ExamDraft, ExamPlan, ExamQuestion } from "../App";
+import { SAVE_LABELS } from "../teacher/saveLabels";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Json = any;
@@ -114,9 +115,9 @@ export async function openFlatExam(App: ComponentType, exam: ExamDraft, routes: 
 /** The exam as the page holds it now: exactly what «حفظ الامتحان» sends. */
 export async function currentExam(api: Api): Promise<ExamDraft> {
   const before = api.bodies("POST /api/save-exam-artifact").length;
-  await click(button("حفظ الامتحان"));
+  await click(button(SAVE_LABELS.saveExam));
   await waitFor(() => expect(api.bodies("POST /api/save-exam-artifact").length).toBe(before + 1), LOAD);
-  await waitFor(() => expect(button("حفظ الامتحان").disabled).toBe(false), LOAD);
+  await waitFor(() => expect(button(SAVE_LABELS.saveExam).disabled).toBe(false), LOAD);
   return api.bodies("POST /api/save-exam-artifact")[before].exam as ExamDraft;
 }
 
