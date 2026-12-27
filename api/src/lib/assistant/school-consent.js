@@ -50,8 +50,9 @@ async function readSchoolConsent(container, schoolId, deps = {}) {
 /**
  * Every stored consent, for the owner's list (display only — the governing read is readSchoolConsent). Keyed by the FILE name: a
  * document whose content names another school reads "invalid" for the school of its file, never shown on another card. A document
- * that does not parse marks only its own school "invalid", so one damaged record never hides the other schools. A storage error of
- * the listing or of a download is thrown (the caller answers 503).
+ * that does not parse marks only its own school "damaged" (H7-3b N1: the owner's action cannot replace it — readSchoolConsent throws
+ * before any write, so the owner route answers 503 — and the card says it needs the operator's repair), so one damaged record never
+ * hides the other schools. A storage error of the listing or of a download is thrown (the caller answers 503).
  */
 async function listSchoolConsents(container, deps = {}) {
   const names = await (deps.listBlobNames || storage.listBlobNames)(container, CONSENT_PREFIX);
@@ -64,7 +65,8 @@ async function listSchoolConsents(container, deps = {}) {
   const out = new Map();
   ids.forEach((schoolId, i) => {
     const r = docs[i];
-    const consent = !r || r.unparsable ? { state: "invalid", parentsInformed: false, recordedAt: "" } : readConsentDocument(r.doc, schoolId);
+    const consent = !r ? { state: "invalid", parentsInformed: false, recordedAt: "" }
+      : r.unparsable ? { state: "damaged", parentsInformed: false, recordedAt: "" } : readConsentDocument(r.doc, schoolId);
     if (consent.state !== "absent") out.set(schoolId, consent);
   });
   return out;

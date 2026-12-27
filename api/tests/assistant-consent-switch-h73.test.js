@@ -204,11 +204,44 @@ describe("H7-3a — the owner records the school's consent (owner session, step-
     const r = await ctx.list();
     expect(r.status).toBe(200);
     const by = Object.fromEntries(r.jsonBody.schools.map(s => [s.schoolId, s]));
-    expect(by[SCHOOL].assistantConsent).toEqual({ state: "invalid", recordedAt: "" });
+    // H7-3b N1: a record that does not parse is "damaged" (the operator repairs it), not "invalid" (which the owner re-records)
+    expect(by[SCHOOL].assistantConsent).toEqual({ state: "damaged", recordedAt: "" });
     expect(by[OTHER_SCHOOL].assistantConsent).toEqual({ state: "granted", recordedAt: "2026-12-20T09:00:00.000Z" });
     expect(by[SCHOOL].teachers).toBe(0);
     // the governing read stays fail-closed: that school's classes cannot be switched on (409 CONSENT_INVALID is not reached — 503)
     await expect(readSchoolConsent(ctx.mem.container, SCHOOL)).rejects.toThrow();
+  });
+
+  it("H7-3b N1 — the owner's action cannot replace a damaged record (503, nothing written or audited): the card's «needs the operator» is true", async () => {
+    const ctx = ownerCtx();
+    ctx.mem.store.set(consentDocName(SCHOOL), { content: Buffer.from("{ not json"), etag: "x" });
+    for (const body of [{ schoolId: SCHOOL, granted: true, parentsInformed: true }, { schoolId: SCHOOL, granted: false }]) {
+      const r = await ctx.call(body);
+      expect(r.status).toBe(503);
+      expect(ctx.mem.store.get(consentDocName(SCHOOL)).content.toString()).toBe("{ not json");
+      expect(ownerAudits(ctx.mem)).toEqual([]);
+    }
+    // a record that parses but is not a valid consent stays "invalid" — and THAT one the owner re-records
+    const v = ownerCtx({ [consentDocName(SCHOOL)]: consent("granted", { parentsInformed: false }) });
+    expect((await v.list()).jsonBody.schools[0].assistantConsent).toEqual({ state: "invalid", recordedAt: "" });
+    expect((await v.call({ schoolId: SCHOOL, granted: true, parentsInformed: true })).status).toBe(200);
+    expect((await v.list()).jsonBody.schools[0].assistantConsent.state).toBe("granted");
+  });
+
+  it("H7-3b N3 — a failure of the consent LISTING itself (not a download) fails the whole list closed (503), never «absent» for every school", async () => {
+    const ctx = ownerCtx({ [consentDocName(SCHOOL)]: consent() });
+    const listBlobsFlat = ctx.mem.container.listBlobsFlat.bind(ctx.mem.container);
+    ctx.mem.container.listBlobsFlat = opts => {
+      if (String((opts && opts.prefix) || "").startsWith(CONSENT_PREFIX)) {
+        return { [Symbol.asyncIterator]() { return { next: async () => { throw Object.assign(new Error("listing down"), { statusCode: 500 }); } }; } };
+      }
+      return listBlobsFlat(opts);
+    };
+    const r = await ctx.list();
+    expect(r.status).toBe(503);
+    expect(JSON.stringify(r.jsonBody)).not.toMatch(/absent/);
+    await expect(consentLib.listSchoolConsents(ctx.mem.container)).rejects.toThrow("listing down");
+    await expect(consentLib.listSchoolConsents(ctx.mem.container, { listBlobNames: async () => { throw new Error("seam down"); } })).rejects.toThrow("seam down");
   });
 
   it("RF1 I4 — a storage failure (not a damaged record) still fails the whole list closed (503)", async () => {

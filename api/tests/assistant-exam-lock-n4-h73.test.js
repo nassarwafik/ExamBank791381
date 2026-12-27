@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { LOCK_CODE, UNLOCKED_REASON, CLOCK_MARGIN_MS, decideAssistantExamLock, extensionCandidate } from "../src/lib/assistant/exam-lock.js";
+import { LOCK_CODE, UNLOCKED_REASON, CLOCK_MARGIN_MS, MAX_EXTENSION_CANDIDATES, decideAssistantExamLock, extensionCandidate } from "../src/lib/assistant/exam-lock.js";
 import { downloadJsonOrNull, listJson, mapConcurrent, getReadConcurrency } from "../src/lib/platform-storage.js";
 import { createMemoryContainer } from "./fixtures/memory-container.js";
 import { instrumentReadCost } from "./helpers/read-cost.js";
@@ -251,5 +251,61 @@ describe("N4 — reason precedence (RF1 I1)", () => {
   it("without the classmate's extension the unknown state is the reason (still locked, never open)", async () => {
     const { result } = await decide({ assignments: [exam("e0", { dueAt: "not a date" }), exam("e1")], submissions: [submitted("e1", "stu-1")] });
     expect(result).toEqual(lockedBy("WINDOW_INVALID"));
+  });
+});
+
+describe("L1 (H7-3b) — the N4 scan is bounded: above MAX_EXTENSION_CANDIDATES closed exams the lock closes WITHOUT listing", () => {
+  // A fixed read-cost test: N closed exams of c-home, each with this student's submission and CLASSMATES submissions (no extension).
+  const CLASSMATES = 3;
+  const closedExams = n => {
+    const assignments = [], submissions = [];
+    for (let i = 0; i < n; i++) {
+      const id = "x" + i;
+      assignments.push(exam(id, { dueAt: iso(NOW - HOUR - i * MIN) }));
+      submissions.push(submitted(id, "stu-1"));
+      for (let k = 0; k < CLASSMATES; k++) submissions.push(submitted(id, "mate-" + k));
+    }
+    return { assignments, submissions };
+  };
+  it("the bound is the measured 16 (docs/enterprise-assistant-route-h73.md §13)", () => {
+    expect(MAX_EXTENSION_CANDIDATES).toBe(16);
+  });
+  it("AT the bound: every candidate is scanned — one listing each, and one download per stored submission — and the answer is open", async () => {
+    const { result, rc } = await decide(closedExams(MAX_EXTENSION_CANDIDATES));
+    expect(result).toEqual(UNLOCKED);
+    expect(rc.listsUnder(SP)).toBe(MAX_EXTENSION_CANDIDATES);
+    for (let i = 0; i < MAX_EXTENSION_CANDIDATES; i++) expect(rc.listsOf(SP + "x" + i + "/")).toBe(1);
+    // own submission per exam (1 each) + the scan's download of every stored submission (1 + CLASSMATES each)
+    expect(rc.downloadsOf(SP)).toBe(MAX_EXTENSION_CANDIDATES * (1 + 1 + CLASSMATES));
+  });
+  it("ONE ABOVE the bound: locked with EXTENSION_SCAN_LIMIT, and not one classmate listing or document is read", async () => {
+    const { result, rc } = await decide(closedExams(MAX_EXTENSION_CANDIDATES + 1));
+    expect(result).toEqual(lockedBy("EXTENSION_SCAN_LIMIT"));
+    expect(rc.listsUnder(SP)).toBe(0);
+    expect(rc.downloadsOf(SP)).toBe(MAX_EXTENSION_CANDIDATES + 1);                             // only the student's own submissions
+  });
+  it("far above the bound the cost stays the same (no listing), and an open extension cannot slip through: still locked", async () => {
+    const spec = closedExams(60);
+    spec.submissions.push(extension("x59", "mate-ext", iso(NOW + HOUR)));
+    const { result, rc } = await decide(spec);
+    expect(result).toEqual(lockedBy("EXTENSION_SCAN_LIMIT"));
+    expect(rc.listsUnder(SP)).toBe(0);
+  });
+  it("the bound counts CANDIDATES only: homework and undated exams do not count toward it", async () => {
+    const spec = closedExams(MAX_EXTENSION_CANDIDATES);
+    for (let i = 0; i < 10; i++) {
+      spec.assignments.push(exam("hw" + i, { assignmentType: "homework" }));
+      spec.assignments.push(exam("nd" + i, { dueAt: null }));
+    }
+    const { result, rc } = await decide(spec);
+    expect(result).toEqual(UNLOCKED);
+    expect(rc.listsUnder(SP)).toBe(MAX_EXTENSION_CANDIDATES);
+  });
+  it("an exam window open for this student already locks: the bound is never reached and nothing is listed", async () => {
+    const spec = closedExams(MAX_EXTENSION_CANDIDATES + 5);
+    spec.assignments.push(exam("live", { dueAt: iso(NOW + HOUR) }));
+    const { result, rc } = await decide(spec);
+    expect(result).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
+    expect(rc.listsUnder(SP)).toBe(0);
   });
 });

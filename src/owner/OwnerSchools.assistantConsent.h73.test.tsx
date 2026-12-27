@@ -118,6 +118,30 @@ describe("H7-3a — the school's consent to the student assistant in «المد�
     expect(status().getAttribute("tabindex")).toBe("-1");   // focusable by the page, not an extra Tab stop
   });
 
+  it("H7-3b N2 — after confirming a WITHDRAWAL (and after cancelling one), focus is on the card's status line, never lost to the page", async () => {
+    routes["POST /api/owner-schools/assistant-consent"] = c => ({ status: 200, body: { ok: true, schoolId: c.body?.schoolId, assistantConsent: { state: "withdrawn", recordedAt: "2026-12-26T10:00:00.000Z" } } });
+    await open();
+    const status = () => within(consentBox("مدرسة الأمل")).getByRole("status");
+    fireEvent.click(within(consentBox("مدرسة الأمل")).getByRole("button", { name: "سحب موافقة المدرسة" }));
+    fireEvent.click(within(screen.getByRole("group", { name: "تأكيد سحب موافقة مدرسة الأمل" })).getByRole("button", { name: "إلغاء" }));
+    expect(document.activeElement).toBe(status());
+    expect(posted()).toEqual([]);
+    fireEvent.click(within(consentBox("مدرسة الأمل")).getByRole("button", { name: "سحب موافقة المدرسة" }));
+    fireEvent.click(within(screen.getByRole("group", { name: "تأكيد سحب موافقة مدرسة الأمل" })).getByRole("button", { name: "تأكيد: سحب الموافقة" }));
+    expect(document.activeElement).toBe(status());
+    expect(document.activeElement).not.toBe(document.body);
+    await waitFor(() => expect(posted().map(c => c.body)).toEqual([{ schoolId: AMAL.schoolId, granted: false, parentsInformed: false }]));
+  });
+
+  it("H7-3b N1 — a DAMAGED record (it does not parse) says the operator must repair it, and offers no action the server would refuse", async () => {
+    routes["GET /api/owner-schools"] = () => ({ status: 200, body: { ok: true, schools: [{ ...NOUR, assistantConsent: { state: "damaged", recordedAt: "" } }, AMAL] } });
+    await open();
+    const box = consentBox("مدرسة النور");
+    expect(within(box).getByRole("status").textContent).toBe("سجل موافقة المدرسة تالف، فالمساعد التعليمي مغلق في صفوفها. لا يمكن تسجيل القرار من جديد من هذه اللوحة: يحتاج السجل إصلاحًا من المشغّل.");
+    expect(within(box).queryAllByRole("button")).toEqual([]);
+    expect(within(box).getByRole("status").textContent).not.toMatch(/سجّل القرار من جديد/);
+  });
+
   it("an unreadable record says so; an older API answer without the field shows no control", async () => {
     routes["GET /api/owner-schools"] = () => ({ status: 200, body: { ok: true, schools: [{ ...NOUR, assistantConsent: { state: "invalid", recordedAt: "" } }, { schoolId: AMAL.schoolId, name: AMAL.name, logo: null, teachers: 0 }] } });
     await open();

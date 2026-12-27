@@ -196,7 +196,9 @@ export async function currentAccessOf(token: string, accountId: string): Promise
 
 // Tadris+ P4-C — school identities (/api/owner-schools). Every change needs a recent step-up.
 // H7-3a — the school's consent to the student assistant (owner decision H7-ق5); absent from an older API answer.
-export type AssistantConsentState = "granted" | "withdrawn" | "absent" | "invalid";
+// "damaged" (H7-3b N1): the stored record does not parse. The owner's action cannot replace it (the server answers 503): the operator
+// repairs it. Until then the assistant stays closed for that school's classes.
+export type AssistantConsentState = "granted" | "withdrawn" | "absent" | "invalid" | "damaged";
 export type AssistantConsent = { state: AssistantConsentState; recordedAt: string };
 export type ManagedSchool = { schoolId: string; name: string; logo: { version: number; updatedAt: string } | null; teachers: number; assistantConsent?: AssistantConsent };
 export const ownerSchoolsApi = {
