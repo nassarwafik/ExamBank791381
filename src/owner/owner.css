@@ -149,6 +149,8 @@
 /* Tadris+ P4-C — «المدارس». Tokens only. */
 .eb-owner-schools { gap: var(--eb-space-4); }
 .eb-owner-school-preview { display: flex; align-items: center; gap: var(--eb-space-3); flex-wrap: wrap; padding: var(--eb-space-2) var(--eb-space-3); border: 1px dashed var(--eb-line); border-radius: var(--eb-r); background: var(--eb-surface); }
+/* H7-3a — the school's consent to the student assistant: a separated block at the end of the school card (wraps on a phone). */
+.eb-owner-school-consent { display: grid; gap: var(--eb-space-2); padding-top: var(--eb-space-2); border-top: 1px solid var(--eb-line); min-width: 0; overflow-wrap: anywhere; }
 .eb-owner-file { position: relative; cursor: pointer; }
 .eb-owner-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .eb-owner-file.is-disabled { opacity: 0.6; cursor: not-allowed; }

@@ -195,14 +195,19 @@ export async function currentAccessOf(token: string, accountId: string): Promise
 }
 
 // Tadris+ P4-C — school identities (/api/owner-schools). Every change needs a recent step-up.
-export type ManagedSchool = { schoolId: string; name: string; logo: { version: number; updatedAt: string } | null; teachers: number };
+// H7-3a — the school's consent to the student assistant (owner decision H7-ق5); absent from an older API answer.
+export type AssistantConsentState = "granted" | "withdrawn" | "absent" | "invalid";
+export type AssistantConsent = { state: AssistantConsentState; recordedAt: string };
+export type ManagedSchool = { schoolId: string; name: string; logo: { version: number; updatedAt: string } | null; teachers: number; assistantConsent?: AssistantConsent };
 export const ownerSchoolsApi = {
   list: (token: string) => call<{ ok: true; schools: ManagedSchool[] }>("/api/owner-schools", { token }),
   create: (token: string, name: string) => call<{ ok: true; school: ManagedSchool }>("/api/owner-schools/create", { method: "POST", token, body: { name } }),
   rename: (token: string, schoolId: string, name: string) => call<{ ok: true; school: Omit<ManagedSchool, "teachers"> }>("/api/owner-schools/rename", { method: "POST", token, body: { schoolId, name } }),
   uploadLogo: (token: string, schoolId: string, dataUrl: string) => call<{ ok: true; school: Omit<ManagedSchool, "teachers"> }>("/api/owner-schools/logo", { method: "POST", token, body: { schoolId, dataUrl } }),
   removeLogo: (token: string, schoolId: string) => call<{ ok: true; school: Omit<ManagedSchool, "teachers"> }>("/api/owner-schools/remove-logo", { method: "POST", token, body: { schoolId } }),
-  link: (token: string, accountId: string, schoolId: string | null) => call<{ ok: true; accountId: string; schoolId: string | null }>("/api/owner-schools/link", { method: "POST", token, body: { accountId, schoolId } })
+  link: (token: string, accountId: string, schoolId: string | null) => call<{ ok: true; accountId: string; schoolId: string | null }>("/api/owner-schools/link", { method: "POST", token, body: { accountId, schoolId } }),
+  // H7-3a — record or withdraw the school's consent to the student assistant (a consent needs the parents informed)
+  assistantConsent: (token: string, schoolId: string, granted: boolean, parentsInformed: boolean) => call<{ ok: true; schoolId: string; assistantConsent: AssistantConsent; unchanged?: boolean }>("/api/owner-schools/assistant-consent", { method: "POST", token, body: { schoolId, granted, parentsInformed } })
 };
 // Tadris+ SK2 (H8-3) — school isolation in observe mode: the owner's switch («إيقاف» / «مراقبة») and what observe recorded. Nothing is
 // ever refused by this mode; enforce is a later phase (H8-5) and the owner's switch.

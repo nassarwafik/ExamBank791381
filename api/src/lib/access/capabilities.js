@@ -38,6 +38,11 @@ const LIST = [
   // automata lab reads a machine from a picture. A PAID service (below) held by NO teaching preset (presets.js): the owner grants it
   // to a teacher by name. It needs the course book the lab is opened from.
   ["learning.automatonImage.use", "آلة من صورة في مختبر الآلات", ["learning.course.view"]],
+  // H7-3a (owner decisions H7-ق1 and H7-ق4; docs/enterprise-assistant-route-h73.md) — the student assistant («المساعد التعليمي»): the
+  // class's teacher switches it on for their own class (manage-classrooms.js "setassistant"), and only for a class whose school's consent
+  // the owner recorded (H7-ق5). A PAID service held by NO published teaching preset (presets.js): the owner grants it by name. The
+  // provider is called by the STUDENT route of the class (H7-3b), so this capability is also checked there, in the enforce mode.
+  ["learning.assistant.use", "تفعيل المساعد التعليمي لطلاب صفوفه", ["learning.course.view"]],
   ["examLibrary.item.view", "قائمة مكتبة الامتحانات"],
   ["examLibrary.item.preview", "معاينة بلا مفاتيح إجابة"],
   ["examLibrary.item.viewKeys", "رؤية مفاتيح الإجابة"],
@@ -144,7 +149,9 @@ const PAID = Object.freeze({
   "examBank.import.use": "تحليل الملف أو الرابط المستورد إلى أسئلة يجري بالذكاء الاصطناعي.",
   "learning.automatonImage.use": "قراءة رسم الآلة من صورة يرفعها المعلم تجري بالذكاء الاصطناعي، وتُحسب كل صورة.",
   "examBuilder.ai.use": "تأليف الأسئلة والامتحانات والسيناريوهات وإصلاحها، توليد صور الأسئلة، واقتراح مخطط العلامات — كلها بالذكاء الاصطناعي.",
-  "reports.ai.use": "تحليل نتائج الطلاب وكتابة ملخصاتها بالذكاء الاصطناعي."
+  "reports.ai.use": "تحليل نتائج الطلاب وكتابة ملخصاتها بالذكاء الاصطناعي.",
+  // H7-3a — a class switch: the teacher's route switches the service on for a class; the provider is reached by the class's students.
+  "learning.assistant.use": "المساعد التعليمي يجيب طلاب الصف من كتبهم بالذكاء الاصطناعي، ويُحسب كل سؤال ضمن سقف شهري للمنصة."
 });
 
 const NAME_RE = /^[a-z][A-Za-z]*\.[a-z][A-Za-z]*\.[a-z][A-Za-z]*$/;

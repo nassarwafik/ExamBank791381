@@ -21,6 +21,7 @@ const ROUTE_CAPABILITIES = Object.freeze({
     reconcileroster: "students.student.edit",
     setclasstype: "classes.class.manage",   // Tadris+ TU1: regular ↔ tutoring is managing the class (no new capability)
     setlabmode: "classes.class.manage",   // Tadris+ O4: «وضع مختبر المدرسة» is a class setting (no new capability)
+    setassistant: "learning.assistant.use",   // H7-3a: the student assistant's class switch — a PAID service, the owner's own grant
     "*": "classes.class.manage"
   },
   "manage-students.js": {
