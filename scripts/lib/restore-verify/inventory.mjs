@@ -117,6 +117,14 @@ export const INVENTORY = Object.freeze([
   e("bank", "platform/feed/", "json", SOT, "low", "mixed", true, [L + "achievement-feed.js"], "منشورات الإنجازات والتفاعل معها"),
   e("bank", "platform/recognition/", "json", SOT, "low", "overwrite", false, [L + "achievement-milestones.js"], "آخر مرحلة قوة رُصدت للطالب"),
 
+  // ── the student assistant (H7-3) ────────────────────────────────────────────────────────────────────────────────────────────
+  e("bank", "platform/assistant/school-consent/", "json", SOT, "high", "cas", true, [L + "assistant/school-consent.js", F + "owner-schools.js"],
+    "موافقة المدرسة على المساعد التعليمي وإعلام الأهل (يسجّلها المالك)"),
+  e("bank", "platform/assistant/cost/", "json", SOT, "medium", "cas", true, [L + "assistant/ask-limits.js"],
+    "دفتر كلفة المساعد الشهري: الحجوزات والتسويات مقابل السقف"),
+  e("bank", "platform/assistant/usage/", "json", SOT, "low", "cas", true, [L + "assistant/ask-usage.js"],
+    "عدّادات استعمال المساعد الشهرية (أعداد فقط، بلا سؤال ولا طالب)"),
+
   // ── messages and notifications ──────────────────────────────────────────────────────────────────────────────────────────────
   e("bank", "platform/messages/direct/", "json", SOT, "high", "mixed", true, [L + "message-store.js"], "المحادثات المباشرة بين المعلم والطالب", { evidence: "direct/" }),
   e("bank", "platform/messages/announcements/", "json", SOT, "high", "mixed", true, [L + "message-store.js"], "إعلانات الصف", { evidence: "announcements/" }),
