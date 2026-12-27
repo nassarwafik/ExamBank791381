@@ -253,4 +253,3 @@ describe("N4 — reason precedence (RF1 I1)", () => {
     expect(result).toEqual(lockedBy("WINDOW_INVALID"));
   });
 });
-
