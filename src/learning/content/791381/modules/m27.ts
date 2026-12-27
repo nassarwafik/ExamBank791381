@@ -456,7 +456,7 @@ const m27: ContentModule = {
             },
             {
               id: "m27-l02-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("بعد "), L("router ospf 1"), T(" يتغيّر المؤشّر إلى "), L("R1(config-router)#"), T(" وهناك تُكتب سطور "), L("network"), T("، كما في الصندوق. الرقم "), L("1"), T(" هو رقم العملية داخل الراوتر، و "), L("0.0.0.3"), T(" هو "), L("wildcard"), T(" الوصلة "), L("/30"), T(".")],
+              spans: [T("بعد "), L("router ospf 1"), T(" يتغيّر المؤشّر إلى "), L("Device(config-router)#"), T(" وهناك تُكتب سطور "), L("network"), T("، كما في الصندوق. الرقم "), L("1"), T(" هو رقم العملية داخل الراوتر، و "), L("0.0.0.3"), T(" هو "), L("wildcard"), T(" الوصلة "), L("/30"), T(".")],
             },
             {
               id: "m27-l02-p03-sim", type: "simulation", origin: "teacher-enrichment",
