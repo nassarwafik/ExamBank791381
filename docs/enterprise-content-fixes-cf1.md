@@ -266,4 +266,3 @@ src/learning/content/791381/summary.m28.test.ts
 **P3:** ملاحظة صفحة OSPF (`m27-l02-p03-note`) كانت تقول `R1(config-router)#` والصندوق `Device(config-router)#`. صُحّحت الملاحظة إلى `Device(config-router)#`، وتبعها رمز في قائمة `batch10`.
 
 **P5 وP6:** في §1.
-
