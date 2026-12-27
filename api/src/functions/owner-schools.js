@@ -32,7 +32,9 @@ const { listSchoolConsents, readSchoolConsent, writeSchoolConsent } = require(".
 //   POST assistant-consent { schoolId, granted: boolean, parentsInformed: boolean } → H7-3a (owner decision H7-ق5): the school's consent
 //                                  to the student assistant, recorded strictly in the owner audit BEFORE it is written. A consent needs
 //                                  parentsInformed true; withdrawing never does. The GET list carries each school's `assistantConsent`
-//                                  ({ state: "granted" | "withdrawn" | "absent" | "invalid", recordedAt }). Without a counting consent a
+//                                  ({ state: "granted" | "withdrawn" | "absent" | "invalid" | "damaged", recordedAt }; "damaged" — a
+//                                  record that does not parse, which only the operator can repair: this action answers 503 for it,
+//                                  H7-3b N1). Without a counting consent a
 //                                  teacher cannot switch the assistant on for a class of that school, and it serves none of its students.
 //
 // Every POST needs a recent second-factor check (step-up) and is written to the owner audit log. A school is presentation only:

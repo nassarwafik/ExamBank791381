@@ -86,7 +86,11 @@ const OWNER_TOOLS = Object.freeze({
   "classify-bank-batch.js": "the platform bank's batch classification (requireOperator: the owner once one exists)",
   "classify-question-preview.js": "the platform bank's classification preview (requireOperator: the owner once one exists)"
 });
-const teacherPaidRoutes = () => paidRouteFiles.filter(f => !OWNER_TOOLS[f]);
+// H7-3b — the ONE student route that reaches a paid provider: the student assistant. A student holds no capability; the paid
+// capability is its class TEACHER's, asked on every request by the class gate (lib/assistant/class-access.js, enforce mode), with the
+// teacher's switch and the school's consent in every mode, then the exam lock and the limits — all before the provider (checked below).
+const STUDENT_PAID = Object.freeze({ "student-assistant.js": "learning.assistant.use" });
+const teacherPaidRoutes = () => paidRouteFiles.filter(f => !OWNER_TOOLS[f] && !STUDENT_PAID[f]);
 /** The keys of a route's declaration that ask a paid capability, with the capability. */
 const paidKeys = file => Object.entries(ROUTE_CAPABILITIES[file] || {}).flatMap(([key, v]) => (Array.isArray(v) ? v : [v]).filter(isPaid).map(capability => ({ key, capability })));
 
@@ -122,7 +126,7 @@ describe("PS1 static guard — no paid provider outside the owner's switch", () 
     expect(paidRouteFiles).toEqual([
       "ai-exam-composer.js", "ai-question-author.js", "ai-scenario-author.js", "analyze-global-exam-instruction.js", "automaton-image.js", "classify-bank-batch.js",
       "classify-question-preview.js", "exam-quality-fix.js", "generate-question-image.js", "gradebook-scheme-ai.js", "import-analyze.js",
-      "interpret-exam-request.js", "question-ai-action.js", "structured-exam-ai-fix.js", "teacher-analytics-ai.js"
+      "interpret-exam-request.js", "question-ai-action.js", "structured-exam-ai-fix.js", "student-assistant.js", "teacher-analytics-ai.js"
     ]);
   });
   it("the discovery is not blind: the two AI client modules are provider modules, and a route is found through them", () => {
@@ -145,10 +149,26 @@ describe("PS1 static guard — no paid provider outside the owner's switch", () 
       expect(Object.prototype.hasOwnProperty.call(ROUTE_CAPABILITIES, file), file).toBe(false);
     }
   });
-  it("no student route reaches a paid provider", () => {
-    for (const file of paidRouteFiles) {
-      expect(file.startsWith("student-"), file).toBe(false);
-      expect(read(join(FUNCTIONS_DIR, file)), file).not.toMatch(/requireStudent\w*\(|requireActiveStudentSession\(/);
+  it("H7-3b — exactly ONE student route reaches a paid provider: the student assistant, and through the existing client only", () => {
+    const studentish = paidRouteFiles.filter(f => f.startsWith("student-") || /requireStudent\w*\(|requireActiveStudentSession\(/.test(read(join(FUNCTIONS_DIR, f))));
+    expect(studentish).toEqual(Object.keys(STUDENT_PAID));
+    for (const file of Object.keys(STUDENT_PAID)) {
+      expect(providersReached(join(FUNCTIONS_DIR, file)).map(f => f.slice(SRC.length + 1)), file).toEqual(["lib/quality-fix-ai-client.js"]);
+      expect(read(join(FUNCTIONS_DIR, file)), file).not.toMatch(/requireTeacherSession|requireBuilderAuth|requireOperator/);
+      expect(Object.prototype.hasOwnProperty.call(ROUTE_CAPABILITIES, file), file).toBe(false);
+    }
+  });
+  it("H7-3b — the student assistant reaches the provider only AFTER the class gate (with the paid capability), the exam lock, the limits and the monthly cap, each once, in that order", () => {
+    const strip = t => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    for (const [file, capability] of Object.entries(STUDENT_PAID)) {
+      const src = strip(read(join(FUNCTIONS_DIR, file)));
+      const steps = ["requireActiveStudentSession)(request, ", "await decideClassAssistantAccess(", "await decideAssistantExamLock(", "await reserveAskLimits(", "await reserveMonthlyCost(", "callAssistantProvider)("];
+      const at = steps.map(step => { expect(src.split(step).length - 1, file + " " + step).toBe(1); return src.indexOf(step); });
+      expect(at, file).toEqual([...at].sort((a, b) => a - b));
+      expect(isPaid(capability)).toBe(true);
+      const gate = strip(read(join(SRC, "lib", "assistant", "class-access.js")));
+      expect(gate).toMatch(new RegExp("const ASSISTANT_CAPABILITY = \"" + capability.replace(/\./g, "\\.") + "\";"));
+      expect(gate).toMatch(/access\.capabilities\.includes\(ASSISTANT_CAPABILITY\)/);
     }
   });
   it("the converse: every paid capability is asked by a route that reaches a paid provider, or is a named class switch", () => {

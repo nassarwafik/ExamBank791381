@@ -190,7 +190,8 @@ const CONSENT_TEXT: Record<AssistantConsent["state"], string> = {
   granted: "موافقة المدرسة على المساعد التعليمي مسجّلة.",
   withdrawn: "سُحبت موافقة المدرسة على المساعد التعليمي.",
   absent: "لم تُسجَّل موافقة المدرسة على المساعد التعليمي بعد.",
-  invalid: "سجل موافقة المدرسة غير مقروء، فيُعامل كأنه لا موافقة. سجّل القرار من جديد."
+  invalid: "سجل موافقة المدرسة غير مقروء، فيُعامل كأنه لا موافقة. سجّل القرار من جديد.",
+  damaged: "سجل موافقة المدرسة تالف، فالمساعد التعليمي مغلق في صفوفها. لا يمكن تسجيل القرار من جديد من هذه اللوحة: يحتاج السجل إصلاحًا من المشغّل."
 };
 
 function formatDate(iso: string): string {
@@ -228,7 +229,7 @@ function AssistantConsentControl({ school, consent, busy, onConsent }: { school:
             <button type="button" className="eb-owner-secondary" onClick={close}>إلغاء</button>
           </div>
         </div>
-      ) : (
+      ) : consent.state === "damaged" ? null : (
         <div className="eb-owner-actions">
           {granted
             ? <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy} onClick={() => setAsking("withdraw")}>سحب موافقة المدرسة</button>
