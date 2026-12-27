@@ -12,6 +12,7 @@ const {
 const {
   MODES: ISOLATION_MODES, readSchoolIsolationMode, writeSchoolIsolationMode, listSchoolIsolationObservations, SchoolIsolationError
 } = require("../lib/school-isolation");   // Tadris+ SK2
+const { listSchoolConsents, readSchoolConsent, writeSchoolConsent } = require("../lib/assistant/school-consent");   // H7-3a
 
 // Tadris+ P4-C — the owner manages school identities. Route: /api/owner-schools/{action?}   (owner session only)
 //
@@ -28,6 +29,13 @@ const {
 //                                  mode and what the observe mode recorded (owner-only opaque ids, joined here with display names)
 //   POST isolation-mode { mode: "off" | "observe" } → recorded strictly in the owner audit BEFORE it is written; nothing else is
 //                                  settable (there is no "enforce" in SK2: H8-5 is a later phase and the owner's switch)
+//   POST assistant-consent { schoolId, granted: boolean, parentsInformed: boolean } → H7-3a (owner decision H7-ق5): the school's consent
+//                                  to the student assistant, recorded strictly in the owner audit BEFORE it is written. A consent needs
+//                                  parentsInformed true; withdrawing never does. The GET list carries each school's `assistantConsent`
+//                                  ({ state: "granted" | "withdrawn" | "absent" | "invalid" | "damaged", recordedAt }; "damaged" — a
+//                                  record that does not parse, which only the operator can repair: this action answers 503 for it,
+//                                  H7-3b N1). Without a counting consent a
+//                                  teacher cannot switch the assistant on for a class of that school, and it serves none of its students.
 //
 // Every POST needs a recent second-factor check (step-up) and is written to the owner audit log. A school is presentation only:
 // it grants nothing and changes no data; what teachers and students see changes on their next sign-in / page load.
@@ -57,10 +65,11 @@ async function handler(request, deps = {}, obs = null) {
 
   try {
     if (method === "GET" && !action) {
-      const [schools, teachers] = await Promise.all([listSchools(container), listTeacherAccounts(container)]);
+      const [schools, teachers, consents] = await Promise.all([listSchools(container), listTeacherAccounts(container), listSchoolConsents(container)]);
       const counts = new Map();
       for (const t of teachers) if (isSchoolId(t.schoolId)) counts.set(t.schoolId, (counts.get(t.schoolId) || 0) + 1);
-      const out = schools.map(s => ({ ...publicSchool(s), teachers: counts.get(s.schoolId) || 0 })).sort((a, b) => a.name.localeCompare(b.name, "ar"));
+      const consentOf = id => { const c = consents.get(id); return c ? { state: c.state, recordedAt: c.recordedAt } : { state: "absent", recordedAt: "" }; };
+      const out = schools.map(s => ({ ...publicSchool(s), teachers: counts.get(s.schoolId) || 0, assistantConsent: consentOf(s.schoolId) })).sort((a, b) => a.name.localeCompare(b.name, "ar"));
       return reply(200, { ok: true, schools: out });
     }
     if (method === "GET" && action === "logo") {
@@ -166,6 +175,23 @@ async function handler(request, deps = {}, obs = null) {
         throw e;
       }
       return reply(200, { ok: true, school: publicSchool(published.doc) });
+      }, { write });
+    }
+
+    // H7-3a — the school's consent to the student assistant (owner decision H7-ق5): the owner's own recorded step (owner session +
+    // recent step-up above), recorded strictly BEFORE it is written (no record → 503, nothing changes). A repeat of the current state
+    // writes and records nothing.
+    if (action === "assistant-consent") {
+      if (typeof body.granted !== "boolean") return bad("ASSISTANT_CONSENT_INVALID", "قرار الموافقة غير صالح.");
+      if (body.parentsInformed !== undefined && typeof body.parentsInformed !== "boolean") return bad("ASSISTANT_CONSENT_INVALID", "قرار الموافقة غير صالح.");
+      const parentsInformed = body.parentsInformed === true;
+      if (body.granted && !parentsInformed) return bad("ASSISTANT_PARENTS_NOT_INFORMED", "تُسجَّل موافقة المدرسة فقط بعد إبلاغ الأهل.");
+      const previous = await readSchoolConsent(container, schoolId);
+      const to = body.granted ? "granted" : "withdrawn";
+      if (previous.state === to) return reply(200, { ok: true, schoolId, assistantConsent: { state: previous.state, recordedAt: previous.recordedAt }, unchanged: true });
+      return await recordOwnerChange(container, { actor, action: "owner.school.assistant-consent", targetType: "school", targetId: schoolId, targetLabel: String(school.name || ""), details: { from: previous.state, to, parentsInformed } }, async () => {
+        const doc = await writeSchoolConsent(container, schoolId, { granted: body.granted, parentsInformed, actor, nowMs });
+        return reply(200, { ok: true, schoolId, assistantConsent: { state: doc.state, recordedAt: doc.recordedAt } });
       }, { write });
     }
 

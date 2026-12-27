@@ -182,12 +182,12 @@ describe("Final summary — fidelity spot checks against the printed pages", () 
   });
   it("the nine CLI boxes are the book's exact lines (246, 247, 248, 251, 253, 255, 256, 257, 259) and each is followed by its command table", () => {
     const CODE: Record<number, [string, string]> = {
-      246: ["m28-l04-p02-cli", "Device(config)# vlan 10 / name SALES\nDevice(config)# interface range fa0/1-10\nDevice(config)# switchport mode access\nDevice(config)# switchport access vlan 10\nDevice(config)# switchport mode trunk\nDevice(config)# switchport trunk allowed vlan 10,20,30"],
+      246: ["m28-l04-p02-cli", "Device(config)# vlan 10 / name SALES\nDevice(config)# interface range fa0/1-10\nDevice(config-if-range)# switchport mode access\nDevice(config-if-range)# switchport access vlan 10\nDevice(config-if)# switchport mode trunk\nDevice(config-if)# switchport trunk allowed vlan 10,20,30"],
       247: ["m28-l04-p03-cli", "Switch(config)# vtp mode server\nSwitch(config)# vtp domain HFA\nSwitch(config)# vtp password SA1234"],
-      248: ["m28-l04-p04-cli", "Device(config)# interface gi0/0 / no shutdown\nDevice(config)# interface gi0/0.10\nDevice(config)# encapsulation dot1Q 10\nDevice(config)# ip address 192.168.10.1 255.255.255.0"],
+      248: ["m28-l04-p04-cli", "Device(config)# interface gi0/0 / no shutdown\nDevice(config)# interface gi0/0.10\nDevice(config-subif)# encapsulation dot1Q 10\nDevice(config-subif)# ip address 192.168.10.1 255.255.255.0"],
       251: ["m28-l05-p01-cli", "Router(config)# ip route 192.168.2.0 255.255.255.0 10.0.0.2"],
       253: ["m28-l05-p03-cli", "R(config)# router ospf 1 / network 192.168.1.0 0.0.0.255 area 0\nR(config)# router eigrp 100 / network 192.168.1.0 0.0.0.255"],
-      255: ["m28-l06-p02-cli", "Device(config)# switchport mode access\nDevice(config)# switchport port-security\nDevice(config)# switchport port-security maximum 2\nDevice(config)# switchport port-security mac-address sticky\nDevice(config)# switchport port-security violation shutdown"],
+      255: ["m28-l06-p02-cli", "Device(config-if)# switchport mode access\nDevice(config-if)# switchport port-security\nDevice(config-if)# switchport port-security maximum 2\nDevice(config-if)# switchport port-security mac-address sticky\nDevice(config-if)# switchport port-security violation shutdown"],
       256: ["m28-l06-p03-cli", "Device(config)# line console 0 / password cisco / login\nDevice(config)# line vty 0 4 / password cisco / login\nDevice(config)# enable secret cisco123\nDevice(config)# service password-encryption"],
       257: ["m28-l06-p04-cli", "access-list 10 permit 192.168.1.0 0.0.0.255      (Standard)\nip access-group 10 out\naccess-list 100 permit tcp 192.168.1.0 0.0.0.255 any eq 80   (Extended)\nip access-group 100 in"],
       259: ["m28-l07-p02-cli", "R(config)# ip dhcp pool STUDENTS\nR(dhcp-config)# network 192.168.10.0 255.255.255.0\nR(dhcp-config)# default-router 192.168.10.1 / dns-server 8.8.8.8\nR(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.10"],

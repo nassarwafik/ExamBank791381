@@ -1,0 +1,174 @@
+import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import ts from "typescript";
+
+// H7-3a — the static guard of the assistant modules (plan §4 row 2: «المسار لا يملك أي استدعاء لكتابة تسليم أو علامة»), extending the
+// H7-2 approach (AST + runtime). Two independent readings of what each module loads: (1) STATIC, from the TypeScript syntax tree of each
+// file (require in any quoting, module.require, import / export from, import(); a non-literal argument or createRequire is a finding);
+// (2) RUNTIME, a fresh node process that intercepts Module._load. Then:
+//   - each module's direct imports are an exact list, and what it can reach is an exact set (a new dependency must be reviewed here);
+//   - nothing reached is a grading, submission, attempt, coding, audit-writing, notification or provider module;
+//   - the ONLY storage writers named in api/src/lib/assistant/ are the explicitly allowed ones: the school-consent store's single
+//     mutateJsonWithRetry (its own document), and the exam lock's always-refusing write function. The class switch is written by the
+//     teacher's class route (manage-classrooms.js), never by an assistant module;
+//   - no file of the web app reaches an assistant module (nothing of the assistant can enter an exam bundle), and only the two routes
+//     that own a step (the teacher's switch, the owner's consent) import one; no route reaches the exam lock or the class gate yet (H7-3b).
+// H7-3b — the student route (student-assistant.js) is the THIRD and only other route that imports assistant modules; it is the only
+// importer of the exam lock, the class gate, the retrieval index and the provider module. Its new modules are pinned here too:
+//   - ask-limits.js (buckets and the monthly cost ledger) and ask-usage.js (the counters) write their own documents only, each with
+//     mutateJsonWithRetry; ask-prompt.js is pure;
+//   - provider-call.js is the ONE assistant module that reaches a provider: exactly the platform's existing AI client
+//     (quality-fix-ai-client.js) and that client's own package — compared with the client's own imports, not named here.
+
+const ROOT = path.resolve(__dirname, "../..");
+const LIB = path.join(ROOT, "api/src/lib");
+const ASSISTANT = path.join(LIB, "assistant");
+const rel = f => path.relative(LIB, f).split(path.sep).join("/");
+
+function importsOf(file) {
+  const sf = ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+  const out = [];
+  const literal = n => (n && (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) ? n.text : "<non-literal>");
+  const visit = node => {
+    if (ts.isCallExpression(node)) {
+      const callee = node.expression;
+      const isRequire = (ts.isIdentifier(callee) && callee.text === "require") || (ts.isPropertyAccessExpression(callee) && callee.name.text === "require");
+      if (isRequire || callee.kind === ts.SyntaxKind.ImportKeyword) out.push(literal(node.arguments[0]));
+    }
+    if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier) out.push(literal(node.moduleSpecifier));
+    if (ts.isIdentifier(node) && node.text === "createRequire") out.push("<createRequire>");
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  return out;
+}
+const resolveSpec = (from, spec) => { const base = path.resolve(path.dirname(from), spec); return fs.existsSync(base + ".js") ? base + ".js" : base; };
+function closure(entry) {
+  const files = new Set(), externals = new Set(), queue = [entry];
+  while (queue.length) {
+    const f = queue.shift();
+    if (files.has(f)) continue;
+    files.add(f);
+    for (const spec of importsOf(f)) { if (spec.startsWith(".")) queue.push(resolveSpec(f, spec)); else externals.add(spec); }
+  }
+  return { files: [...files].map(rel).sort(), externals: [...externals].sort() };
+}
+function runtimeGraph(entry) {
+  const script = [
+    "const M = require('module'); const path = require('path'); const entry = " + JSON.stringify(entry) + "; const direct = [];",
+    "const load = M._load; M._load = function (request, parent) { if (parent && parent.filename === entry) direct.push(request); return load.apply(this, arguments); };",
+    "require(entry);",
+    "const lib = " + JSON.stringify(LIB + path.sep) + ";",
+    "const files = Object.keys(require.cache).filter(f => f.startsWith(lib)).map(f => path.relative(" + JSON.stringify(LIB) + ", f).split(path.sep).join('/')).sort();",
+    "process.stdout.write(JSON.stringify({ direct: direct.slice().sort(), files }));"
+  ].join("\n");
+  const r = spawnSync(process.execPath, ["-e", script], { cwd: ROOT, encoding: "utf8" });
+  expect(r.status, r.stderr).toBe(0);
+  return JSON.parse(r.stdout);
+}
+
+const SCHOOLS_CLOSURE = ["blob-names.js", "builder-auth.js", "builder-users.js", "identity/owner-store.js", "identity/qr-login.js", "identity/teacher-accounts.js", "identity/teacher-token.js", "platform-storage.js", "profile-image.js", "profile-photo-store.js", "schools.js", "teacher-tenancy.js"];
+// the storage client, the hash module and the image library (profile photos, through the schools registry) — nothing else
+const SCHOOLS_EXTERNALS = ["@azure/storage-blob", "crypto", "sharp"];
+const CLASS_ACCESS_EXTERNALS = SCHOOLS_EXTERNALS;
+const MODULES = {
+  "class-setting.js": { direct: [], closure: ["assistant/class-setting.js"], externals: [] },
+  "school-consent.js": { direct: ["../platform-storage", "../schools"], closure: ["assistant/school-consent.js", ...SCHOOLS_CLOSURE].sort(), externals: SCHOOLS_EXTERNALS },
+  "class-access.js": {
+    direct: ["../access/access-mode", "../access/resolver", "../class-lifecycle", "../identity/teacher-accounts", "../identity/teacher-token", "../platform-storage", "../teacher-tenancy", "./class-setting", "./school-consent"],
+    externals: CLASS_ACCESS_EXTERNALS,
+    closure: ["access/access-mode.js", "access/capabilities.js", "access/presets.js", "access/resolver.js", "access/revisions.js", "appearance-registry.js", "assistant/class-access.js", "assistant/class-setting.js", "assistant/school-consent.js", "class-lifecycle.js", "dashboard-widgets.js", "game-catalog.js", "identity/owner-presence.js", "learning-materials-registry.js", "teacher-session.js", ...SCHOOLS_CLOSURE].sort()
+  }
+};
+const STORAGE_CLOSURE = ["blob-names.js", "platform-storage.js"];
+Object.assign(MODULES, {
+  "ask-limits.js": { direct: ["../platform-storage", "crypto"], closure: ["assistant/ask-limits.js", ...STORAGE_CLOSURE], externals: ["@azure/storage-blob", "crypto"] },
+  "ask-usage.js": { direct: ["../platform-storage"], closure: ["assistant/ask-usage.js", ...STORAGE_CLOSURE], externals: ["@azure/storage-blob"] },
+  "ask-prompt.js": { direct: [], closure: ["assistant/ask-prompt.js"], externals: [] },
+  // the one provider module: the existing client, and that client's own package (taken from the client's imports below)
+  "provider-call.js": { direct: ["../quality-fix-ai-client"], closure: ["assistant/provider-call.js", "quality-fix-ai-client.js"], externals: null, providerModule: true }
+});
+const FORBIDDEN = /grading|submission|attempt|draft-answers|coding\/|import-ai|quality-fix-ai|ai-rate|ai-composer|ai-pseudonyms|provider|notification|event-push|exam-form|audit|results-release|student-exam/;
+/** What the provider module alone may reach of FORBIDDEN: itself and the platform's existing AI client — nothing else. */
+const PROVIDER_ALLOWED = ["assistant/provider-call.js", "quality-fix-ai-client.js"];
+
+describe("H7-3a assistant guard — what each new module loads (static and runtime)", () => {
+  for (const [name, expected] of Object.entries(MODULES)) {
+    const entry = path.join(ASSISTANT, name);
+    it(name + ": its direct imports are exactly the expected list, statically and at runtime", () => {
+      expect(importsOf(entry).slice().sort()).toEqual(expected.direct);
+      expect(runtimeGraph(entry).direct).toEqual(expected.direct);
+    });
+    it(name + ": everything it reaches is this exact set — no grading, submission, attempt, audit-writing, notification or provider module", () => {
+      const { files, externals } = closure(entry);
+      expect(files).toEqual(expected.closure);
+      expect(runtimeGraph(entry).files).toEqual(expected.closure);
+      for (const f of files) if (!(expected.providerModule && PROVIDER_ALLOWED.includes(f))) expect(f).not.toMatch(FORBIDDEN);
+      // an exact allow-list: a new package (a network client, a provider's library) must be reviewed here. The provider module's one
+      // package is the existing client's own (the same list as the client's imports), so no new provider or SDK can arrive through it.
+      const allowed = expected.providerModule ? closure(path.join(LIB, "quality-fix-ai-client.js")).externals : expected.externals;
+      expect(externals).toEqual(allowed);
+      if (expected.providerModule) expect(allowed.length).toBe(1);
+    });
+  }
+});
+
+describe("H7-3a assistant guard — the allowed writers, by name", () => {
+  const WRITERS = /\b(uploadJson|uploadBinary|uploadJsonConditional|deleteBlob|deleteBlobConditional|mutateJsonWithRetry|recordAuditEvent\w*|recordOwnerAuditEvent\w*|recordOwnerChange\w*|getBlockBlobClient|deleteIfExists|createOnly)\b/g;
+  const code = text => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\/\/[^\n"]*$/gm, "");
+  const ALLOWED = {
+    "school-consent.js": ["mutateJsonWithRetry", "mutateJsonWithRetry"],   // (deps.mutateJsonWithRetry || storage.mutateJsonWithRetry) on its own document
+    "exam-lock.js": ["mutateJsonWithRetry"],                                // the key of the always-refusing write function given to the index reader
+    // H7-3b: the buckets and the monthly ledger (reserve, settle), and the counters — each `deps.mutateJsonWithRetry || storage.…`
+    "ask-limits.js": ["mutateJsonWithRetry", "mutateJsonWithRetry", "mutateJsonWithRetry", "mutateJsonWithRetry", "mutateJsonWithRetry", "mutateJsonWithRetry"],
+    "ask-usage.js": ["mutateJsonWithRetry", "mutateJsonWithRetry"]
+  };
+  it("every file of api/src/lib/assistant names exactly its allowed writers, and nothing else", () => {
+    const files = fs.readdirSync(ASSISTANT).filter(f => f.endsWith(".js")).sort();
+    expect(files).toEqual(["ask-limits.js", "ask-prompt.js", "ask-usage.js", "class-access.js", "class-setting.js", "exam-lock.js", "provider-call.js", "retrieval-index.js", "retrieval-text.js", "school-consent.js"]);
+    for (const f of files) expect({ f, writers: code(fs.readFileSync(path.join(ASSISTANT, f), "utf8")).match(WRITERS) || [] }).toEqual({ f, writers: ALLOWED[f] || [] });
+  });
+  it("the consent store writes only its own document, through the consent document name", () => {
+    const src = code(fs.readFileSync(path.join(ASSISTANT, "school-consent.js"), "utf8"));
+    expect(src).toMatch(/\(deps\.mutateJsonWithRetry \|\| storage\.mutateJsonWithRetry\)\(container, consentDocName\(schoolId\), \(\) => doc\)/);
+    expect(src).toMatch(/const CONSENT_PREFIX = "platform\/assistant\/school-consent\/";/);
+  });
+  it("H7-3b — the limits and the counters write only their own documents: the hashed buckets, the month's ledger, the month's counters", () => {
+    const limits = code(fs.readFileSync(path.join(ASSISTANT, "ask-limits.js"), "utf8"));
+    expect(limits.match(/const mut = deps\.mutateJsonWithRetry \|\| storage\.mutateJsonWithRetry;/g)).toHaveLength(3);
+    expect(limits).toMatch(/await mut\(container, bucketName\(scope, id\), current =>/);
+    expect(limits.match(/await mut\(container, costDocName\(month\), current =>/g)).toHaveLength(2);
+    expect(limits).toMatch(/const BUCKET_PREFIX = "platform\/throttle\/assistant-";/);
+    expect(limits).toMatch(/const COST_PREFIX = "platform\/assistant\/cost\/";/);
+    const usage = code(fs.readFileSync(path.join(ASSISTANT, "ask-usage.js"), "utf8"));
+    expect(usage).toMatch(/await mut\(container, usageDocName\(month\), current =>/);
+    expect(usage).toMatch(/const USAGE_PREFIX = "platform\/assistant\/usage\/";/);
+  });
+});
+
+describe("H7-3a assistant guard — who reaches the assistant modules", () => {
+  const code = text => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? (e.name === "node_modules" ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]));
+  it("no file of the web app imports or names an assistant server module (nothing of it can enter an exam bundle)", () => {
+    for (const f of walk(path.join(ROOT, "src")).filter(f => /\.(ts|tsx|js|mjs|cjs)$/.test(f))) expect(code(fs.readFileSync(f, "utf8")), f).not.toMatch(/lib\/assistant\/|decideClassAssistantAccess|classConsentGap|decideAssistantExamLock/);
+  });
+  it("exactly three routes import an assistant module — the teacher's class switch, the owner's consent and the student's question (H7-3b)", () => {
+    const users = {};
+    for (const f of walk(path.join(ROOT, "api/src/functions"))) {
+      const specs = importsOf(f).filter(s => s.includes("/assistant/"));
+      if (specs.length) users[path.basename(f)] = specs.sort();
+    }
+    expect(users).toEqual({
+      "manage-classrooms.js": ["../lib/assistant/class-setting", "../lib/assistant/school-consent"],
+      "owner-schools.js": ["../lib/assistant/school-consent"],
+      "student-assistant.js": ["../lib/assistant/ask-limits", "../lib/assistant/ask-prompt", "../lib/assistant/ask-usage", "../lib/assistant/class-access", "../lib/assistant/exam-lock", "../lib/assistant/provider-call", "../lib/assistant/retrieval-index"]
+    });
+  });
+  it("H7-3b — the provider module is imported by the student route alone, and by no other module of the API", () => {
+    const importers = [];
+    for (const f of walk(path.join(ROOT, "api/src")).filter(f => f.endsWith(".js"))) if (importsOf(f).some(s => /(^|\/)provider-call$/.test(s))) importers.push(path.relative(ROOT, f).split(path.sep).join("/"));
+    expect(importers).toEqual(["api/src/functions/student-assistant.js"]);
+  });
+});

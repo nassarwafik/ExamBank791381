@@ -142,6 +142,24 @@ export const GUIDED = ({ title, prompt, steps, result, explanation }) => enr({
   ...(result ? { result: spans(result) } : {}), ...(explanation ? { explanation: plain(explanation) } : {}),
 });
 
+/**
+ * CF1 (docs/enterprise-content-fixes-cf1.md §5) — the hidden solution window of an exercise: the reader's «الحل» dialog
+ * (guidedType "ds-solution"), whose steps open only on demand. Its title starts with «حل السؤال» / «حل المهمة». The window holds
+ * text only (its config accepts code, a checklist or a C# trace, none of which a machine needs): the machine of the solution is drawn
+ * after the window, never before it.
+ */
+export const SOLUTION = ({ title, steps, answer, note }) => {
+  if (!/^حل (السؤال|المهمة)/.test(title ?? "")) throw new Error("SOLUTION «" + title + "»: the title starts with «حل السؤال» or «حل المهمة»");
+  if (!Array.isArray(steps) || !steps.length) throw new Error("SOLUTION «" + title + "»: at least one step");
+  return enr({
+    type: "guided", guidedType: "ds-solution", version: 1, title,
+    steps: steps.map((s, i) => ({ id: "s" + (i + 1), text: spans(s) })),
+    ...(answer ? { result: spans(answer) } : {}), ...(note ? { explanation: plain(note) } : {}),
+    capabilities: { interactive: true }, config: {},
+    fallback: { text: "حل السؤال: " + steps.map(plain).join(" ") },
+  });
+};
+
 // ── self-check exercises (enrichment; the server holds the keys once served) ─────────────────────────────────────────
 const fb = (explanation, hints) => ({ explanation: plain(explanation), ...(hints?.length ? { hints: hints.map(plain) } : {}) });
 const practice = (question, extra = {}) => enr({ type: "practice", reveal: true, question, ...(extra.prove ? { _prove: extra.prove } : {}) });

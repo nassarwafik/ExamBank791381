@@ -8,7 +8,7 @@
 // New lessons `l02` (PDF 195–197) and `l03` (PDF 198–199) hold the rest of the section. PDF 200 is the sixth-batch
 // cover: HARD STOP — nothing from it is converted.
 // Book-derived blocks are origin:"book": the PDF 192 facts + «مهم», the PDF 193–197 «Cisco CLI» boxes (as `code`
-// blocks with the book's exact lines and its generic `Device(config)#` prompt + the annotation tables) with their
+// blocks with the book's exact lines, each under the prompt of the mode it runs in (CF1) + the annotation tables) with their
 // «تذكّر» / «انتبه» / «مهم» boxes, the PDF 198 four `show` groups + «تذكّر», the PDF 199 facts + «الدفعة التالية».
 // INTERACTIVE CLI: PDF 193 guided, PDF 194 challenges, PDF 195 challenges (incl. a fix-the-command), PDF 196 task,
 // PDF 197 task. PDF 198 (reference) and 199 (outlook) carry tables / worksheets / practices only.
@@ -77,7 +77,7 @@ const m05: ContentModule = {
             },
             {
               id: "m05-l01-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("هذه الوحدة مرجع يجمع الأوامر التي تفرّقت في الوحدات السابقة (السويتش و "), L("VLAN"), T("، "), L("VTP"), T("، "), L("Router on a Stick"), T("، "), L("Port Security"), T("، كلمات المرور). في صفحات المرجع يكتب الكتاب كل الأوامر تحت المؤشّر العام "), L("Device(config)#"), T("؛ في المحاكي ستكتب كل أمر في وضعه الصحيح.")],
+              spans: [T("هذه الوحدة مرجع يجمع الأوامر التي تفرّقت في الوحدات السابقة (السويتش و "), L("VLAN"), T("، "), L("VTP"), T("، "), L("Router on a Stick"), T("، "), L("Port Security"), T("، كلمات المرور). في صفحات المرجع يظهر كل أمر بعد مؤشّر الوضع الذي يُكتب فيه، مثل "), L("Device(config-if)#"), T(" لأوامر المنفذ، وهكذا ستكتبه في المحاكي.")],
             },
             {
               id: "m05-l01-p03-q1", type: "practice", origin: "teacher-enrichment",
@@ -116,7 +116,7 @@ const m05: ContentModule = {
           blocks: [
             {
               id: "m05-l01-p01-cli", type: "code", origin: "book", language: "cli",
-              code: "Device(config)# enable\nDevice(config)# hostname SW1\nDevice(config)# banner motd #...#\nDevice(config)# no shutdown",
+              code: "Device> enable\nDevice(config)# hostname SW1\nSW1(config)# banner motd #...#\nSW1(config-if)# no shutdown",
             },
             {
               id: "m05-l01-p01-cmds", type: "table", origin: "book",
@@ -124,10 +124,10 @@ const m05: ContentModule = {
               headers: ["الأمر", "ماذا يفعل"],
               columnDirs: ["ltr", "rtl"],
               rows: [
-                ["Device(config)# enable", "للدخول إلى الإعدادات ثم config t"],
+                ["Device> enable", "للدخول إلى الإعدادات ثم config t"],
                 ["Device(config)# hostname SW1", "يغيّر اسم الجهاز"],
-                ["Device(config)# banner motd #...#", "يضيف رسالة عند الدخول"],
-                ["Device(config)# no shutdown", "يشغّل المنفذ"],
+                ["SW1(config)# banner motd #...#", "يضيف رسالة عند الدخول"],
+                ["SW1(config-if)# no shutdown", "يشغّل المنفذ"],
               ],
             },
             {
@@ -197,7 +197,7 @@ const m05: ContentModule = {
           blocks: [
             {
               id: "m05-l01-p02-cli", type: "code", origin: "book", language: "cli",
-              code: "Device(config)# interface range f0/1-10\nDevice(config)# vlan 10\nDevice(config)# switchport access vlan 10\nDevice(config)# switchport mode trunk",
+              code: "Device(config)# interface range f0/1-10\nDevice(config)# vlan 10\nDevice(config-if)# switchport access vlan 10\nDevice(config-if)# switchport mode trunk",
             },
             {
               id: "m05-l01-p02-cmds", type: "table", origin: "book",
@@ -207,8 +207,8 @@ const m05: ContentModule = {
               rows: [
                 ["Device(config)# interface range f0/1-10", "يحدّد عدة منافذ"],
                 ["Device(config)# vlan 10", "ينشئ شبكة ظاهرية"],
-                ["Device(config)# switchport access vlan 10", "يربط المنافذ بـ VLAN"],
-                ["Device(config)# switchport mode trunk", "يجعل المنفذ ناقلًا لعدة VLAN"],
+                ["Device(config-if)# switchport access vlan 10", "يربط المنافذ بـ VLAN"],
+                ["Device(config-if)# switchport mode trunk", "يجعل المنفذ ناقلًا لعدة VLAN"],
               ],
             },
             {
@@ -343,7 +343,7 @@ const m05: ContentModule = {
           blocks: [
             {
               id: "m05-l02-p02-cli", type: "code", origin: "book", language: "cli",
-              code: "Device(config)# interface g0/0.10\nDevice(config)# encapsulation dot1Q 10\nDevice(config)# ip address 192.168.10.254 255.255.255.0",
+              code: "Device(config)# interface g0/0.10\nDevice(config-subif)# encapsulation dot1Q 10\nDevice(config-subif)# ip address 192.168.10.254 255.255.255.0",
             },
             {
               id: "m05-l02-p02-cmds", type: "table", origin: "book",
@@ -352,8 +352,8 @@ const m05: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Device(config)# interface g0/0.10", "Sub-Interface للتوجيه بين VLAN"],
-                ["Device(config)# encapsulation dot1Q 10", "يحدّد رقم VLAN"],
-                ["Device(config)# ip address 192.168.10.254 255.255.255.0", "يصبح Gateway لتلك VLAN"],
+                ["Device(config-subif)# encapsulation dot1Q 10", "يحدّد رقم VLAN"],
+                ["Device(config-subif)# ip address 192.168.10.254 255.255.255.0", "يصبح Gateway لتلك VLAN"],
               ],
             },
             {
@@ -421,7 +421,7 @@ const m05: ContentModule = {
           blocks: [
             {
               id: "m05-l02-p03-cli", type: "code", origin: "book", language: "cli",
-              code: "Device(config)# interface f0/1\nDevice(config)# switchport mode access\nDevice(config)# switchport port-security maximum 2\nDevice(config)# switchport port-security violation shutdown",
+              code: "Device(config)# interface f0/1\nDevice(config-if)# switchport mode access\nDevice(config-if)# switchport port-security maximum 2\nDevice(config-if)# switchport port-security violation shutdown",
             },
             {
               id: "m05-l02-p03-cmds", type: "table", origin: "book",
@@ -430,9 +430,9 @@ const m05: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Device(config)# interface f0/1", "نحدّد المنفذ أولًا"],
-                ["Device(config)# switchport mode access", "نجعله Access"],
-                ["Device(config)# switchport port-security maximum 2", "نحدّد عدد الأجهزة أو MAC"],
-                ["Device(config)# switchport port-security violation shutdown", "نحدّد العقوبة عند المخالفة"],
+                ["Device(config-if)# switchport mode access", "نجعله Access"],
+                ["Device(config-if)# switchport port-security maximum 2", "نحدّد عدد الأجهزة أو MAC"],
+                ["Device(config-if)# switchport port-security violation shutdown", "نحدّد العقوبة عند المخالفة"],
               ],
             },
             {
