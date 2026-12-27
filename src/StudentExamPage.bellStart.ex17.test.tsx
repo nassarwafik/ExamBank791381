@@ -129,11 +129,31 @@ describe("EX-17 — a start refused while the class starts together is retried b
     fireEvent.click(r.getByText("بدء المحاولة"));
     for (let i = 0; i < 20 && !errorText(r); i++) await act(async () => { await vi.advanceTimersByTimeAsync(500); });
     await waitFor(() => expect(errorText(r)).toContain(START_BUSY_TEXT));
-    expect(startCalls).toBeGreaterThanOrEqual(2);                        // it did retry while there was room
+    // random 0.5: the first retry ~1 s after the failure; the second (2 s on the schedule) is MOVED EARLIER to fit before close − 1 s
+    // − the 0.25 s lead (~0.75 s later), so it is still sent; then no room is left. Three requests, all before close − 1 s.
+    expect(startCalls).toBe(3);
+    const gaps = startTimes.slice(1).map((t, i) => t - startTimes[i]);
+    expect(gaps[1]).toBeLessThan(1500);                                   // moved earlier, not the 2 s of the schedule
     for (const t of startTimes.slice(1)) expect(t - t0).toBeLessThan(2000);   // never at or after close − 1 s
     const calls = startCalls;
     await act(async () => { await vi.advanceTimersByTimeAsync(60000); });
     expect(startCalls).toBe(calls);
+  });
+
+  it("a closing time learned DURING the wait (a resync: the teacher moved the due date) stops the retry before it is sent", async () => {
+    useClock();
+    vi.spyOn(Math, "random").mockReturnValue(0.5);
+    startHandler = () => busy();
+    const r = mount();
+    fireEvent.click(await r.findByText("بدء المحاولة"));
+    await waitFor(() => expect(notice(r)).toContain("يبدأ الامتحان الآن…"));
+    // The page comes back to the foreground: the read now reports a closing time 0.5 s after the server's time of that read.
+    subGetHandler = () => json(200, { ok: true, state: { ...preStartState, serverNow: new Date(Date.parse(SERVER_NOW) + 200).toISOString(), effectiveDueAt: new Date(Date.parse(SERVER_NOW) + 700).toISOString() } });
+    await act(async () => { document.dispatchEvent(new Event("visibilitychange")); });
+    await waitFor(() => expect(subGetCalls).toBe(2));
+    await act(async () => { await vi.advanceTimersByTimeAsync(3000); });
+    await waitFor(() => expect(errorText(r)).toContain(START_BUSY_TEXT));
+    expect(startCalls).toBe(1);                                           // the retry that was waiting is never sent
   });
 
   it("a closing time already within the margin: no retry at all, the start's own message at once", async () => {

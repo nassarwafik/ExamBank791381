@@ -11,7 +11,7 @@
 //     never from the request's earlier read) and so is the idempotent answer to two first starts of the same student.
 //  4. A class of 30 starting at once under an Azure-like lease (a held lease REFUSES at once) with a client that retries START_BUSY:
 //     every student ends with exactly one attempt numbered 1, no save message is ever answered, and every repeat skips the lock.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { handler: submission } = require("../src/functions/student-submission.js");
@@ -45,6 +45,8 @@ const countingLock = (inner = withAssignmentLock) => { const lock = async (c, id
 function deferred() { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; }
 // The state minus the server's clock, to compare two answers about the same attempt.
 const stable = st => { const { serverNow: _serverNow, ...rest } = st; return rest; };
+
+afterEach(() => { vi.useRealTimers(); });
 
 describe("EX-17 (1) — a start refused by a busy assignment answers its own retryable 503, never the save message", () => {
   it("lock busy → 503 START_BUSY with a start message; no submission document is written", async () => {
@@ -173,6 +175,29 @@ describe("EX-17 (3) — a first start keeps the lock, and decides under it", () 
     const doc = ctx.getJson(subName("ca-s0"));
     expect(doc.activeAttempt.attemptNumber).toBe(1);
     expect(doc.attempts).toEqual([]);
+  });
+
+  it("a first start whose read was taken BEFORE another first start committed returns that attempt (decided under the lock), never a second one", async () => {
+    // Deterministic order and distinct clocks: start X reads (no document) and waits at the lock; start Y of the same student runs to
+    // the end at 08:00:00; X gets the lock at 08:00:05. X must answer Y's attempt — same startedAt, the stored document untouched.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-01T08:00:00.000Z"));
+    const ctx = school(1);
+    const gate = deferred(), entered = deferred();
+    const gated = async (c, id, fn) => { entered.resolve(); await gate.promise; return withAssignmentLock(c, id, fn); };
+    const x = start(ctx, "ca-s0", { withAssignmentLock: gated });
+    await entered.promise;
+    const y = await start(ctx, "ca-s0");
+    expect(y.status).toBe(200);
+    const stored = ctx.getJson(subName("ca-s0")).activeAttempt;
+    vi.setSystemTime(new Date("2026-12-01T08:00:05.000Z"));
+    gate.resolve();
+    const r = await x;
+    expect(r.status).toBe(200);
+    expect(r.jsonBody.state.activeAttempt).toEqual(y.jsonBody.state.activeAttempt);
+    expect(r.jsonBody.state.activeAttempt.startedAt).toBe("2026-12-01T08:00:00.000Z");
+    expect(ctx.getJson(subName("ca-s0")).activeAttempt).toEqual(stored);
+    expect(ctx.getJson(subName("ca-s0")).attempts).toEqual([]);
   });
 
   it("the attempt number comes from the document read UNDER the lock, not from the request's earlier read", async () => {
