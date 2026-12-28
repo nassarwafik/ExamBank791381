@@ -24,7 +24,9 @@ export const MUTANTS = [
   mutant("S2", SESSION, "the display name is not stored", '"examBankSessionDisplayName", data.displayName || "" );', '"examBankSessionDisplayName", "" );'),
   mutant("S3", SESSION, "the tracking code is lost", 'withTrackingCode(data.error || "تعذر تسجيل الدخول.", response.status, response)', 'data.error || "تعذر تسجيل الدخول."'),
   // Sign-out hotfix — the state of a session ends with its instance (it replaced the separate resets that S4, S5, S12, Z1 and Z2 dropped)
-  mutant("S13", [SESSION, SERVICES], "signing out keeps the instance and everything in it", "<SessionApp key={session} onSessionEnded", "<SessionApp onSessionEnded"),
+  mutant("S13", [SESSION, SERVICES], "signing out keeps the instance and everything in it", "<SessionApp key={session} ", "<SessionApp "),
+  mutant("S15", SERVICES, "a late 401 of another teacher page ends the next session", "if (ended && ended !== token) return;", ""),
+  mutant("S16", SESSION, "a stored session that cannot be deleted signs the teacher back in", "resumeStored={session === 0}", "resumeStored"),
   mutant("S14", SERVICES, "a late 401 of an ended session ends the next one", "if (sessionEndedRef.current) return;", ""),
   mutant("S6", SESSION, "a 401 no longer signs the teacher out", 'if (response.status === 401 && sessionRole === "teacher") {', "if (false) {"),
   mutant("S7", SESSION, "the expired-session event also signs a student out", 'if (sessionRole === "teacher") handleLogout();', "handleLogout();"),
@@ -183,6 +185,8 @@ const vitest = tests => new Promise(resolve => {
   run.on("close", status => { clearTimeout(timer); running = null; resolve({ status, out, timedOut }); });
 });
 // A red suite would «kill» every mutant: the campaign starts only from a green one.
+const unknown = [...(only || [])].filter(id => !MUTANTS.some(m => m.id === id));
+if (unknown.length) { console.error("Unknown mutant ids: " + unknown.join(", ")); process.exit(2); }
 const chosen = MUTANTS.filter(x => !only || only.has(x.id));
 const clean = await vitest([...new Set(chosen.flatMap(m => m.tests))]);
 if (clean.status !== 0) { console.error("The suite is not green on the unmutated file; nothing was planted."); process.exit(2); }

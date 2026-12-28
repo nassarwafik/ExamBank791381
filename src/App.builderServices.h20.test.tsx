@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ComponentProps } from "react";
 import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import App, { type ExamQuestion } from "./App";
+import { teacherFetchJson } from "./teacherFetch";
 import type StructuredExamBuilder from "./StructuredExamBuilder";
 import type ImportQuestionsPanel from "./ImportQuestionsPanel";
 import type ExamBankPage from "./bank/ExamBankPage";
@@ -270,19 +271,33 @@ describe("H2-0 pin — which exam is the active one", () => {
     expect(importPanel().session.filterTopic).toBe("");
   }, 30000);
 
-  it("an answer that arrives after the sign-out belongs to nobody: not the former teacher's list, and its 401 does not end the next teacher's session", async () => {
-    const list = deferred<Response>(), templates = deferred<Response>();
-    installApi({ ...SECOND, "GET /api/saved-exams": () => list.promise, "GET /api/templates": () => templates.promise });
+  it("a list that arrives after the sign-out is not shown to the next teacher", async () => {
+    const list = deferred<Response>();
+    installApi({ ...SECOND, "GET /api/saved-exams": () => list.promise });
     await openBuilder(App);
     await click(button("📚 الامتحانات المحفوظة"));
-    await click(button("🗂 القوالب"));
     await signInAsAnother();
     await click(await screen.findByRole("button", { name: "باني الامتحان" }, LOAD));
-    await screen.findByRole("button", { name: "📚 الامتحانات المحفوظة" }, LOAD);
-    await act(async () => { list.resolve(ok({ exams: [SAVED] })); templates.resolve(json(401, { ok: false, error: "انتهت الجلسة." })); });
+    await act(async () => { list.resolve(ok({ exams: [SAVED] })); });
     await act(async () => { await new Promise(r => setTimeout(r, 30)); });
-    expect([document.querySelector("form.auth-form"), screen.queryByText(SAVED.title), sessionStorage.getItem("examBankBuilderToken")]).toEqual([null, null, "second-token"]);
+    expect(screen.queryByText(SAVED.title)).toBeNull();
     expect(button("📚 الامتحانات المحفوظة")).toBeTruthy();
+  }, 30000);
+
+  it.each([
+    ["App's own requests", () => click(button("🗂 القوالب"))],
+    ["the other teacher pages", async () => { void teacherFetchJson(TOKEN, "/api/templates").catch(() => undefined); }]
+  ])("a late 401 of the former teacher does not end the next teacher's session: %s", async (_, send) => {
+    const late = deferred<Response>();
+    const api = installApi({ ...SECOND, "GET /api/templates": () => late.promise });
+    await openBuilder(App);
+    await send();
+    expect(api.to("GET /api/templates")).toHaveLength(1);
+    await signInAsAnother();
+    await screen.findByRole("button", { name: "باني الامتحان" }, LOAD);
+    await act(async () => { late.resolve(json(401, { ok: false, error: "انتهت الجلسة." })); });
+    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+    expect([document.querySelector("form.auth-form"), sessionStorage.getItem("examBankBuilderToken")]).toEqual([null, "second-token"]);
   }, 30000);
 });
 

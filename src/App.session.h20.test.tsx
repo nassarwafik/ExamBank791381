@@ -137,6 +137,17 @@ describe("H2-0 pin — ending a session", () => {
     expect(api.to("POST /api/teacher-session/logout")).toEqual([]);
   }, 30000);
 
+  it("(sign-out hotfix) the teacher is signed out even when the browser refuses to delete the stored session", async () => {
+    installApi();
+    storeTeacherSession();
+    render(<App />);
+    await untilTeacher();
+    vi.spyOn(Storage.prototype, "removeItem").mockImplementation(() => { throw new Error("refused"); });
+    await act(async () => { window.dispatchEvent(new Event("eb:teacher-session-expired")); });
+    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+    expect(form()).toBeTruthy();
+  }, 30000);
+
   it("the expired-session event of the other teacher pages signs a teacher out, never a student", async () => {
     installApi();
     storeTeacherSession();
