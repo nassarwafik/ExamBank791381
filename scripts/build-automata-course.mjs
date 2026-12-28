@@ -13,6 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { COURSE, UNITS } from "./automata-course/index.mjs";
 import { asCounted } from "./automata-course/not-counted.mjs";
+import { MEANINGS } from "./automata-course/meanings.mjs";
 import { escapeMarks, isolate, isolateBlock } from "./automata-course/rtl.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -42,7 +43,7 @@ function clean(v) {
 
 /** The whole course: modules with numbered ids, plus the raw blocks (authoring fields kept) for the proof test. */
 export function buildCourse() {
-  const modules = [], raw = [], used = new Set();
+  const modules = [], raw = [], used = new Set(), meant = new Set();
   UNITS.forEach((u, ui) => {
     const mid = "m" + pad(u.n);
     const lessons = u.lessons.map((l, li) => {
@@ -55,10 +56,15 @@ export function buildCourse() {
           const pid = lid + "-p" + pad(no);
           if (used.has(pid)) throw new Error("page id used twice: " + pid);
           used.add(pid);
-          const blocks = p.blocks.map((b, bi) => {
-            const id = pid + "-b" + pad(bi + 1);
+          let n = 0;
+          const blocks = p.blocks.map(b => {
+            const id = b._id ?? pid + "-b" + pad(++n);   // EDU-07, EDU-04 — a check and a figure have their own ids: the numbered ids of the page stay
             raw.push({ unit: u.n, pageId: COURSE.id + "-" + pid, block: { ...b, id } });
-            return isolateBlock(clean({ id, ...asCounted(pid, b) }));   // EDU-01 — `raw` keeps the authored text; what is served has its notation isolated
+            const m = MEANINGS[id];   // EDU-06 — what each state means, beside the simulator (meanings.mjs)
+            if (m && b.simulationType !== "automaton-trace") throw new Error("meanings of no simulator: " + id);
+            if (m) meant.add(id);
+            const withMeanings = m ? { ...b, config: { ...b.config, meanings: Object.fromEntries(Object.entries(m).map(([s, [text]]) => [s, isolate(text)])) } } : b;
+            return isolateBlock(clean({ id, ...asCounted(pid, withMeanings) }));   // EDU-01 — `raw` keeps the authored text; what is served has its notation isolated
           });
           return {
             id: COURSE.id + "-" + pid, title: isolate(p.title), order: pi + 1, source: sourceOf(p.src, u.src),
@@ -70,6 +76,7 @@ export function buildCourse() {
     });
     modules.push({ id: COURSE.id + "-" + mid, title: u.title, ...(u.short ? { shortTitle: u.short } : {}), ...(u.description ? { description: u.description } : {}), order: ui + 1, lessons });
   });
+  for (const id of Object.keys(MEANINGS)) if (!meant.has(id)) throw new Error("meanings of no simulator: " + id);
   // EDU-02 — the published exams take the exercises in the order of their ids: moving a lesson or adding a page in the book changes no exam
   raw.sort((a, b) => (a.block.id < b.block.id ? -1 : a.block.id > b.block.id ? 1 : 0));
   return { modules, raw };

@@ -376,6 +376,46 @@ const m05: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l01-p01-v01",
+              "type": "visual",
+              "visualId": "899271/u05/branch-tree",
+              "alt": "شجرة مسارات الكلمة bb في أوتومات «تنتهي بـ b»: من q0 إلى q0 أو q1؛ مسار q1 يتوقف لأنه لا سهم منها؛ ومن q0 مرة ثانية إلى q0 أو إلى q1 وهي حالة قبول، فالكلمة مقبولة",
+              "title": "كل المسارات على الكلمة bb",
+              "caption": "مسار واحد ناجح يكفي لقبول الكلمة.",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "بعد قراءة ab في الأوتومات أعلاه، في أي حالات يمكن أن نكون؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{q0}\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{q1}\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{q0, q1}\u2069",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "من q0 بالرمز b يخرج سهمان: واحد يبقى في q0 وواحد ينتقل إلى q1. المساران ممكنان معًا.",
+                  "hints": [
+                    "تابع كل الأسهم التي عليها b، لا سهمًا واحدًا."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -553,6 +593,37 @@ const m05: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l01-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في المثال 3، للكلمة aab مسار يبقى في q0 وينتهي بلا قبول. هل الكلمة مرفوضة؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نعم، لأن أحد المسارات فشل"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لا، يكفي مسار واحد ينتهي في حالة قبول",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا، لأن كل المسارات تنتهي في حالة قبول"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "المسار \u2066q0\u2069، \u2066q1\u2069، \u2066q2\u2069، \u2066q2\u2069 ينتهي في حالة قبول، وهذا يكفي. الكلمة تُرفض فقط حين تفشل كل المسارات.",
+                  "hints": [
+                    "ابحث عن مسار واحد ناجح."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -925,6 +996,41 @@ const m05: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أضاف طالب إلى الحل 3 السهم \u2066q0 -b→ q1\u2069. أي كلمة ستُقبل خطأً؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ba"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "bb",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "b"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الآن يمكن أن تبدأ الكلمة بـ \u2066b\u2069: \u2066‏q0\u2069 ثم q1 ثم q2. الكلمة bb لا تبدأ بـ a، فهي مثال يكشف الخطأ. أما ab فهي في اللغة أصلًا.",
+                  "hints": [
+                    "نبحث عن كلمة لا تبدأ بـ a، وتقبلها الآلة الجديدة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1188,6 +1294,56 @@ const m05: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2، q3، q4."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "اللغة: cc مرتين على الأقل. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "ccacc"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "cacbc"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "ccc"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "acc"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2"
+                },
+                "feedback": {
+                  "explanation": "في ccacc ظهوران منفصلان، وفي ccc ظهوران متداخلان. في cacbc ثلاثة رموز c، لكن لا اثنان متجاوران.",
+                  "hints": [
+                    "علّم كل موقع يبدأ منه cc."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -1603,6 +1759,37 @@ const m05: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "نحن في المجموعة \u2066{q0, q1}\u2069 ونقرأ a. إلى أي مجموعة ننتقل؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{q0, q1}\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{q0}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "∅"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "من q0 بـ a نبقى في q0. من q1 لا سهم بـ a، فلا يضيف شيئًا. الاتحاد هو \u2066{q0}\u2069.",
+                  "hints": [
+                    "خذ كل حالة في المجموعة وحدها، ثم اجمع النتائج."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1727,6 +1914,37 @@ const m05: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m05-l03-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لماذا q0q1 حالة قبول في الأوتومات الحتمي؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأن فيها q1، وهي حالة قبول في الأصل",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن فيها حالة البداية q0"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأن فيها حالتين"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "المجموعة حالة قبول إذا كان فيها حالة قبول أصلية واحدة على الأقل: عندها يوجد مسار ناجح.",
+                  "hints": [
+                    "أي حالة كانت حالة قبول في الأوتومات غير الحتمي؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -3042,6 +3260,61 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
+              "id": "m05-l04-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "صنّف الكلمات حسب أوتومات السؤال.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "1000"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "0000"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "001000"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "111"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "00100"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "نحتاج 1 لنصل إلى q4، وبعده ثلاثة رموز بالضبط حتى q7. في 0000 لا يوجد 1، وفي 00100 بعد 1 رمزان فقط.",
+                  "hints": [
+                    "ابحث عن السهم الذي يقود إلى q4، ثم عُدّ الرموز التي بعده."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
               "id": "m05-l04-p01-b06",
               "type": "callout",
               "kind": "important",
@@ -3838,9 +4111,364 @@ const m05: ContentModule = {
       "order": 6,
       "pages": [
         {
+          "id": "899271-m05-l05-p04",
+          "title": "مستواك في الوحدة 5",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 80,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+          },
+          "blocks": [
+            {
+              "id": "m05-l05-p04-b01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في هذه الصفحة أربعة أسئلة، من الأسهل إلى الأصعب. توقّف عند أول سؤال لم تنجح فيه وحدك: هذا هو مستواك الآن في هذه الوحدة. افتح الصفحة المكتوبة تحته، ثم عد إليه."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p04-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "الفكرة بأبسط الكلمات",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p04-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في الأوتومات غير الحتمي قد يخرج من حالة واحدة سهمان بالرمز نفسه. تخيّل أن الآلة "
+                },
+                {
+                  "text": "تنسخ نفسها",
+                  "style": "strong"
+                },
+                {
+                  "text": "، وكل نسخة تمشي في طريق. تكفي "
+                },
+                {
+                  "text": "نسخة واحدة",
+                  "style": "strong"
+                },
+                {
+                  "text": " تنتهي في حالة قبول كي تُقبل الكلمة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p04-b04",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 1: تأسيسي",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p04-b05",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لكلمة ثلاثة مسارات: اثنان ينتهيان في حالة عادية، وواحد ينتهي في حالة قبول. ما الحكم؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "الكلمة مقبولة",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "الكلمة غير مقبولة، لأن أكثر المسارات فشلت"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا يمكن أن نقرّر"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "نختار مسارًا بالقرعة"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "يكفي مسار واحد يقرأ الكلمة كلها وينتهي في حالة قبول.",
+                  "hints": [
+                    "كم مسارًا ناجحًا نحتاج؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m05-l01-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m05-l05-p04-b06",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 2: متوسط",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p04-b07",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "من q0 بالرمز a نصل إلى q0 أو إلى q1، وبالرمز b نبقى في q0. من q1 بالرمز b نصل إلى q2. بدأنا من q0 وقرأنا ab. ما كل الحالات الممكنة؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{q2}\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{q0, q2}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{q0, q1}\u2069"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "\u2066{q0, q1, q2}\u2069"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "بعد \u2066a\u2069: \u2066{q0, q1}\u2069. ثم بالرمز \u2066b\u2069: \u2066q0\u2069 تبقى في q0، و q1 تصل إلى q2.",
+                  "hints": [
+                    "اكتب المجموعة بعد a أولًا، ثم حرّك كل حالة فيها."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m05-l03-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m05-l05-p04-b08",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 3: متقدم",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p04-b09",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في أوتومات غير حتمي 3 حالات. كم مجموعة حالات يمكن أن تظهر على الأكثر عندما نحوّله إلى حتمي؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "3"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "6"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "8",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "9"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل حالة إما في المجموعة أو ليست فيها: \u20662 · 2 · 2 = 8\u2069، والمجموعة الخالية واحدة منها.",
+                  "hints": [
+                    "لكل حالة اختياران: داخل المجموعة أو خارجها."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m05-l03-p03",
+              "studyEligible": false
+            },
+            {
+              "id": "m05-l05-p04-b10",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 4: البجروت",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p04-b11",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "حالة القبول الوحيدة هي q2. في جدول التحويل ظهرت: \u2066{q0}\u2069 و \u2066{q0, q1}\u2069 و \u2066{q0, q2}\u2069 و \u2066{q0, q1, q2}\u2069. كم منها حالة قبول في الحتمي؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "1"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "2",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "3"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "4"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "المجموعة حالة قبول إذا كانت فيها \u2066q2\u2069: \u2066{q0, q2}\u2069 و \u2066{q0, q1, q2}\u2069.",
+                  "hints": [
+                    "ابحث عن q2 في كل مجموعة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m05-l03-p04",
+              "studyEligible": false
+            },
+            {
+              "id": "m05-l05-p04-b12",
+              "type": "table",
+              "caption": "ماذا أتدرّب الآن؟",
+              "headers": [
+                "مستواك",
+                "تدرّب على هذه الصفحات"
+              ],
+              "rows": [
+                [
+                  "تأسيسي",
+                  "الأوتومات المنتهي غير الحتمي · مثالان آخران"
+                ],
+                [
+                  "متوسط",
+                  "تدريب في المجموعات: خمس لغات · خطوات التحويل"
+                ],
+                [
+                  "متقدم",
+                  "مثال محلول: جدول المجموعات · أكمل جدول المجموعات، ثم حوّل وحدك"
+                ],
+                [
+                  "مستوى البجروت",
+                  "بجروت صيف 2010: أوتومات غير حتمي · نحلّ معًا: لماذا غير الحتمي أسهل؟ · تدريبات الوحدة \u2066(2)\u2069"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p04-b13",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "للتعمّق: متى يكون الفرق كبيرًا؟",
+              "prompt": [
+                {
+                  "text": "اللغة: «الرمز "
+                },
+                {
+                  "text": "الثالث من النهاية",
+                  "style": "strong"
+                },
+                {
+                  "text": " هو "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "» فوق "
+                },
+                {
+                  "text": "{a, b}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". كم حالة يحتاج كل نوع؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "غير الحتمي "
+                    },
+                    {
+                      "text": "يخمّن",
+                      "style": "strong"
+                    },
+                    {
+                      "text": ": عند "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ما يقول «هذه هي الثالثة من النهاية»، ثم يقرأ رمزين بالضبط. تكفي 4 حالات."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "الحتمي لا يخمّن، فلا بدّ أن يتذكّر "
+                    },
+                    {
+                      "text": "آخر ثلاثة رموز",
+                      "style": "strong"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "لكل رمز من الثلاثة إمكانيتان: "
+                    },
+                    {
+                      "text": "2³ = 8",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " حالات."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "لا يمكن أقل: إذا اختلفت كلمتان في أحد آخر ثلاثة رموز، نضيف رموزًا حتى يصير هذا المكان الثالث من النهاية، فتُقبل واحدة وتُرفض الأخرى."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "4 حالات في غير الحتمي، و 8 في الحتمي. ولو قلنا «العاشر من النهاية» لكانت 11 مقابل 1024."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
           "id": "899271-m05-l05-p01",
           "title": "تدريبات الوحدة \u2066(1)\u2069",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -4057,7 +4685,7 @@ const m05: ContentModule = {
         {
           "id": "899271-m05-l05-p02",
           "title": "تدريبات الوحدة \u2066(2)\u2069",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -4427,7 +5055,7 @@ const m05: ContentModule = {
         {
           "id": "899271-m05-l05-p03",
           "title": "خلاصة الوحدة 5",
-          "order": 3,
+          "order": 4,
           "source": {
             "kind": "book",
             "sourceId": "899271",
