@@ -159,22 +159,22 @@ const m04: ContentModule = {
               "type": "example",
               "mode": "solved",
               "title": "مثال 1 (أ)",
-              "prompt": "معطاة اللغات: L1 = {aab, bb, ab}، L2 = {ε, ab}، L3 = ∅. احسب: L1 ∩ L2، L1 ∪ L2، L1 ∩ L3، L1 ∪ L3، (L1 ∩ L2) ∪ (L1 ∩ L3).",
+              "prompt": "معطاة اللغات: \u2066L1 = {aab, bb, ab}\u2069، \u2066L2 = {ε, ab}\u2069، \u2066L3 = ∅\u2069. احسب: \u2066L1 ∩ L2\u2069، \u2066L1 ∪ L2\u2069، \u2066L1 ∩ L3\u2069، \u2066L1 ∪ L3\u2069، \u2066(L1 ∩ L2) ∪ (L1 ∩ L3)\u2069.",
               "steps": [
                 {
-                  "text": "L1 ∩ L2 = {ab}"
+                  "text": "\u2066L1 ∩ L2 = {ab}\u2069"
                 },
                 {
-                  "text": "L1 ∪ L2 = {ε, ab, bb, aab}"
+                  "text": "\u2066L1 ∪ L2 = {ε, ab, bb, aab}\u2069"
                 },
                 {
-                  "text": "L1 ∩ L3 = L3 (أي ∅)"
+                  "text": "\u2066L1 ∩ L3 = L3\u2069 (أي ∅)"
                 },
                 {
-                  "text": "L1 ∪ L3 = L1"
+                  "text": "\u2066L1 ∪ L3 = L1\u2069"
                 },
                 {
-                  "text": "(L1 ∩ L2) ∪ (L1 ∩ L3) = {ab} ∪ ∅ = {ab}"
+                  "text": "\u2066(L1 ∩ L2) ∪ (L1 ∩ L3) = {ab} ∪ ∅ = {ab}\u2069"
                 }
               ],
               "origin": "book"
@@ -184,16 +184,16 @@ const m04: ContentModule = {
               "type": "example",
               "mode": "solved",
               "title": "مثال 1 (ب)",
-              "prompt": "معطاة اللغات: L1 = {aab, bb, ab}، L2 = {aⁿbᵐ | n, m ≥ 0}. احسب L1 ∩ L2 و L1 ∪ L2.",
+              "prompt": "معطاة اللغات: \u2066L1 = {aab, bb, ab}\u2069، \u2066L2 = {aⁿbᵐ | n, m ≥ 0}\u2069. احسب \u2066L1 ∩ L2\u2069 و \u2066L1 ∪ L2\u2069.",
               "steps": [
                 {
-                  "text": "كل كلمات L1 من الشكل aⁿbᵐ (aab: n=2، m=1؛ bb: n=0، m=2؛ ab: n=m=1)، أي L1 ⊆ L2."
+                  "text": "كل كلمات L1 من الشكل \u2066aⁿbᵐ\u2069 (\u2066aab\u2069: \u2066n=2\u2069، \u2066m=1\u2069؛ \u2066bb\u2069: \u2066n=0\u2069، \u2066m=2\u2069؛ \u2066ab\u2069: \u2066n=m=1\u2069)، أي \u2066L1 ⊆ L2\u2069."
                 },
                 {
-                  "text": "L1 ∩ L2 = L1"
+                  "text": "\u2066L1 ∩ L2 = L1\u2069"
                 },
                 {
-                  "text": "L1 ∪ L2 = L2"
+                  "text": "\u2066L1 ∪ L2 = L2\u2069"
                 }
               ],
               "origin": "book"
@@ -248,7 +248,7 @@ const m04: ContentModule = {
               "type": "visual",
               "visualId": "899271/u01/languages-nested",
               "alt": "ثلاث دوائر متداخلة: L1 داخل L2 داخل L3",
-              "title": "L1 ⊆ L2 ⊆ L3",
+              "title": "\u2066L1 ⊆ L2 ⊆ L3\u2069",
               "origin": "teacher-enrichment"
             },
             {
@@ -258,22 +258,22 @@ const m04: ContentModule = {
               "title": "مثال 2: أجب",
               "steps": [
                 {
-                  "text": "1) L1 ∩ L2 = L1"
+                  "text": "\u2066L1 ∩ L2 = L1\u2069"
                 },
                 {
-                  "text": "2) L1 ∪ L2 = L2"
+                  "text": "\u2066L1 ∪ L2 = L2\u2069"
                 },
                 {
-                  "text": "3) L3 ∩ L2 = L2"
+                  "text": "\u2066L3 ∩ L2 = L2\u2069"
                 },
                 {
-                  "text": "4) L1 ∩ L2 ∩ L3 = L1"
+                  "text": "\u2066L1 ∩ L2 ∩ L3 = L1\u2069"
                 },
                 {
-                  "text": "5) L1 ∪ (L2 ∩ L3) = L1 ∪ L2 = L2"
+                  "text": "\u2066L1 ∪ (L2 ∩ L3) = L1 ∪ L2 = L2\u2069"
                 },
                 {
-                  "text": "6) (L1 ∩ L2) ∪ (L2 ∩ L3) = L1 ∪ L2 = L2"
+                  "text": "\u2066(L1 ∩ L2) ∪ (L2 ∩ L3) = L1 ∪ L2 = L2\u2069"
                 }
               ],
               "origin": "book"
@@ -301,7 +301,7 @@ const m04: ContentModule = {
               ],
               "rows": [
                 [
-                  "1) L1 ∩ L2 = ∅",
+                  "\u20661\u2069) \u2066L1 ∩ L2 = ∅\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -312,7 +312,7 @@ const m04: ContentModule = {
                   }
                 ],
                 [
-                  "2) ε ∈ L2 ∪ L3",
+                  "\u20662\u2069) \u2066ε ∈ L2 ∪ L3\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -323,7 +323,7 @@ const m04: ContentModule = {
                   }
                 ],
                 [
-                  "3) abb ∈ L3 ∩ L1",
+                  "\u20663\u2069) \u2066abb ∈ L3 ∩ L1\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -334,7 +334,7 @@ const m04: ContentModule = {
                   }
                 ],
                 [
-                  "4) abb ∈ L1 ∪ L3",
+                  "\u20664\u2069) \u2066abb ∈ L1 ∪ L3\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -345,7 +345,7 @@ const m04: ContentModule = {
                   }
                 ],
                 [
-                  "5) bbb ∈ (L2 ∩ L3) ∪ L1",
+                  "\u20665\u2069) \u2066bbb ∈ (L2 ∩ L3) ∪ L1\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -369,19 +369,19 @@ const m04: ContentModule = {
               "title": "الحلول",
               "steps": [
                 {
-                  "text": "1) غير صحيح: ab ∈ L1 (n = 1) و ab ∈ L2 (n = m = 1)."
+                  "text": "غير صحيح: \u2066ab ∈ L1\u2069 \u2066(n = 1)\u2069 و \u2066ab ∈ L2\u2069 \u2066(n = m = 1)\u2069."
                 },
                 {
-                  "text": "2) صحيح: ε ∈ L3 عندما n = m = 0."
+                  "text": "صحيح: \u2066ε ∈ L3\u2069 عندما \u2066n = m = 0\u2069."
                 },
                 {
-                  "text": "3) غير صحيح: abb ∈ L3، لكنها ليست في L1 لأن عدد a لا يساوي عدد b."
+                  "text": "غير صحيح: \u2066abb ∈ L3\u2069، لكنها ليست في L1 لأن عدد a لا يساوي عدد b."
                 },
                 {
-                  "text": "4) صحيح: abb ∈ L3 عندما n = 1، m = 2."
+                  "text": "صحيح: \u2066abb ∈ L3\u2069 عندما \u2066n = 1\u2069، \u2066m = 2\u2069."
                 },
                 {
-                  "text": "5) غير صحيح: L2 ∩ L3 = L2. الكلمة bbb ليست في L1 ولا في L2: في L2 يجب أن يكون a واحد على الأقل."
+                  "text": "غير صحيح: \u2066L2 ∩ L3 = L2\u2069. الكلمة bbb ليست في L1 ولا في L2: في L2 يجب أن يكون a واحد على الأقل."
                 }
               ],
               "origin": "book"
@@ -545,6 +545,13 @@ const m04: ContentModule = {
                   "text": "نفرض أن لدينا: أوتومات حتميًا "
                 },
                 {
+                  "text": "كاملًا",
+                  "style": "strong"
+                },
+                {
+                  "text": " "
+                },
+                {
                   "text": "A1",
                   "dir": "ltr"
                 },
@@ -566,6 +573,13 @@ const m04: ContentModule = {
                   "text": "، وأوتومات حتميًا "
                 },
                 {
+                  "text": "كاملًا",
+                  "style": "strong"
+                },
+                {
+                  "text": " "
+                },
+                {
                   "text": "A2",
                   "dir": "ltr"
                 },
@@ -584,7 +598,14 @@ const m04: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": "."
+                  "text": ". "
+                },
+                {
+                  "text": "قبل البدء:",
+                  "style": "strong"
+                },
+                {
+                  "text": " إذا كان أحدهما ناقصًا نكمّله بحالة مصيدة. وإلا يتوقف الزوج حين يعلق أحدهما، ويرفض الاتحاد كلمات يقبلها الآخر."
                 }
               ],
               "origin": "book"
@@ -853,7 +874,7 @@ const m04: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "A1: الأوتومات للغة L1 = {abw}",
+              "title": "A1: الأوتومات للغة \u2066L1 = {abw}\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -1545,7 +1566,7 @@ const m04: ContentModule = {
               "type": "example",
               "mode": "solved",
               "title": "مثال",
-              "prompt": "ابنِ أوتومات منتهيًا حتميًا غير كامل للغة كل الكلمات فوق الأبجدية {a,b} التي لا تحوي التسلسل aa.",
+              "prompt": "ابنِ أوتومات منتهيًا حتميًا غير كامل للغة كل الكلمات فوق الأبجدية \u2066{a,b}\u2069 التي لا تحوي التسلسل aa.",
               "steps": [
                 {
                   "text": "q0: آخر رمز ليس a (أو لا شيء). على b تبقى، وعلى a تنتقل إلى q1."
@@ -1625,7 +1646,7 @@ const m04: ContentModule = {
       "pages": [
         {
           "id": "899271-m04-l04-p01",
-          "title": "تدريبات الوحدة (1)",
+          "title": "تدريبات الوحدة \u2066(1)\u2069",
           "order": 1,
           "source": {
             "kind": "book",
@@ -1641,28 +1662,28 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "L1 = {a, ab, b} و L2 = {ab, ε}. ما L1 ∪ L2؟",
+                "prompt": "\u2066L1 = {a, ab, b}\u2069 و \u2066L2 = {ab, ε}\u2069. ما \u2066L1 ∪ L2\u2069؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "{ε, a, b, ab}",
+                    "text": "\u2066{ε, a, b, ab}\u2069",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "{ab}"
+                    "text": "\u2066{ab}\u2069"
                   },
                   {
                     "id": "o3",
-                    "text": "{a, b}"
+                    "text": "\u2066{a, b}\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "{ε, ab}"
+                    "text": "\u2066{ε, ab}\u2069"
                   }
                 ],
                 "feedback": {
-                  "explanation": "الاتحاد: كل كلمة في إحدى اللغتين على الأقل: ε، a، b، ab."
+                  "explanation": "الاتحاد: كل كلمة في إحدى اللغتين على الأقل: \u2066ε\u2069، \u2066a\u2069، \u2066b\u2069، \u2066ab\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1673,11 +1694,11 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "L1 = {a, ab, b} و L2 = {ab, ε}. ما L1 ∩ L2؟",
+                "prompt": "\u2066L1 = {a, ab, b}\u2069 و \u2066L2 = {ab, ε}\u2069. ما \u2066L1 ∩ L2\u2069؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "{ab}",
+                    "text": "\u2066{ab}\u2069",
                     "correct": true
                   },
                   {
@@ -1686,11 +1707,11 @@ const m04: ContentModule = {
                   },
                   {
                     "id": "o3",
-                    "text": "{ε, ab}"
+                    "text": "\u2066{ε, ab}\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "{a, b}"
+                    "text": "\u2066{a, b}\u2069"
                   }
                 ],
                 "feedback": {
@@ -1705,10 +1726,10 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "لكل لغة L: L ∪ ∅ = ∅.",
+                "prompt": "لكل لغة \u2066L\u2069: \u2066L ∪ ∅ = ∅\u2069.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "L ∪ ∅ = L. أما L ∩ ∅ = ∅."
+                  "explanation": "\u2066L ∪ ∅ = L\u2069. أما \u2066L ∩ ∅ = ∅\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1719,7 +1740,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في أوتومات التقاطع لـ A1 (3 حالات) و A2 (4 حالات)، ما أكبر عدد ممكن من الحالات قبل حذف ما لا يمكن الوصول إليه؟",
+                "prompt": "في أوتومات التقاطع لـ \u2066A1\u2069 (\u20663\u2069 حالات) و \u2066A2\u2069 (\u20664\u2069 حالات)، ما أكبر عدد ممكن من الحالات قبل حذف ما لا يمكن الوصول إليه؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1740,7 +1761,7 @@ const m04: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "كل زوج (qi, pj) حالة: 3 × 4 = 12."
+                  "explanation": "كل زوج \u2066(qi, pj)\u2069 حالة: \u20663 × 4 = 12\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1791,7 +1812,7 @@ const m04: ContentModule = {
         },
         {
           "id": "899271-m04-l04-p02",
-          "title": "تدريبات الوحدة (2)",
+          "title": "تدريبات الوحدة \u2066(2)\u2069",
           "order": 2,
           "source": {
             "kind": "book",
@@ -1806,7 +1827,7 @@ const m04: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "أوتومات التمارين 6–8 (غير كامل: لا aa)",
+              "title": "أوتومات التمارين \u20666\u2069–\u20668\u2069 (غير كامل: لا aa)",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -1864,7 +1885,7 @@ const m04: ContentModule = {
                 "prompt": "الأوتومات أعلاه يقبل الكلمة babba.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "q0 -b→ q0 -a→ q1 -b→ q0 -b→ q0 -a→ q1، و q1 حالة قبول."
+                  "explanation": "\u2066q0 -b→ q0 -a→ q1 -b→ q0 -b→ q0 -a→ q1\u2069، و q1 حالة قبول."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1889,7 +1910,7 @@ const m04: ContentModule = {
                 "items": [
                   {
                     "id": "c1",
-                    "text": "ε"
+                    "text": "\u2066ε\u2069"
                   },
                   {
                     "id": "c2",
@@ -1932,7 +1953,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في أوتومات الاتحاد لـ A1 و A2، متى تكون الحالة (qi, pj) حالة قبول؟",
+                "prompt": "في أوتومات الاتحاد لـ A1 و A2، متى تكون الحالة \u2066(qi, pj)\u2069 حالة قبول؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1966,7 +1987,7 @@ const m04: ContentModule = {
                 "prompt": "كم حالة في الأوتومات الحتمي الكامل المكافئ للأوتومات أعلاه (بعد إضافة حالة المصيدة)؟",
                 "answer": "3",
                 "feedback": {
-                  "explanation": "نضيف حالة مصيدة واحدة يذهب إليها الانتقال الناقص (من q1 بالرمز a): q0، q1، والمصيدة."
+                  "explanation": "نضيف حالة مصيدة واحدة يذهب إليها الانتقال الناقص (من q1 بالرمز \u2066a\u2069): \u2066q0\u2069، \u2066q1\u2069، والمصيدة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1984,7 +2005,7 @@ const m04: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات منتهيًا حتميًا كاملًا يقبل لغة كل الكلمات فوق {a, b} التي تحوي a واحدًا على الأقل وطولها زوجي.",
+                  "intro": "صمّم أوتومات منتهيًا حتميًا كاملًا يقبل لغة كل الكلمات فوق \u2066{a, b}\u2069 التي تحوي a واحدًا على الأقل وطولها زوجي.",
                   "machine": "DFA",
                   "alphabet": [
                     "a",
