@@ -10,7 +10,7 @@ import App from "./App";
 import { LOAD, TOKEN, builderError, button, card, change, click, html, installApi, json, makeExam, makeQuestion, ok, openBuilder, openFlatExam, resetBrowser, storeTeacherSession, untilError } from "./test-setup/appHarness.h20";
 
 beforeEach(resetBrowser);
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 const form = () => document.querySelector("form.auth-form") as HTMLFormElement;
 const code = () => document.querySelector('input[autocomplete="username"]') as HTMLInputElement;
