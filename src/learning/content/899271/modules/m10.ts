@@ -20,9 +20,138 @@ const m10: ContentModule = {
       "order": 1,
       "pages": [
         {
+          "id": "899271-m10-l01-p04",
+          "title": "قبل أن تبدأ الوحدة 10",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 47,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+          },
+          "blocks": [
+            {
+              "id": "m10-l01-p04-b01",
+              "type": "list",
+              "variant": "plain",
+              "title": "في نهاية هذه الوحدة تستطيع أن:",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "تشرح ماذا يضيف الشريط إلى المكدّس."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "تقرأ انتقالًا مثل "
+                    },
+                    {
+                      "text": "a/A,R",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": ماذا نقرأ، وماذا نكتب، وإلى أين نتحرّك."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "تتبّع آلة تورنغ وتكتب الشريط ومكان الرأس بعد كل خطوة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "تصمّم آلة تقبل لغة، وآلة تحسب دالة على أعداد بالتمثيل الأحادي."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l01-p04-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "مثال من الحياة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l01-p04-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تحلّ مسألة جمع على ورقة: تقرأ رقمًا، وتمحو أو تكتب، وترجع إلى أول السطر. لديك ورقة وقلم وتعليمات قليلة. آلة تورنغ هي هذا بالضبط: "
+                },
+                {
+                  "text": "شريط",
+                  "style": "strong"
+                },
+                {
+                  "text": "، ورأس يقرأ ويكتب، وعدد منتهٍ من الحالات."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l01-p04-b04",
+              "type": "table",
+              "headers": [
+                "ما الذي تحتاج أن تعرفه؟",
+                "أين تراجعه؟"
+              ],
+              "rows": [
+                [
+                  "ما لا يستطيعه المكدّس",
+                  "الوحدة 9، «خصائص الانغلاق»"
+                ],
+                [
+                  "كتابة دور لكل حالة",
+                  "الوحدة 3، «خطوات البناء»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l01-p04-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "هل يوجد أوتومات مكدّس يقبل \u2066{aⁿbⁿcⁿ | n ≥ 1}\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نعم"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لا",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "بعد سحب رموز a مقابل b لا يبقى في المكدّس ما نقارن به c. الشريط يحلّ المشكلة لأننا نستطيع الرجوع. إن أخطأت، فارجع إلى «التقاطع والمتمّمة» في الوحدة 9."
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            }
+          ]
+        },
+        {
           "id": "899271-m10-l01-p01",
           "title": "آلة تورنغ: الفكرة",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -120,7 +249,7 @@ const m10: ContentModule = {
         {
           "id": "899271-m10-l01-p02",
           "title": "التعريف الصوري والكتابة المعتمدة",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -325,7 +454,7 @@ const m10: ContentModule = {
         {
           "id": "899271-m10-l01-p03",
           "title": "متى تتوقف آلة تورنغ؟",
-          "order": 3,
+          "order": 4,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -350,14 +479,14 @@ const m10: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " بداية عمل الآلة. الآلة تسمح بالحركة يمينًا أو يسارًا، "
+                  "text": " بداية عمل الآلة. والرأس يتحرّك يمينًا أو يسارًا، فيمكن أن يمرّ على الخانة نفسها مرات كثيرة. لذلك "
                 },
                 {
-                  "text": "دون أن تتوقف الآلة أبدًا",
+                  "text": "قد لا تتوقف الآلة أبدًا",
                   "style": "strong"
                 },
                 {
-                  "text": "."
+                  "text": " على بعض الكلمات."
                 }
               ],
               "origin": "book"
@@ -1161,6 +1290,206 @@ const m10: ContentModule = {
               "origin": "teacher-enrichment"
             }
           ]
+        },
+        {
+          "id": "899271-m10-l02-p04",
+          "title": "مهمة مستقلة: \u2066aⁿb²ⁿ\u2069 على الشريط",
+          "order": 4,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 47,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+          },
+          "blocks": [
+            {
+              "id": "m10-l02-p04-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "ابنِ وحدك",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l02-p04-b02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في "
+                },
+                {
+                  "text": "aⁿbⁿ",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " علّمنا في كل جولة "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " واحدة و "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " واحدة. هنا يتغيّر شيء واحد. قبل البناء اكتب الشريط بعد الجولة الأولى للكلمة "
+                },
+                {
+                  "text": "aabbbb",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l02-p04-b03",
+              "type": "simulation",
+              "simulationType": "machine-design",
+              "version": 1,
+              "title": "صمّم الآلة: \u2066aⁿb²ⁿ\u2069",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "task": {
+                  "intro": "صمّم آلة تورنغ تقبل اللغة \u2066{aⁿb²ⁿ | n ≥ 1}\u2069. الكلمة مكتوبة بعد ├، والرأس على أول رمز.",
+                  "machine": "TM",
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "maxStates": 8,
+                  "leftEnd": true,
+                  "maxLength": 9,
+                  "examples": {
+                    "accept": [
+                      "abb",
+                      "aabbbb"
+                    ],
+                    "reject": [
+                      "",
+                      "ab",
+                      "abbb",
+                      "aabb"
+                    ]
+                  }
+                },
+                "reference": {
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2",
+                    "q3",
+                    "q4",
+                    "q5"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q5"
+                  ],
+                  "transitions": [
+                    {
+                      "from": "q0",
+                      "read": "a",
+                      "write": "A",
+                      "move": "R",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "a",
+                      "write": "a",
+                      "move": "R",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "B",
+                      "write": "B",
+                      "move": "R",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "b",
+                      "write": "B",
+                      "move": "R",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "b",
+                      "write": "B",
+                      "move": "L",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "a",
+                      "write": "a",
+                      "move": "L",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "B",
+                      "write": "B",
+                      "move": "L",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "A",
+                      "write": "A",
+                      "move": "R",
+                      "to": "q0"
+                    },
+                    {
+                      "from": "q0",
+                      "read": "B",
+                      "write": "B",
+                      "move": "R",
+                      "to": "q4"
+                    },
+                    {
+                      "from": "q4",
+                      "read": "B",
+                      "write": "B",
+                      "move": "R",
+                      "to": "q4"
+                    },
+                    {
+                      "from": "q4",
+                      "read": "∆",
+                      "write": "∆",
+                      "move": "L",
+                      "to": "q5"
+                    }
+                  ]
+                },
+                "feedback": {
+                  "explanation": "في كل جولة نعلّم a واحدة بـ A و b اثنتين بـ B، ثم نعود يسارًا إلى آخر A. حين لا تبقى a نمرّ على رموز B حتى الخانة الفارغة. إذا وجدنا b بلا علامة لا يوجد انتقال، فتُرفض الكلمة.",
+                  "hints": [
+                    "في كل جولة: a واحدة، وكم b؟",
+                    "بعد أن تنتهي كل a افحص أن الشريط ليس فيه b بلا علامة."
+                  ]
+                }
+              },
+              "fallback": {
+                "text": "تمرين تفاعلي: صمّم آلة تورنغ: صمّم آلة تورنغ تقبل اللغة {aⁿb²ⁿ | n ≥ 1}. الكلمة مكتوبة بعد ├، والرأس على أول رمز."
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            }
+          ]
         }
       ]
     },
@@ -1576,6 +1905,1174 @@ const m10: ContentModule = {
               "origin": "teacher-enrichment"
             }
           ]
+        },
+        {
+          "id": "899271-m10-l03-p04",
+          "title": "\u2066f(x) = x + 2\u2069: ماذا تفعل كل حالة؟",
+          "order": 4,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 47,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+          },
+          "blocks": [
+            {
+              "id": "m10-l03-p04-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "نقرأ الآلة حالة حالة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p04-b02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "آلة "
+                },
+                {
+                  "text": "f(x) = x + 2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " مرسومة في أول الدرس. هنا نسأل عن كل حالة: ماذا تتذكّر، ولماذا تكتب ما تكتبه؟"
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p04-b03",
+              "type": "table",
+              "headers": [
+                "الحالة",
+                "ماذا تفعل؟",
+                "لماذا؟"
+              ],
+              "rows": [
+                [
+                  "q0",
+                  "على 1: تكتب $ وتنتقل إلى q1. على ∆ (أي \u2066x = 0\u2069): تكتب $ وتنتقل إلى q2.",
+                  "الجواب يجب أن يبدأ بـ $. لا مكان قبل الكلمة، فنكتب فوق أول 1."
+                ],
+                [
+                  "q1",
+                  "تتحرّك يمينًا فوق بقية الآحاد. على ∆ تكتب 1.",
+                  "هذا بدل الـ 1 الذي صار $. الآن بعد $ يوجد x من الآحاد."
+                ],
+                [
+                  "q2 ثم q3",
+                  "كل واحدة تكتب 1.",
+                  "هذه هي الزيادة: 2."
+                ],
+                [
+                  "q4",
+                  "تكتب $ وتنتقل إلى q5.",
+                  "نغلق الجواب."
+                ],
+                [
+                  "q5",
+                  "حالة قبول.",
+                  "الآلة تتوقّف."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p04-b04",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "التحقّق:",
+                  "style": "strong"
+                },
+                {
+                  "text": " عند "
+                },
+                {
+                  "text": "x = 3",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " نكتب "
+                },
+                {
+                  "text": "$",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ويبقى "
+                },
+                {
+                  "text": "11",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم نضيف "
+                },
+                {
+                  "text": "1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم "
+                },
+                {
+                  "text": "$",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". الناتج "
+                },
+                {
+                  "text": "$11111$",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ": خمسة. وعند "
+                },
+                {
+                  "text": "x = 0",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " نكتب "
+                },
+                {
+                  "text": "$",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم "
+                },
+                {
+                  "text": "1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم "
+                },
+                {
+                  "text": "$",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ": اثنان."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p04-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "نريد \u2066f(x) = x + 3\u2069. ما أقل تغيير؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نكتب $ في مكان آخر"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "نضيف حالة واحدة تكتب 1 قبل حالة $ الأخيرة",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "نغيّر الانتقال عند \u2066x = 0\u2069 فقط"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل حالة من q2 و q3 تضيف 1. حالة ثالثة مثلهما تضيف 1 آخر، لكل x ولـ \u2066x = 0\u2069 أيضًا.",
+                  "hints": [
+                    "أيّ حالات تكتب الزيادة؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m10-l03-p04-b06",
+              "type": "callout",
+              "kind": "warning",
+              "title": "أخطاء شائعة",
+              "spans": [
+                {
+                  "text": "نسيان أن أول 1 صار $، فينقص الجواب واحدًا. نسيان الحالة \u2066x = 0\u2069. نسيان إحدى علامتي $."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m10-l03-p05",
+          "title": "مثال محلول: الطرح \u2066x − y\u2069",
+          "order": 5,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 47,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+          },
+          "blocks": [
+            {
+              "id": "m10-l03-p05-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "\u2066f(x, y) = x − y\u2069، حيث \u2066x ≥ y ≥ 1\u2069",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p05-b02",
+              "type": "table",
+              "headers": [
+                "قبل أن نبدأ",
+                ""
+              ],
+              "rows": [
+                [
+                  "كيف نقرأ السؤال؟",
+                  "المدخل عددان، والمطلوب عدد يُكتب بين علامتي $. الشرط \u2066x ≥ y ≥ 1\u2069 يعفينا من الناتج السالب ومن \u2066y = 0\u2069."
+                ],
+                [
+                  "ما المعطى؟",
+                  "الشريط بعد ├ فيه \u20661ˣ#1ʸ\u2069. مثلًا \u20661111#11\u2069 يعني \u2066x = 4\u2069 و \u2066y = 2\u2069."
+                ],
+                [
+                  "ما المطلوب؟",
+                  "آلة تورنغ تترك \u2066x − y\u2069 من الآحاد بين علامتي $."
+                ],
+                [
+                  "كيف نختار الطريق؟",
+                  "الطرح يعني: كل 1 من y يلغي 1 واحدًا من x. الآلة لا تعدّ، فنعمل في جولات: في كل جولة نلغي واحدًا من كل جهة."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p05-b03",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نحلّ خطوة خطوة",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تمشي يمينًا حتى نهاية الكلمة، ثم خطوة يسارًا إلى "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " على الرمز الأخير. إذا كان "
+                    },
+                    {
+                      "text": "1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " فهو من "
+                    },
+                    {
+                      "text": "y",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": نمحوه (نكتب "
+                    },
+                    {
+                      "text": "∆",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "). "
+                    },
+                    {
+                      "text": "لماذا من النهاية؟",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " المحو من الطرف لا يترك فراغًا في الوسط."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تعود يسارًا حتى "
+                    },
+                    {
+                      "text": "├",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ثم "
+                    },
+                    {
+                      "text": "q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تتجاوز كل "
+                    },
+                    {
+                      "text": "X",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وتجد أول "
+                    },
+                    {
+                      "text": "1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " باقٍ من "
+                    },
+                    {
+                      "text": "x",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، وتكتب مكانه "
+                    },
+                    {
+                      "text": "X",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "نعود إلى "
+                    },
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ونبدأ جولة جديدة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "إذا وجدت "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " الرمز "
+                    },
+                    {
+                      "text": "#",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " فقد انتهى "
+                    },
+                    {
+                      "text": "y",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". نكتب "
+                    },
+                    {
+                      "text": "$",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مكان "
+                    },
+                    {
+                      "text": "#",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": هذه نهاية الجواب."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "q4",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تمشي يسارًا فوق الآحاد الباقية، وعند أول "
+                    },
+                    {
+                      "text": "X",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تكتب "
+                    },
+                    {
+                      "text": "$",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": هذه بداية الجواب."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "بين علامتي "
+                },
+                {
+                  "text": "$",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " يبقى "
+                },
+                {
+                  "text": "x − y",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " من الآحاد."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p05-b04",
+              "type": "table",
+              "caption": "المدخل \u20661111#11\u2069 جولة جولة",
+              "headers": [
+                "متى؟",
+                "الشريط"
+              ],
+              "rows": [
+                [
+                  "البداية",
+                  "\u2066├1111#11\u2069"
+                ],
+                [
+                  "بعد الجولة 1",
+                  "\u2066├X111#1\u2069"
+                ],
+                [
+                  "بعد الجولة 2",
+                  "\u2066├XX11#\u2069"
+                ],
+                [
+                  "النهاية",
+                  "\u2066├X$11$\u2069"
+                ]
+              ],
+              "columnDirs": [
+                "rtl",
+                "ltr"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p05-b05",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "آلة \u2066x − y\u2069",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "TM",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2",
+                    "q3",
+                    "q4",
+                    "q5"
+                  ],
+                  "alphabet": [
+                    "1",
+                    "#"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q5"
+                  ],
+                  "transitions": [
+                    {
+                      "from": "q0",
+                      "read": "1",
+                      "write": "1",
+                      "move": "R",
+                      "to": "q0"
+                    },
+                    {
+                      "from": "q0",
+                      "read": "#",
+                      "write": "#",
+                      "move": "R",
+                      "to": "q0"
+                    },
+                    {
+                      "from": "q0",
+                      "read": "∆",
+                      "write": "∆",
+                      "move": "L",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "1",
+                      "write": "∆",
+                      "move": "L",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "1",
+                      "write": "1",
+                      "move": "L",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "#",
+                      "write": "#",
+                      "move": "L",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "├",
+                      "write": "├",
+                      "move": "R",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "X",
+                      "write": "X",
+                      "move": "R",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "1",
+                      "write": "X",
+                      "move": "R",
+                      "to": "q0"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "#",
+                      "write": "$",
+                      "move": "L",
+                      "to": "q4"
+                    },
+                    {
+                      "from": "q4",
+                      "read": "1",
+                      "write": "1",
+                      "move": "L",
+                      "to": "q4"
+                    },
+                    {
+                      "from": "q4",
+                      "read": "X",
+                      "write": "$",
+                      "move": "R",
+                      "to": "q5"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "X",
+                      "write": "X",
+                      "move": "L",
+                      "to": "q2"
+                    }
+                  ],
+                  "blank": "∆",
+                  "leftEnd": "├",
+                  "tapeAlphabet": [
+                    "X",
+                    "$"
+                  ]
+                },
+                "words": [
+                  "1111#11",
+                  "11#11",
+                  "111#1"
+                ],
+                "word": "1111#11"
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: TM بحالات q0، q1، q2، q3، q4، q5."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p05-b06",
+              "type": "list",
+              "variant": "plain",
+              "title": "كيف نتحقّق؟",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "حالة عادية: "
+                    },
+                    {
+                      "text": "x = 4",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، "
+                    },
+                    {
+                      "text": "y = 2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، والناتج "
+                    },
+                    {
+                      "text": "11",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "حالة حدّية "
+                    },
+                    {
+                      "text": "x = y",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": الناتج "
+                    },
+                    {
+                      "text": "$$",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، أي صفر."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "نعدّ الجولات: يجب أن تكون "
+                    },
+                    {
+                      "text": "y",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " بالضبط."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p05-b07",
+              "type": "callout",
+              "kind": "warning",
+              "title": "أخطاء شائعة",
+              "spans": [
+                {
+                  "text": "محو 1 من y قبل وضع علامة على x ثم نسيان الجهة الثانية. نسيان تجاوز X في الجولة الثانية. كتابة $ في مكان واحد فقط."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m10-l03-p06",
+          "title": "أكمل التتبّع، ثم قارن وحدك",
+          "order": 6,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 47,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+          },
+          "blocks": [
+            {
+              "id": "m10-l03-p06-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "أكمل جدول التتبّع",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p06-b02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "نشغّل آلة الطرح من الصفحة السابقة على "
+                },
+                {
+                  "text": "1111#111",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، أي "
+                },
+                {
+                  "text": "x = 4",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "y = 3",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". ما الشريط بعد كل جولة؟ جاوب في الجدول قبل أن تشغّل المحاكي."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p06-b03",
+              "type": "practice-table",
+              "headers": [
+                "متى؟",
+                "الشريط"
+              ],
+              "rows": [
+                [
+                  "البداية",
+                  "\u2066├1111#111\u2069"
+                ],
+                [
+                  "بعد الجولة 1",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "├1111#111",
+                      "├X111#1",
+                      "├X111#11",
+                      "├XX11#1",
+                      "├XX11#11",
+                      "├XXX1#"
+                    ],
+                    "key": "├X111#11"
+                  }
+                ],
+                [
+                  "بعد الجولة 2",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "├1111#111",
+                      "├X111#1",
+                      "├X111#11",
+                      "├XX11#1",
+                      "├XX11#11",
+                      "├XXX1#"
+                    ],
+                    "key": "├XX11#1"
+                  }
+                ],
+                [
+                  "بعد الجولة 3",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "├1111#111",
+                      "├X111#1",
+                      "├X111#11",
+                      "├XX11#1",
+                      "├XX11#11",
+                      "├XXX1#"
+                    ],
+                    "key": "├XXX1#"
+                  }
+                ]
+              ],
+              "columnDirs": [
+                "rtl",
+                "ltr"
+              ],
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m10-l03-p06-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا بين علامتي $ في النهاية؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لا شيء"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "1",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "11"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "111"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "ثلاث جولات تلغي ثلاثة آحاد من x. يبقى \u20664 − 3 = 1\u2069.",
+                  "hints": [
+                    "كم X على الشريط بعد الجولة الأخيرة؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m10-l03-p06-b05",
+              "type": "heading",
+              "level": 3,
+              "text": "ابنِ وحدك",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p06-b06",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه المهمة على نمط أسئلة المقارنة في الامتحان. الجولات هي نفسها، لكن السؤال تغيّر: لا نريد الفرق، بل "
+                },
+                {
+                  "text": "من انتهى أولًا",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p06-b07",
+              "type": "simulation",
+              "simulationType": "machine-design",
+              "version": 1,
+              "title": "مهمة مستقلة: هل \u2066x > y\u2069؟",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "task": {
+                  "intro": "صمّم آلة تورنغ تستقبل \u20661ˣ#1ʸ\u2069، حيث \u2066x, y ≥ 0\u2069. تكتب الآلة على الشريط \u2066$1$\u2069 إذا كان \u2066x > y\u2069، و \u2066$0$\u2069 في كل حالة أخرى. مدخلات من شكل آخر لا تُفحص.",
+                  "machine": "TM",
+                  "alphabet": [
+                    "1",
+                    "#"
+                  ],
+                  "maxStates": 12,
+                  "mode": "compute",
+                  "leftEnd": true,
+                  "maxLength": 9,
+                  "examples": {
+                    "compute": [
+                      {
+                        "word": "111#1",
+                        "answer": "1"
+                      },
+                      {
+                        "word": "11#11",
+                        "answer": "0"
+                      },
+                      {
+                        "word": "1#111",
+                        "answer": "0"
+                      },
+                      {
+                        "word": "#",
+                        "answer": "0"
+                      }
+                    ]
+                  }
+                },
+                "reference": {
+                  "states": [
+                    "q0",
+                    "r",
+                    "q1",
+                    "q2",
+                    "q3",
+                    "c",
+                    "w1",
+                    "w0",
+                    "v1",
+                    "v0",
+                    "e",
+                    "acc"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "acc"
+                  ],
+                  "transitions": [
+                    {
+                      "from": "q0",
+                      "read": "1",
+                      "write": "1",
+                      "move": "R",
+                      "to": "q0"
+                    },
+                    {
+                      "from": "q0",
+                      "read": "#",
+                      "write": "#",
+                      "move": "R",
+                      "to": "r"
+                    },
+                    {
+                      "from": "r",
+                      "read": "1",
+                      "write": "1",
+                      "move": "R",
+                      "to": "r"
+                    },
+                    {
+                      "from": "r",
+                      "read": "∆",
+                      "write": "∆",
+                      "move": "L",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "1",
+                      "write": "∆",
+                      "move": "L",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "1",
+                      "write": "1",
+                      "move": "L",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "#",
+                      "write": "#",
+                      "move": "L",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "X",
+                      "write": "X",
+                      "move": "R",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "├",
+                      "write": "├",
+                      "move": "R",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "1",
+                      "write": "X",
+                      "move": "R",
+                      "to": "q0"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "#",
+                      "write": "$",
+                      "move": "R",
+                      "to": "v0"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "#",
+                      "write": "#",
+                      "move": "L",
+                      "to": "c"
+                    },
+                    {
+                      "from": "c",
+                      "read": "1",
+                      "write": "1",
+                      "move": "R",
+                      "to": "w1"
+                    },
+                    {
+                      "from": "c",
+                      "read": "X",
+                      "write": "X",
+                      "move": "R",
+                      "to": "w0"
+                    },
+                    {
+                      "from": "c",
+                      "read": "├",
+                      "write": "├",
+                      "move": "R",
+                      "to": "w0"
+                    },
+                    {
+                      "from": "w1",
+                      "read": "#",
+                      "write": "$",
+                      "move": "R",
+                      "to": "v1"
+                    },
+                    {
+                      "from": "w0",
+                      "read": "#",
+                      "write": "$",
+                      "move": "R",
+                      "to": "v0"
+                    },
+                    {
+                      "from": "v1",
+                      "read": "∆",
+                      "write": "1",
+                      "move": "R",
+                      "to": "e"
+                    },
+                    {
+                      "from": "v0",
+                      "read": "∆",
+                      "write": "0",
+                      "move": "R",
+                      "to": "e"
+                    },
+                    {
+                      "from": "v0",
+                      "read": "1",
+                      "write": "0",
+                      "move": "R",
+                      "to": "e"
+                    },
+                    {
+                      "from": "e",
+                      "read": "∆",
+                      "write": "$",
+                      "move": "R",
+                      "to": "acc"
+                    },
+                    {
+                      "from": "e",
+                      "read": "1",
+                      "write": "$",
+                      "move": "R",
+                      "to": "acc"
+                    }
+                  ]
+                },
+                "feedback": {
+                  "explanation": "في كل جولة نمحو 1 من y ونعلّم 1 من x. إذا لم نجد 1 في x فالجواب 0. إذا انتهى y ننظر إلى الرمز قبل #: إذا كان 1 فالجواب 1، وإلا فالعددان متساويان والجواب 0. نكتب $ مكان #، ثم الجواب، ثم $.",
+                  "hints": [
+                    "استعمل جولات آلة الطرح: امحُ 1 من y، وعلّم 1 من x.",
+                    "إذا انتهى y: هل بقي 1 قبل #؟ إذا انتهى x أولًا: ما الجواب؟",
+                    "افحص الحالات الحدّية: \u2066x = 0\u2069، \u2066y = 0\u2069، \u2066x = y\u2069."
+                  ]
+                }
+              },
+              "fallback": {
+                "text": "تمرين تفاعلي: صمّم آلة تورنغ: صمّم آلة تورنغ تستقبل 1ˣ#1ʸ، حيث x, y ≥ 0. تكتب الآلة على الشريط $1$ إذا كان x > y، و $0$ في كل حالة أخرى. مدخلات من شكل آخر لا تُفحص."
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            }
+          ]
         }
       ]
     },
@@ -1605,7 +3102,7 @@ const m10: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " في الشرائح مثال لآلة تقبل لغة كل الكلمات فوق "
+                  "text": " يمكن أن نبني آلة تقبل لغة كل الكلمات فوق "
                 },
                 {
                   "text": "{a,b}",
@@ -1745,7 +3242,7 @@ const m10: ContentModule = {
               "id": "m10-l04-p01-b05",
               "type": "callout",
               "kind": "summary",
-              "title": "خلاصة الوحدة الخامسة",
+              "title": "النماذج الثلاثة معًا",
               "spans": [
                 {
                   "text": "الأوتومات المنتهي ← اللغات المنتظمة. أوتومات المكدّس ← اللغات الخالية من السياق. آلة تورنغ ← كل ما هو قابل للحساب. كل نموذج يضيف ذاكرة: الحالات فقط، ثم مكدّس، ثم شريط تقرأ وتكتب عليه."
@@ -1758,9 +3255,905 @@ const m10: ContentModule = {
       ]
     },
     {
+      "id": "899271-m10-l07",
+      "title": "نحلّ معًا",
+      "order": 5,
+      "pages": [
+        {
+          "id": "899271-m10-l07-p01",
+          "title": "نحلّ معًا: المتناظرات \u2066w = R(w)\u2069",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 47,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+          },
+          "blocks": [
+            {
+              "id": "m10-l07-p01-b01",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نحلّ معًا: السؤال 6 — آلة تورنغ للمتناظرات",
+              "prompt": [
+                {
+                  "text": "ابنِ آلة تورنغ تقبل "
+                },
+                {
+                  "text": "L = {w | w = R(w)}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فوق "
+                },
+                {
+                  "text": "{a, b}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". كيف «تتذكّر» الآلة الرمز الأول دون مكدّس؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "الحالة نفسها تتذكّر: في "
+                    },
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نقرأ أول رمز غير معلَّم، نكتب مكانه "
+                    },
+                    {
+                      "text": "X",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، وننتقل إلى "
+                    },
+                    {
+                      "text": "qa",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " (إن كان "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ") أو "
+                    },
+                    {
+                      "text": "qb",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " (إن كان "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ")."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "qa",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تتحرك يمينًا فوق "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " حتى خانة فارغة أو "
+                    },
+                    {
+                      "text": "X",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ثم خطوة يسارًا إلى "
+                    },
+                    {
+                      "text": "qa2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": هنا آخر رمز غير معلَّم، ويجب أن يكون "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " — نكتب "
+                    },
+                    {
+                      "text": "X",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". (وكذلك "
+                    },
+                    {
+                      "text": "qb2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مع "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ".)"
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "back",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تعود يسارًا حتى "
+                    },
+                    {
+                      "text": "X",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ثم خطوة يمينًا إلى "
+                    },
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، وتتكرر العملية."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "متى نقبل؟ إذا وجدت "
+                    },
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " خانة فارغة أو "
+                    },
+                    {
+                      "text": "X",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " (لم يبقَ شيء)، أو إذا وجدت "
+                    },
+                    {
+                      "text": "qa2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "/"
+                    },
+                    {
+                      "text": "qb2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " الرمز "
+                    },
+                    {
+                      "text": "X",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " الذي كتبناه للتو (الكلمة فردية الطول والمنتصف وحده)."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "إذا وجدت "
+                    },
+                    {
+                      "text": "qa2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " الرمز "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " (أو "
+                    },
+                    {
+                      "text": "qb2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " الرمز "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "): لا انتقال — الآلة تتوقف في حالة ليست حالة قبول."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "سبع حالات؛ حالة القبول "
+                },
+                {
+                  "text": "acc",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l07-p01-b02",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "جرّب: المتناظرات",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "TM",
+                  "states": [
+                    "q0",
+                    "qa",
+                    "qb",
+                    "qa2",
+                    "qb2",
+                    "back",
+                    "acc"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "acc"
+                  ],
+                  "transitions": [
+                    {
+                      "from": "q0",
+                      "read": "a",
+                      "write": "X",
+                      "move": "R",
+                      "to": "qa"
+                    },
+                    {
+                      "from": "q0",
+                      "read": "b",
+                      "write": "X",
+                      "move": "R",
+                      "to": "qb"
+                    },
+                    {
+                      "from": "q0",
+                      "read": "∆",
+                      "write": "∆",
+                      "move": "L",
+                      "to": "acc"
+                    },
+                    {
+                      "from": "q0",
+                      "read": "X",
+                      "write": "X",
+                      "move": "L",
+                      "to": "acc"
+                    },
+                    {
+                      "from": "qa",
+                      "read": "a",
+                      "write": "a",
+                      "move": "R",
+                      "to": "qa"
+                    },
+                    {
+                      "from": "qa",
+                      "read": "b",
+                      "write": "b",
+                      "move": "R",
+                      "to": "qa"
+                    },
+                    {
+                      "from": "qa",
+                      "read": "∆",
+                      "write": "∆",
+                      "move": "L",
+                      "to": "qa2"
+                    },
+                    {
+                      "from": "qa",
+                      "read": "X",
+                      "write": "X",
+                      "move": "L",
+                      "to": "qa2"
+                    },
+                    {
+                      "from": "qb",
+                      "read": "a",
+                      "write": "a",
+                      "move": "R",
+                      "to": "qb"
+                    },
+                    {
+                      "from": "qb",
+                      "read": "b",
+                      "write": "b",
+                      "move": "R",
+                      "to": "qb"
+                    },
+                    {
+                      "from": "qb",
+                      "read": "∆",
+                      "write": "∆",
+                      "move": "L",
+                      "to": "qb2"
+                    },
+                    {
+                      "from": "qb",
+                      "read": "X",
+                      "write": "X",
+                      "move": "L",
+                      "to": "qb2"
+                    },
+                    {
+                      "from": "qa2",
+                      "read": "a",
+                      "write": "X",
+                      "move": "L",
+                      "to": "back"
+                    },
+                    {
+                      "from": "qa2",
+                      "read": "X",
+                      "write": "X",
+                      "move": "L",
+                      "to": "acc"
+                    },
+                    {
+                      "from": "qb2",
+                      "read": "b",
+                      "write": "X",
+                      "move": "L",
+                      "to": "back"
+                    },
+                    {
+                      "from": "qb2",
+                      "read": "X",
+                      "write": "X",
+                      "move": "L",
+                      "to": "acc"
+                    },
+                    {
+                      "from": "back",
+                      "read": "a",
+                      "write": "a",
+                      "move": "L",
+                      "to": "back"
+                    },
+                    {
+                      "from": "back",
+                      "read": "b",
+                      "write": "b",
+                      "move": "L",
+                      "to": "back"
+                    },
+                    {
+                      "from": "back",
+                      "read": "X",
+                      "write": "X",
+                      "move": "R",
+                      "to": "q0"
+                    }
+                  ],
+                  "blank": "∆",
+                  "leftEnd": "├",
+                  "tapeAlphabet": [
+                    "X"
+                  ]
+                },
+                "words": [
+                  "abba",
+                  "aba",
+                  "abb",
+                  ""
+                ],
+                "word": "abba"
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: TM بحالات q0، qa، qb، qa2، qb2، back، acc."
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m10-l07-p02",
+          "title": "نحلّ معًا: لماذا تعود الآلة يسارًا؟",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 47,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+          },
+          "blocks": [
+            {
+              "id": "m10-l07-p02-b01",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نحلّ معًا: تتبّع \u2066aⁿbⁿcⁿ\u2069 على abc",
+              "prompt": [
+                {
+                  "text": "تتبّع آلة "
+                },
+                {
+                  "text": "aⁿbⁿcⁿ",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " على الكلمة "
+                },
+                {
+                  "text": "abc",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". لماذا تحتاج الآلة إلى الحركة يسارًا، بخلاف الأوتومات؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تقرأ "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وتكتب "
+                    },
+                    {
+                      "text": "A",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وتتحرك يمينًا إلى "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تقرأ "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وتكتب "
+                    },
+                    {
+                      "text": "B",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " إلى "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "؛ "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تقرأ "
+                    },
+                    {
+                      "text": "c",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وتكتب "
+                    },
+                    {
+                      "text": "C",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وتتحرك "
+                    },
+                    {
+                      "text": "يسارًا",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " إلى "
+                    },
+                    {
+                      "text": "q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تعود يسارًا فوق "
+                    },
+                    {
+                      "text": "B",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " حتى تجد "
+                    },
+                    {
+                      "text": "A",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ثم يمينًا إلى "
+                    },
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تقرأ "
+                    },
+                    {
+                      "text": "B",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": كل "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عولج، فتنتقل إلى "
+                    },
+                    {
+                      "text": "q5",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " التي تتأكد أنه لم يبقَ إلا "
+                    },
+                    {
+                      "text": "B",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "C",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " حتى "
+                    },
+                    {
+                      "text": "∆",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ثم إلى القبول "
+                    },
+                    {
+                      "text": "q4",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "الحركة يسارًا تسمح بالعودة إلى ما كُتب سابقًا — ذاكرة يمكن قراءتها من أي مكان، لا من القمة فقط كالمكدّس."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "الشريط في النهاية: "
+                },
+                {
+                  "text": "ABC",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، والآلة في حالة القبول."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l07-p02-b02",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "جرّب: abc",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "TM",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2",
+                    "q3",
+                    "q4",
+                    "q5"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q4"
+                  ],
+                  "transitions": [
+                    {
+                      "from": "q0",
+                      "read": "a",
+                      "write": "A",
+                      "move": "R",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "a",
+                      "write": "a",
+                      "move": "R",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "B",
+                      "write": "B",
+                      "move": "R",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "b",
+                      "write": "B",
+                      "move": "R",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "b",
+                      "write": "b",
+                      "move": "R",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "C",
+                      "write": "C",
+                      "move": "R",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "c",
+                      "write": "C",
+                      "move": "L",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "a",
+                      "write": "a",
+                      "move": "L",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "b",
+                      "write": "b",
+                      "move": "L",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "B",
+                      "write": "B",
+                      "move": "L",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "C",
+                      "write": "C",
+                      "move": "L",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "A",
+                      "write": "A",
+                      "move": "R",
+                      "to": "q0"
+                    },
+                    {
+                      "from": "q0",
+                      "read": "B",
+                      "write": "B",
+                      "move": "R",
+                      "to": "q5"
+                    },
+                    {
+                      "from": "q5",
+                      "read": "B",
+                      "write": "B",
+                      "move": "R",
+                      "to": "q5"
+                    },
+                    {
+                      "from": "q5",
+                      "read": "C",
+                      "write": "C",
+                      "move": "R",
+                      "to": "q5"
+                    },
+                    {
+                      "from": "q5",
+                      "read": "∆",
+                      "write": "∆",
+                      "move": "L",
+                      "to": "q4"
+                    },
+                    {
+                      "from": "q0",
+                      "read": "∆",
+                      "write": "∆",
+                      "move": "L",
+                      "to": "q4"
+                    }
+                  ],
+                  "blank": "∆",
+                  "leftEnd": "├",
+                  "tapeAlphabet": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                },
+                "words": [
+                  "abc"
+                ],
+                "word": "abc"
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: TM بحالات q0، q1، q2، q3، q4، q5."
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "899271-m10-l05",
       "title": "وظائف بيتية",
-      "order": 5,
+      "order": 6,
       "pages": [
         {
           "id": "899271-m10-l05-p01",
@@ -1880,7 +4273,7 @@ const m10: ContentModule = {
     {
       "id": "899271-m10-l06",
       "title": "تدريبات الوحدة",
-      "order": 6,
+      "order": 7,
       "pages": [
         {
           "id": "899271-m10-l06-p01",
@@ -3218,480 +5611,11 @@ const m10: ContentModule = {
               "origin": "teacher-enrichment"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "899271-m10-l07",
-      "title": "نحلّ معًا",
-      "order": 7,
-      "pages": [
-        {
-          "id": "899271-m10-l07-p01",
-          "title": "نحلّ معًا: المتناظرات \u2066w = R(w)\u2069",
-          "order": 1,
-          "source": {
-            "kind": "book",
-            "sourceId": "899271",
-            "pdfPageStart": 47,
-            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
-          },
-          "blocks": [
-            {
-              "id": "m10-l07-p01-b01",
-              "type": "guided",
-              "guidedType": "reveal",
-              "version": 1,
-              "title": "نحلّ معًا: السؤال 6 — آلة تورنغ للمتناظرات",
-              "prompt": [
-                {
-                  "text": "ابنِ آلة تورنغ تقبل "
-                },
-                {
-                  "text": "L = {w | w = R(w)}",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " فوق "
-                },
-                {
-                  "text": "{a, b}",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". كيف «تتذكّر» الآلة الرمز الأول دون مكدّس؟"
-                }
-              ],
-              "steps": [
-                {
-                  "id": "s1",
-                  "text": [
-                    {
-                      "text": "الحالة نفسها تتذكّر: في "
-                    },
-                    {
-                      "text": "q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " نقرأ أول رمز غير معلَّم، نكتب مكانه "
-                    },
-                    {
-                      "text": "X",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "، وننتقل إلى "
-                    },
-                    {
-                      "text": "qa",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " (إن كان "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": ") أو "
-                    },
-                    {
-                      "text": "qb",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " (إن كان "
-                    },
-                    {
-                      "text": "b",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": ")."
-                    }
-                  ]
-                },
-                {
-                  "id": "s2",
-                  "text": [
-                    {
-                      "text": "qa",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " تتحرك يمينًا فوق "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " و "
-                    },
-                    {
-                      "text": "b",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " حتى خانة فارغة أو "
-                    },
-                    {
-                      "text": "X",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "، ثم خطوة يسارًا إلى "
-                    },
-                    {
-                      "text": "qa2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": ": هنا آخر رمز غير معلَّم، ويجب أن يكون "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " — نكتب "
-                    },
-                    {
-                      "text": "X",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": ". (وكذلك "
-                    },
-                    {
-                      "text": "qb2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " مع "
-                    },
-                    {
-                      "text": "b",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": ".)"
-                    }
-                  ]
-                },
-                {
-                  "id": "s3",
-                  "text": [
-                    {
-                      "text": "back",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " تعود يسارًا حتى "
-                    },
-                    {
-                      "text": "X",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " ثم خطوة يمينًا إلى "
-                    },
-                    {
-                      "text": "q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "، وتتكرر العملية."
-                    }
-                  ]
-                },
-                {
-                  "id": "s4",
-                  "text": [
-                    {
-                      "text": "متى نقبل؟ إذا وجدت "
-                    },
-                    {
-                      "text": "q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " خانة فارغة أو "
-                    },
-                    {
-                      "text": "X",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " (لم يبقَ شيء)، أو إذا وجدت "
-                    },
-                    {
-                      "text": "qa2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "/"
-                    },
-                    {
-                      "text": "qb2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " الرمز "
-                    },
-                    {
-                      "text": "X",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " الذي كتبناه للتو (الكلمة فردية الطول والمنتصف وحده)."
-                    }
-                  ]
-                },
-                {
-                  "id": "s5",
-                  "text": [
-                    {
-                      "text": "إذا وجدت "
-                    },
-                    {
-                      "text": "qa2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " الرمز "
-                    },
-                    {
-                      "text": "b",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " (أو "
-                    },
-                    {
-                      "text": "qb2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " الرمز "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "): لا انتقال — الآلة تتوقف في حالة ليست حالة قبول."
-                    }
-                  ]
-                }
-              ],
-              "result": [
-                {
-                  "text": "سبع حالات؛ حالة القبول "
-                },
-                {
-                  "text": "acc",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "."
-                }
-              ],
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m10-l07-p01-b02",
-              "type": "simulation",
-              "simulationType": "automaton-trace",
-              "version": 1,
-              "title": "جرّب: المتناظرات",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "automaton": {
-                  "kind": "TM",
-                  "states": [
-                    "q0",
-                    "qa",
-                    "qb",
-                    "qa2",
-                    "qb2",
-                    "back",
-                    "acc"
-                  ],
-                  "alphabet": [
-                    "a",
-                    "b"
-                  ],
-                  "start": "q0",
-                  "accept": [
-                    "acc"
-                  ],
-                  "transitions": [
-                    {
-                      "from": "q0",
-                      "read": "a",
-                      "write": "X",
-                      "move": "R",
-                      "to": "qa"
-                    },
-                    {
-                      "from": "q0",
-                      "read": "b",
-                      "write": "X",
-                      "move": "R",
-                      "to": "qb"
-                    },
-                    {
-                      "from": "q0",
-                      "read": "∆",
-                      "write": "∆",
-                      "move": "L",
-                      "to": "acc"
-                    },
-                    {
-                      "from": "q0",
-                      "read": "X",
-                      "write": "X",
-                      "move": "L",
-                      "to": "acc"
-                    },
-                    {
-                      "from": "qa",
-                      "read": "a",
-                      "write": "a",
-                      "move": "R",
-                      "to": "qa"
-                    },
-                    {
-                      "from": "qa",
-                      "read": "b",
-                      "write": "b",
-                      "move": "R",
-                      "to": "qa"
-                    },
-                    {
-                      "from": "qa",
-                      "read": "∆",
-                      "write": "∆",
-                      "move": "L",
-                      "to": "qa2"
-                    },
-                    {
-                      "from": "qa",
-                      "read": "X",
-                      "write": "X",
-                      "move": "L",
-                      "to": "qa2"
-                    },
-                    {
-                      "from": "qb",
-                      "read": "a",
-                      "write": "a",
-                      "move": "R",
-                      "to": "qb"
-                    },
-                    {
-                      "from": "qb",
-                      "read": "b",
-                      "write": "b",
-                      "move": "R",
-                      "to": "qb"
-                    },
-                    {
-                      "from": "qb",
-                      "read": "∆",
-                      "write": "∆",
-                      "move": "L",
-                      "to": "qb2"
-                    },
-                    {
-                      "from": "qb",
-                      "read": "X",
-                      "write": "X",
-                      "move": "L",
-                      "to": "qb2"
-                    },
-                    {
-                      "from": "qa2",
-                      "read": "a",
-                      "write": "X",
-                      "move": "L",
-                      "to": "back"
-                    },
-                    {
-                      "from": "qa2",
-                      "read": "X",
-                      "write": "X",
-                      "move": "L",
-                      "to": "acc"
-                    },
-                    {
-                      "from": "qb2",
-                      "read": "b",
-                      "write": "X",
-                      "move": "L",
-                      "to": "back"
-                    },
-                    {
-                      "from": "qb2",
-                      "read": "X",
-                      "write": "X",
-                      "move": "L",
-                      "to": "acc"
-                    },
-                    {
-                      "from": "back",
-                      "read": "a",
-                      "write": "a",
-                      "move": "L",
-                      "to": "back"
-                    },
-                    {
-                      "from": "back",
-                      "read": "b",
-                      "write": "b",
-                      "move": "L",
-                      "to": "back"
-                    },
-                    {
-                      "from": "back",
-                      "read": "X",
-                      "write": "X",
-                      "move": "R",
-                      "to": "q0"
-                    }
-                  ],
-                  "blank": "∆",
-                  "leftEnd": "├",
-                  "tapeAlphabet": [
-                    "X"
-                  ]
-                },
-                "words": [
-                  "abba",
-                  "aba",
-                  "abb",
-                  ""
-                ],
-                "word": "abba"
-              },
-              "fallback": {
-                "text": "رسم الآلة التفاعلي: TM بحالات q0، qa، qb، qa2، qb2، back، acc."
-              },
-              "origin": "teacher-enrichment"
-            }
-          ]
         },
         {
-          "id": "899271-m10-l07-p02",
-          "title": "نحلّ معًا: لماذا تعود الآلة يسارًا؟",
-          "order": 2,
+          "id": "899271-m10-l06-p05",
+          "title": "خلاصة الوحدة 10",
+          "order": 5,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -3700,417 +5624,155 @@ const m10: ContentModule = {
           },
           "blocks": [
             {
-              "id": "m10-l07-p02-b01",
-              "type": "guided",
-              "guidedType": "reveal",
-              "version": 1,
-              "title": "نحلّ معًا: تتبّع \u2066aⁿbⁿcⁿ\u2069 على abc",
-              "prompt": [
+              "id": "m10-l06-p05-b01",
+              "type": "list",
+              "variant": "plain",
+              "items": [
                 {
-                  "text": "تتبّع آلة "
-                },
-                {
-                  "text": "aⁿbⁿcⁿ",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " على الكلمة "
-                },
-                {
-                  "text": "abc",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". لماذا تحتاج الآلة إلى الحركة يسارًا، بخلاف الأوتومات؟"
-                }
-              ],
-              "steps": [
-                {
-                  "id": "s1",
+                  "id": "i1",
                   "text": [
                     {
-                      "text": "q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " تقرأ "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " وتكتب "
-                    },
-                    {
-                      "text": "A",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " وتتحرك يمينًا إلى "
-                    },
-                    {
-                      "text": "q1",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "."
+                      "text": "كل انتقال: نقرأ خانة، ونكتب فيها، ونتحرّك خانة واحدة."
                     }
                   ]
                 },
                 {
-                  "id": "s2",
+                  "id": "i2",
                   "text": [
                     {
-                      "text": "q1",
-                      "dir": "ltr"
+                      "text": "نعلّم ما عالجناه برمز آخر كي لا نعدّه مرتين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "الآلة قد تتوقّف وتقبل، أو تتوقّف وترفض، أو "
                     },
                     {
-                      "text": " تقرأ "
-                    },
-                    {
-                      "text": "b",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " وتكتب "
-                    },
-                    {
-                      "text": "B",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " إلى "
-                    },
-                    {
-                      "text": "q2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "؛ "
-                    },
-                    {
-                      "text": "q2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " تقرأ "
-                    },
-                    {
-                      "text": "c",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " وتكتب "
-                    },
-                    {
-                      "text": "C",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " وتتحرك "
-                    },
-                    {
-                      "text": "يسارًا",
+                      "text": "لا تتوقّف",
                       "style": "strong"
                     },
                     {
-                      "text": " إلى "
-                    },
-                    {
-                      "text": "q3",
-                      "dir": "ltr"
-                    },
-                    {
                       "text": "."
                     }
                   ]
                 },
                 {
-                  "id": "s3",
+                  "id": "i4",
                   "text": [
                     {
-                      "text": "q3",
-                      "dir": "ltr"
+                      "text": "في آلة تحسب دالة نهتمّ بما "
                     },
                     {
-                      "text": " تعود يسارًا فوق "
+                      "text": "بقي على الشريط",
+                      "style": "strong"
                     },
                     {
-                      "text": "B",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " حتى تجد "
-                    },
-                    {
-                      "text": "A",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "، ثم يمينًا إلى "
-                    },
-                    {
-                      "text": "q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "."
+                      "text": " عند التوقّف."
                     }
                   ]
-                },
-                {
-                  "id": "s4",
-                  "text": [
-                    {
-                      "text": "q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " تقرأ "
-                    },
-                    {
-                      "text": "B",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": ": كل "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " عولج، فتنتقل إلى "
-                    },
-                    {
-                      "text": "q5",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " التي تتأكد أنه لم يبقَ إلا "
-                    },
-                    {
-                      "text": "B",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " و "
-                    },
-                    {
-                      "text": "C",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " حتى "
-                    },
-                    {
-                      "text": "∆",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "، ثم إلى القبول "
-                    },
-                    {
-                      "text": "q4",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "."
-                    }
-                  ]
-                },
-                {
-                  "id": "s5",
-                  "text": [
-                    {
-                      "text": "الحركة يسارًا تسمح بالعودة إلى ما كُتب سابقًا — ذاكرة يمكن قراءتها من أي مكان، لا من القمة فقط كالمكدّس."
-                    }
-                  ]
-                }
-              ],
-              "result": [
-                {
-                  "text": "الشريط في النهاية: "
-                },
-                {
-                  "text": "ABC",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، والآلة في حالة القبول."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m10-l07-p02-b02",
-              "type": "simulation",
-              "simulationType": "automaton-trace",
-              "version": 1,
-              "title": "جرّب: abc",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "automaton": {
-                  "kind": "TM",
-                  "states": [
-                    "q0",
-                    "q1",
-                    "q2",
-                    "q3",
-                    "q4",
-                    "q5"
-                  ],
-                  "alphabet": [
-                    "a",
-                    "b",
-                    "c"
-                  ],
-                  "start": "q0",
-                  "accept": [
-                    "q4"
-                  ],
-                  "transitions": [
-                    {
-                      "from": "q0",
-                      "read": "a",
-                      "write": "A",
-                      "move": "R",
-                      "to": "q1"
-                    },
-                    {
-                      "from": "q1",
-                      "read": "a",
-                      "write": "a",
-                      "move": "R",
-                      "to": "q1"
-                    },
-                    {
-                      "from": "q1",
-                      "read": "B",
-                      "write": "B",
-                      "move": "R",
-                      "to": "q1"
-                    },
-                    {
-                      "from": "q1",
-                      "read": "b",
-                      "write": "B",
-                      "move": "R",
-                      "to": "q2"
-                    },
-                    {
-                      "from": "q2",
-                      "read": "b",
-                      "write": "b",
-                      "move": "R",
-                      "to": "q2"
-                    },
-                    {
-                      "from": "q2",
-                      "read": "C",
-                      "write": "C",
-                      "move": "R",
-                      "to": "q2"
-                    },
-                    {
-                      "from": "q2",
-                      "read": "c",
-                      "write": "C",
-                      "move": "L",
-                      "to": "q3"
-                    },
-                    {
-                      "from": "q3",
-                      "read": "a",
-                      "write": "a",
-                      "move": "L",
-                      "to": "q3"
-                    },
-                    {
-                      "from": "q3",
-                      "read": "b",
-                      "write": "b",
-                      "move": "L",
-                      "to": "q3"
-                    },
-                    {
-                      "from": "q3",
-                      "read": "B",
-                      "write": "B",
-                      "move": "L",
-                      "to": "q3"
-                    },
-                    {
-                      "from": "q3",
-                      "read": "C",
-                      "write": "C",
-                      "move": "L",
-                      "to": "q3"
-                    },
-                    {
-                      "from": "q3",
-                      "read": "A",
-                      "write": "A",
-                      "move": "R",
-                      "to": "q0"
-                    },
-                    {
-                      "from": "q0",
-                      "read": "B",
-                      "write": "B",
-                      "move": "R",
-                      "to": "q5"
-                    },
-                    {
-                      "from": "q5",
-                      "read": "B",
-                      "write": "B",
-                      "move": "R",
-                      "to": "q5"
-                    },
-                    {
-                      "from": "q5",
-                      "read": "C",
-                      "write": "C",
-                      "move": "R",
-                      "to": "q5"
-                    },
-                    {
-                      "from": "q5",
-                      "read": "∆",
-                      "write": "∆",
-                      "move": "L",
-                      "to": "q4"
-                    },
-                    {
-                      "from": "q0",
-                      "read": "∆",
-                      "write": "∆",
-                      "move": "L",
-                      "to": "q4"
-                    }
-                  ],
-                  "blank": "∆",
-                  "leftEnd": "├",
-                  "tapeAlphabet": [
-                    "A",
-                    "B",
-                    "C"
-                  ]
-                },
-                "words": [
-                  "abc"
+              "id": "m10-l06-p05-b02",
+              "type": "table",
+              "headers": [
+                "خطأ شائع",
+                "الصواب"
+              ],
+              "rows": [
+                [
+                  "بعد التعليم نتابع يمينًا دائمًا",
+                  "نرجع يسارًا إلى أول رمز لم نعالجه، ثم نبدأ جولة جديدة"
                 ],
-                "word": "abc"
+                [
+                  "آلة لا تتوقّف ترفض الكلمة بعد وقت طويل",
+                  "هي لا تعطي جوابًا أبدًا، لكن الكلمة ليست مقبولة"
+                ],
+                [
+                  "نفحص مدخلًا واحدًا عاديًا",
+                  "نفحص أيضًا الحالات الخاصة: أصغر مدخل، وعددين متساويين"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l06-p05-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "آلة قرأت a وكان الانتقال \u2066a/A,L\u2069. ماذا حدث؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "كتبت a وتحرّكت يمينًا"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "كتبت A وتحرّكت يسارًا",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "كتبت A وتحرّكت يمينًا"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "توقّفت"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الترتيب: نقرأ / نكتب، ثم الاتجاه. L تعني يسارًا \u2066(Left)\u2069."
+                }
               },
-              "fallback": {
-                "text": "رسم الآلة التفاعلي: TM بحالات q0، q1، q2، q3، q4، q5."
-              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m10-l06-p05-b04",
+              "type": "table",
+              "headers": [
+                "في كتاب «حلول امتحانات بجروت»",
+                "كيف تفيدك هذه الوحدة؟"
+              ],
+              "rows": [
+                [
+                  "بجروت صيف 2024 · السؤال 11 أ",
+                  "نتتبّع آلة معطاة على شريط"
+                ],
+                [
+                  "بجروت موعد بديل صيف 2025 · السؤال 9",
+                  "نبني آلة تقارن عددين"
+                ],
+                [
+                  "امتحان تجريبي 2 · السؤال 9",
+                  "آلة تقسم على 3 أو تعطي الباقي"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l06-p05-b05",
+              "type": "callout",
+              "kind": "tip",
+              "title": "الخطوة التالية",
+              "spans": [
+                {
+                  "text": "إذا أجبت عن السؤال أعلاه وحدك وفهمت الأخطاء الشائعة، فانتقل إلى الوحدة 11: "
+                },
+                {
+                  "text": "مراجعة وأسئلة بجروت",
+                  "style": "strong"
+                },
+                {
+                  "text": ". وإلا فارجع إلى صفحة «نحلّ معًا» في هذه الوحدة، ثم إلى التدريبات."
+                }
+              ],
               "origin": "teacher-enrichment"
             }
           ]
