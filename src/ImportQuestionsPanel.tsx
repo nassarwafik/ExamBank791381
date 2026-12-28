@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { parseTable, promptText } from "./questionContent";
 import QuestionTextBlock from "./QuestionTextBlock";
 import type { ExamQuestion, QuestionOption, TopicOption } from "./App";
-import { difficultyNames, typeNames } from "./App";
+import { difficultyNames, typeNames } from "./flatExam/flatExamModel";
 import { teacherFetchJson } from "./teacherFetch";
 import { IconUpload } from "./icons";
 import "./import-cards.css";

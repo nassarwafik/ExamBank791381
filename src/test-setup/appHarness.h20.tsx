@@ -4,9 +4,13 @@
 // sends, what is on the page, what is in the browser's storage — and never by reading its source, so a move keeps them valid.
 import type { ComponentType } from "react";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { expect, vi } from "vitest";
+import { afterAll, expect, vi } from "vitest";
 import type { ExamDraft, ExamPlan, ExamQuestion } from "../App";
 import { SAVE_LABELS } from "../teacher/saveLabels";
+
+// The page scrolls to the exam 40 or 80 ms after it opens or changes its view. A file whose last test ends sooner loses its document under
+// that timer («document is not defined», an unhandled error that fails the whole run), so the document stays until the last one has fired.
+afterAll(() => new Promise<void>(done => { setTimeout(done, 150); }));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Json = any;
