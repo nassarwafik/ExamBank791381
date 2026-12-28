@@ -318,7 +318,7 @@ export const CAMPAIGNS = {
     { id: "L2-M8", what: "the parser accepts a malformed page id", file: ROUTE,
       find: "return ID.test(pageId) ? { kind: \"reader\", courseId, pageId } : null;", replace: "return { kind: \"reader\", courseId, pageId };", tests: L2 },
     { id: "L2-M9", what: "sign-in ignores the Learning Materials link", file: APP,
-      find: "        isLearningLocation() ? \"learning\" : \"builder\"\n", replace: "        \"builder\"\n", tests: L2_APP },
+      find: "onSignedIn: () => setTeacherView(isLearningLocation() ? \"learning\" : isBagrutLocation() ? \"bagrut\" : \"home\")", replace: "onSignedIn: () => setTeacherView(isBagrutLocation() ? \"bagrut\" : \"home\")", tests: L2_APP },
     { id: "L2-M10", what: "the Reader ignores the chosen unit", file: READER,
       find: "const moduleStart = initialModuleRef.current ? pages.find(p => p.module.id === initialModuleRef.current)?.page.id : undefined;", replace: "const moduleStart = undefined;", tests: L2 },
     { id: "L2-M11", what: "the unit wins over a valid page (a training return jumps away)", file: READER,

@@ -2,7 +2,7 @@
 // Tadris+ P4-C — mutation proof for the school identity: the logo pipeline variant, the logo route's safety headers, whose school
 // a teacher / student sees, the session and sign-in answers, the owner's school management (step-up, audit, link checks) and the
 // badges in the teacher shell, the student portal and the owner preview. Same engine and rules as scripts/mutate-p1a.mjs.
-// Not run as a mutant: clearing the school on sign-out (App.tsx handleLogout) — equivalent through the UI, because the next
+// Not run as a mutant: clearing the school on sign-out (useTeacherSession handleLogout) — equivalent through the UI, because the next
 // sign-in answer sets the school again (null when absent); kept as defence in depth.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -21,7 +21,7 @@ const LOGIN = "api/src/functions/platform-login.js";
 const OWNER = "api/src/functions/owner-schools.js";
 const SHELL = "src/shell/TeacherAppShell.tsx";
 const STUDENT = "src/shell/StudentShell.tsx";
-const APP = "src/App.tsx";
+const APP = "src/session/useTeacherSession.ts";   // H2-2 moved the session out of App.tsx
 const PARSE = "src/shell/schoolIdentity.ts";
 const BADGE = "src/ui/SchoolBadge.tsx";
 const OWNERUI = "src/owner/OwnerSchools.tsx";
