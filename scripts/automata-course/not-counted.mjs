@@ -3,6 +3,7 @@
 import { FRAME_PAGE_IDS } from "./structure.mjs";
 import { WORKED_PAGE_IDS } from "./worked.mjs";
 import { STAR_PAGE_ID } from "./figures.mjs";
+import { LEVEL_PAGE_IDS } from "./levels.mjs";
 
 export const NOT_COUNTED_PAGE_IDS = new Set([
   "m03-l02-p03", "m03-l02-p04",                                                                   // EDU-05, the lesson «تحوي aa»
@@ -10,6 +11,7 @@ export const NOT_COUNTED_PAGE_IDS = new Set([
   "m07-l02-p07", "m07-l02-p08", "m07-l02-p09", "m07-l02-p10",
   ...WORKED_PAGE_IDS,                                                                             // EDU-03, worked examples
   STAR_PAGE_ID,                                                                                   // EDU-04, the star (enrichment)
+  ...LEVEL_PAGE_IDS,                                                                              // EDU-08, the pages of levels
   ...FRAME_PAGE_IDS,                                                                              // EDU-02, opening and closing pages
 ]);
 const JUDGED = b => b.type === "practice" || b.type === "practice-table" || (b.type === "simulation" && /^(automaton|machine)-design$/.test(b.simulationType));
