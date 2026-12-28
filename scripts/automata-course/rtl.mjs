@@ -74,7 +74,7 @@ export function runsOf(s) {
   const found = runs.filter(([a, b]) => WORDY.test(s.slice(a, b)));
   // EDU-16 — a sign that turns round in an Arabic line («تكتب <» was SHOWN as «تكتب >»): on a tape it ends the tape's run; alone it is a run itself.
   // Not ∈: between two Arabic names it is read from the right, and must turn.
-  for (const m of s.matchAll(/(?<=^|[\s«(])[<>⊆⊂⊇⊃](?=$|[\s»).،,:؛])/g)) {
+  for (const m of s.matchAll(/(?<=^|[\s«(])[<>≤≥⊆⊂⊇⊃⊢⊣](?=$|[\s»).،,:؛])/g)) {
     if (found.some(([a, b]) => a <= m.index && m.index < b)) continue;
     const tape = found.find(([a, b]) => s[a] === "├" && s.slice(b, m.index) === " ");
     if (tape) tape[1] = m.index + 1; else found.push([m.index, m.index + 1]);
