@@ -838,6 +838,29 @@ describe("H7-3b-2 RF1 / RF2 — the oracle through the route, and the reasons co
     expect(seen["192.168.1.63"][0]).toBe(200);
   });
 
+  it("RF3 — the reviewer's hidden-labels probe (E3) through the FULL route: a hidden part name and a name that is no part get the SAME response", async () => {
+    const fs = cjs("node:fs"), path = cjs("node:path");
+    const S = cjs("../src/lib/assistant/assignment-similarity.js"), T = cjs("../src/lib/assistant/similarity-text.js");
+    const fixture = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../docs/fixtures/mesh-models-21db3/ExamBank_21DB3_Mesh_Models_Acceptance.json"), "utf8"));
+    const brain = fixture.sections.flatMap(s => s.questions).find(q => q.examQuestionId === "b3" || q.id === "b3");
+    expect(brain.meshPartSelection.hideLabels).toBe(true);
+    const stem = S.stemOfQuestion(brain);   // the student's copy of it: the text, the model's title, «الجزء ١…٤» — no hidden label
+    for (const w of ["الجبهي", "الجداري", "الصدغي", "القذالي"]) expect(stem).not.toContain(w);
+    const unit = T.prepareUnit(stem);
+    const fillers = ["كيف", "تعمل", "الخلايا", "العصبية", "الدماغ", "الإشارات", "الحسية", "الذاكرة", "التفكير", "الحركة", "التوازن", "النوم", "السمع", "اللغة", "الكلام"];
+    let base = null;
+    for (let k = 0; k <= fillers.length && base === null; k++) { const b = brain.text + " " + fillers.slice(0, k).join(" "); if (!T.unitMatches(T.prepareQuestion(b), unit)) base = b; }
+    expect(base).not.toBeNull();
+    const over = { examSnapshot: { sections: [{ id: "s1", questions: [brain] }] } };
+    const seen = {};
+    for (const w of ["الجبهي", "الجداري", "الصدغي", "القذالي", "المخيخ", "الحصين", "الجسر", "البصلة"]) {
+      const { r, provider } = await ask(withKey(null, over), { courseId: COURSE, question: base + " " + w });
+      seen[w] = [r.status, r.jsonBody.code ?? null, Object.keys(r.jsonBody).sort().join(","), provider.calls.length];
+    }
+    expect(new Set(Object.values(seen).map(v => JSON.stringify(v))).size, JSON.stringify(seen)).toBe(1);
+    expect(seen["الجبهي"][0]).toBe(200);
+  });
+
   it("RF2 — the reviewer's four oracle cases with the key under EVERY key-side field: the same response as with no key at all", async () => {
     for (const [key, guesses] of [["DHCP", ["DHCP", "DNS"]], ["255.255.255.0", ["255.255.255.0", "255.255.0.0"]], ["62", ["62", "64"]], ["الدور", ["الدور", "الراصّة"]]]) {
       const keySide = { answer: { text: key, fields: { f1: key }, modelAnswer: key, accepted: [key] }, explanation: key, hints: [key], correctText: key, referenceSolutions: { python: key } };

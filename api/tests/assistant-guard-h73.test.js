@@ -96,14 +96,53 @@ Object.assign(MODULES, {
 const EXAM_LOCK_CLOSURE = ["assignment-availability.js", "assignment-lifecycle.js", "assignment-type.js", "assistant/exam-lock.js", "blob-names.js", "class-assignment-index.js",
   "class-lifecycle.js", "late-policy.js", "platform-storage.js", "project-794589-template.js", "project-tracker/class-programs.js", "project-tracker/exam-form.js",
   "project-tracker/registry.js", "shared-finalization/assessmentActivityPolicy.js"];
+// H7-3b-2 RF3: the similarity check reads ONLY the student's copy of each question, so it imports the student sanitizer itself
+// (student-exam-sanitize.js, the projection the student's assignment route delivers). Its closure is pure — the type projections and
+// validators it shares with the graders, no storage, no network, no package — and pinned here file by file, so a new dependency of the
+// sanitizer is reviewed here too. Four of its files look FORBIDDEN by name and are explicitly allowed: the sanitizer itself, and the
+// three pure rule modules its exam-structure validators register (automaton / machine design, machine trace): functions of a question
+// and an answer, no storage (the guard below checks the sanitizer reaches neither platform-storage.js nor any package).
+const SANITIZER_TOP = [
+  "automaton-design-grading.js", "exam-structure.js", "learning-automaton-design.js", "learning-machine-design.js",
+  "machine-design-grading.js", "machine-trace-grading.js", "question-type-graders.js", "secret-key-policy.js",
+  "student-exam-sanitize.js"
+];
+const SANITIZER_SHARED = [
+  "answerState.js", "assessmentActivityPolicy.js", "automatonDesignQuestion.js", "chartSelectionQuestion.js",
+  "charts/chartData.js", "charts/chartSpec.js", "chemistry/electrons.js", "chemistry/elements.js", "chemistry/formula.js",
+  "chemistry/lab/acidBase.js", "chemistry/lab/exact.js", "chemistry/lab/kinetics.js", "chemistry/lab/precision.js",
+  "chemistry/lab/solutions.js", "chemistry/lab/titration.js", "chemistry/lab/units.js", "chemistry/molecules.js",
+  "chemistry/reactionCatalog.js", "chemistry/reactions.js", "chemistryLabModel.js", "chemistryLabPlugin.js",
+  "chemistryReactionsModel.js", "chemistryReactionsPlugin.js", "chemistryStructureModel.js", "chemistryStructurePlugin.js",
+  "codeStimulus.js", "codingLanguages.js", "codingQuestion.js", "codingTemplate.js", "compositeModel.js", "compositeQuestion.js",
+  "functionGraphSelectionQuestion.js", "functionGraphs/functionGraphSpec.js", "functionGraphs/graphExpression.js",
+  "functionGraphs/graphSampling.js", "functionGraphs/graphTargets.js", "functionStudyModel.js", "functionStudyPlugin.js",
+  "functionSurfaces/surfacePlotSpec.js", "functionSurfaces/surfaceSpec.js", "hotspotQuestion.js", "imageAsset.js",
+  "inlineClozeQuestion.js", "interactive3d/sceneSpec.js", "labelDiagramQuestion.js", "learning/activities/automaton.js",
+  "legacyTableSemantics.js", "machineDesignQuestion.js", "machineTraceQuestion.js", "meshModels/glbAsset.js",
+  "meshModels/meshAssetCatalog.js", "meshModels/meshModelSpec.js", "meshPartSelectionQuestion.js", "net2CliCommon.js",
+  "net2Common.js", "net2Host.js", "net2Model.js", "net2Network.js", "net2Plugin.js", "net2RouterCli.js", "net2SwitchCli.js",
+  "networkCliEngine.js", "networkCliQuestion.js", "networkConnectivity.js", "networkTopologyModel.js",
+  "networkTopologyPlugin.js", "openResponseQuestion.js", "parametricEngine.js", "parametricExpression.js",
+  "parametricNumericQuestion.js", "physics/labCore.js", "physics/measurementTasks.js", "physics/motionCore.js",
+  "physicsFreeFallModel.js", "physicsFreeFallPlugin.js", "physicsLabModel.js", "physicsLabPlugin.js", "physicsMotionModel.js",
+  "physicsMotionPlugin.js", "presentation/presentationModel.js", "questionTypeAliases.js", "questionTypeCatalog.js",
+  "questionTypeScoring.js", "richContent/proseGuard.js", "richContent/richContentModel.js", "richContent/richMath.js",
+  "routerCliEngine.js", "rubricEngine.js", "scenarioSource.js", "scene3DSelectionQuestion.js", "smartsimState.js",
+  "studentTools/studentToolsSpec.js", "trustedSimDescriptor.js", "trustedSimPlugins.js", "trustedSimQuestion.js",
+  "trustedSimRegistry.js", "trustedSimRules.js", "trustedSimVocabulary.js", "visualGeometry.js"
+].map(f => "shared-finalization/" + f);
+const SANITIZER_CLOSURE = [...SANITIZER_TOP, ...SANITIZER_SHARED].sort();
+const SANITIZER_ALLOWED = ["student-exam-sanitize.js", "automaton-design-grading.js", "machine-design-grading.js", "machine-trace-grading.js"];
 Object.assign(MODULES, {
   "similarity-text.js": { direct: [], closure: ["assistant/similarity-text.js"], externals: [] },
   "assignment-similarity.js": {
     // H7-3b-2 RF2: + the student sanitizer's secret-key policy (pure, no imports), so no answer-key family is ever read
-    direct: ["../assignment-availability", "../assignment-lifecycle", "../class-assignment-index", "../late-policy", "../secret-key-policy", "./exam-lock", "./similarity-text"],
-    closure: [...EXAM_LOCK_CLOSURE, "assistant/assignment-similarity.js", "assistant/similarity-text.js", "secret-key-policy.js"].sort(),
+    // H7-3b-2 RF3: + the student sanitizer itself (its closure pinned above), so only what the student is shown is compared
+    direct: ["../assignment-availability", "../assignment-lifecycle", "../class-assignment-index", "../late-policy", "../secret-key-policy", "../student-exam-sanitize", "./exam-lock", "./similarity-text"],
+    closure: [...new Set([...EXAM_LOCK_CLOSURE, ...SANITIZER_CLOSURE, "assistant/assignment-similarity.js", "assistant/similarity-text.js"])].sort(),
     externals: ["@azure/storage-blob", "fs", "node:crypto", "path"],
-    allowed: ["project-tracker/exam-form.js"]
+    allowed: ["project-tracker/exam-form.js", ...SANITIZER_ALLOWED]
   }
 });
 const FORBIDDEN = /grading|submission|attempt|draft-answers|coding\/|import-ai|quality-fix-ai|ai-rate|ai-composer|ai-pseudonyms|provider|notification|event-push|exam-form|audit|results-release|student-exam/;
@@ -129,6 +168,25 @@ describe("H7-3a assistant guard — what each new module loads (static and runti
       if (expected.providerModule) expect(allowed.length).toBe(1);
     });
   }
+});
+
+describe("H7-3b-2 RF3 assistant guard — the student sanitizer the similarity check reads through", () => {
+  const entry = path.join(LIB, "student-exam-sanitize.js");
+  it("reaches exactly SANITIZER_CLOSURE (static and runtime), no package and no storage module", () => {
+    const { files, externals } = closure(entry);
+    expect(files).toEqual(SANITIZER_CLOSURE);
+    expect(runtimeGraph(entry).files).toEqual(SANITIZER_CLOSURE);
+    expect(externals).toEqual([]);
+    for (const f of files) expect(f).not.toMatch(/platform-storage|blob-names|storage|identity\/|access\//);
+  });
+  it("of what looks FORBIDDEN by name, only the four explicitly allowed files — each reaching no package and no storage either", () => {
+    expect(SANITIZER_CLOSURE.filter(f => FORBIDDEN.test(f)).sort()).toEqual(SANITIZER_ALLOWED.slice().sort());
+    for (const f of SANITIZER_ALLOWED) {
+      const c = closure(path.join(LIB, f));
+      expect(c.externals).toEqual([]);
+      for (const g of c.files) expect(SANITIZER_CLOSURE).toContain(g);
+    }
+  });
 });
 
 describe("H7-3a assistant guard — the allowed writers, by name", () => {
