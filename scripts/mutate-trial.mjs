@@ -22,7 +22,7 @@ const CONTROLS = "src/owner/TrialControls.tsx";
 const WIZARD = "src/owner/TeacherWizard.tsx";
 const PSESSION = "api/src/functions/platform-session.js";
 const NOTICE = "src/shell/TrialNotice.tsx";
-const APP = "src/App.tsx";
+const APP = "src/session/useTeacherSession.ts";   // H2-2 moved the session out of App.tsx
 const SHARED = "src/owner/teacherShared.ts";
 
 
