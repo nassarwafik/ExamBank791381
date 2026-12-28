@@ -29,6 +29,7 @@ describe("19A — legacy type-conversion instruction moved out of the initial gr
     expect(app).not.toContain("legacyTypeConversionInstruction");
     const editor = fs.readFileSync(path.join(repo, "src/flatExam/useLegacyExamEditor.ts"), "utf8");   // H2-3: the handler lives in the editor's hook
     expect(editor).not.toContain("legacyTypeConversionInstruction");
+    expect(editor).not.toContain("ممنوع استبدال السؤال بسؤال آخر");
     expect(editor).toMatch(/try \{\s*const \{ requestTypeConversion \} = await loadFlatExamTools\(\);/);
     expect(fs.readFileSync(path.join(repo, "src/flatExam/questionActions.ts"), "utf8")).toContain("const instruction = legacyTypeConversionInstruction(targetType, typeNames[targetType]);");
   });
