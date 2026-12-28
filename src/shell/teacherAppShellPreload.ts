@@ -1,4 +1,4 @@
-// P2 (initial bundle headroom) — the preload of the teacher's app shell chunk, shared by App.tsx (which starts it as soon as a teacher is
+// P2 (initial bundle headroom) — the preload of the teacher's app shell chunk, shared by useTeacherSession (which starts it as soon as a teacher is
 // known, and keeps its session-check screen while it loads) and ./TeacherAppShellGate (which renders the loaded shell directly). A module
 // of its own, without components.
 import type { ComponentProps, ComponentType } from "react";

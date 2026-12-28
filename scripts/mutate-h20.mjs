@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
-const FILES = ["src/App.tsx", ...["flatExamModel", "exportForAi", "questionActions", "autoFix", "templates", "examInstruction", "loadTools"].map(f => "src/flatExam/" + f + ".ts")];   // H2-1 moved part of App.tsx here
+const FILES = ["src/App.tsx", ...["flatExamModel", "exportForAi", "questionActions", "autoFix", "templates", "examInstruction", "loadTools"].map(f => "src/flatExam/" + f + ".ts"), "src/session/useTeacherSession.ts", "src/session/storedSession.ts"];   // H2-1 and H2-2 moved parts of App.tsx here
 const suite = name => "src/App." + name + ".h20.test.tsx";
 const [SESSION, REQUEST, EDITOR, IMAGES, SAVING, EXPORT, SAVED, TEMPLATES, SERVICES, STATE] = ["session", "examRequest", "flatEditor", "questionImages", "saveQuality", "exportForAi", "savedRecovery", "templates", "builderServices", "unsavedAndResets"].map(suite);
 const [LAZY, LAZY_EXAM, LAZY_FAILURE, LAZY_REPAIR] = ["src/flatExam/lazyTools.h21.test.tsx", "src/flatExam/lazyToolsExam.h21.test.tsx", "src/flatExam/lazyToolsFailure.h21.test.tsx", "src/flatExam/lazyRepair.h21.test.tsx"];   // H2-1
@@ -170,7 +170,13 @@ export const MUTANTS = [
   mutant("L13", LAZY_REPAIR, "the repair keeps more fields than the table has rows", "fields.length = table.rows.length;", ""),
   mutant("L6", LAZY_FAILURE, "a repair that never ran is silent", 'setBuilderError(error instanceof Error ? error.message : "تعذر الإصلاح التلقائي.");', ""),
   mutant("L7", EDITOR, "the conversion ignores the chosen model", "requestTypeConversion(apiRequest, question, targetType, aiProvider)", 'requestTypeConversion(apiRequest, question, targetType, "glm")'),
-  mutant("L8", EDITOR, "the AI's edit ignores the chosen model", "requestAiQuestion(apiRequest, question, action, instruction, aiProvider)", 'requestAiQuestion(apiRequest, question, action, instruction, "glm")')
+  mutant("L8", EDITOR, "the AI's edit ignores the chosen model", "requestAiQuestion(apiRequest, question, action, instruction, aiProvider)", 'requestAiQuestion(apiRequest, question, action, instruction, "glm")'),
+  // H2-2 — the seams between the session and the page
+  mutant("K1", "src/session/sessionSeams.h22.test.tsx", "«إعادة المحاولة» of the access reads nothing", "function retryTeacherAccess() { setTeacherAccessNonce(n => n + 1); }", "function retryTeacherAccess() { }"),
+  mutant("K2", ["src/App.learningRoute.l2.test.tsx", "src/AppShell.p3c.test.tsx"], "a sign-in lands on the builder", ': isBagrutLocation() ? "bagrut" : "home") });', ': isBagrutLocation() ? "bagrut" : "builder") });'),
+  mutant("K3", "src/session/sessionSeams.h22.test.tsx", "teacher-only work starts before the server confirmed the role", "teacherSessionReady: sessionValidated && !!token", "teacherSessionReady: !!token"),
+  mutant("K4", "src/session/sessionSeams.h22.test.tsx", "signing out leaves the recovery draft on the computer", "removeRecoveryDraft( recoveryTeacherId ); try { sessionStorage", "try { sessionStorage"),
+  mutant("K5", "src/session/sessionSeams.h22.test.tsx", "«إعادة المحاولة» of the session check reads nothing", "setSessionProbeNonce(n => n + 1);", "")
 ];
 
 const originals = FILES.map(name => { const file = path.join(root, name), bytes = readFileSync(file); return { name, file, bytes, hash: sha(bytes), text: bytes.toString("utf8") }; });

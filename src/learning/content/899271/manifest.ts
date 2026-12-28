@@ -468,9 +468,41 @@ const manifest: LearningCourseManifest = {
           "order": 2,
           "pages": [
             {
+              "id": "899271-m03-l02-p03",
+              "title": "نبني معًا: الكلمات التي تحوي aa",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 65,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+              },
+              "keywords": [
+                "تحوي aa",
+                "دور الحالة",
+                "خطأ شائع"
+              ]
+            },
+            {
+              "id": "899271-m03-l02-p04",
+              "title": "صمّم وحدك: الكلمات التي تحوي aa",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 65,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+              },
+              "keywords": [
+                "تحوي aa",
+                "تمرين",
+                "بمستوى البجروت"
+              ]
+            },
+            {
               "id": "899271-m03-l02-p01",
               "title": "المهمة 1: الكلمات التي تحوي aa",
-              "order": 1,
+              "order": 3,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -482,7 +514,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m03-l02-p02",
               "title": "المهمتان 2 و \u20663\u2069: \u2066aa\u2069 مع شرط على النهاية",
-              "order": 2,
+              "order": 4,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",

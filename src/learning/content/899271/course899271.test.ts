@@ -82,13 +82,14 @@ describe("899271 — the bodies", () => {
     const blocks = pagesOf(await loadAll()).flatMap(p => p.blocks);
     const sims = blocks.filter(b => b.type === "simulation");
     expect(sims.length).toBeGreaterThan(20);
-    expect(sims.every(b => b.type === "simulation" && (b.simulationType === "automaton-trace" || b.simulationType === "automaton-design" || b.simulationType === "machine-design" || b.simulationType === "automaton-lab-start") && b.version === 1)).toBe(true);
+    expect(sims.every(b => b.type === "simulation" && (b.simulationType === "automaton-trace" || b.simulationType === "automaton-design" || b.simulationType === "machine-design" || b.simulationType === "automaton-lab-start" || b.simulationType === "automaton-build") && b.version === 1)).toBe(true);
     // AUTO-B2 — «ابنِها في مختبر الآلات»: five links, on the four pages that ask to build a machine and show none (bookLabStart.b2.test.tsx)
     expect(sims.filter(b => b.type === "simulation" && b.simulationType === "automaton-lab-start").length).toBe(5);
-    // the ten «صمّم الآلة» exercises: units 2, 3 (two), 4, 5 (two) (AUTO-A3) and 6 (two), 7 (two) (AUTO-A3b); all enrichment, all
+    // EDU-05 — the reference lesson «تحوي aa» adds two at the head of its lesson (unit 3)
+    // the ten «صمّم الآلة» exercises before it: units 2, 3 (two), 4, 5 (two) (AUTO-A3) and 6 (two), 7 (two) (AUTO-A3b); all enrichment, all
     // judged on the server
     const designs = sims.filter(b => b.type === "simulation" && b.simulationType === "automaton-design");
-    expect(designs.map(b => b.id)).toEqual(["m02-l04-p02-b06", "m03-l05-p01-b04", "m03-l05-p01-b05", "m04-l04-p02-b06", "m05-l05-p02-b06", "m05-l05-p02-b07", "m06-l03-p02-b06", "m06-l03-p02-b07", "m07-l03-p02-b06", "m07-l03-p02-b07"]);
+    expect(designs.map(b => b.id)).toEqual(["m02-l04-p02-b06", "m03-l02-p04-b01", "m03-l02-p04-b05", "m03-l05-p01-b04", "m03-l05-p01-b05", "m04-l04-p02-b06", "m05-l05-p02-b06", "m05-l05-p02-b07", "m06-l03-p02-b06", "m06-l03-p02-b07", "m07-l03-p02-b06", "m07-l03-p02-b07"]);
     expect(designs.every(b => b.origin === "teacher-enrichment")).toBe(true);
     // AUTO-A10 — the push-down «صمّم الآلة» exercises: units 8 (aⁿb²ⁿ, (ab)ⁿbⁿ) and 9 (wcwᴿ, a²ⁿbᵐcᵏ with k < n+m); AUTO-A10b — the Turing
     // machines of unit 10: four that recognise (awb, (ab)ⁿ, aⁿbⁿ, palindromes) and three that compute (x + 2, x + y, parity); enrichment, judged on the server
