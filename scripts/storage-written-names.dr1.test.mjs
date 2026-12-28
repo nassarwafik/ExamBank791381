@@ -13,6 +13,7 @@ import setup, { checkRecordedNames } from "./test-setup/storage-names-guard.mjs"
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const { createMemoryContainer } = require("../api/tests/fixtures/memory-container.js");
+const storage = require("../api/src/lib/platform-storage.js");   // the API's own write helpers: their upload() calls are recorded
 
 // This file runs inside the root run, whose global setup already records into its own directory: each test swaps in a private one and
 // puts the outer value back, so the names written here never reach the outer check.
@@ -23,18 +24,19 @@ afterEach(() => {
   if (outer === undefined) delete process.env[RECORD_ENV]; else process.env[RECORD_ENV] = outer;
   for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
 });
-const upload = (mem, name) => mem.container.getBlockBlobClient(name).upload(JSON.stringify({ a: 1 }), 7, {});
+const upload = (mem, name) => storage.uploadJson(mem.container, name, { a: 1 });
 
 describe("DR1 RF1 — the storage double records what the code under test writes", () => {
-  it("records every uploaded name (create-only and compare-and-set included), never a seed or the test's own setJson", async () => {
+  it("records every name the API code uploads (plain, create-only, compare-and-set), never a seed, setJson or the test's own upload", async () => {
     const dir = privateDir();
     process.env[RECORD_ENV] = dir;
     const mem = createMemoryContainer({ "platform/seeded/s.json": { a: 1 } });
     mem.setJson("platform/test-side/t.json", { a: 1 });
+    await mem.container.getBlockBlobClient("platform/test-side/direct.txt").upload("x", 1, {});   // a test writing by itself: its own name
     await upload(mem, "platform/users/u1.json");
-    await mem.container.getBlockBlobClient("platform/audit/e1.json").upload("{}", 2, { conditions: { ifNoneMatch: "*" } });
-    const { etag } = await upload(mem, "platform/classes/c1.json");
-    await mem.container.getBlockBlobClient("platform/classes/c1.json").upload("{}", 2, { conditions: { ifMatch: etag } });
+    await storage.uploadJsonConditional(mem.container, "platform/audit/e1.json", { e: 1 }, null);
+    await storage.mutateJsonWithRetry(mem.container, "platform/classes/c1.json", current => ({ ...(current || {}), n: 1 }));
+    await storage.mutateJsonWithRetry(mem.container, "platform/classes/c1.json", current => ({ ...(current || {}), n: 2 }));
     expect(readRecordedNames(dir)).toEqual(["platform/audit/e1.json", "platform/classes/c1.json", "platform/users/u1.json"]);
   });
 
