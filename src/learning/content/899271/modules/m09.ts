@@ -2739,7 +2739,7 @@ const m09: ContentModule = {
             {
               "id": "m09-l02-p03-b08",
               "type": "callout",
-              "kind": "warning",
+              "kind": "tip",
               "title": "نتخيّل الرسم",
               "spans": [
                 {

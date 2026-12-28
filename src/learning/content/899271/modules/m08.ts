@@ -450,7 +450,7 @@ const m08: ContentModule = {
             {
               "id": "m08-l01-p02-b03",
               "type": "callout",
-              "kind": "warning",
+              "kind": "remember",
               "title": "مهم للتذكر",
               "spans": [
                 {
