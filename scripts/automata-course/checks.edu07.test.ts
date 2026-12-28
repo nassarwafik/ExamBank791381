@@ -31,7 +31,7 @@ describe("EDU-07 — where the checks are", () => {
       const at = p.blocks.findIndex(b => isCheckBlock(b.id));
       if (at < 0) continue;
       expect(p.blocks[at].id).toBe(p.id.slice(7) + "-q01");
-      expect(p.blocks.slice(at + 1).map(b => b.title), p.id).toEqual(at === p.blocks.length - 1 ? [] : ["من أين هذا السؤال؟"]);
+      expect(p.blocks.slice(at + 1).map(b => b.title), p.id).toEqual(p.blocks.some(b => b.title === "من أين هذا السؤال؟") ? ["من أين هذا السؤال؟"] : []);
       expect(p.blocks.filter(b => !isCheckBlock(b.id)).map(b => b.id.slice(-3)), p.id).toEqual(p.blocks.filter(b => !isCheckBlock(b.id)).map((_, i) => "b" + String(i + 1).padStart(2, "0")));
     }
   });
@@ -43,9 +43,9 @@ describe("EDU-07 — where the checks are", () => {
 });
 
 describe("EDU-07 — what a check is", () => {
-  it("has a hint that does not tell the answer, an explanation, and stays open after a wrong answer (no reveal mode)", () => {
-    for (const { id, question: q, reveal } of checks) {
-      expect(reveal, id).toBeUndefined();
+  it("has a hint that does not tell the answer, an explanation, no Strength, and stays open after a wrong answer (no reveal mode)", () => {
+    for (const { id, question: q, reveal, studyEligible } of checks) {
+      expect([reveal, studyEligible], id).toEqual([undefined, false]);
       expect(q!.feedback.explanation.length, id).toBeGreaterThan(30);
       expect(q!.feedback.hints!.length, id).toBeGreaterThan(0);
       const answers = q!.kind === "multipleChoice" ? right(q!) : q!.kind === "shortInput" ? [q!.answer!] : [];
