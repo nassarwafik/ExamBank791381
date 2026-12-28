@@ -235,7 +235,7 @@ const m07: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " (Reverse) هو اللغة التي فيها كل الكلمات المعكوسة لكلمات اللغة المعطاة. نرمز: "
+                  "text": " \u2066(Reverse)\u2069 هو اللغة التي فيها كل الكلمات المعكوسة لكلمات اللغة المعطاة. نرمز: "
                 },
                 {
                   "text": "R(L)",
@@ -477,7 +477,7 @@ const m07: ContentModule = {
               "id": "m07-l02-p01-b04",
               "type": "heading",
               "level": 3,
-              "text": "اللغة الجزئية: `L1 ⊆ L2`",
+              "text": "اللغة الجزئية: \u2066L1 ⊆ L2\u2069",
               "origin": "book"
             },
             {
@@ -632,7 +632,7 @@ const m07: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "A(L1): تبدأ بـ ab",
+              "title": "\u2066A(L1)\u2069: تبدأ بـ ab",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -712,7 +712,7 @@ const m07: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "A(L2): طولها زوجي",
+              "title": "\u2066A(L2)\u2069: طولها زوجي",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -769,7 +769,7 @@ const m07: ContentModule = {
               "id": "m07-l02-p02-b06",
               "type": "list",
               "variant": "ordered",
-              "title": "خطوات بناء أوتومات غير حتمي يقبل L1 ∪ L2",
+              "title": "خطوات بناء أوتومات غير حتمي يقبل \u2066L1 ∪ L2\u2069",
               "items": [
                 {
                   "id": "i1",
@@ -1042,8 +1042,18 @@ const m07: ContentModule = {
                   "text": "، فيمكن بناء أوتومات حتمي يقبلها: "
                 },
                 {
-                  "text": "إذا حوّلنا كل الحالات غير المقبولة في الأوتومات إلى حالات قبول، وبالعكس، نحصل على أوتومات حتمي يقبل `L̄`.",
+                  "text": "إذا حوّلنا كل الحالات غير المقبولة في الأوتومات إلى حالات قبول، وبالعكس، نحصل على أوتومات حتمي يقبل",
                   "style": "strong"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "L̄",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
                 }
               ],
               "origin": "book"
@@ -1144,7 +1154,7 @@ const m07: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "أوتومات حتمي يقبل L̄ (لا تحوي aa)",
+              "title": "أوتومات حتمي يقبل \u2066L̄\u2069 (لا تحوي aa)",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -1538,7 +1548,7 @@ const m07: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "أوتومات التسلسل L1 · L2 (غير حتمي)",
+              "title": "أوتومات التسلسل \u2066L1 · L2\u2069 (غير حتمي)",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -2078,7 +2088,7 @@ const m07: ContentModule = {
       "pages": [
         {
           "id": "899271-m07-l03-p01",
-          "title": "تدريبات الوحدة (1)",
+          "title": "تدريبات الوحدة \u2066(1)\u2069",
           "order": 1,
           "source": {
             "kind": "book",
@@ -2140,7 +2150,7 @@ const m07: ContentModule = {
                   "c6": "g2"
                 },
                 "feedback": {
-                  "explanation": "اللغات المنتظمة منغلقة على الاتحاد والتقاطع والتسلسل والعكس والمتمّمة. أما اللغة الجزئية من لغة منتظمة فقد لا تكون منتظمة: {aⁿbⁿ} ⊆ {aⁿbᵐ}."
+                  "explanation": "اللغات المنتظمة منغلقة على الاتحاد والتقاطع والتسلسل والعكس والمتمّمة. أما اللغة الجزئية من لغة منتظمة فقد لا تكون منتظمة: \u2066{aⁿbⁿ} ⊆ {aⁿbᵐ}\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2151,7 +2161,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ما (ab)²؟",
+                "prompt": "ما \u2066(ab)²\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -2164,7 +2174,7 @@ const m07: ContentModule = {
                   },
                   {
                     "id": "o3",
-                    "text": "a²b²"
+                    "text": "\u2066a²b²\u2069"
                   },
                   {
                     "id": "o4",
@@ -2172,7 +2182,7 @@ const m07: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "القوة تسلسل الكلمة مع نفسها: ab · ab = abab. انتبه: (ab)² ≠ a²b²."
+                  "explanation": "القوة تسلسل الكلمة مع نفسها: \u2066ab · ab = abab\u2069. انتبه: \u2066(ab)² ≠ a²b²\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2183,10 +2193,10 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "L⁰ = ∅ لكل لغة L.",
+                "prompt": "\u2066L⁰ = ∅\u2069 لكل لغة L.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "L⁰ = {ε}: لغة فيها الكلمة الفارغة فقط، وليست اللغة الخالية."
+                  "explanation": "\u2066L⁰ = {ε}\u2069: لغة فيها الكلمة الفارغة فقط، وليست اللغة الخالية."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2282,7 +2292,7 @@ const m07: ContentModule = {
         },
         {
           "id": "899271-m07-l03-p02",
-          "title": "تدريبات الوحدة (2)",
+          "title": "تدريبات الوحدة \u2066(2)\u2069",
           "order": 2,
           "source": {
             "kind": "book",
@@ -2297,7 +2307,7 @@ const m07: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "أوتومات التمارين 6–8 (المتمّمة: لا تحوي aa)",
+              "title": "أوتومات التمارين \u20666\u2069–\u20668\u2069 (المتمّمة: لا تحوي aa)",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -2371,7 +2381,7 @@ const m07: ContentModule = {
                 "prompt": "الأوتومات أعلاه يقبل الكلمة babab.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "babab لا تحوي aa: q0 -b→ q0 -a→ q1 -b→ q0 -a→ q1 -b→ q0، و q0 حالة قبول في المتمّمة."
+                  "explanation": "babab لا تحوي \u2066aa\u2069: \u2066q0 -b→ q0 -a→ q1 -b→ q0 -a→ q1 -b→ q0\u2069، و q0 حالة قبول في المتمّمة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2396,7 +2406,7 @@ const m07: ContentModule = {
                 "items": [
                   {
                     "id": "c1",
-                    "text": "ε"
+                    "text": "\u2066ε\u2069"
                   },
                   {
                     "id": "c2",
@@ -2441,7 +2451,7 @@ const m07: ContentModule = {
                 "prompt": "كم حالة قبول في الأوتومات أعلاه؟",
                 "answer": "2",
                 "feedback": {
-                  "explanation": "في الأصلي حالة قبول واحدة (q2) من ثلاث، فبعد التبديل حالتا قبول: q0 و q1."
+                  "explanation": "في الأصلي حالة قبول واحدة \u2066(q2)\u2069 من ثلاث، فبعد التبديل حالتا قبول: q0 و q1."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2452,28 +2462,28 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "R(L) للغة L = {ab, abb, ε}؟",
+                "prompt": "\u2066R(L)\u2069 للغة \u2066L = {ab, abb, ε}\u2069؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "{ba, bba, ε}",
+                    "text": "\u2066{ba, bba, ε}\u2069",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "{ab, abb, ε}"
+                    "text": "\u2066{ab, abb, ε}\u2069"
                   },
                   {
                     "id": "o3",
-                    "text": "{ba, abb}"
+                    "text": "\u2066{ba, abb}\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "{ba, bba}"
+                    "text": "\u2066{ba, bba}\u2069"
                   }
                 ],
                 "feedback": {
-                  "explanation": "نعكس كل كلمة: ab → ba، abb → bba، و ε تبقى ε."
+                  "explanation": "نعكس كل كلمة: \u2066ab → ba\u2069، \u2066abb → bba\u2069، و \u2066ε\u2069 تبقى \u2066ε\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2491,7 +2501,7 @@ const m07: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "اللغة L فوق {a, b} هي كل الكلمات التي لا تحوي التسلسل ab. صمّم لها أوتومات منتهيًا حتميًا كاملًا (فكّر في أوتومات «تحوي ab» ثم في المتمّمة).",
+                  "intro": "اللغة L فوق \u2066{a, b}\u2069 هي كل الكلمات التي لا تحوي التسلسل ab. صمّم لها أوتومات منتهيًا حتميًا كاملًا (فكّر في أوتومات «تحوي ab» ثم في المتمّمة).",
                   "machine": "DFA",
                   "alphabet": [
                     "a",
@@ -2584,7 +2594,7 @@ const m07: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "L هي كل الكلمات فوق {a, b} التي تبدأ بـ aab. صمّم أوتومات منتهيًا غير حتمي يقبل عكس اللغة، أي Lᴿ: كل الكلمات التي تنتهي بـ baa.",
+                  "intro": "L هي كل الكلمات فوق \u2066{a, b}\u2069 التي تبدأ بـ aab. صمّم أوتومات منتهيًا غير حتمي يقبل عكس اللغة، أي \u2066Lᴿ\u2069: كل الكلمات التي تنتهي بـ baa.",
                   "machine": "NFA",
                   "alphabet": [
                     "a",
@@ -2951,7 +2961,7 @@ const m07: ContentModule = {
               "type": "guided",
               "guidedType": "reveal",
               "version": 1,
-              "title": "نحلّ معًا: L1 − L2",
+              "title": "نحلّ معًا: \u2066L1 − L2\u2069",
               "prompt": [
                 {
                   "text": "L1",

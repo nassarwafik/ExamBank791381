@@ -114,7 +114,7 @@ const m08: ContentModule = {
                   "id": "i4",
                   "text": [
                     {
-                      "text": "طريقة إدارة إدخال العناصر وإخراجها تسمّى (LIFO) Last In First Out — الأخير الذي دخل هو الأول الذي يخرج."
+                      "text": "طريقة إدارة إدخال العناصر وإخراجها تسمّى \u2066(LIFO)\u2069 \u2066Last In First Out\u2069 — الأخير الذي دخل هو الأول الذي يخرج."
                     }
                   ]
                 },
@@ -199,7 +199,7 @@ const m08: ContentModule = {
                 },
                 {
                   "id": "i3",
-                  "term": "مجموعة الحالات `(Q)`",
+                  "term": "مجموعة الحالات \u2066(Q)\u2069",
                   "text": [
                     {
                       "text": "تجمّع منتهٍ من حالات الأوتومات."
@@ -208,7 +208,7 @@ const m08: ContentModule = {
                 },
                 {
                   "id": "i4",
-                  "term": "حالة البداية `(q0 ∈ Q)`",
+                  "term": "حالة البداية \u2066(q0 ∈ Q)\u2069",
                   "text": [
                     {
                       "text": "الحالة التي يبدأ منها الأوتومات عملية الحساب."
@@ -217,7 +217,7 @@ const m08: ContentModule = {
                 },
                 {
                   "id": "i5",
-                  "term": "مجموعة حالات القبول `(F ⊆ Q)`",
+                  "term": "مجموعة حالات القبول \u2066(F ⊆ Q)\u2069",
                   "text": [
                     {
                       "text": "مجموعة الحالات التي نصل إليها في نهاية قراءة الكلمات الصحيحة في اللغة."
@@ -245,21 +245,14 @@ const m08: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " "
-                },
-                {
-                  "text": "(الحالة الحالية، رمز المدخل، الرمز في قمة المكدّس) ← (الحالة الهدف، العملية على المكدّس)",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". وفي الرسم يُكتب على السهم مثلًا: «ادفع "
+                  "text": " (الحالة الحالية، رمز المدخل، الرمز في قمة المكدّس) ← (الحالة الهدف، العملية على المكدّس). وفي الرسم يُكتب على السهم مثلًا: ادفع "
                 },
                 {
                   "text": "a,A/AA",
                   "dir": "ltr"
                 },
                 {
-                  "text": "»: نقرأ "
+                  "text": ": نقرأ "
                 },
                 {
                   "text": "a",
@@ -368,7 +361,7 @@ const m08: ContentModule = {
     },
     {
       "id": "899271-m08-l02",
-      "title": "مثال: aⁿbⁿ",
+      "title": "مثال: \u2066aⁿbⁿ\u2069",
       "order": 2,
       "pages": [
         {
@@ -388,10 +381,10 @@ const m08: ContentModule = {
               "type": "example",
               "mode": "solved",
               "title": "مثال",
-              "prompt": "ابنِ أوتومات مكدّس حتميًا للغة L = {aⁿbⁿ | 0 ≤ n}.",
+              "prompt": "ابنِ أوتومات مكدّس حتميًا للغة \u2066L = {aⁿbⁿ | 0 ≤ n}\u2069.",
               "steps": [
                 {
-                  "text": "q0 حالة قبول لأن ε في اللغة."
+                  "text": "q0 حالة قبول لأن \u2066ε\u2069 في اللغة."
                 },
                 {
                   "text": "لـ a الأول ندفع S إلى المكدّس."
@@ -400,7 +393,7 @@ const m08: ContentModule = {
                   "text": "لكل a إضافي ندفع A."
                 },
                 {
-                  "text": "لـ b الأول الذي يأتي بعد a — انتقال حالة: (1) إلى حالة قبول إذا كان S في قمة المكدّس؛ (2) إلى حالة مقارنة إذا كان A في قمة المكدّس."
+                  "text": "لـ b الأول الذي يأتي بعد a — انتقال حالة: \u2066(1)\u2069 إلى حالة قبول إذا كان S في قمة المكدّس؛ \u2066(2)\u2069 إلى حالة مقارنة إذا كان A في قمة المكدّس."
                 },
                 {
                   "text": "لكل b إضافي نستمر في إخراج قمة المكدّس ما دامت A، ونبقى في حالة المقارنة."
@@ -416,7 +409,7 @@ const m08: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "أوتومات المكدّس الحتمي لـ aⁿbⁿ",
+              "title": "أوتومات المكدّس الحتمي لـ \u2066aⁿbⁿ\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -538,7 +531,7 @@ const m08: ContentModule = {
                   "text": "عرض «محاكاة أوتومات المكدّس» يتتبّع الأوتومات نفسه شريحة بشريحة. "
                 },
                 {
-                  "text": "عندما n = 0",
+                  "text": "عندما \u2066n = 0\u2069",
                   "style": "strong"
                 },
                 {
@@ -559,7 +552,7 @@ const m08: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "عندما n = 3",
+                  "text": "عندما \u2066n = 3\u2069",
                   "style": "strong"
                 },
                 {
@@ -1022,7 +1015,7 @@ const m08: ContentModule = {
               "type": "example",
               "mode": "practice",
               "title": "تدرّب",
-              "prompt": "ابنِ أوتومات مكدّس حتميًا لكل لغة من اللغات L2–L5.",
+              "prompt": "ابنِ أوتومات مكدّس حتميًا لكل لغة من اللغات \u2066L2\u2069–\u2066L5\u2069.",
               "steps": [],
               "origin": "book"
             },
@@ -1052,7 +1045,7 @@ const m08: ContentModule = {
         },
         {
           "id": "899271-m08-l03-p02",
-          "title": "تمرين: (ab)ⁿbⁿ",
+          "title": "تمرين: \u2066(ab)ⁿbⁿ\u2069",
           "order": 2,
           "source": {
             "kind": "book",
@@ -1067,16 +1060,16 @@ const m08: ContentModule = {
               "type": "example",
               "mode": "solved",
               "title": "تمرين ج",
-              "prompt": "ابنِ أوتومات مكدّس حتميًا للغة L = {(ab)ⁿbⁿ | n ≥ 0}.",
+              "prompt": "ابنِ أوتومات مكدّس حتميًا للغة \u2066L = {(ab)ⁿbⁿ | n ≥ 0}\u2069.",
               "steps": [
                 {
-                  "text": "q0 حالة قبول لأن ε في اللغة."
+                  "text": "q0 حالة قبول لأن \u2066ε\u2069 في اللغة."
                 },
                 {
                   "text": "لـ ab الأول ندفع S إلى المكدّس. لكل ab إضافي ندفع A."
                 },
                 {
-                  "text": "لـ b الأول الذي يأتي بعد b — انتقال حالة: (1) إلى حالة قبول إذا كان S في قمة المكدّس؛ (2) إلى حالة مقارنة إذا كان A في قمة المكدّس."
+                  "text": "لـ b الأول الذي يأتي بعد b — انتقال حالة: \u2066(1)\u2069 إلى حالة قبول إذا كان S في قمة المكدّس؛ \u2066(2)\u2069 إلى حالة مقارنة إذا كان A في قمة المكدّس."
                 },
                 {
                   "text": "لكل b إضافي نستمر في إخراج قمة المكدّس ما دامت A، ونبقى في حالة المقارنة."
@@ -1092,7 +1085,7 @@ const m08: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "الحل: (ab)ⁿbⁿ",
+              "title": "الحل: \u2066(ab)ⁿbⁿ\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -1296,7 +1289,7 @@ const m08: ContentModule = {
       "pages": [
         {
           "id": "899271-m08-l04-p01",
-          "title": "تدريبات الوحدة (1)",
+          "title": "تدريبات الوحدة \u2066(1)\u2069",
           "order": 1,
           "source": {
             "kind": "book",
@@ -1311,7 +1304,7 @@ const m08: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "أوتومات التمارين 1–3 (aⁿbⁿ)",
+              "title": "أوتومات التمارين \u20661\u2069–\u20663\u2069 \u2066(aⁿbⁿ)\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -1417,24 +1410,24 @@ const m08: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "⏊SA",
+                    "text": "\u2066⏊SA\u2069",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "⏊SAA"
+                    "text": "\u2066⏊SAA\u2069"
                   },
                   {
                     "id": "o3",
-                    "text": "⏊S"
+                    "text": "\u2066⏊S\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "⏊SAAA"
+                    "text": "\u2066⏊SAAA\u2069"
                   }
                 ],
                 "feedback": {
-                  "explanation": "aaa تدفع S ثم A ثم A: ⏊SAA. ثم b يسحب A: ⏊SA."
+                  "explanation": "aaa تدفع S ثم A ثم \u2066A\u2069: \u2066⏊SAA\u2069. ثم b يسحب \u2066A\u2069: \u2066⏊SA\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1480,7 +1473,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "aa: q1 والمكدّس ⏊SA. b وفي القمة A: «اسحب b,A/A» إلى q3."
+                  "explanation": "\u2066aa\u2069: \u2066q1\u2069 والمكدّس \u2066⏊SA\u2069. \u2066b\u2069 وفي القمة A: «اسحب \u2066b,A/A\u2069» إلى q3."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1495,19 +1488,19 @@ const m08: ContentModule = {
                 "left": [
                   {
                     "id": "l1",
-                    "text": "ادفع a,⏊/S"
+                    "text": "ادفع \u2066a,⏊/S\u2069"
                   },
                   {
                     "id": "l2",
-                    "text": "اسحب b,A/A"
+                    "text": "اسحب \u2066b,A/A\u2069"
                   },
                   {
                     "id": "l3",
-                    "text": "بلا تغيير b,S/"
+                    "text": "بلا تغيير \u2066b,S/\u2069"
                   },
                   {
                     "id": "l4",
-                    "text": "ادفع a,A/AA"
+                    "text": "ادفع \u2066a,A/AA\u2069"
                   }
                 ],
                 "right": [
@@ -1544,7 +1537,7 @@ const m08: ContentModule = {
         },
         {
           "id": "899271-m08-l04-p02",
-          "title": "تدريبات الوحدة (2)",
+          "title": "تدريبات الوحدة \u2066(2)\u2069",
           "order": 2,
           "source": {
             "kind": "book",
@@ -1625,7 +1618,7 @@ const m08: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "shortInput",
-                "prompt": "كم رمزًا في المكدّس (دون القاع) بعد قراءة aaaa في أوتومات aⁿbⁿ؟",
+                "prompt": "كم رمزًا في المكدّس (دون القاع) بعد قراءة aaaa في أوتومات \u2066aⁿbⁿ\u2069؟",
                 "answer": "4",
                 "feedback": {
                   "explanation": "S ثم A ثلاث مرات: أربعة رموز."
@@ -1639,7 +1632,7 @@ const m08: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "ordering",
-                "prompt": "رتّب أفكار بناء أوتومات aⁿbⁿ:",
+                "prompt": "رتّب أفكار بناء أوتومات \u2066aⁿbⁿ\u2069:",
                 "items": [
                   {
                     "id": "s5",
@@ -1659,7 +1652,7 @@ const m08: ContentModule = {
                   },
                   {
                     "id": "s1",
-                    "text": "q0 حالة قبول لأن ε في اللغة"
+                    "text": "q0 حالة قبول لأن \u2066ε\u2069 في اللغة"
                   }
                 ],
                 "order": [
@@ -1712,7 +1705,7 @@ const m08: ContentModule = {
               "type": "simulation",
               "simulationType": "machine-design",
               "version": 1,
-              "title": "صمّم الآلة: aⁿb²ⁿ",
+              "title": "صمّم الآلة: \u2066aⁿb²ⁿ\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -1720,7 +1713,7 @@ const m08: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة {aⁿb²ⁿ | 0 ≤ n}: لكل a اثنان من b.",
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{aⁿb²ⁿ | 0 ≤ n}\u2069: لكل a اثنان من b.",
                   "machine": "PDA",
                   "alphabet": [
                     "a",
@@ -1799,7 +1792,7 @@ const m08: ContentModule = {
                   "explanation": "ندفع رمزين لكل a (أولهما S للعلامة)، ونسحب واحدًا لكل b؛ حين يُسحب S نكون في حالة القبول.",
                   "hints": [
                     "كم رمزًا ندفع لكل a كي نسحب واحدًا لكل b؟",
-                    "علّم أول ما يُدفع برمز خاص (S) لتعرف متى عدت إلى البداية."
+                    "علّم أول ما يُدفع برمز خاص \u2066(S)\u2069 لتعرف متى عدت إلى البداية."
                   ]
                 }
               },
@@ -1813,7 +1806,7 @@ const m08: ContentModule = {
               "type": "simulation",
               "simulationType": "machine-design",
               "version": 1,
-              "title": "صمّم الآلة: (ab)ⁿbⁿ",
+              "title": "صمّم الآلة: \u2066(ab)ⁿbⁿ\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -1821,7 +1814,7 @@ const m08: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة {(ab)ⁿbⁿ | 0 ≤ n} (تمرين ج من الشرائح).",
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{(ab)ⁿbⁿ | 0 ≤ n}\u2069 (تمرين ج من الشرائح).",
                   "machine": "PDA",
                   "alphabet": [
                     "a",
@@ -1953,7 +1946,7 @@ const m08: ContentModule = {
       "pages": [
         {
           "id": "899271-m08-l05-p01",
-          "title": "نحلّ معًا: aⁿb²ⁿ",
+          "title": "نحلّ معًا: \u2066aⁿb²ⁿ\u2069",
           "order": 1,
           "source": {
             "kind": "book",
@@ -2192,7 +2185,7 @@ const m08: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "جرّب: aⁿb²ⁿ",
+              "title": "جرّب: \u2066aⁿb²ⁿ\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,

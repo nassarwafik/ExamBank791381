@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { plain } from "./bagrut-course/dsl.mjs";
+import { escapeMarks, isolate, isolateBlock } from "./automata-course/rtl.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pad = n => String(n).padStart(2, "0");
@@ -36,6 +37,15 @@ export async function loadCourse(courseId) {
 
 /** The protected images of a course (file names), and the folder they live in. */
 export function imageDir(courseId) { return join(ROOT, "api/src/data/content-assets/learning", courseId); }
+
+/** EDU-01 — a course that asks for it (`COURSE.isolateNotation`, the automata exams) is served with its notation isolated (rtl.mjs). */
+function isolated(modules) {
+  for (const m of modules) for (const l of m.lessons) {
+    l.title = isolate(l.title);
+    for (const p of l.pages) { p.title = isolate(p.title); p.blocks = p.blocks.map(isolateBlock); }
+  }
+  return modules;
+}
 
 /** The whole course: modules with numbered ids, and the image names the drawings use. */
 export function buildCourse({ COURSE, UNITS }) {
@@ -118,7 +128,7 @@ export function buildCourse({ COURSE, UNITS }) {
     if (COURSE.examMap) addExamMap(lessons);
     modules.push({ id: COURSE.id + "-" + mid, title: plain(u.title), ...(u.short ? { shortTitle: plain(u.short) } : {}), ...(u.description ? { description: plain(u.description) } : {}), order: ui + 1, lessons });
   });
-  return { modules, figures };
+  return { modules: COURSE.isolateNotation ? isolated(modules) : modules, figures };
 }
 
 // ── BGB-P1 (docs/enterprise-bagrut-exam-books.md §15) — «ما في هذا الامتحان» and «خريطة الأسئلة» ──────────────────────────────
@@ -178,6 +188,7 @@ export async function render(courseId) {
   const course = await loadCourse(courseId);
   const { COURSE, UNITS } = course;
   const { modules, figures } = buildCourse(course);
+  const marks = COURSE.isolateNotation ? escapeMarks : t => t;
   const unused = existsSync(imageDir(COURSE.id)) ? readdirSync(imageDir(COURSE.id)).filter(f => !figures.has(f)) : [];
   if (unused.length) throw new Error("images no exam uses (remove them): " + unused.join(", "));
   const files = {};
@@ -185,7 +196,7 @@ export async function render(courseId) {
   modules.forEach((m, i) => {
     const name = "m" + pad(UNITS[i].n);
     files[`${dir}/modules/${name}.ts`] = HEADER(COURSE, `exam «${m.title}»`)
-      + `\nimport type { ContentModule } from "../../types";\n\nconst ${name}: ContentModule = ${JSON.stringify(m, null, 2)};\n\nexport default ${name};\n`;
+      + `\nimport type { ContentModule } from "../../types";\n\nconst ${name}: ContentModule = ${marks(JSON.stringify(m, null, 2))};\n\nexport default ${name};\n`;
   });
   const manifest = {
     schemaVersion: "__SCHEMA__", courseId: COURSE.id, title: COURSE.title, direction: "rtl",
@@ -211,7 +222,7 @@ export async function render(courseId) {
   files[`${dir}/manifest.ts`] = HEADER(COURSE, "content MANIFEST")
     + `//\n// ID policy: \`${COURSE.id}\` · \`${COURSE.id}-mNN\` · \`${COURSE.id}-mNN-lNN\` · \`${COURSE.id}-mNN-lNN-pNN\` — stable, never regenerated at runtime.\n`
     + `\nimport { LEARNING_CONTENT_SCHEMA_VERSION, type LearningCourseManifest } from "../types";\n\nconst manifest: LearningCourseManifest = `
-    + JSON.stringify(manifest, null, 2).replace('"__SCHEMA__"', "LEARNING_CONTENT_SCHEMA_VERSION") + `;\n\nexport default manifest;\n`;
+    + marks(JSON.stringify(manifest, null, 2)).replace('"__SCHEMA__"', "LEARNING_CONTENT_SCHEMA_VERSION") + `;\n\nexport default manifest;\n`;
   return files;
 }
 
