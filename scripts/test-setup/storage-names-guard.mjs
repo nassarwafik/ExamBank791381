@@ -17,8 +17,10 @@ export function checkRecordedNames(dir) {
 
 /**
  * What the run did, from the Vitest project the global setup receives: how many test files ran, and whether the live sentinel test
- * passed. Without a project (a test driving setup() by itself) nothing is asked. A project whose run cannot be read fails closed: the
- * guard would otherwise pass silently after a Vitest upgrade. → { filesRun, sentinelPassed }
+ * passed. A file counts as run only when at least one of its tests (at any depth) ran to a result, passed or failed: a file whose
+ * tests were all skipped by a name filter (`-t`), or are todo, does not count (Review Fix 3). Without a project (a test driving
+ * setup() by itself) nothing is asked. A project whose run cannot be read fails closed: the guard would otherwise pass silently after
+ * a Vitest upgrade. → { filesRun, sentinelPassed }
  */
 export function runFacts(project) {
   if (!project) return { filesRun: 0, sentinelPassed: false };
@@ -26,7 +28,8 @@ export function runFacts(project) {
   if (!Array.isArray(files)) throw new Error("DR1 storage names guard: cannot read which test files ran (project.vitest.state.getFiles); the guard would prove nothing");
   const sentinelFile = files.find(f => String(f.filepath || "").replace(/\\/g, "/").endsWith("/" + LIVE_SENTINEL.file));
   const passed = task => (task.type === "test" && task.name === LIVE_SENTINEL.test && task.result?.state === "pass") || (task.tasks || []).some(passed);
-  return { filesRun: files.length, sentinelPassed: Boolean(sentinelFile && passed(sentinelFile)) };
+  const ran = task => (task.type === "test" && (task.result?.state === "pass" || task.result?.state === "fail")) || (task.tasks || []).some(ran);
+  return { filesRun: files.filter(ran).length, sentinelPassed: Boolean(sentinelFile && passed(sentinelFile)) };
 }
 
 export default function setup(project) {

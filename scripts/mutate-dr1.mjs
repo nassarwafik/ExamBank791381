@@ -94,6 +94,12 @@ export const MUTANTS = [
   { id: "DR1-M63", what: "an unreadable run is taken as «nothing to ask» (silent pass after a Vitest change)", edits: [{ file: GS, find: "  if (!Array.isArray(files)) throw new Error(", replace: "  if (!Array.isArray(files)) return { filesRun: 0, sentinelPassed: false }; if (false) throw new Error(" }] },
   { id: "DR1-M64", what: "any recorded name satisfies the sentinel (not its own name)", edits: [{ file: WN, find: "if (sentinelPassed && !names.includes(LIVE_SENTINEL.name)) {", replace: "if (sentinelPassed && names.length === 0) {" }] },
   { id: "DR1-M65", what: "the sentinel's file is matched anywhere in a path, not as the repository file", edits: [{ file: GS, find: ".endsWith(\"/\" + LIVE_SENTINEL.file)", replace: ".includes(LIVE_SENTINEL.file)" }] },
+  // Review Fix 3: only files in which a test ran count towards the floor; a recording that cannot be read is never «no names»
+  { id: "DR1-M66", what: "the teardown swallows an error while reading the recording (no names) — the re-review's R5", edits: [{ file: GS, find: "    try { result = checkRecordedNames(dir); } finally {", replace: "    try { result = checkRecordedNames(dir); } catch { result = { names: [], unknown: [] }; } finally {" }] },
+  { id: "DR1-M67", what: "every collected file counts towards the floor (a whole-suite -t run fails again)", edits: [{ file: GS, find: "filesRun: files.filter(ran).length", replace: "filesRun: files.length" }] },
+  { id: "DR1-M68", what: "a skipped or todo test makes its file count as run", edits: [{ file: GS, find: "(task.result?.state === \"pass\" || task.result?.state === \"fail\")", replace: "Boolean(task.result)" }] },
+  { id: "DR1-M69", what: "a file whose tests failed does not count as run", edits: [{ file: GS, find: " || task.result?.state === \"fail\"))", replace: "))" }] },
+  { id: "DR1-M70", what: "tests inside a describe are not seen (only a file's top level)", edits: [{ file: GS, find: " || (task.tasks || []).some(ran);", replace: ";" }] },
 ];
 
 const originals = new Map();

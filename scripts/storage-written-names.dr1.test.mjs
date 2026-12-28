@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -103,8 +103,13 @@ describe("DR1 RF2 — the live guard proves it recorded something", () => {
   const projectOf = files => ({ vitest: { state: { getFiles: () => files } } });
   const withSentinel = (state = "pass", others = 0) => projectOf([
     fileTask(sentinelPath, [{ type: "suite", name: "a describe", tasks: [testTask("another test", "pass"), testTask(LIVE_SENTINEL.test, state)] }]),
-    ...Array.from({ length: others }, (_, i) => fileTask(path.join(REPO, "api", "tests", "f" + i + ".test.js"), [testTask("t", "pass")])),
+    // the other files' tests sit in a describe, half of them failed: a file counts when any test at any depth ran to a result
+    ...Array.from({ length: others }, (_, i) => fileTask(path.join(REPO, "api", "tests", "f" + i + ".test.js"), [{ type: "suite", name: "d", tasks: [testTask("t", i % 2 ? "fail" : "pass")] }])),
   ]);
+  // files whose every test a name filter skipped (or that are todo): collected, but no test ran
+  const skippedFiles = n => Array.from({ length: n }, (_, i) => fileTask(path.join(REPO, "src", "s" + i + ".test.ts"), [
+    { type: "suite", name: "d", tasks: [testTask("t", ["skip", null, "todo"][i % 3])] },
+  ]));
   const runGuard = async (project, names) => {
     delete process.env[RECORD_ENV];
     const teardown = setup(project);
@@ -130,6 +135,29 @@ describe("DR1 RF2 — the live guard proves it recorded something", () => {
   it("a whole-suite run below the floor FAILS even with the sentinel recorded", async () => {
     expect(await runGuard(withSentinel("pass", FULL_RUN_FILES - 1), [LIVE_SENTINEL.name])).toThrow(new RegExp("a run of " + FULL_RUN_FILES + " test files recorded only 1 name\\(s\\), fewer than the floor of " + FULL_RUN_MIN_NAMES));
     expect(await runGuard(withSentinel("pass", FULL_RUN_FILES - 2), [LIVE_SENTINEL.name])).not.toThrow();
+    // files a filter skipped never lift a run to «full»: 999 that ran + 1,500 skipped is not a full run; 1,000 that ran still is
+    const sentinelRun = withSentinel("pass", FULL_RUN_FILES - 2).vitest.state.getFiles();
+    expect(await runGuard(projectOf([...sentinelRun, ...skippedFiles(1500)]), [LIVE_SENTINEL.name])).not.toThrow();
+    expect(await runGuard(projectOf([...withSentinel("pass", FULL_RUN_FILES - 1).vitest.state.getFiles(), ...skippedFiles(1500)]), [LIVE_SENTINEL.name])).toThrow(/a run of 1000 test files recorded only 1 name/);
+  });
+
+  it("Review Fix 3: a whole-suite run with a name filter (-t) on one non-sentinel test passes: only files where a test ran count", async () => {
+    // `npx vitest run -t "<name>"` over the whole repository: every file is collected, one test in one file runs, the rest are skipped
+    const filtered = projectOf([
+      fileTask(sentinelPath, [{ type: "suite", name: "a describe", tasks: [testTask("another test", "skip"), testTask(LIVE_SENTINEL.test, "skip")] }]),
+      fileTask(path.join(REPO, "api", "tests", "chosen.test.js"), [{ type: "suite", name: "d", tasks: [testTask("the chosen one", "pass"), testTask("other", "skip")] }]),
+      ...skippedFiles(FULL_RUN_FILES + 1166),
+    ]);
+    expect(runFacts(filtered)).toEqual({ filesRun: 1, sentinelPassed: false });
+    expect(await runGuard(filtered, [])).not.toThrow();
+  });
+
+  it("Review Fix 3: a recording that cannot be read fails the run, even when the sentinel did not run (never read as «no names»)", async () => {
+    delete process.env[RECORD_ENV];
+    const teardown = setup(projectOf([fileTask(path.join(REPO, "api", "tests", "one.test.js"), [testTask("t", "pass")])]));
+    writeFileSync(path.join(process.env[RECORD_ENV], "written-1.jsonl"), "\"platform/users/u.json\"\n{not json\n");
+    expect(() => teardown()).toThrow(SyntaxError);
+    expect(process.env[RECORD_ENV]).toBeUndefined();
   });
 
   it("a project whose run cannot be read fails closed (never a silent pass after a Vitest change)", async () => {

@@ -17,7 +17,8 @@ export const RECORD_ENV = "TADRIS_RECORD_BLOB_NAMES";
  *    run's recording directory. When that test ran and passed, `name` must be among the recorded names; otherwise the variable did not
  *    reach the workers, the double stopped recording, or the reader lost the files, and the run FAILS. A focused run of another file
  *    (or a `-t` filter that skips the sentinel) asks nothing, so it never fails for this reason.
- *  - the FLOOR: a run of at least FULL_RUN_FILES test files (the whole suite, about 2,150 files, records about 48,000 names) must
+ *  - the FLOOR: a run in which at least FULL_RUN_FILES test files ran a test (skipped and todo tests do not count, so a whole-suite
+ *    `-t` filter is not a full run; Review Fix 3) — the whole suite, about 2,150 files, records about 48,000 names — must
  *    record at least FULL_RUN_MIN_NAMES distinct names.
  */
 export const LIVE_SENTINEL = Object.freeze({
