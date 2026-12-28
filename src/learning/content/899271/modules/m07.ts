@@ -20,9 +20,157 @@ const m07: ContentModule = {
       "order": 1,
       "pages": [
         {
-          "id": "899271-m07-l01-p01",
-          "title": "مراجعة: العمليات على اللغات",
+          "id": "899271-m07-l01-p03",
+          "title": "قبل أن تبدأ الوحدة 7",
           "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 60,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+          },
+          "blocks": [
+            {
+              "id": "m07-l01-p03-b01",
+              "type": "list",
+              "variant": "plain",
+              "title": "في نهاية هذه الوحدة تستطيع أن:",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "تحسب نتيجة كل عملية على لغتين صغيرتين: متمّمة، تسلسل، عكس، قوة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "تشرح بناء الأوتومات لكل عملية."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "تبرهن أن لغة منتظمة بتركيبها من لغات منتظمة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "تجد مثالًا مضادًّا لادّعاء خاطئ عن الانغلاق."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l01-p03-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "مثال من الحياة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l01-p03-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "حين تبحث في متجر إلكتروني تختار «كل المنتجات "
+                },
+                {
+                  "text": "ما عدا",
+                  "style": "strong"
+                },
+                {
+                  "text": " المستعملة»، أو «هذه الفئة "
+                },
+                {
+                  "text": "و",
+                  "style": "strong"
+                },
+                {
+                  "text": " هذا السعر». أنت لا تكتب بحثًا جديدًا كل مرة، بل "
+                },
+                {
+                  "text": "تركّب",
+                  "style": "strong"
+                },
+                {
+                  "text": " نتائج جاهزة. هنا نركّب لغات وأوتوماتات بالطريقة نفسها."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l01-p03-b04",
+              "type": "table",
+              "headers": [
+                "ما الذي تحتاج أن تعرفه؟",
+                "أين تراجعه؟"
+              ],
+              "rows": [
+                [
+                  "الاتحاد والتقاطع وجدول الأزواج",
+                  "الوحدة 4"
+                ],
+                [
+                  "الأوتومات غير الحتمي وتحويله",
+                  "الوحدة 5"
+                ],
+                [
+                  "برهان عدم الانتظام",
+                  "الوحدة 6، «اللغات غير المنتظمة»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l01-p03-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أي كلمة فوق \u2066{a, b}\u2069 لا تبدأ بـ a؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "a"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066ε\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "aab"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الكلمة الفارغة لا رمز أول لها، فهي لا تبدأ بـ a، ولذلك تنتمي إلى المتمّمة. ينساها كثيرون."
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            }
+          ]
+        },
+        {
+          "id": "899271-m07-l01-p01",
+          "title": "العمليات على اللغات: التعريفات",
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -40,7 +188,7 @@ const m07: ContentModule = {
               "id": "m07-l01-p01-b01",
               "type": "heading",
               "level": 2,
-              "text": "العمليات على اللغات — مراجعة",
+              "text": "العمليات على اللغات",
               "origin": "book"
             },
             {
@@ -243,13 +391,115 @@ const m07: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m07-l01-p01-b07",
+              "type": "table",
+              "caption": "مثال واحد لكل العمليات: \u2066L1 = {a, ab}\u2069 و \u2066L2 = {b, ab}\u2069",
+              "headers": [
+                "العملية",
+                "الكتابة",
+                "النتيجة"
+              ],
+              "rows": [
+                [
+                  "الاتحاد",
+                  "\u2066L1 ∪ L2\u2069",
+                  "\u2066{a, b, ab}\u2069"
+                ],
+                [
+                  "التقاطع",
+                  "\u2066L1 ∩ L2\u2069",
+                  "\u2066{ab}\u2069"
+                ],
+                [
+                  "التسلسل",
+                  "\u2066L1 · L2\u2069",
+                  "\u2066{ab, aab, abb, abab}\u2069"
+                ],
+                [
+                  "التسلسل بترتيب آخر",
+                  "\u2066L2 · L1\u2069",
+                  "\u2066{ba, aba, bab, abab}\u2069"
+                ],
+                [
+                  "العكس",
+                  "\u2066R(L1)\u2069",
+                  "\u2066{a, ba}\u2069"
+                ]
+              ],
+              "columnDirs": [
+                "rtl",
+                "ltr",
+                "ltr"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l01-p01-b08",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "المتمّمة "
+                },
+                {
+                  "text": "L̄1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " لغة غير منتهية: كل الكلمات فوق "
+                },
+                {
+                  "text": "{a, b}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " ما عدا "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "ab",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ومنها "
+                },
+                {
+                  "text": "ε",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "aa",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
             }
           ]
         },
         {
           "id": "899271-m07-l01-p02",
           "title": "عملية القوة",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -2542,7 +2792,8 @@ const m07: ContentModule = {
                   "explanation": "«تليها» تسلسل. «ليست في B» متمّمة، ومعها تقاطع مع A. «أو» اتحاد. «و» تقاطع."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2753,7 +3004,8 @@ const m07: ContentModule = {
                   "explanation": "aaab فيها 3 مرات a ومرة واحدة b: المجموع 4 زوجي، فهي في L. لكنها ليست في \u2066A₀ · B₀\u2069، لأن 3 فردي. أما aabb و \u2066ε\u2069 فهما في الطرفين معًا، و aab ليست في أي منهما."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2982,7 +3234,8 @@ const m07: ContentModule = {
                   "explanation": "مثال مضاد: \u2066L1 = {aⁿbⁿ | n ≥ 1}\u2069، و L2 هي المتمّمة \u2066L̄1\u2069. الاتحاد هو كل الكلمات فوق \u2066{a, b}\u2069، وهي لغة منتظمة. لكن L1 غير منتظمة."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m07-l02-p09-b09",
@@ -2996,7 +3249,8 @@ const m07: ContentModule = {
                   "explanation": "سبب عام: اللغات المنتظمة منغلقة على المتمّمة. متمّمة \u2066L̄\u2069 هي L نفسها، إذن L منتظمة. هذا صحيح لكل لغة L."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m07-l02-p09-b10",
@@ -3010,7 +3264,8 @@ const m07: ContentModule = {
                   "explanation": "سبب عام: لو كانت L2 منتظمة، لكان التقاطع \u2066L1 ∩ L2\u2069 منتظمًا حسب الانغلاق. لكنه غير منتظم. إذن L2 غير منتظمة."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m07-l02-p09-b11",
@@ -3024,7 +3279,8 @@ const m07: ContentModule = {
                   "explanation": "مثال مضاد: L1 كل الكلمات فوق \u2066{a, b}\u2069، و \u2066L2 = {aⁿbⁿ | n ≥ 0}\u2069. الكلمة الفارغة في L2، لذلك كل كلمة w هي \u2066w · ε\u2069، أي إن \u2066L1 · L2\u2069 هي كل الكلمات. وهي لغة منتظمة. (L2 غير منتظمة بالبرهان نفسه الذي رأيناه في الوحدة 6.)"
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m07-l02-p09-b12",
@@ -3404,9 +3660,447 @@ const m07: ContentModule = {
       ]
     },
     {
+      "id": "899271-m07-l04",
+      "title": "نحلّ معًا",
+      "order": 3,
+      "pages": [
+        {
+          "id": "899271-m07-l04-p01",
+          "title": "نحلّ معًا: نبني أوتومات عكس",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 60,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+          },
+          "blocks": [
+            {
+              "id": "m07-l04-p01-b01",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نحلّ معًا: عكس «تنتهي بـ a»",
+              "prompt": [
+                {
+                  "text": "الأوتومات "
+                },
+                {
+                  "text": "q0 -a→ q1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "q0 -b→ q0",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "q1 -a→ q1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "q1 -b→ q0",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " يقبل الكلمات التي تنتهي بـ "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " (القبول "
+                },
+                {
+                  "text": "q1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "). ابنِ أوتومات العكس. أي لغة يقبل؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "حالة البداية الأصلية "
+                    },
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تصبح حالة القبول الوحيدة. "
+                    },
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لم تكن حالة قبول، فـ "
+                    },
+                    {
+                      "text": "q0new",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ليست حالة قبول."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "نعكس الأسهم: "
+                    },
+                    {
+                      "text": "q1 -a→ q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، "
+                    },
+                    {
+                      "text": "q0 -b→ q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، "
+                    },
+                    {
+                      "text": "q1 -a→ q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، "
+                    },
+                    {
+                      "text": "q0 -b→ q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "من "
+                    },
+                    {
+                      "text": "q0new",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نُخرج ما يخرج الآن من حالة القبول الأصلية "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": "
+                    },
+                    {
+                      "text": "q0new -a→ q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "q0new -a→ q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "كل كلمة مقبولة تبدأ إذن بـ "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": عكس «تنتهي بـ a» هو «تبدأ بـ a»."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "أوتومات غير حتمي يقبل الكلمات التي تبدأ بـ "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p01-b02",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "جرّب: أوتومات العكس",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "NFA",
+                  "states": [
+                    "q0new",
+                    "q0",
+                    "q1"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0new",
+                  "accept": [
+                    "q0"
+                  ],
+                  "transitions": [
+                    [
+                      "q0new",
+                      "a",
+                      "q0"
+                    ],
+                    [
+                      "q0new",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q1"
+                    ]
+                  ]
+                },
+                "words": [
+                  "ab",
+                  "ba",
+                  "a"
+                ]
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: NFA بحالات q0new، q0، q1."
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m07-l04-p02",
+          "title": "نحلّ معًا: الطرح بالتقاطع والمتمّمة",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 60,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+          },
+          "blocks": [
+            {
+              "id": "m07-l04-p02-b01",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نحلّ معًا: \u2066L1 − L2\u2069",
+              "prompt": [
+                {
+                  "text": "L1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " الكلمات التي تبدأ بـ "
+                },
+                {
+                  "text": "ab",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، و "
+                },
+                {
+                  "text": "L2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " الكلمات التي تحوي "
+                },
+                {
+                  "text": "aa",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". صف "
+                },
+                {
+                  "text": "L1 − L2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " وبيّن لماذا هي منتظمة."
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "L1 − L2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " = الكلمات التي تبدأ بـ "
+                    },
+                    {
+                      "text": "ab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "ولا",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " تحوي "
+                    },
+                    {
+                      "text": "aa",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "L1 − L2 = L1 ∩ L̄2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "L̄2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " منتظمة: نبدّل حالات القبول في أوتومات «تحوي aa» الكامل."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "التقاطع منتظم: نبني أوتومات الجداء لـ "
+                    },
+                    {
+                      "text": "L1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "L̄2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "L1 − L2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " منتظمة، ومثال عليها: "
+                },
+                {
+                  "text": "abab",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " (و "
+                },
+                {
+                  "text": "abaa",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " ليست فيها)."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "899271-m07-l03",
       "title": "تدريبات الوحدة",
-      "order": 3,
+      "order": 4,
       "pages": [
         {
           "id": "899271-m07-l03-p01",
@@ -3990,18 +4684,11 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "899271-m07-l04",
-      "title": "نحلّ معًا",
-      "order": 4,
-      "pages": [
+        },
         {
-          "id": "899271-m07-l04-p01",
-          "title": "نحلّ معًا: نبني أوتومات عكس",
-          "order": 1,
+          "id": "899271-m07-l03-p03",
+          "title": "خلاصة الوحدة 7",
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -4010,419 +4697,149 @@ const m07: ContentModule = {
           },
           "blocks": [
             {
-              "id": "m07-l04-p01-b01",
-              "type": "guided",
-              "guidedType": "reveal",
-              "version": 1,
-              "title": "نحلّ معًا: عكس «تنتهي بـ a»",
-              "prompt": [
+              "id": "m07-l03-p03-b01",
+              "type": "list",
+              "variant": "plain",
+              "items": [
                 {
-                  "text": "الأوتومات "
-                },
-                {
-                  "text": "q0 -a→ q1",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "q0 -b→ q0",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "q1 -a→ q1",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "q1 -b→ q0",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " يقبل الكلمات التي تنتهي بـ "
-                },
-                {
-                  "text": "a",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " (القبول "
-                },
-                {
-                  "text": "q1",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "). ابنِ أوتومات العكس. أي لغة يقبل؟"
-                }
-              ],
-              "steps": [
-                {
-                  "id": "s1",
+                  "id": "i1",
                   "text": [
                     {
-                      "text": "حالة البداية الأصلية "
-                    },
-                    {
-                      "text": "q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " تصبح حالة القبول الوحيدة. "
-                    },
-                    {
-                      "text": "q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " لم تكن حالة قبول، فـ "
-                    },
-                    {
-                      "text": "q0new",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " ليست حالة قبول."
+                      "text": "المنتظمة منغلقة على الاتحاد والتقاطع والمتمّمة والتسلسل والعكس والطرح."
                     }
                   ]
                 },
                 {
-                  "id": "s2",
+                  "id": "i2",
                   "text": [
                     {
-                      "text": "نعكس الأسهم: "
+                      "text": "للمتمّمة نبدّل حالات القبول في أوتومات "
                     },
                     {
-                      "text": "q1 -a→ q0",
-                      "dir": "ltr"
+                      "text": "حتمي كامل",
+                      "style": "strong"
                     },
                     {
-                      "text": "، "
-                    },
-                    {
-                      "text": "q0 -b→ q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "، "
-                    },
-                    {
-                      "text": "q1 -a→ q1",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "، "
-                    },
-                    {
-                      "text": "q0 -b→ q1",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "."
+                      "text": " فقط."
                     }
                   ]
                 },
                 {
-                  "id": "s3",
+                  "id": "i3",
                   "text": [
                     {
-                      "text": "من "
+                      "text": "برهان بالانغلاق: نكتب "
                     },
                     {
-                      "text": "q0new",
+                      "text": "L",
                       "dir": "ltr"
                     },
                     {
-                      "text": " نُخرج ما يخرج الآن من حالة القبول الأصلية "
-                    },
-                    {
-                      "text": "q1",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": ": "
-                    },
-                    {
-                      "text": "q0new -a→ q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " و "
-                    },
-                    {
-                      "text": "q0new -a→ q1",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "."
+                      "text": " بعمليات على لغات نعرف أنها منتظمة، ونذكر كل خاصية."
                     }
                   ]
                 },
                 {
-                  "id": "s4",
+                  "id": "i4",
                   "text": [
                     {
-                      "text": "كل كلمة مقبولة تبدأ إذن بـ "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": ": عكس «تنتهي بـ a» هو «تبدأ بـ a»."
+                      "text": "الانغلاق لا يعمل بالعكس: قد يكون اتحاد لغتين غير منتظمتين منتظمًا."
                     }
                   ]
-                }
-              ],
-              "result": [
-                {
-                  "text": "أوتومات غير حتمي يقبل الكلمات التي تبدأ بـ "
-                },
-                {
-                  "text": "a",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l04-p01-b02",
-              "type": "simulation",
-              "simulationType": "automaton-trace",
-              "version": 1,
-              "title": "جرّب: أوتومات العكس",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "automaton": {
-                  "kind": "NFA",
-                  "states": [
-                    "q0new",
-                    "q0",
-                    "q1"
-                  ],
-                  "alphabet": [
-                    "a",
-                    "b"
-                  ],
-                  "start": "q0new",
-                  "accept": [
-                    "q0"
-                  ],
-                  "transitions": [
-                    [
-                      "q0new",
-                      "a",
-                      "q0"
-                    ],
-                    [
-                      "q0new",
-                      "a",
-                      "q1"
-                    ],
-                    [
-                      "q1",
-                      "a",
-                      "q0"
-                    ],
-                    [
-                      "q0",
-                      "b",
-                      "q0"
-                    ],
-                    [
-                      "q1",
-                      "a",
-                      "q1"
-                    ],
-                    [
-                      "q0",
-                      "b",
-                      "q1"
-                    ]
-                  ]
-                },
-                "words": [
-                  "ab",
-                  "ba",
-                  "a"
+              "id": "m07-l03-p03-b02",
+              "type": "table",
+              "headers": [
+                "خطأ شائع",
+                "الصواب"
+              ],
+              "rows": [
+                [
+                  "نبدّل حالات القبول في أوتومات غير حتمي ونحصل على المتمّمة",
+                  "نحوّله إلى حتمي كامل أولًا"
+                ],
+                [
+                  "\u2066L1 · L2\u2069 هي نفسها \u2066L2 · L1\u2069",
+                  "الترتيب مهم: من اللغة الأولى ثم من الثانية"
+                ],
+                [
+                  "التقاطع منتظم، إذن اللغتان منتظمتان",
+                  "الاستنتاج بهذا الاتجاه خاطئ. نبحث عن مثال مضادّ"
                 ]
-              },
-              "fallback": {
-                "text": "رسم الآلة التفاعلي: NFA بحالات q0new، q0، q1."
-              },
+              ],
               "origin": "teacher-enrichment"
-            }
-          ]
-        },
-        {
-          "id": "899271-m07-l04-p02",
-          "title": "نحلّ معًا: الطرح بالتقاطع والمتمّمة",
-          "order": 2,
-          "source": {
-            "kind": "book",
-            "sourceId": "899271",
-            "pdfPageStart": 60,
-            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
-          },
-          "blocks": [
+            },
             {
-              "id": "m07-l04-p02-b01",
-              "type": "guided",
-              "guidedType": "reveal",
-              "version": 1,
-              "title": "نحلّ معًا: \u2066L1 − L2\u2069",
-              "prompt": [
-                {
-                  "text": "L1",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " الكلمات التي تبدأ بـ "
-                },
-                {
-                  "text": "ab",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، و "
-                },
-                {
-                  "text": "L2",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " الكلمات التي تحوي "
-                },
-                {
-                  "text": "aa",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". صف "
-                },
-                {
-                  "text": "L1 − L2",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " وبيّن لماذا هي منتظمة."
+              "id": "m07-l03-p03-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "L1 منتظمة و \u2066L1 ∪ L2\u2069 منتظمة. ماذا نعرف عن L2؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "منتظمة بالتأكيد"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "غير منتظمة بالتأكيد"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا نعرف: قد تكون منتظمة وقد لا تكون",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "إذا كانت L1 هي \u2066Σ*\u2069 فالاتحاد \u2066Σ*\u2069 مهما كانت L2. لذلك لا يمكن أن نستنتج شيئًا عنها."
                 }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m07-l03-p03-b04",
+              "type": "table",
+              "headers": [
+                "في كتاب «حلول امتحانات بجروت»",
+                "كيف تفيدك هذه الوحدة؟"
               ],
-              "steps": [
-                {
-                  "id": "s1",
-                  "text": [
-                    {
-                      "text": "L1 − L2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " = الكلمات التي تبدأ بـ "
-                    },
-                    {
-                      "text": "ab",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " "
-                    },
-                    {
-                      "text": "ولا",
-                      "style": "strong"
-                    },
-                    {
-                      "text": " تحوي "
-                    },
-                    {
-                      "text": "aa",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "."
-                    }
-                  ]
-                },
-                {
-                  "id": "s2",
-                  "text": [
-                    {
-                      "text": "L1 − L2 = L1 ∩ L̄2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "."
-                    }
-                  ]
-                },
-                {
-                  "id": "s3",
-                  "text": [
-                    {
-                      "text": "L̄2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " منتظمة: نبدّل حالات القبول في أوتومات «تحوي aa» الكامل."
-                    }
-                  ]
-                },
-                {
-                  "id": "s4",
-                  "text": [
-                    {
-                      "text": "التقاطع منتظم: نبني أوتومات الجداء لـ "
-                    },
-                    {
-                      "text": "L1",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " و "
-                    },
-                    {
-                      "text": "L̄2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "."
-                    }
-                  ]
-                }
+              "rows": [
+                [
+                  "بجروت موعد بديل صيف 2026 · السؤال 7 أ",
+                  "برهان بصفات الانغلاق"
+                ],
+                [
+                  "بجروت صيف 2024 · السؤال 10 أ \u2066(2)\u2069",
+                  "عكس لغة"
+                ],
+                [
+                  "بجروت صيف 2024 · السؤال 9 أ \u2066(2)\u2069",
+                  "قوّة «الربط»، وهو اسم التسلسل في الامتحان"
+                ]
               ],
-              "result": [
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l03-p03-b05",
+              "type": "callout",
+              "kind": "tip",
+              "title": "الخطوة التالية",
+              "spans": [
                 {
-                  "text": "L1 − L2",
-                  "dir": "ltr"
+                  "text": "إذا أجبت عن السؤال أعلاه وحدك وفهمت الأخطاء الشائعة، فانتقل إلى الوحدة 8: "
                 },
                 {
-                  "text": " منتظمة، ومثال عليها: "
+                  "text": "أوتومات المكدّس",
+                  "style": "strong"
                 },
                 {
-                  "text": "abab",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " (و "
-                },
-                {
-                  "text": "abaa",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " ليست فيها)."
+                  "text": ". وإلا فارجع إلى صفحة «نحلّ معًا» في هذه الوحدة، ثم إلى التدريبات."
                 }
               ],
               "origin": "teacher-enrichment"
