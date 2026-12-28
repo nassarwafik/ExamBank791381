@@ -45,6 +45,19 @@ describe("BGR31 the layer over time", () => {
     expect(calls.filter(c => c.method === "POST").map(c => [c.path, c.status])).toEqual([["/api/bagrut-reports/snapshot", 200], ["/api/bagrut-reports/snapshot", 200]]);
   });
 
+  it("opened before the week's snapshot is kept: the day is listed once it is, without asking again", async () => {
+    const real = globalThis.fetch; let release = () => {}; const gate = new Promise<void>(r => { release = r; });
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => { if (init?.method === "POST" && String(input).includes("/snapshot")) await gate; return real(input, init); }) as typeof fetch;
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    fireEvent.click(await screen.findByRole("tab", { name: "التقارير" }));
+    const section = await trendSection();
+    expect(await within(section).findByText("لا لقطات بعد.")).toBeTruthy();
+    release();
+    expect(within(await within(section).findByRole("region", { name: "الاتجاه" })).getAllByRole("row")).toHaveLength(2);
+    expect(within(section).queryByText("لا لقطات بعد.")).toBeNull();
+    expect(calls.filter(c => c.method === "POST")).toHaveLength(1);
+  });
+
   it("the homeroom teacher keeps none and reads her class's numbers only", async () => {
     await request(p, p.token[CARMEL], "/api/bagrut-reports/snapshot", { cohortId });
     const layerDays = (await request(p, p.token[CARMEL], "/api/bagrut-reports?" + new URLSearchParams({ cohortId, scope: "layer", view: "trend" }))).jsonBody.days as Array<{ totals: { students: number }; classes: Array<{ classId: string; students: number }> }>;

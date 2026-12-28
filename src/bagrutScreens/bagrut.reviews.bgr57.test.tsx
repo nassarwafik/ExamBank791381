@@ -73,6 +73,35 @@ describe("BGR57 — the student", () => {
     expect(posts("/api/student-bagrut-review")).toHaveLength(1);
   });
 
+  // Hotfix: the button is there before the student's requests are read. The form's first field takes the focus when it comes…
+  const heldRead = () => {
+    const real = globalThis.fetch; let release = () => {}; const gate = new Promise<void>(r => { release = r; });
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => { const r = await real(input, init); if (String(input).includes("student-bagrut-review")) await gate; return r; }) as typeof fetch;
+    return () => release();
+  };
+  const early = async () => {
+    const release = heldRead();
+    render(<Card />);
+    fireEvent.click((await screen.findAllByRole("button", { name: /^اطلب مراجعة العلامة: / }))[0]);
+    expect(screen.queryByRole("form", { name: "طلب مراجعة علامة" })).toBeNull();
+    expect(document.activeElement).toBe(document.querySelector("#eb-sbg-reviews summary"));
+    return release;
+  };
+  it("asked before the requests are read: the focus goes to the form's first field once it is there", async () => {
+    (await early())();
+    const paper = within(await screen.findByRole("form", { name: "طلب مراجعة علامة" })).getByLabelText("الاستمارة") as HTMLSelectElement;
+    await waitFor(() => expect(document.activeElement).toBe(paper));
+    expect(paper.value).toBe("ict.ext");
+  });
+  it("… and not when the student has moved elsewhere meanwhile", async () => {
+    const release = await early(), other = screen.getAllByRole("button", { name: /^اطلب مراجعة العلامة: / })[1];
+    other.focus();
+    release();
+    await screen.findByRole("form", { name: "طلب مراجعة علامة" });
+    await new Promise(r => setTimeout(r, 20));
+    expect(document.activeElement).toBe(other);
+  });
+
   it("the answer is read on the card without a name; a refusal is the server's own words, and keeps what was chosen", async () => {
     await ask({ questionnaire: "ict.ext", reason: "exam", expected: null });
     const id = stored("s101")!.reviews[0].reviewId;
