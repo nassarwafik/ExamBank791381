@@ -174,6 +174,39 @@ const m04: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m04-l02-p01-w01",
+              "type": "guided",
+              "guidedType": "write-reasoning",
+              "version": 1,
+              "title": "اكتب تعليلك أولًا",
+              "prompt": [
+                {
+                  "text": "قبل أن تختار «صحيح» أو «غير صحيح»: اكتب قرارك، ومعه السبب العامّ أو المثال المناقض."
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "اكتب أولًا، ثم انظر إلى الحل، ثم راجع إجابتك."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "kind": "claim"
+              },
+              "fallback": {
+                "text": "قبل أن تختار «صحيح» أو «غير صحيح»: اكتب قرارك، ومعه السبب العامّ أو المثال المناقض. اكتب إجابتك في دفترك أولًا، ثم انظر إلى الحل."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m04-l02-p01-b03",
               "type": "practice",
               "reveal": true,
@@ -200,6 +233,39 @@ const m04: ContentModule = {
             "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 1"
           },
           "blocks": [
+            {
+              "id": "m04-l02-p02-w01",
+              "type": "guided",
+              "guidedType": "write-reasoning",
+              "version": 1,
+              "title": "اكتب تعليلك أولًا",
+              "prompt": [
+                {
+                  "text": "قبل أن تختار «صحيح» أو «غير صحيح»: اكتب قرارك، ومعه السبب العامّ أو المثال المناقض."
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "اكتب أولًا، ثم انظر إلى الحل، ثم راجع إجابتك."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "kind": "claim"
+              },
+              "fallback": {
+                "text": "قبل أن تختار «صحيح» أو «غير صحيح»: اكتب قرارك، ومعه السبب العامّ أو المثال المناقض. اكتب إجابتك في دفترك أولًا، ثم انظر إلى الحل."
+              },
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m04-l02-p02-b01",
               "type": "practice",
@@ -408,6 +474,39 @@ const m04: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m04-l02-p03-w01",
+              "type": "guided",
+              "guidedType": "write-reasoning",
+              "version": 1,
+              "title": "اكتب تعليلك أولًا",
+              "prompt": [
+                {
+                  "text": "قبل أن تجيب: اكتب لكل كلمة هل تتبع للّغة، ولماذا."
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "اكتب أولًا، ثم انظر إلى الحل، ثم راجع إجابتك."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "kind": "words"
+              },
+              "fallback": {
+                "text": "قبل أن تجيب: اكتب لكل كلمة هل تتبع للّغة، ولماذا. اكتب إجابتك في دفترك أولًا، ثم انظر إلى الحل."
+              },
+              "origin": "teacher-enrichment"
             },
             {
               "id": "m04-l02-p03-b06",
@@ -823,6 +922,39 @@ const m04: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m04-l03-p01-w01",
+              "type": "guided",
+              "guidedType": "write-reasoning",
+              "version": 1,
+              "title": "اكتب تعليلك أولًا",
+              "prompt": [
+                {
+                  "text": "قبل أن تجيب: اكتب لكل كلمة هل تتبع للّغة، ولماذا."
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "اكتب أولًا، ثم انظر إلى الحل، ثم راجع إجابتك."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "kind": "words"
+              },
+              "fallback": {
+                "text": "قبل أن تجيب: اكتب لكل كلمة هل تتبع للّغة، ولماذا. اكتب إجابتك في دفترك أولًا، ثم انظر إلى الحل."
+              },
+              "origin": "teacher-enrichment"
             },
             {
               "id": "m04-l03-p01-b07",
@@ -1647,6 +1779,39 @@ const m04: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m04-l04-p03-w01",
+              "type": "guided",
+              "guidedType": "write-reasoning",
+              "version": 1,
+              "title": "اكتب تعليلك أولًا",
+              "prompt": [
+                {
+                  "text": "قبل أن تجيب: اكتب لكل كلمة هل تتبع للّغة، ولماذا."
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "اكتب أولًا، ثم انظر إلى الحل، ثم راجع إجابتك."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "kind": "words"
+              },
+              "fallback": {
+                "text": "قبل أن تجيب: اكتب لكل كلمة هل تتبع للّغة، ولماذا. اكتب إجابتك في دفترك أولًا، ثم انظر إلى الحل."
+              },
+              "origin": "teacher-enrichment"
             },
             {
               "id": "m04-l04-p03-b03",

@@ -513,6 +513,39 @@ const m07: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m07-l02-p03-w01",
+              "type": "guided",
+              "guidedType": "write-reasoning",
+              "version": 1,
+              "title": "اكتب تعليلك أولًا",
+              "prompt": [
+                {
+                  "text": "قبل أن تجيب: اكتب لكل كلمة هل تتبع للّغة، ولماذا."
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "اكتب أولًا، ثم انظر إلى الحل، ثم راجع إجابتك."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "kind": "words"
+              },
+              "fallback": {
+                "text": "قبل أن تجيب: اكتب لكل كلمة هل تتبع للّغة، ولماذا. اكتب إجابتك في دفترك أولًا، ثم انظر إلى الحل."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m07-l02-p03-b03",
               "type": "practice",
               "reveal": true,
@@ -656,6 +689,39 @@ const m07: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m07-l03-p01-w01",
+              "type": "guided",
+              "guidedType": "write-reasoning",
+              "version": 1,
+              "title": "اكتب تعليلك أولًا",
+              "prompt": [
+                {
+                  "text": "قبل أن تختار «صحيح» أو «غير صحيح»: اكتب قرارك، ومعه السبب العامّ أو المثال المناقض."
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "اكتب أولًا، ثم انظر إلى الحل، ثم راجع إجابتك."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "kind": "claim"
+              },
+              "fallback": {
+                "text": "قبل أن تختار «صحيح» أو «غير صحيح»: اكتب قرارك، ومعه السبب العامّ أو المثال المناقض. اكتب إجابتك في دفترك أولًا، ثم انظر إلى الحل."
+              },
+              "origin": "teacher-enrichment"
             },
             {
               "id": "m07-l03-p01-b04",

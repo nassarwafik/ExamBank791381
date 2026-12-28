@@ -3,7 +3,7 @@
 // A MOCK exam by GOOL בגרויות and GuyAI (not a Bagrut exam), in Hebrew: its words are TRANSLATED to Arabic for this book (owner decisions
 // 2026-12-14) and stay origin "book" (sourced to the PDF page); this track has no drawing. Every answer and worked solution was written
 // for this book (origin "teacher-enrichment"). Track «מודלים חישוביים» only: the questions 7–9, pages 10–11.
-import { STEM, FORMULA, TABLE, TF, INPUT, NOTE, TEACHER_TOO, Q, BUILD_MACHINE, WORD_IN, pda, tm } from "../dsl.mjs";
+import { STEM, FORMULA, TABLE, TF, INPUT, NOTE, TEACHER_TOO, Q, BUILD_MACHINE, WORD_IN, pda, tm, WRITE } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 const L1 = w => { const m = /^(b+)((?:cc)+)(a+)$/.exec(w); return !!m && m[3].length === m[1].length + m[2].length / 2 + 2; };
@@ -98,6 +98,7 @@ export default {
         Q("السؤال 7 ب — هل الكلمة تتبع للّغة L2؟", 10, [
           STEM("**ب.** نعرّف اللغة `L2` فوق الأبجديّة `{a, b, c}`: `L2 = L1 · L1`."),
           STEM("بالنسبة لكلّ واحدة من الكلمات التي أمامكم، حدّدوا هل الكلمة تتبع للّغة `L2`، وعلّلوا. ملاحظة: لا حاجة لبناء أوتومات للّغة `L2`."),
+          WRITE("words"),
           WORD_IN(L2, "bccaaaabccaaaa", true, `
             نقسم: bccaaaa ثم bccaaaa. كل جزء فيه n = 1 وk = 1، وa عددها 4 = 1 + 1 + 2. كلاهما في L1، إذن الكلمة في L2.`, "(1) الكلمة `bccaaaabccaaaa` تتبع للّغة L2."),
           WORD_IN(L2, "bccaaabccaaaaa", false, `
@@ -114,6 +115,7 @@ export default {
           STEM("في هذا السؤال بندان، «أ – ب»، لا علاقة بينهما. أجيبوا عن البندين."),
           STEM("**أ.** معطاة ثلاث لغات `L1`، `L2`، `L3` فوق الأبجديّة `{a, b}`. الرمز `R(L)` يشير إلى اللغة المقلوبة لـ L، والرمز `L*` يشير إلى انغلاق كلين لـ L (عمليّة النجمة)، والرمز `L1 − L2` يشير إلى الفرق بين اللغتين (كلمات L1 التي ليست في L2)."),
           STEM("أمامكم ثلاثة ادّعاءات. بالنسبة لكلّ ادّعاء، حدّدوا هل هو صحيح أم غير صحيح. إذا كان صحيحًا — اشرحوا لماذا، وإذا كان غير صحيح — فنِّدوه بمثال مناقض."),
+          WRITE("claim"),
           TF("(1) `L1* ∪ L2* = (L1 ∪ L2)*`", false, `
             غير صحيح. مثال مناقض: \`L1 = {a}\`، \`L2 = {b}\`.
             الكلمة ab في \`(L1 ∪ L2)*\`: a ثم b.

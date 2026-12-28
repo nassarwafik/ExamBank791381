@@ -4,7 +4,7 @@
 // בגרויות and GuyAI, in Hebrew. The exam's words are TRANSLATED to Arabic for this book (owner: «أي امتحان باللغة العبرية ترجمه للعربية»)
 // and stay origin "book" (sourced to the PDF page); the drawing keeps its two Hebrew words, translated beside it. Every answer and worked
 // solution was written for this book (origin "teacher-enrichment"). Track «מודלים חישוביים» only: the questions 7–9, pages 9–11.
-import { STEM, FIG, FORMULA, TABLE, TF, INPUT, NOTE, TEACHER_TOO, Q, BUILD_FA, BUILD_MACHINE, WORD_IN, dfa, pda } from "../dsl.mjs";
+import { STEM, FIG, FORMULA, TABLE, TF, INPUT, NOTE, TEACHER_TOO, Q, BUILD_FA, BUILD_MACHINE, WORD_IN, dfa, pda, WRITE } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 const odd = (w, letters) => [...w].filter(c => letters.includes(c)).length % 2 === 1;
@@ -74,11 +74,13 @@ export default {
         Q("السؤال 7 أ (1) — اتّحاد لغة نظاميّة ولغة غير نظاميّة", 9, [
           STEM("في هذا السؤال بندان، «أ – ب»، لا علاقة بينهما. أجيبوا عن البندين."),
           STEM("**أ.** أمامكم ادّعاءان (1)–(2) بالنسبة للّغات فوق الأبجديّة `{a, b}`. " + CLAIMS),
+          WRITE("claim"),
           TF("(1) إذا كانت `L1` لغة نظاميّة و`L2` لغة غير نظاميّة، فإنّ `L1 ∪ L2` هي بالضرورة لغة غير نظاميّة.", false, `
             الادّعاء غير صحيح. مثال مناقض: \`L1 = Σ*\` (كل الكلمات) نظاميّة، و\`L2 = {aⁿbⁿ | n ≥ 0}\` غير نظاميّة.
             كل كلمة من L2 موجودة أصلًا في Σ*، إذن \`L1 ∪ L2 = Σ*\`، وهي نظاميّة.`),
         ]),
         Q("السؤال 7 أ (2) — `L* · L*`", 9, [
+          WRITE("claim"),
           TF("(2) لكلّ لغة L يتحقّق: `L* · L* = L*`.", true, `
             الادّعاء صحيح. نبيّن أنّ كل لغة محتواة في الأخرى:
             \`L*\` محتواة في \`L*·L*\`: كل كلمة w من \`L*\` نكتبها w ثم ε، وε موجودة في \`L*\` دائمًا.
@@ -91,6 +93,7 @@ export default {
           STEM("`#b(w)` يُشير إلى عدد مرّات ظهور `b` في الكلمة `w`، و`#c(w)` إلى عدد مرّات ظهور `c`."),
           STEM("مثال لكلمة في اللغة `L` هي `abcab`، لأنّ مجموع مرّات ظهور الحرف `b` (2) والحرف `c` (1) هو عدد فرديّ (3)، والتسلسلان `ba` و`cc` لا يظهران في الكلمة."),
           STEM("**(1)** أمامكم خمس كلمات. بالنسبة لكلّ واحدة منها، اذكروا إذا كانت الكلمة تتبع للّغة `L` أم لا. علّلوا إجابتكم."),
+          WRITE("words"),
           WORD_IN(L7, "aabcb", true, `
             b مرّتان وc مرّة: 2 + 1 = 3، فرديّ.
             التسلسلات: aa، ab، bc، cb — لا ba ولا cc. إذن الكلمة في L.`),
@@ -135,6 +138,7 @@ export default {
           STEM("مثال لكلمة في L حين n **زوجيّ**: `aaaa bbbb cc` — هنا n = 4، m = 4، k = 2: `n%2 = 0`، ولذلك يتحقّق m = n = 4 وk زوجيّ وn أكبر من 0."),
           STEM("مثال لكلمة في L حين n **فرديّ**: `aaa bb ccc` — هنا n = 3، m = 2، k = 3: `n%2 = 1`، ولذلك يتحقّق k = n = 3 وm زوجيّ."),
           STEM("**أ.** أمامكم خمس كلمات. بالنسبة لكلّ واحدة منها، اذكروا إذا كانت الكلمة تتبع للّغة `L` أم لا. علّلوا إجابتكم."),
+          WRITE("words"),
           WORD_IN(L8, "aabbc", false, `
             n = 2 زوجيّ، إذن يجب m = 2 (صحيح) وk زوجيّ. لكن k = 1 فرديّ. إذن الكلمة ليست في L.`),
           WORD_IN(L8, "abbbbc", true, `
@@ -216,6 +220,7 @@ export default {
         Q("السؤال 9 ب — هل الكلمة تتبع للّغة L2؟", 11, [
           STEM("**ب.** نعرّف اللغة `L2` فوق الأبجديّة `{a, b, c}`: `L2 = R(L1) · L1`. اللغة `R(L1)` هي كلمات L1 مقلوبة."),
           STEM("بالنسبة لكلّ واحدة من الكلمات التي أمامكم، اذكروا إذا كانت الكلمة تتبع للّغة `L2`، وعلّلوا. ملاحظة: لا حاجة لبناء أوتومات للّغة `L2`."),
+          WRITE("words"),
           WORD_IN(L9B, "ccabaabacc", true, `
             كلمات \`R(L1)\` هي \`c²ⁿ aᵏ bᵏ aⁿ\`. نقسم: ccaba ثم abacc.
             ccaba = cc a b a: n = 1 وk = 1، في \`R(L1)\`. وabacc في L1، حيث n = 1 وk = 1. إذن الكلمة في L2.`, "(1) الكلمة `ccabaabacc` تتبع للّغة L2."),

@@ -1010,6 +1010,39 @@
         }
       }
     },
+    "899271-m06-l02-p04": {
+      "moduleId": "899271-m06",
+      "activities": {
+        "m06-l02-p04-b09": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        }
+      }
+    },
+    "899271-m06-l02-p05": {
+      "moduleId": "899271-m06",
+      "activities": {
+        "m06-l02-p05-b02": {
+          "kind": "wordBank",
+          "answers": {
+            "w1": "{aⁿ | n ≥ 1}",
+            "w2": "الحالة نفسها",
+            "w3": "b²ⁱ",
+            "w4": "في اللغة",
+            "w5": "ليست في اللغة",
+            "w6": "تناقض"
+          }
+        },
+        "m06-l02-p05-b03": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        }
+      }
+    },
     "899271-m06-l03-p01": {
       "moduleId": "899271-m06",
       "activities": {
@@ -1255,6 +1288,52 @@
               ]
             ]
           }
+        }
+      }
+    },
+    "899271-m07-l02-p07": {
+      "moduleId": "899271-m07",
+      "activities": {
+        "m07-l02-p07-b09": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r1",
+            "l2": "r2",
+            "l3": "r3",
+            "l4": "r4"
+          }
+        }
+      }
+    },
+    "899271-m07-l02-p08": {
+      "moduleId": "899271-m07",
+      "activities": {
+        "m07-l02-p08-b03": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        }
+      }
+    },
+    "899271-m07-l02-p09": {
+      "moduleId": "899271-m07",
+      "activities": {
+        "m07-l02-p09-b08": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m07-l02-p09-b09": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m07-l02-p09-b10": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m07-l02-p09-b11": {
+          "kind": "trueFalse",
+          "answer": false
         }
       }
     },

@@ -3,7 +3,7 @@
 // The exam's words and drawings are transcribed from the owner's PDF «899271-2024.pdf» (origin "book"); every answer and worked solution
 // was written for this book (origin "teacher-enrichment"). Owner decision (2026-12-14): the book holds the computational-models track only
 // (here the questions 9–11, pages 13–15); chapter 1 and the two other tracks of chapter 2 are left out.
-import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, TEACHER, Q, BUILD_FA, BUILD_MACHINE, TRACE, WORD_IN, dfa, pda, tm } from "../dsl.mjs";
+import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, TEACHER, Q, BUILD_FA, BUILD_MACHINE, TRACE, WORD_IN, dfa, pda, tm, WRITE } from "../dsl.mjs";
 
 // ── the machines of this exam ─────────────────────────────────────────────────────────────────────────────────────────
 /** 9 ب (2): a partial DFA — the states remember the parity of #a + #c and the last letter (after a no b, after b no c). */
@@ -71,6 +71,7 @@ export default {
         Q("السؤال 9 أ (1) — تقاطع لغتين غير نظاميّتين", 13, [
           STEM("في هذا السؤال بندان، «أ – ب»، لا علاقة بينهما. أجيبوا عن البندين."),
           STEM("**أ.** أمامكم ادّعاءان (1)–(2) بالنسبة للّغتين `L₁`، `L₂` اللتين فوق الأبجديّة `{a, b}`. " + CLAIMS),
+          WRITE("claim"),
           TF("(1) إذا كانت `L₁`، `L₂` هما لغتان ليستا نظاميّتين، فإنّ `L₁ ∩ L₂` هي بالضرورة لغة ليست نظاميّة.", false, `
             الادّعاء غير صحيح. يكفي مثال واحد يناقضه:
             \`L₁ = {aⁿbⁿ | n ≥ 0}\` ليست نظاميّة (الآلة تحتاج أن «تعدّ» الـ a بلا حدّ).
@@ -79,6 +80,7 @@ export default {
             إذن \`L₁ ∩ L₂ = {ε}\`، وهي لغة منتهية، وكل لغة منتهية نظاميّة.`),
         ]),
         Q("السؤال 9 أ (2) — قوّة الربط", 13, [
+          WRITE("claim"),
           TF("(2) `(L₁ · L₂)ⁿ` دائمًا مساوية لـ `L₁ⁿ · L₂ⁿ`.", false, `
             الادّعاء غير صحيح. مثال يناقضه: \`L₁ = {a}\`، \`L₂ = {b}\`، و n = 2.
             \`L₁ · L₂ = {ab}\`، إذن \`(L₁ · L₂)² = {abab}\`.
@@ -91,6 +93,7 @@ export default {
           STEM("`#a(w)` يُشير إلى عدد مرّات ظهور `a` في الكلمة `w`. `#c(w)` يُشير إلى عدد مرّات ظهور `c` في الكلمة `w`."),
           STEM("مثال لكلمة في اللغة `L` هي `cba`، لأنّ مجموع مرّات ظهور الحرف `a` (1) والحرف `c` (1) هو عدد زوجيّ (2)، والتسلسلان `ab` و`bc` لا يظهران في الكلمة."),
           STEM("**(1)** أمامكم خمس كلمات. بالنسبة لكلّ واحدة منها، اذكروا إذا كانت الكلمة تتبع للّغة `L` أم لا. علّلوا إجابتكم."),
+          WRITE("words"),
           WORD_IN(inNoAbBc, "cbbba", true, `
             نعدّ: a تظهر مرّة واحدة، وc تظهر مرّة واحدة: 1 + 1 = 2، عدد زوجيّ.
             نبحث عن ab: بعد a لا يوجد شيء (a هي الحرف الأخير). نبحث عن bc: بعد كل b تأتي b أو a، لا c.
@@ -220,6 +223,7 @@ export default {
           STEM("تتلقّى الآلة في بداية الشريط عددَيْن أوناريَّيْن بينهما الرمز `#`."),
           STEM("**أ.** تتبّعوا الآلة بالنسبة للشريط التالي:"),
           FORMULA("├ 1 # 1 1 1 ∆ ∆ …"),
+          WRITE("trace"),
           MC("اكتبوا ماذا سيَنتُج على الشريط في نهاية العمليّة.", [
             "`├ ∆ $ 1 1 $ ∆ ∆`",
             "`├ $ 1 1 $ ∆ ∆ ∆`",
@@ -264,6 +268,7 @@ export default {
         ]),
         Q("السؤال 11 د — ثلاث حالات خاصّة", 15, [
           STEM("**د.** أمامكم ثلاث حالات، 1–3. بالنسبة لكلّ حالة، اذكروا إذا كانت الآلة تعمل صحيحًا أم لا تعمل صحيحًا. إذا كانت الآلة تعمل صحيحًا، اعرِضوا من خلال مثال شريط المدخَلات وشريط المخرَجات. إذا كانت الآلة لا تعمل صحيحًا، فسِّروا لماذا."),
+          WRITE("cases"),
           TF("1. العدد الأوّل (من اليسار) يساوي صفرًا، والعدد الثاني أكبر من صفر: الآلة تعمل صحيحًا.", true, `
             مثال: المدخَل \`├ # 1 1\`، أي 0 و2.
             q0 يقرأ # مباشرة: يكتب $ ويتحرّك يمينًا (q8)، يمرّ على 1 1، وعند ∆ يكتب $ ويصل إلى q7.

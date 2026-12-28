@@ -89,11 +89,13 @@ export function buildCourse({ COURSE, UNITS }) {
           // TN1 — a page block that also carries a note (`TEACHER_TOO`) keeps its slot; a note of its own (`TEACHER`) leaves its number empty
           // BGB-D1 — a network drawing added to a published page takes an id of its own (`-dNN`) and no block number: the blocks after
           // it keep their ids, so what a learner already saved under them (a lab's draft on the device, an answer) still finds them
-          const drawings = [];
+          // EDU-10 — «اكتب تعليلك أولًا» likewise (`_own: "w"` → `-wNN`)
+          const drawings = [], writings = [];
           const blocks = merged.map(b => (b && b._teacher !== undefined && b.type === undefined ? null : b)).map((b, bi) => {
             if (b === null) return null;
             if (b._net === true) { drawings.push(b); const { _net, ...d } = b; return clean({ id: pid + "-d" + pad(drawings.length), ...d }); }
-            const id = pid + "-b" + pad(bi + 1 - drawings.length);
+            if (b._own === "w") { writings.push(b); return clean({ id: pid + "-w" + pad(writings.length), ...b }); }
+            const id = pid + "-b" + pad(bi + 1 - drawings.length - writings.length);
             if (b._fig) {
               if (!/^[a-f0-9]{16}$/.test(b._fig)) throw new Error("a drawing names its image by sha256-16: " + b._fig);
               if (!existsSync(join(imageDir(COURSE.id), b._fig + ".png"))) throw new Error("missing image " + b._fig + ".png for " + COURSE.id);

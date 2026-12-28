@@ -478,6 +478,15 @@ export const productionActivityRegistry: LearningActivityRegistry = createActivi
     capabilities: { interactive: true },
   },
   {
+    // EDU-10 — «اكتب تعليلك أولًا»: the learner writes a justification or a proof before the solution, then reviews it by a list. The text is
+    // never judged, stored or sent.
+    kind: "guided",
+    key: "write-reasoning",
+    versions: [1],
+    load: () => import("./WriteReasoningActivity"),
+    capabilities: { reset: true, interactive: true },
+  },
+  {
     // HW-A1 (docs/enterprise-791283-course.md) — a computer PART as a 3D model (the platform's own Interactive3DSceneSpecV1 and SVG
     // renderer): the learner turns and zooms it and chooses a piece to read its name and job. Data only; the choice is never an
     // answer, never stored or sent. Its own lazy chunk; no timers, no network.

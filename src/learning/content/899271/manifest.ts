@@ -1202,6 +1202,72 @@ const manifest: LearningCourseManifest = {
                 "pdfPageEnd": 53,
                 "sourceNote": "اللقاء 3 · الشرائح 47–53"
               }
+            },
+            {
+              "id": "899271-m06-l02-p04",
+              "title": "نكتب البرهان: أربع خطوات",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
+              }
+            },
+            {
+              "id": "899271-m06-l02-p05",
+              "title": "أكمل البرهان: \u2066aⁿb²ⁿ\u2069",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
+              }
+            },
+            {
+              "id": "899271-m06-l02-p06",
+              "title": "برهان بتلميحات: عدد a يساوي عدد b",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
+              }
+            },
+            {
+              "id": "899271-m06-l02-p07",
+              "title": "برهان مستقل: \u2066aⁿbᵐ\u2069، \u2066n > m\u2069",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
+              }
+            },
+            {
+              "id": "899271-m06-l02-p08",
+              "title": "برهان مستقل: \u2066w c wᴿ\u2069",
+              "order": 8,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
+              }
+            },
+            {
+              "id": "899271-m06-l02-p09",
+              "title": "للتحدي: \u2066aᵏ\u2069 حيث \u2066k = n²\u2069",
+              "order": 9,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
+              }
             }
           ]
         },
@@ -1391,6 +1457,56 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 18,
                 "pdfPageEnd": 34,
                 "sourceNote": "اللقاء 4 · الشرائح 18–34"
+              }
+            },
+            {
+              "id": "899271-m07-l02-p07",
+              "title": "كيف نبرهن بالانغلاق؟",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 60,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+              },
+              "keywords": [
+                "برهان بالانغلاق"
+              ]
+            },
+            {
+              "id": "899271-m07-l02-p08",
+              "title": "نقسم اللغة إلى حالات",
+              "order": 8,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 60,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+              }
+            },
+            {
+              "id": "899271-m07-l02-p09",
+              "title": "الانغلاق لا يُعكس",
+              "order": 9,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 60,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+              },
+              "keywords": [
+                "مثال مضاد"
+              ]
+            },
+            {
+              "id": "899271-m07-l02-p10",
+              "title": "برهان مستقل: ثلاثة شروط",
+              "order": 10,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 60,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
               }
             }
           ]

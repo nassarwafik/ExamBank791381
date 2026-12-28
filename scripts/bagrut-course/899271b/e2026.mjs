@@ -3,7 +3,7 @@
 // The exam's words and drawings are transcribed from the owner's PDF «899271-2026.pdf» (origin "book"); every answer and worked solution
 // was written for this book (origin "teacher-enrichment"). Owner decision (2026-12-14): the computational-models track only — here the
 // questions 7–9, pages 12–14. Each «أكمِلوا الآلة» is built in the book's «صمّم الآلة»; its reference is the exam's own drawing completed.
-import { STEM, FIG, FORMULA, TABLE, MC, TF, INPUT, NOTE, TEACHER, Q, BUILD_FA, BUILD_MACHINE, dfa, pda, tm } from "../dsl.mjs";
+import { STEM, FIG, FORMULA, TABLE, MC, TF, INPUT, NOTE, TEACHER, Q, BUILD_FA, BUILD_MACHINE, dfa, pda, tm, WRITE } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 /** 7 ب: L = {aᶻ w₁ … wₖ dᵏ⁺¹ | z odd, wᵢ ∈ {bⁿcᵐ | n, m > 0}, k > 0} — the exam's partial push-down automaton, completed. */
@@ -78,18 +78,19 @@ export default {
             L2 = { b²ᵏ⁺¹ | k ≥ 0 }
             L3 = { aⁿ bᵐ | n, m ≥ 0 ,  m%2 ≠ n%2 }`),
           STEM("برهنوا بالاستعانة بصفات انغلاق اللغات النظاميّة أنّ اللغة `L3` نظاميّة."),
+          WRITE("closure"),
           MC("أيّ برهان من التالية صحيح؟", [
             "`L3 = L1 · L2`، وربط لغتين نظاميّتين نظاميّ.",
             "`L3 = L1 ∪ L2`، واتّحاد لغتين نظاميّتين نظاميّ.",
             "`L3 = (L1 · L2) ∪ (({a} · L1) · ({ε} ∪ {b} · L2))`، والنظاميّة مغلقة تحت الربط والاتّحاد.",
-            "`L3` غير نظاميّة، لأنّ الآلة يجب أن تقارن n وm.",
+            "`L3 = (L1 · L2) ∪ (({a} · L1) · ({b} · L2))`، والنظاميّة مغلقة تحت الربط والاتّحاد.",
           ], 2, `
             في L3 عدد a وعدد b لهما زوجيّتان مختلفتان. هذا يعني حالتين:
             الحالة 1: n زوجيّ وm فرديّ — هذه الكلمات هي \`L1 · L2\`: a زوجيّ ثم b فرديّ.
             الحالة 2: n فرديّ وm زوجيّ. a فرديّ = a واحدة ثم a زوجيّ، أي \`{a} · L1\`. b زوجيّ = لا شيء، أو b واحدة ثم b فرديّ، أي \`{ε} ∪ {b} · L2\`.
             إذن \`L3 = (L1 · L2) ∪ (({a} · L1) · ({ε} ∪ {b} · L2))\`.
             \`{a}\` و\`{b}\` و\`{ε}\` لغات منتهية، إذن نظاميّة. L1 وL2 نظاميّتان (معطى). الربط والاتّحاد يحافظان على النظاميّة، إذن L3 نظاميّة.
-            الإمكانية الأولى تعطي الحالة 1 فقط، والثانية ليست L3 أصلًا (aa ليست في L3). والرابعة خاطئة: لا نقارن n وm، بل زوجيّتيهما فقط.`),
+            الإمكانية الأولى تعطي الحالة 1 فقط، والثانية ليست L3 أصلًا (aa ليست في L3). والرابعة ينقصها ε: الكلمة a في L3 (فيها a واحدة وليس فيها b)، وليست في هذا الطرف.`),
         ]),
         Q("السؤال 7 ب (1) — أقصر كلمة في L", 12, [
           STEM("**ب.** معطاة اللّغتان التاليتان:"),
@@ -140,6 +141,7 @@ export default {
             L2 = { aⁿ b²ⁿ aⁿ | n ≥ 0 }
             L3 = { (ab)ⁿ (ba)ᵐ | n ≥ m , m ≥ 0 }`),
           STEM("**أ. (1)** اكتبوا بالنسبة لكلّ لغة، هل هي نظاميّة أم لا، وعلّلوا باختصار."),
+          WRITE("regular"),
           TF("اللغة `L1` نظاميّة.", true, `
             صحيح. n = m%2 معناه: إذا كان m زوجيًّا فـ n = 0، وإذا كان m فرديًّا فـ n = 1.
             m زوجيّ: \`w = bᵐ\`، و\`w·R(w) = b²ᵐ\` — عدد b يقبل القسمة على 4.
@@ -222,6 +224,7 @@ export default {
             الكلمة: aac.`),
         ]),
         Q("السؤال 9 ب (2) — هل L نظاميّة؟", 14, [
+          WRITE("regular"),
           TF("**(2)** اللغة `L` نظاميّة.", false, `
             غير صحيح. لكي نفحص أنّ عدد b هو m − 1 حين عدد a هو 2m، يجب أن نتذكّر عدد a، وهو غير محدود.
             مثلًا: aac وaaaabc في L، لكن aaaac ليست في L. الآلة يجب أن تفرّق بين كل عدد a وعدد آخر، وهذا غير ممكن بعدد محدود من الحالات.

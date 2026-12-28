@@ -219,11 +219,26 @@ export const SOLUTION = (code, expect, opts = {}) => {
 // checks the reference against them, the examples against them, and that the reference passes the real judge under the task's rules.
 // A machine printed in the exam may also be offered to run step by step (`TRACE`, the book's simulator «تتبّع الآلة خطوة بخطوة»).
 export { dfa, nfa, pda, tm } from "../automata-course/dsl.mjs";
-import { DESIGN, DESIGN_MACHINE, SIM, LAB_START } from "../automata-course/dsl.mjs";
+import { DESIGN, DESIGN_MACHINE, SIM, LAB_START, WRITE as WRITE_BLOCK } from "../automata-course/dsl.mjs";
 
 /** «ابنِها في مختبر الآلات»: an empty machine of the kind and alphabet in the book's lab — for a machine too big for «صمّم الآلة» (more
  *  than 12 states); nothing is checked, the solution machine follows on its own page (TRACE). */
 export const BUILD_IN_LAB = ({ machine, alphabet, description, title }) => LAB_START({ machine, alphabet, title: title ?? "ابنِها في مختبر الآلات", description: plain(description) });
+
+/**
+ * EDU-10 — «اكتب تعليلك أولًا» before the answers of a question that asks to justify, prove, refute or trace. It is added to published
+ * pages, so it takes an id of its own (`-wNN`) and no block number: no activity id — and no learner's recorded answer — moves.
+ */
+const WRITE_PROMPTS = {
+  claim: "قبل أن تختار «صحيح» أو «غير صحيح»: اكتب قرارك، ومعه السبب العامّ أو المثال المناقض.",
+  words: "قبل أن تجيب: اكتب لكل كلمة هل تتبع للّغة، ولماذا.",
+  regular: "قبل أن تجيب: اكتب لكل لغة هل هي نظاميّة، ولماذا.",
+  closure: "اكتب برهانك كاملًا **قبل أن تقرأ الخيارات تحت هذا الصندوق**. بعد ذلك اختر البرهان الصحيح، وقارن.",
+  trace: "تتبّع الآلة في دفترك خطوة خطوة **قبل أن تقرأ الخيارات تحت هذا الصندوق**. ثم اكتب هنا الشريط الأخير وسبب التوقّف.",
+  cases: "قبل أن تجيب: اكتب لكل حالة مثالًا، وماذا تفعل الآلة عليه.",
+  example: "اكتب كلمة من عندك لكل بند **قبل أن تقرأ الخيارات تحت هذا الصندوق**، وافحص عليها كل الشروط.",
+};
+export const WRITE = kind => ({ _own: "w", ...WRITE_BLOCK(kind, WRITE_PROMPTS[kind]), config: { kind } });
 
 /** «الكلمة w تتبع للّغة L» (صحيح / غير صحيح): `lang` (authoring only) lets the course test prove the answer on the word itself. */
 export const WORD_IN = (lang, w, answer, why, statement) =>

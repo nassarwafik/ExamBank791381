@@ -3,7 +3,7 @@
 // A MOCK exam by GOOL בגרויות and GuyAI (not a Bagrut exam), in Hebrew: its words are TRANSLATED to Arabic for this book (owner decisions
 // 2026-12-14) and stay origin "book" (sourced to the PDF page); this track has no drawing. Every answer and worked solution was written
 // for this book (origin "teacher-enrichment"). Track «מודלים חישוביים» only: the questions 7–9, pages 9–11.
-import { STEM, FORMULA, TABLE, MC, TF, NOTE, TEACHER, Q, BUILD_FA, BUILD_MACHINE, TRACE, WORD_IN, dfa, pda, tm } from "../dsl.mjs";
+import { STEM, FORMULA, TABLE, MC, TF, NOTE, TEACHER, Q, BUILD_FA, BUILD_MACHINE, TRACE, WORD_IN, dfa, pda, tm, WRITE } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 const L7B = w => !w.includes("aa") && [...w].filter(c => c === "c").length % 3 === 0;
@@ -74,6 +74,7 @@ export default {
           STEM("في هذا السؤال بندان، «أ – ب»، لا علاقة بينهما. أجيبوا عن البندين."),
           STEM("**أ.** أمامكم ادّعاءان، (1)–(2)، عن لغات فوق الأبجديّة `{a, b}`. بالنسبة لكل ادّعاء، حدّدوا هل هو صحيح أم غير صحيح. إذا كان الادّعاء صحيحًا — علّلوا لماذا، وإذا كان غير صحيح — أعطوا مثالًا مضادًّا. لا علاقة بين الادّعاءين."),
           STEM("الرمز `Lᴿ` يدلّ على اللغة التي كلماتها هي مقلوب كلمات اللغة `L`."),
+          WRITE("claim"),
           TF("(1) إذا كانت `L2` لغة نظاميّة، و`L1 ⊆ L2`، فإنّ `L1` بالضرورة لغة نظاميّة.", false, `
             غير صحيح. مثال مضادّ: \`L2 = Σ*\` (كل الكلمات) لغة نظاميّة، و\`L1 = {aⁿbⁿ | n ≥ 0}\` محتواة فيها، لكنّ L1 ليست نظاميّة.
             لغة محتواة في لغة نظاميّة قد تكون أيّ لغة.`),
@@ -88,6 +89,7 @@ export default {
           STEM("`#c(w)` يدلّ على عدد مرّات ظهور الحرف c في الكلمة w."),
           STEM("مثال لكلمة في `L`: `abcbcac`، لأنّ عدد مرّات ظهور الحرف c هو 3، والتسلسل aa لا يظهر في الكلمة."),
           STEM("**(1)** أمامكم خمس كلمات. بالنسبة لكل واحدة منها، حدّدوا هل تتبع للّغة `L` أم لا. علّلوا إجابتكم."),
+          WRITE("words"),
           WORD_IN(L7B, "ccc", true, "تتبع. عدد c هو 3، يقبل القسمة على 3، ولا يوجد aa.\n" + WORD_7B),
           WORD_IN(L7B, "baac", false, "لا تتبع. فيها التسلسل aa، وأيضًا عدد c هو 1 فقط.\n" + WORD_7B),
           WORD_IN(L7B, "", true, "تتبع. الكلمة الفارغة فيها 0 حروف c، والصفر يقبل القسمة على 3، ولا يوجد فيها aa.\n" + WORD_7B),

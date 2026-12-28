@@ -163,6 +163,23 @@ export const SOLUTION = ({ title, steps, answer, note }) => {
   });
 };
 
+/**
+ * EDU-10 (docs/enterprise-edu10-written-reasoning.md) — «اكتب تعليلك أولًا»: the learner writes the reasoning before the solution on the page.
+ * `kind` names the shape of the answer and its review list (src/learning/activities/reasoning.ts); `prompt` says what to write and never
+ * tells the answer.
+ */
+export const WRITE_KINDS = ["claim", "words", "regular", "nonregular", "closure", "trace", "cases", "example"];
+export const WRITE = (kind, prompt, title = "اكتب تعليلك أولًا") => {
+  if (!WRITE_KINDS.includes(kind)) throw new Error("WRITE: unknown kind " + kind);
+  if (typeof prompt !== "string" || !prompt.trim()) throw new Error("WRITE: says what to write");
+  return enr({
+    type: "guided", guidedType: "write-reasoning", version: 1, title, prompt: spans(prompt),
+    steps: [{ id: "s1", text: spans("اكتب أولًا، ثم انظر إلى الحل، ثم راجع إجابتك.") }],
+    capabilities: { reset: true, interactive: true }, config: { kind, terms: "course" },
+    fallback: { text: plain(prompt) + " اكتب إجابتك في دفترك أولًا، ثم انظر إلى الحل." },
+  });
+};
+
 // ── self-check exercises (enrichment; the server holds the keys once served) ─────────────────────────────────────────
 const fb = (explanation, hints) => ({ explanation: plain(explanation), ...(hints?.length ? { hints: hints.map(plain) } : {}) });
 const practice = (question, extra = {}) => enr({ type: "practice", reveal: true, question, ...(extra.prove ? { _prove: extra.prove } : {}) });
