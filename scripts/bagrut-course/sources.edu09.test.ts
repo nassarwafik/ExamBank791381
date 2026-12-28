@@ -119,7 +119,7 @@ describe("the Bagrut questions of 899271 come from the course's slides", () => {
     expect(text(bagrut[4].blocks.at(-1)!)).toContain("ليس سلّم تصحيح رسميًّا");
   });
   it("no published block id moved: without the six notes the ids and kinds are the baseline's", () => {
-    const ids = book.flatMap(pages).flatMap(p => p.blocks).filter(b => b.title !== "من أين هذا السؤال؟").map(b => b.id + " " + b.type);
+    const ids = book.flatMap(pages).flatMap(p => p.blocks).filter(b => b.title !== "من أين هذا السؤال؟" && !/^m03-l02-p0[34]-/.test(b.id) /* the aa lesson (EDU-05) came through main later */).map(b => b.id + " " + b.type);
     expect(createHash("sha256").update(ids.join("\n")).digest("hex")).toBe("473424c8067035327c857d35bf61f16f6c1ccd8a28c5f9c491cf953897762943");
   });
 });
