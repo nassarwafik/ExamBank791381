@@ -1,0 +1,66 @@
+{
+ "response": {
+  "status": 200,
+  "jsonBody": {
+   "ok": true,
+   "previewOnly": false,
+   "savedToBank": true,
+   "source": {
+    "sourceId": "T30",
+    "examCode": "791381",
+    "year": 2025,
+    "variant": "v1",
+    "title": "T30",
+    "sha256": "1fa0e3afa1cf3b9a227dc1e615d8f66037cb6e7468a78243e80a5fb7510f7be4"
+   },
+   "questions": {
+    "total": 1,
+    "bySection": {
+     "LEGACY": 1
+    },
+    "byType": {
+     "other": 1
+    },
+    "answered": 0,
+    "manualAnswers": 1,
+    "withImages": 0,
+    "manualAnswerQuestionIds": [
+     "T30-qCard"
+    ]
+   },
+   "answerEnrichment": {
+    "mapFound": false,
+    "applied": 0,
+    "suggested": 0,
+    "missing": 0
+   },
+   "assets": {
+    "uniqueEmbeddedImages": 0,
+    "uploaded": 0
+   },
+   "bank": {
+    "sourceBlob": "sources/T30.json",
+    "indexBlob": "index/questions-index.json",
+    "rawBlob": "html/T30.html"
+   },
+   "message": "HTML exam imported into the bank."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "log": [
+  "create raw",
+  "create bank",
+  "create assets",
+  "upload raw/html/T30.html text/html; charset=utf-8",
+  "upload bank/sources/T30.json application/json; charset=utf-8",
+  "read bank/index/questions-index.json",
+  "write bank/index/questions-index.json application/json; charset=utf-8"
+ ],
+ "stored": {
+  "bank/index/questions-index.json": "037b733d5ddfb9efd4e571d3faa055a24d9a4e78ae070b9bb35e7a50b3a8836f",
+  "bank/sources/T30.json": "279c45ffb134c09c08deeb30f367fa31ca4e7a1bedafad0bdf9e2097e67d85f4",
+  "raw/html/T30.html": "5ebd740edf3d9cd247613ec6f20cb417bcf99a64e94d5c8f2691a4bb6987d71d"
+ }
+}

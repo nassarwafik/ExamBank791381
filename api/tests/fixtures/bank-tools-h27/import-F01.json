@@ -1,0 +1,83 @@
+{
+ "response": {
+  "status": 200,
+  "jsonBody": {
+   "ok": true,
+   "previewOnly": false,
+   "savedToBank": true,
+   "source": {
+    "sourceId": "F01",
+    "examCode": "791381",
+    "year": 2025,
+    "variant": "v1",
+    "title": "F01",
+    "sha256": "1ee220d9c7192a42897c00090ee801c624b7b8c274356ebd07fc9ae90fc8eaa5"
+   },
+   "questions": {
+    "total": 34,
+    "bySection": {
+     "LEGACY": 34
+    },
+    "byType": {
+     "multipleChoice": 18,
+     "shortAnswer": 5,
+     "multiField": 11
+    },
+    "answered": 32,
+    "manualAnswers": 2,
+    "withImages": 7,
+    "manualAnswerQuestionIds": [
+     "F01-q24",
+     "F01-s2q9"
+    ]
+   },
+   "answerEnrichment": {
+    "mapFound": false,
+    "applied": 0,
+    "suggested": 0,
+    "missing": 0
+   },
+   "assets": {
+    "uniqueEmbeddedImages": 7,
+    "uploaded": 7
+   },
+   "bank": {
+    "sourceBlob": "sources/F01.json",
+    "indexBlob": "index/questions-index.json",
+    "rawBlob": "html/F01.html"
+   },
+   "message": "HTML exam imported into the bank."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "log": [
+  "create raw",
+  "create bank",
+  "create assets",
+  "upload assets/791381/2025/v1/3bdf04b82e0d539b9bc4.png image/png",
+  "upload assets/791381/2025/v1/cd7df3dfbdffa9bfba09.png image/png",
+  "upload assets/791381/2025/v1/05d7230c968bfe23e4a9.png image/png",
+  "upload assets/791381/2025/v1/f1fe0d97500c01c02cec.png image/png",
+  "upload assets/791381/2025/v1/9c6391a632decf18653b.png image/png",
+  "upload assets/791381/2025/v1/2eb53c6d238bf81357a9.png image/png",
+  "upload assets/791381/2025/v1/6ba8e29508687e1bdb2a.png image/png",
+  "upload raw/html/F01.html text/html; charset=utf-8",
+  "upload bank/sources/F01.json application/json; charset=utf-8",
+  "read bank/index/questions-index.json",
+  "write bank/index/questions-index.json application/json; charset=utf-8"
+ ],
+ "stored": {
+  "bank/index/questions-index.json": "139f88c8955f4c758308607f286fb3cfd9b31d9b9169b78b2516c27d4871a17e",
+  "bank/sources/F01.json": "42abe53b4cab18fa2efb275dbcb841a036e5151e69dd51ff4aa986214fa98acb",
+  "raw/html/F01.html": "5419dced1caf72cc13b41130b5d0b4e24299a422616fb5040225b9c4156de1a2",
+  "assets/791381/2025/v1/3bdf04b82e0d539b9bc4.png": "9e27fad16d724b7452d2da89a6809ec8caabba7c863f956061f09ed6541b12a5",
+  "assets/791381/2025/v1/cd7df3dfbdffa9bfba09.png": "81321102f125d5e8c895522b3dbe52af01cb9077219b5823ac803c5ce57d28f8",
+  "assets/791381/2025/v1/05d7230c968bfe23e4a9.png": "cfa7ca8bbd9bd225fc152d0789a8e5b5e8b1815e1beaa9fa076e28ba91cc0fe7",
+  "assets/791381/2025/v1/f1fe0d97500c01c02cec.png": "b4ff0ccb5ab215e9b3ccfd3b0d5cb91766e6fecc6baf2179137d023df6e9a364",
+  "assets/791381/2025/v1/9c6391a632decf18653b.png": "d7e69edc457f4014bf4ff97f18da3b18f338c6f0a6aa4458395b7558de743a67",
+  "assets/791381/2025/v1/2eb53c6d238bf81357a9.png": "cc1e1bd156f3952f36e5d042b087cda786e34f0a3b483d034eb9fda007b1edcd",
+  "assets/791381/2025/v1/6ba8e29508687e1bdb2a.png": "4c27efa4583c9a5111e2eebde58aa03ba301709a32729e315cf390591b0996f3"
+ }
+}

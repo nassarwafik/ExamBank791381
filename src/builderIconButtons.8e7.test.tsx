@@ -108,8 +108,8 @@ describe("Phase 8E-7 — builder glyph buttons have real accessible names", () =
     noGlyphNames();
   });
 
-  it("App.tsx legacy builder: every question-order glyph button carries an aria-label equal to its title", () => {
-    const src = readFileSync(path.join(process.cwd(), "src", "App.tsx"), "utf8");
+  it("the legacy builder (FlatExamView): every question-order glyph button carries an aria-label equal to its title", () => {
+    const src = readFileSync(path.join(process.cwd(), "src", "flatExam", "FlatExamView.tsx"), "utf8");
     const start = src.indexOf('className="question-order-actions"');
     expect(start).toBeGreaterThan(0);
     const block = src.slice(start, src.indexOf("</div>", start));

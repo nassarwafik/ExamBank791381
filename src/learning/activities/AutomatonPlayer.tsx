@@ -1,10 +1,11 @@
-import { useId, useMemo, useState, type FormEvent } from "react";
+import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import {
   edgeKey, LIMITS, pdaLabel, runAutomaton, splitWord, tmLabel,
   type FaTransition, type Machine, type PdaTransition, type RunStep, type TmTransition, type Verdict,
 } from "./automaton";
 import { Diagram } from "./automatonDiagram";
 import { KIND_TEXT, type Scene } from "./automatonScene";
+import type { PlayerView } from "./AutomatonRunDetails";
 
 /**
  * The step-by-step PLAYER of a machine on a word: the word form (keyboard or one button per symbol), the example words, the word
@@ -25,6 +26,9 @@ export type AutomatonPlayerProps = {
   onStep?: (step: number, of: number) => void;
   /** Told when a new word runs: its length and its verdict. */
   onRun?: (length: number, verdict: Verdict) => void;
+  /** EDU-06 — more about the run, for a book's simulator only (AutomatonRunDetails.tsx): beside the step buttons, and at the end. */
+  controls?: (view: PlayerView) => ReactNode;
+  details?: (view: PlayerView) => ReactNode;
 };
 
 const VERDICT_TEXT: Record<Verdict, string> = { accept: "الكلمة مقبولة", reject: "الكلمة مرفوضة", stuck: "الكلمة مرفوضة", nohalt: "الآلة لم تتوقف" };
@@ -55,7 +59,7 @@ function TransitionTable({ machine, step }: { machine: Machine; step: RunStep })
   );
 }
 
-export function AutomatonPlayer({ machine: m, scene, words, initialWord, reducedMotion, onStep, onRun }: AutomatonPlayerProps) {
+export function AutomatonPlayer({ machine: m, scene, words, initialWord, reducedMotion, onStep, onRun, controls, details }: AutomatonPlayerProps) {
   const ids = "eb-fa-" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const [state, setState] = useState({ word: initialWord, draft: initialWord, at: 0, error: "" });
   const { word, draft, at, error } = state;
@@ -75,6 +79,7 @@ export function AutomatonPlayer({ machine: m, scene, words, initialWord, reduced
     set({ at: next });
     onStep?.(next + 1, total);
   };
+  const view = { machine: m, symbols, run, at, go };
   const start = (w: string) => {
     const split = splitWord(m, w);
     if ([...w].length > LIMITS.word) { set({ draft: w, error: "الكلمة طويلة: " + LIMITS.word + " رمزًا على الأكثر." }); return; }
@@ -138,6 +143,7 @@ export function AutomatonPlayer({ machine: m, scene, words, initialWord, reduced
         <button type="button" className="learning-automaton-btn" onClick={() => go(total - 1)} disabled={last}>النهاية</button>
         <span className="learning-automaton-counter">الخطوة <span dir="ltr">{at + 1} / {total}</span></span>
       </div>
+      {controls?.(view)}
 
       <p className="learning-automaton-note" role="status" aria-live="polite">{step.note}</p>
       {last && <p className={"learning-automaton-verdict " + verdictClass}>{run.verdict === "accept" ? "✓ " : "✗ "}{VERDICT_TEXT[run.verdict]}</p>}
@@ -168,6 +174,7 @@ export function AutomatonPlayer({ machine: m, scene, words, initialWord, reduced
       )}
 
       <TransitionTable machine={m} step={step} />
+      {details?.(view)}
     </div>
   );
 }

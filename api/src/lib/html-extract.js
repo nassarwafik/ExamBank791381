@@ -6,7 +6,7 @@ const { extractEmbeddedQuestionBank, renderQuestionBankAsText } = require("./emb
 const DATA_IMAGE_REGEX = /<img[^>]+src=["']data:([\w/+-]+);base64,([A-Za-z0-9+/=]+)["'][^>]*>/gi;
 
 // Captures every inline data:-URI <img> into a separate buffer (same convention as docx-extract.js
-// and import-html-exam.js's decodeDataImage), replacing the tag in-place with a plain-text
+// and bank-import/embedded-images.js's decodeDataImage), replacing the tag in-place with a plain-text
 // image-linking token (see image-linking.js) instead of raw base64 or an empty string - this is
 // what lets a later step attach the image to whichever detected question's verbatim text still
 // contains that token (same surrounding block == linked; token lost == unassigned). No AI

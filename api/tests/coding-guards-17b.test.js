@@ -171,7 +171,7 @@ describe("R5 — practice only: no hidden tests on the run path, no official gra
 
 describe("R6 — UI wiring stays lazy and token-safe", () => {
   it("the initial path never imports coding modules; the run client is imported only by the lazy coding renderer", () => {
-    for (const f of ["src/StudentExamPage.tsx", "src/StudentQuestionCard.tsx", "src/App.tsx", "src/main.tsx"]) expect(read(f), f).not.toMatch(/from\s*["'][./]*(coding\/|codingQuestion|codingContract)/);
+    for (const f of ["src/StudentExamPage.tsx", "src/StudentQuestionCard.tsx", "src/App.tsx", "src/signin/LoginPage.tsx", "src/session/StudentEntry.tsx", "src/flatExam/useExamRequest.ts", "src/main.tsx"]) expect(read(f), f).not.toMatch(/from\s*["'][./]*(coding\/|codingQuestion|codingContract)/);
     const importers = [...walk("src")].filter(f => !isTest(f) && /codingRunClient/.test(read(f)));
     // Phase 19F — the coding@3 locked-template renderer (also lazy) runs practice through the same client.
     expect(importers).toEqual(["src/questionTypes/student/CodingResponse.tsx", "src/questionTypes/student/CodingTemplateResponse.tsx"]);

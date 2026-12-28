@@ -729,7 +729,13 @@ const m08: ContentModule = {
                   "aab",
                   "abb"
                 ],
-                "word": "aaabbb"
+                "word": "aaabbb",
+                "meanings": {
+                  "q0": "لم نقرأ شيئًا بعد",
+                  "q1": "نقرأ a، ولكل a رمز في المكدّس",
+                  "q2": "عدد b يساوي عدد a، والمكدّس فارغ",
+                  "q3": "نقرأ b، وبقي في المكدّس رمز لكل a بلا b"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: PDA بحالات q0، q1، q2، q3."
@@ -1190,7 +1196,13 @@ const m08: ContentModule = {
                 "words": [
                   "aaabbb"
                 ],
-                "word": "aaabbb"
+                "word": "aaabbb",
+                "meanings": {
+                  "q0": "لم نقرأ شيئًا بعد",
+                  "q1": "نقرأ a، ولكل a رمز في المكدّس",
+                  "q2": "عدد b يساوي عدد a، والمكدّس فارغ",
+                  "q3": "نقرأ b، وبقي في المكدّس رمز لكل a بلا b"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: PDA بحالات q0، q1، q2، q3."
@@ -2022,7 +2034,14 @@ const m08: ContentModule = {
                   "ab",
                   "aaab"
                 ],
-                "word": "aaabb"
+                "word": "aaabb",
+                "meanings": {
+                  "q0": "لم نقرأ شيئًا بعد",
+                  "q1": "قرأنا a واحدة: هي الزائدة",
+                  "q2": "نقرأ a، ولكل a رمز في المكدّس",
+                  "q3": "نقرأ b، وما زال عدد a أكبر بأكثر من 1",
+                  "q4": "عدد a أكبر من عدد b بـ 1 بالضبط"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: PDA بحالات q0، q1، q2، q3، q4."
@@ -3622,7 +3641,13 @@ const m08: ContentModule = {
                   "ab",
                   "aabbb"
                 ],
-                "word": "aabbbb"
+                "word": "aabbbb",
+                "meanings": {
+                  "q0": "لم نقرأ شيئًا بعد",
+                  "q1": "نقرأ a، ولكل a رمزان في المكدّس",
+                  "q2": "نقرأ b، وبقيت رموز في المكدّس",
+                  "q3": "عدد b ضعف عدد a، والمكدّس فارغ"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: PDA بحالات q0، q1، q2، q3."
@@ -3760,9 +3785,406 @@ const m08: ContentModule = {
       "order": 5,
       "pages": [
         {
+          "id": "899271-m08-l04-p04",
+          "title": "مستواك في الوحدة 8",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 35,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+          },
+          "blocks": [
+            {
+              "id": "m08-l04-p04-b01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في هذه الصفحة أربعة أسئلة، من الأسهل إلى الأصعب. توقّف عند أول سؤال لم تنجح فيه وحدك: هذا هو مستواك الآن في هذه الوحدة. افتح الصفحة المكتوبة تحته، ثم عد إليه."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l04-p04-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "الفكرة بأبسط الكلمات",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l04-p04-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "المكدّس مثل كومة صحون: نضع صحنًا فوق، ونأخذ من فوق فقط. في اللغة "
+                },
+                {
+                  "text": "aⁿbⁿ",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " نضع صحنًا لكل "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ونأخذ صحنًا لكل "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". إذا انتهت الكلمة والصحون "
+                },
+                {
+                  "text": "معًا",
+                  "style": "strong"
+                },
+                {
+                  "text": "، فالعددان متساويان."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l04-p04-b04",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 1: تأسيسي",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l04-p04-b05",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "دفعنا إلى المكدّس A ثم B ثم C. ما أول رمز نسحبه؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "A"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "B"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "C",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "آخر ما دخل هو أول ما يخرج: C هو في القمة.",
+                  "hints": [
+                    "أي صحن هو الأعلى؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m08-l01-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m08-l04-p04-b06",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 2: متوسط",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l04-p04-b07",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في أوتومات اللغة \u2066aⁿbⁿ\u2069 ندفع رمزًا لكل a ونسحب رمزًا لكل b. كم رمزًا في المكدّس بعد قراءة aaab؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "1"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "2",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "3"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "4"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "دفعنا 3 وسحبنا 1، فبقي 2.",
+                  "hints": [
+                    "اكتب العدد بعد كل رمز."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m08-l02-p02",
+              "studyEligible": false
+            },
+            {
+              "id": "m08-l04-p04-b08",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 3: متقدم",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l04-p04-b09",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ندفع رمزين لكل a، ونسحب رمزًا لكل b. بأي كلمة يصبح المكدّس فارغًا في نهايتها بالضبط؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "aabb"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "aabbbb",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "abbb"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "aaabbb"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كلمة فيها a مرتين تدفع 4 رموز، فنحتاج إلى b أربع مرات.",
+                  "hints": [
+                    "كم رمزًا تدفع كل كلمة؟ وكم b فيها؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m08-l05-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m08-l04-p04-b10",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 4: البجروت",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l04-p04-b11",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أي لغة تحتاج إلى مكدّس، ولا يكفيها أوتومات منتهٍ؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{aⁿbᵐ | n, m ≥ 1}\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{aⁿbᵐ | n > m ≥ 1}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{a, ab, aab}\u2069"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "الكلمات التي تنتهي بـ ab"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "المقارنة \u2066n > m\u2069 تحتاج إلى عدّ بلا حدّ. في \u2066{aⁿbᵐ | n, m ≥ 1}\u2069 لا مقارنة: يكفي أن نعرف هل بدأت b.",
+                  "hints": [
+                    "في أي لغة نقارن عددين بلا حدّ؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m08-l05-p02",
+              "studyEligible": false
+            },
+            {
+              "id": "m08-l04-p04-b12",
+              "type": "table",
+              "caption": "ماذا أتدرّب الآن؟",
+              "headers": [
+                "مستواك",
+                "تدرّب على هذه الصفحات"
+              ],
+              "rows": [
+                [
+                  "تأسيسي",
+                  "ما المكدّس؟ · المكوّنات الستة والكتابة المعتمدة"
+                ],
+                [
+                  "متوسط",
+                  "فكرة البناء · تتبّع المكدّس: الكلمة aaabbb · ثلاث كلمات مرفوضة، وثلاثة أسباب"
+                ],
+                [
+                  "متقدم",
+                  "مثال محلول: عدد a أكبر بواحد · نحلّ معًا: \u2066aⁿb²ⁿ\u2069 · تمرين: \u2066(ab)ⁿbⁿ\u2069"
+                ],
+                [
+                  "مستوى البجروت",
+                  "أين الخطأ؟ كلمات تُقبل ولا يجب · مهمتان مستقلتان بلا حل مرسوم · تدريبات الوحدة \u2066(2)\u2069"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l04-p04-b13",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "للتعمّق: لماذا الرمز الأول مختلف؟",
+              "prompt": [
+                {
+                  "text": "في آلات هذه الوحدة ندفع مع أول "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " الرمز "
+                },
+                {
+                  "text": "S",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ومع كل "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " بعدها الرمز "
+                },
+                {
+                  "text": "A",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". لماذا لا ندفع "
+                },
+                {
+                  "text": "A",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " دائمًا؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "الآلة ترى "
+                    },
+                    {
+                      "text": "القمة فقط",
+                      "style": "strong"
+                    },
+                    {
+                      "text": ". لا تعرف كم رمزًا تحت القمة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "إذا كانت كل الرموز "
+                    },
+                    {
+                      "text": "A",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، فبعد السحب لا تعرف الآلة هل كان هذا آخر رمز."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "عندما يكون الأول "
+                    },
+                    {
+                      "text": "S",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، فرؤية "
+                    },
+                    {
+                      "text": "S",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " في القمة تقول: هذا هو الرمز الأخير. نسحبه وننتقل إلى حالة القبول."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "وإذا بقيت "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " بعد ذلك، فلا يوجد سهم مناسب، فلا تُقبل الكلمة."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "S",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " علامة على قاع المكدّس: بها تعرف الآلة أن العددين تساويا "
+                },
+                {
+                  "text": "في هذه اللحظة",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
           "id": "899271-m08-l04-p01",
           "title": "تدريبات الوحدة \u2066(1)\u2069",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -4010,7 +4432,7 @@ const m08: ContentModule = {
         {
           "id": "899271-m08-l04-p02",
           "title": "تدريبات الوحدة \u2066(2)\u2069",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -4421,7 +4843,7 @@ const m08: ContentModule = {
         {
           "id": "899271-m08-l04-p03",
           "title": "خلاصة الوحدة 8",
-          "order": 3,
+          "order": 4,
           "source": {
             "kind": "book",
             "sourceId": "899271",
