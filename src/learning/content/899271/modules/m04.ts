@@ -20,9 +20,152 @@ const m04: ContentModule = {
       "order": 1,
       "pages": [
         {
+          "id": "899271-m04-l01-p04",
+          "title": "قبل أن تبدأ الوحدة 4",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 59,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
+          },
+          "blocks": [
+            {
+              "id": "m04-l01-p04-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "قبل أن تبدأ",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l01-p04-b02",
+              "type": "list",
+              "variant": "plain",
+              "title": "في نهاية هذه الوحدة تستطيع أن:",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "تجد الاتحاد والتقاطع للغتين منتهيتين أو غير منتهيتين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "تبني أوتومات التقاطع أو الاتحاد من أوتوماتين بجدول الأزواج."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "تختار حالات القبول الصحيحة: «كلاهما» للتقاطع، و«أحدهما على الأقل» للاتحاد."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "تكمل أوتومات حتميًا غير كامل بحالة مصيدة."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l01-p04-b03",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال من الحياة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l01-p04-b04",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "بوابة تفتح لمن معه بطاقة "
+                },
+                {
+                  "text": "و",
+                  "style": "strong"
+                },
+                {
+                  "text": " رمز سرّي: يجب أن ينجح الفحصان معًا، وهذا تقاطع. وبوابة تفتح لمن معه بطاقة "
+                },
+                {
+                  "text": "أو",
+                  "style": "strong"
+                },
+                {
+                  "text": " رمز: يكفي نجاح فحص واحد، وهذا اتحاد. في الحالتين يعمل الفحصان في الوقت نفسه."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l01-p04-b05",
+              "type": "table",
+              "headers": [
+                "ما الذي تحتاج أن تعرفه؟",
+                "أين تراجعه؟"
+              ],
+              "rows": [
+                [
+                  "بناء أوتومات حتمي كامل",
+                  "الوحدة 3، «خطوات البناء»"
+                ],
+                [
+                  "قراءة جدول الانتقالات",
+                  "الوحدة 2، «طرق عرض دالة الانتقالات»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l01-p04-b06",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما الكلمات المشتركة بين \u2066{a, ab}\u2069 و \u2066{ab, b}\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "a و b"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ab فقط",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "a و ab و b"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "لا توجد كلمة مشتركة"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "ab هي الكلمة الوحيدة الموجودة في المجموعتين. إن أخطأت، فراجع درس «المجموعات» في الوحدة 1."
+                }
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
           "id": "899271-m04-l01-p01",
           "title": "اتحاد لغتين وتقاطعهما",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -145,7 +288,7 @@ const m04: ContentModule = {
         {
           "id": "899271-m04-l01-p02",
           "title": "مثال 1: لغات منتهية",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -203,7 +346,7 @@ const m04: ContentModule = {
         {
           "id": "899271-m04-l01-p03",
           "title": "مثال 2: لغات غير منتهية",
-          "order": 3,
+          "order": 4,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -3034,468 +3177,9 @@ const m04: ContentModule = {
       ]
     },
     {
-      "id": "899271-m04-l04",
-      "title": "تدريبات الوحدة",
-      "order": 4,
-      "pages": [
-        {
-          "id": "899271-m04-l04-p01",
-          "title": "تدريبات الوحدة \u2066(1)\u2069",
-          "order": 1,
-          "source": {
-            "kind": "book",
-            "sourceId": "899271",
-            "pdfPageStart": 59,
-            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
-          },
-          "layout": "practice",
-          "blocks": [
-            {
-              "id": "m04-l04-p01-b01",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "\u2066L1 = {a, ab, b}\u2069 و \u2066L2 = {ab, ε}\u2069. ما \u2066L1 ∪ L2\u2069؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "\u2066{ε, a, b, ab}\u2069",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "\u2066{ab}\u2069"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "\u2066{a, b}\u2069"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "\u2066{ε, ab}\u2069"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "الاتحاد: كل كلمة في إحدى اللغتين على الأقل: \u2066ε\u2069، \u2066a\u2069، \u2066b\u2069، \u2066ab\u2069."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l04-p01-b02",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "\u2066L1 = {a, ab, b}\u2069 و \u2066L2 = {ab, ε}\u2069. ما \u2066L1 ∩ L2\u2069؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "\u2066{ab}\u2069",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "∅"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "\u2066{ε, ab}\u2069"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "\u2066{a, b}\u2069"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "التقاطع: الكلمات التي في اللغتين معًا: ab فقط."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l04-p01-b03",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "trueFalse",
-                "prompt": "لكل لغة \u2066L\u2069: \u2066L ∪ ∅ = ∅\u2069.",
-                "answer": false,
-                "feedback": {
-                  "explanation": "\u2066L ∪ ∅ = L\u2069. أما \u2066L ∩ ∅ = ∅\u2069."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l04-p01-b04",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "في أوتومات التقاطع لـ \u2066A1\u2069 (\u20663\u2069 حالات) و \u2066A2\u2069 (\u20664\u2069 حالات)، ما أكبر عدد ممكن من الحالات قبل حذف ما لا يمكن الوصول إليه؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "12",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "7"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "3"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "4"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "كل زوج \u2066(qi, pj)\u2069 حالة: \u20663 × 4 = 12\u2069."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l04-p01-b05",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "ordering",
-                "prompt": "رتّب خطوات بناء أوتومات التقاطع:",
-                "items": [
-                  {
-                    "id": "s5",
-                    "text": "تحديث أسماء الحالات"
-                  },
-                  {
-                    "id": "s4",
-                    "text": "حذف الحالات التي لا يمكن الوصول إليها"
-                  },
-                  {
-                    "id": "s3",
-                    "text": "تحديد حالات القبول"
-                  },
-                  {
-                    "id": "s2",
-                    "text": "تعريف دالة الانتقالات لكل زوج ولكل رمز"
-                  },
-                  {
-                    "id": "s1",
-                    "text": "تحديد مجموعة الحالات (الأزواج) وحالة البداية"
-                  }
-                ],
-                "order": [
-                  "s1",
-                  "s2",
-                  "s3",
-                  "s4",
-                  "s5"
-                ],
-                "feedback": {
-                  "explanation": "الخطوات الخمس كما في الخوارزمية."
-                }
-              },
-              "origin": "teacher-enrichment"
-            }
-          ]
-        },
-        {
-          "id": "899271-m04-l04-p02",
-          "title": "تدريبات الوحدة \u2066(2)\u2069",
-          "order": 2,
-          "source": {
-            "kind": "book",
-            "sourceId": "899271",
-            "pdfPageStart": 59,
-            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
-          },
-          "layout": "practice",
-          "blocks": [
-            {
-              "id": "m04-l04-p02-b01",
-              "type": "simulation",
-              "simulationType": "automaton-trace",
-              "version": 1,
-              "title": "أوتومات التمارين \u20666\u2069–\u20668\u2069 (غير كامل: لا aa)",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "automaton": {
-                  "kind": "DFA",
-                  "states": [
-                    "q0",
-                    "q1"
-                  ],
-                  "alphabet": [
-                    "a",
-                    "b"
-                  ],
-                  "start": "q0",
-                  "accept": [
-                    "q0",
-                    "q1"
-                  ],
-                  "transitions": [
-                    [
-                      "q0",
-                      "b",
-                      "q0"
-                    ],
-                    [
-                      "q0",
-                      "a",
-                      "q1"
-                    ],
-                    [
-                      "q1",
-                      "b",
-                      "q0"
-                    ]
-                  ]
-                },
-                "words": [
-                  "abab"
-                ]
-              },
-              "fallback": {
-                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l04-p02-b02",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "trueFalse",
-                "prompt": "الأوتومات أعلاه يقبل الكلمة babba.",
-                "answer": true,
-                "feedback": {
-                  "explanation": "\u2066q0 -b→ q0 -a→ q1 -b→ q0 -b→ q0 -a→ q1\u2069، و q1 حالة قبول."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l04-p02-b03",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "classify",
-                "prompt": "صنّف الكلمات حسب الأوتومات أعلاه:",
-                "groups": [
-                  {
-                    "id": "g1",
-                    "text": "مقبولة"
-                  },
-                  {
-                    "id": "g2",
-                    "text": "مرفوضة (يعلق)"
-                  }
-                ],
-                "items": [
-                  {
-                    "id": "c1",
-                    "text": "\u2066ε\u2069"
-                  },
-                  {
-                    "id": "c2",
-                    "text": "ab"
-                  },
-                  {
-                    "id": "c3",
-                    "text": "bab"
-                  },
-                  {
-                    "id": "c4",
-                    "text": "aa"
-                  },
-                  {
-                    "id": "c5",
-                    "text": "baab"
-                  },
-                  {
-                    "id": "c6",
-                    "text": "abaa"
-                  }
-                ],
-                "assign": {
-                  "c1": "g1",
-                  "c2": "g1",
-                  "c3": "g1",
-                  "c4": "g2",
-                  "c5": "g2",
-                  "c6": "g2"
-                },
-                "feedback": {
-                  "explanation": "يُقبل كل ما لا يحوي aa. الكلمات aa و baab و abaa تحوي aa، فيعلق الأوتومات عند a الثاني."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l04-p02-b04",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "في أوتومات الاتحاد لـ A1 و A2، متى تكون الحالة \u2066(qi, pj)\u2069 حالة قبول؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "إذا كانت qi أو pj (أو كلتاهما) حالة قبول",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "إذا كانت qi و pj كلتاهما حالتي قبول"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "إذا كانت qi فقط حالة قبول"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "دائمًا"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "في الاتحاد يكفي أن تكون إحداهما حالة قبول. «كلتاهما» هو شرط التقاطع."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l04-p02-b05",
-              "type": "practice",
-              "question": {
-                "kind": "shortInput",
-                "prompt": "كم حالة في الأوتومات الحتمي الكامل المكافئ للأوتومات أعلاه (بعد إضافة حالة المصيدة)؟",
-                "answer": "3",
-                "feedback": {
-                  "explanation": "نضيف حالة مصيدة واحدة يذهب إليها الانتقال الناقص (من q1 بالرمز \u2066a\u2069): \u2066q0\u2069، \u2066q1\u2069، والمصيدة."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l04-p02-b06",
-              "type": "simulation",
-              "simulationType": "automaton-design",
-              "version": 1,
-              "title": "صمّم الآلة: التقاطع",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "task": {
-                  "intro": "صمّم أوتومات منتهيًا حتميًا كاملًا يقبل لغة كل الكلمات فوق \u2066{a, b}\u2069 التي تحوي a واحدًا على الأقل وطولها زوجي.",
-                  "machine": "DFA",
-                  "alphabet": [
-                    "a",
-                    "b"
-                  ],
-                  "maxStates": 6,
-                  "complete": true,
-                  "examples": {
-                    "accept": [
-                      "ab",
-                      "ba",
-                      "aaab"
-                    ],
-                    "reject": [
-                      "",
-                      "a",
-                      "bb",
-                      "aba"
-                    ]
-                  }
-                },
-                "reference": {
-                  "states": [
-                    "e0",
-                    "e1",
-                    "a0",
-                    "a1"
-                  ],
-                  "start": "e0",
-                  "accept": [
-                    "a0"
-                  ],
-                  "transitions": [
-                    [
-                      "e0",
-                      "a",
-                      "a1"
-                    ],
-                    [
-                      "e0",
-                      "b",
-                      "e1"
-                    ],
-                    [
-                      "e1",
-                      "a",
-                      "a0"
-                    ],
-                    [
-                      "e1",
-                      "b",
-                      "e0"
-                    ],
-                    [
-                      "a0",
-                      "a",
-                      "a1"
-                    ],
-                    [
-                      "a0",
-                      "b",
-                      "a1"
-                    ],
-                    [
-                      "a1",
-                      "a",
-                      "a0"
-                    ],
-                    [
-                      "a1",
-                      "b",
-                      "a0"
-                    ]
-                  ]
-                },
-                "feedback": {
-                  "explanation": "أربع حالات: (هل قرأنا a؟ × زوجية الطول). القبول فقط في «قرأنا a والطول زوجي». هذا أوتومات الجداء للتقاطع.",
-                  "hints": [
-                    "ابنِ أوتوماتين صغيرين: «تحوي a» و«طولها زوجي»، ثم أوتومات التقاطع لهما.",
-                    "في التقاطع، حالة القبول زوج فيه الحالتان حالتا قبول."
-                  ]
-                }
-              },
-              "fallback": {
-                "text": "تمرين تفاعلي: صمّم أوتومات للغة: صمّم أوتومات منتهيًا حتميًا كاملًا يقبل لغة كل الكلمات فوق {a, b} التي تحوي a واحدًا على الأقل وطولها زوجي."
-              },
-              "origin": "teacher-enrichment"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "899271-m04-l05",
       "title": "نحلّ معًا",
-      "order": 5,
+      "order": 4,
       "pages": [
         {
           "id": "899271-m04-l05-p01",
@@ -3958,6 +3642,636 @@ const m04: ContentModule = {
               "result": [
                 {
                   "text": "24 ممكنة ← 14 يمكن الوصول إليها ← 9 بعد جمع المصيدة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899271-m04-l04",
+      "title": "تدريبات الوحدة",
+      "order": 5,
+      "pages": [
+        {
+          "id": "899271-m04-l04-p01",
+          "title": "تدريبات الوحدة \u2066(1)\u2069",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 59,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
+          },
+          "layout": "practice",
+          "blocks": [
+            {
+              "id": "m04-l04-p01-b01",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "\u2066L1 = {a, ab, b}\u2069 و \u2066L2 = {ab, ε}\u2069. ما \u2066L1 ∪ L2\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{ε, a, b, ab}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{ab}\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{a, b}\u2069"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "\u2066{ε, ab}\u2069"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الاتحاد: كل كلمة في إحدى اللغتين على الأقل: \u2066ε\u2069، \u2066a\u2069، \u2066b\u2069، \u2066ab\u2069."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p01-b02",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "\u2066L1 = {a, ab, b}\u2069 و \u2066L2 = {ab, ε}\u2069. ما \u2066L1 ∩ L2\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{ab}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "∅"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{ε, ab}\u2069"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "\u2066{a, b}\u2069"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "التقاطع: الكلمات التي في اللغتين معًا: ab فقط."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p01-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "لكل لغة \u2066L\u2069: \u2066L ∪ ∅ = ∅\u2069.",
+                "answer": false,
+                "feedback": {
+                  "explanation": "\u2066L ∪ ∅ = L\u2069. أما \u2066L ∩ ∅ = ∅\u2069."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p01-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في أوتومات التقاطع لـ \u2066A1\u2069 (\u20663\u2069 حالات) و \u2066A2\u2069 (\u20664\u2069 حالات)، ما أكبر عدد ممكن من الحالات قبل حذف ما لا يمكن الوصول إليه؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "12",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "7"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "3"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "4"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل زوج \u2066(qi, pj)\u2069 حالة: \u20663 × 4 = 12\u2069."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p01-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "ordering",
+                "prompt": "رتّب خطوات بناء أوتومات التقاطع:",
+                "items": [
+                  {
+                    "id": "s5",
+                    "text": "تحديث أسماء الحالات"
+                  },
+                  {
+                    "id": "s4",
+                    "text": "حذف الحالات التي لا يمكن الوصول إليها"
+                  },
+                  {
+                    "id": "s3",
+                    "text": "تحديد حالات القبول"
+                  },
+                  {
+                    "id": "s2",
+                    "text": "تعريف دالة الانتقالات لكل زوج ولكل رمز"
+                  },
+                  {
+                    "id": "s1",
+                    "text": "تحديد مجموعة الحالات (الأزواج) وحالة البداية"
+                  }
+                ],
+                "order": [
+                  "s1",
+                  "s2",
+                  "s3",
+                  "s4",
+                  "s5"
+                ],
+                "feedback": {
+                  "explanation": "الخطوات الخمس كما في الخوارزمية."
+                }
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m04-l04-p02",
+          "title": "تدريبات الوحدة \u2066(2)\u2069",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 59,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
+          },
+          "layout": "practice",
+          "blocks": [
+            {
+              "id": "m04-l04-p02-b01",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "أوتومات التمارين \u20666\u2069–\u20668\u2069 (غير كامل: لا aa)",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "DFA",
+                  "states": [
+                    "q0",
+                    "q1"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q0",
+                    "q1"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q0"
+                    ]
+                  ]
+                },
+                "words": [
+                  "abab"
+                ]
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p02-b02",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "الأوتومات أعلاه يقبل الكلمة babba.",
+                "answer": true,
+                "feedback": {
+                  "explanation": "\u2066q0 -b→ q0 -a→ q1 -b→ q0 -b→ q0 -a→ q1\u2069، و q1 حالة قبول."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p02-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "classify",
+                "prompt": "صنّف الكلمات حسب الأوتومات أعلاه:",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "مرفوضة (يعلق)"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "\u2066ε\u2069"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "bab"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "aa"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "baab"
+                  },
+                  {
+                    "id": "c6",
+                    "text": "abaa"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g1",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g2",
+                  "c6": "g2"
+                },
+                "feedback": {
+                  "explanation": "يُقبل كل ما لا يحوي aa. الكلمات aa و baab و abaa تحوي aa، فيعلق الأوتومات عند a الثاني."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p02-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في أوتومات الاتحاد لـ A1 و A2، متى تكون الحالة \u2066(qi, pj)\u2069 حالة قبول؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "إذا كانت qi أو pj (أو كلتاهما) حالة قبول",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "إذا كانت qi و pj كلتاهما حالتي قبول"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "إذا كانت qi فقط حالة قبول"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "دائمًا"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "في الاتحاد يكفي أن تكون إحداهما حالة قبول. «كلتاهما» هو شرط التقاطع."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p02-b05",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "كم حالة في الأوتومات الحتمي الكامل المكافئ للأوتومات أعلاه (بعد إضافة حالة المصيدة)؟",
+                "answer": "3",
+                "feedback": {
+                  "explanation": "نضيف حالة مصيدة واحدة يذهب إليها الانتقال الناقص (من q1 بالرمز \u2066a\u2069): \u2066q0\u2069، \u2066q1\u2069، والمصيدة."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p02-b06",
+              "type": "simulation",
+              "simulationType": "automaton-design",
+              "version": 1,
+              "title": "صمّم الآلة: التقاطع",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "task": {
+                  "intro": "صمّم أوتومات منتهيًا حتميًا كاملًا يقبل لغة كل الكلمات فوق \u2066{a, b}\u2069 التي تحوي a واحدًا على الأقل وطولها زوجي.",
+                  "machine": "DFA",
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "maxStates": 6,
+                  "complete": true,
+                  "examples": {
+                    "accept": [
+                      "ab",
+                      "ba",
+                      "aaab"
+                    ],
+                    "reject": [
+                      "",
+                      "a",
+                      "bb",
+                      "aba"
+                    ]
+                  }
+                },
+                "reference": {
+                  "states": [
+                    "e0",
+                    "e1",
+                    "a0",
+                    "a1"
+                  ],
+                  "start": "e0",
+                  "accept": [
+                    "a0"
+                  ],
+                  "transitions": [
+                    [
+                      "e0",
+                      "a",
+                      "a1"
+                    ],
+                    [
+                      "e0",
+                      "b",
+                      "e1"
+                    ],
+                    [
+                      "e1",
+                      "a",
+                      "a0"
+                    ],
+                    [
+                      "e1",
+                      "b",
+                      "e0"
+                    ],
+                    [
+                      "a0",
+                      "a",
+                      "a1"
+                    ],
+                    [
+                      "a0",
+                      "b",
+                      "a1"
+                    ],
+                    [
+                      "a1",
+                      "a",
+                      "a0"
+                    ],
+                    [
+                      "a1",
+                      "b",
+                      "a0"
+                    ]
+                  ]
+                },
+                "feedback": {
+                  "explanation": "أربع حالات: (هل قرأنا a؟ × زوجية الطول). القبول فقط في «قرأنا a والطول زوجي». هذا أوتومات الجداء للتقاطع.",
+                  "hints": [
+                    "ابنِ أوتوماتين صغيرين: «تحوي a» و«طولها زوجي»، ثم أوتومات التقاطع لهما.",
+                    "في التقاطع، حالة القبول زوج فيه الحالتان حالتا قبول."
+                  ]
+                }
+              },
+              "fallback": {
+                "text": "تمرين تفاعلي: صمّم أوتومات للغة: صمّم أوتومات منتهيًا حتميًا كاملًا يقبل لغة كل الكلمات فوق {a, b} التي تحوي a واحدًا على الأقل وطولها زوجي."
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m04-l04-p03",
+          "title": "خلاصة الوحدة 4",
+          "order": 3,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 59,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
+          },
+          "blocks": [
+            {
+              "id": "m04-l04-p03-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "خلاصة الوحدة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p03-b02",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "الاتحاد: في إحدى اللغتين على الأقل. التقاطع: في اللغتين معًا."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "كل حالة في أوتومات الضرب "
+                    },
+                    {
+                      "text": "زوج",
+                      "style": "strong"
+                    },
+                    {
+                      "text": ": أين الأول الآن، وأين الثاني الآن."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "جدول الأزواج واحد للعمليتين، وتختلف حالات القبول فقط."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "للاتحاد نكمل الأوتوماتين "
+                    },
+                    {
+                      "text": "قبل",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " البناء، وإلا ضاعت كلمات."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p03-b03",
+              "type": "table",
+              "headers": [
+                "خطأ شائع",
+                "الصواب"
+              ],
+              "rows": [
+                [
+                  "في الاتحاد نقبل الزوج فقط إذا كانت الحالتان حالتي قبول",
+                  "هذا شرط التقاطع. في الاتحاد تكفي حالة قبول واحدة"
+                ],
+                [
+                  "نكتب كل الأزواج الممكنة",
+                  "نبدأ من زوج البداية ونضيف ما نصل إليه فقط"
+                ],
+                [
+                  "الأوتومات غير الكامل لا يؤثّر في الاتحاد",
+                  "إذا علق أحدهما ضاع الزوج كله، مع أن الآخر قد يقبل"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p03-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "زوج فيه حالة قبول واحدة من اثنتين. في أي أوتومات يكون حالة قبول؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "التقاطع فقط"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "الاتحاد فقط",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "الاثنان"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "لا أحد منهما"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الاتحاد يحتاج نجاح واحد على الأقل، والتقاطع يحتاج نجاح الاثنين."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p03-b05",
+              "type": "table",
+              "headers": [
+                "في كتاب «حلول امتحانات بجروت»",
+                "كيف تفيدك هذه الوحدة؟"
+              ],
+              "rows": [
+                [
+                  "بجروت موعد بديل صيف 2025 · السؤال 8 أ \u2066(3)\u2069",
+                  "نصف لغة تقاطع بالكلمات"
+                ],
+                [
+                  "بجروت موعد بديل صيف 2026 · السؤال 8 أ \u2066(2)\u2069",
+                  "نجد كلمة في التقاطع"
+                ],
+                [
+                  "بجروت صيف 2024 · السؤال 9 ب \u2066(2)\u2069",
+                  "شرطان معًا: هذا تقاطع"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p03-b06",
+              "type": "callout",
+              "kind": "tip",
+              "title": "الخطوة التالية",
+              "spans": [
+                {
+                  "text": "إذا أجبت عن السؤال أعلاه وحدك وفهمت الأخطاء الشائعة، فانتقل إلى الوحدة 5: "
+                },
+                {
+                  "text": "الأوتومات المنتهي غير الحتمي",
+                  "style": "strong"
+                },
+                {
+                  "text": ". وإلا فارجع إلى صفحة «نحلّ معًا» في هذه الوحدة، ثم إلى التدريبات."
                 }
               ],
               "origin": "teacher-enrichment"

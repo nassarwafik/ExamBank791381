@@ -27,9 +27,20 @@ const manifest: LearningCourseManifest = {
           "order": 1,
           "pages": [
             {
+              "id": "899271-m01-l01-p02",
+              "title": "قبل أن تبدأ الوحدة 1",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 5,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
+              }
+            },
+            {
               "id": "899271-m01-l01-p01",
               "title": "مدخل إلى النماذج الحسابية",
-              "order": 1,
+              "order": 2,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -141,7 +152,7 @@ const manifest: LearningCourseManifest = {
         },
         {
           "id": "899271-m01-l04",
-          "title": "تدريب من الشرائح",
+          "title": "مهمتان: كلمات ولغات",
           "order": 4,
           "pages": [
             {
@@ -175,38 +186,9 @@ const manifest: LearningCourseManifest = {
           ]
         },
         {
-          "id": "899271-m01-l05",
-          "title": "تدريبات الوحدة",
-          "order": 5,
-          "pages": [
-            {
-              "id": "899271-m01-l05-p01",
-              "title": "تدريبات الوحدة \u2066(1)\u2069",
-              "order": 1,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 5,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
-              }
-            },
-            {
-              "id": "899271-m01-l05-p02",
-              "title": "تدريبات الوحدة \u2066(2)\u2069",
-              "order": 2,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 5,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
-              }
-            }
-          ]
-        },
-        {
           "id": "899271-m01-l06",
           "title": "نحلّ معًا",
-          "order": 6,
+          "order": 5,
           "pages": [
             {
               "id": "899271-m01-l06-p01",
@@ -231,6 +213,46 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899271-m01-l05",
+          "title": "تدريبات الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899271-m01-l05-p01",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 5,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
+              }
+            },
+            {
+              "id": "899271-m01-l05-p02",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 5,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
+              }
+            },
+            {
+              "id": "899271-m01-l05-p03",
+              "title": "خلاصة الوحدة 1",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 5,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
+              }
+            }
+          ]
         }
       ]
     },
@@ -246,9 +268,20 @@ const manifest: LearningCourseManifest = {
           "order": 1,
           "pages": [
             {
+              "id": "899271-m02-l01-p03",
+              "title": "قبل أن تبدأ الوحدة 2",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 43,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 43"
+              }
+            },
+            {
               "id": "899271-m02-l01-p01",
               "title": "وصف الأنظمة بنموذج حسابي",
-              "order": 1,
+              "order": 2,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -265,7 +298,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m02-l01-p02",
               "title": "مثال 2: البوابة الدوّارة",
-              "order": 2,
+              "order": 3,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -375,38 +408,9 @@ const manifest: LearningCourseManifest = {
           ]
         },
         {
-          "id": "899271-m02-l04",
-          "title": "تدريبات الوحدة",
-          "order": 4,
-          "pages": [
-            {
-              "id": "899271-m02-l04-p01",
-              "title": "تدريبات الوحدة \u2066(1)\u2069",
-              "order": 1,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 43,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 43"
-              }
-            },
-            {
-              "id": "899271-m02-l04-p02",
-              "title": "تدريبات الوحدة \u2066(2)\u2069",
-              "order": 2,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 43,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 43"
-              }
-            }
-          ]
-        },
-        {
           "id": "899271-m02-l05",
           "title": "نحلّ معًا",
-          "order": 5,
+          "order": 4,
           "pages": [
             {
               "id": "899271-m02-l05-p01",
@@ -431,6 +435,46 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899271-m02-l04",
+          "title": "تدريبات الوحدة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899271-m02-l04-p01",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 43,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 43"
+              }
+            },
+            {
+              "id": "899271-m02-l04-p02",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 43,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 43"
+              }
+            },
+            {
+              "id": "899271-m02-l04-p03",
+              "title": "خلاصة الوحدة 2",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 43,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 43"
+              }
+            }
+          ]
         }
       ]
     },
@@ -446,9 +490,20 @@ const manifest: LearningCourseManifest = {
           "order": 1,
           "pages": [
             {
+              "id": "899271-m03-l01-p02",
+              "title": "قبل أن تبدأ الوحدة 3",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 65,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+              }
+            },
+            {
               "id": "899271-m03-l01-p01",
               "title": "خطوات بناء أوتومات منتهٍ حتمي كامل",
-              "order": 1,
+              "order": 2,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -697,38 +752,9 @@ const manifest: LearningCourseManifest = {
           ]
         },
         {
-          "id": "899271-m03-l07",
-          "title": "تدريبات الوحدة",
-          "order": 7,
-          "pages": [
-            {
-              "id": "899271-m03-l07-p01",
-              "title": "تدريبات الوحدة \u2066(1)\u2069",
-              "order": 1,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 65,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
-              }
-            },
-            {
-              "id": "899271-m03-l07-p02",
-              "title": "تدريبات الوحدة \u2066(2)\u2069",
-              "order": 2,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 65,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
-              }
-            }
-          ]
-        },
-        {
           "id": "899271-m03-l08",
           "title": "نحلّ معًا",
-          "order": 8,
+          "order": 7,
           "pages": [
             {
               "id": "899271-m03-l08-p01",
@@ -753,6 +779,46 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899271-m03-l07",
+          "title": "تدريبات الوحدة",
+          "order": 8,
+          "pages": [
+            {
+              "id": "899271-m03-l07-p01",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 65,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+              }
+            },
+            {
+              "id": "899271-m03-l07-p02",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 65,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+              }
+            },
+            {
+              "id": "899271-m03-l07-p03",
+              "title": "خلاصة الوحدة 3",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 65,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+              }
+            }
+          ]
         }
       ]
     },
@@ -768,9 +834,20 @@ const manifest: LearningCourseManifest = {
           "order": 1,
           "pages": [
             {
+              "id": "899271-m04-l01-p04",
+              "title": "قبل أن تبدأ الوحدة 4",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 59,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
+              }
+            },
+            {
               "id": "899271-m04-l01-p01",
               "title": "اتحاد لغتين وتقاطعهما",
-              "order": 1,
+              "order": 2,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -788,7 +865,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m04-l01-p02",
               "title": "مثال 1: لغات منتهية",
-              "order": 2,
+              "order": 3,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -800,7 +877,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m04-l01-p03",
               "title": "مثال 2: لغات غير منتهية",
-              "order": 3,
+              "order": 4,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -925,38 +1002,9 @@ const manifest: LearningCourseManifest = {
           ]
         },
         {
-          "id": "899271-m04-l04",
-          "title": "تدريبات الوحدة",
-          "order": 4,
-          "pages": [
-            {
-              "id": "899271-m04-l04-p01",
-              "title": "تدريبات الوحدة \u2066(1)\u2069",
-              "order": 1,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 59,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
-              }
-            },
-            {
-              "id": "899271-m04-l04-p02",
-              "title": "تدريبات الوحدة \u2066(2)\u2069",
-              "order": 2,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 59,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
-              }
-            }
-          ]
-        },
-        {
           "id": "899271-m04-l05",
           "title": "نحلّ معًا",
-          "order": 5,
+          "order": 4,
           "pages": [
             {
               "id": "899271-m04-l05-p01",
@@ -981,6 +1029,46 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899271-m04-l04",
+          "title": "تدريبات الوحدة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899271-m04-l04-p01",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 59,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
+              }
+            },
+            {
+              "id": "899271-m04-l04-p02",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 59,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
+              }
+            },
+            {
+              "id": "899271-m04-l04-p03",
+              "title": "خلاصة الوحدة 4",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 59,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
+              }
+            }
+          ]
         }
       ]
     },
@@ -996,9 +1084,20 @@ const manifest: LearningCourseManifest = {
           "order": 1,
           "pages": [
             {
+              "id": "899271-m05-l01-p03",
+              "title": "قبل أن تبدأ الوحدة 5",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 80,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+              }
+            },
+            {
               "id": "899271-m05-l01-p01",
               "title": "الأوتومات المنتهي غير الحتمي",
-              "order": 1,
+              "order": 2,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1015,7 +1114,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m05-l01-p02",
               "title": "مثالان آخران",
-              "order": 2,
+              "order": 3,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1134,38 +1233,9 @@ const manifest: LearningCourseManifest = {
           ]
         },
         {
-          "id": "899271-m05-l05",
-          "title": "تدريبات الوحدة",
-          "order": 5,
-          "pages": [
-            {
-              "id": "899271-m05-l05-p01",
-              "title": "تدريبات الوحدة \u2066(1)\u2069",
-              "order": 1,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 80,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
-              }
-            },
-            {
-              "id": "899271-m05-l05-p02",
-              "title": "تدريبات الوحدة \u2066(2)\u2069",
-              "order": 2,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 80,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
-              }
-            }
-          ]
-        },
-        {
           "id": "899271-m05-l06",
           "title": "نحلّ معًا",
-          "order": 6,
+          "order": 5,
           "pages": [
             {
               "id": "899271-m05-l06-p01",
@@ -1190,6 +1260,46 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899271-m05-l05",
+          "title": "تدريبات الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899271-m05-l05-p01",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 80,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+              }
+            },
+            {
+              "id": "899271-m05-l05-p02",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 80,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+              }
+            },
+            {
+              "id": "899271-m05-l05-p03",
+              "title": "خلاصة الوحدة 5",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 80,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+              }
+            }
+          ]
         }
       ]
     },
@@ -1205,9 +1315,20 @@ const manifest: LearningCourseManifest = {
           "order": 1,
           "pages": [
             {
+              "id": "899271-m06-l01-p02",
+              "title": "قبل أن تبدأ الوحدة 6",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
+              }
+            },
+            {
               "id": "899271-m06-l01-p01",
               "title": "كل لغة منتهية منتظمة",
-              "order": 1,
+              "order": 2,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1338,38 +1459,9 @@ const manifest: LearningCourseManifest = {
           ]
         },
         {
-          "id": "899271-m06-l03",
-          "title": "تدريبات الوحدة",
-          "order": 3,
-          "pages": [
-            {
-              "id": "899271-m06-l03-p01",
-              "title": "تدريبات الوحدة \u2066(1)\u2069",
-              "order": 1,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 3,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
-              }
-            },
-            {
-              "id": "899271-m06-l03-p02",
-              "title": "تدريبات الوحدة \u2066(2)\u2069",
-              "order": 2,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 3,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
-              }
-            }
-          ]
-        },
-        {
           "id": "899271-m06-l04",
           "title": "نحلّ معًا",
-          "order": 4,
+          "order": 3,
           "pages": [
             {
               "id": "899271-m06-l04-p01",
@@ -1394,6 +1486,46 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899271-m06-l03",
+          "title": "تدريبات الوحدة",
+          "order": 4,
+          "pages": [
+            {
+              "id": "899271-m06-l03-p01",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
+              }
+            },
+            {
+              "id": "899271-m06-l03-p02",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
+              }
+            },
+            {
+              "id": "899271-m06-l03-p03",
+              "title": "خلاصة الوحدة 6",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
+              }
+            }
+          ]
         }
       ]
     },
@@ -1409,9 +1541,20 @@ const manifest: LearningCourseManifest = {
           "order": 1,
           "pages": [
             {
-              "id": "899271-m07-l01-p01",
-              "title": "مراجعة: العمليات على اللغات",
+              "id": "899271-m07-l01-p03",
+              "title": "قبل أن تبدأ الوحدة 7",
               "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 60,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+              }
+            },
+            {
+              "id": "899271-m07-l01-p01",
+              "title": "العمليات على اللغات: التعريفات",
+              "order": 2,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1428,7 +1571,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m07-l01-p02",
               "title": "عملية القوة",
-              "order": 2,
+              "order": 3,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1578,38 +1721,9 @@ const manifest: LearningCourseManifest = {
           ]
         },
         {
-          "id": "899271-m07-l03",
-          "title": "تدريبات الوحدة",
-          "order": 3,
-          "pages": [
-            {
-              "id": "899271-m07-l03-p01",
-              "title": "تدريبات الوحدة \u2066(1)\u2069",
-              "order": 1,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 60,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
-              }
-            },
-            {
-              "id": "899271-m07-l03-p02",
-              "title": "تدريبات الوحدة \u2066(2)\u2069",
-              "order": 2,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 60,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
-              }
-            }
-          ]
-        },
-        {
           "id": "899271-m07-l04",
           "title": "نحلّ معًا",
-          "order": 4,
+          "order": 3,
           "pages": [
             {
               "id": "899271-m07-l04-p01",
@@ -1634,6 +1748,46 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899271-m07-l03",
+          "title": "تدريبات الوحدة",
+          "order": 4,
+          "pages": [
+            {
+              "id": "899271-m07-l03-p01",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 60,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+              }
+            },
+            {
+              "id": "899271-m07-l03-p02",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 60,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+              }
+            },
+            {
+              "id": "899271-m07-l03-p03",
+              "title": "خلاصة الوحدة 7",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 60,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+              }
+            }
+          ]
         }
       ]
     },
@@ -1649,9 +1803,20 @@ const manifest: LearningCourseManifest = {
           "order": 1,
           "pages": [
             {
+              "id": "899271-m08-l01-p03",
+              "title": "قبل أن تبدأ الوحدة 8",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 35,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+              }
+            },
+            {
               "id": "899271-m08-l01-p01",
               "title": "ما المكدّس؟",
-              "order": 1,
+              "order": 2,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1668,7 +1833,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m08-l01-p02",
               "title": "المكوّنات الستة والكتابة المعتمدة",
-              "order": 2,
+              "order": 3,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1745,7 +1910,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m08-l03-p01",
-              "title": "الترتيب المقترح للتدريس",
+              "title": "خمس لغات من السهل إلى الصعب",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1806,38 +1971,9 @@ const manifest: LearningCourseManifest = {
           ]
         },
         {
-          "id": "899271-m08-l04",
-          "title": "تدريبات الوحدة",
-          "order": 4,
-          "pages": [
-            {
-              "id": "899271-m08-l04-p01",
-              "title": "تدريبات الوحدة \u2066(1)\u2069",
-              "order": 1,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 35,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
-              }
-            },
-            {
-              "id": "899271-m08-l04-p02",
-              "title": "تدريبات الوحدة \u2066(2)\u2069",
-              "order": 2,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 35,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
-              }
-            }
-          ]
-        },
-        {
           "id": "899271-m08-l05",
           "title": "نحلّ معًا",
-          "order": 5,
+          "order": 4,
           "pages": [
             {
               "id": "899271-m08-l05-p01",
@@ -1862,6 +1998,46 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899271-m08-l04",
+          "title": "تدريبات الوحدة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899271-m08-l04-p01",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 35,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+              }
+            },
+            {
+              "id": "899271-m08-l04-p02",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 35,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+              }
+            },
+            {
+              "id": "899271-m08-l04-p03",
+              "title": "خلاصة الوحدة 8",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 35,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+              }
+            }
+          ]
         }
       ]
     },
@@ -1877,9 +2053,20 @@ const manifest: LearningCourseManifest = {
           "order": 1,
           "pages": [
             {
+              "id": "899271-m09-l01-p06",
+              "title": "قبل أن تبدأ الوحدة 9",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 16,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 16"
+              }
+            },
+            {
               "id": "899271-m09-l01-p01",
               "title": "لغة المرآة",
-              "order": 1,
+              "order": 2,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1895,7 +2082,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m09-l01-p02",
               "title": "\u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k < n + m\u2069",
-              "order": 2,
+              "order": 3,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1907,7 +2094,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m09-l01-p03",
               "title": "كيف يخمّن أوتومات المكدّس؟ الكلمة abba",
-              "order": 3,
+              "order": 4,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1918,7 +2105,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m09-l01-p04",
               "title": "حل البند ج: نخمّن ماذا ندفع",
-              "order": 4,
+              "order": 5,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1929,7 +2116,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m09-l01-p05",
               "title": "ثلاث مجموعات رموز: ممكن أم لا؟",
-              "order": 5,
+              "order": 6,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1999,9 +2186,27 @@ const manifest: LearningCourseManifest = {
           ]
         },
         {
+          "id": "899271-m09-l04",
+          "title": "نحلّ معًا",
+          "order": 3,
+          "pages": [
+            {
+              "id": "899271-m09-l04-p01",
+              "title": "نحلّ معًا: المرآة المعلّمة \u2066wcR(w)\u2069",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 16,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 16"
+              }
+            }
+          ]
+        },
+        {
           "id": "899271-m09-l03",
           "title": "تدريبات الوحدة",
-          "order": 3,
+          "order": 4,
           "pages": [
             {
               "id": "899271-m09-l03-p01",
@@ -2024,18 +2229,11 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 16"
               }
-            }
-          ]
-        },
-        {
-          "id": "899271-m09-l04",
-          "title": "نحلّ معًا",
-          "order": 4,
-          "pages": [
+            },
             {
-              "id": "899271-m09-l04-p01",
-              "title": "نحلّ معًا: المرآة المعلّمة \u2066wcR(w)\u2069",
-              "order": 1,
+              "id": "899271-m09-l03-p03",
+              "title": "خلاصة الوحدة 9",
+              "order": 3,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -2059,9 +2257,20 @@ const manifest: LearningCourseManifest = {
           "order": 1,
           "pages": [
             {
+              "id": "899271-m10-l01-p04",
+              "title": "قبل أن تبدأ الوحدة 10",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 47,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+              }
+            },
+            {
               "id": "899271-m10-l01-p01",
               "title": "آلة تورنغ: الفكرة",
-              "order": 1,
+              "order": 2,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -2078,7 +2287,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m10-l01-p02",
               "title": "التعريف الصوري والكتابة المعتمدة",
-              "order": 2,
+              "order": 3,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -2095,7 +2304,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m10-l01-p03",
               "title": "متى تتوقف آلة تورنغ؟",
-              "order": 3,
+              "order": 4,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -2261,9 +2470,38 @@ const manifest: LearningCourseManifest = {
           ]
         },
         {
+          "id": "899271-m10-l07",
+          "title": "نحلّ معًا",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899271-m10-l07-p01",
+              "title": "نحلّ معًا: المتناظرات \u2066w = R(w)\u2069",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 47,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+              }
+            },
+            {
+              "id": "899271-m10-l07-p02",
+              "title": "نحلّ معًا: لماذا تعود الآلة يسارًا؟",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 47,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+              }
+            }
+          ]
+        },
+        {
           "id": "899271-m10-l05",
           "title": "وظائف بيتية",
-          "order": 5,
+          "order": 6,
           "pages": [
             {
               "id": "899271-m10-l05-p01",
@@ -2282,7 +2520,7 @@ const manifest: LearningCourseManifest = {
         {
           "id": "899271-m10-l06",
           "title": "تدريبات الوحدة",
-          "order": 6,
+          "order": 7,
           "pages": [
             {
               "id": "899271-m10-l06-p01",
@@ -2327,29 +2565,11 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 47,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
               }
-            }
-          ]
-        },
-        {
-          "id": "899271-m10-l07",
-          "title": "نحلّ معًا",
-          "order": 7,
-          "pages": [
-            {
-              "id": "899271-m10-l07-p01",
-              "title": "نحلّ معًا: المتناظرات \u2066w = R(w)\u2069",
-              "order": 1,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 47,
-                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
-              }
             },
             {
-              "id": "899271-m10-l07-p02",
-              "title": "نحلّ معًا: لماذا تعود الآلة يسارًا؟",
-              "order": 2,
+              "id": "899271-m10-l06-p05",
+              "title": "خلاصة الوحدة 10",
+              "order": 5,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -2368,9 +2588,38 @@ const manifest: LearningCourseManifest = {
       "order": 11,
       "lessons": [
         {
+          "id": "899271-m11-l05",
+          "title": "نحلّ معًا",
+          "order": 1,
+          "pages": [
+            {
+              "id": "899271-m11-l05-p02",
+              "title": "قبل أن تبدأ الوحدة 11",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 6 · الشريحة 3"
+              }
+            },
+            {
+              "id": "899271-m11-l05-p01",
+              "title": "نحلّ معًا: كيف نقرأ سؤال بجروت؟",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 6 · الشريحة 3"
+              }
+            }
+          ]
+        },
+        {
           "id": "899271-m11-l01",
           "title": "آلة تورنغ في البجروت",
-          "order": 1,
+          "order": 2,
           "pages": [
             {
               "id": "899271-m11-l01-p01",
@@ -2424,7 +2673,7 @@ const manifest: LearningCourseManifest = {
         {
           "id": "899271-m11-l02",
           "title": "الأوتومات في البجروت",
-          "order": 2,
+          "order": 3,
           "pages": [
             {
               "id": "899271-m11-l02-p01",
@@ -2448,24 +2697,6 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 35,
                 "pdfPageEnd": 38,
                 "sourceNote": "اللقاء 6 · الشرائح 35–38"
-              }
-            }
-          ]
-        },
-        {
-          "id": "899271-m11-l03",
-          "title": "المنهاج",
-          "order": 3,
-          "pages": [
-            {
-              "id": "899271-m11-l03-p01",
-              "title": "توزيع الساعات في المنهاج",
-              "order": 1,
-              "source": {
-                "kind": "book",
-                "sourceId": "899271",
-                "pdfPageStart": 20,
-                "sourceNote": "اللقاء 6 · الشريحة 20"
               }
             }
           ]
@@ -2496,23 +2727,34 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 6 · الشريحة 3"
               }
-            }
-          ]
-        },
-        {
-          "id": "899271-m11-l05",
-          "title": "نحلّ معًا",
-          "order": 5,
-          "pages": [
+            },
             {
-              "id": "899271-m11-l05-p01",
-              "title": "نحلّ معًا: كيف نقرأ سؤال بجروت؟",
-              "order": 1,
+              "id": "899271-m11-l04-p03",
+              "title": "خلاصة الوحدة 11",
+              "order": 3,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
                 "pdfPageStart": 3,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 6 · الشريحة 3"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899271-m11-l03",
+          "title": "المنهاج",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899271-m11-l03-p01",
+              "title": "توزيع الساعات في المنهاج",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 20,
+                "sourceNote": "اللقاء 6 · الشريحة 20"
               }
             }
           ]

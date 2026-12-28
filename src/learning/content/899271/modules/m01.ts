@@ -20,9 +20,169 @@ const m01: ContentModule = {
       "order": 1,
       "pages": [
         {
+          "id": "899271-m01-l01-p02",
+          "title": "قبل أن تبدأ الوحدة 1",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 5,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
+          },
+          "blocks": [
+            {
+              "id": "m01-l01-p02-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "قبل أن تبدأ",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l01-p02-b02",
+              "type": "list",
+              "variant": "plain",
+              "title": "في نهاية هذه الوحدة تستطيع أن:",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "تعرّف الأبجدية والكلمة واللغة، وتكتب مثالًا لكل واحدة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "تميّز بين الكلمة الفارغة "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " واللغة الخالية "
+                    },
+                    {
+                      "text": "∅",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "تجد البادئات واللواحق والكلمات الجزئية لكلمة معطاة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "تقرأ لغة مكتوبة مثل "
+                    },
+                    {
+                      "text": "{aⁿbᵐ | n, m ≥ 0}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، وتقرّر هل كلمة معيّنة فيها."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l01-p02-b03",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال من الحياة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l01-p02-b04",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "رقم الهاتف سلسلة أرقام لها قواعد: طول محدّد وبداية محدّدة. مجموعة كل السلاسل التي تحقّق القواعد هي مثال على ما نسمّيه هنا "
+                },
+                {
+                  "text": "لغة",
+                  "style": "strong"
+                },
+                {
+                  "text": "، والأرقام من 0 إلى 9 هي "
+                },
+                {
+                  "text": "الأبجدية",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l01-p02-b05",
+              "type": "table",
+              "headers": [
+                "ما الذي تحتاج أن تعرفه؟",
+                "أين تراجعه؟"
+              ],
+              "rows": [
+                [
+                  "لا يلزم درس سابق",
+                  "هذه أول وحدة في الكتاب"
+                ],
+                [
+                  "قراءة قوى الأعداد مثل \u20662³\u2069",
+                  "الرياضيات المدرسية"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l01-p02-b06",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "هل كلمتا المرور ab و ba هما الكلمة نفسها؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لا، لأن ترتيب الرموز مهم",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "نعم، لأن الرموز نفسها موجودة"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "نعم، لأن الطول نفسه"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الكلمة سلسلة مرتّبة. الرموز نفسها بترتيب آخر تعطي كلمة أخرى. تذكّر هذا في كل الوحدة."
+                }
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
           "id": "899271-m01-l01-p01",
           "title": "مدخل إلى النماذج الحسابية",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -905,7 +1065,7 @@ const m01: ContentModule = {
     },
     {
       "id": "899271-m01-l04",
-      "title": "تدريب من الشرائح",
+      "title": "مهمتان: كلمات ولغات",
       "order": 4,
       "pages": [
         {
@@ -941,7 +1101,7 @@ const m01: ContentModule = {
                   "text": "د. \u2066|w| = |01102| = 5\u2069"
                 }
               ],
-              "result": "البندان أ و ج متروكان للطالب في الشرائح.",
+              "result": "البندان أ و ج: أجب عنهما في التمرينين أسفل الصفحة.",
               "origin": "book"
             },
             {
@@ -1311,351 +1471,9 @@ const m01: ContentModule = {
       ]
     },
     {
-      "id": "899271-m01-l05",
-      "title": "تدريبات الوحدة",
-      "order": 5,
-      "pages": [
-        {
-          "id": "899271-m01-l05-p01",
-          "title": "تدريبات الوحدة \u2066(1)\u2069",
-          "order": 1,
-          "source": {
-            "kind": "book",
-            "sourceId": "899271",
-            "pdfPageStart": 5,
-            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
-          },
-          "layout": "practice",
-          "blocks": [
-            {
-              "id": "m01-l05-p01-b01",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "ما طول الكلمة \u2066w = abba\u2069؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "4",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "2"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "3"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "5"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "\u2066|abba| = 4\u2069: أربعة رموز \u2066a\u2069، \u2066b\u2069، \u2066b\u2069، \u2066a\u2069."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l05-p01-b02",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "trueFalse",
-                "prompt": "الكلمة الفارغة \u2066ε\u2069 كلمة طولها 0.",
-                "answer": true,
-                "feedback": {
-                  "explanation": "\u2066ε\u2069 كلمة بلا رموز، فطولها \u2066|ε| = 0\u2069."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l05-p01-b03",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "أي مما يلي ليست بادئة للكلمة \u2066w = abc\u2069؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "bc",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "\u2066ε\u2069"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "ab"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "abc"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "البادئة بداية الكلمة: \u2066ε\u2069، \u2066a\u2069، \u2066ab\u2069، \u2066abc\u2069. أما bc فلاحقة وليست بادئة."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l05-p01-b04",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "classify",
-                "prompt": "صنّف كل كلمة: هل تنتمي إلى اللغة \u2066L = {aⁿbⁿ | n ≥ 1}\u2069؟",
-                "groups": [
-                  {
-                    "id": "g1",
-                    "text": "تنتمي"
-                  },
-                  {
-                    "id": "g2",
-                    "text": "لا تنتمي"
-                  }
-                ],
-                "items": [
-                  {
-                    "id": "c1",
-                    "text": "ab"
-                  },
-                  {
-                    "id": "c2",
-                    "text": "aabb"
-                  },
-                  {
-                    "id": "c3",
-                    "text": "aaabbb"
-                  },
-                  {
-                    "id": "c4",
-                    "text": "\u2066ε\u2069"
-                  },
-                  {
-                    "id": "c5",
-                    "text": "aab"
-                  },
-                  {
-                    "id": "c6",
-                    "text": "ba"
-                  }
-                ],
-                "assign": {
-                  "c1": "g1",
-                  "c2": "g1",
-                  "c3": "g1",
-                  "c4": "g2",
-                  "c5": "g2",
-                  "c6": "g2"
-                },
-                "feedback": {
-                  "explanation": "في L عدد a يساوي عدد b، وكل a قبل كل b، و \u2066n ≥ 1\u2069. لذلك \u2066ε\u2069 خارجها (\u2066n = 0\u2069 غير مسموح)، و aab خارجها \u2066(2 ≠ 1)\u2069، و ba خارجها (b قبل a)."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l05-p01-b05",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "wordBank",
-                "prompt": "أكمل التعريف:",
-                "segments": [
-                  "الأبجدية مجموعة ",
-                  {
-                    "blank": "w1"
-                  },
-                  " غير خالية من الرموز، و ",
-                  {
-                    "blank": "w2"
-                  },
-                  " مجموعة من الكلمات فوق الأبجدية."
-                ],
-                "bank": [
-                  "الكلمة",
-                  "اللغة",
-                  "خالية",
-                  "غير منتهية",
-                  "منتهية"
-                ],
-                "answers": {
-                  "w1": "منتهية",
-                  "w2": "اللغة"
-                },
-                "feedback": {
-                  "explanation": "الأبجدية \u2066Σ\u2069 منتهية دائمًا وغير خالية. أما اللغة فقد تكون منتهية أو غير منتهية، وهي مجموعة كلمات."
-                }
-              },
-              "origin": "teacher-enrichment"
-            }
-          ]
-        },
-        {
-          "id": "899271-m01-l05-p02",
-          "title": "تدريبات الوحدة \u2066(2)\u2069",
-          "order": 2,
-          "source": {
-            "kind": "book",
-            "sourceId": "899271",
-            "pdfPageStart": 5,
-            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
-          },
-          "layout": "practice",
-          "blocks": [
-            {
-              "id": "m01-l05-p02-b01",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "matching",
-                "prompt": "صِل كل رمز بمعناه:",
-                "left": [
-                  {
-                    "id": "l1",
-                    "text": "\u2066Σ\u2069"
-                  },
-                  {
-                    "id": "l2",
-                    "text": "\u2066ε\u2069"
-                  },
-                  {
-                    "id": "l3",
-                    "text": "∅"
-                  },
-                  {
-                    "id": "l4",
-                    "text": "\u2066|w|\u2069"
-                  },
-                  {
-                    "id": "l5",
-                    "text": "⊆"
-                  }
-                ],
-                "right": [
-                  {
-                    "id": "r2",
-                    "text": "الكلمة الفارغة"
-                  },
-                  {
-                    "id": "r5",
-                    "text": "مجموعة جزئية"
-                  },
-                  {
-                    "id": "r3",
-                    "text": "المجموعة الخالية"
-                  },
-                  {
-                    "id": "r1",
-                    "text": "الأبجدية"
-                  },
-                  {
-                    "id": "r4",
-                    "text": "طول الكلمة"
-                  }
-                ],
-                "pairs": {
-                  "l1": "r1",
-                  "l2": "r2",
-                  "l3": "r3",
-                  "l4": "r4",
-                  "l5": "r5"
-                },
-                "feedback": {
-                  "explanation": "\u2066Σ\u2069 الأبجدية، \u2066ε\u2069 الكلمة الفارغة (طولها 0)، ∅ المجموعة الخالية (لا عناصر فيها)، \u2066|w|\u2069 طول الكلمة، ⊆ مجموعة جزئية."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l05-p02-b02",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "trueFalse",
-                "prompt": "اللغة \u2066{ε}\u2069 هي نفسها اللغة ∅.",
-                "answer": false,
-                "feedback": {
-                  "explanation": "\u2066{ε}\u2069 لغة فيها كلمة واحدة هي الكلمة الفارغة، أما ∅ فلغة لا كلمة فيها أبدًا."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l05-p02-b03",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "كم بادئة مختلفة للكلمة \u2066w = 0110\u2069 (مع \u2066ε\u2069 والكلمة نفسها)؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "5",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "4"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "6"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "10"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "البادئات: \u2066ε\u2069، \u20660\u2069، \u206601\u2069، \u2066011\u2069، \u20660110\u2069 — خمس. لكل كلمة طولها n بالضبط \u2066n + 1\u2069 بادئة."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l05-p02-b04",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "trueFalse",
-                "prompt": "\u2066{b, ab} ⊆ {aⁿbᵐ | n, m ≥ 0}\u2069",
-                "answer": true,
-                "feedback": {
-                  "explanation": "\u2066b\u2069: \u2066n = 0\u2069، \u2066m = 1\u2069. \u2066ab\u2069: \u2066n = 1\u2069، \u2066m = 1\u2069. كلتاهما في اللغة، فالمجموعة جزئية منها."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l05-p02-b05",
-              "type": "practice",
-              "question": {
-                "kind": "shortInput",
-                "prompt": "ما أقصر كلمة في اللغة \u2066L = {aⁿbᵐ | n ≥ 2، m ≥ 1}\u2069؟ (اكتب الكلمة)",
-                "answer": "aab",
-                "feedback": {
-                  "explanation": "أصغر قيم مسموحة: \u2066n = 2\u2069، \u2066m = 1\u2069، فالكلمة aab وطولها 3."
-                }
-              },
-              "origin": "teacher-enrichment"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "899271-m01-l06",
       "title": "نحلّ معًا",
-      "order": 6,
+      "order": 5,
       "pages": [
         {
           "id": "899271-m01-l06-p01",
@@ -2003,6 +1821,531 @@ const m01: ContentModule = {
                 },
                 {
                   "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899271-m01-l05",
+      "title": "تدريبات الوحدة",
+      "order": 6,
+      "pages": [
+        {
+          "id": "899271-m01-l05-p01",
+          "title": "تدريبات الوحدة \u2066(1)\u2069",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 5,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
+          },
+          "layout": "practice",
+          "blocks": [
+            {
+              "id": "m01-l05-p01-b01",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما طول الكلمة \u2066w = abba\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "4",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "2"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "3"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "5"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "\u2066|abba| = 4\u2069: أربعة رموز \u2066a\u2069، \u2066b\u2069، \u2066b\u2069، \u2066a\u2069."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p01-b02",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "الكلمة الفارغة \u2066ε\u2069 كلمة طولها 0.",
+                "answer": true,
+                "feedback": {
+                  "explanation": "\u2066ε\u2069 كلمة بلا رموز، فطولها \u2066|ε| = 0\u2069."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p01-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أي مما يلي ليست بادئة للكلمة \u2066w = abc\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "bc",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066ε\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "abc"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "البادئة بداية الكلمة: \u2066ε\u2069، \u2066a\u2069، \u2066ab\u2069، \u2066abc\u2069. أما bc فلاحقة وليست بادئة."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p01-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "classify",
+                "prompt": "صنّف كل كلمة: هل تنتمي إلى اللغة \u2066L = {aⁿbⁿ | n ≥ 1}\u2069؟",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "تنتمي"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "لا تنتمي"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "aabb"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "aaabbb"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "\u2066ε\u2069"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "aab"
+                  },
+                  {
+                    "id": "c6",
+                    "text": "ba"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g1",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g2",
+                  "c6": "g2"
+                },
+                "feedback": {
+                  "explanation": "في L عدد a يساوي عدد b، وكل a قبل كل b، و \u2066n ≥ 1\u2069. لذلك \u2066ε\u2069 خارجها (\u2066n = 0\u2069 غير مسموح)، و aab خارجها \u2066(2 ≠ 1)\u2069، و ba خارجها (b قبل a)."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p01-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "wordBank",
+                "prompt": "أكمل التعريف:",
+                "segments": [
+                  "الأبجدية مجموعة ",
+                  {
+                    "blank": "w1"
+                  },
+                  " غير خالية من الرموز، و ",
+                  {
+                    "blank": "w2"
+                  },
+                  " مجموعة من الكلمات فوق الأبجدية."
+                ],
+                "bank": [
+                  "الكلمة",
+                  "اللغة",
+                  "خالية",
+                  "غير منتهية",
+                  "منتهية"
+                ],
+                "answers": {
+                  "w1": "منتهية",
+                  "w2": "اللغة"
+                },
+                "feedback": {
+                  "explanation": "الأبجدية \u2066Σ\u2069 منتهية دائمًا وغير خالية. أما اللغة فقد تكون منتهية أو غير منتهية، وهي مجموعة كلمات."
+                }
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m01-l05-p02",
+          "title": "تدريبات الوحدة \u2066(2)\u2069",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 5,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
+          },
+          "layout": "practice",
+          "blocks": [
+            {
+              "id": "m01-l05-p02-b01",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "matching",
+                "prompt": "صِل كل رمز بمعناه:",
+                "left": [
+                  {
+                    "id": "l1",
+                    "text": "\u2066Σ\u2069"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "\u2066ε\u2069"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "∅"
+                  },
+                  {
+                    "id": "l4",
+                    "text": "\u2066|w|\u2069"
+                  },
+                  {
+                    "id": "l5",
+                    "text": "⊆"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r2",
+                    "text": "الكلمة الفارغة"
+                  },
+                  {
+                    "id": "r5",
+                    "text": "مجموعة جزئية"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "المجموعة الخالية"
+                  },
+                  {
+                    "id": "r1",
+                    "text": "الأبجدية"
+                  },
+                  {
+                    "id": "r4",
+                    "text": "طول الكلمة"
+                  }
+                ],
+                "pairs": {
+                  "l1": "r1",
+                  "l2": "r2",
+                  "l3": "r3",
+                  "l4": "r4",
+                  "l5": "r5"
+                },
+                "feedback": {
+                  "explanation": "\u2066Σ\u2069 الأبجدية، \u2066ε\u2069 الكلمة الفارغة (طولها 0)، ∅ المجموعة الخالية (لا عناصر فيها)، \u2066|w|\u2069 طول الكلمة، ⊆ مجموعة جزئية."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p02-b02",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "اللغة \u2066{ε}\u2069 هي نفسها اللغة ∅.",
+                "answer": false,
+                "feedback": {
+                  "explanation": "\u2066{ε}\u2069 لغة فيها كلمة واحدة هي الكلمة الفارغة، أما ∅ فلغة لا كلمة فيها أبدًا."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p02-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "كم بادئة مختلفة للكلمة \u2066w = 0110\u2069 (مع \u2066ε\u2069 والكلمة نفسها)؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "5",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "4"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "6"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "10"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "البادئات: \u2066ε\u2069، \u20660\u2069، \u206601\u2069، \u2066011\u2069، \u20660110\u2069 — خمس. لكل كلمة طولها n بالضبط \u2066n + 1\u2069 بادئة."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p02-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "\u2066{b, ab} ⊆ {aⁿbᵐ | n, m ≥ 0}\u2069",
+                "answer": true,
+                "feedback": {
+                  "explanation": "\u2066b\u2069: \u2066n = 0\u2069، \u2066m = 1\u2069. \u2066ab\u2069: \u2066n = 1\u2069، \u2066m = 1\u2069. كلتاهما في اللغة، فالمجموعة جزئية منها."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p02-b05",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "ما أقصر كلمة في اللغة \u2066L = {aⁿbᵐ | n ≥ 2، m ≥ 1}\u2069؟ (اكتب الكلمة)",
+                "answer": "aab",
+                "feedback": {
+                  "explanation": "أصغر قيم مسموحة: \u2066n = 2\u2069، \u2066m = 1\u2069، فالكلمة aab وطولها 3."
+                }
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m01-l05-p03",
+          "title": "خلاصة الوحدة 1",
+          "order": 3,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 5,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
+          },
+          "blocks": [
+            {
+              "id": "m01-l05-p03-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "خلاصة الوحدة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p03-b02",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "الكلمة",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " سلسلة منتهية ومرتّبة من رموز الأبجدية، وطولها "
+                    },
+                    {
+                      "text": "|w|",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "اللغة",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " مجموعة كلمات، وقد تكون منتهية أو غير منتهية."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " كلمة طولها 0. أما "
+                    },
+                    {
+                      "text": "∅",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " فلغة لا كلمات فيها."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "البادئة من أول الكلمة، واللاحقة من آخرها، والكلمة الجزئية قطعة متتالية منها."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p03-b03",
+              "type": "table",
+              "headers": [
+                "خطأ شائع",
+                "الصواب"
+              ],
+              "rows": [
+                [
+                  "\u2066ε\u2069 هي نفسها ∅",
+                  "\u2066ε\u2069 كلمة، و ∅ لغة. اللغة \u2066{ε}\u2069 فيها كلمة واحدة، فهي ليست خالية"
+                ],
+                [
+                  "012 كلمة جزئية من 01102",
+                  "الكلمة الجزئية قطعة متتالية، والرموز 0 ثم 1 ثم 2 لا تظهر متتالية فيها"
+                ],
+                [
+                  "في \u2066aⁿbᵐ\u2069 يجب أن يتساوى العددان",
+                  "n و m مستقلّان. التساوي شرط في \u2066aⁿbⁿ\u2069 فقط"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p03-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "كم كلمة في اللغة \u2066{ε, a, aa}\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "2"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "3",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "0"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "عدد غير منتهٍ"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "\u2066ε\u2069 كلمة مثل غيرها، فنعدّها: \u2066ε\u2069 و a و aa. المجموع ثلاث كلمات."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p03-b05",
+              "type": "table",
+              "headers": [
+                "في كتاب «حلول امتحانات بجروت»",
+                "كيف تفيدك هذه الوحدة؟"
+              ],
+              "rows": [
+                [
+                  "بجروت موعد بديل صيف 2025 · السؤال 7 أ",
+                  "نكتب كلمة بطول معيّن من لغة معطاة"
+                ],
+                [
+                  "بجروت صيف 2024 · السؤال 9 ب \u2066(1)\u2069",
+                  "نقرّر هل الكلمة تتبع للغة"
+                ],
+                [
+                  "بجروت موعد بديل صيف 2026 · السؤال 7 ب \u2066(1)\u2069",
+                  "نجد أقصر كلمة في لغة"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p03-b06",
+              "type": "callout",
+              "kind": "tip",
+              "title": "الخطوة التالية",
+              "spans": [
+                {
+                  "text": "إذا أجبت عن السؤال أعلاه وحدك وفهمت الأخطاء الشائعة، فانتقل إلى الوحدة 2: "
+                },
+                {
+                  "text": "الأوتومات المنتهي الحتمي",
+                  "style": "strong"
+                },
+                {
+                  "text": ". وإلا فارجع إلى صفحة «نحلّ معًا» في هذه الوحدة، ثم إلى التدريبات."
                 }
               ],
               "origin": "teacher-enrichment"
