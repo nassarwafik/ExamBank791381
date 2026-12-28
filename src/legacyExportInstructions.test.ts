@@ -40,7 +40,9 @@ describe("19B — legacy AI-export instructions moved out of the initial graph, 
     expect(app).not.toContain("أنشئ مستند امتحان احترافيًا وجاهزًا للطباعة");
     // H2-1: the whole export loads on demand (./flatExam/tools), its wording with it; App never imports the wording itself.
     expect(app).not.toContain("legacyExportInstructions");
-    expect(app).toMatch(/try \{\s*const \{ downloadAiExport \} = await loadFlatExamTools\(\);\s*await downloadAiExport\(exam\);/);
-    expect(fs.readFileSync(path.join(repo, "src/flatExam/exportForAi.ts"), "utf8")).toContain("instructionsForAI: legacyExportInstructionsForAI(),");
+    const editor = fs.readFileSync(path.join(repo, "src/flatExam/useLegacyExamEditor.ts"), "utf8");   // H2-3: the handler lives in the editor's hook
+    expect(editor).not.toContain("legacyExportInstructions");
+    expect(editor).toMatch(/try \{\s*const \{ downloadAiExport \} = await loadFlatExamTools\(\);\s*await downloadAiExport\(exam\);/);
+    expect(fs.readFileSync(path.join(repo, "src/flatExam/aiExportDocument.ts"), "utf8")).toContain("instructionsForAI: legacyExportInstructionsForAI(),");
   });
 });
