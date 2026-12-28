@@ -4,7 +4,7 @@
 // בגרויות and GuyAI, in Hebrew. The exam's words are TRANSLATED to Arabic for this book (owner: «أي امتحان باللغة العبرية ترجمه للعربية»)
 // and stay origin "book" (sourced to the PDF page); the drawing keeps its two Hebrew words, translated beside it. Every answer and worked
 // solution was written for this book (origin "teacher-enrichment"). Track «מודלים חישוביים» only: the questions 7–9, pages 9–11.
-import { STEM, FIG, FORMULA, TABLE, TF, INPUT, NOTE, TEACHER_TOO, Q, BUILD_FA, BUILD_MACHINE, WORD_IN, dfa, pda, WRITE } from "../dsl.mjs";
+import { STEM, ASK, FIG, FORMULA, TABLE, TF, INPUT, NOTE, TEACHER_TOO, Q, BUILD_FA, BUILD_MACHINE, WORD_IN, dfa, pda, WRITE } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 const odd = (w, letters) => [...w].filter(c => letters.includes(c)).length % 2 === 1;
@@ -52,6 +52,7 @@ export default {
   short: "تجريبي 1",
   description: "امتحان تجريبي (ليس بجروت رسميًّا) لنموذج 899271، من إعداد GOOL وGuyAI، مترجم من العبريّة. مسار «موديلات حسابية»: الأسئلة 7–9. لكل سؤال الإجابة الصحيحة والحل.",
   pdf: "899271-1.pdf",
+  exam: { kind: "mock", source: "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة" },
   lessons: [
     {
       title: "عن الامتحان",
@@ -165,7 +166,7 @@ export default {
           STEM("**ج.** أمامكم أوتومات راصّة محدود يتلقّى اللغة `L`. في الأوتومات كل الحالات والانتقالات ورموز القراءة اللازمة. لكن في الانتقالات، ما عدا التي بين q0 وq1، تنقص الإشارة التي في رأس الراصّة والعمليّة على الراصّة (هذه الانتقالات مرقّمة من 1 حتى 14). بالإضافة إلى ذلك، لا إشارة في الأوتومات إلى الحالات المتلقّية."),
           STEM("لكلّ انتقال مرقّم، اكتبوا رقمه وأكمِلوا الكتابة الناقصة: الإشارة التي في رأس الراصّة، والعمليّة على الراصّة (ادفع / اسحب / بلا تغيير). وبالإضافة إلى ذلك، اكتبوا ما هي الحالات المتلقّية في الأوتومات (لا حاجة لنسخ الأوتومات إلى دفتر الامتحان)."),
           FIG("53fd542cc73fec3f", "أوتومات راصّة بتسع حالات q0 حتى q8، وq0 حالة البداية. بين q0 وq1 أربعة انتقالات مكتوبة بالكامل: من q0 إلى q1: a والراصّة فارغة ادفع S، وa مع A ادفع A. من q1 إلى q0: a مع S ادفع A، وa مع A ادفع A. الانتقالات المرقّمة، وعليها رمز القراءة فقط: 1 من q0 إلى q2 بـ b؛ 2 من q2 إلى نفسها بـ b؛ 3 من q2 إلى q3 بـ b؛ 4 من q3 إلى q4 بـ c؛ 5 من q4 إلى q3 بـ c؛ 6 من q1 إلى q5 بـ b؛ 7 من q5 إلى q6 بـ b؛ 8 من q6 إلى q5 بـ b؛ 9 من q1 إلى q7 بـ c؛ 10 من q6 إلى q7 بـ c؛ 11 من q7 إلى نفسها بـ c؛ 12 من q1 إلى q8 بـ c؛ 13 من q6 إلى q8 بـ c؛ 14 من q7 إلى q8 بـ c."),
-          STEM("في الرسم كلمتان بالعبريّة: «דחוף» = **ادفع**، و«מחסנית ריקה» = **الراصّة فارغة** (تُكتب في الكتاب `⏊`: لا شيء فوق القاع)."),
+          ASK("في الرسم كلمتان بالعبريّة: «דחוף» = **ادفع**، و«מחסנית ריקה» = **الراصّة فارغة** (تُكتب في الكتاب `⏊`: لا شيء فوق القاع)."),
           BUILD_MACHINE({
             intro: "ابنِ أوتومات الراصّة كاملًا بالحالات q0 حتى q8 كما في الرسم: الانتقالات بين q0 وq1 كما هي، وأكمِل رأس الراصّة والعمليّة في الانتقالات 1–14، وعلّم حالات القبول.",
             reference: PDA_8, maxStates: 9,

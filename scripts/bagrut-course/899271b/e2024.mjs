@@ -3,7 +3,7 @@
 // The exam's words and drawings are transcribed from the owner's PDF «899271-2024.pdf» (origin "book"); every answer and worked solution
 // was written for this book (origin "teacher-enrichment"). Owner decision (2026-12-14): the book holds the computational-models track only
 // (here the questions 9–11, pages 13–15); chapter 1 and the two other tracks of chapter 2 are left out.
-import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, TEACHER, Q, BUILD_FA, BUILD_MACHINE, TRACE, WORD_IN, dfa, pda, tm, WRITE } from "../dsl.mjs";
+import { STEM, ASK, FIG, FORMULA, TABLE, MC, TF, NOTE, TEACHER, Q, BUILD_FA, BUILD_MACHINE, TRACE, WORD_IN, dfa, pda, tm, WRITE } from "../dsl.mjs";
 
 // ── the machines of this exam ─────────────────────────────────────────────────────────────────────────────────────────
 /** 9 ب (2): a partial DFA — the states remember the parity of #a + #c and the last letter (after a no b, after b no c). */
@@ -48,6 +48,7 @@ export default {
   short: "صيف 2024",
   description: "امتحان البجروت صيف 2024 (نموذج 899271)، مسار «موديلات حسابية»: الأسئلة 9–11. لكل سؤال الإجابة الصحيحة والحل.",
   pdf: "899271-2024.pdf",
+  exam: { kind: "official", source: "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)" },
   lessons: [
     {
       title: "عن الامتحان",
@@ -286,9 +287,9 @@ export default {
           TEACHER("في الحالة 2 فرضنا ما يفرضه رسم الامتحان: علامة بداية الشريط ├ في أوّل خانة، ولا يُكتب فوقها. لو كانت قبل الكلمة خانة فارغة (∆) بدل ├ لكتبت الآلة $ فيها ووصلت إلى q7.", "2. العدد الثاني يساوي صفرًا"),
         ]),
         Q("جرّب بنفسك: آلة تورنغ من السؤال 11", 15, [
-          STEM("الآلة نفسها من السؤال 11. بعد أن تجيب، شغّلها خطوة بخطوة على الكلمات وتابِع الشريط والرأس."),
+          ASK("الآلة نفسها من السؤال 11. بعد أن تجيب، شغّلها خطوة بخطوة على الكلمات وتابِع الشريط والرأس."),
           TRACE(ABS_DIFF, { words: ["1#111", "11#1", "#11", "11#", "#"], tapes: [["1#111", "$11$"], ["11#1", "$1$"], ["#11", "$11$"], ["#", "$$"], ["1#1", "$$"], ["111#1", "$11$"]], title: "شغّل آلة السؤال 11 خطوة بخطوة", description: "اختر كلمة، ثم «الخطوة التالية». في `11#` لاحظ أين تتوقّف الآلة." }),
-        ]),
+        ], { own: true }),
       ],
     },
   ],

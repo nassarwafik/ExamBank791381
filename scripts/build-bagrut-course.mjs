@@ -121,13 +121,14 @@ export function buildCourse({ COURSE, UNITS }) {
           const note = p.from !== undefined ? plain(p.from) + " — " + plain(u.title) : plain(u.title);
           return {
             id: COURSE.id + "-" + pid, title: plain(p.title), order: pi + 1,
-            source: { kind: "book", sourceId: COURSE.id, pdfPageStart: p.pdf, sourceNote: COURSE.sourceNote + " — " + note },
+            source: { kind: "book", sourceId: COURSE.id, pdfPageStart: p.pdf, ...(COURSE.examSources ? examSource(u, p, blocks) : { sourceNote: COURSE.sourceNote + " — " + note }) },
             blocks,
           };
         }),
       };
     });
     if (COURSE.examMap) addExamMap(lessons);
+    if (COURSE.examSources) addSourceMap(u, lessons);
     modules.push({ id: COURSE.id + "-" + mid, title: plain(u.title), ...(u.short ? { shortTitle: plain(u.short) } : {}), ...(u.description ? { description: plain(u.description) } : {}), order: ui + 1, lessons });
   });
   return { modules: COURSE.isolateNotation ? isolated(modules) : modules, figures };
@@ -175,6 +176,64 @@ function addExamMap(lessons) {
         const counts = kindsOf(p.blocks);
         return [cut < 0 ? p.title : p.title.slice(0, cut), cut < 0 ? "—" : p.title.slice(cut + 3), counts.size ? kindsText(counts) : "تعليمات"];
       }) },
+  );
+}
+
+// ── EDU-09 (docs/enterprise-edu09-exam-sources.md) — where a page comes from, said on the page ─────────────────────────────────
+// For a course that asks for it (`COURSE.examSources`), every exam names its kind and its source (`exam: { kind, source }`): a page that
+// prints a question of the exam is sourced to it — never a mock exam as a Bagrut one — and a page written for the book (`own: true`) says
+// so and prints nothing as the exam's. The exam's first page ends with two derived blocks of ids of their own (`-sNN`): what is the
+// exam's and what is the book's, and the map «what the exam asks → how it is answered here». Neither tells an answer.
+function examSource(u, p, blocks) {
+  if (!["official", "mock"].includes(u.exam?.kind) || !u.exam.source?.trim()) throw new Error("an exam names its kind and its source: " + u.title);
+  if (!p.own) return { sourceNote: plain(u.exam.source), exam: u.exam.kind };
+  const printed = blocks.find(b => b.origin === "book");
+  if (printed) throw new Error("a page of the book's own prints a block as the exam's: " + p.title + " " + printed.id);
+  return { sourceNote: "صفحة من إعداد الكتاب، على سؤال من: " + plain(u.exam.source) };
+}
+const ASKED = {
+  claim: "قرار، مع تعليل أو مثال مناقض", words: "قرار لكل كلمة، مع تعليل", regular: "قرار: نظاميّة أم لا، مع تعليل", nonregular: "برهان مكتوب",
+  closure: "برهان مكتوب", trace: "متابعة الآلة وكتابة الشريط الأخير", cases: "قرار لكل حالة، مع تفسير", example: "كتابة كلمات مناسبة",
+};
+const isBuild = b => b.type === "simulation" && (b.simulationType === "automaton-design" || b.simulationType === "machine-design");
+/** [what the exam asks, how the page is answered], from the page's own blocks. A page may say `asks` itself where the blocks cannot. */
+function askedAndAnswered(p, own) {
+  const kinds = new Set(p.blocks.map(b => (b.type === "practice" ? b.question.kind : isBuild(b) ? "build" : b.simulationType === "automaton-lab-start" ? "lab" : b.type === "simulation" ? "run" : b.guidedType === "write-reasoning" ? "write" : null)).filter(Boolean));
+  const asked = [], here = [];
+  const written = p.blocks.find(b => b.guidedType === "write-reasoning");
+  const complete = /أكمِلوا/.test(p.title);   // the exam prints a part of the machine; the book's editor starts empty
+  if (written) asked.push(ASKED[written.config.kind]);
+  else if (kinds.has("multipleChoice") || kinds.has("shortInput")) asked.push("كتابة الجواب");
+  else if (kinds.has("trueFalse")) asked.push("قرار");
+  if (kinds.has("build")) asked.push(complete ? "إكمال آلة معطاة" : "بناء آلة");
+  if (kinds.has("write")) here.push("تكتب أوّلًا وتراجع بنفسك (بلا فحص آليّ)");
+  if (kinds.has("multipleChoice")) here.push("اختيار من متعدد");
+  if (kinds.has("trueFalse")) here.push("صحيح / غير صحيح");
+  if (kinds.has("shortInput")) here.push("كتابة جواب قصير");
+  if (kinds.has("build")) here.push((complete ? "تبني الآلة كاملة" : "تبني الآلة") + " ويفحصها الخادم");
+  if (kinds.has("lab")) here.push("تبني الآلة في المختبر (بلا فحص آليّ)");
+  if (kinds.has("run")) here.push("تشغّل الآلة خطوة بخطوة");
+  if (!here.length) throw new Error("a question page without a way to answer: " + p.title);
+  return [own ? "ليس من الامتحان: من إعداد الكتاب" : asked.join("؛ "), here.join("؛ ")];
+}
+function addSourceMap(u, lessons) {
+  if (lessons[0]?.title !== "عن الامتحان") throw new Error("the source map goes on the page «عن الامتحان», the exam's first lesson");
+  const about = lessons[0].pages[0], pid = about.id.slice(about.id.indexOf("-") + 1), official = u.exam.kind === "official";
+  about.blocks.push(
+    { id: pid + "-s01", type: "table", origin: "teacher-enrichment", caption: "ما الذي من الامتحان، وما الذي من الكتاب؟", headers: ["ما تراه", "مصدره"], rows: [
+      ["نصّ الأسئلة والرسومات والترقيم", official ? "امتحان بجروت رسمي" : "امتحان تجريبي، ليس بجروت رسميًّا. النصّ هنا ترجمة"],
+      ["خيارات الإجابة، وصناديق الكتابة، والملاحظات", "الكتاب. في الامتحان تكتب الجواب بنفسك"],
+      ["الحلول", "الكتاب. حلول مقترحة، وقد يوجد حل آخر صحيح"],
+      ["العلامات", "لا يعرض الكتاب سلّم تصحيح رسميًّا"],
+      ["فرق بين النصّ هنا وملف الامتحان", "ملف الامتحان هو المعتمد"],
+    ] },
+    { id: pid + "-s02", type: "table", origin: "teacher-enrichment", caption: "ماذا يطلب الامتحان، وكيف تجيب هنا؟", headers: ["السؤال", "ما يطلبه الامتحان", "كيف تجيب هنا"],
+      rows: lessons.slice(1).flatMap((l, li) => l.pages.map((p, pi) => {
+        const src = u.lessons[li + 1].pages[pi];
+        const [asked, here] = askedAndAnswered(p, src.own === true);
+        const cut = p.title.indexOf(" — ");
+        return [cut < 0 ? p.title : p.title.slice(0, cut), src.asks ? plain(src.asks) : asked, here];
+      })) },
   );
 }
 

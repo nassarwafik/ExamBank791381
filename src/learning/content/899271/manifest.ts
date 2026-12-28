@@ -2179,7 +2179,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m11-l01-p03",
-              "title": "بجروت 2020 وسلّم التصحيح",
+              "title": "بجروت 2020 والأخطاء الشائعة",
               "order": 3,
               "source": {
                 "kind": "book",

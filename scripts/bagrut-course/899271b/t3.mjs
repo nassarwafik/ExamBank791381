@@ -3,7 +3,7 @@
 // A MOCK exam by GOOL בגרויות and GuyAI (not a Bagrut exam), in Hebrew: its words are TRANSLATED to Arabic for this book (owner decisions
 // 2026-12-14) and stay origin "book" (sourced to the PDF page); the drawing has no word. Every answer and worked solution was written for
 // this book (origin "teacher-enrichment"). Track «מודלים חישוביים» only: the questions 7–9, pages 9–11.
-import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, Q, BUILD_MACHINE, TRACE, pda, tm, WRITE } from "../dsl.mjs";
+import { STEM, ASK, FIG, FORMULA, TABLE, MC, TF, NOTE, Q, BUILD_MACHINE, TRACE, pda, tm, WRITE } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 const L8B = w => { const m = /^(a*)(b*)(c*)$/.exec(w); return !!m && m[1].length >= 2 && m[3].length === m[1].length + 2 * m[2].length; };
@@ -32,6 +32,7 @@ export default {
   short: "تجريبي 3",
   description: "امتحان تجريبي (ليس بجروت رسميًّا) لنموذج 899271، من إعداد GOOL وGuyAI، مترجم من العبريّة. مسار «موديلات حسابية»: الأسئلة 7–9. لكل سؤال الإجابة الصحيحة والحل.",
   pdf: "899271-3.pdf",
+  exam: { kind: "mock", source: "امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة" },
   lessons: [
     {
       title: "عن الامتحان",
@@ -200,10 +201,10 @@ export default {
             أمثلة: \`b\` ← \`ab\`، \`abb\` ← \`aabb\`، \`bbab\` ← \`abbab\`، \`aa\` ← \`aa\`.`),
         ]),
         Q("جرّب بنفسك: آلة تورنغ من السؤال 9", 10, [
-          STEM("الآلة نفسها من السؤال 9. بعد أن تجيب، شغّلها خطوة بخطوة على الكلمات وتابِع الشريط والرأس."),
+          ASK("الآلة نفسها من السؤال 9. بعد أن تجيب، شغّلها خطوة بخطوة على الكلمات وتابِع الشريط والرأس."),
           TRACE(INSERT_A, { words: ["b", "abb", "bbab", "a", "aa"], title: "شغّل آلة السؤال 9 خطوة بخطوة", tapes: [["b", "ab"], ["abb", "aabb"], ["bbab", "abbab"], ["aa", "aa"]] }),
           NOTE("ملاحظة", "في رسم الامتحان علامة بداية الشريط مكتوبة ⊣، وفي محاكي الكتاب ├. المعنى واحد."),
-        ]),
+        ], { own: true }),
       ],
     },
   ],
