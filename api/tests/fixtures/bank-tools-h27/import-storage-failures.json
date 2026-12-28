@@ -1,0 +1,110 @@
+{
+ "create bank": {
+  "log": [
+   "create raw",
+   "create bank",
+   "create assets"
+  ],
+  "stored": [
+   "bank/index/questions-index.json"
+  ]
+ },
+ "upload assets/": {
+  "log": [
+   "create raw",
+   "create bank",
+   "create assets",
+   "upload assets/791381/2025/v1/1b56b50ac4e976f488f1.png image/png"
+  ],
+  "stored": [
+   "bank/index/questions-index.json"
+  ]
+ },
+ "upload raw/": {
+  "log": [
+   "create raw",
+   "create bank",
+   "create assets",
+   "upload assets/791381/2025/v1/1b56b50ac4e976f488f1.png image/png",
+   "upload assets/791381/2025/v1/45ae705277879f7f01d7.jpg image/jpeg",
+   "upload assets/791381/2025/v1/75d51d329b4f370eea5b.gif image/gif",
+   "upload assets/791381/2025/v1/d7cec322281d62558a15.webp image/webp",
+   "upload raw/html/791381-2025-v1.html text/html; charset=utf-8"
+  ],
+  "stored": [
+   "bank/index/questions-index.json",
+   "assets/791381/2025/v1/1b56b50ac4e976f488f1.png",
+   "assets/791381/2025/v1/45ae705277879f7f01d7.jpg",
+   "assets/791381/2025/v1/75d51d329b4f370eea5b.gif",
+   "assets/791381/2025/v1/d7cec322281d62558a15.webp"
+  ]
+ },
+ "upload bank/sources/": {
+  "log": [
+   "create raw",
+   "create bank",
+   "create assets",
+   "upload assets/791381/2025/v1/1b56b50ac4e976f488f1.png image/png",
+   "upload assets/791381/2025/v1/45ae705277879f7f01d7.jpg image/jpeg",
+   "upload assets/791381/2025/v1/75d51d329b4f370eea5b.gif image/gif",
+   "upload assets/791381/2025/v1/d7cec322281d62558a15.webp image/webp",
+   "upload raw/html/791381-2025-v1.html text/html; charset=utf-8",
+   "upload bank/sources/791381-2025-v1.json application/json; charset=utf-8"
+  ],
+  "stored": [
+   "bank/index/questions-index.json",
+   "raw/html/791381-2025-v1.html",
+   "assets/791381/2025/v1/1b56b50ac4e976f488f1.png",
+   "assets/791381/2025/v1/45ae705277879f7f01d7.jpg",
+   "assets/791381/2025/v1/75d51d329b4f370eea5b.gif",
+   "assets/791381/2025/v1/d7cec322281d62558a15.webp"
+  ]
+ },
+ "read bank/index/": {
+  "log": [
+   "create raw",
+   "create bank",
+   "create assets",
+   "upload assets/791381/2025/v1/1b56b50ac4e976f488f1.png image/png",
+   "upload assets/791381/2025/v1/45ae705277879f7f01d7.jpg image/jpeg",
+   "upload assets/791381/2025/v1/75d51d329b4f370eea5b.gif image/gif",
+   "upload assets/791381/2025/v1/d7cec322281d62558a15.webp image/webp",
+   "upload raw/html/791381-2025-v1.html text/html; charset=utf-8",
+   "upload bank/sources/791381-2025-v1.json application/json; charset=utf-8",
+   "read bank/index/questions-index.json"
+  ],
+  "stored": [
+   "bank/index/questions-index.json",
+   "bank/sources/791381-2025-v1.json",
+   "raw/html/791381-2025-v1.html",
+   "assets/791381/2025/v1/1b56b50ac4e976f488f1.png",
+   "assets/791381/2025/v1/45ae705277879f7f01d7.jpg",
+   "assets/791381/2025/v1/75d51d329b4f370eea5b.gif",
+   "assets/791381/2025/v1/d7cec322281d62558a15.webp"
+  ]
+ },
+ "write bank/index/": {
+  "log": [
+   "create raw",
+   "create bank",
+   "create assets",
+   "upload assets/791381/2025/v1/1b56b50ac4e976f488f1.png image/png",
+   "upload assets/791381/2025/v1/45ae705277879f7f01d7.jpg image/jpeg",
+   "upload assets/791381/2025/v1/75d51d329b4f370eea5b.gif image/gif",
+   "upload assets/791381/2025/v1/d7cec322281d62558a15.webp image/webp",
+   "upload raw/html/791381-2025-v1.html text/html; charset=utf-8",
+   "upload bank/sources/791381-2025-v1.json application/json; charset=utf-8",
+   "read bank/index/questions-index.json",
+   "write bank/index/questions-index.json application/json; charset=utf-8"
+  ],
+  "stored": [
+   "bank/index/questions-index.json",
+   "bank/sources/791381-2025-v1.json",
+   "raw/html/791381-2025-v1.html",
+   "assets/791381/2025/v1/1b56b50ac4e976f488f1.png",
+   "assets/791381/2025/v1/45ae705277879f7f01d7.jpg",
+   "assets/791381/2025/v1/75d51d329b4f370eea5b.gif",
+   "assets/791381/2025/v1/d7cec322281d62558a15.webp"
+  ]
+ }
+}

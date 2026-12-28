@@ -1,0 +1,116 @@
+{
+ "unsafe variant": {
+  "status": 400,
+  "jsonBody": {
+   "ok": false,
+   "error": "معرّف المصدر غير صالح."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "unsafe source": {
+  "status": 400,
+  "jsonBody": {
+   "ok": false,
+   "error": "معرّف المصدر غير صالح."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "nothing given": {
+  "status": 400,
+  "jsonBody": {
+   "ok": false,
+   "error": "معرّف المصدر غير صالح."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "no code": {
+  "status": 500,
+  "jsonBody": {
+   "ok": false,
+   "error": "تعذر استيراد ملف HTML حاليًا."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "year out of range": {
+  "status": 500,
+  "jsonBody": {
+   "ok": false,
+   "error": "تعذر استيراد ملف HTML حاليًا."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "year not whole": {
+  "status": 500,
+  "jsonBody": {
+   "ok": false,
+   "error": "تعذر استيراد ملف HTML حاليًا."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "short body": {
+  "status": 500,
+  "jsonBody": {
+   "ok": false,
+   "error": "تعذر استيراد ملف HTML حاليًا."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "no questions": {
+  "status": 500,
+  "jsonBody": {
+   "ok": false,
+   "error": "تعذر استيراد ملف HTML حاليًا."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "save without storage": {
+  "status": 503,
+  "headers": {
+   "Cache-Control": "no-store",
+   "Pragma": "no-cache"
+  },
+  "jsonBody": {
+   "ok": false,
+   "code": "OPERATOR_GATE_UNAVAILABLE",
+   "error": "تعذر التحقق من صلاحية هذه الأداة حاليًا. حاول مرة أخرى."
+  }
+ },
+ "preview without storage": {
+  "status": 503,
+  "headers": {
+   "Cache-Control": "no-store",
+   "Pragma": "no-cache"
+  },
+  "jsonBody": {
+   "ok": false,
+   "code": "OPERATOR_GATE_UNAVAILABLE",
+   "error": "تعذر التحقق من صلاحية هذه الأداة حاليًا. حاول مرة أخرى."
+  }
+ },
+ "anonymous": {
+  "status": 401,
+  "jsonBody": {
+   "ok": false,
+   "error": "Unauthorized"
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ }
+}

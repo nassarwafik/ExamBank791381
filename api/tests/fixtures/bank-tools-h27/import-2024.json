@@ -1,0 +1,3851 @@
+{
+ "response": {
+  "status": 200,
+  "jsonBody": {
+   "ok": true,
+   "previewOnly": false,
+   "savedToBank": true,
+   "source": {
+    "sourceId": "791381-2024",
+    "examCode": "791381",
+    "year": 2024,
+    "variant": null,
+    "title": "791381-2024",
+    "sha256": "f6aea1dd604042401c500c56af4954bf6d93ec20f53ddd4dccedc5d69ee5e848"
+   },
+   "questions": {
+    "total": 43,
+    "bySection": {
+     "LEGACY": 43
+    },
+    "byType": {
+     "multipleChoice": 1,
+     "shortAnswer": 42
+    },
+    "answered": 37,
+    "manualAnswers": 6,
+    "withImages": 0,
+    "manualAnswerQuestionIds": [
+     "791381-2024-c3",
+     "791381-2024-c4",
+     "791381-2024-c22",
+     "791381-2024-c38",
+     "791381-2024-c41",
+     "791381-2024-c42"
+    ]
+   },
+   "answerEnrichment": {
+    "mapFound": true,
+    "applied": 36,
+    "suggested": 4,
+    "missing": 2
+   },
+   "assets": {
+    "uniqueEmbeddedImages": 0,
+    "uploaded": 0
+   },
+   "bank": {
+    "sourceBlob": "sources/791381-2024.json",
+    "indexBlob": "index/questions-index.json",
+    "rawBlob": "html/791381-2024.html"
+   },
+   "message": "HTML exam imported into the bank."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "log": [
+  "create raw",
+  "create bank",
+  "create assets",
+  "upload raw/html/791381-2024.html text/html; charset=utf-8",
+  "upload bank/sources/791381-2024.json application/json; charset=utf-8",
+  "read bank/index/questions-index.json",
+  "write bank/index/questions-index.json application/json; charset=utf-8"
+ ],
+ "stored": {
+  "bank/index/questions-index.json": {
+   "schemaVersion": 1,
+   "questions": [
+    {
+     "id": "791381-2024-c0",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "1",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "html-answer-preserved"
+    },
+    {
+     "id": "791381-2024-c1",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "2",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c2",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "3",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c3",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "4",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": true,
+     "reviewStatus": "pending-answer-review",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.45,
+     "answerReviewStatus": "needsReview"
+    },
+    {
+     "id": "791381-2024-c4",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "5",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": true,
+     "reviewStatus": "pending-answer-review",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.9,
+     "answerReviewStatus": "needsReview"
+    },
+    {
+     "id": "791381-2024-c5",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "6",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c6",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "7",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c7",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "8",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c8",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "9",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c9",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "10",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c10",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "11",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c11",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "12",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c12",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "13",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c13",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "14",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c14",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "15",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c15",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "16",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c16",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "17",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c17",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "18",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c18",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "19",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c19",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "20",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c20",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "21",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c21",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "22",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c22",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "23",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": true,
+     "reviewStatus": "pending-answer-review",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.6,
+     "answerReviewStatus": "needsReview"
+    },
+    {
+     "id": "791381-2024-c23",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "24",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c24",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "25",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c25",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "26",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c26",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "27",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c27",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "28",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c28",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "29",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c29",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "30",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c30",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "31",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c31",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "32",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c32",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "33",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c33",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "34",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.98,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c34",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "35",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c35",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "36",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c36",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "37",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c37",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "38",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c38",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "39",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": true,
+     "reviewStatus": "pending-answer-review",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.7,
+     "answerReviewStatus": "needsReview"
+    },
+    {
+     "id": "791381-2024-c39",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "40",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c40",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "41",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": "ai-derived",
+     "answerConfidence": 0.99,
+     "answerReviewStatus": "ready"
+    },
+    {
+     "id": "791381-2024-c41",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "42",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": true,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "791381-2024-c42",
+     "sourceId": "791381-2024",
+     "year": 2024,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 0,
+     "questionNumber": "43",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": true,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    }
+   ],
+   "updatedAt": "2026-03-04T05:06:07.000Z",
+   "questionCount": 43
+  },
+  "bank/sources/791381-2024.json": {
+   "schemaVersion": 1,
+   "source": {
+    "id": "791381-2024",
+    "examCode": "791381",
+    "year": 2024,
+    "variant": null,
+    "season": "صيف",
+    "title": "791381-2024",
+    "sourceType": "exam-html",
+    "provenance": "uploaded-html",
+    "priority": 0,
+    "original": {
+     "container": "raw",
+     "blobName": "html/791381-2024.html",
+     "sha256": "f6aea1dd604042401c500c56af4954bf6d93ec20f53ddd4dccedc5d69ee5e848"
+    },
+    "processedAt": "2026-03-04T05:06:07.000Z",
+    "answerEnrichment": {
+     "mapFound": true,
+     "applied": 36,
+     "suggested": 4,
+     "missing": 2
+    }
+   },
+   "groups": [],
+   "questionCount": 43,
+   "imageCount": 0,
+   "questions": [
+    {
+     "id": "791381-2024-c0",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c0",
+     "questionNumber": "1",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "text": "س 1",
+     "textHtml": "س 1",
+     "options": [
+      {
+       "value": "a",
+       "label": "1",
+       "text": "أ",
+       "textHtml": "<input type=\"radio\" name=\"o\" value=\"a\">أ",
+       "order": 1
+      }
+     ],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "a",
+      "correctOptionLabel": "1",
+      "correctText": "أ",
+      "values": [
+       "a"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "html-answer-preserved",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": true,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c1",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c1",
+     "questionNumber": "2",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 2",
+     "textHtml": "س 2",
+     "options": [],
+     "fields": [
+      {
+       "id": "f1",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "b",
+      "values": [
+       "b"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c2",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c2",
+     "questionNumber": "3",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 3",
+     "textHtml": "س 3",
+     "options": [],
+     "fields": [
+      {
+       "id": "f2",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "صحيح",
+       "غير صحيح",
+       "غير صحيح",
+       "صحيح"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c3",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c3",
+     "questionNumber": "4",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 4",
+     "textHtml": "س 4",
+     "options": [],
+     "fields": [
+      {
+       "id": "f3",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "manual",
+      "values": []
+     },
+     "suggestedAnswer": {
+      "mode": "anyAccepted",
+      "values": [
+       "b",
+       "c"
+      ]
+     },
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.45,
+      "status": "needsReview",
+      "reason": "سؤال APIPA ملتبس شبكيًا؛ يلزم اعتماد مفتاح/معيار المنهاج قبل التصحيح الآلي."
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": true
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-answer-review"
+    },
+    {
+     "id": "791381-2024-c4",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c4",
+     "questionNumber": "5",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 5",
+     "textHtml": "س 5",
+     "options": [],
+     "fields": [
+      {
+       "id": "f4",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "manual",
+      "values": []
+     },
+     "suggestedAnswer": {
+      "mode": "exactSequence",
+      "values": [
+       "configure terminal",
+       "hostname EXAM"
+      ]
+     },
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.9,
+      "status": "needsReview",
+      "reason": "الـPDF يظهر Router>enable مكتملًا وسطرين فارغين فقط، بينما HTML يحتوي 3 حقول إدخال."
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": true
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-answer-review"
+    },
+    {
+     "id": "791381-2024-c5",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c5",
+     "questionNumber": "6",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 6",
+     "textHtml": "س 6",
+     "options": [],
+     "fields": [
+      {
+       "id": "f5",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "anyAccepted",
+      "values": [
+       "ping 192.168.1.2"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c6",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c6",
+     "questionNumber": "7",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 7",
+     "textHtml": "س 7",
+     "options": [],
+     "fields": [
+      {
+       "id": "f6",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "anyAccepted",
+      "values": [
+       "47"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c7",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c7",
+     "questionNumber": "8",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 8",
+     "textHtml": "س 8",
+     "options": [],
+     "fields": [
+      {
+       "id": "f7",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "c",
+      "values": [
+       "c"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c8",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c8",
+     "questionNumber": "9",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 9",
+     "textHtml": "س 9",
+     "options": [],
+     "fields": [
+      {
+       "id": "f8",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "غير صحيح",
+       "غير صحيح"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c9",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c9",
+     "questionNumber": "10",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 10",
+     "textHtml": "س 10",
+     "options": [],
+     "fields": [
+      {
+       "id": "f9",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "b",
+      "values": [
+       "b"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c10",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c10",
+     "questionNumber": "11",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 11",
+     "textHtml": "س 11",
+     "options": [],
+     "fields": [
+      {
+       "id": "f10",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "a",
+      "values": [
+       "a"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c11",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c11",
+     "questionNumber": "12",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 12",
+     "textHtml": "س 12",
+     "options": [],
+     "fields": [
+      {
+       "id": "f11",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "c",
+      "values": [
+       "c"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c12",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c12",
+     "questionNumber": "13",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 13",
+     "textHtml": "س 13",
+     "options": [],
+     "fields": [
+      {
+       "id": "f12",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "c",
+      "values": [
+       "c"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c13",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c13",
+     "questionNumber": "14",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 14",
+     "textHtml": "س 14",
+     "options": [],
+     "fields": [
+      {
+       "id": "f13",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "a",
+      "values": [
+       "a"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c14",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c14",
+     "questionNumber": "15",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 15",
+     "textHtml": "س 15",
+     "options": [],
+     "fields": [
+      {
+       "id": "f14",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "a",
+      "values": [
+       "a"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c15",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c15",
+     "questionNumber": "16",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 16",
+     "textHtml": "س 16",
+     "options": [],
+     "fields": [
+      {
+       "id": "f15",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "c",
+      "values": [
+       "c"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c16",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c16",
+     "questionNumber": "17",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 17",
+     "textHtml": "س 17",
+     "options": [],
+     "fields": [
+      {
+       "id": "f16",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "غير صحيح",
+       "صحيح",
+       "غير صحيح",
+       "غير صحيح"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c17",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c17",
+     "questionNumber": "18",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 18",
+     "textHtml": "س 18",
+     "options": [],
+     "fields": [
+      {
+       "id": "f17",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "anyAccepted",
+      "values": [
+       "10.0.0.0"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c18",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c18",
+     "questionNumber": "19",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 19",
+     "textHtml": "س 19",
+     "options": [],
+     "fields": [
+      {
+       "id": "f18",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "c",
+      "values": [
+       "c"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c19",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c19",
+     "questionNumber": "20",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 20",
+     "textHtml": "س 20",
+     "options": [],
+     "fields": [
+      {
+       "id": "f19",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "d",
+      "values": [
+       "d"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c20",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c20",
+     "questionNumber": "21",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 21",
+     "textHtml": "س 21",
+     "options": [],
+     "fields": [
+      {
+       "id": "f20",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "b",
+      "values": [
+       "b"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c21",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c21",
+     "questionNumber": "22",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 22",
+     "textHtml": "س 22",
+     "options": [],
+     "fields": [
+      {
+       "id": "f21",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "anyAccepted",
+      "values": [
+       "254"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c22",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c22",
+     "questionNumber": "23",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 23",
+     "textHtml": "س 23",
+     "options": [],
+     "fields": [
+      {
+       "id": "f22",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "manual",
+      "values": []
+     },
+     "suggestedAnswer": {
+      "mode": "exactSequence",
+      "values": [
+       "غير صحيح",
+       "صحيح",
+       "غير صحيح"
+      ]
+     },
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.6,
+      "status": "needsReview",
+      "reason": "العبارة الثالثة حول مسطح الأمان تحتاج اعتماد تعليمات المختبر/المفتاح الرسمي."
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": true
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-answer-review"
+    },
+    {
+     "id": "791381-2024-c23",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c23",
+     "questionNumber": "24",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 24",
+     "textHtml": "س 24",
+     "options": [],
+     "fields": [
+      {
+       "id": "f23",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "b",
+      "values": [
+       "b"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c24",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c24",
+     "questionNumber": "25",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 25",
+     "textHtml": "س 25",
+     "options": [],
+     "fields": [
+      {
+       "id": "f24",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "d",
+      "values": [
+       "d"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c25",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c25",
+     "questionNumber": "26",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 26",
+     "textHtml": "س 26",
+     "options": [],
+     "fields": [
+      {
+       "id": "f25",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "c",
+      "values": [
+       "c"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c26",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c26",
+     "questionNumber": "27",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 27",
+     "textHtml": "س 27",
+     "options": [],
+     "fields": [
+      {
+       "id": "f26",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "d",
+      "values": [
+       "d"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c27",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c27",
+     "questionNumber": "28",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 28",
+     "textHtml": "س 28",
+     "options": [],
+     "fields": [
+      {
+       "id": "f27",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "صحيح",
+       "غير صحيح",
+       "صحيح",
+       "صحيح"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c28",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c28",
+     "questionNumber": "29",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 29",
+     "textHtml": "س 29",
+     "options": [],
+     "fields": [
+      {
+       "id": "f28",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "c",
+      "values": [
+       "c"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c29",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c29",
+     "questionNumber": "30",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 30",
+     "textHtml": "س 30",
+     "options": [],
+     "fields": [
+      {
+       "id": "f29",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "a",
+      "values": [
+       "a"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c30",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c30",
+     "questionNumber": "31",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 31",
+     "textHtml": "س 31",
+     "options": [],
+     "fields": [
+      {
+       "id": "f30",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "anyAccepted",
+      "values": [
+       "tikshuv5",
+       "Tikshuv5",
+       "TIKSHUV5"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c31",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c31",
+     "questionNumber": "32",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 32",
+     "textHtml": "س 32",
+     "options": [],
+     "fields": [
+      {
+       "id": "f31",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "غير صحيح",
+       "صحيح"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c32",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c32",
+     "questionNumber": "33",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 33",
+     "textHtml": "س 33",
+     "options": [],
+     "fields": [
+      {
+       "id": "f32",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "صحيح",
+       "غير صحيح"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c33",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c33",
+     "questionNumber": "34",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 34",
+     "textHtml": "س 34",
+     "options": [],
+     "fields": [
+      {
+       "id": "f33",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "d",
+      "values": [
+       "d"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.98,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c34",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c34",
+     "questionNumber": "35",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 35",
+     "textHtml": "س 35",
+     "options": [],
+     "fields": [
+      {
+       "id": "f34",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "b",
+      "values": [
+       "b"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c35",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c35",
+     "questionNumber": "36",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 36",
+     "textHtml": "س 36",
+     "options": [],
+     "fields": [
+      {
+       "id": "f35",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "network 192.168.10.0 0.0.0.255 area 0",
+       "network 172.16.0.0 0.0.255.255 area 0"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c36",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c36",
+     "questionNumber": "37",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 37",
+     "textHtml": "س 37",
+     "options": [],
+     "fields": [
+      {
+       "id": "f36",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "c",
+      "values": [
+       "c"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c37",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c37",
+     "questionNumber": "38",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 38",
+     "textHtml": "س 38",
+     "options": [],
+     "fields": [
+      {
+       "id": "f37",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "254",
+       "255.255.255.0"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c38",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c38",
+     "questionNumber": "39",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 39",
+     "textHtml": "س 39",
+     "options": [],
+     "fields": [
+      {
+       "id": "f38",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "manual",
+      "values": []
+     },
+     "suggestedAnswer": {
+      "mode": "exactSequence",
+      "values": [
+       "deny host 192.16.2.1",
+       "permit",
+       "fa0/0"
+      ]
+     },
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.7,
+      "status": "needsReview",
+      "reason": "الرسم الرسمي يضع تسمية Fa0/0 على وصلتي R1، لذلك واجهة تطبيق ACL ملتبسة."
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": true
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-answer-review"
+    },
+    {
+     "id": "791381-2024-c39",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c39",
+     "questionNumber": "40",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 40",
+     "textHtml": "س 40",
+     "options": [],
+     "fields": [
+      {
+       "id": "f39",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "صحيح",
+       "غير صحيح"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c40",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c40",
+     "questionNumber": "41",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 41",
+     "textHtml": "س 41",
+     "options": [],
+     "fields": [
+      {
+       "id": "f40",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "غير صحيح",
+       "صحيح",
+       "غير صحيح",
+       "صحيح"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": {
+      "source": "ai-derived",
+      "model": "GPT-5.6 Sol",
+      "official": false,
+      "confidence": 0.99,
+      "status": "ready",
+      "reason": null
+     },
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c41",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c41",
+     "questionNumber": "42",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 42",
+     "textHtml": "س 42",
+     "options": [],
+     "fields": [
+      {
+       "id": "f41",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "manual",
+      "values": []
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": true
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "791381-2024-c42",
+     "sourceId": "791381-2024",
+     "sourceQuestionId": "c42",
+     "questionNumber": "43",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "س 43",
+     "textHtml": "س 43",
+     "options": [],
+     "fields": [
+      {
+       "id": "f42",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "manual",
+      "values": []
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": true
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    }
+   ]
+  },
+  "raw/html/791381-2024.html": "text/html; charset=utf-8 sha256:f6aea1dd604042401c500c56af4954bf6d93ec20f53ddd4dccedc5d69ee5e848 (4997)"
+ }
+}
