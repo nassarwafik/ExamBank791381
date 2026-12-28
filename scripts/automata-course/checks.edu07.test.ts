@@ -7,6 +7,8 @@ import { join } from "node:path";
 import { buildCourse } from "../build-automata-course.mjs";
 // @ts-expect-error — plain ESM authoring tools, untyped on purpose.
 import { CHECKS, NO_CHECK, isCheckBlock } from "./checks.mjs";
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { isFigure } from "./figures.mjs";   // EDU-04: a figure has its own id too
 import { checkResponse, loadCheckIndex, findCheckActivity } from "../../api/src/lib/learning-check.js";
 
 type Q = { kind: string; prompt: string; options?: { id: string; text: string; correct?: boolean }[]; answer?: string; assign?: Record<string, string>; items?: { id: string; text: string }[]; feedback: { explanation: string; hints?: string[] } };
@@ -32,7 +34,7 @@ describe("EDU-07 — where the checks are", () => {
       if (at < 0) continue;
       expect(p.blocks[at].id).toBe(p.id.slice(7) + "-q01");
       expect(p.blocks.slice(at + 1).map(b => b.title), p.id).toEqual(p.blocks.some(b => b.title === "من أين هذا السؤال؟") ? ["من أين هذا السؤال؟"] : []);
-      expect(p.blocks.filter(b => !isCheckBlock(b.id)).map(b => b.id.slice(-3)), p.id).toEqual(p.blocks.filter(b => !isCheckBlock(b.id)).map((_, i) => "b" + String(i + 1).padStart(2, "0")));
+      expect(p.blocks.filter(b => !isCheckBlock(b.id) && !isFigure(b.id)).map(b => b.id.slice(-3)), p.id).toEqual(p.blocks.filter(b => !isCheckBlock(b.id) && !isFigure(b.id)).map((_, i) => "b" + String(i + 1).padStart(2, "0")));
     }
   });
   it("five kinds of answer are used, not multiple choice alone", () => {
