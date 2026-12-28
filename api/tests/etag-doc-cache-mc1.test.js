@@ -65,8 +65,9 @@ describe("MC1 byte bound", () => {
   });
 
   it("a document larger than the whole bound is not kept and evicts nothing", async () => {
-    const a = arabic("a", 30), b = arabic("b", 30), big = arabic("c", 200), cap = bytesOf(a) + bytesOf(b);
+    const a = arabic("a", 30), b = arabic("b", 30), big = arabic("c", 100), cap = bytesOf(a) + bytesOf(b);
     expect(bytesOf(big)).toBeGreaterThan(cap);
+    expect(JSON.stringify(big).length).toBeLessThanOrEqual(cap);                   // only its BYTES are over the bound
     const ctx = createMemoryContainer({ [P + "a.json"]: a, [P + "b.json"]: b, [P + "c.json"]: big });
     const cache = createDocCache({ maxBytes: cap }), url = sas("A");
     await loadJsonEntries(at(ctx, url), await entriesOf(ctx, [P + "a.json", P + "b.json"]), cache, one);
