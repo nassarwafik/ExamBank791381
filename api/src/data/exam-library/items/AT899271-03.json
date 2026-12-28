@@ -17,8 +17,8 @@
   "autoGradableCount": 27,
   "manualReviewCount": 0,
   "libraryVersion": 1,
-  "sourceSha": "8287ae0f39dc44c4db58c006c1791a45ab2cadfff260f98ea45b5a2e832bca0c",
-  "contentHash": "95fd97dd21ec71cfcad3e673f325f40e0cd02a20e95df40050185b5b05286cc1",
+  "sourceSha": "cadd9ec7d3727cf0908fa5998de94d5ffe66341f960bb51050b307b55dd735a0",
+  "contentHash": "f279732a679f633a3acf73d5a119ff6f3a45ac6a9c1c291f65f84a61fd322ef0",
   "convertedAt": "2026-11-26T00:00:00.000Z",
   "source": {
     "repository": "899271-theory",
@@ -612,7 +612,7 @@
             "sourceQuestionId": "m06-l03-p01-b05",
             "presentationType": "wordBank",
             "marks": 2,
-            "text": "أكمل خطوة البرهان:\nالأوتومات يصل بعد aⁱ وبعد aʲ إلى الحالة نفسها، فإذا قبل ____ فإنه يقبل أيضًا ____ التي ____ في اللغة.",
+            "text": "أكمل خطوة البرهان:\nالأوتومات يصل بعد aⁱ وبعد aʲ إلى الحالة نفسها (i ≠ j). نقرأ الآن bⁱ بعد كل منهما. الكلمة ____ في اللغة فيقبلها، ولأن الحالة نفسها يقبل أيضًا ____ التي ____ في اللغة.",
             "wordBank": [
               "ليست",
               "هي",

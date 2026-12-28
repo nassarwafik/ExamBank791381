@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { COURSE, UNITS } from "./automata-course/index.mjs";
+import { escapeMarks, isolate, isolateBlock } from "./automata-course/rtl.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DECKS = { S1: "اللقاء 1", S2: "اللقاء 2", S3: "اللقاء 3", S4: "اللقاء 4", S5: "اللقاء 5", S6: "اللقاء 6", EX: "أمثلة من الحياة اليومية", "PDA-SIM": "محاكاة أوتومات المكدّس", "TM-HW": "وظائف آلة تورنغ" };
@@ -46,16 +47,16 @@ export function buildCourse() {
     const lessons = u.lessons.map((l, li) => {
       const lid = mid + "-l" + pad(li + 1);
       return {
-        id: COURSE.id + "-" + lid, title: l.title, order: li + 1,
+        id: COURSE.id + "-" + lid, title: isolate(l.title), order: li + 1,
         pages: l.pages.map((p, pi) => {
           const pid = lid + "-p" + pad(pi + 1);
           const blocks = p.blocks.map((b, bi) => {
             const id = pid + "-b" + pad(bi + 1);
             raw.push({ unit: u.n, pageId: COURSE.id + "-" + pid, block: { ...b, id } });
-            return clean({ id, ...b });
+            return isolateBlock(clean({ id, ...b }));   // EDU-01 — `raw` keeps the authored text; what is served has its notation isolated
           });
           return {
-            id: COURSE.id + "-" + pid, title: p.title, order: pi + 1, source: sourceOf(p.src, u.src),
+            id: COURSE.id + "-" + pid, title: isolate(p.title), order: pi + 1, source: sourceOf(p.src, u.src),
             ...(p.layout ? { layout: p.layout } : {}), ...(p.objective ? { learningObjective: p.objective } : {}),
             ...(p.keywords ? { keywords: p.keywords } : {}), ...(p.note ? { conversionNote: p.note } : {}), blocks,
           };
@@ -83,7 +84,7 @@ export function render() {
   modules.forEach((m, i) => {
     const name = "m" + pad(UNITS[i].n);
     files[`${dir}/modules/${name}.ts`] = HEADER(`unit ${UNITS[i].n} «${m.title}»`)
-      + `\nimport type { ContentModule } from "../../types";\n\nconst ${name}: ContentModule = ${JSON.stringify(m, null, 2)};\n\nexport default ${name};\n`;
+      + `\nimport type { ContentModule } from "../../types";\n\nconst ${name}: ContentModule = ${escapeMarks(JSON.stringify(m, null, 2))};\n\nexport default ${name};\n`;
   });
   const manifest = {
     schemaVersion: "__SCHEMA__", courseId: COURSE.id, title: COURSE.title, direction: "rtl",
@@ -109,7 +110,7 @@ export function render() {
   files[`${dir}/manifest.ts`] = HEADER("content MANIFEST")
     + `//\n// ID policy: \`${COURSE.id}\` · \`${COURSE.id}-mNN\` · \`${COURSE.id}-mNN-lNN\` · \`${COURSE.id}-mNN-lNN-pNN\` — stable, never regenerated at runtime.\n`
     + `\nimport { LEARNING_CONTENT_SCHEMA_VERSION, type LearningCourseManifest } from "../types";\n\nconst manifest: LearningCourseManifest = `
-    + JSON.stringify(manifest, null, 2).replace('"__SCHEMA__"', "LEARNING_CONTENT_SCHEMA_VERSION") + `;\n\nexport default manifest;\n`;
+    + escapeMarks(JSON.stringify(manifest, null, 2)).replace('"__SCHEMA__"', "LEARNING_CONTENT_SCHEMA_VERSION") + `;\n\nexport default manifest;\n`;
   return files;
 }
 

@@ -623,7 +623,9 @@ describe("AI1 RF2 — solved questions, «✅ الحل:», given material and th
 
   // INDEPENDENT of the exclusion code: named pages of the deployed books, named solution snippets that must be ABSENT from the
   // course's indexed passages and named question texts of the same pages that must be PRESENT. Read from the reviewer's findings.
-  const passagesOf = (courseId, pageId) => courseIndex(courseId).passages.filter(p => p.pageId === pageId).map(p => p.text).join("\n");
+  // EDU-01 — compared without the invisible direction marks (LRI / PDI), so an «absent» sentence cannot hide behind one
+  const bare = t => t.replace(/[\u2066\u2069]/g, "");
+  const passagesOf = (courseId, pageId) => bare(courseIndex(courseId).passages.filter(p => p.pageId === pageId).map(p => p.text).join("\n"));
   const PIN = [
     ["899271d", "899271d-m04-l05-p03", ["public static int SumOdd(Stack<int> st)", "public static Stack<Student> Passed(Stack<Student> st)", "ما يُفحص في الحل"],
       ["وتعيد مجموع الأعداد الفردية الموجودة فيها", "public class Student"]],
@@ -647,8 +649,8 @@ describe("AI1 RF2 — solved questions, «✅ الحل:», given material and th
     for (const [courseId, pageId, absent, present] of PIN) {
       const t = passagesOf(courseId, pageId);
       expect(t.length, pageId).toBeGreaterThan(0);
-      for (const a of absent) expect(t.includes(a), pageId + " must not hold " + a).toBe(false);
-      for (const p of present) expect(t.includes(p), pageId + " must hold " + p).toBe(true);
+      for (const a of absent) expect(t.includes(bare(a)), pageId + " must not hold " + a).toBe(false);
+      for (const p of present) expect(t.includes(bare(p)), pageId + " must hold " + p).toBe(true);
     }
     expect(PIN.length).toBeGreaterThanOrEqual(6);
   });
@@ -808,14 +810,16 @@ describe("AI1 RF3 — solved tasks (owner decision 2026-12-26) and answer reveal
 
   // INDEPENDENT of the exclusion code: the deployed pages the owner's decision and LOW-D name; named solution steps that must be
   // ABSENT from the course's indexed passages and named task statements of the same pages that must be PRESENT.
-  const passagesOf = (courseId, pageId) => courseIndex(courseId).passages.filter(p => p.pageId === pageId).map(p => p.text).join("\n");
+  // EDU-01 — compared without the invisible direction marks (LRI / PDI), so an «absent» sentence cannot hide behind one
+  const bare = t => t.replace(/[\u2066\u2069]/g, "");
+  const passagesOf = (courseId, pageId) => bare(courseIndex(courseId).passages.filter(p => p.pageId === pageId).map(p => p.text).join("\n"));
   const PIN = [
     ["899271", "899271-m11-l02-p01", ["أقصر كلمة: abb.", "أمثلة لكلمات أخرى في اللغة", "حالتا القبول: q2 و q8."],
       ["ابنِ أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق {a,b,c} التي تبدأ بالتسلسل ab، وتحوي التسلسل abb، وتنتهي بـ ab أو بـ bb."]],
-    ["899271", "899271-m03-l02-p01", ["1. هل ε في اللغة؟ الجواب: لا.", "حالة القبول: q2.", "رسم الآلة التفاعلي"],
+    ["899271", "899271-m03-l02-p01", ["هل ε في اللغة؟ الجواب: لا.", "حالة القبول: q2.", "رسم الآلة التفاعلي"],
       ["المهمة 1", "ابنِ أوتومات منتهيًا حتميًا يقبل لغة كل الكلمات فوق {a,b,c} التي تحوي التسلسل aa. واكتب اللغة بالكتابة الرسمية."]],
     ["899271", "899271-m03-l06-p02", ["نبني البداية ab", "حالات القبول: الحالتان الفرديتان."], ["مهمة متقدمة", "ولا يوجد فيها التسلسل aa."]],
-    ["899271", "899271-m09-l01-p02", ["1. لـ aa الأول ندفع S.", "أوتومات مبني على هذه الفكرة"],
+    ["899271", "899271-m09-l01-p02", ["لـ aa الأول ندفع S.", "أوتومات مبني على هذه الفكرة"],
       ["ب. ابنِ أوتومات مكدّس حتميًا يقبل اللغة", "ابنِ أوتومات مكدّس غير حتمي يقبل اللغة التالية"]],
     ["899271", "899271-m10-l02-p01", ["q0 -a/a,R→ q1 -b/b,R→ q2", "آلة (ab)ⁿ، n > 0"],
       ["ابنِ آلة تورنغ تقبل اللغة التالية فوق {a,b}: L = {(ab)ⁿ | n > 0}.", "q0: الرمز الأول يجب أن يكون a: a/a,R إلى q1."]],
@@ -828,8 +832,8 @@ describe("AI1 RF3 — solved tasks (owner decision 2026-12-26) and answer reveal
     for (const [courseId, pageId, absent, present] of PIN) {
       const t = passagesOf(courseId, pageId);
       expect(t.length, pageId).toBeGreaterThan(0);
-      for (const a of absent) expect(t.includes(a), pageId + " must not hold " + a).toBe(false);
-      for (const p of present) expect(t.includes(p), pageId + " must hold " + p).toBe(true);
+      for (const a of absent) expect(t.includes(bare(a)), pageId + " must not hold " + a).toBe(false);
+      for (const p of present) expect(t.includes(bare(p)), pageId + " must hold " + p).toBe(true);
     }
     expect(PIN.filter(([c]) => c === "899271").length).toBeGreaterThanOrEqual(4);
   });
