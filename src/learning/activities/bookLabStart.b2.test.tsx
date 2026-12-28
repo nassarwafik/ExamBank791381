@@ -28,7 +28,8 @@ function pages(): Page[] {
     if (Array.isArray(node)) { node.forEach(walk); return; }
     if (!node || typeof node !== "object") return;
     const o = node as Record<string, unknown>;
-    if (Array.isArray(o.blocks) && typeof o.id === "string") { out.push(o as unknown as Page); return; }
+    // EDU-07: a page's short check (`…-q01`) has an id of its own and stands after its simulators; checks.edu07.test.ts covers it
+    if (Array.isArray(o.blocks) && typeof o.id === "string") { const p = o as unknown as Page; out.push({ ...p, blocks: p.blocks.filter(b => !b.id.endsWith("-q01")) }); return; }
     for (const v of Object.values(o)) if (v && typeof v === "object") walk(v);
   };
   for (const file of Object.keys(MODULES).sort()) walk(MODULES[file].default);
