@@ -142,9 +142,11 @@ describe("H2-0 pin — ending a session", () => {
     storeTeacherSession();
     render(<App />);
     await untilTeacher();
-    vi.spyOn(Storage.prototype, "removeItem").mockImplementation(() => { throw new Error("refused"); });
+    const stored = sessionStorage;
+    vi.stubGlobal("sessionStorage", { getItem: (k: string) => stored.getItem(k), setItem: () => { throw new Error("refused"); }, removeItem: () => { throw new Error("refused"); } });
     await act(async () => { window.dispatchEvent(new Event("eb:teacher-session-expired")); });
     await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+    expect(sessionStorage.getItem("examBankBuilderToken")).toBe(TOKEN);
     expect(form()).toBeTruthy();
   }, 30000);
 
