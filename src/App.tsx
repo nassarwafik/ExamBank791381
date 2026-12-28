@@ -102,7 +102,9 @@ import { NO_PROJECT_ATTENTION, projectAttentionOf, type ProjectAttention, type P
 import { queueItemKey, queueNeighbour, queueView, type ProjectDrillTarget, type ProjectEvaluationQueue, type ProjectEvaluationQueueItem, type ProjectStudentRef } from "./projects/drillTarget";
 import type { AssignmentDrill, AssignmentDrillTarget } from "./assignments/drillTarget";
 import type { LessonCompose, LessonComposeTarget } from "./tutoring/lessonCompose";
-import { QuestionTextBlock, parseTable } from "./questionContent";
+import { QuestionTextBlock } from "./questionContent";
+import { buildReplacementWithHistory, cloneQuestion, defaultExamMetadata, difficultyNames, extractIpRanges, getHistory, getRedoStack, getWordBank, rebuildSummary, typeNames } from "./flatExam/flatExamModel";
+import { FLAT_TOOLS_ERROR_TEXT, loadFlatExamTools } from "./flatExam/loadTools";   // H2-1 — the export, the AI / bank actions, the repair and the templates load on demand
 import { buildQualityIssues, questionHasAnswer, type QualityIssue, type QualityIssueCode } from "./examDraftQualityChecks";
 export { buildQualityIssues, type QualityIssue, type QualityIssueCode };
 import { normalizeExamTheme, EXAM_THEMES, THEME_LABELS } from "./examTheme";
@@ -128,7 +130,7 @@ import "./assignments-pro.css";
 import "./studentportal-pro.css";
 import { teacherProfileApi, resolveTeacherDisplayName, type TeacherProfile } from "./teacher/teacherProfile";
 import { hasRecoveryDraft, purgeLegacyRecoveryDraft, readRecoveryDraft, removeRecoveryDraft, writeRecoveryDraft } from "./legacyRecoveryDraft";
-import { TEACHER_SESSION_EXPIRED_EVENT } from "./teacherFetch";
+import { TEACHER_SESSION_EXPIRED_EVENT, expiredSessionToken } from "./teacherFetch";
 import { NETWORK_ERROR_TEXT, UNEXPECTED_RESPONSE_TEXT, userFacingMessage } from "./userFacingErrors";
 import "./login-pro.css";
 import { isLearningLocation } from "./learning/learningRoute";
@@ -331,50 +333,6 @@ type SavedTemplateListItem = {
   totalQuestions: number;
 };
 
-type GlobalAiOperation = {
-  examQuestionId: string;
-  action: "modify" | "replace";
-  targetTopic: string;
-  targetDifficulty: number;
-  targetType:
-    | ""
-    | ExamQuestion["presentationType"];
-  instruction: string;
-};
-
-export const difficultyNames: Record<number, string> = {
-  1: "Easy",
-  2: "Easy-Medium",
-  3: "Medium",
-  4: "Harder",
-  5: "Advanced"
-};
-
-export const typeNames: Record<ExamQuestion["presentationType"], string> = {
-  multipleChoice: "أمريكي",
-  fillBlank: "أكمل الناقص",
-  wordBank: "مخزن كلمات",
-  open: "مفتوح",
-  matching: "طابق",
-  ordering: "رتّب"
-};
-
-function defaultExamMetadata(): ExamMetadata {
-  return {
-    school: "",
-    subject:
-      "شبكات الاتصال",
-    grade: "",
-    className: "",
-    teacherName: "",
-    date: "",
-    duration: "",
-    semester: "",
-    generalInstructions:
-      "أجب عن جميع الأسئلة، واقرأ السؤال جيدًا قبل الإجابة."
-  };
-}
-
 export function buildExamCopy(exam: ExamDraft): ExamDraft {
   const now = new Date().toISOString();
   return {
@@ -383,20 +341,6 @@ export function buildExamCopy(exam: ExamDraft): ExamDraft {
     title: exam.title + " - نسخة",
     createdAt: now,
     updatedAt: now
-  };
-}
-
-export function mergeTemplateIntoGeneratedExam(
-  generated: ExamDraft,
-  template: { metadata?: ExamMetadata; presentationTheme?: ExamTheme }
-): ExamDraft {
-  return {
-    ...generated,
-    metadata: {
-      ...defaultExamMetadata(),
-      ...(template.metadata || {})
-    },
-    presentationTheme: template.presentationTheme
   };
 }
 
@@ -455,8 +399,17 @@ function getStoredDisplayName() {
   }
 }
 
+// Sign-out hotfix — App keeps everything a session opened, listed or typed in its own state. Ending the session replaces that whole
+// instance (a new key), so nothing of it can reach whoever signs in next on the same tab, whatever state is added later; an answer still on
+// its way belongs to the replaced instance and changes nothing.
 function App() {
-  const [token, setToken] = useState(getStoredToken);
+  const [session, setSession] = useState(0);
+  return <SessionApp key={session} resumeStored={session === 0} onSessionEnded={() => setSession(n => n + 1)} />;
+}
+
+/** `resumeStored`: only the page's first session may continue a stored one; after a sign-out the next starts signed out, whatever the storage holds. */
+function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; onSessionEnded: () => void }) {
+  const [token, setToken] = useState(() => (resumeStored ? getStoredToken() : ""));
   // 21E.1 — every confirmation goes through the shared accessible ConfirmDialog (never window.confirm / window.prompt);
   // the marks-distribution choice («متساوٍ» / «حسب الصعوبة») is a small Dialog instead of the former window.prompt("1" | "2").
   const { confirm, confirmDialog } = useDeferredConfirm();
@@ -491,7 +444,7 @@ function App() {
   // so a stale/expired/revoked token in sessionStorage never briefly renders the teacher/student UI. Only
   // starts in the "checking" state when a token is already stored (a fresh visitor sees the login form
   // immediately). sessionStorage remains the token store — nothing moves to localStorage.
-  const [sessionChecking, setSessionChecking] = useState(() => Boolean(getStoredToken()));
+  const [sessionChecking, setSessionChecking] = useState(() => Boolean(token));
   // P2 — the teacher's app shell is its own chunk. It starts loading as soon as a teacher session is known (a stored one while the
   // server validates it), on the sign-in screen once the browser is idle (the bytes the initial JavaScript carried before P2, now
   // after the first paint), and at the sign-in submit, so the shell renders directly, without a loading step. Loading the shell's
@@ -766,7 +719,7 @@ function App() {
   }, [sessionValidated, sessionRole, token, teacherAccessNonce]);
   // reintroduce the PR #56/#57 global-logout bug: only THIS authoritative check clears a session at boot.
   useEffect(() => {
-    const storedToken = getStoredToken();
+    const storedToken = resumeStored ? getStoredToken() : "";
     if (!storedToken) { setSessionChecking(false); return; }
     let cancelled = false;
     // PR#67 review §6 — probe with the Bearer token ONLY (no role-specific header) so platform-session can
@@ -1035,12 +988,20 @@ function App() {
   // Batch 5 (F1): a teacher page that is not under TeacherPlatform reports an expired session (401) through teacherFetch's
   // event; only a confirmed TEACHER session is signed out by it (never a student session).
   useEffect(() => {
-    const onExpired = () => {
+    const onExpired = (event: Event) => {
+      const ended = expiredSessionToken(event);
+      if (ended && ended !== token) return;                        // a late answer to a session that has already ended
       if (sessionRole === "teacher") handleLogout();
     };
     window.addEventListener(TEACHER_SESSION_EXPIRED_EVENT, onExpired);
     return () => window.removeEventListener(TEACHER_SESSION_EXPIRED_EVENT, onExpired);
   });
+
+  // H2-1 — the editor's tools load as soon as there is an exam to edit (or the templates are open), so the first click finds them ready.
+  const flatToolsWanted = Boolean(exam) || templatesOpen;
+  useEffect(() => {
+    if (flatToolsWanted) loadFlatExamTools().catch(() => undefined);   // a warm-up only: the click that needs them tries again and says why
+  }, [flatToolsWanted]);
 
   const loggedIn = Boolean(token);
 
@@ -1291,7 +1252,11 @@ function App() {
     }
   }
 
+  const sessionEndedRef = useRef(false);
   function handleLogout() {
+    // A late 401 of a session that has already ended must not end the one that followed it.
+    if (sessionEndedRef.current) return;
+
     // Batch-4 fix (D2): the teacher's local recovery draft (answer keys included) never outlives the session.
     removeRecoveryDraft(
       recoveryTeacherId
@@ -1306,30 +1271,8 @@ function App() {
       // Ignore storage failures.
     }
 
-    setToken("");
-    setSessionRole("");
-    setSessionDisplayName("");
-    setSessionSchool(null);
-    setSessionValidated(false);
-    setTeacherView("home");
-    setAssignmentDrill(null);                                                   // 12B: a session never inherits a drill
-    setLessonCompose(null);                                                     // TU6: nor a lesson's «مهمة جديدة»
-    setUserCode("");
-    setPassword("");
-    setExamPrompt("");
-    setPlan(null);
-    setExamRoute(null);
-    setComposerPrefill(null);
-    setActiveRoute("bank");
-    setExam(null);
-    setBuilderError("");
-    setAvailability(null);
-    setTopicsCatalog([]);
-    setSelectedTopics([]);
-    setSelectedDifficulties([]);
-    setSelectedTypes([]);
-    setManualQuestionCount(0);
-    setImportSession(createEmptyImportSession());
+    sessionEndedRef.current = true;
+    onSessionEnded();
   }
 
   async function fetchAvailability(
@@ -1725,118 +1668,6 @@ function App() {
     setTeacherView("builder");
   }
 
-  function rebuildSummary(
-    questions:
-      ExamQuestion[]
-  ): ExamDraft["summary"] {
-    const sections:
-      Record<string, number> =
-      {};
-
-    const difficulty:
-      DifficultyMap = {
-        "1": 0,
-        "2": 0,
-        "3": 0,
-        "4": 0,
-        "5": 0
-      };
-
-    const topics:
-      Record<string, number> =
-      {};
-
-    const types:
-      Record<string, number> =
-      {};
-
-    let images = 0;
-    let cli = 0;
-    let calculations = 0;
-
-    for (
-      const question
-      of questions
-    ) {
-      sections[
-        question.section
-      ] =
-        (
-          sections[
-            question.section
-          ] ||
-          0
-        ) + 1;
-
-      const difficultyKey =
-        String(
-          question.difficulty
-        ) as
-          keyof DifficultyMap;
-
-      if (
-        difficultyKey in
-        difficulty
-      ) {
-        difficulty[
-          difficultyKey
-        ] += 1;
-      }
-
-      topics[
-        question.topic
-      ] =
-        (
-          topics[
-            question.topic
-          ] ||
-          0
-        ) + 1;
-
-      types[
-        question
-          .presentationType
-      ] =
-        (
-          types[
-            question
-              .presentationType
-          ] ||
-          0
-        ) + 1;
-
-      if (
-        question.image
-          ?.exists
-      ) {
-        images += 1;
-      }
-
-      if (
-        question.hasCLI
-      ) {
-        cli += 1;
-      }
-
-      if (
-        question
-          .requiresCalculation
-      ) {
-        calculations += 1;
-      }
-    }
-
-    return {
-      sections,
-      difficulty,
-      topics,
-      types,
-      images,
-      cli,
-      calculations
-    };
-  }
-
   function updateQuestion(
     examQuestionId: string,
     updater: (question: ExamQuestion) => ExamQuestion
@@ -1938,33 +1769,6 @@ function App() {
     );
   }
 
-
-  function cloneQuestion(
-    question: ExamQuestion
-  ): ExamQuestion {
-    const copy =
-      JSON.parse(
-        JSON.stringify(question)
-      ) as ExamQuestion;
-
-    copy.history = [];
-    copy.redoStack = [];
-
-    return copy;
-  }
-
-  function getHistory(
-    question: ExamQuestion
-  ): ExamQuestion[] {
-    return question.history as ExamQuestion[];
-  }
-
-  function getRedoStack(
-    question: ExamQuestion
-  ): ExamQuestion[] {
-    return question.redoStack as ExamQuestion[];
-  }
-
   function setQuestionLoading(
     examQuestionId: string,
     value: boolean
@@ -1976,45 +1780,6 @@ function App() {
           value
       })
     );
-  }
-
-  function buildReplacementWithHistory(
-    currentQuestion:
-      ExamQuestion,
-    replacement:
-      ExamQuestion
-  ): ExamQuestion {
-    const history = [
-      ...getHistory(
-        currentQuestion
-      ),
-
-      cloneQuestion(
-        currentQuestion
-      )
-    ].slice(-30);
-
-    return {
-      ...replacement,
-
-      examQuestionId:
-        currentQuestion
-          .examQuestionId,
-
-      marks:
-        currentQuestion.marks,
-
-      locked:
-        currentQuestion.locked,
-
-      teacherNote:
-        currentQuestion
-          .teacherNote,
-
-      history,
-
-      redoStack: []
-    };
   }
 
   function applyQuestionReplacement(
@@ -2059,42 +1824,9 @@ function App() {
     );
 
     try {
-      const usedBankQuestionIds =
-        exam?.questions
-          .map(
-            item =>
-              item.bankQuestionId
-          )
-          .filter(Boolean) ||
-        [];
-
-      const usedFamilyKeys =
-        exam?.questions
-          .map(
-            item =>
-              item.familyKey
-          )
-          .filter(Boolean) ||
-        [];
-
+      const { requestBankQuestion } = await loadFlatExamTools();
       const result =
-        await apiRequest<{
-          ok: true;
-          question: ExamQuestion;
-        }>(
-          "/api/question-bank-action",
-          {
-            method: "POST",
-
-            body:
-              JSON.stringify({
-                question,
-                ...options,
-                usedBankQuestionIds,
-                usedFamilyKeys
-              })
-          }
-        );
+        await requestBankQuestion(apiRequest, exam, question, options);
 
       applyQuestionReplacement(
         question,
@@ -2153,27 +1885,9 @@ function App() {
     );
 
     try {
+      const { requestAiQuestion } = await loadFlatExamTools();
       const result =
-        await apiRequest<{
-          ok: true;
-          question: ExamQuestion;
-          provider: string;
-          model: string;
-        }>(
-          "/api/question-ai-action",
-          {
-            method: "POST",
-
-            body:
-              JSON.stringify({
-                action,
-                question,
-                instruction,
-                provider:
-                  aiProvider
-              })
-          }
-        );
+        await requestAiQuestion(apiRequest, question, action, instruction, aiProvider);
 
       applyQuestionReplacement(
         question,
@@ -2217,85 +1931,11 @@ function App() {
       true
     );
 
-    /*
-      Do not send image bytes or local history to the AI endpoint.
-      The image is restored exactly after conversion.
-    */
-    const questionForAi: ExamQuestion = {
-      ...question,
-      presentationType:
-        targetType,
-      aiInstruction:
-        "",
-      image: {
-        ...question.image,
-        assets: []
-      },
-      history: [],
-      redoStack: []
-    };
-
     try {
-      // Phase 19A bundle discipline: the conversion wording loads on demand (verbatim; see legacyTypeConversionInstruction.ts).
-      const instruction = (await import("./legacyTypeConversionInstruction")).legacyTypeConversionInstruction(targetType, typeNames[targetType]);
-      const result =
-        await apiRequest<{
-          ok: true;
-          question: ExamQuestion;
-          provider: string;
-          model: string;
-        }>(
-          "/api/question-ai-action",
-          {
-            method: "POST",
-
-            body:
-              JSON.stringify({
-                action:
-                  "modify",
-                question:
-                  questionForAi,
-                instruction,
-                provider:
-                  aiProvider
-              })
-          }
-        );
-
-      if (
-        result.question
-          .presentationType !==
-        targetType
-      ) {
-        throw new Error(
-          "لم يُرجع الذكاء الاصطناعي نوع السؤال المطلوب. حاول مرة أخرى."
-        );
-      }
-
+      const { requestTypeConversion } = await loadFlatExamTools();
       applyQuestionReplacement(
         question,
-        {
-          ...result.question,
-
-          /*
-            Type conversion must not replace the original
-            image or change the question metadata.
-          */
-          section:
-            question.section,
-          topic:
-            question.topic,
-          secondaryTopics:
-            question.secondaryTopics,
-          difficulty:
-            question.difficulty,
-          difficultyLabel:
-            question.difficultyLabel,
-          marks:
-            question.marks,
-          image:
-            question.image
-        }
+        await requestTypeConversion(apiRequest, question, targetType, aiProvider)
       );
 
       setActionNotice(
@@ -2476,105 +2116,6 @@ function App() {
       })
     );
   }
-
-
-  function extractIpRanges(
-    text: string
-  ): Array<{
-    start: string;
-    end: string;
-  }> {
-    const ranges: Array<{
-      start: string;
-      end: string;
-    }> = [];
-
-    const regex =
-      /\\b((?:\\d{1,3}\\.){3}\\d{1,3})\\s*[–—-]\\s*((?:\\d{1,3}\\.){3}\\d{1,3})\\b/g;
-
-    let match:
-      RegExpExecArray |
-      null;
-
-    while (
-      (
-        match =
-          regex.exec(
-            text
-          )
-      ) !== null
-    ) {
-      ranges.push({
-        start:
-          match[1],
-
-        end:
-          match[2]
-      });
-    }
-
-    return ranges;
-  }
-
-  function getWordBank(
-    question:
-      ExamQuestion
-  ): string[] {
-    const values:
-      string[] = [];
-
-    if (
-      Array.isArray(
-        question.wordBank
-      )
-    ) {
-      values.push(
-        ...question.wordBank
-      );
-    }
-
-    for (
-      const field
-      of question.fields ||
-      []
-    ) {
-      for (
-        const option
-        of field.options ||
-        []
-      ) {
-        const value =
-          String(
-            option.text ||
-            option.label ||
-            option.value ||
-            ""
-          ).trim();
-
-        if (
-          value
-        ) {
-          values.push(
-            value
-          );
-        }
-      }
-    }
-
-    return Array.from(
-      new Set(
-        values
-          .map(
-            value =>
-              value.trim()
-          )
-          .filter(
-            Boolean
-          )
-      )
-    );
-  }
-
 
   async function uploadQuestionImage(
     question: ExamQuestion,
@@ -3165,9 +2706,9 @@ function App() {
     }
   }
 
-  // Codes that genuinely need the AI to reason about the question (infer plausible table/word-bank
-  // options, or solve a question with no answer at all) rather than a deterministic local fix.
-  const AI_FIXABLE_CODES: QualityIssueCode[] = ["MISSING_ANSWER", "QUESTION_TYPE_PROBLEM", "MISSING_FIELDS", "MISSING_OPTIONS", "TABLE_MISSING_OPTIONS"];
+  // H2-1 — the exam as it is now, for a repair that had to wait for its tool.
+  const latestExamRef = useRef(exam);
+  useEffect(() => { latestExamRef.current = exam; });
 
   async function runAutoFix() {
     if (!exam || autoFixBusy) {
@@ -3175,123 +2716,35 @@ function App() {
     }
 
     setAutoFixBusy(true);
-    setPreAutoFixSnapshot(JSON.parse(JSON.stringify(exam)) as ExamDraft);
 
     try {
-      const issuesBefore = buildQualityIssues(exam);
-
-      // Work off a local copy of the questions array, keyed by id, so this whole operation is
-      // immune to React state being stale/batched across the awaits below - only one setExam call
-      // happens, at the very end, once every fix (deterministic and AI) has been decided.
-      const questionById = new Map(exam.questions.map(q => [q.examQuestionId, { ...q }]));
-
-      // 1) Deterministic fixes - no AI call needed.
-      const validMarks = exam.questions.map(q => Number(q.marks)).filter(m => Number.isFinite(m) && m > 0);
-      const fallbackMarks = validMarks.length ? Math.max(1, Math.round(validMarks.reduce((a, b) => a + b, 0) / validMarks.length)) : 5;
-
-      issuesBefore.forEach(issue => {
-        if (!issue.questionId) {
-          return;
-        }
-        const question = questionById.get(issue.questionId);
-        if (!question) {
-          return;
-        }
-
-        if (issue.code === "MARKS_PROBLEM") {
-          question.marks = fallbackMarks;
-        }
-        else if (issue.code === "INVALID_FIELDS") {
-          const table = parseTable(question.text || "");
-          if (table) {
-            const fields = [...(question.fields || [])];
-            while (fields.length < table.rows.length) {
-              fields.push({ id: "auto-fix-field-" + fields.length, order: fields.length, kind: "select", options: [] });
-            }
-            fields.length = table.rows.length;
-            question.fields = fields;
-          }
-        }
-      });
-
-      // 2) Re-derive which issues remain against the deterministically-fixed copy, to know exactly
-      // which questions still need an AI call and for which issue codes.
-      const workingExam: ExamDraft = { ...exam, questions: [...questionById.values()] };
-      const issuesNeedingAi = buildQualityIssues(workingExam).filter(issue => issue.autoFixable && issue.questionId && AI_FIXABLE_CODES.includes(issue.code));
-
-      const codesByQuestion = new Map<string, QualityIssueCode[]>();
-      issuesNeedingAi.forEach(issue => {
-        const list = codesByQuestion.get(issue.questionId as string) || [];
-        list.push(issue.code);
-        codesByQuestion.set(issue.questionId as string, list);
-      });
-
-      const questionIdsNeedingAi = [...codesByQuestion.keys()];
-      const failedQuestionIds = new Set<string>();
-      const total = questionIdsNeedingAi.length;
-
-      // 3) One AI call per question, sequentially - gives real per-question progress and means a
-      // single failure only affects that one question, never the rest of the batch.
-      for (let i = 0; i < questionIdsNeedingAi.length; i++) {
-        const questionId = questionIdsNeedingAi[i];
-        setAutoFixProgress({ current: i + 1, total });
-
-        const question = questionById.get(questionId);
-        if (!question) {
-          continue;
-        }
-
-        try {
-          const response = await apiRequest<{ ok: true; patch: Partial<ExamQuestion> }>("/api/exam-quality-fix", {
-            method: "POST",
-            body: JSON.stringify({
-              question: {
-                text: question.text,
-                presentationType: question.presentationType,
-                options: question.options,
-                fields: question.fields,
-                answer: question.answer,
-                wordBank: question.wordBank,
-                topic: question.topic,
-                difficulty: question.difficulty
-              },
-              issueCodes: codesByQuestion.get(questionId)
-            })
-          });
-
-          questionById.set(questionId, buildReplacementWithHistory(question, { ...question, ...response.patch }));
-        }
-        catch {
-          // Leave this question completely unchanged - the failure is surfaced below, in the
-          // re-run quality report, as a non-autoFixable issue with a manual-review message.
-          failedQuestionIds.add(questionId);
-        }
+      const { repairExam } = await loadFlatExamTools();
+      // What the teacher changed while the tool was loading is part of what is repaired; an exam opened meanwhile is not.
+      const current = latestExamRef.current;
+      if (!current || current.examId !== exam.examId) {
+        return;
       }
+      setBuilderError(shown => shown === FLAT_TOOLS_ERROR_TEXT ? "" : shown);
+      setPreAutoFixSnapshot(JSON.parse(JSON.stringify(current)) as ExamDraft);
+      const { finalExam, finalIssues, fixedCount } = await repairExam(apiRequest, current, setAutoFixProgress);
 
       setAutoFixProgress(null);
-
-      const finalQuestions = exam.questions.map(q => questionById.get(q.examQuestionId) || q);
-      const finalExam: ExamDraft = { ...exam, updatedAt: new Date().toISOString(), questions: finalQuestions, summary: rebuildSummary(finalQuestions) };
 
       setHasUnsavedChanges(true);
       setExam(finalExam);
 
-      const finalIssues = buildQualityIssues(finalExam).map(issue => {
-        if (issue.questionId && failedQuestionIds.has(issue.questionId) && AI_FIXABLE_CODES.includes(issue.code)) {
-          return { ...issue, autoFixable: false, message: "تعذر إصلاح نموذج إجابة السؤال " + (issue.questionNumber ?? "") + " تلقائيًا — يحتاج مراجعة المعلم." };
-        }
-        return issue;
-      });
-
       setQualityReport(finalIssues);
 
-      const fixedCount = Math.max(0, issuesBefore.length - finalIssues.length);
       if (finalIssues.length === 0) {
         setActionNotice("✅ الامتحان جاهز — لم يتم العثور على مشاكل أساسية في الامتحان.");
       }
       else {
         setActionNotice("✅ تم إصلاح " + fixedCount + " مشاكل — ⚠ " + finalIssues.length + " مشكلة تحتاج مراجعة يدوية.");
       }
+    }
+    catch (error) {
+      // The tool did not load, so nothing was repaired (a failed request never comes here: it is one question's remark).
+      setBuilderError(error instanceof Error ? error.message : "تعذر الإصلاح التلقائي.");
     }
     finally {
       setAutoFixBusy(false);
@@ -3406,164 +2859,6 @@ function App() {
     );
   }
 
-
-  function safeDownloadName(
-    value: string
-  ) {
-    return String(
-      value ||
-      "exam"
-    )
-      .trim()
-      .replace(
-        /[<>:"/\\|?*\\u0000-\\u001F]/g,
-        "-"
-      )
-      .replace(
-        /\\s+/g,
-        "-"
-      )
-      .replace(
-        /-+/g,
-        "-"
-      )
-      .replace(
-        /^-|-$/g,
-        ""
-      )
-      .slice(
-        0,
-        80
-      ) || "exam";
-  }
-
-  async function blobToDataUrl(
-    blob: Blob
-  ): Promise<string> {
-    return new Promise(
-      (
-        resolve,
-        reject
-      ) => {
-        const reader =
-          new FileReader();
-
-        reader.onload =
-          () => {
-            resolve(
-              String(
-                reader.result ||
-                ""
-              )
-            );
-          };
-
-        reader.onerror =
-          () => {
-            reject(
-              new Error(
-                "تعذر تحويل الصورة."
-              )
-            );
-          };
-
-        reader.readAsDataURL(
-          blob
-        );
-      }
-    );
-  }
-
-  async function imageToPortableData(
-    url: string
-  ): Promise<string> {
-    if (
-      !url
-    ) {
-      return "";
-    }
-
-    if (
-      url.startsWith(
-        "data:"
-      )
-    ) {
-      return url;
-    }
-
-    const response =
-      await fetch(
-        url
-      );
-
-    if (
-      !response.ok
-    ) {
-      throw new Error(
-        "HTTP " +
-        response.status
-      );
-    }
-
-    return blobToDataUrl(
-      await response.blob()
-    );
-  }
-
-  function buildExportTable(
-    question:
-      ExamQuestion
-  ) {
-    const ranges =
-      extractIpRanges(
-        question.text
-      );
-
-    if (
-      ranges.length < 2
-    ) {
-      return null;
-    }
-
-    return {
-      kind:
-        "ip-range-table",
-
-      headers: [
-        "الخيار",
-        "بداية النطاق",
-        "نهاية النطاق",
-        "إجابة الطالب"
-      ],
-
-      rows:
-        ranges.map(
-          (
-            range,
-            index
-          ) => [
-            [
-              "أ",
-              "ب",
-              "ج",
-              "د",
-              "هـ",
-              "و"
-            ][index] ||
-              String(
-                index + 1
-              ),
-
-            range.start,
-
-            range.end,
-
-            ""
-          ]
-        )
-    };
-  }
-
   async function downloadExamForAI() {
     if (
       !exam ||
@@ -3630,397 +2925,8 @@ function App() {
     );
 
     try {
-      const portableQuestions =
-        [];
-
-      for (
-        let index = 0;
-        index <
-          exam.questions.length;
-        index += 1
-      ) {
-        const question =
-          exam.questions[
-            index
-          ];
-
-        const portableImages:
-          Array<{
-            id: string;
-            origin: string;
-            contentType: string;
-            dataUrl: string;
-            prompt: string | null;
-          }> = [];
-
-        for (
-          let imageIndex = 0;
-          imageIndex <
-            (
-              question.image
-                ?.assets ||
-              []
-            ).length;
-          imageIndex += 1
-        ) {
-          const asset =
-            question
-              .image
-              .assets[
-                imageIndex
-              ];
-
-          try {
-            const dataUrl =
-              await imageToPortableData(
-                asset.dataUrl
-              );
-
-            portableImages.push({
-              id:
-                asset.id ||
-                "q" +
-                String(
-                  index + 1
-                ) +
-                "-img-" +
-                String(
-                  imageIndex +
-                  1
-                ),
-
-              origin:
-                asset.origin,
-
-              contentType:
-                asset.contentType ||
-                "image/png",
-
-              dataUrl,
-
-              prompt:
-                question.image
-                  ?.prompt ||
-                null
-            });
-          }
-          catch {
-            /*
-              If embedding fails,
-              keep the original
-              reference as fallback.
-            */
-
-            portableImages.push({
-              id:
-                asset.id ||
-                "q" +
-                String(
-                  index + 1
-                ) +
-                "-img-" +
-                String(
-                  imageIndex +
-                  1
-                ),
-
-              origin:
-                asset.origin,
-
-              contentType:
-                asset.contentType ||
-                "image/png",
-
-              dataUrl:
-                asset.dataUrl,
-
-              prompt:
-                question.image
-                  ?.prompt ||
-                null
-            });
-          }
-        }
-
-        const cleanOptions =
-          (
-            question.options ||
-            []
-          ).map(
-            (
-              option,
-              optionIndex
-            ) => ({
-              number:
-                optionIndex +
-                1,
-
-              text:
-                option.text ||
-                option.label ||
-                option.value ||
-                ""
-            })
-          );
-
-        const cleanFields =
-          (
-            question.fields ||
-            []
-          ).map(
-            (
-              field,
-              fieldIndex
-            ) => ({
-              number:
-                fieldIndex +
-                1,
-
-              label:
-                field.label ||
-                "حقل " +
-                String(
-                  fieldIndex +
-                  1
-                ),
-
-              kind:
-                field.kind ||
-                "text"
-            })
-          );
-
-        portableQuestions.push({
-          number:
-            index + 1,
-
-          marks:
-            Number(
-              question.marks ||
-              0
-            ),
-
-          section:
-            question.section,
-
-          topic:
-            question.topic,
-
-          secondaryTopics:
-            question
-              .secondaryTopics ||
-            [],
-
-          difficulty:
-            question.difficulty,
-
-          difficultyLabel:
-            difficultyNames[
-              question.difficulty
-            ] ||
-            "Level " +
-            question.difficulty,
-
-          type:
-            question
-              .presentationType,
-
-          hasCLI:
-            question.hasCLI,
-
-          requiresCalculation:
-            question
-              .requiresCalculation,
-
-          text:
-            question.text,
-
-          textHtml:
-            question.textHtml ||
-            "",
-
-          options:
-            cleanOptions,
-
-          fields:
-            cleanFields,
-
-          wordBank:
-            getWordBank(
-              question
-            ),
-
-          table:
-            buildExportTable(
-              question
-            ),
-
-          images:
-            portableImages,
-
-          answer:
-            question.answer
-        });
-      }
-
-      const answerKey =
-        portableQuestions.map(
-          question => ({
-            questionNumber:
-              question.number,
-
-            marks:
-              question.marks,
-
-            answer:
-              question.answer
-          })
-        );
-
-      // Phase 19B bundle discipline: the export wording loads on demand (verbatim; see legacyExportInstructions.ts).
-      const { legacyExportInstructionsForAI } = await import("./legacyExportInstructions");
-      const exportDocument =
-        {
-          format:
-            "TadrisPlus-AI-Export",
-
-          version:
-            1,
-
-          exportedAt:
-            new Date()
-              .toISOString(),
-
-          source:
-            "Tadris+",
-
-          purpose:
-            "Create a polished printable exam PDF with a separate teacher answer key.",
-
-          document: {
-            language:
-              "ar",
-
-            direction:
-              "rtl",
-
-            paperSize:
-              "A4",
-
-            title:
-              exam.title,
-
-            examId:
-              exam.examId,
-
-            totalMarks:
-              exam.totalMarks,
-
-            questionCount:
-              exam.questions.length,
-
-            metadata:
-              exam.metadata ||
-              defaultExamMetadata()
-          },
-
-          instructionsForAI: legacyExportInstructionsForAI(),
-
-          originalRequest:
-            exam.originalRequest,
-
-          plan:
-            exam.plan,
-
-          studentExam: {
-            title:
-              exam.title,
-
-            totalMarks:
-              exam.totalMarks,
-
-            metadata:
-              exam.metadata ||
-              defaultExamMetadata(),
-
-            questions:
-              portableQuestions.map(
-                question => {
-                  const {
-                    answer,
-                    ...studentQuestion
-                  } =
-                    question;
-
-                  return studentQuestion;
-                }
-              )
-          },
-
-          answerKey,
-
-          fullQuestions:
-            portableQuestions
-        };
-
-      const json =
-        JSON.stringify(
-          exportDocument,
-          null,
-          2
-        );
-
-      const blob =
-        new Blob(
-          [
-            json
-          ],
-          {
-            type:
-              "application/json;charset=utf-8"
-          }
-        );
-
-      const url =
-        URL.createObjectURL(
-          blob
-        );
-
-      const anchor =
-        document.createElement(
-          "a"
-        );
-
-      const date =
-        new Date()
-          .toISOString()
-          .slice(
-            0,
-            10
-          );
-
-      anchor.href =
-        url;
-
-      anchor.download =
-        safeDownloadName(
-          exam.title
-        ) +
-        "-" +
-        date +
-        ".ai-exam.json";
-
-      document.body.appendChild(
-        anchor
-      );
-
-      anchor.click();
-
-      anchor.remove();
-
-      URL.revokeObjectURL(
-        url
-      );
+      const { downloadAiExport } = await loadFlatExamTools();
+      await downloadAiExport(exam);
 
       setActionNotice(
         "✓ تم تنزيل ملف Tadris+ AI Export إلى الحاسوب."
@@ -5196,74 +4102,9 @@ function App() {
     setBuilderError("");
 
     try {
-      const loaded =
-        await apiRequest<{
-          ok: true;
-
-          template: {
-            title:
-              string;
-            originalRequest:
-              string;
-            plan:
-              ExamPlan;
-            metadata?:
-              ExamMetadata;
-            presentationTheme?:
-              ExamTheme;
-          };
-        }>(
-          "/api/templates",
-
-          {
-            method:
-              "POST",
-
-            body:
-              JSON.stringify({
-                action:
-                  "load",
-
-                blobName:
-                  item.blobName
-              })
-          }
-        );
-
-      const template =
-        loaded.template;
-
-      if (!template.plan) {
-        throw new Error(
-          "القالب لا يحتوي على خطة امتحان."
-        );
-      }
-
-      const generated =
-        await apiRequest<{
-          ok: true;
-          exam:
-            ExamDraft;
-        }>(
-          "/api/generate-exam",
-
-          {
-            method:
-              "POST",
-
-            body:
-              JSON.stringify({
-                plan:
-                  template.plan
-              })
-          }
-        );
-
-      const freshExam =
-        mergeTemplateIntoGeneratedExam(
-          generated.exam,
-          template
-        );
+      const { createExamFromTemplate } = await loadFlatExamTools();
+      const { template, freshExam } =
+        await createExamFromTemplate(apiRequest, item.blobName);
 
       setPlan(
         template.plan
@@ -5403,37 +4244,9 @@ function App() {
     );
 
     try {
+      const { analyzeExamInstruction, applyExamOperations } = await loadFlatExamTools();
       const analysis =
-        await apiRequest<{
-          ok: true;
-          summary:
-            string;
-          operations:
-            GlobalAiOperation[];
-          provider:
-            string;
-          model:
-            string;
-        }>(
-          "/api/analyze-global-exam-instruction",
-
-          {
-            method:
-              "POST",
-
-            body:
-              JSON.stringify({
-                instruction:
-                  globalInstruction
-                    .trim(),
-
-                exam,
-
-                provider:
-                  aiProvider
-              })
-          }
-        );
+        await analyzeExamInstruction(apiRequest, exam, globalInstruction, aiProvider);
 
       const operations =
         analysis.operations ||
@@ -5469,206 +4282,8 @@ function App() {
         return;
       }
 
-      let nextQuestions =
-        exam.questions.map(
-          question =>
-            question
-        );
-
-      const usedIds =
-        new Set(
-          nextQuestions
-            .map(
-              question =>
-                question
-                  .bankQuestionId
-            )
-            .filter(
-              Boolean
-            )
-            .map(String)
-        );
-
-      const usedFamilies =
-        new Set(
-          nextQuestions
-            .map(
-              question =>
-                question.familyKey
-            )
-            .filter(
-              Boolean
-            )
-            .map(String)
-        );
-
-      for (
-        let operationIndex = 0;
-        operationIndex <
-          operations.length;
-        operationIndex += 1
-      ) {
-        const operation =
-          operations[
-            operationIndex
-          ];
-
-        const index =
-          nextQuestions.findIndex(
-            question =>
-              question.examQuestionId ===
-              operation
-                .examQuestionId
-          );
-
-        if (index < 0) {
-          continue;
-        }
-
-        const currentQuestion =
-          nextQuestions[index];
-
-        if (
-          currentQuestion.locked
-        ) {
-          continue;
-        }
-
-        setActionNotice(
-          "⏳ تنفيذ التغيير " +
-          String(
-            operationIndex +
-            1
-          ) +
-          " من " +
-          String(
-            operations.length
-          ) +
-          "..."
-        );
-
-        if (
-          operation.action ===
-          "replace"
-        ) {
-          const result =
-            await apiRequest<{
-              ok: true;
-              question:
-                ExamQuestion;
-            }>(
-              "/api/question-bank-action",
-
-              {
-                method:
-                  "POST",
-
-                body:
-                  JSON.stringify({
-                    question:
-                      currentQuestion,
-
-                    difficulty:
-                      operation
-                        .targetDifficulty ||
-                      undefined,
-
-                    presentationType:
-                      operation
-                        .targetType ||
-                      undefined,
-
-                    topic:
-                      operation
-                        .targetTopic ||
-                      undefined,
-
-                    usedBankQuestionIds:
-                      Array.from(
-                        usedIds
-                      ),
-
-                    usedFamilyKeys:
-                      Array.from(
-                        usedFamilies
-                      )
-                  })
-              }
-            );
-
-          const replacement =
-            buildReplacementWithHistory(
-              currentQuestion,
-              result.question
-            );
-
-          nextQuestions[index] =
-            replacement;
-
-          if (
-            replacement
-              .bankQuestionId
-          ) {
-            usedIds.add(
-              String(
-                replacement
-                  .bankQuestionId
-              )
-            );
-          }
-
-          if (
-            replacement
-              .familyKey
-          ) {
-            usedFamilies.add(
-              String(
-                replacement
-                  .familyKey
-              )
-            );
-          }
-        }
-        else {
-          const result =
-            await apiRequest<{
-              ok: true;
-              question:
-                ExamQuestion;
-            }>(
-              "/api/question-ai-action",
-
-              {
-                method:
-                  "POST",
-
-                body:
-                  JSON.stringify({
-                    action:
-                      "modify",
-
-                    question:
-                      currentQuestion,
-
-                    instruction:
-                      operation
-                        .instruction ||
-                      globalInstruction
-                        .trim(),
-
-                    provider:
-                      aiProvider
-                  })
-              }
-            );
-
-          nextQuestions[index] =
-            buildReplacementWithHistory(
-              currentQuestion,
-              result.question
-            );
-        }
-      }
+      const nextQuestions =
+        await applyExamOperations(apiRequest, exam, operations, globalInstruction, aiProvider, setActionNotice);
 
       setExam(current => {
         if (!current) {

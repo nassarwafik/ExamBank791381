@@ -45,9 +45,9 @@ function formulas(s) {
     for (; j < s.length; j++) { if (s[j] === "{") d++; else if (s[j] === "}" && --d === 0) break; }
     if (d !== 0) continue;
     const inside = s.slice(i + 1, j);
-    const words = inside.match(/[\u0620-\u064a\u064b-\u0652]{2,}/g) ?? [];
+    const words = inside.match(/[\u0620-\u0652]{2,}/g) ?? [];
     if (inside.includes("|") && ARABIC.test(inside) && words.length <= 2 && !inside.includes("←")) {
-      const name = /[A-Za-z][A-Za-z0-9\u2080-\u209c\u0304]*\s*=\s*$/.exec(s.slice(0, i));
+      const name = /[A-Za-z](?:[A-Za-z0-9\u2080-\u209c]|\u0304)*\s*=\s*$/.exec(s.slice(0, i));
       out.push([i - (name ? name[0].length : 0), j + 1]);
     }
     i = j;

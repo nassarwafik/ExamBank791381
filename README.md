@@ -87,7 +87,7 @@ an in-memory blob container, so most work needs neither.
 | Typecheck (`tsc -b` with a 4 GB Node heap) | `npm run typecheck` |
 | Production build: typecheck, Vite build, bundle guard | `npm run build` |
 | Bundle guard only (after a build) | `npm run check:bundle` |
-| Lint (oxlint; fails only on error-level findings) | `npm run lint` |
+| Lint (oxlint; fails on any error, or when the warnings exceed the number recorded in the script) | `npm run lint` |
 
 The bundle guard (`scripts/check-bundle-budget.mjs`) fails the build when the initial JavaScript graph exceeds its
 gzip budget, when a heavy module leaks into the initial graph, or when learning visuals stop being lazy.
