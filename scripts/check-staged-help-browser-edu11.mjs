@@ -42,7 +42,7 @@ const DATA = path.join(ROOT, "api/src/data/learning-content/899271b"), HELPS = {
 const pagesOf = o => o.blocks ? [o] : Object.values(o).filter(v => v && typeof v === "object").flatMap(pagesOf);
 for (const f of fs.readdirSync(DATA)) for (const p of pagesOf(JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8")))) {
   const b = p.blocks.find(x => x.guidedType === "staged-help");
-  if (b) HELPS[p.id.slice("899271b-".length)] = [...b.steps.map(x => plain(x.text.map(t => t.text).join(""))), plain(b.config.why.text), plain(b.config.lesson.text)];
+  if (b) HELPS[p.id.slice("899271b-".length)] = [...b.config.stages.map(x => plain(x.text)), plain(b.config.why.text), plain(b.config.lesson.text)];
 }
 const ANSWER = { "m01-l02-p01": "الادّعاء غير صحيح. مثال مناقض", "m02-l04-p01": null, "m08-l04-p03": "الآلة تقارن بين العددين" };
 

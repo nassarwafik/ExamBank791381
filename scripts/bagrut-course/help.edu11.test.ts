@@ -9,6 +9,8 @@ import { buildCourse, loadCourse } from "../build-bagrut-course.mjs";
 import { HELP, LESSONS, LESSON_TITLES, afterText, withHelp } from "./899271b/help.mjs";
 import teaching from "../../src/learning/content/899271/manifest";
 import { productionActivityRegistry } from "../../src/learning/activities/engine";
+// @ts-expect-error — the API is plain CommonJS
+import { courseIndex } from "../../api/src/lib/assistant/retrieval-index.js";
 import { readStagedHelp, RUBRICS } from "../../src/learning/activities/stagedHelp";
 
 type After = { book?: string; trap?: string; check?: string; yes?: string[]; no?: string[]; runs?: string[] };
@@ -21,7 +23,7 @@ const pages = pagesOf(course), bare = (s: string) => s.replace(/[\u2066-\u2069`]
 const isAnswer = (b: Block) => b.type === "practice" || b.simulationType === "automaton-design" || b.simulationType === "machine-design";
 const asked = pages.filter(p => p.blocks.some(isAnswer));
 const helpOf = (p: Page) => p.blocks.find(b => b.guidedType === "staged-help")!;
-const served = (b: Block) => bare([...b.steps!.map(s => s.text.map(t => t.text).join("")), JSON.stringify(b.config)].join("\n"));
+const served = (b: Block) => bare([...readStagedHelp(b as never)!.stages, JSON.stringify(b.config)].join("\n"));
 const H = HELP as Record<string, [string, string, string, string, string, Record<string, After>]>;
 const check = JSON.parse(readFileSync("api/src/data/learning-check/899271b.json", "utf8")).pages as Record<string, { activities: Record<string, { feedback?: { explanation?: string } }> }>;
 const explained = (pid: string, no: string) => bare(check["899271b-" + pid].activities[pid + "-" + no].feedback!.explanation!);
@@ -36,7 +38,14 @@ describe("EDU-11 — the staged help of the exams", () => {
       expect(b, p.id).toMatchObject({ id: p.id.slice(8) + "-h01", type: "guided", origin: "teacher-enrichment" });
       expect(p.blocks.slice(0, at).some(x => isAnswer(x) || x.guidedType === "write-reasoning"), p.id).toBe(false);
       expect(productionActivityRegistry.resolve(b as never)?.key).toBe("staged-help");
-      expect(readStagedHelp(b as never)!.stages.every(s => s[0].text.length > 5), p.id).toBe(true);
+      expect(readStagedHelp(b as never)!.stages.every(s => s.length > 5), p.id).toBe(true);
+    }
+  });
+  it("the stages are not in the assistant's index: a hint is no explanation, and must not outrank the question", () => {
+    const indexed = (courseIndex("899271b") as { passages: { text: string }[] }).passages.map(x => bare(x.text)).join("\n");
+    for (const p of asked) for (const s of readStagedHelp(helpOf(p) as never)!.stages) {
+      expect(indexed.includes(bare(s)), p.id + ": " + s).toBe(false);
+      expect(bare(JSON.stringify({ ...helpOf(p), config: undefined })).includes(JSON.stringify(bare(s)).slice(1, -1)), p.id + " outside its config: " + s).toBe(false);   // what the builder makes
     }
   });
   it("no published id moves: without the help, every other block keeps its id", () => {
