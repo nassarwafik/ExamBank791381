@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
 const TESTS = ["src/owner/OwnerTeachers.p2a2b.test.tsx", "src/invite/InviteApp.p2a2b.test.tsx", "src/teacher/teacherServerLogout.p2a2b.test.ts"];
-const INV = "src/invite/InviteApp.tsx", OT = "src/owner/OwnerTeachers.tsx", APP = "src/App.tsx", LOGOUT = "src/teacher/teacherServerLogout.ts";
+const INV = "src/invite/InviteApp.tsx", OT = "src/owner/OwnerTeachers.tsx", APP = "src/App.tsx", SESSION = "src/session/useTeacherSession.ts", LOGOUT = "src/teacher/teacherServerLogout.ts";
 
 export const MUTANTS = [
   { id: "P2A2b-M1", what: "the invitation token stays in the address bar", edits: [{ file: INV, find: "    try { window.history.replaceState(null, \"\", window.location.pathname + window.location.search + INVITE_BARE_HASH); } catch { /* best effort */ }\n", replace: "" }] },
@@ -24,7 +24,7 @@ export const MUTANTS = [
   { id: "P2A2b-M5", what: "after a step-up the owner change is not retried", edits: [{ file: OT, find: "    await run(stepUp);\n", replace: "" }] },
   { id: "P2A2b-M6", what: "a 401 on an owner change does not sign the owner out", edits: [{ file: OT, find: "    if (r.status === 401) { onSignedOut(); return; }\n    if (r.code === \"STEP_UP_REQUIRED\")", replace: "    if (r.code === \"STEP_UP_REQUIRED\")" }] },
   { id: "P2A2b-M7", what: "the teacher's sign-out no longer ends the server session", edits: [{ file: APP, find: "onLogout={() => leavePlatformThen(() => { endTeacherServerSession(token); handleLogout(); })}", replace: "onLogout={() => leavePlatformThen(() => { handleLogout(); })}" }] },
-  { id: "P2A2b-M8", what: "every local sign-out (also 401 / expiry) calls the server", edits: [{ file: APP, find: "  function handleLogout() {\n", replace: "  function handleLogout() {\n    endTeacherServerSession(token);\n" }] },
+  { id: "P2A2b-M8", what: "every local sign-out (also 401 / expiry) calls the server", edits: [{ file: SESSION, find: "  function handleLogout() {\n", replace: "  function handleLogout() {\n    endTeacherServerSession(token);\n" }] },
   { id: "P2A2b-M9", what: "the server sign-out is not keepalive (lost when the page navigates)", edits: [{ file: LOGOUT, find: "      keepalive: true,\n", replace: "" }] },
   { id: "P2A2b-M10", what: "the invitation page is imported statically (ships to everyone)", edits: [{ file: "src/invite/InviteEntry.tsx", find: 'const InviteApp = lazy(lazyWithRetry(() => import("./InviteApp"), "invite-app"));', replace: 'import InviteAppStatic from "./InviteApp";\nconst InviteApp = InviteAppStatic;' }] }
 ];
