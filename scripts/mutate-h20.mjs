@@ -13,11 +13,12 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
-const FILES = ["src/App.tsx", ...["flatExamModel", "exportForAi", "questionActions", "autoFix", "templates", "examInstruction", "loadTools", "examEdits", "useLegacyExamEditor", "aiExportDocument", "useSavedExams", "useExamTemplates"].map(f => "src/flatExam/" + f + ".ts"), "src/session/useTeacherSession.ts", "src/session/storedSession.ts"];   // H2-1 to H2-4 moved parts of App.tsx here
+const FILES = ["src/App.tsx", ...["flatExamModel", "exportForAi", "questionActions", "autoFix", "templates", "examInstruction", "loadTools", "examEdits", "useLegacyExamEditor", "aiExportDocument", "useSavedExams", "useExamTemplates", "useExamRequest"].map(f => "src/flatExam/" + f + ".ts"), "src/flatExam/BuilderSetup.tsx", "src/flatExam/FlatExamView.tsx", "src/signin/LoginPage.tsx", "src/session/StudentEntry.tsx", "src/flatExam/TeacherBuilderPage.tsx", "src/flatExam/TeacherBuilderPageGate.tsx", "src/flatExam/builderPagePreload.ts", "src/shell/teacherAppShellPreload.ts", "src/session/useTeacherSession.ts", "src/session/storedSession.ts"];   // H2-1 to H2-5 moved parts of App.tsx here
 const suite = name => "src/App." + name + ".h20.test.tsx";
 const [SESSION, REQUEST, EDITOR, IMAGES, SAVING, EXPORT, SAVED, TEMPLATES, SERVICES, STATE] = ["session", "examRequest", "flatEditor", "questionImages", "saveQuality", "exportForAi", "savedRecovery", "templates", "builderServices", "unsavedAndResets"].map(suite);
 const [LAZY, LAZY_EXAM, LAZY_FAILURE, LAZY_REPAIR] = ["src/flatExam/lazyTools.h21.test.tsx", "src/flatExam/lazyToolsExam.h21.test.tsx", "src/flatExam/lazyToolsFailure.h21.test.tsx", "src/flatExam/lazyRepair.h21.test.tsx"];   // H2-1
 const [EDITS, EXPORT_DOC, LISTS] = ["src/flatExam/examEdits.h23.test.ts", "src/flatExam/aiExportDocument.h23.test.ts", "src/flatExam/savedLists.h24.test.tsx"];   // H2-3, H2-4
+const [PAGE, PLATFORM] = ["src/flatExam/builderPage.h25.test.tsx", "src/AppShell.lazyTeacherPlatform.8e.test.tsx"];   // H2-5
 const mutant = (id, tests, what, find, replace, ...also) => ({ id: "H20-" + id, tests: [tests].flat(), what, edits: [[find, replace], ...also] });
 
 export const MUTANTS = [
@@ -42,7 +43,7 @@ export const MUTANTS = [
   mutant("R3", REQUEST, "a late availability answer replaces the newer one", "if (availabilityRequestId.current !== requestId) { return; } setAvailability(prev => ({ availableCount: result.availableCount,", "setAvailability(prev => ({ availableCount: result.availableCount,"),
   mutant("R4", REQUEST, "the excluded topics are not sent", ".filter(code => !selectedTopics.includes(code))", ".filter(() => false)"),
   mutant("R5", REQUEST, "the teacher's question count is ignored", "manualQuestionCount || plan.totalQuestions)", "plan.totalQuestions)"),
-  mutant("R6", REQUEST, "a created exam is not unsaved work", "{} ) } }); setHasUnsavedChanges( true ); window.setTimeout(() => {", "{} ) } }); window.setTimeout(() => {"),
+  mutant("R6", REQUEST, "a created exam is not unsaved work", "setExam(created); setHasUnsavedChanges(true);", "setExam(created);"),
   mutant("R7", REQUEST, "a later filter clears the preview", "preview: preview ? result.preview : prev?.preview", "preview: result.preview"),
   // the flat editor
   mutant("E1", EDITOR, "a negative mark is kept", "marks: Math.max(0, marks)", "marks"),
@@ -115,7 +116,7 @@ export const MUTANTS = [
   mutant("B7", SERVICES, "the AI author's scenario goes to the question route", '"/api/ai-scenario-author"', '"/api/ai-question-author"'),
   mutant("B8", SERVICES, "the bank picker is a new object on every render", "const structuredBankPicker = useMemo<BankPickerService>(() => ({", "const structuredBankPicker = ((make: () => BankPickerService, _deps: unknown[]) => make())(() => ({"),
   // Review Fix 1 — the independent reviewer's own planted defects (Z1 … Z30) that survived the first set of pins
-  mutant("Z3", STATE, "analysing keeps the open exam", "setExam(null); setAvailability(null); try {", "setAvailability(null); try {"),
+  mutant("Z3", STATE, "analysing keeps the open exam", "closeExam(); setAvailability(null); try {", "setAvailability(null); try {"),
   mutant("Z4", SERVICES, "an exam from the bank keeps the structured one", "clear any active structured exam. structuredHistory.clear();", "clear any active structured exam.\n"),
   mutant("Z5", SERVICES, "an exam of imported questions keeps the former plan", "setPlan(null); structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));", "structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));"),
   mutant("Z6", SERVICES, "an exam of imported questions keeps the structured one", "structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));", "setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));"),
@@ -153,7 +154,7 @@ export const MUTANTS = [
   mutant("N8", SESSION, "the sign-in form can be sent twice", "className=\"auth-submit primary-button\" disabled={loginBusy}", "className=\"auth-submit primary-button\""),
   mutant("N10", SAVED, "restoring keeps the preview mode", "\"\" ); setPreviewMode( \"edit\" ); setHasUnsavedChanges( true ); setRecoveryAvailable( false );", "\"\" ); setHasUnsavedChanges( true ); setRecoveryAvailable( false );"),
   mutant("N11", STATE, "the exam's warnings are not shown", "{exam.warnings.length > 0 && (", "{false && ("),
-  mutant("N13", REQUEST, "a failed creation brings the former exam back", "setGenerateBusy(true); setBuilderError(\"\"); setExam(null);", "setGenerateBusy(true); setBuilderError(\"\");"),
+  mutant("N13", REQUEST, "a failed creation brings the former exam back", "startNewExam: () => { setExam(null);", "startNewExam: () => {"),
   mutant("N14", STATE, "a save keeps the former error", "return; } setBuilderError(\"\"); setActionNotice(\"\"); setSaveBusy( kind );", "return; } setActionNotice(\"\"); setSaveBusy( kind );"),
   mutant("N16", SERVICES, "saving a structured exam does not read the open list again", "afterSave: () => loadSavedExamsRef.current() }", "afterSave: () => {} }"),
   mutant("N20", SERVICES, "opening a structured exam leaves the list open", "result.etag : undefined); setSavedExamsOpen(false);", "result.etag : undefined);"),
@@ -196,7 +197,14 @@ export const MUTANTS = [
   mutant("M14", LISTS, "a saved exam is deleted without the teacher's yes", 'item.title + "؟" }); if (!confirmed) return; setSavedExamsBusy(true);', 'item.title + "؟" }); void confirmed; setSavedExamsBusy(true);'),
   mutant("M15", LISTS, "a template is deleted without the teacher's yes", 'item.title + "؟" }); if (!confirmed) return; setTemplatesBusy(true);', 'item.title + "؟" }); void confirmed; setTemplatesBusy(true);'),
   mutant("M16", LISTS, "closing the list reads it again", "setSavedExamsOpen(false); return; } setSavedExamsOpen(true);", "setSavedExamsOpen(false); } else setSavedExamsOpen(true);"),
-  mutant("M17", LISTS, "a second template is used while the first is on its way", "if (templatesBusy || generateBusy) return;", "if (generateBusy) return;")
+  mutant("M17", LISTS, "a second template is used while the first is on its way", "if (templatesBusy || generateBusy) return;", "if (generateBusy) return;"),
+  // H2-5 — the pages: the builder's gate and its preload, and the wiring of the pages before the teacher's workspace
+  mutant("P1", PAGE, "the builder page shows a loading step although it is loaded", "const [ready] = useState(loadedBuilderPage);", "const [ready] = useState<ReturnType<typeof loadedBuilderPage>>(null);"),
+  mutant("P2", [PAGE, PLATFORM], "the builder page is not loaded with the shell", "Promise.all([import(\"./TeacherAppShell\"), preloadBuilderPage()])", "Promise.all([import(\"./TeacherAppShell\"), Promise.resolve()])"),
+  mutant("P3", PAGE, "a failed load of the builder page costs the shell", "catch { /* left to the page's own first use */ }", "catch (error) { throw error; }"),
+  mutant("P4", PAGE, "a preload that lands later remounts the page", "const [ready] = useState(loadedBuilderPage); if (ready)", "const ready = loadedBuilderPage(); void useState; if (ready)"),
+  mutant("P5", SESSION, "«إعادة المحاولة» does nothing", "onClick={onRetry}", "onClick={() => {}}"),
+  mutant("P6", REQUEST, "a created exam keeps the structured one active", "structuredHistory.clear(); setStructuredBuilderOpen(false); }, openCreated:", "setStructuredBuilderOpen(false); }, openCreated:")
 ];
 
 const originals = FILES.map(name => { const file = path.join(root, name), bytes = readFileSync(file); return { name, file, bytes, hash: sha(bytes), text: bytes.toString("utf8") }; });

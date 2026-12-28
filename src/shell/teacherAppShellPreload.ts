@@ -2,6 +2,7 @@
 // known, and keeps its session-check screen while it loads) and ./TeacherAppShellGate (which renders the loaded shell directly). A module
 // of its own, without components.
 import type { ComponentProps, ComponentType } from "react";
+import { preloadBuilderPage } from "../flatExam/builderPagePreload";
 import type TeacherAppShellComponent from "./TeacherAppShell";
 
 export type TeacherAppShellProps = ComponentProps<typeof TeacherAppShellComponent>;
@@ -19,11 +20,18 @@ let settledOnce = false;   // some attempt has loaded or failed: App's session-c
 const listeners = new Set<() => void>();
 const setState = (next: TeacherAppShellPreloadState) => { state = next; listeners.forEach(l => l()); };
 
+/** H2-5 — the shell and the builder page together: both were in the page's first load, so a teacher who waits for one finds the other ready and
+ *  «باني الامتحان» opens at once, as before. The builder's preload never rejects: its failure never costs the shell. */
+async function loadTeacherWorkspace() {
+  const [shell] = await Promise.all([import("./TeacherAppShell"), preloadBuilderPage()]);
+  return shell;
+}
+
 /** Starts loading the shell's chunk once; resolves when it is loaded or has failed (never rejects). Deliberately a PLAIN import():
  *  never lazyWithRetry, so a failed preload never reloads the page by itself; a later call tries again, and the gate's lazy path
  *  keeps the one-shot recovery. Same module URL as the gate's lazy component, so the browser's module map serves both.
  *  `load` is the import boundary (tests count / fail it there); production always uses the default plain import. */
-export function preloadTeacherAppShell(load: () => Promise<{ default: ComponentType<TeacherAppShellProps> }> = () => import("./TeacherAppShell")): Promise<void> {
+export function preloadTeacherAppShell(load: () => Promise<{ default: ComponentType<TeacherAppShellProps> }> = loadTeacherWorkspace): Promise<void> {
   if (loadedShell) return Promise.resolve();
   if (!preloading) {
     preloading = load().then(m => { loadedShell = m.default; settledOnce = true; setState("ready"); }, () => { preloading = null; settledOnce = true; setState("failed"); });

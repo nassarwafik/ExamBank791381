@@ -66,7 +66,7 @@ describe("icon set + wiring (Phase 10B)", () => {
     for (const f of ["icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png"]) expect(colourType("public/pwa/" + f), f).toBe(2);
   });
   it("the teacher sidebar, the student top bar and the login hero render BrandMark (the same file) instead of an 'EB' text tile", () => {
-    for (const f of ["src/shell/TeacherAppShell.tsx", "src/shell/StudentShell.tsx", "src/App.tsx"]) {
+    for (const f of ["src/shell/TeacherAppShell.tsx", "src/shell/StudentShell.tsx", "src/signin/LoginPage.tsx"]) {
       const src = read(f);
       expect(src, f).toContain("<BrandMark size={");
       expect(src, f).not.toMatch(/aria-hidden="true">EB</);
@@ -126,7 +126,7 @@ describe("login hero (Phase 10A)", () => {
     const norm = css.replace(/\s+/g, "");
     expect(norm).toContain(".auth-brand{position:relative;overflow:hidden;");
     expect(norm).toContain(".auth-net{position:absolute;inset-block-start:0;inset-inline:0;width:100%;height:auto;pointer-events:none;z-index:0;max-width:760px;}");   // HERO-2.1: the drawing stops growing on a wide screen
-    expect(read("src/App.tsx")).not.toContain("preserveAspectRatio=");                                  // the bundle guard's lazy-visual signature must stay out of the initial chunk
+    for (const f of ["src/App.tsx", "src/signin/LoginPage.tsx"]) expect(read(f), f).not.toContain("preserveAspectRatio=");                                  // the bundle guard's lazy-visual signature must stay out of the initial chunk
     expect(norm).toContain(".auth-brand>:not(.auth-net){position:relative;z-index:1;}");
     expect(norm).toContain(".auth-brand.auth-features.login-role-note{display:flex;flex-wrap:wrap;");            // pills, not bars
     expect(norm).toContain(".auth-brand.login-role-note.auth-feature{display:inline-flex;");

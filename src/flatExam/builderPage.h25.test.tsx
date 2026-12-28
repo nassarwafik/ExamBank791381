@@ -1,0 +1,65 @@
+// @vitest-environment happy-dom
+//
+// H2-5 (docs/enterprise-h2-5-page-components.md) — the builder page is a chunk of its own behind TeacherBuilderPageGate. It is loaded with the teacher's
+// shell, so it opens in the first render, as when App imported it; without that preload the gate shows the status line, then the page. Each test
+// starts from a fresh module registry (a fresh page), with the page's module stubbed at its import boundary.
+import { describe, it, expect, afterEach, vi } from "vitest";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { useState } from "react";
+import type { TeacherBuilderPageProps } from "./builderPagePreload";
+
+const LOADING = "جارٍ التحميل...";
+const stub = { failures: 0, imports: 0 };
+function StubPage({ actionNotice }: { actionNotice: string }) {
+  const [mountedWith] = useState(actionNotice);
+  return <section className="builder-content">{mountedWith + "/" + actionNotice}</section>;
+}
+async function fresh() {
+  vi.resetModules();
+  vi.doMock("./TeacherBuilderPage", async () => {
+    stub.imports += 1;
+    if (stub.failures > 0) { stub.failures -= 1; throw new TypeError("Failed to fetch dynamically imported module"); }
+    return { default: StubPage };
+  });
+  const [{ default: Gate }, preload, shell] = [await import("./TeacherBuilderPageGate"), await import("./builderPagePreload"), await import("../shell/teacherAppShellPreload")];
+  return { page: (text: string) => <Gate {...({ actionNotice: text } as unknown as TeacherBuilderPageProps)} />, preload, shell };
+}
+const shown = () => document.querySelector(".builder-content")?.textContent ?? null;
+afterEach(() => { cleanup(); vi.doUnmock("./TeacherBuilderPage"); vi.resetModules(); stub.failures = 0; stub.imports = 0; });
+
+describe("H2-5 — the builder page behind its gate", () => {
+  it("opens in the first render once the teacher's shell is preloaded: one preload brings both", async () => {
+    const { page, preload, shell } = await fresh();
+    expect(preload.loadedBuilderPage()).toBeNull();
+    await shell.preloadTeacherAppShell();
+    expect(shell.isTeacherAppShellReady()).toBe(true);
+    render(page("أ"));
+    expect(shown()).toBe("أ/أ");                       // synchronous: nothing suspended
+    expect(screen.queryByText(LOADING)).toBeNull();
+    expect(stub.imports).toBe(1);
+  });
+
+  it("without the preload shows the status line, then the page; a preload that lands later never remounts it", async () => {
+    const { page, preload } = await fresh();
+    const view = render(page("أ"));
+    expect(screen.getByRole("status").textContent).toBe(LOADING);
+    expect(shown()).toBeNull();
+    await vi.waitFor(() => expect(shown()).toBe("أ/أ"), { timeout: 5000 });
+    await act(async () => { await preload.preloadBuilderPage(); });
+    view.rerender(page("ب"));
+    expect(shown()).toBe("أ/ب");                       // the first render's state is still there
+  });
+
+  it("a failed preload of the page costs the shell nothing, never rejects, and can be tried again", async () => {
+    const { preload, shell } = await fresh();
+    stub.failures = 1;
+    await expect(shell.preloadTeacherAppShell()).resolves.toBeUndefined();
+    expect(shell.teacherAppShellPreloadState()).toBe("ready");
+    expect(preload.loadedBuilderPage()).toBeNull();
+    const again = vi.fn(async () => ({ default: StubPage as never }));
+    await preload.preloadBuilderPage(again);
+    expect(preload.loadedBuilderPage()).toBe(StubPage);
+    await preload.preloadBuilderPage(again);
+    expect(again).toHaveBeenCalledTimes(1);
+  });
+});
