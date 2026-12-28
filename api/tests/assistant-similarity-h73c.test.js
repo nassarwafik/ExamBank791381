@@ -549,6 +549,17 @@ describe("H7-3b-2 RF3 — the comparison reads only the student's copy (student-
     return out.filter(({ snap }) => { try { return S.questionsOf(snap).length > 0; } catch { return false; } });
   })();
 
+  const SECRET = /SECRET-[A-Z-]+/g;
+  const SYNTHETIC = {
+    imagePrompt: { id: "q", text: "صف الشكل", image: { exists: true, visible: true, prompt: "SECRET-IMAGE-PROMPT", externalUrl: "SECRET-IMAGE-URL", assets: [{ dataUrl: "data:image/png;base64,AAAA", prompt: "SECRET-ASSET-PROMPT", externalUrl: "SECRET-ASSET-URL" }] } },
+    imagesPrompt: { id: "q", text: "صف الشكل", images: [{ dataUrl: "data:image/png;base64,AAAA", caption: "شكل ظاهر", prompt: "SECRET-IMAGES-PROMPT", externalUrl: "SECRET-IMAGES-URL" }] },
+    hiddenImageCaptions: { id: "q", text: "صف الشكل", image: { exists: true, visible: false, assets: [{ dataUrl: "data:image/png;base64,AAAA", caption: "SECRET-HIDDEN-CAPTION" }] }, images: [{ caption: "SECRET-HIDDEN-IMAGES-CAPTION" }] },
+    assetRequest: { id: "q", text: "صف الشكل", assetRequest: { prompt: "SECRET-ASSET-REQUEST", caption: "SECRET-REQUEST-CAPTION", title: "SECRET-REQUEST-TITLE" } },
+    assessmentMeta: { id: "q", text: "س", assessmentMeta: { label: "SECRET-META-LABEL", objectives: [{ text: "SECRET-META-OBJECTIVE" }] }, parts: [{ id: "p", text: "بند", assessmentMeta: { title: "SECRET-PART-META" } }] },
+    activityInExam: { id: "q", text: "س", activity: { kind: "simulation", key: "automaton-trace", version: 1, title: "نشاط ظاهر", config: { items: [{ text: "SECRET-ACTIVITY-ITEM" }], label: "SECRET-ACTIVITY-LABEL" } } },
+    parametricTemplate: { id: "q", presentationType: "parametricNumeric", questionTypeVersion: 1, text: "احسب {{a}} + {{b}}", parametric: { template: "SECRET-TEMPLATE {{a}}", variables: [{ id: "a", label: "SECRET-VARIABLE-LABEL" }] } },
+    simulation: { examQuestionId: "q", presentationType: "simulation", questionTypeVersion: 1, text: "اضغط ثلاث مرات", simulation: { packageId: "pkg-1", version: 1, title: "عداد", scenario: { level: 2, expectedState: { count: 3 }, hint: "SECRET-SIM-HINT" }, publicConfig: { theme: "dark", answerKey: ["SECRET-SIM-KEY"] } }, answer: { assertions: [{ path: "count", equals: 3 }], rubric: "SECRET-SIM-RUBRIC" }, teacherNote: "SECRET-SIM-NOTE" }
+  };
   it("PARITY over every question in the repository's data, in all three delivery contexts: every line compared is shown to the student", () => {
     const bad = [], types = new Set();
     let questions = 0, hiddenMeshLabels = 0, templates = 0;
@@ -569,22 +580,12 @@ describe("H7-3b-2 RF3 — the comparison reads only the student's copy (student-
     expect(questions).toBeGreaterThan(2500);
     expect(hiddenMeshLabels).toBeGreaterThan(0);
     expect(templates).toBeGreaterThan(0);
-    // every registered type is in the data, except those the synthetic cases below cover
+    // every registered type is in the data, or covered by a synthetic case below (today only `simulation` is missing from the data)
     const missing = QUESTION_TYPE_CATALOG.map(r => r.key).filter(k => !types.has(k));
-    expect(missing).toEqual(["simulation"]);
+    const synthetic = new Set(Object.values(SYNTHETIC).map(q => q.presentationType).filter(Boolean));
+    expect(missing.filter(k => !synthetic.has(k)), "a registered type with no question in the data and no synthetic case").toEqual([]);
   });
 
-  const SECRET = /SECRET-[A-Z-]+/g;
-  const SYNTHETIC = {
-    imagePrompt: { id: "q", text: "صف الشكل", image: { exists: true, visible: true, prompt: "SECRET-IMAGE-PROMPT", externalUrl: "SECRET-IMAGE-URL", assets: [{ dataUrl: "data:image/png;base64,AAAA", prompt: "SECRET-ASSET-PROMPT", externalUrl: "SECRET-ASSET-URL" }] } },
-    imagesPrompt: { id: "q", text: "صف الشكل", images: [{ dataUrl: "data:image/png;base64,AAAA", caption: "شكل ظاهر", prompt: "SECRET-IMAGES-PROMPT", externalUrl: "SECRET-IMAGES-URL" }] },
-    hiddenImageCaptions: { id: "q", text: "صف الشكل", image: { exists: true, visible: false, assets: [{ dataUrl: "data:image/png;base64,AAAA", caption: "SECRET-HIDDEN-CAPTION" }] }, images: [{ caption: "SECRET-HIDDEN-IMAGES-CAPTION" }] },
-    assetRequest: { id: "q", text: "صف الشكل", assetRequest: { prompt: "SECRET-ASSET-REQUEST", caption: "SECRET-REQUEST-CAPTION", title: "SECRET-REQUEST-TITLE" } },
-    assessmentMeta: { id: "q", text: "س", assessmentMeta: { label: "SECRET-META-LABEL", objectives: [{ text: "SECRET-META-OBJECTIVE" }] }, parts: [{ id: "p", text: "بند", assessmentMeta: { title: "SECRET-PART-META" } }] },
-    activityInExam: { id: "q", text: "س", activity: { kind: "simulation", key: "automaton-trace", version: 1, title: "نشاط ظاهر", config: { items: [{ text: "SECRET-ACTIVITY-ITEM" }], label: "SECRET-ACTIVITY-LABEL" } } },
-    parametricTemplate: { id: "q", presentationType: "parametricNumeric", questionTypeVersion: 1, text: "احسب {{a}} + {{b}}", parametric: { template: "SECRET-TEMPLATE {{a}}", variables: [{ id: "a", label: "SECRET-VARIABLE-LABEL" }] } },
-    simulation: { examQuestionId: "q", presentationType: "simulation", questionTypeVersion: 1, text: "اضغط ثلاث مرات", simulation: { packageId: "pkg-1", version: 1, title: "عداد", scenario: { level: 2, expectedState: { count: 3 }, hint: "SECRET-SIM-HINT" }, publicConfig: { theme: "dark", answerKey: ["SECRET-SIM-KEY"] } }, answer: { assertions: [{ path: "count", equals: 3 }], rubric: "SECRET-SIM-RUBRIC" }, teacherNote: "SECRET-SIM-NOTE" }
-  };
   for (const [name, q] of Object.entries(SYNTHETIC)) {
     it("synthetic " + name + ": no field the sanitizer withholds is read, in any delivery context; what is read is shown", () => {
       for (const activityContext of [undefined, "exam", "training"]) {
