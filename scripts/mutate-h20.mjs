@@ -172,11 +172,11 @@ export const MUTANTS = [
   mutant("L7", EDITOR, "the conversion ignores the chosen model", "requestTypeConversion(apiRequest, question, targetType, aiProvider)", 'requestTypeConversion(apiRequest, question, targetType, "glm")'),
   mutant("L8", EDITOR, "the AI's edit ignores the chosen model", "requestAiQuestion(apiRequest, question, action, instruction, aiProvider)", 'requestAiQuestion(apiRequest, question, action, instruction, "glm")'),
   // H2-2 — the seams between the session and the page
-  mutant("K1", "src/AppShell.p3c.test.tsx", "«إعادة المحاولة» of the access reads nothing", "function retryTeacherAccess() { setTeacherAccessNonce(n => n + 1); }", "function retryTeacherAccess() { }"),
+  mutant("K1", "src/session/sessionSeams.h22.test.tsx", "«إعادة المحاولة» of the access reads nothing", "function retryTeacherAccess() { setTeacherAccessNonce(n => n + 1); }", "function retryTeacherAccess() { }"),
   mutant("K2", ["src/App.learningRoute.l2.test.tsx", "src/AppShell.p3c.test.tsx"], "a sign-in lands on the builder", ': isBagrutLocation() ? "bagrut" : "home") });', ': isBagrutLocation() ? "bagrut" : "builder") });'),
-  mutant("K3", ["src/AppSessionBoot.test.tsx", SERVICES], "teacher-only work starts before the server confirmed the role", "teacherSessionReady: sessionValidated && !!token", "teacherSessionReady: !!token"),
-  mutant("K4", ["src/AppSessionBoot.test.tsx", SESSION, SAVED], "signing out leaves the recovery draft on the computer", "removeRecoveryDraft( recoveryTeacherId ); try { sessionStorage", "try { sessionStorage"),
-  mutant("K5", "src/AppSessionBoot.test.tsx", "«إعادة المحاولة» of the session check reads nothing", "setSessionProbeNonce(n => n + 1);", "")
+  mutant("K3", "src/session/sessionSeams.h22.test.tsx", "teacher-only work starts before the server confirmed the role", "teacherSessionReady: sessionValidated && !!token", "teacherSessionReady: !!token"),
+  mutant("K4", "src/legacyRecoveryDraft.d2.test.tsx", "signing out leaves the recovery draft on the computer", "removeRecoveryDraft( recoveryTeacherId ); try { sessionStorage", "try { sessionStorage"),
+  mutant("K5", "src/session/sessionSeams.h22.test.tsx", "«إعادة المحاولة» of the session check reads nothing", "setSessionProbeNonce(n => n + 1);", "")
 ];
 
 const originals = FILES.map(name => { const file = path.join(root, name), bytes = readFileSync(file); return { name, file, bytes, hash: sha(bytes), text: bytes.toString("utf8") }; });
