@@ -36,7 +36,7 @@ function spend(budget, chars) {
 }
 
 // Minimal, table-only HTML tokenizer — deliberately not a general-purpose HTML parser (the mini
-// DOM parser embedded in import-html-exam.js is untested/unexported and tightly coupled to
+// DOM parser of the exam import, bank-import/html-dom.js, has no tests of its own and is tightly coupled to
 // trusted, hand-authored exam pages; writing a small dedicated table tokenizer here is lower risk
 // than reaching into that file).
 function extractTables(html, budget = newBudget()) {
