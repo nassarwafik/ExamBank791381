@@ -224,10 +224,32 @@ describe("H2-0 pin — which exam is the active one", () => {
     expect([copy.title, copy.status, copy.sections, builder().saveState]).toEqual(["امتحان المكتبة (نسخة قابلة للتعديل)", "draft", source.sections, "dirty"]);
   }, 30000);
 
+  const SECOND = { "POST /api/platform-login": () => ok({ role: "teacher", token: "second-token", displayName: "أ. ليلى" }) };
+  const signInAsAnother = async () => {
+    await click(document.querySelector(".app-sidebar-logout"));
+    await waitFor(() => expect(document.querySelector("form.auth-form")).toBeTruthy(), LOAD);
+    await change(document.querySelector('input[autocomplete="username"]'), "T-8");
+    await change(document.querySelector('input[type="password"]'), "pw");
+    await act(async () => { fireEvent.submit(document.querySelector("form.auth-form") as HTMLFormElement); });
+  };
+
+  it("the builder's requests and uploads carry the session of the teacher who has just signed in", async () => {
+    const api = installApi(SECOND);
+    await openBuilder(App);
+    await signInAsAnother();
+    await click(await screen.findByRole("button", { name: "باني الامتحان" }, LOAD));
+    await click(await screen.findByRole("button", { name: "🧱 امتحان منظّم جديد" }, LOAD));
+    await screen.findByText("BUILDER", {}, LOAD);
+    const uploads = recordUploads();
+    await builder().bankPicker!.list();
+    await builder().simulations!.upload(new File(["x"], "a.zip", { type: "application/zip" }));
+    expect([api.to("GET /api/bank-questions")[0].headers.get("x-builder-token"), uploads[0].headers["x-builder-token"], uploads[0].headers.Authorization]).toEqual(["second-token", "second-token", "Bearer second-token"]);
+  }, 30000);
+
   // The import session is forgotten at sign-out. TODAY the open structured exam and the open list of saved exams are NOT: the
   // next teacher to sign in on the same tab without a reload finds them (reported to the owner: phase record §4).
   it("TODAY signing out keeps the structured exam and the saved exams already listed for whoever signs in next", async () => {
-    const api = installApi({ ...savedExamRoutes(null), "POST /api/platform-login": () => ok({ role: "teacher", token: "second-token", displayName: "أ. ليلى" }) });
+    installApi({ ...savedExamRoutes(null), ...SECOND });
     await openBuilder(App);
     await nav("استيراد من ملف");
     await screen.findByText("IMPORT", {}, LOAD);
@@ -238,21 +260,12 @@ describe("H2-0 pin — which exam is the active one", () => {
     await click(button("🧱 امتحان منظّم جديد"));
     await screen.findByText("BUILDER", {}, LOAD);
     await act(async () => { builder().onChange(exam => ({ ...exam, title: "امتحان المعلم الأول" })); });
-    await click(document.querySelector(".app-sidebar-logout"));
-    await waitFor(() => expect(document.querySelector("form.auth-form")).toBeTruthy(), LOAD);
-    await change(document.querySelector('input[autocomplete="username"]'), "T-8");
-    await change(document.querySelector('input[type="password"]'), "pw");
-    await act(async () => { fireEvent.submit(document.querySelector("form.auth-form") as HTMLFormElement); });
+    await signInAsAnother();
     probe.builder = null;
     await click(await screen.findByRole("button", { name: "باني الامتحان" }, LOAD));
     await screen.findByText("BUILDER", {}, LOAD);
     expect(builder().exam.title).toBe("امتحان المعلم الأول");
     expect(screen.getByText(SAVED.title)).toBeTruthy();
-    // …but every request of the builder now carries the session of the teacher who signed in.
-    const uploads = recordUploads();
-    await builder().bankPicker!.list();
-    await builder().simulations!.upload(new File(["x"], "a.zip", { type: "application/zip" }));
-    expect([api.to("GET /api/bank-questions")[0].headers.get("x-builder-token"), uploads[0].headers["x-builder-token"], uploads[0].headers.Authorization]).toEqual(["second-token", "second-token", "Bearer second-token"]);
     await nav("استيراد من ملف");
     await screen.findByText("IMPORT", {}, LOAD);
     expect(importPanel().session.filterTopic).toBe("");

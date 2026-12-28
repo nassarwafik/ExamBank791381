@@ -113,6 +113,8 @@ describe("H2-0 pin — the local recovery draft of a flat exam", () => {
     await click(button("👨‍🏫 نسخة المعلم"));
     await click(button("استعادة"));
     expect(document.getElementById("generated-exam")?.className).toBe("generated-exam preview-edit");
+    expect(bar()).toBeNull();
+    await waitFor(() => expect(bar()).toBeTruthy(), LOAD);                                    // restored work is unsaved: it is written again
     await click(button("💾 حفظ نسخة جديدة"));
     await untilNotice("✓ تم حفظ نسخة جديدة، وأنت الآن تعمل على النسخة الجديدة.");
     expect([bar(), localStorage.getItem(KEY)]).toEqual([null, null]);

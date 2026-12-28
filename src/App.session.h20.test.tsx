@@ -42,7 +42,7 @@ describe("H2-0 pin — signing in", () => {
     expect([teacher.headers.get("x-builder-token"), teacher.headers.get("Authorization")]).toEqual([TOKEN, "Bearer " + TOKEN]);
   }, 30000);
 
-  it("the form cannot be sent twice while its request is under way", async () => {
+  it("the form's button is disabled while its request is under way", async () => {
     const api = installApi({ "POST /api/platform-login": () => new Promise<Response>(() => {}) });
     render(<App />);
     await signIn("T-7", "pw");
