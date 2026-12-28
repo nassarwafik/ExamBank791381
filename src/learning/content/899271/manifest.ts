@@ -1717,6 +1717,22 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 60,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
               }
+            },
+            {
+              "id": "899271-m07-l02-p11",
+              "title": "إثراء: النجمة والتعابير المنتظمة",
+              "order": 11,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 60,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+              },
+              "keywords": [
+                "نجمة",
+                "تعبير منتظم",
+                "Kleene star"
+              ]
             }
           ]
         },

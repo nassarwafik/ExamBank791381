@@ -1,6 +1,7 @@
 // Unit 7 — العمليات على اللغات وخصائص الانغلاق للغات المنتظمة (اللقاء 3، الشرائح 60–90؛ اللقاء 4، الشرائح 2–34).
 import { P, H, DEF, NOTE, SUM, OL, TABLE, SIM, MC, TF, SHORT, CLASSIFY, MATCH, GUIDED, ADDED, dfa, unionNew, complement, concat, reverse, DESIGN, nfa } from "./dsl.mjs";
 import { CLOSURE_PAGES } from "./proofs.mjs";
+import { STAR_PAGE } from "./figures.mjs";
 import { OPERATION_EXAMPLE } from "./structure.mjs";
 
 const len = w => [...w].length;
@@ -141,6 +142,7 @@ export default {
           ],
         },
         ...CLOSURE_PAGES,
+        STAR_PAGE,
       ],
     },
     {

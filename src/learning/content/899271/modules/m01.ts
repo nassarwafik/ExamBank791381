@@ -269,7 +269,7 @@ const m01: ContentModule = {
               "visualId": "899271/u01/models-ladder",
               "alt": "سلّم النماذج الحسابية: الأوتومات المنتهي، ثم أوتومات المكدّس، ثم آلة تورنغ، وكل نموذج أقوى من الذي قبله",
               "title": "خريطة الوحدة",
-              "caption": "من الأبسط إلى الأقوى: كل نموذج يضيف ذاكرة جديدة.",
+              "caption": "كل نموذج أقوى من الذي قبله: نبدأ بالأبسط ونضيف ذاكرة في كل مرة. من الأبسط إلى الأقوى: كل نموذج يضيف ذاكرة جديدة.",
               "origin": "teacher-enrichment"
             },
             {
@@ -685,6 +685,7 @@ const m01: ContentModule = {
               "visualId": "899271/u01/subset-venn",
               "alt": "دائرة A داخل دائرة B: كل عنصر في A هو أيضًا في B",
               "title": "\u2066A ⊆ B\u2069",
+              "caption": "كل عنصر في A موجود أيضًا في B.",
               "origin": "teacher-enrichment"
             },
             {
@@ -904,6 +905,7 @@ const m01: ContentModule = {
               "visualId": "899271/u01/word-anatomy",
               "alt": "الكلمة aab مكتوبة في ثلاث خانات، تحتها الأرقام 1 و 2 و 3، وطولها 3",
               "title": "كلمة وطولها",
+              "caption": "الكلمة aab: ثلاثة رموز من الأبجدية.",
               "origin": "teacher-enrichment"
             },
             {
@@ -1043,6 +1045,15 @@ const m01: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
+              "id": "m01-l03-p02-v01",
+              "type": "visual",
+              "visualId": "899271/u01/empty-word-language",
+              "alt": "ثلاثة رسوم: ε كلمة بلا رموز طولها 0؛ {ε} لغة فيها كلمة واحدة هي ε؛ ∅ لغة بلا كلمات، ولا حتى ε",
+              "title": "\u2066ε\u2069 و \u2066{ε}\u2069 و ∅",
+              "caption": "الكلمة شيء، واللغة مجموعة كلمات.",
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m01-l03-p02-q01",
               "type": "practice",
               "question": {
@@ -1128,6 +1139,15 @@ const m01: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m01-l03-p03-v01",
+              "type": "visual",
+              "visualId": "899271/u01/substring-window",
+              "alt": "الكلمة aaba مرتين: ab مأخوذة من خانتين متجاورتين فهي كلمة جزئية؛ و aaa تحتاج القفز فوق b فليست كلمة جزئية",
+              "title": "رموز متتالية",
+              "caption": "نأخذ قطعة واحدة من الكلمة، بلا قفز.",
+              "origin": "teacher-enrichment"
             },
             {
               "id": "m01-l03-p03-b03",
@@ -1237,6 +1257,7 @@ const m01: ContentModule = {
               "visualId": "899271/u01/prefix-suffix",
               "alt": "الكلمة aaba وتحتها أقواس: البادئات تبدأ من أولها، واللواحق تنتهي عند آخرها",
               "title": "بادئة ولاحقة",
+              "caption": "البادئات تبدأ من أول الكلمة، واللواحق تنتهي عند آخرها. و \u2066ε\u2069 والكلمة نفسها بادئة ولاحقة دائمًا.",
               "origin": "teacher-enrichment"
             },
             {
