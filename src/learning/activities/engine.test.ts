@@ -43,13 +43,14 @@ describe("production activity registry is an EXACT allowlist (3B, 3E, Units 4–
       { kind: "interactive-diagram", key: "ds-figure", versions: [1] }, // DS-A1 — a drawing of the structures written as data
       { kind: "guided", key: "ds-solution", versions: [1] },            // DS-A3 — the «الحل» button and its solution window
       { kind: "guided", key: "write-reasoning", versions: [1] },        // EDU-10 — «اكتب تعليلك أولًا» (the learner writes before the solution; nothing judged, stored or sent)
+      { kind: "guided", key: "staged-help", versions: [1] }, // EDU-11 — help before the answer, one stage at a time (nothing kept or sent)
       { kind: "interactive-diagram", key: "hw-part-3d", versions: [1] }, // HW-A1 — a computer part as a 3D model to explore (791283)
       { kind: "simulation", key: "sql-editor", versions: [1] },         // WL — the SQL editor on the training database (883589W)
       { kind: "simulation", key: "xml-editor", versions: [1] },         // WL — the XML editor: well-formedness, tree, table
       { kind: "simulation", key: "web-editor", versions: [1] },         // WL — the HTML + CSS editor with a sandboxed preview
       { kind: "simulation", key: "regex-tester", versions: [1] },       // WL-V — «محاكي Regex»
     ]);
-    expect(productionActivityRegistry.size).toBe(35);   // + machine-figure/v1 (EDU-12), + automaton-build/v1 (EDU-05), + write-reasoning/v1 (EDU-10), 32 since «ابنِها في مختبر الآلات» (AUTO-B2)
+    expect(productionActivityRegistry.size).toBe(36);   // + staged-help/v1 (EDU-11), + machine-figure/v1 (EDU-12), + automaton-build/v1 (EDU-05), + write-reasoning/v1 (EDU-10), 32 since «ابنِها في مختبر الآلات» (AUTO-B2)
     expect(productionActivityRegistry.has("interactive-diagram", "network-scope")).toBe(true);
     expect(productionActivityRegistry.has("interactive-diagram", "ipv4-octets")).toBe(true);
   });

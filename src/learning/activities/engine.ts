@@ -495,6 +495,14 @@ export const productionActivityRegistry: LearningActivityRegistry = createActivi
     capabilities: { reset: true, interactive: true },
   },
   {
+    // EDU-11 — «مساعدة على مراحل»: three stages of help before the answer, one at a time; the solution stays the server's.
+    kind: "guided",
+    key: "staged-help",
+    versions: [1],
+    load: () => import("./StagedHelpActivity"),
+    capabilities: { reset: true, interactive: true },
+  },
+  {
     // HW-A1 (docs/enterprise-791283-course.md) — a computer PART as a 3D model (the platform's own Interactive3DSceneSpecV1 and SVG
     // renderer): the learner turns and zooms it and chooses a piece to read its name and job. Data only; the choice is never an
     // answer, never stored or sent. Its own lazy chunk; no timers, no network.
