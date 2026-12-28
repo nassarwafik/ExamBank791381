@@ -273,6 +273,46 @@ const m03: ContentModule = {
                 "text": "رابط تفاعلي: يفتح «مختبر الآلات» بآلة فارغة (أوتومات منتهٍ حتمي، Σ = {a, b}) لتبنيها بنفسك."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "ordering",
+                "prompt": "رتّب خطوات البناء.",
+                "items": [
+                  {
+                    "id": "s3",
+                    "text": "نكمل من كل حالة انتقالًا لكل رمز"
+                  },
+                  {
+                    "id": "s4",
+                    "text": "نعلّم حالات القبول"
+                  },
+                  {
+                    "id": "s1",
+                    "text": "نفحص هل \u2066ε\u2069 في اللغة"
+                  },
+                  {
+                    "id": "s2",
+                    "text": "نبني مسارًا لأقصر كلمة"
+                  }
+                ],
+                "order": [
+                  "s1",
+                  "s2",
+                  "s3",
+                  "s4"
+                ],
+                "feedback": {
+                  "explanation": "نبدأ بما نعرفه بالتأكيد: \u2066ε\u2069 ثم أقصر كلمة. بعدها نكمل الأسهم الناقصة، وفي النهاية نعلّم حالات القبول.",
+                  "hints": [
+                    "لا يمكن إكمال الأسهم قبل أن تكون هناك حالات."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -1590,6 +1630,37 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في q2 تبقى الآلة مع كل رمز. لماذا؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأن الكلمة يجب أن تنتهي بـ aa"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن aa ظهرت، وما يأتي بعدها لا يغيّر ذلك",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأن q2 مصيدة، والكلمة مرفوضة"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "المطلوب «تحوي aa». متى ظهرت aa صارت الكلمة في اللغة مهما أضفنا بعدها.",
+                  "hints": [
+                    "هل يمكن أن تفقد كلمة التسلسل aa إذا أضفنا رموزًا بعده؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1843,6 +1914,37 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما الفرق بين أوتومات المهمة 2 وأوتومات المهمة 3؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "حالات القبول فقط",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "عدد الحالات"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "الانتقالات"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الحالات تتذكّر الشيء نفسه: هل ظهرت aa، وما آخر رمز. المهمة 2 تقبل في q2 والمهمة 3 تقبل في q3.",
+                  "hints": [
+                    "قارن السهم نفسه في الرسمين، ثم قارن الدوائر المزدوجة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -1971,6 +2073,37 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في أي حالة تكون الآلة بعد قراءة bacb؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "q0"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "q1",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "q2"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "قرأنا a مرة واحدة، و q1 تعني «a واحدة حتى الآن». الرموز b و c لا تغيّر العدد.",
+                  "hints": [
+                    "عُدّ a فقط."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2108,6 +2241,61 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "اللغة: بالضبط a مرتين. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "aca"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "aaa"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "abab"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "cbab"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "aa"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g1"
+                },
+                "feedback": {
+                  "explanation": "«بالضبط» تعني لا أقل ولا أكثر. في aaa ثلاث a، وفي cbab واحدة فقط.",
+                  "hints": [
+                    "عُدّ a في كل كلمة. لا يهم أن تكون متتالية."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2612,6 +2800,37 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l04-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "هل الكلمة a في لغة «تبدأ وتنتهي بـ a»؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لا، لأننا نحتاج رمزين على الأقل"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "نعم، الرمز نفسه هو الأول والأخير",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا، لأن الأوتومات يبقى في q0"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الشرطان يفحصان أول رمز وآخر رمز. في كلمة من رمز واحد هما الرمز نفسه. لذلك q1 حالة قبول بعد أول a.",
+                  "hints": [
+                    "ما أول رمز في a؟ وما آخر رمز؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2753,6 +2972,37 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l04-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لماذا q0 حالة قبول في المهمة 7؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأن \u2066ε\u2069 لا تبدأ بـ a",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن حالة البداية هي دائمًا حالة قبول"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأن الكلمة a في اللغة"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "\u2066ε\u2069 بلا رموز، فهي لا تبدأ بـ a، إذن هي في اللغة. حالة البداية تكون حالة قبول فقط حين تكون \u2066ε\u2069 في اللغة.",
+                  "hints": [
+                    "أي كلمة تنتهي في q0؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -3479,6 +3729,37 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3، q4."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l05-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "هل الكلمة ccc في اللغة «cc مرتين على الأقل»؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نعم، cc يظهر من الرمز الأول ومن الثاني",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لا، لأن فيها ثلاثة رموز c فقط"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا، لأن الظهورين متداخلان"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الرمزان \u20661\u2069–\u20662\u2069 هما cc، والرمزان \u20662\u2069–\u20663\u2069 هما cc. الأوتومات يعدّ الظهورين المتداخلين، لذلك من q2 ينقل c إلى القبول.",
+                  "hints": [
+                    "من أي مواقع في ccc يمكن أن يبدأ cc؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -3619,6 +3900,61 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l05-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "اللغة: تبدأ بـ a وطولها زوجي. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "ba"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "abca"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "abc"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "\u2066ε\u2069"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "يجب أن يتحقق الشرطان معًا. طول \u2066ε\u2069 زوجي، لكنها لا تبدأ بـ a.",
+                  "hints": [
+                    "افحص الشرط الأول، ثم الثاني. كلمة واحدة تفشل في كل شرط على الأقل."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -3884,6 +4220,23 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3، q4، q5."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l05-p04-q01",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "ما طول أقصر كلمة يقبلها أوتومات المهمة 11؟",
+                "answer": "3",
+                "feedback": {
+                  "explanation": "الكلمة تبدأ بـ aa، فطولها 2 على الأقل. أول طول بعده يقسم على 3 هو 3، مثل aab.",
+                  "hints": [
+                    "اكتب أقصر بداية مسموحة، ثم زد رمزًا بعد رمز حتى يناسب الطول شرط المهمة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -4096,6 +4449,61 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
+              "id": "m03-l06-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "صنّف الكلمات حسب لغة السؤال.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "\u2066000$$$\u2069"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "\u2066000$00$\u2069"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "\u2066000$000000$\u2069"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "\u2066000$\u2069"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "\u20660000$$\u2069"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "تبدأ الكلمة بـ \u2066000$\u2069، ثم كتلة واحدة على الأقل، وعدد الأصفار في كل كتلة يقسم على 3. الكتلة الفارغة مسموحة. في \u2066000$\u2069 لا كتلة بعد البداية.",
+                  "hints": [
+                    "افصل البداية \u2066000$\u2069 أولًا، ثم انظر إلى كل كتلة وحدها."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
               "id": "m03-l06-p01-b05",
               "type": "callout",
               "kind": "important",
@@ -4267,6 +4675,61 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3، q4، q5، q6."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l06-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "اللغة: تبدأ بـ ab، طولها فردي، ولا aa فيها. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "aba"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "abaab"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "abb"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "abbab"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g1"
+                },
+                "feedback": {
+                  "explanation": "في abaab يظهر aa، وطول ab زوجي. الكلمات الثلاث الأخرى تحقّق الشروط الثلاثة.",
+                  "hints": [
+                    "افحص ثلاثة شروط بالترتيب: البداية، الطول، ثم aa."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -4640,6 +5103,37 @@ const m03: ContentModule = {
               "prompt": "\u2066L1 = {0^i₁1^i₁0^i₂1^i₂…0^iₙ1^iₙ | n ≥ 1، iₘ ≥ 1 لكل 1 ≤ m ≤ n}\u2069، \u2066L2 = {0^i₁1^j₁0^i₂1^j₂…0^iₙ1^jₙ | n ≥ 1، jₘ، iₘ ≥ 1 لكل 1 ≤ m ≤ n}\u2069. أ. ما أقصر كلمة في كل لغة؟ علّل. ب. أعط مثالًا لكلمات طولها 6 على الأقل في كل من اللغتين. علّل. ج. أعط مثالًا لكلمة في L2 وليست في L1. علّل. د. لكل لغة حدّد هل هي منتظمة؛ إن كانت كذلك فابنِ أوتومات حتميًا يقبلها.",
               "steps": [],
               "origin": "book"
+            },
+            {
+              "id": "m03-l06-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا تتذكّر الحالة q2؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "قرأنا c مرتين"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "عدد c حتى الآن أكبر من عدد d بـ 2",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "قرأنا رمزين"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل c يتقدّم حالة وكل d يرجع حالة، و a و b لا يغيّران شيئًا. جرّب cacbdc: فيها c ثلاث مرات و d مرة، والفرق 2.",
+                  "hints": [
+                    "ماذا يفعل السهم d؟ إذن الحالة لا تعدّ c وحدها."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l06-p03-b05",

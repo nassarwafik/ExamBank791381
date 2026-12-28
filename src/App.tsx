@@ -99,8 +99,9 @@ import { QuestionTextBlock } from "./questionContent";
 import { defaultExamMetadata, difficultyNames, extractIpRanges, getHistory, getRedoStack, getWordBank, rebuildSummary, typeNames } from "./flatExam/flatExamModel";
 import { buildDraftFromImportedQuestions, buildExamCopy } from "./flatExam/examEdits";
 export { buildExamCopy };
+import { useExamTemplates } from "./flatExam/useExamTemplates";
+import { useSavedExams } from "./flatExam/useSavedExams";
 import { useLegacyExamEditor } from "./flatExam/useLegacyExamEditor";   // H2-3
-import { loadFlatExamTools } from "./flatExam/loadTools";   // H2-1 — the export, the AI / bank actions, the repair and the templates load on demand
 import { buildQualityIssues, type QualityIssue, type QualityIssueCode } from "./examDraftQualityChecks";
 export { buildQualityIssues, type QualityIssue, type QualityIssueCode };
 import { normalizeExamTheme, EXAM_THEMES, THEME_LABELS } from "./examTheme";
@@ -304,24 +305,6 @@ export type ExamDraft = {
   revisionHistory: unknown[];
 };
 
-
-type SavedExamListItem = {
-  blobName: string;
-  examId: string;
-  title: string;
-  savedAt: string;
-  questionCount: number;
-  totalMarks: number;
-};
-
-type SavedTemplateListItem = {
-  blobName: string;
-  templateId: string;
-  title: string;
-  savedAt: string;
-  totalMarks: number;
-  totalQuestions: number;
-};
 
 // Sign-out hotfix — App keeps everything a session opened, listed or typed in its own state. Ending the session replaces that whole
 // instance (a new key), so nothing of it can reach whoever signs in next on the same tab, whatever state is added later; an answer still on
@@ -650,25 +633,32 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
 
   const [actionNotice, setActionNotice] = useState("");
 
-  const [savedExams, setSavedExams] = useState<
-    SavedExamListItem[]
-  >([]);
-
-  const [savedExamsOpen, setSavedExamsOpen] =
-    useState(false);
-
-  const [savedExamsBusy, setSavedExamsBusy] =
-    useState(false);
-
-  const [templates, setTemplates] = useState<
-    SavedTemplateListItem[]
-  >([]);
-
-  const [templatesOpen, setTemplatesOpen] =
-    useState(false);
-
-  const [templatesBusy, setTemplatesBusy] =
-    useState(false);
+  // H2-4 — the two lists. The exam that one of them opens replaces the page's own state here.
+  const { savedExams, savedExamsOpen, savedExamsBusy, loadSavedExams, toggleSavedExams, openSavedExam, convertSavedLegacyExam, deleteSavedExam } = useSavedExams({
+    apiRequest, confirm, setBuilderError, setActionNotice,
+    openStructured: (...opened) => { studio.openExam(...opened); setStructuredBuilderOpen(true); },
+    // Opening a legacy exam clears any active structured exam so the active source is the legacy one.
+    openFlat: loadedExam => {
+      structuredHistory.clear();
+      setStructuredBuilderOpen(false);
+      setExam(loadedExam);
+      setPlan(loadedExam.plan || null);
+      setExamPrompt(loadedExam.originalRequest || loadedExam.plan?.originalRequest || "");
+      setPreviewMode("edit");
+      setAnswerVisibility({});
+      setQualityReport(null);
+    }
+  });
+  const { templates, templatesOpen, templatesBusy, loadTemplates, toggleTemplates, applyTemplate, deleteTemplate } = useExamTemplates({
+    apiRequest, confirm, generateBusy, setBuilderError, setActionNotice,
+    openGenerated: (freshExam, template) => {
+      setPlan(template.plan);
+      setExamPrompt(template.originalRequest || template.plan.originalRequest || "");
+      setExam(freshExam);
+      setPreviewMode("edit");
+      setHasUnsavedChanges(true);
+    }
+  });
 
   const {
     exam, setExam, marksDistributionOpen, setMarksDistributionOpen, marksDistributionUsed, globalInstruction, setGlobalInstruction,
@@ -1129,66 +1119,6 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
     };
   }, []);
 
-  async function loadSavedExams() {
-    setSavedExamsBusy(
-      true
-    );
-
-    setBuilderError("");
-
-    try {
-      const result =
-        await apiRequest<{
-          ok: true;
-
-          exams:
-            SavedExamListItem[];
-        }>(
-          "/api/saved-exams",
-          {
-            method:
-              "GET"
-          }
-        );
-
-      setSavedExams(
-        result.exams ||
-        []
-      );
-    }
-    catch (error) {
-      setBuilderError(
-        error
-        instanceof Error
-          ? error.message
-          : "تعذر قراءة الامتحانات المحفوظة."
-      );
-    }
-    finally {
-      setSavedExamsBusy(
-        false
-      );
-    }
-  }
-
-  async function toggleSavedExams() {
-    if (
-      savedExamsOpen
-    ) {
-      setSavedExamsOpen(
-        false
-      );
-
-      return;
-    }
-
-    setSavedExamsOpen(
-      true
-    );
-
-    await loadSavedExams();
-  }
-
   // ── Structured Exam Builder entry points + persistence ──────────────────
   // Non-destructive: converts the currently open legacy exam into a single structured section,
   // preserving every question id / answer / mark / image / theme. Never auto-triggered.
@@ -1238,429 +1168,6 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
   }
   // Phase 21F.0 / 21F.1 — saving and conflict resolution live in useExamStudioController (unchanged behaviour).
   const saveStructuredExam = (mode: "draft" | "final") => studio.save(mode);
-
-  // Phase 21F.9 (D1) — «تحويل إلى منظّم» from «امتحاناتي»: the saved legacy exam is loaded and converted into a NEW structured exam
-  // (fresh id, create-only on its first save); the legacy original stays exactly as it is on the server.
-  async function convertSavedLegacyExam(item: SavedExamListItem) {
-    setSavedExamsBusy(true);
-    setBuilderError("");
-    try {
-      const result = await apiRequest<{ ok: true; exam: ExamDraft }>("/api/saved-exams", { method: "POST", body: JSON.stringify({ action: "load", blobName: item.blobName }) });
-      const loaded = result.exam as unknown as Record<string, unknown>;
-      if (isStructuredExam(loaded)) { await openSavedExam(item); return; }
-      const { legacyToStructured } = await import("./examBuilderState");
-      const converted = legacyToStructured(loaded);
-      studio.openExam({ ...converted, examId: newExamId(), title: (converted.title?.trim() || "امتحان") + " (منظّم)", status: "draft" }, "unsaved", null,
-        "✓ حُوّل الامتحان القديم إلى امتحان منظّم جديد — النسخة القديمة باقية كما هي. احفظه ليُحفظ على الخادم.");
-      setStructuredBuilderOpen(true);
-    }
-    catch (error) {
-      setBuilderError(error instanceof Error ? error.message : "تعذر تحويل الامتحان القديم.");
-    }
-    finally {
-      setSavedExamsBusy(false);
-    }
-  }
-
-  async function openSavedExam(
-    item:
-      SavedExamListItem
-  ) {
-    setSavedExamsBusy(
-      true
-    );
-
-    setBuilderError("");
-
-    try {
-      const result =
-        await apiRequest<{
-          ok: true;
-
-          exam:
-            ExamDraft;
-
-          savedAt?:
-            string;
-
-          // Phase 21F.0 — the version a conditional save starts from.
-          etag?:
-            string | null;
-        }>(
-          "/api/saved-exams",
-          {
-            method:
-              "POST",
-
-            body:
-              JSON.stringify({
-                action:
-                  "load",
-
-                blobName:
-                  item.blobName
-              })
-          }
-        );
-
-      const loadedExam =
-        result.exam;
-
-      // A saved STRUCTURED exam (has sections[]) opens in the Structured Exam Builder; a legacy flat
-      // exam continues to open in the existing editor exactly as before.
-      if (isStructuredExam(loadedExam)) {
-        studio.openExam(loadedExam as unknown as StructuredExam, "saved", typeof result.etag === "string" && result.etag ? result.etag : undefined);
-        setStructuredBuilderOpen(true);
-        setSavedExamsOpen(false);
-        setActionNotice("✓ تم فتح امتحان منظّم للتعديل.");
-        return;
-      }
-
-      // Opening a legacy exam clears any active structured exam so the active source is the legacy one.
-      structuredHistory.clear();
-      setStructuredBuilderOpen(false);
-      setExam(
-        loadedExam
-      );
-
-      setPlan(
-        loadedExam.plan ||
-        null
-      );
-
-      setExamPrompt(
-        loadedExam
-          .originalRequest ||
-        loadedExam.plan
-          ?.originalRequest ||
-        ""
-      );
-
-      setPreviewMode(
-        "edit"
-      );
-
-      setAnswerVisibility(
-        {}
-      );
-
-      setQualityReport(
-        null
-      );
-
-      setSavedExamsOpen(
-        false
-      );
-
-      setActionNotice(
-        "✓ تم فتح الامتحان المحفوظ ويمكنك متابعة تعديله."
-      );
-
-      window.setTimeout(
-        () => {
-          document
-            .getElementById(
-              "generated-exam"
-            )
-            ?.scrollIntoView({
-              behavior:
-                "smooth",
-
-              block:
-                "start"
-            });
-        },
-        80
-      );
-    }
-    catch (error) {
-      setBuilderError(
-        error
-        instanceof Error
-          ? error.message
-          : "تعذر فتح الامتحان."
-      );
-    }
-    finally {
-      setSavedExamsBusy(
-        false
-      );
-    }
-  }
-
-  async function deleteSavedExam(
-    item:
-      SavedExamListItem
-  ) {
-    const confirmed =
-      await confirm({ title: "حذف امتحان محفوظ", tone: "danger", confirmLabel: "حذف الامتحان", cancelLabel: "إبقاء الامتحان", message:
-        "هل تريد حذف الامتحان المحفوظ:\n" +
-        item.title +
-        "؟"
-      });
-
-    if (
-      !confirmed
-    ) {
-      return;
-    }
-
-    setSavedExamsBusy(
-      true
-    );
-
-    setBuilderError("");
-
-    try {
-      await apiRequest<{
-        ok: true;
-        deleted:
-          boolean;
-      }>(
-        "/api/saved-exams",
-        {
-          method:
-            "POST",
-
-          body:
-            JSON.stringify({
-              action:
-                "delete",
-
-              blobName:
-                item.blobName
-            })
-        }
-      );
-
-      setSavedExams(
-        current =>
-          current.filter(
-            saved =>
-              saved.blobName !==
-              item.blobName
-          )
-      );
-
-      setActionNotice(
-        "✓ تم حذف الامتحان المحفوظ."
-      );
-    }
-    catch (error) {
-      setBuilderError(
-        error
-        instanceof Error
-          ? error.message
-          : "تعذر حذف الامتحان."
-      );
-    }
-    finally {
-      setSavedExamsBusy(
-        false
-      );
-    }
-  }
-
-
-  async function loadTemplates() {
-    setTemplatesBusy(
-      true
-    );
-
-    setBuilderError("");
-
-    try {
-      const result =
-        await apiRequest<{
-          ok: true;
-
-          templates:
-            SavedTemplateListItem[];
-        }>(
-          "/api/templates",
-
-          {
-            method:
-              "GET"
-          }
-        );
-
-      setTemplates(
-        result.templates ||
-        []
-      );
-    }
-    catch (error) {
-      setBuilderError(
-        error
-        instanceof Error
-          ? error.message
-          : "تعذر قراءة القوالب."
-      );
-    }
-    finally {
-      setTemplatesBusy(
-        false
-      );
-    }
-  }
-
-  async function toggleTemplates() {
-    if (
-      templatesOpen
-    ) {
-      setTemplatesOpen(
-        false
-      );
-
-      return;
-    }
-
-    setTemplatesOpen(
-      true
-    );
-
-    await loadTemplates();
-  }
-
-  async function applyTemplate(
-    item:
-      SavedTemplateListItem
-  ) {
-    if (
-      templatesBusy ||
-      generateBusy
-    ) {
-      return;
-    }
-
-    setTemplatesBusy(
-      true
-    );
-
-    setBuilderError("");
-
-    try {
-      const { createExamFromTemplate } = await loadFlatExamTools();
-      const { template, freshExam } =
-        await createExamFromTemplate(apiRequest, item.blobName);
-
-      setPlan(
-        template.plan
-      );
-
-      setExamPrompt(
-        template
-          .originalRequest ||
-        template.plan
-          .originalRequest ||
-        ""
-      );
-
-      setExam(
-        freshExam
-      );
-
-      setTemplatesOpen(
-        false
-      );
-
-      setPreviewMode(
-        "edit"
-      );
-
-      setHasUnsavedChanges(
-        true
-      );
-
-      setActionNotice(
-        "✓ تم إنشاء امتحان جديد من القالب."
-      );
-    }
-    catch (error) {
-      setBuilderError(
-        error
-        instanceof Error
-          ? error.message
-          : "تعذر استخدام القالب."
-      );
-    }
-    finally {
-      setTemplatesBusy(
-        false
-      );
-    }
-  }
-
-  async function deleteTemplate(
-    item:
-      SavedTemplateListItem
-  ) {
-    const confirmed =
-      await confirm({ title: "حذف قالب", tone: "danger", confirmLabel: "حذف القالب", cancelLabel: "إبقاء القالب", message:
-        "هل تريد حذف القالب:\n" +
-        item.title +
-        "؟"
-      });
-
-    if (!confirmed) {
-      return;
-    }
-
-    setTemplatesBusy(
-      true
-    );
-
-    try {
-      await apiRequest<{
-        ok: true;
-        deleted:
-          boolean;
-      }>(
-        "/api/templates",
-
-        {
-          method:
-            "POST",
-
-          body:
-            JSON.stringify({
-              action:
-                "delete",
-
-              blobName:
-                item.blobName
-            })
-        }
-      );
-
-      setTemplates(
-        current =>
-          current.filter(
-            template =>
-              template.blobName !==
-              item.blobName
-          )
-      );
-
-      setActionNotice(
-        "✓ تم حذف القالب."
-      );
-    }
-    catch (error) {
-      setBuilderError(
-        error
-        instanceof Error
-          ? error.message
-          : "تعذر حذف القالب."
-      );
-    }
-    finally {
-      setTemplatesBusy(
-        false
-      );
-    }
-  }
 
   function scrollToQuestion(
     examQuestionId:
