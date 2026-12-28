@@ -56,10 +56,19 @@ describe("the guide to the book", () => {
   it("says «not on every page» and explains only the kinds of boxes the book uses", () => {
     expect(guide.blocks[0].spans!.map(s => s.text).join("")).toContain("لا تجد الأربعة في كل صفحة");
     expect(legend.rows).toHaveLength(6);
+    // the names it gives are the titles the reader shows (a box's own title stands in the place of its kind)
+    const named = legend.rows!.flatMap(r => [...bare(r[0]).matchAll(/«([^»]+)»/g)].map(m => m[1]));
+    expect(named).toHaveLength(8);
+    expect(named.filter(n => !boxes.some(b => b.name === n))).toEqual([]);
     for (const k of ["important", "warning", "tip", "remember", "summary"]) expect(boxes.some(b => b.kind === k), k).toBe(true);
     expect(PAGES.flatMap(p => p.blocks).some(b => b.type === "example")).toBe(true);
   });
-  it("asks nothing, so nobody's progress moves", () => {
+  it("does not promise a hint: many questions show the explanation at once", () => {
+    const text = modes.rows!.flat().map(bare).join(" ");
+    expect(text).not.toContain("أسئلة بتلميحات");
+    expect(text).toContain("إن وجدته");
+  });
+  it("asks nothing, so no answer and no Strength point depends on it", () => {
     expect(guide.blocks.filter(b => /practice|guided|simulation/.test(b.type))).toEqual([]);
   });
 });
