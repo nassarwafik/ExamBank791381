@@ -123,6 +123,17 @@ describe("H2-4 — templates", () => {
     expect(log).toEqual([]);
   });
 
+  it("no second template is used while the first one is on its way", async () => {
+    let answer: (loaded: unknown) => void = () => undefined;
+    const { log, hook } = templates([new Promise(done => { answer = done; }), { exam: makeExam([makeQuestion("g")]) }]);
+    let first: Promise<void> | undefined;
+    await act(async () => { first = hook.current.applyTemplate(template("t")); });
+    expect(hook.current.templatesBusy).toBe(true);
+    await act(() => hook.current.applyTemplate(template("u")));
+    await act(async () => { answer(LOADED); await first; });
+    expect(log.filter(l => l[0] === "POST").map(l => l[1])).toEqual(["/api/templates", "/api/generate-exam"]);
+  });
+
   it("a failure says why, keeps the panel open and gives the page nothing", async () => {
     const { log, hook } = templates([{}, LOADED, new Error("لا توجد أسئلة كافية.")]);
     await act(() => hook.current.toggleTemplates());

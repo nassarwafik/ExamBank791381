@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
-const FILES = ["src/App.tsx", ...["flatExamModel", "exportForAi", "questionActions", "autoFix", "templates", "examInstruction", "loadTools", "examEdits", "useLegacyExamEditor", "aiExportDocument", "useSavedExams", "useExamTemplates"].map(f => "src/flatExam/" + f + ".ts"), "src/session/useTeacherSession.ts", "src/session/storedSession.ts"];   // H2-1, H2-2 and H2-3 moved parts of App.tsx here
+const FILES = ["src/App.tsx", ...["flatExamModel", "exportForAi", "questionActions", "autoFix", "templates", "examInstruction", "loadTools", "examEdits", "useLegacyExamEditor", "aiExportDocument", "useSavedExams", "useExamTemplates"].map(f => "src/flatExam/" + f + ".ts"), "src/session/useTeacherSession.ts", "src/session/storedSession.ts"];   // H2-1 to H2-4 moved parts of App.tsx here
 const suite = name => "src/App." + name + ".h20.test.tsx";
 const [SESSION, REQUEST, EDITOR, IMAGES, SAVING, EXPORT, SAVED, TEMPLATES, SERVICES, STATE] = ["session", "examRequest", "flatEditor", "questionImages", "saveQuality", "exportForAi", "savedRecovery", "templates", "builderServices", "unsavedAndResets"].map(suite);
 const [LAZY, LAZY_EXAM, LAZY_FAILURE, LAZY_REPAIR] = ["src/flatExam/lazyTools.h21.test.tsx", "src/flatExam/lazyToolsExam.h21.test.tsx", "src/flatExam/lazyToolsFailure.h21.test.tsx", "src/flatExam/lazyRepair.h21.test.tsx"];   // H2-1
@@ -195,7 +195,8 @@ export const MUTANTS = [
   mutant("M13", LISTS, "a template is used while an exam is being generated", "if (templatesBusy || generateBusy) return;", "if (templatesBusy) return;"),
   mutant("M14", LISTS, "a saved exam is deleted without the teacher's yes", 'item.title + "؟" }); if (!confirmed) return; setSavedExamsBusy(true);', 'item.title + "؟" }); void confirmed; setSavedExamsBusy(true);'),
   mutant("M15", LISTS, "a template is deleted without the teacher's yes", 'item.title + "؟" }); if (!confirmed) return; setTemplatesBusy(true);', 'item.title + "؟" }); void confirmed; setTemplatesBusy(true);'),
-  mutant("M16", LISTS, "closing the list reads it again", "setSavedExamsOpen(false); return; } setSavedExamsOpen(true);", "setSavedExamsOpen(false); } else setSavedExamsOpen(true);")
+  mutant("M16", LISTS, "closing the list reads it again", "setSavedExamsOpen(false); return; } setSavedExamsOpen(true);", "setSavedExamsOpen(false); } else setSavedExamsOpen(true);"),
+  mutant("M17", LISTS, "a second template is used while the first is on its way", "if (templatesBusy || generateBusy) return;", "if (generateBusy) return;")
 ];
 
 const originals = FILES.map(name => { const file = path.join(root, name), bytes = readFileSync(file); return { name, file, bytes, hash: sha(bytes), text: bytes.toString("utf8") }; });
