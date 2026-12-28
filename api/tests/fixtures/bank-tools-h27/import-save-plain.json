@@ -1,0 +1,1790 @@
+{
+ "response": {
+  "status": 200,
+  "jsonBody": {
+   "ok": true,
+   "previewOnly": false,
+   "savedToBank": true,
+   "source": {
+    "sourceId": "my-source",
+    "examCode": "791381",
+    "year": 2025,
+    "variant": null,
+    "title": "my-source",
+    "sha256": "b18b6a18af10ec52b5dcd289c18b996fcb494f94b22f71d2e30f92b282ae9e2f"
+   },
+   "questions": {
+    "total": 18,
+    "bySection": {
+     "LEGACY": 8,
+     "BASIC": 5,
+     "INFRASTRUCTURE": 5
+    },
+    "byType": {
+     "multipleChoice": 10,
+     "shortAnswer": 3,
+     "multiField": 2,
+     "other": 3
+    },
+    "answered": 13,
+    "manualAnswers": 5,
+    "withImages": 3,
+    "manualAnswerQuestionIds": [
+     "my-source-q2",
+     "my-source-q10",
+     "my-source-e3",
+     "my-source-أ)",
+     "my-source-أ)-2"
+    ]
+   },
+   "answerEnrichment": {
+    "mapFound": false,
+    "applied": 0,
+    "suggested": 0,
+    "missing": 0
+   },
+   "assets": {
+    "uniqueEmbeddedImages": 4,
+    "uploaded": 4
+   },
+   "bank": {
+    "sourceBlob": "sources/my-source.json",
+    "indexBlob": "index/questions-index.json",
+    "rawBlob": "html/my-source.html"
+   },
+   "message": "HTML exam imported into the bank."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "log": [
+  "create raw",
+  "create bank",
+  "create assets",
+  "upload assets/791381/2025/main/1b56b50ac4e976f488f1.png image/png",
+  "upload assets/791381/2025/main/45ae705277879f7f01d7.jpg image/jpeg",
+  "upload assets/791381/2025/main/75d51d329b4f370eea5b.gif image/gif",
+  "upload assets/791381/2025/main/d7cec322281d62558a15.webp image/webp",
+  "upload raw/html/my-source.html text/html; charset=utf-8",
+  "upload bank/sources/my-source.json application/json; charset=utf-8",
+  "read bank/index/questions-index.json",
+  "write bank/index/questions-index.json application/json; charset=utf-8"
+ ],
+ "stored": {
+  "bank/index/questions-index.json": {
+   "schemaVersion": 1,
+   "questions": [
+    {
+     "id": "my-source-q1",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "1",
+     "section": "LEGACY",
+     "originalSection": "",
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-q2",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "2",
+     "section": "BASIC",
+     "originalSection": "القسم الأول: أساسيات",
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": true,
+     "assetCount": 1,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": true,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-q3",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "3",
+     "section": "BASIC",
+     "originalSection": "القسم الأول: أساسيات",
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": true,
+     "assetCount": 1,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-q4",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "4",
+     "section": "BASIC",
+     "originalSection": "القسم الأول: أساسيات",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-q5",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "أ",
+     "section": "BASIC",
+     "originalSection": "القسم الأول: أساسيات",
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-q6",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "أ",
+     "section": "BASIC",
+     "originalSection": "القسم الأول: أساسيات",
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-q7",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "7",
+     "section": "INFRASTRUCTURE",
+     "originalSection": "القسم الثاني — شبكات / اتصالات",
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-q7b",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "8",
+     "section": "INFRASTRUCTURE",
+     "originalSection": "القسم الثاني — شبكات / اتصالات",
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-q8",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "9",
+     "section": "INFRASTRUCTURE",
+     "originalSection": "القسم الثاني — شبكات / اتصالات",
+     "type": "multiField",
+     "originalType": "multiField",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": true,
+     "assetCount": 2,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-q9",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "10",
+     "section": "INFRASTRUCTURE",
+     "originalSection": "القسم الثاني — شبكات / اتصالات",
+     "type": "multiField",
+     "originalType": "multiField",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-q10",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "11",
+     "section": "INFRASTRUCTURE",
+     "originalSection": "القسم الثاني — شبكات / اتصالات",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": true,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-e1",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "12",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-e2",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "13",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "type": "other",
+     "originalType": "other",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-e3",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "14",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": true,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-gr1",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "15",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-gr1-2",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "16",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": false,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-أ)",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "أ)",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "type": "other",
+     "originalType": "other",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": true,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    },
+    {
+     "id": "my-source-أ)-2",
+     "sourceId": "my-source",
+     "year": 2025,
+     "examCode": "791381",
+     "variant": null,
+     "sourcePriority": 80,
+     "questionNumber": "أ)",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "type": "other",
+     "originalType": "other",
+     "topic": null,
+     "secondaryTopics": [],
+     "difficulty": null,
+     "difficultyLabel": null,
+     "familyKey": null,
+     "hasImage": false,
+     "assetCount": 0,
+     "hasCLI": false,
+     "requiresCalculation": false,
+     "needsReview": true,
+     "reviewStatus": "pending-classification",
+     "classificationConfidence": null,
+     "answerSource": null,
+     "answerConfidence": null,
+     "answerReviewStatus": null
+    }
+   ],
+   "updatedAt": "2026-03-04T05:06:07.000Z",
+   "questionCount": 18
+  },
+  "bank/sources/my-source.json": {
+   "schemaVersion": 1,
+   "source": {
+    "id": "my-source",
+    "examCode": "791381",
+    "year": 2025,
+    "variant": null,
+    "season": "صيف",
+    "title": "my-source",
+    "sourceType": "exam-html",
+    "provenance": "uploaded-html",
+    "priority": 80,
+    "original": {
+     "container": "raw",
+     "blobName": "html/my-source.html",
+     "sha256": "b18b6a18af10ec52b5dcd289c18b996fcb494f94b22f71d2e30f92b282ae9e2f"
+    },
+    "processedAt": "2026-03-04T05:06:07.000Z",
+    "answerEnrichment": {
+     "mapFound": false,
+     "applied": 0,
+     "suggested": 0,
+     "missing": 0
+    }
+   },
+   "groups": [],
+   "questionCount": 18,
+   "imageCount": 4,
+   "questions": [
+    {
+     "id": "my-source-q1",
+     "sourceId": "my-source",
+     "sourceQuestionId": "q1",
+     "questionNumber": "1",
+     "section": "LEGACY",
+     "originalSection": "",
+     "parentGroup": null,
+     "points": 2.5,
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "text": "سؤال & رمز <b> A B غامق سطر",
+     "textHtml": "سؤال &amp; رمز &lt;b&gt; A B <b title=\"a &quot;q&quot;\">غامق</b><br>سطر",
+     "options": [
+      {
+       "value": "a",
+       "label": "1",
+       "text": "أول",
+       "textHtml": "<input type=\"radio\" name=\"q1\" value=\"a\" checked> أول",
+       "order": 1
+      },
+      {
+       "value": "b",
+       "label": "2",
+       "text": "ثانٍ",
+       "textHtml": "<input type=\"radio\" name=\"q1\" value=\"b\"> <i>ثانٍ</i>",
+       "order": 2
+      }
+     ],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "b",
+      "correctOptionLabel": "2",
+      "correctText": "ثانٍ",
+      "values": [
+       "b"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": true,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-q2",
+     "sourceId": "my-source",
+     "sourceQuestionId": "q2",
+     "questionNumber": "2",
+     "section": "BASIC",
+     "originalSection": "القسم الأول: أساسيات",
+     "parentGroup": null,
+     "points": 3,
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "text": "خارج المدى",
+     "textHtml": "خارج المدى",
+     "options": [
+      {
+       "value": "1",
+       "label": "1",
+       "text": "أ",
+       "textHtml": "<input name=\"q2\" type=\"radio\" value=\"1\">أ",
+       "order": 1
+      },
+      {
+       "value": "2",
+       "label": "2",
+       "text": "ب",
+       "textHtml": "<input name=\"q2\" type=\"radio\" value=\"2\">ب",
+       "order": 2
+      }
+     ],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "manual",
+      "values": []
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [
+      {
+       "id": "my-source-img-1b56b50ac4e976f4",
+       "key": "1b56b50ac4e976f4",
+       "container": "assets",
+       "blobName": "791381/2025/main/1b56b50ac4e976f488f1.png",
+       "contentType": "image/png",
+       "sizeBytes": 12
+      }
+     ],
+     "flags": {
+      "hasImage": true,
+      "hasOptions": true,
+      "isChild": false,
+      "requiresManualReview": true
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-q3",
+     "sourceId": "my-source",
+     "sourceQuestionId": "q3",
+     "questionNumber": "3",
+     "section": "BASIC",
+     "originalSection": "القسم الأول: أساسيات",
+     "parentGroup": null,
+     "points": null,
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "text": "قيمة\nبعد الصورة\nتعليمات",
+     "textHtml": "قيمة",
+     "options": [
+      {
+       "value": "A",
+       "label": "1",
+       "text": "واحد",
+       "textHtml": "<input type=\"radio\" name=\"n3\" value=\"A\">واحد",
+       "order": 1
+      },
+      {
+       "value": "B",
+       "label": "2",
+       "text": "اثنان",
+       "textHtml": "<input type=\"radio\" name=\"n3\" value=\"B\">اثنان",
+       "order": 2
+      }
+     ],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "B",
+      "correctOptionLabel": "2",
+      "correctText": "اثنان",
+      "values": [
+       "B"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [
+      {
+       "id": "my-source-img-45ae705277879f7f",
+       "key": "45ae705277879f7f",
+       "container": "assets",
+       "blobName": "791381/2025/main/45ae705277879f7f01d7.jpg",
+       "contentType": "image/jpeg",
+       "sizeBytes": 10
+      }
+     ],
+     "flags": {
+      "hasImage": true,
+      "hasOptions": true,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-q4",
+     "sourceId": "my-source",
+     "sourceQuestionId": "q4",
+     "questionNumber": "4",
+     "section": "BASIC",
+     "originalSection": "القسم الأول: أساسيات",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "عنوان IP",
+     "textHtml": "عنوان IP",
+     "options": [],
+     "fields": [
+      {
+       "id": "ip4",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "anyAccepted",
+      "values": [
+       "192.168.1.1",
+       "255"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-q5",
+     "sourceId": "my-source",
+     "sourceQuestionId": "q5",
+     "questionNumber": "أ",
+     "section": "BASIC",
+     "originalSection": "القسم الأول: أساسيات",
+     "parentGroup": null,
+     "points": null,
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "text": "نص",
+     "textHtml": "نص",
+     "options": [
+      {
+       "value": "1",
+       "label": "1",
+       "text": "",
+       "textHtml": "<input type=\"radio\" name=\"n5\">",
+       "order": 1
+      },
+      {
+       "value": "2",
+       "label": "2",
+       "text": "",
+       "textHtml": "<input type=\"radio\" name=\"n5\">",
+       "order": 2
+      }
+     ],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "anyAccepted",
+      "values": [
+       "نص بلا خيار"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": true,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-q6",
+     "sourceId": "my-source",
+     "sourceQuestionId": "q6",
+     "questionNumber": "أ",
+     "section": "BASIC",
+     "originalSection": "القسم الأول: أساسيات",
+     "parentGroup": null,
+     "points": null,
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "text": "حرف",
+     "textHtml": "حرف",
+     "options": [
+      {
+       "value": "v1",
+       "label": "1",
+       "text": "خ1",
+       "textHtml": "<input type=\"radio\" name=\"n6\" value=\"v1\">خ1",
+       "order": 1
+      },
+      {
+       "value": "v2",
+       "label": "2",
+       "text": "خ2",
+       "textHtml": "<input type=\"radio\" name=\"n6\" value=\"v2\">خ2",
+       "order": 2
+      },
+      {
+       "value": "v3",
+       "label": "3",
+       "text": "خ3",
+       "textHtml": "<input type=\"radio\" name=\"n6\" value=\"v3\">خ3",
+       "order": 3
+      },
+      {
+       "value": "v4",
+       "label": "4",
+       "text": "خ4",
+       "textHtml": "<input type=\"radio\" name=\"n6\" value=\"v4\">خ4",
+       "order": 4
+      }
+     ],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "v4",
+      "correctOptionLabel": "4",
+      "correctText": "خ4",
+      "values": [
+       "v4"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": true,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-q7",
+     "sourceId": "my-source",
+     "sourceQuestionId": "q7",
+     "questionNumber": "7",
+     "section": "INFRASTRUCTURE",
+     "originalSection": "القسم الثاني — شبكات / اتصالات",
+     "parentGroup": null,
+     "points": null,
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "text": "مباشر",
+     "textHtml": "مباشر",
+     "options": [
+      {
+       "value": "1",
+       "label": "1",
+       "text": "لا",
+       "textHtml": "<input type=\"radio\" name=\"n7\" value=\"1\">لا",
+       "order": 1
+      },
+      {
+       "value": "2",
+       "label": "2",
+       "text": "نعم",
+       "textHtml": "<input type=\"radio\" name=\"n7\" value=\"2\">نعم",
+       "order": 2
+      }
+     ],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "2",
+      "correctOptionLabel": "2",
+      "correctText": "نعم",
+      "values": [
+       "2"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": true,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-q7b",
+     "sourceId": "my-source",
+     "sourceQuestionId": "q7b",
+     "questionNumber": "8",
+     "section": "INFRASTRUCTURE",
+     "originalSection": "القسم الثاني — شبكات / اتصالات",
+     "parentGroup": null,
+     "points": null,
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "text": "مباشر على الحقل",
+     "textHtml": "مباشر على الحقل",
+     "options": [
+      {
+       "value": "1",
+       "label": "1",
+       "text": "لا",
+       "textHtml": "<input type=\"radio\" name=\"n7b\" value=\"1\" data-correct>لا",
+       "order": 1
+      },
+      {
+       "value": "2",
+       "label": "2",
+       "text": "نعم",
+       "textHtml": "<input type=\"radio\" name=\"n7b\" value=\"2\">نعم",
+       "order": 2
+      }
+     ],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "1",
+      "correctOptionLabel": "1",
+      "correctText": "لا",
+      "values": [
+       "1"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": true,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-q8",
+     "sourceId": "my-source",
+     "sourceQuestionId": "q8",
+     "questionNumber": "9",
+     "section": "INFRASTRUCTURE",
+     "originalSection": "القسم الثاني — شبكات / اتصالات",
+     "parentGroup": null,
+     "points": null,
+     "type": "multiField",
+     "originalType": "multiField",
+     "text": "حقول",
+     "textHtml": "حقول",
+     "options": [],
+     "fields": [
+      {
+       "id": "t1",
+       "label": "حقل",
+       "order": 1,
+       "kind": "input"
+      },
+      {
+       "id": "t2",
+       "label": "t2",
+       "order": 2,
+       "kind": "textarea"
+      },
+      {
+       "id": "q4",
+       "label": "",
+       "order": 3,
+       "kind": "input"
+      },
+      {
+       "id": "e2",
+       "label": "",
+       "order": 4,
+       "kind": "input"
+      },
+      {
+       "id": "sel1",
+       "label": "",
+       "order": 5,
+       "kind": "select",
+       "options": [
+        {
+         "value": "one",
+         "label": "1",
+         "text": "1",
+         "order": 1
+        },
+        {
+         "value": "two",
+         "label": "2",
+         "text": "two",
+         "order": 2
+        }
+       ]
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "it's",
+       "say \"hi\"",
+       "192.168.1.1",
+       "255",
+       "x",
+       "2",
+       "two"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [
+      {
+       "id": "my-source-img-75d51d329b4f370e",
+       "key": "75d51d329b4f370e",
+       "container": "assets",
+       "blobName": "791381/2025/main/75d51d329b4f370eea5b.gif",
+       "contentType": "image/gif",
+       "sizeBytes": 10
+      },
+      {
+       "id": "my-source-img-d7cec322281d6255",
+       "key": "d7cec322281d6255",
+       "container": "assets",
+       "blobName": "791381/2025/main/d7cec322281d62558a15.webp",
+       "contentType": "image/webp",
+       "sizeBytes": 16
+      }
+     ],
+     "flags": {
+      "hasImage": true,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-q9",
+     "sourceId": "my-source",
+     "sourceQuestionId": "q9",
+     "questionNumber": "10",
+     "section": "INFRASTRUCTURE",
+     "originalSection": "القسم الثاني — شبكات / اتصالات",
+     "parentGroup": null,
+     "points": null,
+     "type": "multiField",
+     "originalType": "multiField",
+     "text": "صح أو خطأ",
+     "textHtml": "صح أو خطأ",
+     "options": [],
+     "fields": [
+      {
+       "id": "r1",
+       "label": "r1",
+       "order": 1,
+       "kind": "choice",
+       "options": [
+        {
+         "value": "T",
+         "label": "1",
+         "text": "صح",
+         "order": 1
+        },
+        {
+         "value": "F",
+         "label": "2",
+         "text": "خطأ",
+         "order": 2
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "label": "r2",
+       "order": 2,
+       "kind": "choice",
+       "options": [
+        {
+         "value": "1",
+         "label": "1",
+         "text": "صح",
+         "order": 1
+        },
+        {
+         "value": "2",
+         "label": "2",
+         "text": "خطأ",
+         "order": 2
+        }
+       ]
+      },
+      {
+       "id": "__radio",
+       "label": "__radio",
+       "order": 3,
+       "kind": "choice",
+       "options": [
+        {
+         "value": "1",
+         "label": "1",
+         "text": "1",
+         "order": 1
+        }
+       ]
+      },
+      {
+       "id": "field4",
+       "label": "",
+       "order": 4,
+       "kind": "input"
+      },
+      {
+       "id": "field5",
+       "label": "",
+       "order": 5,
+       "kind": "select",
+       "options": [
+        {
+         "value": "س",
+         "label": "1",
+         "text": "س",
+         "order": 1
+        },
+        {
+         "value": "y",
+         "label": "2",
+         "text": "ص",
+         "order": 2
+        }
+       ]
+      },
+      {
+       "id": "field6",
+       "label": "",
+       "order": 6,
+       "kind": "select",
+       "options": [
+        {
+         "value": "بلا",
+         "label": "1",
+         "text": "بلا",
+         "order": 1
+        }
+       ]
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "T",
+       "صح",
+       "42",
+       "y"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-q10",
+     "sourceId": "my-source",
+     "sourceQuestionId": "q10",
+     "questionNumber": "11",
+     "section": "INFRASTRUCTURE",
+     "originalSection": "القسم الثاني — شبكات / اتصالات",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "بلا جواب",
+     "textHtml": "بلا جواب",
+     "options": [],
+     "fields": [
+      {
+       "id": "field1",
+       "label": "",
+       "order": 1,
+       "kind": "textarea"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "manual",
+      "values": []
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": true
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-e1",
+     "sourceId": "my-source",
+     "sourceQuestionId": "e1",
+     "questionNumber": "12",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "parentGroup": null,
+     "points": null,
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "text": "صفر",
+     "textHtml": "صفر",
+     "options": [
+      {
+       "value": "p",
+       "label": "1",
+       "text": "س",
+       "textHtml": "<input type=\"radio\" name=\"z\" value=\"p\">س",
+       "order": 1
+      },
+      {
+       "value": "q",
+       "label": "2",
+       "text": "ص",
+       "textHtml": "<input type=\"radio\" name=\"z\" value=\"q\">ص",
+       "order": 2
+      }
+     ],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "p",
+      "correctOptionLabel": "1",
+      "correctText": "س",
+      "values": [
+       "p"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": true,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-e2",
+     "sourceId": "my-source",
+     "sourceQuestionId": "e2",
+     "questionNumber": "13",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "parentGroup": null,
+     "points": null,
+     "type": "other",
+     "originalType": "other",
+     "text": "تسلسل",
+     "textHtml": "تسلسل",
+     "options": [],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "x",
+       "2"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-e3",
+     "sourceId": "my-source",
+     "sourceQuestionId": "e3",
+     "questionNumber": "14",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "parentGroup": null,
+     "points": null,
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "text": "خارج",
+     "textHtml": "خارج",
+     "options": [
+      {
+       "value": "p",
+       "label": "1",
+       "text": "س",
+       "textHtml": "<input type=\"radio\" name=\"zz\" value=\"p\">س",
+       "order": 1
+      }
+     ],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "manual",
+      "values": []
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": true,
+      "isChild": false,
+      "requiresManualReview": true
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-gr1",
+     "sourceId": "my-source",
+     "sourceQuestionId": "gr1",
+     "questionNumber": "15",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "parentGroup": null,
+     "points": null,
+     "type": "multipleChoice",
+     "originalType": "multipleChoice",
+     "text": "مصحح",
+     "textHtml": "مصحح",
+     "options": [
+      {
+       "value": "a",
+       "label": "1",
+       "text": "س",
+       "textHtml": "<input type=\"radio\" name=\"gg\" value=\"a\">س",
+       "order": 1
+      },
+      {
+       "value": "c",
+       "label": "2",
+       "text": "ص",
+       "textHtml": "<input type=\"radio\" name=\"gg\" value=\"c\">ص",
+       "order": 2
+      }
+     ],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "singleChoice",
+      "correctOptionValue": "c",
+      "correctOptionLabel": "2",
+      "correctText": "ص",
+      "values": [
+       "c"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": true,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-gr1-2",
+     "sourceId": "my-source",
+     "sourceQuestionId": "gr1-2",
+     "questionNumber": "16",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "parentGroup": null,
+     "points": null,
+     "type": "shortAnswer",
+     "originalType": "shortAnswer",
+     "text": "مكرر",
+     "textHtml": "مكرر",
+     "options": [],
+     "fields": [
+      {
+       "id": "tx1",
+       "label": "",
+       "order": 1,
+       "kind": "input"
+      }
+     ],
+     "parts": [],
+     "answer": {
+      "mode": "exactSequence",
+      "values": [
+       "abc"
+      ]
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": false
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-أ)",
+     "sourceId": "my-source",
+     "sourceQuestionId": "أ)",
+     "questionNumber": "أ)",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "parentGroup": null,
+     "points": null,
+     "type": "other",
+     "originalType": "other",
+     "text": "",
+     "textHtml": "",
+     "options": [],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "manual",
+      "values": []
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": true
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    },
+    {
+     "id": "my-source-أ)-2",
+     "sourceId": "my-source",
+     "sourceQuestionId": "أ)-2",
+     "questionNumber": "أ)",
+     "section": "LEGACY",
+     "originalSection": "فصل آخر",
+     "parentGroup": null,
+     "points": null,
+     "type": "other",
+     "originalType": "other",
+     "text": "",
+     "textHtml": "",
+     "options": [],
+     "fields": [],
+     "parts": [],
+     "answer": {
+      "mode": "manual",
+      "values": []
+     },
+     "suggestedAnswer": null,
+     "answerReview": null,
+     "hint": "",
+     "assets": [],
+     "flags": {
+      "hasImage": false,
+      "hasOptions": false,
+      "isChild": false,
+      "requiresManualReview": true
+     },
+     "classification": {
+      "topic": null,
+      "secondaryTopics": [],
+      "difficulty": null,
+      "difficultyLabel": null,
+      "difficultyReason": null,
+      "difficultyConfidence": null,
+      "familyKey": null,
+      "status": "pending"
+     },
+     "reviewStatus": "pending-classification"
+    }
+   ]
+  },
+  "raw/html/my-source.html": "text/html; charset=utf-8 sha256:b18b6a18af10ec52b5dcd289c18b996fcb494f94b22f71d2e30f92b282ae9e2f (5173)",
+  "assets/791381/2025/main/1b56b50ac4e976f488f1.png": "image/png sha256:1b56b50ac4e976f488f128cabdcdffb2fc9331d6974bb9968131a415d14ade24 (12)",
+  "assets/791381/2025/main/45ae705277879f7f01d7.jpg": "image/jpeg sha256:45ae705277879f7f01d778f7c95a065bb0c06ab9936cf24307f375211fee13d1 (10)",
+  "assets/791381/2025/main/75d51d329b4f370eea5b.gif": "image/gif sha256:75d51d329b4f370eea5b79ec530cb61e51aa7d6589772435a66cd2a8c2440606 (10)",
+  "assets/791381/2025/main/d7cec322281d62558a15.webp": "image/webp sha256:d7cec322281d62558a1597bc2210ad9f57092be205e5880881adf1776f082495 (16)"
+ }
+}
