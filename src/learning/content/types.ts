@@ -32,6 +32,9 @@ export type ContentSource = {
   printedPage?: number;
   /** Free-form provenance note (kept short). */
   sourceNote?: string;
+  /** EDU-09 — a page that prints a question of an exam: of an official Bagrut exam, or of a mock exam (which is NOT an official one).
+   *  The Reader's badge and source line then name the exam (`sourceNote`), and `pdfPageStart` counts in the exam's own file. */
+  exam?: "official" | "mock";
 };
 
 // ────────────────────────────────────────────────────────────────────────────

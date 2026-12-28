@@ -338,6 +338,10 @@ export function subsets(m, { complete = true, trapName = "qT" } = {}) {
 
 /** Marks a block the author wrote (a table, a paragraph …) on an added page as enrichment, not slide content. */
 export const ADDED = b => ({ ...b, origin: "teacher-enrichment" });
+/** EDU-09 — where a Bagrut question of this book comes from: the course's slides, which name the exam (`exam`); the exam's own file was
+ *  not at hand to compare. Always the LAST block of its page, so no published block id moves. */
+export const FROM_SLIDES = (exam, slides, more = "") =>
+  enr({ type: "callout", kind: "important", title: "من أين هذا السؤال؟", spans: spans("السؤال مأخوذ من شرائح المقرّر (" + slides + ")، والشرائح تنسبه إلى " + exam + ". لم نقارنه بملف الامتحان الأصلي، والحل من الشرائح ومن إعداد الكتاب، وليس حلًّا رسميًّا." + (more ? " " + more : "")) });
 
 // ── the course's closure constructions (اللقاء 3 الشرائح 84–90، اللقاء 4 الشرائح 4–17), as the slides do them ──────────────
 const tri = m => m.transitions.map(t => (Array.isArray(t) ? t : [t.from, t.symbol, t.to]));

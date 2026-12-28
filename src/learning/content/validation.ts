@@ -27,6 +27,7 @@ export type ContentIssueCode =
   | "missing-source"
   | "invalid-source-page"
   | "source-id-mismatch"
+  | "invalid-source-exam"
   | "missing-origin"
   | "invalid-origin"
   | "origin-policy-violation"
@@ -167,6 +168,10 @@ function checkSource(source: ContentSource, courseId: string, add: (c: ContentIs
     if (source.printedPage !== undefined && !isPositiveInt(source.printedPage)) {
       add("invalid-source-page", "source.printedPage must be a positive integer", loc);
     }
+  }
+  // EDU-09 — a page of an exam says which kind, and names the exam: the badge and the source line show both
+  if (source.exam !== undefined && ((source.exam !== "official" && source.exam !== "mock") || !isNonEmptyString(source.sourceNote))) {
+    add("invalid-source-exam", "source.exam must be official or mock, with a sourceNote naming the exam", loc);
   }
   // OWNER §20 blocker fix: a source must belong to THIS course/book — sourceId must equal the course id.
   if (isNonEmptyString(courseId) && source.sourceId !== courseId) {

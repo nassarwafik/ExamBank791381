@@ -3,7 +3,7 @@
 // A MOCK exam by GOOL בגרויות and GuyAI (not a Bagrut exam), in Hebrew: its words are TRANSLATED to Arabic for this book (owner decisions
 // 2026-12-14) and stay origin "book" (sourced to the PDF page); the drawing keeps its Hebrew words, translated beside it. Every answer and
 // worked solution was written for this book (origin "teacher-enrichment"). Track «מודלים חישוביים» only: questions 7–9, pages 10–12.
-import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, TEACHER_TOO, Q, BUILD_FA, BUILD_MACHINE, TRACE, dfa, tm, WRITE } from "../dsl.mjs";
+import { STEM, ASK, FIG, FORMULA, TABLE, MC, TF, NOTE, TEACHER_TOO, Q, BUILD_FA, BUILD_MACHINE, TRACE, dfa, tm, WRITE } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 const L7B = w => {
@@ -59,6 +59,7 @@ export default {
   short: "تجريبي 6",
   description: "امتحان تجريبي (ليس بجروت رسميًّا) لنموذج 899271، من إعداد GOOL وGuyAI، مترجم من العبريّة. مسار «موديلات حسابية»: الأسئلة 7–9. لكل سؤال الإجابة الصحيحة والحل.",
   pdf: "899271-6.pdf",
+  exam: { kind: "mock", source: "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة" },
   lessons: [
     {
       title: "عن الامتحان",
@@ -222,10 +223,10 @@ export default {
             إذن الآلة لا تعمل بشكل صحيح في هذه الحالة.`),
         ]),
         Q("جرّب بنفسك: آلة تورنغ من السؤال 9", 12, [
-          STEM("الآلة نفسها من السؤال 9. بعد أن تجيب، شغّلها خطوة بخطوة وتابِع الشريط والرأس. جرّب الكلمة `#` وانظر ماذا يحدث."),
+          ASK("الآلة نفسها من السؤال 9. بعد أن تجيب، شغّلها خطوة بخطوة وتابِع الشريط والرأس. جرّب الكلمة `#` وانظر ماذا يحدث."),
           TRACE(MAX, { words: ["11#1", "1#111", "#11", "11#", "#"], title: "شغّل آلة السؤال 9 خطوة بخطوة", tapes: [["11#1", "11"], ["1#111", "111"], ["#11", "11"], ["11#", "11"]] }),
           NOTE("ملاحظة", "في رسم الامتحان علامة بداية الشريط مكتوبة ⊢، وفي محاكي الكتاب ├. المعنى واحد."),
-        ]),
+        ], { own: true }),
       ],
     },
   ],

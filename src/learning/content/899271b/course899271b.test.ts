@@ -96,6 +96,9 @@ describe("899271b — the bodies", () => {
     const course: LearningCourseContent = { schemaVersion: LEARNING_CONTENT_SCHEMA_VERSION, courseId: CID, title: manifest.title, direction: "rtl", modules: await loadAll() };
     expect(validateLearningCourseContent(course)).toEqual([]);
   });
+  // EDU-09 — the solver's own paragraphs and tables: the runs' and solutions' lead-ins, the drill of mock 5 Q7ب, the words of two drawings, the maps
+  const SOLVERS = new Set(["m01-l04-p05-b01", "m06-l04-p05-b01", "m08-l02-p04-b01", "m08-l04-p05-b01", "m09-l04-p05-b01", "m08-l02-p03-b09", "m04-l03-p03-b04", "m08-l03-p03-b04",
+    ...["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"].flatMap(n => ["m" + n + "-l01-p01-s01", "m" + n + "-l01-p01-s02"])]);
   it("the exam is the book (sourced to its PDF page); every answer is the teacher's, in reveal mode, with its worked solution", async () => {
     const mods = await loadAll();
     for (const p of pagesOf(mods)) {
@@ -103,6 +106,7 @@ describe("899271b — the bodies", () => {
       expect(p.source.pdfPageStart, p.id).toBeGreaterThan(0);
       for (const b of p.blocks) {
         if (b.type === "practice" || b.type === "callout" || b.type === "simulation" || b.type === "guided") expect(b.origin, b.id).toBe("teacher-enrichment");
+        else if (SOLVERS.has(b.id)) expect(b.origin, b.id).toBe("teacher-enrichment");
         else expect(b.origin, b.id).toBe("book");
       }
     }
@@ -330,7 +334,7 @@ describe("899271b — teacher notes (TN1): in the worked solution, never on the 
   });
   it("no block id moved: the dropped notes leave their numbers empty, so no recorded answer moves", () => {
     // EDU-10 — «اكتب تعليلك أولًا» takes ids of its own (-wNN) and no block number: without them the set is unchanged
-    const ids = servedPages().flatMap(p => p.blocks.map(b => b.id)).filter(id => !/-w\d\d$/.test(id));
+    const ids = servedPages().flatMap(p => p.blocks.map(b => b.id)).filter(id => !/-[ws]\d\d$/.test(id));   // EDU-09 — `-sNN`: the source box and the map
     for (const id of DROPPED) expect(ids, id).not.toContain(id);
     // MK1 moved ONE block, and it is answered by nobody: the step-by-step run of mock 7's SOLUTION machine left the «ابنِ الآلة»
     // page of Q9 (where it showed the answer before the check) for a page of its own after it. Mapped back, the set is unchanged.
