@@ -93,7 +93,7 @@ describe("BGB-A1 — the right machine after a check", () => {
     render(<MachineDesignActivity {...props(block, right)} />);
     fireEvent.click(screen.getByRole("button", { name: "تحقّق من الآلة" }));
     const head = await screen.findByTestId("revealed-machine");
-    expect(head.textContent).toContain("آلتك اجتازت الفحص على الكلمات القصيرة");
+    expect(head.textContent).toContain("آلتك اجتازت الفحص على الكلمات المجرَّبة");
     expect(head.textContent).not.toContain("آلتك صحيحة");
     cleanup();
     const broken = checkWith({ correct: false, feedback: { explanation: "x" }, reveal: { kind: "machine-design", machine: { kind: "PDA", states: "q0" } } });

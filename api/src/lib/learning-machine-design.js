@@ -22,12 +22,19 @@
 //     `nohalt: { word }` — it does not certainly disagree, so it is not a counterexample, and the verdict is not «agrees».
 //   • No difference → { correct: true, agreesUpTo: { length: N, words } } — the UI says «agrees on every word up to length N», never
 //     «proved right».
+//   • EDU-13 (docs/enterprise-edu13-judge-words.md, owner decision 2026-12-28): a length alone is blind — over {a, b, c} N is 6, so a
+//     machine that refuses the page's own example «aabcccc» was told «agrees». The key may carry `words`: the page's example words and
+//     longer words the author chose. After every word up to N agrees, each of them longer than N is judged the same way, shorter first.
+//     The REFERENCE decides what is right on them, never the list they came from. `agreesUpTo.longer` counts them. A long word needs
+//     more steps, so a Turing machine gets LONG_WORD_STEPS there; `nohalt.steps` then says how many were tried. An exam question has no
+//     `words`: its grade is what it was.
 // Practice only: nothing here grades an exam or writes storage. Pure; never throws.
 const { readAutomatonConfig, runAutomaton, LIMITS: ENGINE } = require("./shared-finalization/learning/activities/automaton");
 
 const KIND = "machine-design";
 const SYMBOL = /^[A-Za-z0-9#*+@]$/;
-const LIMITS = Object.freeze({ states: 12, symbols: 4, transitions: 80, maxLength: 10, wordBudget: 2000, referenceStates: 24 });
+const LIMITS = Object.freeze({ states: 12, symbols: 4, transitions: 80, maxLength: 10, wordBudget: 2000, referenceStates: 24, longWords: 40, longWordLength: 20 });
+const LONG_WORD_STEPS = 10000;
 const DEFAULT_LENGTH = 8;
 const isPlainObject = v => !!v && typeof v === "object" && !Array.isArray(v);
 
@@ -61,8 +68,16 @@ function readMachine(raw, rules, { reference = false } = {}) {
   return read ? { machine: read.machine } : { issue: { code: "malformed" } };
 }
 
+/** EDU-13 — the key's extra words, distinct and shorter first; [] when the key has none, null when they do not read. */
+function readWords(raw, rules) {
+  if (raw === undefined) return [];
+  if (!Array.isArray(raw) || raw.length > LIMITS.longWords) return null;
+  if (!raw.every(w => typeof w === "string" && w.length <= LIMITS.longWordLength && [...w].every(s => rules.alphabet.includes(s)))) return null;
+  return [...new Set(raw)].sort((a, b) => a.length - b.length);
+}
+
 /** A Turing machine's halt: the verdict and the written tape (the lab's tmHalt, pinned equal to the engine's verdict). */
-function tmHalt(tm, symbols) {
+function tmHalt(tm, symbols, steps = ENGINE.tmSteps) {
   const tape = new Map();
   symbols.forEach((s, i) => tape.set(i, s));
   if (tm.leftEnd !== undefined) tape.set(-1, tm.leftEnd);
@@ -75,7 +90,7 @@ function tmHalt(tm, symbols) {
     for (let p = lo; p <= hi; p++) out += tape.get(p) ?? tm.blank;
     return out;
   };
-  for (let n = 0; n < ENGINE.tmSteps; n++) {
+  for (let n = 0; n < steps; n++) {
     const under = tape.get(head) ?? tm.blank;
     const t = tm.transitions.find(x => x.from === q && x.read === under);
     if (!t) return { verdict: tm.accept.includes(q) ? "accept" : "reject", tape: written() };
@@ -94,10 +109,10 @@ function answerOnTape(tape) {
 }
 
 /** What a machine does on a word: { halted: false } or { halted: true, accept, answer? }. */
-function outcome(m, rules, word) {
+function outcome(m, rules, word, steps) {
   const symbols = [...word];
   if (m.kind === "PDA") return { halted: true, accept: runAutomaton(m, symbols).verdict === "accept" };
-  const h = tmHalt(m, symbols);
+  const h = tmHalt(m, symbols, steps);
   if (h.verdict === "nohalt") return { halted: false };
   return { halted: true, accept: h.verdict === "accept", ...(rules.mode === "compute" ? { answer: answerOnTape(h.tape) } : {}) };
 }
@@ -120,7 +135,7 @@ function* shortlex(alphabet, n) {
 }
 
 /**
- * key: { kind: "machine-design", rules, reference } · response: { kind: "machine-design", machine }.
+ * key: { kind: "machine-design", rules, reference, words? } · response: { kind: "machine-design", machine }.
  * → { status: "judged", correct, issue?, counterexample?, nohalt?, agreesUpTo? } | { status: "unavailable" }. Pure; never throws.
  */
 function evaluateMachineDesign(key, response) {
@@ -130,28 +145,43 @@ function evaluateMachineDesign(key, response) {
     if (!rules) return { status: "unavailable" };
     const ref = readMachine(key.reference, rules, { reference: true });
     if (!ref.machine) return { status: "unavailable" };
+    const extra = readWords(key.words, rules);
+    if (!extra) return { status: "unavailable" };
     const raw = isPlainObject(response) && response.kind === KIND ? response.machine : undefined;
     if (raw === undefined) return { status: "judged", correct: false, issue: { code: "malformed" } };
     const mine = readMachine(raw, rules);
     if (!mine.machine) return { status: "judged", correct: false, issue: mine.issue };
     const length = lengthFor(rules);
-    let words = 0, skipped = 0, nohalt = null;
+    /** One word on both machines: null (not judged: the reference does not decide it), "same", "nohalt", or { counterexample }. */
+    const compare = (w, steps) => {
+      const r = outcome(ref.machine, rules, w, steps);
+      if (!r.halted) return null;
+      if (rules.mode === "compute" && !r.accept) return null;   // A10b — outside the function's domain: never judged
+      const l = outcome(mine.machine, rules, w, steps);
+      if (!l.halted) return "nohalt";
+      if (rules.mode === "compute") return r.answer === l.answer ? "same" : { counterexample: { word: w, expected: r.answer, got: l.answer } };
+      return r.accept === l.accept ? "same" : { counterexample: { word: w, shouldAccept: r.accept } };
+    };
+    let words = 0, skipped = 0, longer = 0, nohalt = null;
     for (const w of shortlex(rules.alphabet, length)) {
-      const r = outcome(ref.machine, rules, w);
-      if (!r.halted) { skipped++; continue; }
-      if (rules.mode === "compute" && !r.accept) { skipped++; continue; }   // A10b — outside the function's domain: never judged
+      const v = compare(w);
+      if (v === null) { skipped++; continue; }
       words++;
-      const l = outcome(mine.machine, rules, w);
-      if (!l.halted) { if (!nohalt) nohalt = { word: w }; continue; }
-      if (rules.mode === "compute") {
-        if (r.answer !== l.answer) return { status: "judged", correct: false, counterexample: { word: w, expected: r.answer, got: l.answer } };
-      } else if (r.accept !== l.accept) {
-        return { status: "judged", correct: false, counterexample: { word: w, shouldAccept: r.accept } };
-      }
+      if (v === "nohalt") { if (!nohalt) nohalt = { word: w }; }
+      else if (v !== "same") return { status: "judged", correct: false, ...v };
     }
     if (nohalt) return { status: "judged", correct: false, nohalt };
     if (words === 0) return { status: "unavailable" };
-    return { status: "judged", correct: true, agreesUpTo: { length, words, ...(skipped ? { skipped } : {}) } };
+    for (const w of extra) {
+      if (w.length <= length) continue;                          // already judged above
+      const v = compare(w, LONG_WORD_STEPS);
+      if (v === null) continue;
+      longer++;
+      if (v === "nohalt") { if (!nohalt) nohalt = { word: w, steps: LONG_WORD_STEPS }; }
+      else if (v !== "same") return { status: "judged", correct: false, ...v };
+    }
+    if (nohalt) return { status: "judged", correct: false, nohalt };
+    return { status: "judged", correct: true, agreesUpTo: { length, words, ...(skipped ? { skipped } : {}), ...(longer ? { longer } : {}) } };
   } catch {
     return { status: "unavailable" };
   }

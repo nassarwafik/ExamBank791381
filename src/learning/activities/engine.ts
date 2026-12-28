@@ -100,9 +100,9 @@ export type ActivityCheckResult = {
    *  that computes a function, the word with the expected answer and the machine's (null: no answer between two $). */
   counterexample?: { word: string; shouldAccept?: boolean; expected?: string | null; got?: string | null };
   /** AUTO-A10 — a Turing machine that did not halt (within the step limit) on a word where the reference did. */
-  nohalt?: { word: string };
+  nohalt?: { word: string; steps?: number };
   /** AUTO-A10 — a push-down / Turing machine that agreed with the reference on every word up to `length` (`words` tried). Not a proof. */
-  agreesUpTo?: { length: number; words: number; skipped?: number };
+  agreesUpTo?: { length: number; words: number; skipped?: number; longer?: number };
   /** BGB-A1 — a «صمّم الآلة» exercise in REVEAL mode: the reference machine (automaton-trace shape), sent after the server judged one. */
   reveal?: { kind: string; machine?: Record<string, unknown> };
   /** BGB-A1 — a right machine after the right one was shown: judged, never recorded. */
@@ -476,6 +476,15 @@ export const productionActivityRegistry: LearningActivityRegistry = createActivi
     versions: [1],
     load: () => import("./DsSolutionActivity"),
     capabilities: { interactive: true },
+  },
+  {
+    // EDU-10 — «اكتب تعليلك أولًا»: the learner writes a justification or a proof before the solution, then reviews it by a list. The text is
+    // never judged, stored or sent.
+    kind: "guided",
+    key: "write-reasoning",
+    versions: [1],
+    load: () => import("./WriteReasoningActivity"),
+    capabilities: { reset: true, interactive: true },
   },
   {
     // HW-A1 (docs/enterprise-791283-course.md) — a computer PART as a 3D model (the platform's own Interactive3DSceneSpecV1 and SVG

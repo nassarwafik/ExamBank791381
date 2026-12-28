@@ -3,7 +3,7 @@
 // A MOCK exam by GOOL בגרויות and GuyAI (not a Bagrut exam), in Hebrew: its words are TRANSLATED to Arabic for this book (owner decisions
 // 2026-12-14) and stay origin "book" (sourced to the PDF page); this track has no drawing. Every answer and worked solution was written
 // for this book (origin "teacher-enrichment"). Track «מודלים חישוביים» only: the questions 7–9, pages 10–11.
-import { STEM, FORMULA, TABLE, TF, INPUT, NOTE, TEACHER_TOO, Q, BUILD_MACHINE, WORD_IN, pda, tm } from "../dsl.mjs";
+import { STEM, FORMULA, TABLE, TF, INPUT, NOTE, TEACHER_TOO, Q, BUILD_MACHINE, WORD_IN, pda, tm, WRITE } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 const L1 = w => { const m = /^(b+)((?:cc)+)(a+)$/.exec(w); return !!m && m[3].length === m[1].length + m[2].length / 2 + 2; };
@@ -50,6 +50,7 @@ export default {
   short: "تجريبي 4",
   description: "امتحان تجريبي (ليس بجروت رسميًّا) لنموذج 899271، من إعداد GOOL وGuyAI، مترجم من العبريّة. مسار «موديلات حسابية»: الأسئلة 7–9. لكل سؤال الإجابة الصحيحة والحل.",
   pdf: "899271-4.pdf",
+  exam: { kind: "mock", source: "امتحان تجريبي 4 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة" },
   lessons: [
     {
       title: "عن الامتحان",
@@ -80,8 +81,9 @@ export default {
           STEM("**(2)** ابنوا أوتومات راصّة محدودًا يتلقّى اللغة `L1`."),
           BUILD_MACHINE({
             intro: "ابنِ أوتومات راصّة حتميًّا فوق `{a, b, c}` للّغة `L1 = {bⁿ c²ᵏ aⁿ⁺ᵏ⁺² | n, k ≥ 1}`.",
-            reference: PDA_7, maxStates: 10, shallow: true,
+            reference: PDA_7, maxStates: 10,
             accept: ["bccaaaa", "bbccaaaaa", "bccccaaaaa"], reject: ["bcaaaa", "bccaaa", "bcccaaaa", "ccaaa"],
+            probes: ["bbbbccccaaaaaaaa"],
             lang: L1, langMax: 10,
             why: `
               عدد a هو n + k + 2: كل b تدفع رمزًا، وكل زوج c يدفع رمزًا، وكل a تسحب رمزًا — ثم a مرّتين أخريين والراصّة فارغة.
@@ -92,11 +94,12 @@ export default {
               فحص على bccaaaa: b تدفع S، ثم cc تدفع A، ثم a تسحب A، وa تسحب S، ثم aa بلا تغيير: مقبولة.`,
             hints: ["عدد a = n + k + 2. ماذا تدفع لكل b؟ ولكل زوج c؟", "بعد أن تفرغ الراصّة تبقى a مرّتين بالضبط."],
           }),
-          NOTE("انتبه: الفحص هنا محدود", "الخادم يفحص آلتك على كل الكلمات حتى الطول 6 فقط، وأقصر كلمة في `L1` طولها 7. لذلك «تتّفق» هنا لا تكفي: قارن آلتك بالآلة الصحيحة التي تظهر بعد الفحص، وشغّل آلتك بنفسك على `bccaaaa` و`bbccaaaaa` (يجب أن تقبلهما) وعلى `bccaaa` (يجب أن ترفضها)."),
+          NOTE("انتبه: الفحص هنا محدود", "الخادم يفحص آلتك على كل الكلمات حتى الطول 6 فقط، وأقصر كلمة في `L1` طولها 7. لذلك يشغّل بعدها أمثلة هذه الصفحة وكلمة أطول. «تتّفق» هنا ليست برهانًا: قارن آلتك بالآلة الصحيحة التي تظهر بعد الفحص، وشغّل آلتك بنفسك على `bccaaaa` و`bbccaaaaa` (يجب أن تقبلهما) وعلى `bccaaa` (يجب أن ترفضها)."),
         ]),
         Q("السؤال 7 ب — هل الكلمة تتبع للّغة L2؟", 10, [
           STEM("**ب.** نعرّف اللغة `L2` فوق الأبجديّة `{a, b, c}`: `L2 = L1 · L1`."),
           STEM("بالنسبة لكلّ واحدة من الكلمات التي أمامكم، حدّدوا هل الكلمة تتبع للّغة `L2`، وعلّلوا. ملاحظة: لا حاجة لبناء أوتومات للّغة `L2`."),
+          WRITE("words"),
           WORD_IN(L2, "bccaaaabccaaaa", true, `
             نقسم: bccaaaa ثم bccaaaa. كل جزء فيه n = 1 وk = 1، وa عددها 4 = 1 + 1 + 2. كلاهما في L1، إذن الكلمة في L2.`, "(1) الكلمة `bccaaaabccaaaa` تتبع للّغة L2."),
           WORD_IN(L2, "bccaaabccaaaaa", false, `
@@ -113,6 +116,7 @@ export default {
           STEM("في هذا السؤال بندان، «أ – ب»، لا علاقة بينهما. أجيبوا عن البندين."),
           STEM("**أ.** معطاة ثلاث لغات `L1`، `L2`، `L3` فوق الأبجديّة `{a, b}`. الرمز `R(L)` يشير إلى اللغة المقلوبة لـ L، والرمز `L*` يشير إلى انغلاق كلين لـ L (عمليّة النجمة)، والرمز `L1 − L2` يشير إلى الفرق بين اللغتين (كلمات L1 التي ليست في L2)."),
           STEM("أمامكم ثلاثة ادّعاءات. بالنسبة لكلّ ادّعاء، حدّدوا هل هو صحيح أم غير صحيح. إذا كان صحيحًا — اشرحوا لماذا، وإذا كان غير صحيح — فنِّدوه بمثال مناقض."),
+          WRITE("claim"),
           TF("(1) `L1* ∪ L2* = (L1 ∪ L2)*`", false, `
             غير صحيح. مثال مناقض: \`L1 = {a}\`، \`L2 = {b}\`.
             الكلمة ab في \`(L1 ∪ L2)*\`: a ثم b.
@@ -135,6 +139,7 @@ export default {
             intro: "ابنِ أوتومات راصّة حتميًّا فوق `{a, b}` للّغة `L = {aⁱ bʲ aᵏ | i ≥ 1, k ≥ 1, j = i + k}`.",
             reference: PDA_8, maxStates: 8,
             accept: ["abba", "aabbba", "abbbaa"], reject: ["aba", "abb", "abbaa", "bba"],
+            probes: ["aaaabbbbba", "aaabbabbba", "abbbbbaaaa", "abbbbaabaa"],
             lang: L8, langMax: 10,
             why: `
               الـ b عددها i + k: أوّل i منها «تلغي» الـ a الأولى، وآخر k منها «تنتظر» الـ a الأخيرة.
@@ -173,7 +178,7 @@ export default {
               فحص: للمدخل \`aab#bba\` الشريط في النهاية \`├ X X X # X X X $ a b a b b a $\`.`,
             hints: ["اكتب $ في آخر الشريط أوّلًا، ثم انقل الحروف إلى ما بعده.", "كيف تعرف هل الدور لـ x أم لـ y؟ علّم الحرف المأخوذ من x بعلامة خاصّة حتى تأخذ زوجه من y."],
           }),
-          TEACHER_TOO(NOTE("ملاحظة عن نصّ الامتحان", "الرمز المكتوب في الامتحان ⊣ هو علامة البداية ├ في محاكي الكتاب."), "الخادم يفحص الآلة على كل المدخلات الصحيحة (x#y، وx وy بطول واحد) حتى الطول 6، أي حين يكون طول x وy واحدًا أو اثنين فقط. المدخلات غير الصحيحة لا تُفحص: الآلة المرجعيّة ترفضها."),
+          TEACHER_TOO(NOTE("ملاحظة عن نصّ الامتحان", "الرمز المكتوب في الامتحان ⊣ هو علامة البداية ├ في محاكي الكتاب."), "الخادم يفحص الآلة على كل المدخلات الصحيحة (x#y، وx وy بطول واحد) حتى الطول 6، أي حين يكون طول x وy واحدًا أو اثنين، ثم على مثال الصفحة `aab#bba`. المدخلات غير الصحيحة لا تُفحص: الآلة المرجعيّة ترفضها."),
         ]),
       ],
     },

@@ -32,6 +32,9 @@ export type ContentSource = {
   printedPage?: number;
   /** Free-form provenance note (kept short). */
   sourceNote?: string;
+  /** EDU-09 — a page that prints a question of an exam: of an official Bagrut exam, or of a mock exam (which is NOT an official one).
+   *  The Reader's badge and source line then name the exam (`sourceNote`), and `pdfPageStart` counts in the exam's own file. */
+  exam?: "official" | "mock";
 };
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -396,6 +399,7 @@ export const isAutomatonDesignBlock = (block: { type: string; simulationType?: u
  *   • task      — PUBLIC: the statement, the machine (PDA / TM), the input alphabet, the state limit, for a TM the mode («recognize» a
  *                 language / «compute» a function, the answer between two $) and the left-end mark, the longest word tried, examples;
  *   • reference — the PRIVATE reference machine (the automaton-trace format of its kind): never served, judged on the server only;
+ *   • probes    — PRIVATE (EDU-13): words longer than the length tried, which the judge runs too, with the page's example words;
  *   • feedback  — right / wrong messages, hints and the explanation: never served.
  * The served body keeps `task` only and carries `serverCheck: true` (checkIndex.ts servedBlock).
  */
@@ -414,6 +418,7 @@ export interface MachineDesignTask {
 export interface MachineDesignConfig {
   task: MachineDesignTask;
   reference?: Record<string, unknown>;
+  probes?: string[];
   feedback?: { correctFeedback?: string; incorrectFeedback?: string; hints?: string[]; explanation?: string };
 }
 /** A machine-design block (any version). A plain boolean, as isAutomatonDesignBlock. */
