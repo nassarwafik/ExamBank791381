@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import { GUIDE_PAGE_ID } from "./experience.mjs";
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
 import { FRAME, FRAME_PAGE_IDS, OPERATION_ROWS, PAIR, withFrame } from "./structure.mjs";
 import { UNITS } from "./index.mjs";
 import { buildCourse } from "../build-automata-course.mjs";
@@ -20,7 +22,9 @@ const pagesOf = (m: Module) => m.lessons.flatMap(l => l.pages);
 describe("EDU-02 — every unit has the same frame", () => {
   it("opens with goals, an example from life, what to know first and one question; the first page the learner meets", () => {
     built.modules.forEach((m, i) => {
-      const p = pagesOf(m)[0];
+      // EDU-15: before unit 1 stands one page, the guide to the whole book
+      if (i === 0) expect(pagesOf(m)[0].id).toBe("899271-" + GUIDE_PAGE_ID);
+      const p = pagesOf(m)[i === 0 ? 1 : 0];
       expect(bare(p.title)).toBe("قبل أن تبدأ الوحدة " + (i + 1));
       expect(p.blocks.map(b => b.type), p.id).toEqual(["list", "heading", "text", "table", "practice"]);
     });

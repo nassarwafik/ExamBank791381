@@ -176,7 +176,7 @@ const m06: ContentModule = {
             {
               "id": "m06-l01-p01-b03",
               "type": "callout",
-              "kind": "warning",
+              "kind": "important",
               "title": "ملاحظة مهمة",
               "spans": [
                 {

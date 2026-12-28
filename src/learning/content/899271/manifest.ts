@@ -27,9 +27,20 @@ const manifest: LearningCourseManifest = {
           "order": 1,
           "pages": [
             {
+              "id": "899271-m01-l01-p03",
+              "title": "كيف تتعلّم من هذا الكتاب؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 5,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
+              }
+            },
+            {
               "id": "899271-m01-l01-p02",
               "title": "قبل أن تبدأ الوحدة 1",
-              "order": 1,
+              "order": 2,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -40,7 +51,7 @@ const manifest: LearningCourseManifest = {
             {
               "id": "899271-m01-l01-p01",
               "title": "مدخل إلى النماذج الحسابية",
-              "order": 2,
+              "order": 3,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
