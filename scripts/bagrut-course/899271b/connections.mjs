@@ -21,7 +21,7 @@ export const PATHS = {
   sets: ["الاتحاد والتقاطع", "m04-l01-p01", "m04-l01-p02", "m04-l02-p04", "m04-l04-p01"],
   join: ["ربط اللغات والقوّة. كتاب الشرح يسمّي الربط «التسلسل»", "m07-l01-p01", "m07-l01-p02", "m07-l02-p04", "m07-l03-p01"],
   reverse: ["عكس اللغة: كلماتها مقلوبة", "m07-l01-p01", "m07-l04-p01", "m07-l02-p05", "m07-l03-p01"],
-  star: ["النجمة، وفحص ادّعاء: سبب عامّ أم مثال مناقض", "m07-l01-p02", "m07-l02-p09", "m07-l02-p11", "m07-l03-p01"],
+  star: ["النجمة، وفحص ادّعاء: سبب عامّ أم مثال مناقض", "m07-l01-p01", "m07-l01-p02", "m07-l02-p11", "m07-l02-p09"],
   clos: ["خصائص الانغلاق", "m04-l01-p01", "m07-l04-p02", "m07-l02-p03", "m07-l02-p10"],
   limits: ["خصائص الانغلاق، ولغات نظاميّة وغير نظاميّة", "m07-l02-p01", "m06-l04-p02", "m06-l02-p01", "m07-l02-p09"],
   pda: ["بناء أوتومات المكدّس (الراصّة)", "m08-l01-p02", "m08-l05-p01", "m08-l02-p02", "m08-l03-p05"],
@@ -43,7 +43,7 @@ export const SUBJECT = Object.fromEntries(Object.entries({
 /** Questions with a closer page than their subject's: { 2: example, 3: simulator }. */
 export const CLOSER = { "m05-l04-p01": { 2: "m11-l01-p01" } };   // by the remainder of 3
 /** Pages whose example is a line of the text, not a solved question. */
-export const IN_TEXT = new Set(["m07-l01-p02", "m07-l02-p09"]);
+export const IN_TEXT = new Set(["m07-l01-p02"]);
 const LABELS = ["المفهوم", "يلزمك قبل السؤال", "مثال محلول", "جرّب المحاكي", "تدرّب على سؤال مشابه"];
 /** Where the learner goes for a question, as rows of [label, text]. */
 export function pathOf(id, lesson) {
