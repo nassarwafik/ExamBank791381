@@ -378,6 +378,15 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
+              "id": "m05-l01-p01-v01",
+              "type": "visual",
+              "visualId": "899271/u05/branch-tree",
+              "alt": "شجرة مسارات الكلمة bb في أوتومات «تنتهي بـ b»: من q0 إلى q0 أو q1؛ مسار q1 يتوقف لأنه لا سهم منها؛ ومن q0 مرة ثانية إلى q0 أو إلى q1 وهي حالة قبول، فالكلمة مقبولة",
+              "title": "كل المسارات على الكلمة bb",
+              "caption": "مسار واحد ناجح يكفي لقبول الكلمة.",
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m05-l01-p01-q01",
               "type": "practice",
               "question": {

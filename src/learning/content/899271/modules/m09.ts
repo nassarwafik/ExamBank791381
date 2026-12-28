@@ -212,6 +212,15 @@ const m09: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m09-l01-p01-v01",
+              "type": "visual",
+              "visualId": "899271/u09/mirror-word",
+              "alt": "الكلمة abba حيث w = ab و R(w) = ba: قوسان يربطان الرمز الأول بالأخير والثاني بالثالث؛ ندفع رموز النصف الأول ونسحب المطابق في النصف الثاني",
+              "title": "المرآة: abba",
+              "caption": "آخر رمز دفعناه أول رمز نقارنه: لذلك يناسبها المكدّس.",
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m09-l01-p01-b04",
               "type": "example",
               "mode": "practice",
@@ -2759,6 +2768,15 @@ const m09: ContentModule = {
                   "text": " بالأحمر يغطي كل المستطيل ما عدا التقاطع."
                 }
               ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-v01",
+              "type": "visual",
+              "visualId": "899271/u09/de-morgan-venn",
+              "alt": "دائرتان L1 و L2 داخل كل الكلمات: تلوين كل ما هو خارج L1 وكل ما هو خارج L2 يغطي كل شيء ما عدا L1 ∩ L2",
+              "title": "خارج L1 مع خارج L2",
+              "caption": "التلوينان معًا يغطّيان كل شيء ما عدا التقاطع.",
               "origin": "teacher-enrichment"
             },
             {
