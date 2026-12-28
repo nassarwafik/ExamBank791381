@@ -185,7 +185,7 @@ async function mfaPost<T>(token: string, action: string, body: unknown, fallback
   let json: (T & { error?: unknown; code?: unknown }) | null = null;
   try { json = (await response.json()) as T & { error?: unknown; code?: unknown }; } catch { json = null; }
   const code = json && typeof json.code === "string" ? json.code : "";
-  if (response.status === 401 && code !== "MFA_CODE_REJECTED") { announceTeacherSessionExpired(); throw new TeacherHttpError(SESSION_EXPIRED_TEXT, 401); }
+  if (response.status === 401 && code !== "MFA_CODE_REJECTED") { announceTeacherSessionExpired(token); throw new TeacherHttpError(SESSION_EXPIRED_TEXT, 401); }
   if (!response.ok) throw new TeacherHttpError(userFacingMessage(json?.error, response.status, fallback), response.status, code);
   if (json === null) throw new TeacherHttpError(UNEXPECTED_RESPONSE_TEXT, response.status);
   return json;

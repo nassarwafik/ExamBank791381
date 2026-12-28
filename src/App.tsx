@@ -128,7 +128,7 @@ import "./assignments-pro.css";
 import "./studentportal-pro.css";
 import { teacherProfileApi, resolveTeacherDisplayName, type TeacherProfile } from "./teacher/teacherProfile";
 import { hasRecoveryDraft, purgeLegacyRecoveryDraft, readRecoveryDraft, removeRecoveryDraft, writeRecoveryDraft } from "./legacyRecoveryDraft";
-import { TEACHER_SESSION_EXPIRED_EVENT } from "./teacherFetch";
+import { TEACHER_SESSION_EXPIRED_EVENT, expiredSessionToken } from "./teacherFetch";
 import { NETWORK_ERROR_TEXT, UNEXPECTED_RESPONSE_TEXT, userFacingMessage } from "./userFacingErrors";
 import "./login-pro.css";
 import { isLearningLocation } from "./learning/learningRoute";
@@ -455,8 +455,17 @@ function getStoredDisplayName() {
   }
 }
 
+// Sign-out hotfix — App keeps everything a session opened, listed or typed in its own state. Ending the session replaces that whole
+// instance (a new key), so nothing of it can reach whoever signs in next on the same tab, whatever state is added later; an answer still on
+// its way belongs to the replaced instance and changes nothing.
 function App() {
-  const [token, setToken] = useState(getStoredToken);
+  const [session, setSession] = useState(0);
+  return <SessionApp key={session} resumeStored={session === 0} onSessionEnded={() => setSession(n => n + 1)} />;
+}
+
+/** `resumeStored`: only the page's first session may continue a stored one; after a sign-out the next starts signed out, whatever the storage holds. */
+function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; onSessionEnded: () => void }) {
+  const [token, setToken] = useState(() => (resumeStored ? getStoredToken() : ""));
   // 21E.1 — every confirmation goes through the shared accessible ConfirmDialog (never window.confirm / window.prompt);
   // the marks-distribution choice («متساوٍ» / «حسب الصعوبة») is a small Dialog instead of the former window.prompt("1" | "2").
   const { confirm, confirmDialog } = useDeferredConfirm();
@@ -491,7 +500,7 @@ function App() {
   // so a stale/expired/revoked token in sessionStorage never briefly renders the teacher/student UI. Only
   // starts in the "checking" state when a token is already stored (a fresh visitor sees the login form
   // immediately). sessionStorage remains the token store — nothing moves to localStorage.
-  const [sessionChecking, setSessionChecking] = useState(() => Boolean(getStoredToken()));
+  const [sessionChecking, setSessionChecking] = useState(() => Boolean(token));
   // P2 — the teacher's app shell is its own chunk. It starts loading as soon as a teacher session is known (a stored one while the
   // server validates it), on the sign-in screen once the browser is idle (the bytes the initial JavaScript carried before P2, now
   // after the first paint), and at the sign-in submit, so the shell renders directly, without a loading step. Loading the shell's
@@ -766,7 +775,7 @@ function App() {
   }, [sessionValidated, sessionRole, token, teacherAccessNonce]);
   // reintroduce the PR #56/#57 global-logout bug: only THIS authoritative check clears a session at boot.
   useEffect(() => {
-    const storedToken = getStoredToken();
+    const storedToken = resumeStored ? getStoredToken() : "";
     if (!storedToken) { setSessionChecking(false); return; }
     let cancelled = false;
     // PR#67 review §6 — probe with the Bearer token ONLY (no role-specific header) so platform-session can
@@ -1035,7 +1044,9 @@ function App() {
   // Batch 5 (F1): a teacher page that is not under TeacherPlatform reports an expired session (401) through teacherFetch's
   // event; only a confirmed TEACHER session is signed out by it (never a student session).
   useEffect(() => {
-    const onExpired = () => {
+    const onExpired = (event: Event) => {
+      const ended = expiredSessionToken(event);
+      if (ended && ended !== token) return;                        // a late answer to a session that has already ended
       if (sessionRole === "teacher") handleLogout();
     };
     window.addEventListener(TEACHER_SESSION_EXPIRED_EVENT, onExpired);
@@ -1291,7 +1302,11 @@ function App() {
     }
   }
 
+  const sessionEndedRef = useRef(false);
   function handleLogout() {
+    // A late 401 of a session that has already ended must not end the one that followed it.
+    if (sessionEndedRef.current) return;
+
     // Batch-4 fix (D2): the teacher's local recovery draft (answer keys included) never outlives the session.
     removeRecoveryDraft(
       recoveryTeacherId
@@ -1306,30 +1321,8 @@ function App() {
       // Ignore storage failures.
     }
 
-    setToken("");
-    setSessionRole("");
-    setSessionDisplayName("");
-    setSessionSchool(null);
-    setSessionValidated(false);
-    setTeacherView("home");
-    setAssignmentDrill(null);                                                   // 12B: a session never inherits a drill
-    setLessonCompose(null);                                                     // TU6: nor a lesson's «مهمة جديدة»
-    setUserCode("");
-    setPassword("");
-    setExamPrompt("");
-    setPlan(null);
-    setExamRoute(null);
-    setComposerPrefill(null);
-    setActiveRoute("bank");
-    setExam(null);
-    setBuilderError("");
-    setAvailability(null);
-    setTopicsCatalog([]);
-    setSelectedTopics([]);
-    setSelectedDifficulties([]);
-    setSelectedTypes([]);
-    setManualQuestionCount(0);
-    setImportSession(createEmptyImportSession());
+    sessionEndedRef.current = true;
+    onSessionEnded();
   }
 
   async function fetchAvailability(
