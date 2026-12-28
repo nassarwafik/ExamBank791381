@@ -218,7 +218,7 @@ async function identityRemovalStep(container, studentId, deps = {}, budget = STE
           continue;
         }
         // Live sessions: read a few at once; write (in name order) only those the student played in.
-        const chunk = names.slice(i, i + Math.min(READ_CONCURRENCY, b.reads));
+        const chunk = names.slice(i, i + Math.max(1, Math.min(READ_CONCURRENCY, b.reads)));   // always progresses
         b.reads -= chunk.length;
         const peeked = await mapConcurrent(chunk, READ_CONCURRENCY, n => Promise.resolve().then(() => peek(container, n)).then(value => ({ value }), error => ({ error })));
         for (let j = 0; j < chunk.length; j++) {

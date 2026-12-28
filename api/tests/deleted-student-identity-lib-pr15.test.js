@@ -181,6 +181,39 @@ describe("review fix 1 — independence, fail-closed, exactly-once audit, bounde
     expect(audit.map(e => e.targetId)).toEqual(["s1"]);
     expect(ctx.names("platform/games/live-challenge-sessions/").every(n => ctx.getJson(n).participants[0].displayName === PLACEHOLDER_NAME)).toBe(true);
   });
+  it("F4: a poll whose step completes after another poll already cleared the record writes no audit", async () => {
+    const ctx = createMemoryContainer({ "platform/submissions/a1/s1.json": sub("s1") });
+    await requestIdentityRemoval(ctx.container, "s1", { actor: "teacher-1" });
+    const { audit, recordAuditEvent } = audited();
+    const listBlobNames = async (_c, prefix) => {
+      if (prefix === "platform/feed/") ctx.store.delete(RECORD_PREFIX + "s1.json");   // the other poll finished and cleared it meanwhile
+      return ctx.names(prefix);
+    };
+    expect(await drainIdentityRemovals(ctx.container, { recordAuditEvent, listBlobNames, now: () => NOW, random: () => 0 })).toBe(0);
+    expect(audit).toEqual([]);
+    expect(ctx.getJson("platform/submissions/a1/s1.json").studentCode).toBeUndefined();
+  });
+  it("F4: a step that stops at its budget never re-creates a record another poll cleared meanwhile", async () => {
+    const ctx = createMemoryContainer({});
+    for (let i = 0; i < 70; i++) ctx.setJson("platform/games/live-challenge-sessions/G" + String(i).padStart(5, "0") + ".json", { participants: [{ studentId: "s1", displayName: NAME }] });
+    await requestIdentityRemoval(ctx.container, "s1");
+    const listBlobNames = async (_c, prefix) => {
+      if (prefix === "platform/games/live-challenge-sessions/") ctx.store.delete(RECORD_PREFIX + "s1.json");
+      return ctx.names(prefix);
+    };
+    expect(await drainIdentityRemovals(ctx.container, { listBlobNames, now: () => NOW, random: () => 0 })).toBe(0);
+    expect(ctx.names(RECORD_PREFIX)).toEqual([]);
+  });
+  it("F4: a progress write adds this step's counts to the stored ones (a resumed removal keeps the earlier counts)", async () => {
+    const ctx = createMemoryContainer({});
+    for (let i = 0; i < 60; i++) ctx.setJson("platform/games/live-challenge-sessions/G" + String(i).padStart(5, "0") + ".json", { participants: [{ studentId: "s1", displayName: NAME }] });
+    ctx.setJson(RECORD_PREFIX + "s1.json", { schemaVersion: 1, studentId: "s1", requestedAt: new Date(NOW).toISOString(), phase: "liveSessions", cursor: "", counts: { submissions: 2, liveSessions: 0, feedPosts: 0, unreadable: 1 } });
+    expect(await drainIdentityRemovals(ctx.container, { now: () => NOW, random: () => 0 })).toBe(0);
+    expect(ctx.getJson(RECORD_PREFIX + "s1.json").counts).toEqual({ submissions: 2, liveSessions: 50, feedPosts: 0, unreadable: 1 });
+    const { audit, recordAuditEvent } = audited();
+    expect(await drainIdentityRemovals(ctx.container, { recordAuditEvent, now: () => NOW, random: () => 0 })).toBe(1);
+    expect(audit[0].details).toMatchObject({ submissions: 2, liveSessions: 60, feedPosts: 0, unreadable: 1 });
+  });
   it("F2: 60 live games the student never played in do not stop a delete's inline step; reads are bounded and run a few at once", async () => {
     const ctx = createMemoryContainer({ "platform/submissions/a1/s1.json": sub("s1") });
     for (let i = 0; i < 60; i++) ctx.setJson("platform/games/live-challenge-sessions/G" + String(i).padStart(5, "0") + ".json", { participants: [{ studentId: "x" + i, displayName: "لاعب" }] });
