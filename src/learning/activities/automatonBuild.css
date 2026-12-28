@@ -1,0 +1,27 @@
+/* EDU-05 — «نبني الآلة معًا» (AutomatonBuildActivity). The drawing, buttons and notes reuse the learning-automaton-* styles (activities.css). */
+.learning-autobuild{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
+.learning-autobuild-step{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; }
+.learning-autobuild-title{ margin:0; font-size:var(--eb-fs-16); }
+.learning-autobuild-ask{ display:flex; flex-direction:column; gap:var(--eb-space-2); padding:var(--eb-space-3); border:1px solid var(--eb-border); border-radius:var(--eb-r-lg); background:var(--eb-surface-2); }
+.learning-autobuild-question{ margin:0; font-weight:var(--eb-fw-semibold); }
+.learning-autobuild-choices{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }
+.learning-autobuild-choices .learning-automaton-key.is-chosen{ border-color:var(--eb-primary); background:var(--eb-primary-050); color:var(--eb-primary-strong); }
+.learning-autobuild .learning-automaton-verdict.is-shown{ background:var(--eb-surface); }
+.learning-autobuild-more summary{ display:flex; align-items:center; min-height:44px; cursor:pointer; font-weight:var(--eb-fw-semibold); }
+.learning-autobuild-more summary::before{ content:"+"; margin-inline-end:var(--eb-space-2); font-weight:700; }
+.learning-autobuild-more[open] summary::before{ content:"−"; }
+.learning-autobuild-more summary:focus-visible{ outline:2px solid var(--eb-primary); outline-offset:2px; }
+.learning-autobuild-more p{ margin:0; }
+.learning-autobuild-grid{ display:flex; flex-wrap:wrap; gap:var(--eb-space-3); align-items:flex-start; min-width:0; }
+.learning-autobuild-tablewrap{ max-width:100%; overflow-x:auto; }
+.learning-autobuild-table{ border-collapse:collapse; }
+.learning-autobuild-table caption{ padding-block-end:var(--eb-space-1); text-align:start; font-size:var(--eb-fs-14); color:var(--eb-muted); }
+.learning-autobuild-table th, .learning-autobuild-table td{ padding:var(--eb-space-1) var(--eb-space-3); border:1px solid var(--eb-border); text-align:center; }
+.learning-autobuild-table .is-missing{ background:var(--eb-surface-2); font-weight:700; }
+.learning-autobuild-table .is-different td, .learning-autobuild-table .is-different th{ background:var(--eb-danger-bg); color:var(--eb-danger-tx); font-weight:var(--eb-fw-semibold); }
+.learning-autobuild-compare{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--eb-space-3); min-width:0; }
+.learning-autobuild-pair{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap:var(--eb-space-3); width:100%; min-width:0; }
+.learning-autobuild-pair figure{ margin:0; min-width:0; }
+.learning-autobuild-pair figcaption{ margin-block-end:var(--eb-space-1); font-weight:var(--eb-fw-semibold); }
+.learning-autobuild-run{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; padding-block-start:var(--eb-space-3); border-block-start:1px solid var(--eb-border); }
+@media print{ .learning-autobuild .learning-automaton-controls, .learning-autobuild-choices{ display:none; } }

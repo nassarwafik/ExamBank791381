@@ -137,9 +137,9 @@ describe("A8 the grade is the language, by the book exercises' judge", () => {
     }
     return out;
   };
-  it("the book's 10 «صمّم الآلة» exercises, as exam questions: valid; a reference answering its own question is graded as the judge decides", () => {
+  it("the book's 14 «صمّم الآلة» exercises, as exam questions: valid; a reference answering its own question is graded as the judge decides", () => {
     const blocks = book();
-    expect(blocks.length).toBe(10);
+    expect(blocks.length).toBe(14);   // 12 since the reference lesson «تحوي aa» (EDU-05) added two, 14 since EDU-03 added a union and a subset task
     const breaksOwnRules = [];
     for (const b of blocks) {
       const t = b.config.task;

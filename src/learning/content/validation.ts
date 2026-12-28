@@ -27,6 +27,7 @@ export type ContentIssueCode =
   | "missing-source"
   | "invalid-source-page"
   | "source-id-mismatch"
+  | "invalid-source-exam"
   | "missing-origin"
   | "invalid-origin"
   | "origin-policy-violation"
@@ -167,6 +168,10 @@ function checkSource(source: ContentSource, courseId: string, add: (c: ContentIs
     if (source.printedPage !== undefined && !isPositiveInt(source.printedPage)) {
       add("invalid-source-page", "source.printedPage must be a positive integer", loc);
     }
+  }
+  // EDU-09 — a page of an exam says which kind, and names the exam: the badge and the source line show both
+  if (source.exam !== undefined && ((source.exam !== "official" && source.exam !== "mock") || !isNonEmptyString(source.sourceNote))) {
+    add("invalid-source-exam", "source.exam must be official or mock, with a sourceNote naming the exam", loc);
   }
   // OWNER §20 blocker fix: a source must belong to THIS course/book — sourceId must equal the course id.
   if (isNonEmptyString(courseId) && source.sourceId !== courseId) {
@@ -409,7 +414,7 @@ function checkMachineDesign(block: ActivityBlock, add: (c: ContentIssueCode, m: 
   if ("serverCheck" in (block as object)) bad("serverCheck is a served-body marker, never authored");
   const config = block.config as Record<string, unknown> | undefined;
   if (!config || typeof config !== "object" || Array.isArray(config)) { bad("config must be an object"); return; }
-  for (const k of Object.keys(config)) if (!DESIGN_CONFIG_KEYS.has(k)) bad("unknown config field " + k);
+  for (const k of Object.keys(config)) if (k !== "probes" && !DESIGN_CONFIG_KEYS.has(k)) bad("unknown config field " + k);
   checkDesignReveal(block, config, bad);
   const task = config.task as Record<string, unknown> | undefined;
   if (!task || typeof task !== "object" || Array.isArray(task)) { bad("task is required"); return; }
@@ -428,6 +433,10 @@ function checkMachineDesign(block: ActivityBlock, add: (c: ContentIssueCode, m: 
     const words = (v: unknown) => v === undefined || (Array.isArray(v) && v.length <= 8 && v.every(w => typeof w === "string" && w.length <= 20));
     const compute = (v: unknown) => v === undefined || (Array.isArray(v) && v.length <= 8 && v.every(x => !!x && typeof x === "object" && typeof (x as { word?: unknown }).word === "string" && typeof (x as { answer?: unknown }).answer === "string"));
     if (!e || typeof e !== "object" || Array.isArray(e) || Object.keys(e).some(k => k !== "accept" && k !== "reject" && k !== "compute") || !words(e.accept) || !words(e.reject) || !compute(e.compute)) bad("task.examples holds accept / reject word lists and compute { word, answer } pairs (≤ 8 each)");
+  }
+  if (config.probes !== undefined) {
+    const p = config.probes;
+    if (!Array.isArray(p) || p.length === 0 || p.length > 12 || new Set(p).size !== p.length || !p.every(w => typeof w === "string" && w.length <= 20 && [...w].every(c => (alphabet ?? []).includes(c)))) bad("probes lists 1–12 distinct words over the alphabet (≤ 20 symbols each)");
   }
   const ref = config.reference as Record<string, unknown> | undefined;
   if (!ref || typeof ref !== "object" || Array.isArray(ref) || !Array.isArray(ref.states) || typeof ref.start !== "string" || !Array.isArray(ref.accept) || !Array.isArray(ref.transitions)) bad("reference is the reference machine { states, start, accept, transitions } in the automaton-trace format of its kind");

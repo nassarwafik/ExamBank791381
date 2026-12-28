@@ -28,7 +28,8 @@ function pages(): Page[] {
     if (Array.isArray(node)) { node.forEach(walk); return; }
     if (!node || typeof node !== "object") return;
     const o = node as Record<string, unknown>;
-    if (Array.isArray(o.blocks) && typeof o.id === "string") { out.push(o as unknown as Page); return; }
+    // EDU-07: a page's short check (`…-q01`) has an id of its own and stands after its simulators; checks.edu07.test.ts covers it
+    if (Array.isArray(o.blocks) && typeof o.id === "string") { const p = o as unknown as Page; out.push({ ...p, blocks: p.blocks.filter(b => !b.id.endsWith("-q01")) }); return; }
     for (const v of Object.values(o)) if (v && typeof v === "object") walk(v);
   };
   for (const file of Object.keys(MODULES).sort()) walk(MODULES[file].default);
@@ -110,7 +111,8 @@ describe("B2 — the book: the pages that ask to build a machine and show none",
     ]);
     for (const { page: p, block: b } of STARTS) {
       const after = p.blocks.slice(p.blocks.indexOf(b) + 1);
-      expect(after.every(x => x.simulationType === LAB_START_KEY), b.id).toBe(true);
+      // EDU-09 — the only thing that may follow is the note of the question's source, added after the last block (the ids below stay)
+      expect(after.every((x, i) => x.simulationType === LAB_START_KEY || (i === after.length - 1 && x.title === "من أين هذا السؤال؟")), b.id).toBe(true);
       expect(p.blocks.map(x => x.id), b.id).toEqual(p.blocks.map((_, i) => b.id.slice(0, -2) + String(i + 1).padStart(2, "0")));
       expect([b.origin, b.version, b.capabilities], b.id).toEqual(["teacher-enrichment", 1, { interactive: true }]);
       expect(b.fallback?.text, b.id).toContain("مختبر الآلات");

@@ -61,9 +61,9 @@ export type StudyAttemptResponse = {
   /** AUTO-A3 — «صمّم الآلة», a wrong machine within the rules: the SHORTEST word on which it and the reference disagree. */
   counterexample?: { word: string; shouldAccept?: boolean; expected?: string | null; got?: string | null };
   /** AUTO-A10 — a Turing machine that did not halt where the reference did. */
-  nohalt?: { word: string };
+  nohalt?: { word: string; steps?: number };
   /** AUTO-A10 — a push-down / Turing machine that agreed with the reference on every word up to a length (not a proof). */
-  agreesUpTo?: { length: number; words: number; skipped?: number };
+  agreesUpTo?: { length: number; words: number; skipped?: number; longer?: number };
 };
 /** The public rule a «صمّم الآلة» machine broke (api/src/lib/learning-automaton-design.js readMachine). */
 export type AutomatonDesignIssue = { code: string; state?: string; symbol?: string; max?: number };

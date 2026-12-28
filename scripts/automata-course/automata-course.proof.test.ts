@@ -27,6 +27,7 @@ import { evaluateAutomatonDesign } from "../../api/src/lib/learning-automaton-de
 import { evaluateMachineDesign, tmHalt, answerOnTape } from "../../api/src/lib/learning-machine-design.js";
 import { readMachineTask } from "../../src/learning/activities/machineDesign";
 import { machineDesignKey } from "../../src/learning/study/eligibility";
+import { machineDesignJudgeKey } from "../../src/learning/study/judgeWords";
 
 type Raw = { unit: number; pageId: string; block: Record<string, unknown> & { id: string; type: string } };
 const { raw } = buildCourse() as { raw: Raw[] };
@@ -160,11 +161,11 @@ describe("every «صمّم الآلة» exercise is proven through the real serv
 const machineDesigns = raw.filter(r => r.block.type === "simulation" && r.block.simulationType === "machine-design");
 type MachineCfg = { task: { machine: "PDA" | "TM"; alphabet: string[]; maxStates?: number; mode?: string; examples?: { accept?: string[]; reject?: string[]; compute?: { word: string; answer: string }[] } }; reference: Record<string, unknown> };
 describe("the machine-design study key carries every public rule of the task (the judge reads only the key)", () => {
-  it("machine, alphabet, maxStates, mode, leftEnd and maxLength — and nothing of the task's examples or intro", () => {
+  it("machine, alphabet, maxStates, mode, leftEnd and maxLength; EDU-13: the example WORDS too, never their answers — and nothing of the intro", () => {
     const block = { type: "simulation", id: "x", simulationType: "machine-design", version: 1, config: {
       task: { intro: "i", machine: "TM", alphabet: ["a", "b"], maxStates: 5, mode: "compute", leftEnd: true, maxLength: 6, examples: { compute: [{ word: "a", answer: "a" }] } },
       reference: { states: ["q0"], start: "q0", accept: [], transitions: [] } } } as unknown as SimulationBlock;
-    expect(machineDesignKey(block)).toEqual({ kind: "machine-design", rules: { machine: "TM", alphabet: ["a", "b"], maxStates: 5, mode: "compute", leftEnd: true, maxLength: 6 }, reference: { states: ["q0"], start: "q0", accept: [], transitions: [] } });
+    expect(machineDesignJudgeKey(block)).toEqual({ kind: "machine-design", rules: { machine: "TM", alphabet: ["a", "b"], maxStates: 5, mode: "compute", leftEnd: true, maxLength: 6 }, reference: { states: ["q0"], start: "q0", accept: [], transitions: [] } , words: ["a"] });
     const bare = { ...block, config: { ...(block.config as object), task: { intro: "i", machine: "PDA", alphabet: ["a"], leftEnd: false } } } as unknown as SimulationBlock;
     expect((machineDesignKey(bare) as { rules: unknown }).rules).toEqual({ machine: "PDA", alphabet: ["a"] });
     expect(machineDesignKey({ ...block, version: 2 } as SimulationBlock)).toBeNull();
@@ -174,15 +175,15 @@ describe("the machine-design study key carries every public rule of the task (th
     const index = JSON.parse(fs.readFileSync(path.join(process.cwd(), "api/src/data/learning-check/899271.json"), "utf8")) as { pages: Record<string, { activities: Record<string, { key: unknown }> }> };
     const generated = new Map<string, unknown>();
     for (const page of Object.values(index.pages)) for (const [id, a] of Object.entries(page.activities)) generated.set(id, a.key);
-    for (const r of machineDesigns) expect(generated.get(r.block.id), r.block.id).toEqual(machineDesignKey(r.block as unknown as SimulationBlock));
+    for (const r of machineDesigns) expect(generated.get(r.block.id), r.block.id).toEqual(machineDesignJudgeKey(r.block as unknown as SimulationBlock));
   });
 });
 describe("every push-down / Turing machine «صمّم الآلة» exercise is proven through the real server judge", () => {
-  it("the course has machine-design exercises: four push-down (units 8, 9), four Turing machines that recognise and three that compute (unit 10)", () => {
+  it("the course has machine-design exercises: seven push-down (units 8, 9), five Turing machines that recognise and five that compute (units 10, 11; the last six from EDU-03)", () => {
     const kinds = machineDesigns.map(r => { const t = (r.block.config as unknown as MachineCfg).task; return t.machine + (t.mode === "compute" ? ":compute" : ""); });
-    expect(kinds.filter(k => k === "PDA").length).toBe(4);
-    expect(kinds.filter(k => k === "TM").length).toBe(4);
-    expect(kinds.filter(k => k === "TM:compute").length).toBe(3);
+    expect(kinds.filter(k => k === "PDA").length).toBe(7);
+    expect(kinds.filter(k => k === "TM").length).toBe(5);
+    expect(kinds.filter(k => k === "TM:compute").length).toBe(5);
   });
   for (const r of machineDesigns) {
     it(r.block.id + " — reads, reference = its language (or its function), examples agree, the reference passes the judge, a machine that does nothing does not", () => {
@@ -197,7 +198,7 @@ describe("every push-down / Turing machine «صمّم الآلة» exercise is p
       expect((cfg.reference.states as string[]).length, "the reference fits the task's state limit").toBeLessThanOrEqual(cfg.task.maxStates ?? 12);
       // AUTO-A10b — a Turing machine task keeps the book's tape: the left end ├ exactly when the reference has it (the learner may use it)
       if (m.kind === "TM") expect((cfg.task as { leftEnd?: boolean }).leftEnd === true, "the task's left end ├").toBe(m.leftEnd !== undefined);
-      const key = machineDesignKey(r.block as unknown as SimulationBlock);
+      const key = machineDesignJudgeKey(r.block as unknown as SimulationBlock);
       expect(key).not.toBeNull();
       // the reference, sent as the learner sends a machine (the automaton-trace format), agrees with itself up to the judged length
       const v = evaluateMachineDesign(key, { kind: "machine-design", machine: r.block._machine }) as { status: string; correct: boolean; agreesUpTo?: { length: number; words: number } };

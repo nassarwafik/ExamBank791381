@@ -20,9 +20,142 @@ const m05: ContentModule = {
       "order": 1,
       "pages": [
         {
+          "id": "899271-m05-l01-p03",
+          "title": "قبل أن تبدأ الوحدة 5",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 80,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+          },
+          "blocks": [
+            {
+              "id": "m05-l01-p03-b01",
+              "type": "list",
+              "variant": "plain",
+              "title": "في نهاية هذه الوحدة تستطيع أن:",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "تشرح الفرق بين الأوتومات الحتمي وغير الحتمي."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "تتبّع كلمة في أوتومات غير حتمي، وتكتب "
+                    },
+                    {
+                      "text": "مجموعة",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " الحالات بعد كل رمز."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "تبني أوتومات غير حتمي للغة مثل «تنتهي بـ» أو «الثالث من النهاية»."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "تحوّل أوتومات غير حتمي إلى حتمي بجدول المجموعات."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l01-p03-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "مثال من الحياة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l01-p03-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "مجموعة أصدقاء في متاهة: عند كل مفترق ينقسمون ويجرّبون كل الطرق في الوقت نفسه. يكفي أن يصل "
+                },
+                {
+                  "text": "واحد",
+                  "style": "strong"
+                },
+                {
+                  "text": " منهم إلى المخرج كي تنجح المجموعة. هكذا يقبل الأوتومات غير الحتمي الكلمة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l01-p03-b04",
+              "type": "table",
+              "headers": [
+                "ما الذي تحتاج أن تعرفه؟",
+                "أين تراجعه؟"
+              ],
+              "rows": [
+                [
+                  "بناء أوتومات حتمي",
+                  "الوحدة 3، «خطوات البناء»"
+                ],
+                [
+                  "الأوتومات غير الكامل: الكلمة قد تعلق",
+                  "الوحدة 4، «الأوتومات الحتمي غير الكامل»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l01-p03-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في أوتومات حتمي، هل يجوز أن يخرج من الحالة نفسها سهمان بالرمز a إلى حالتين مختلفتين؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نعم"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لا",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "فقط من حالة البداية"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "في الحتمي انتقال واحد على الأكثر لكل حالة ورمز. هذه الوحدة تترك هذا الشرط. إن أخطأت، فارجع إلى الوحدة 2."
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            }
+          ]
+        },
+        {
           "id": "899271-m05-l01-p01",
           "title": "الأوتومات المنتهي غير الحتمي",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -243,13 +376,44 @@ const m05: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "بعد قراءة ab في الأوتومات أعلاه، في أي حالات يمكن أن نكون؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{q0}\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{q1}\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{q0, q1}\u2069",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "من q0 بالرمز b يخرج سهمان: واحد يبقى في q0 وواحد ينتقل إلى q1. المساران ممكنان معًا.",
+                  "hints": [
+                    "تابع كل الأسهم التي عليها b، لا سهمًا واحدًا."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
         {
           "id": "899271-m05-l01-p02",
           "title": "مثالان آخران",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -420,6 +584,37 @@ const m05: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l01-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في المثال 3، للكلمة aab مسار يبقى في q0 وينتهي بلا قبول. هل الكلمة مرفوضة؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نعم، لأن أحد المسارات فشل"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لا، يكفي مسار واحد ينتهي في حالة قبول",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا، لأن كل المسارات تنتهي في حالة قبول"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "المسار \u2066q0\u2069، \u2066q1\u2069، \u2066q2\u2069، \u2066q2\u2069 ينتهي في حالة قبول، وهذا يكفي. الكلمة تُرفض فقط حين تفشل كل المسارات.",
+                  "hints": [
+                    "ابحث عن مسار واحد ناجح."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -792,6 +987,41 @@ const m05: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أضاف طالب إلى الحل 3 السهم \u2066q0 -b→ q1\u2069. أي كلمة ستُقبل خطأً؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ba"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "bb",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "b"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الآن يمكن أن تبدأ الكلمة بـ \u2066b\u2069: \u2066‏q0\u2069 ثم q1 ثم q2. الكلمة bb لا تبدأ بـ a، فهي مثال يكشف الخطأ. أما ab فهي في اللغة أصلًا.",
+                  "hints": [
+                    "نبحث عن كلمة لا تبدأ بـ a، وتقبلها الآلة الجديدة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1055,6 +1285,56 @@ const m05: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2، q3، q4."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "اللغة: cc مرتين على الأقل. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "ccacc"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "cacbc"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "ccc"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "acc"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2"
+                },
+                "feedback": {
+                  "explanation": "في ccacc ظهوران منفصلان، وفي ccc ظهوران متداخلان. في cacbc ثلاثة رموز c، لكن لا اثنان متجاوران.",
+                  "hints": [
+                    "علّم كل موقع يبدأ منه cc."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -1470,6 +1750,37 @@ const m05: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "نحن في المجموعة \u2066{q0, q1}\u2069 ونقرأ a. إلى أي مجموعة ننتقل؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{q0, q1}\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{q0}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "∅"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "من q0 بـ a نبقى في q0. من q1 لا سهم بـ a، فلا يضيف شيئًا. الاتحاد هو \u2066{q0}\u2069.",
+                  "hints": [
+                    "خذ كل حالة في المجموعة وحدها، ثم اجمع النتائج."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1594,6 +1905,1002 @@ const m05: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m05-l03-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لماذا q0q1 حالة قبول في الأوتومات الحتمي؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأن فيها q1، وهي حالة قبول في الأصل",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن فيها حالة البداية q0"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأن فيها حالتين"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "المجموعة حالة قبول إذا كان فيها حالة قبول أصلية واحدة على الأقل: عندها يوجد مسار ناجح.",
+                  "hints": [
+                    "أي حالة كانت حالة قبول في الأوتومات غير الحتمي؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            }
+          ]
+        },
+        {
+          "id": "899271-m05-l03-p03",
+          "title": "مثال محلول: جدول المجموعات",
+          "order": 3,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 80,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+          },
+          "blocks": [
+            {
+              "id": "m05-l03-p03-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "تبدأ بـ a وتنتهي بـ a، وطولها 2 على الأقل",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b02",
+              "type": "table",
+              "headers": [
+                "قبل أن نبدأ",
+                ""
+              ],
+              "rows": [
+                [
+                  "كيف نقرأ السؤال؟",
+                  "السؤال يعطي أوتومات غير حتمي ويطلب أوتومات حتميًا للغة نفسها. لا نغيّر اللغة."
+                ],
+                [
+                  "ما المعطى؟",
+                  "الأوتومات غير الحتمي المرسوم تحت الجدول. من q1 عند a يوجد هدفان: q1 و q2."
+                ],
+                [
+                  "ما المطلوب؟",
+                  "أوتومات حتمي كامل مكافئ."
+                ],
+                [
+                  "كيف نختار الطريق؟",
+                  "نتابع كل الطرق معًا. لذلك كل حالة جديدة هي مجموعة: كل الحالات التي يمكن أن نكون فيها الآن."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b03",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نحلّ خطوة خطوة",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نبدأ من "
+                    },
+                    {
+                      "text": "{q0}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". "
+                    },
+                    {
+                      "text": "لماذا؟",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " قبل القراءة نحن في حالة البداية فقط."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "من "
+                    },
+                    {
+                      "text": "{q0}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عند "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": "
+                    },
+                    {
+                      "text": "{q1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". عند "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": لا هدف، فالمجموعة فارغة "
+                    },
+                    {
+                      "text": "∅",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". نكتبها ولا نتركها."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "من "
+                    },
+                    {
+                      "text": "{q1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عند "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": نجمع كل الأهداف، "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". المجموعة "
+                    },
+                    {
+                      "text": "{q1, q2}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". عند "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": "
+                    },
+                    {
+                      "text": "{q1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "من "
+                    },
+                    {
+                      "text": "{q1, q2}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عند "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": أهداف "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " هي "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ولا هدف من "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". النتيجة "
+                    },
+                    {
+                      "text": "{q1, q2}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". عند "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": "
+                    },
+                    {
+                      "text": "{q1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "من "
+                    },
+                    {
+                      "text": "∅",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نبقى في "
+                    },
+                    {
+                      "text": "∅",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عند كل رمز. هذه حالة المصيدة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "لا مجموعة جديدة، فالجدول انتهى. حالة قبول: كل مجموعة "
+                    },
+                    {
+                      "text": "فيها",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " حالة قبول. هنا "
+                    },
+                    {
+                      "text": "{q1, q2}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " فقط، لأن فيها "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "أربع حالات: "
+                },
+                {
+                  "text": "{q0}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "{q1}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "{q1, q2}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، والمصيدة "
+                },
+                {
+                  "text": "∅",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b04",
+              "type": "table",
+              "caption": "الجدول الكامل",
+              "headers": [
+                "المجموعة",
+                "عند a",
+                "عند b",
+                "حالة قبول؟"
+              ],
+              "rows": [
+                [
+                  "\u2066{q0}\u2069",
+                  "\u2066{q1}\u2069",
+                  "∅",
+                  "لا"
+                ],
+                [
+                  "\u2066{q1}\u2069",
+                  "\u2066{q1, q2}\u2069",
+                  "\u2066{q1}\u2069",
+                  "لا"
+                ],
+                [
+                  "\u2066{q1, q2}\u2069",
+                  "\u2066{q1, q2}\u2069",
+                  "\u2066{q1}\u2069",
+                  "نعم"
+                ],
+                [
+                  "∅",
+                  "∅",
+                  "∅",
+                  "لا"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "rtl"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b05",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "المعطى: الأوتومات غير الحتمي",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "NFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q2"
+                    ]
+                  ]
+                },
+                "words": [
+                  "aba",
+                  "ab",
+                  "a",
+                  "ba"
+                ],
+                "word": "aba"
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b06",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "الناتج: الأوتومات الحتمي (qT هي ∅)",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "DFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q1q2",
+                    "qT"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q1q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "qT"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q1q2"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "q1q2",
+                      "a",
+                      "q1q2"
+                    ],
+                    [
+                      "q1q2",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "qT",
+                      "a",
+                      "qT"
+                    ],
+                    [
+                      "qT",
+                      "b",
+                      "qT"
+                    ]
+                  ],
+                  "stateLabels": {
+                    "qT": "مصيدة"
+                  }
+                },
+                "words": [
+                  "aba",
+                  "ab",
+                  "a",
+                  "ba"
+                ],
+                "word": "aba"
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q1q2، qT."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b07",
+              "type": "list",
+              "variant": "plain",
+              "title": "كيف نتحقّق؟",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نجرّب الكلمة نفسها في الأوتوماتين: "
+                    },
+                    {
+                      "text": "aba",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مقبولة في الاثنين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وحدها تنتهي في "
+                    },
+                    {
+                      "text": "{q1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وتُرفض: طولها 1."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "ba",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تذهب إلى المصيدة من الرمز الأول."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b08",
+              "type": "callout",
+              "kind": "warning",
+              "title": "أخطاء شائعة",
+              "spans": [
+                {
+                  "text": "ترك الخانة فارغة بدل كتابة ∅ وسطر لها. أخذ هدف واحد فقط حين يوجد هدفان. طلب أن تكون كل حالات المجموعة حالات قبول: تكفي واحدة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m05-l03-p04",
+          "title": "أكمل جدول المجموعات، ثم حوّل وحدك",
+          "order": 4,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 80,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+          },
+          "blocks": [
+            {
+              "id": "m05-l03-p04-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "أكمل الجدول",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p04-b02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذا أوتومات غير حتمي للكلمات التي تنتهي بـ "
+                },
+                {
+                  "text": "bb",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ":"
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p04-b03",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "تنتهي بـ bb (غير حتمي)",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "NFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q2"
+                    ]
+                  ]
+                },
+                "words": [
+                  "abb",
+                  "bab"
+                ],
+                "word": "abb"
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p04-b04",
+              "type": "practice-table",
+              "caption": "أكمل: إلى أيّ مجموعة نصل؟",
+              "headers": [
+                "المجموعة",
+                "عند a",
+                "عند b",
+                "حالة قبول؟"
+              ],
+              "rows": [
+                [
+                  "\u2066{q0}\u2069",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "{q0}",
+                      "{q0, q1}",
+                      "{q0, q1, q2}",
+                      "∅"
+                    ],
+                    "key": "{q0}"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "{q0}",
+                      "{q0, q1}",
+                      "{q0, q1, q2}",
+                      "∅"
+                    ],
+                    "key": "{q0, q1}"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "نعم",
+                      "لا"
+                    ],
+                    "key": "لا"
+                  }
+                ],
+                [
+                  "\u2066{q0, q1}\u2069",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "{q0}",
+                      "{q0, q1}",
+                      "{q0, q1, q2}",
+                      "∅"
+                    ],
+                    "key": "{q0}"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "{q0}",
+                      "{q0, q1}",
+                      "{q0, q1, q2}",
+                      "∅"
+                    ],
+                    "key": "{q0, q1, q2}"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "نعم",
+                      "لا"
+                    ],
+                    "key": "لا"
+                  }
+                ],
+                [
+                  "\u2066{q0, q1, q2}\u2069",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "{q0}",
+                      "{q0, q1}",
+                      "{q0, q1, q2}",
+                      "∅"
+                    ],
+                    "key": "{q0}"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "{q0}",
+                      "{q0, q1}",
+                      "{q0, q1, q2}",
+                      "∅"
+                    ],
+                    "key": "{q0, q1, q2}"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "نعم",
+                      "لا"
+                    ],
+                    "key": "نعم"
+                  }
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "rtl"
+              ],
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m05-l03-p04-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لماذا \u2066{q0, q1, q2}\u2069 حالة قبول؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأنها المجموعة الأكبر"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن q0 فيها"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأن فيها q2، وهي حالة قبول",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "لأنها آخر سطر في الجدول"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "مجموعة هي حالة قبول إذا وُجد فيها طريق واحد على الأقل وصل إلى حالة قبول.",
+                  "hints": [
+                    "ماذا يعني أن يقبل الأوتومات غير الحتمي كلمة؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m05-l03-p04-b06",
+              "type": "heading",
+              "level": 3,
+              "text": "حوّل وحدك",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p04-b07",
+              "type": "simulation",
+              "simulationType": "automaton-design",
+              "version": 1,
+              "title": "مهمة مستقلة: من غير حتمي إلى حتمي",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "task": {
+                  "intro": "ارسم في دفترك أوتومات غير حتمي للكلمات فوق \u2066{a, b}\u2069 التي تنتهي بـ ab أو بـ ba. حوّله بجدول المجموعات، وابنِ هنا الأوتومات الحتمي الكامل.",
+                  "machine": "DFA",
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "maxStates": 8,
+                  "complete": true,
+                  "examples": {
+                    "accept": [
+                      "ab",
+                      "ba",
+                      "aaba"
+                    ],
+                    "reject": [
+                      "",
+                      "a",
+                      "aa",
+                      "abb"
+                    ]
+                  }
+                },
+                "reference": {
+                  "states": [
+                    "q0",
+                    "qa",
+                    "qb",
+                    "qab",
+                    "qba"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "qab",
+                    "qba"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "qa"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "qb"
+                    ],
+                    [
+                      "qa",
+                      "a",
+                      "qa"
+                    ],
+                    [
+                      "qa",
+                      "b",
+                      "qab"
+                    ],
+                    [
+                      "qb",
+                      "b",
+                      "qb"
+                    ],
+                    [
+                      "qb",
+                      "a",
+                      "qba"
+                    ],
+                    [
+                      "qab",
+                      "a",
+                      "qba"
+                    ],
+                    [
+                      "qab",
+                      "b",
+                      "qb"
+                    ],
+                    [
+                      "qba",
+                      "a",
+                      "qa"
+                    ],
+                    [
+                      "qba",
+                      "b",
+                      "qab"
+                    ]
+                  ]
+                },
+                "feedback": {
+                  "explanation": "تكفي خمس حالات: البداية، «الأخير a»، «الأخير b»، «انتهت بـ ab»، «انتهت بـ ba». بعد ab يأتي a فنحصل على ba، وبعد ba يأتي b فنحصل على ab.",
+                  "hints": [
+                    "في غير الحتمي: حلقة على البداية، ومنها طريقان قصيران.",
+                    "إذا كنت في مجموعة انتهت كلمتها بـ ab، ماذا يحدث عند a؟"
+                  ]
+                }
+              },
+              "fallback": {
+                "text": "تمرين تفاعلي: صمّم أوتومات للغة: ارسم في دفترك أوتومات غير حتمي للكلمات فوق {a, b} التي تنتهي بـ ab أو بـ ba. حوّله بجدول المجموعات، وابنِ هنا الأوتومات الحتمي الكامل."
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -1942,316 +3249,13 @@ const m05: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "899271-m05-l05",
-      "title": "تدريبات الوحدة",
-      "order": 5,
-      "pages": [
-        {
-          "id": "899271-m05-l05-p01",
-          "title": "تدريبات الوحدة \u2066(1)\u2069",
-          "order": 1,
-          "source": {
-            "kind": "book",
-            "sourceId": "899271",
-            "pdfPageStart": 80,
-            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
-          },
-          "layout": "practice",
-          "blocks": [
-            {
-              "id": "m05-l05-p01-b01",
-              "type": "simulation",
-              "simulationType": "automaton-trace",
-              "version": 1,
-              "title": "أوتومات التمارين \u20661\u2069–\u20663\u2069 (غير حتمي: تحوي aa)",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "automaton": {
-                  "kind": "NFA",
-                  "states": [
-                    "q0",
-                    "q1",
-                    "q2"
-                  ],
-                  "alphabet": [
-                    "a",
-                    "b"
-                  ],
-                  "start": "q0",
-                  "accept": [
-                    "q2"
-                  ],
-                  "transitions": [
-                    [
-                      "q0",
-                      "a",
-                      "q0"
-                    ],
-                    [
-                      "q0",
-                      "b",
-                      "q0"
-                    ],
-                    [
-                      "q0",
-                      "a",
-                      "q1"
-                    ],
-                    [
-                      "q1",
-                      "a",
-                      "q2"
-                    ],
-                    [
-                      "q2",
-                      "a",
-                      "q2"
-                    ],
-                    [
-                      "q2",
-                      "b",
-                      "q2"
-                    ]
-                  ]
-                },
-                "words": [
-                  "baa"
-                ]
-              },
-              "fallback": {
-                "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
-              },
-              "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l05-p01-b02",
+              "id": "m05-l04-p01-q01",
               "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "ما مجموعة الحالات الممكنة بعد قراءة الكلمة ba في الأوتومات أعلاه؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "\u2066{q0, q1}\u2069",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "\u2066{q1}\u2069"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "\u2066{q0}\u2069"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "\u2066{q0, q1, q2}\u2069"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "\u2066q0 -b→ q0\u2069 فقط. ثم \u2066a\u2069: \u2066q0 → q0\u2069 أو q1. المجموعة \u2066{q0, q1}\u2069."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m05-l05-p01-b03",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "trueFalse",
-                "prompt": "الأوتومات أعلاه يقبل الكلمة abaab.",
-                "answer": true,
-                "feedback": {
-                  "explanation": "يوجد مسار مقبول: \u2066q0 -a→ q0 -b→ q0 -a→ q1 -a→ q2 -b→ q2\u2069."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m05-l05-p01-b04",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "trueFalse",
-                "prompt": "في أوتومات غير حتمي تُرفض الكلمة إذا وُجد لها مسار واحد ينتهي في حالة ليست حالة قبول.",
-                "answer": false,
-                "feedback": {
-                  "explanation": "تُقبل الكلمة إذا وُجد مسار واحد على الأقل ينتهي في حالة قبول، حتى لو انتهت مسارات أخرى في غير حالة قبول."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m05-l05-p01-b05",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "في التحويل إلى أوتومات حتمي، متى تكون الحالة q0q2 حالة قبول؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "إذا كانت q0 أو q2 حالة قبول",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "إذا كانت q0 و q2 كلتاهما حالتي قبول"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "دائمًا"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "أبدًا"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "كل حالة هي مجموعة حالات فيها حالة قبول واحدة على الأقل تُعلَّم كحالة قبول."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m05-l05-p01-b06",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "ordering",
-                "prompt": "رتّب خطوات التحويل من غير حتمي إلى حتمي:",
-                "items": [
-                  {
-                    "id": "s5",
-                    "text": "نضيف حالة مصيدة إن لزم"
-                  },
-                  {
-                    "id": "s4",
-                    "text": "نعلّم كل مجموعة فيها حالة قبول"
-                  },
-                  {
-                    "id": "s3",
-                    "text": "نضيف كل مجموعة جديدة كحالة ونعالجها"
-                  },
-                  {
-                    "id": "s2",
-                    "text": "نحسب لكل رمز مجموعة الحالات التي نصل إليها"
-                  },
-                  {
-                    "id": "s1",
-                    "text": "نبدأ من حالة البداية"
-                  }
-                ],
-                "order": [
-                  "s1",
-                  "s2",
-                  "s3",
-                  "s4",
-                  "s5"
-                ],
-                "feedback": {
-                  "explanation": "هذا ترتيب خطوات التحويل في الشرائح."
-                }
-              },
-              "origin": "teacher-enrichment"
-            }
-          ]
-        },
-        {
-          "id": "899271-m05-l05-p02",
-          "title": "تدريبات الوحدة \u2066(2)\u2069",
-          "order": 2,
-          "source": {
-            "kind": "book",
-            "sourceId": "899271",
-            "pdfPageStart": 80,
-            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
-          },
-          "layout": "practice",
-          "blocks": [
-            {
-              "id": "m05-l05-p02-b01",
-              "type": "simulation",
-              "simulationType": "automaton-trace",
-              "version": 1,
-              "title": "أوتومات التمارين \u20666\u2069–\u20668\u2069 (الثاني قبل الأخير b)",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "automaton": {
-                  "kind": "NFA",
-                  "states": [
-                    "q0",
-                    "q1",
-                    "q2"
-                  ],
-                  "alphabet": [
-                    "a",
-                    "b"
-                  ],
-                  "start": "q0",
-                  "accept": [
-                    "q2"
-                  ],
-                  "transitions": [
-                    [
-                      "q0",
-                      "a",
-                      "q0"
-                    ],
-                    [
-                      "q0",
-                      "b",
-                      "q0"
-                    ],
-                    [
-                      "q0",
-                      "b",
-                      "q1"
-                    ],
-                    [
-                      "q1",
-                      "a",
-                      "q2"
-                    ],
-                    [
-                      "q1",
-                      "b",
-                      "q2"
-                    ]
-                  ]
-                },
-                "words": [
-                  "ab"
-                ]
-              },
-              "fallback": {
-                "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m05-l05-p02-b02",
-              "type": "practice",
-              "reveal": true,
               "question": {
                 "kind": "classify",
-                "prompt": "صنّف الكلمات حسب الأوتومات أعلاه:",
+                "prompt": "صنّف الكلمات حسب أوتومات السؤال.",
                 "groups": [
                   {
                     "id": "g1",
@@ -2259,282 +3263,58 @@ const m05: ContentModule = {
                   },
                   {
                     "id": "g2",
-                    "text": "مرفوضة"
+                    "text": "غير مقبولة"
                   }
                 ],
                 "items": [
                   {
                     "id": "c1",
-                    "text": "ba"
+                    "text": "1000"
                   },
                   {
                     "id": "c2",
-                    "text": "abb"
+                    "text": "0000"
                   },
                   {
                     "id": "c3",
-                    "text": "abba"
+                    "text": "001000"
                   },
                   {
                     "id": "c4",
-                    "text": "b"
+                    "text": "111"
                   },
                   {
                     "id": "c5",
-                    "text": "ab"
-                  },
-                  {
-                    "id": "c6",
-                    "text": "bbab"
+                    "text": "00100"
                   }
                 ],
                 "assign": {
                   "c1": "g1",
-                  "c2": "g1",
+                  "c2": "g2",
                   "c3": "g1",
                   "c4": "g2",
-                  "c5": "g2",
-                  "c6": "g2"
+                  "c5": "g2"
                 },
                 "feedback": {
-                  "explanation": "مقبولة إذا كان الرمز الثاني قبل الأخير \u2066b\u2069: \u2066ba\u2069، \u2066abb\u2069، \u2066abba\u2069. أما b (قصيرة جدًا) و ab و bbab (الثاني قبل الأخير فيهما a) فمرفوضة."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m05-l05-p02-b03",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "ما مجموعة الحالات الممكنة بعد قراءة bb في الأوتومات أعلاه؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "\u2066{q0, q1, q2}\u2069",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "\u2066{q1, q2}\u2069"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "\u2066{q0, q1}\u2069"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "\u2066{q2}\u2069"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "\u2066b\u2069: \u2066{q0, q1}\u2069. ثم b: من q0 إلى q0 و q1، ومن q1 إلى \u2066q2\u2069: \u2066{q0, q1, q2}\u2069."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m05-l05-p02-b04",
-              "type": "practice",
-              "question": {
-                "kind": "shortInput",
-                "prompt": "كم حالة في الأوتومات الحتمي الناتج من تحويل أوتومات «تنتهي بـ b» (حالتان)؟",
-                "answer": "2",
-                "feedback": {
-                  "explanation": "q0 و q0q1 فقط، ولا حاجة إلى مصيدة لأن لكل حالة انتقالًا لكل رمز."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m05-l05-p02-b05",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "trueFalse",
-                "prompt": "كل لغة يقبلها أوتومات منتهٍ غير حتمي هي لغة منتظمة.",
-                "answer": true,
-                "feedback": {
-                  "explanation": "برهنّا تكافؤ النموذجين: لكل أوتومات غير حتمي يوجد أوتومات حتمي يقبل اللغة نفسها."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m05-l05-p02-b06",
-              "type": "simulation",
-              "simulationType": "automaton-design",
-              "version": 1,
-              "title": "صمّم الآلة: تنتهي بـ ab",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "task": {
-                  "intro": "صمّم أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق \u2066{a, b}\u2069 التي تنتهي بـ ab.",
-                  "machine": "NFA",
-                  "alphabet": [
-                    "a",
-                    "b"
-                  ],
-                  "maxStates": 4,
-                  "examples": {
-                    "accept": [
-                      "ab",
-                      "bab",
-                      "aab"
-                    ],
-                    "reject": [
-                      "",
-                      "a",
-                      "ba",
-                      "abb"
-                    ]
-                  }
-                },
-                "reference": {
-                  "states": [
-                    "q0",
-                    "q1",
-                    "q2"
-                  ],
-                  "start": "q0",
-                  "accept": [
-                    "q2"
-                  ],
-                  "transitions": [
-                    [
-                      "q0",
-                      "a",
-                      "q0"
-                    ],
-                    [
-                      "q0",
-                      "b",
-                      "q0"
-                    ],
-                    [
-                      "q0",
-                      "a",
-                      "q1"
-                    ],
-                    [
-                      "q1",
-                      "b",
-                      "q2"
-                    ]
-                  ]
-                },
-                "feedback": {
-                  "explanation": "ثلاث حالات: q0 بحلقة على a وعلى b؛ ومن q0 بالرمز a إلى q1؛ ومن q1 بالرمز b إلى q2، وهي حالة القبول. الكلمة مقبولة إذا وُجد مسار ينتهي في q2.",
+                  "explanation": "نحتاج 1 لنصل إلى q4، وبعده ثلاثة رموز بالضبط حتى q7. في 0000 لا يوجد 1، وفي 00100 بعد 1 رمزان فقط.",
                   "hints": [
-                    "الآلة غير الحتمية «تخمّن» أين يبدأ ab الأخير: حلقة على كل رمز في البداية، ثم a ثم b.",
-                    "حالة القبول لا تخرج منها أسهم: بعد ab يجب أن تنتهي الكلمة."
+                    "ابحث عن السهم الذي يقود إلى q4، ثم عُدّ الرموز التي بعده."
                   ]
                 }
               },
-              "fallback": {
-                "text": "تمرين تفاعلي: صمّم أوتومات للغة: صمّم أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق {a, b} التي تنتهي بـ ab."
-              },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
-              "id": "m05-l05-p02-b07",
-              "type": "simulation",
-              "simulationType": "automaton-design",
-              "version": 1,
-              "title": "صمّم الآلة: الثالث من النهاية a",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "task": {
-                  "intro": "صمّم أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق \u2066{a, b}\u2069 التي الرمز الثالث من النهاية فيها هو a.",
-                  "machine": "NFA",
-                  "alphabet": [
-                    "a",
-                    "b"
-                  ],
-                  "maxStates": 4,
-                  "examples": {
-                    "accept": [
-                      "abb",
-                      "aaa",
-                      "babb"
-                    ],
-                    "reject": [
-                      "",
-                      "ab",
-                      "bab",
-                      "abbb"
-                    ]
-                  }
-                },
-                "reference": {
-                  "states": [
-                    "q0",
-                    "q1",
-                    "q2",
-                    "q3"
-                  ],
-                  "start": "q0",
-                  "accept": [
-                    "q3"
-                  ],
-                  "transitions": [
-                    [
-                      "q0",
-                      "a",
-                      "q0"
-                    ],
-                    [
-                      "q0",
-                      "b",
-                      "q0"
-                    ],
-                    [
-                      "q0",
-                      "a",
-                      "q1"
-                    ],
-                    [
-                      "q1",
-                      "a",
-                      "q2"
-                    ],
-                    [
-                      "q1",
-                      "b",
-                      "q2"
-                    ],
-                    [
-                      "q2",
-                      "a",
-                      "q3"
-                    ],
-                    [
-                      "q2",
-                      "b",
-                      "q3"
-                    ]
-                  ]
-                },
-                "feedback": {
-                  "explanation": "q0 بحلقة على a وعلى b؛ ومن q0 بالرمز a إلى q1؛ ومن q1 بأي رمز إلى q2؛ ومن q2 بأي رمز إلى q3، وهي حالة القبول. أربع حالات فقط، بينما يحتاج الأوتومات الحتمي المكافئ 8 حالات.",
-                  "hints": [
-                    "كما في «الثاني قبل الأخير b»: خمّن متى تقرأ الـ a المطلوبة، ثم بالضبط رمزان آخران.",
-                    "أربع حالات تكفي؛ والأوتومات الحتمي لهذه اللغة يحتاج 8 حالات."
-                  ]
+              "id": "m05-l04-p01-b06",
+              "type": "callout",
+              "kind": "important",
+              "title": "من أين هذا السؤال؟",
+              "spans": [
+                {
+                  "text": "السؤال مأخوذ من شرائح المقرّر (اللقاء 3، الشرائح \u206630\u2069–\u206636\u2069)، والشرائح تنسبه إلى بجروت صيف 2010. لم نقارنه بملف الامتحان الأصلي، والحل من الشرائح ومن إعداد الكتاب، وليس حلًّا رسميًّا."
                 }
-              },
-              "fallback": {
-                "text": "تمرين تفاعلي: صمّم أوتومات للغة: صمّم أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق {a, b} التي الرمز الثالث من النهاية فيها هو a."
-              },
+              ],
               "origin": "teacher-enrichment"
             }
           ]
@@ -2544,7 +3324,7 @@ const m05: ContentModule = {
     {
       "id": "899271-m05-l06",
       "title": "نحلّ معًا",
-      "order": 6,
+      "order": 5,
       "pages": [
         {
           "id": "899271-m05-l06-p01",
@@ -3310,6 +4090,750 @@ const m05: ContentModule = {
               "fallback": {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q0q1، q0q1q2، q0q2، q0q1q2q3، q0q2q3، q0q1q3، q0q3."
               },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899271-m05-l05",
+      "title": "تدريبات الوحدة",
+      "order": 6,
+      "pages": [
+        {
+          "id": "899271-m05-l05-p01",
+          "title": "تدريبات الوحدة \u2066(1)\u2069",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 80,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+          },
+          "layout": "practice",
+          "blocks": [
+            {
+              "id": "m05-l05-p01-b01",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "أوتومات التمارين \u20661\u2069–\u20663\u2069 (غير حتمي: تحوي aa)",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "NFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "b",
+                      "q2"
+                    ]
+                  ]
+                },
+                "words": [
+                  "baa"
+                ]
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p01-b02",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما مجموعة الحالات الممكنة بعد قراءة الكلمة ba في الأوتومات أعلاه؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{q0, q1}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{q1}\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{q0}\u2069"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "\u2066{q0, q1, q2}\u2069"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "\u2066q0 -b→ q0\u2069 فقط. ثم \u2066a\u2069: \u2066q0 → q0\u2069 أو q1. المجموعة \u2066{q0, q1}\u2069."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p01-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "الأوتومات أعلاه يقبل الكلمة abaab.",
+                "answer": true,
+                "feedback": {
+                  "explanation": "يوجد مسار مقبول: \u2066q0 -a→ q0 -b→ q0 -a→ q1 -a→ q2 -b→ q2\u2069."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p01-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "في أوتومات غير حتمي تُرفض الكلمة إذا وُجد لها مسار واحد ينتهي في حالة ليست حالة قبول.",
+                "answer": false,
+                "feedback": {
+                  "explanation": "تُقبل الكلمة إذا وُجد مسار واحد على الأقل ينتهي في حالة قبول، حتى لو انتهت مسارات أخرى في غير حالة قبول."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p01-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في التحويل إلى أوتومات حتمي، متى تكون الحالة q0q2 حالة قبول؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "إذا كانت q0 أو q2 حالة قبول",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "إذا كانت q0 و q2 كلتاهما حالتي قبول"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "دائمًا"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "أبدًا"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل حالة هي مجموعة حالات فيها حالة قبول واحدة على الأقل تُعلَّم كحالة قبول."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p01-b06",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "ordering",
+                "prompt": "رتّب خطوات التحويل من غير حتمي إلى حتمي:",
+                "items": [
+                  {
+                    "id": "s5",
+                    "text": "نضيف حالة مصيدة إن لزم"
+                  },
+                  {
+                    "id": "s4",
+                    "text": "نعلّم كل مجموعة فيها حالة قبول"
+                  },
+                  {
+                    "id": "s3",
+                    "text": "نضيف كل مجموعة جديدة كحالة ونعالجها"
+                  },
+                  {
+                    "id": "s2",
+                    "text": "نحسب لكل رمز مجموعة الحالات التي نصل إليها"
+                  },
+                  {
+                    "id": "s1",
+                    "text": "نبدأ من حالة البداية"
+                  }
+                ],
+                "order": [
+                  "s1",
+                  "s2",
+                  "s3",
+                  "s4",
+                  "s5"
+                ],
+                "feedback": {
+                  "explanation": "هذا ترتيب خطوات التحويل في الشرائح."
+                }
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m05-l05-p02",
+          "title": "تدريبات الوحدة \u2066(2)\u2069",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 80,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+          },
+          "layout": "practice",
+          "blocks": [
+            {
+              "id": "m05-l05-p02-b01",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "أوتومات التمارين \u20666\u2069–\u20668\u2069 (الثاني قبل الأخير b)",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "NFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q2"
+                    ]
+                  ]
+                },
+                "words": [
+                  "ab"
+                ]
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p02-b02",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "classify",
+                "prompt": "صنّف الكلمات حسب الأوتومات أعلاه:",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "مرفوضة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "ba"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "abb"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "abba"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "b"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "c6",
+                    "text": "bbab"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g1",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g2",
+                  "c6": "g2"
+                },
+                "feedback": {
+                  "explanation": "مقبولة إذا كان الرمز الثاني قبل الأخير \u2066b\u2069: \u2066ba\u2069، \u2066abb\u2069، \u2066abba\u2069. أما b (قصيرة جدًا) و ab و bbab (الثاني قبل الأخير فيهما a) فمرفوضة."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p02-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما مجموعة الحالات الممكنة بعد قراءة bb في الأوتومات أعلاه؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{q0, q1, q2}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{q1, q2}\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{q0, q1}\u2069"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "\u2066{q2}\u2069"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "\u2066b\u2069: \u2066{q0, q1}\u2069. ثم b: من q0 إلى q0 و q1، ومن q1 إلى \u2066q2\u2069: \u2066{q0, q1, q2}\u2069."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p02-b04",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "كم حالة في الأوتومات الحتمي الناتج من تحويل أوتومات «تنتهي بـ b» (حالتان)؟",
+                "answer": "2",
+                "feedback": {
+                  "explanation": "q0 و q0q1 فقط، ولا حاجة إلى مصيدة لأن لكل حالة انتقالًا لكل رمز."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p02-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "كل لغة يقبلها أوتومات منتهٍ غير حتمي هي لغة منتظمة.",
+                "answer": true,
+                "feedback": {
+                  "explanation": "برهنّا تكافؤ النموذجين: لكل أوتومات غير حتمي يوجد أوتومات حتمي يقبل اللغة نفسها."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p02-b06",
+              "type": "simulation",
+              "simulationType": "automaton-design",
+              "version": 1,
+              "title": "صمّم الآلة: تنتهي بـ ab",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "task": {
+                  "intro": "صمّم أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق \u2066{a, b}\u2069 التي تنتهي بـ ab.",
+                  "machine": "NFA",
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "maxStates": 4,
+                  "examples": {
+                    "accept": [
+                      "ab",
+                      "bab",
+                      "aab"
+                    ],
+                    "reject": [
+                      "",
+                      "a",
+                      "ba",
+                      "abb"
+                    ]
+                  }
+                },
+                "reference": {
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q2"
+                    ]
+                  ]
+                },
+                "feedback": {
+                  "explanation": "ثلاث حالات: q0 بحلقة على a وعلى b؛ ومن q0 بالرمز a إلى q1؛ ومن q1 بالرمز b إلى q2، وهي حالة القبول. الكلمة مقبولة إذا وُجد مسار ينتهي في q2.",
+                  "hints": [
+                    "الآلة غير الحتمية «تخمّن» أين يبدأ ab الأخير: حلقة على كل رمز في البداية، ثم a ثم b.",
+                    "حالة القبول لا تخرج منها أسهم: بعد ab يجب أن تنتهي الكلمة."
+                  ]
+                }
+              },
+              "fallback": {
+                "text": "تمرين تفاعلي: صمّم أوتومات للغة: صمّم أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق {a, b} التي تنتهي بـ ab."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p02-b07",
+              "type": "simulation",
+              "simulationType": "automaton-design",
+              "version": 1,
+              "title": "صمّم الآلة: الثالث من النهاية a",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "task": {
+                  "intro": "صمّم أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق \u2066{a, b}\u2069 التي الرمز الثالث من النهاية فيها هو a.",
+                  "machine": "NFA",
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "maxStates": 4,
+                  "examples": {
+                    "accept": [
+                      "abb",
+                      "aaa",
+                      "babb"
+                    ],
+                    "reject": [
+                      "",
+                      "ab",
+                      "bab",
+                      "abbb"
+                    ]
+                  }
+                },
+                "reference": {
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2",
+                    "q3"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q3"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "a",
+                      "q3"
+                    ],
+                    [
+                      "q2",
+                      "b",
+                      "q3"
+                    ]
+                  ]
+                },
+                "feedback": {
+                  "explanation": "q0 بحلقة على a وعلى b؛ ومن q0 بالرمز a إلى q1؛ ومن q1 بأي رمز إلى q2؛ ومن q2 بأي رمز إلى q3، وهي حالة القبول. أربع حالات فقط، بينما يحتاج الأوتومات الحتمي المكافئ 8 حالات.",
+                  "hints": [
+                    "كما في «الثاني قبل الأخير b»: خمّن متى تقرأ الـ a المطلوبة، ثم بالضبط رمزان آخران.",
+                    "أربع حالات تكفي؛ والأوتومات الحتمي لهذه اللغة يحتاج 8 حالات."
+                  ]
+                }
+              },
+              "fallback": {
+                "text": "تمرين تفاعلي: صمّم أوتومات للغة: صمّم أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق {a, b} التي الرمز الثالث من النهاية فيها هو a."
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m05-l05-p03",
+          "title": "خلاصة الوحدة 5",
+          "order": 3,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 80,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+          },
+          "blocks": [
+            {
+              "id": "m05-l05-p03-b01",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "في غير الحتمي قد نجد سهمًا واحدًا أو عدة أسهم أو لا سهم للرمز نفسه."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "الكلمة مقبولة إذا وُجد "
+                    },
+                    {
+                      "text": "مسار واحد على الأقل",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " يقرؤها كلها وينتهي في حالة قبول."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "لكل أوتومات غير حتمي أوتومات حتمي يقبل اللغة نفسها."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "في التحويل: كل حالة جديدة مجموعة حالات، وهي حالة قبول إذا كان فيها حالة قبول."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p03-b02",
+              "type": "table",
+              "headers": [
+                "خطأ شائع",
+                "الصواب"
+              ],
+              "rows": [
+                [
+                  "وجدنا مسارًا يفشل، إذن الكلمة مرفوضة",
+                  "نرفض فقط إذا فشلت كل المسارات"
+                ],
+                [
+                  "المجموعة حالة قبول إذا كانت كل حالاتها حالات قبول",
+                  "تكفي حالة قبول واحدة فيها"
+                ],
+                [
+                  "المجموعة الفارغة تُحذف من الجدول",
+                  "في الأوتومات الكامل هي حالة المصيدة"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p03-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "بعد قراءة الكلمة كلها، الحالات الممكنة هي \u2066{q0, q2}\u2069، وحالة القبول هي q2. هل الكلمة مقبولة؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نعم",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لا، لأن q0 ليست حالة قبول"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا يمكن أن نعرف"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "وصل مسار واحد على الأقل إلى q2، وهذا يكفي."
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m05-l05-p03-b04",
+              "type": "table",
+              "headers": [
+                "في كتاب «حلول امتحانات بجروت»",
+                "كيف تفيدك هذه الوحدة؟"
+              ],
+              "rows": [
+                [
+                  "امتحان تجريبي 2 · السؤال 8 ب",
+                  "أوتومات غير حتمي يكفي كي نبرهن أن اللغة منتظمة (نظاميّة)، لأن له أوتومات حتميًا مكافئًا"
+                ],
+                [
+                  "بجروت موعد بديل صيف 2025 · السؤال 8 ب",
+                  "برهان انتظام آخر يمكن أن يبدأ من أوتومات"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l05-p03-b05",
+              "type": "callout",
+              "kind": "tip",
+              "title": "الخطوة التالية",
+              "spans": [
+                {
+                  "text": "إذا أجبت عن السؤال أعلاه وحدك وفهمت الأخطاء الشائعة، فانتقل إلى الوحدة 6: "
+                },
+                {
+                  "text": "اللغات غير المنتظمة",
+                  "style": "strong"
+                },
+                {
+                  "text": ". وإلا فارجع إلى صفحة «نحلّ معًا» في هذه الوحدة، ثم إلى التدريبات."
+                }
+              ],
               "origin": "teacher-enrichment"
             }
           ]

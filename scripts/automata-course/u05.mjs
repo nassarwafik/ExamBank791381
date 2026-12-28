@@ -1,5 +1,6 @@
 // Unit 5 — الأوتومات المنتهي غير الحتمي، والتحويل إلى أوتومات حتمي (اللقاء 2، الشرائح 80–93؛ اللقاء 3، الشرائح 3–36).
-import { P, H, DEF, REM, OL, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, ORDER, GUIDED, nfa, subsets, DESIGN } from "./dsl.mjs";
+import { P, H, DEF, REM, OL, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, ORDER, GUIDED, nfa, subsets, DESIGN, FROM_SLIDES } from "./dsl.mjs";
+import { SUBSET_PAGES } from "./worked.mjs";
 
 const len = w => [...w].length;
 const AB = ["a", "b"];
@@ -126,6 +127,7 @@ export default {
             REM("تذكير", "اللغة المنتظمة هي لغة يمكن وصفها بأوتومات منتهٍ حتمي كامل. ولأننا برهنّا تكافؤ كل النماذج، يكفي لنبرهن أن لغة منتظمة أن نبني لها **أي** أوتومات منتهٍ."),
           ],
         },
+        ...SUBSET_PAGES,
       ],
     },
     {
@@ -156,6 +158,7 @@ export default {
               ],
               result: "`L = {x1y | x, y ∈ {0,1}*، |x| ≤ 2، |y| = 3}`",
             }),
+            FROM_SLIDES("بجروت صيف 2010", "اللقاء 3، الشرائح 30–36"),
           ],
         },
       ],

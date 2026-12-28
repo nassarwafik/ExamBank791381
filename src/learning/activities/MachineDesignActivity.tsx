@@ -29,6 +29,8 @@ type CheckState =
   | { kind: "error"; stamp: string };
 
 const draftFor = (task: MachineTask): LabDraft => ({ ...initialDraft(task.machine), alphabet: [...task.alphabet], leftEnd: task.leftEnd });
+/** EDU-13 — the longer words the server tried too (the page's examples and others the book chose). */
+const longerText = (n: number | undefined, noun: string) => (n ? "، وعلى " + noun + " أطول أيضًا (عددها " + n + ")" : "");
 const shownWord = (w: string) => (w === "" ? "ε" : w);
 
 export default function MachineDesignActivity({ block, commands, emit, check }: LearningActivityProps) {
@@ -94,16 +96,16 @@ function Verdict({ result, task, ids }: { result: ActivityCheckResult; task: Mac
           // AUTO-A10b — a function is judged on the inputs the reference accepts (owner decision 2026-11-25): «every input», not «every word»
           <>
             <p className="learning-autodesign-verdicthead"><IconCheck size={16} aria-hidden="true" />
-              ✓ آلتك تحسب ما يحسبه النموذج على كل المدخلات حتى الطول {a?.length ?? task.maxLength}{a ? " (" + a.words + " مدخلًا)" : ""}.
+              ✓ آلتك تحسب ما يحسبه النموذج على كل المدخلات حتى الطول {a?.length ?? task.maxLength}{a ? " (" + a.words + " مدخلًا)" : ""}{longerText(a?.longer, "مدخلات")}.
             </p>
-            <p className="learning-autodesign-help">الكلمات التي ليست مدخلًا للدالة لا تُفحص. وهذا فحص بكل المدخلات حتى هذا الطول، وليس برهانًا على كل المدخلات.</p>
+            <p className="learning-autodesign-help">الكلمات التي ليست مدخلًا للدالة لا تُفحص. وهذا فحص بكل المدخلات حتى هذا الطول{a?.longer ? "، وبمدخلات أطول مختارة" : ""}، وليس برهانًا على كل المدخلات.</p>
           </>
         ) : (
           <>
             <p className="learning-autodesign-verdicthead"><IconCheck size={16} aria-hidden="true" />
-              ✓ آلتك تتفق مع النموذج على كل الكلمات حتى الطول {a?.length ?? task.maxLength}{a ? " (" + a.words + " كلمة)" : ""}.
+              ✓ آلتك تتفق مع النموذج على كل الكلمات حتى الطول {a?.length ?? task.maxLength}{a ? " (" + a.words + " كلمة)" : ""}{longerText(a?.longer, "كلمات")}.
             </p>
-            <p className="learning-autodesign-help">هذا فحص بكل الكلمات حتى هذا الطول، وليس برهانًا على كل الكلمات.</p>
+            <p className="learning-autodesign-help">هذا فحص بكل الكلمات حتى هذا الطول{a?.longer ? "، وبكلمات أطول مختارة" : ""}، وليس برهانًا على كل الكلمات.</p>
           </>
         )}
         {result.revealedBefore && <p className="learning-autodesign-help">عُرضت الآلة الصحيحة لهذا التمرين من قبل، لذلك لا تُحسب له نقاط قوة.</p>}
@@ -118,7 +120,7 @@ function Verdict({ result, task, ids }: { result: ActivityCheckResult; task: Mac
       <p className="learning-autodesign-verdicthead"><IconClose size={16} aria-hidden="true" />✗ ليست بعد.</p>
       {result.issue && <p>{result.issue.code === "malformed" ? "تعذّر قراءة الآلة: راجع الحالات والانتقالات." : issueText(result.issue)}</p>}
       {result.counterexample && <p>{counterexampleText(result.counterexample)} جرّبها خطوة خطوة على آلتك.</p>}
-      {result.nohalt && <p>آلتك لم تتوقف على الكلمة <span dir="ltr">{shownWord(result.nohalt.word)}</span> (بعد ألف خطوة)، والنموذج يتوقف عليها.</p>}
+      {result.nohalt && <p>آلتك لم تتوقف على الكلمة <span dir="ltr">{shownWord(result.nohalt.word)}</span> (بعد {result.nohalt.steps ? "عشرة آلاف" : "ألف"} خطوة)، والنموذج يتوقف عليها.</p>}
       {fb.message && <p>{fb.message}</p>}
       {fb.hints && fb.hints.length > 0 && <ul className="learning-autodesign-hints">{fb.hints.map((h, i) => <li key={i}>{h}</li>)}</ul>}
       {/* BGB-A1 — REVEAL: the server sent the right machine and its explanation with this verdict */}

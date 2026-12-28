@@ -432,13 +432,17 @@ describe("H7-3b-2 RF1 M1 / RF2 L1 — what the student never sees is not read; t
 });
 
 describe("H7-3b-2 RF1 L1 — text deeper than MAX_DEPTH fails closed", () => {
-  const nested = (wraps, leaf) => { let node = leaf; for (let i = 0; i < wraps; i++) node = { sub: node }; return { id: "q1", ...node }; };
-  it("text at depth MAX_DEPTH is read; one level deeper → TEXT_DEPTH (never left out)", async () => {
+  // RF3: the walk reads the STUDENT'S COPY, so the depth is that of the copy. Parts nested in parts keep their text in the copy at any
+  // depth (sanitizePartForStudent), so they carry the bound: the question is depth 0, its parts list 1, a part 2, that part's text 3 —
+  // the text of the k-th nested part is at depth 2k + 1.
+  const nestedParts = (k, leaf) => { let part = leaf; for (let i = 1; i < k; i++) part = { text: "جزء " + i, parts: [part] }; return { id: "q1", text: "رأس السؤال", parts: [part] }; };
+  it("text at depth MAX_DEPTH - 1 (the 7th nested part) is read; the 8th nested part → TEXT_DEPTH (never left out)", async () => {
     expect(S.MAX_DEPTH).toBe(16);
-    const at = nested(S.MAX_DEPTH - 1, { text: QUESTION });
-    expect(S.stemOfQuestion(at)).toBe(QUESTION);
+    const at = nestedParts(7, { text: QUESTION });
+    expect(S.stemOfQuestion(at).split("\n")).toContain(QUESTION);
     expect((await decide({ assignments: [hw("h1", { examSnapshot: { questions: [at] } })] })).result).toEqual(SIMILAR);
-    const deeper = nested(S.MAX_DEPTH, { text: QUESTION });
+    const deeper = nestedParts(8, { text: QUESTION });
+    expect(() => S.stemOfQuestion(deeper)).toThrow("TEXT_DEPTH");
     expect((await decide({ assignments: [hw("h1", { examSnapshot: { questions: [deeper] } })] })).result).toEqual(unknownBy("TEXT_DEPTH"));
   });
   it("the reviewer's case: thirty parts nested in parts → TEXT_DEPTH, not a partial read", async () => {
@@ -447,8 +451,15 @@ describe("H7-3b-2 RF1 L1 — text deeper than MAX_DEPTH fails closed", () => {
     expect((await decide({ assignments: [hw("h1", { examSnapshot: { questions: [{ id: "q1", ...part }] } })] }, { question: "سؤال لا علاقة له" })).result).toEqual(unknownBy("TEXT_DEPTH"));
   });
   it("a NUMBER one level below the bound is not text: only a string, list or object there fails", () => {
-    expect(() => S.stemOfQuestion(nested(S.MAX_DEPTH, { n: 5, flag: true, none: null }))).not.toThrow();
-    expect(() => S.stemOfQuestion(nested(S.MAX_DEPTH, { list: [] }))).toThrow("TEXT_DEPTH");
+    expect(() => S.stemOfQuestion(nestedParts(8, { marks: 5, required: true, none: null }))).not.toThrow();   // the part itself at 16, its values at 17
+    expect(() => S.stemOfQuestion(nestedParts(8, { marks: 5, wordBank: [] }))).toThrow("TEXT_DEPTH");
+  });
+  it("RF3 — a type's own object nested past the sanitizer's own cut never reaches the student, so it is not read either (no TEXT_DEPTH, nothing compared)", async () => {
+    const nested = (wraps, leaf) => { let node = leaf; for (let i = 0; i < wraps; i++) node = { sub: node }; return { id: "q1", ...node }; };
+    const deep = nested(S.MAX_DEPTH, { text: QUESTION });
+    expect(JSON.stringify(cjs("../src/lib/student-exam-sanitize.js").sanitizeQuestionForStudent(deep, {}))).not.toContain(QUESTION);
+    expect(S.stemOfQuestion(deep)).toBe("");
+    expect((await decide({ assignments: [hw("h1", { examSnapshot: { questions: [deep] } })] })).result).toEqual(NO_MATCH);
   });
 });
 
@@ -484,5 +495,168 @@ describe("H7-3b-2 RF1 — the refusal basis (owner decision 2026-12-27: undated 
     expect([...REASONS].sort()).toEqual([...S.SIMILAR_BASIS, ...S.UNKNOWN_REASONS.map(r => "SIMILARITY_" + r)].sort());
     expect(S.SIMILAR_BASIS).toEqual(["SIMILAR_UNDATED", "SIMILAR_PRACTICE", "SIMILAR_ONLY_UNDATED_OR_PRACTICE"]);
     for (const gone of ["SIMILAR_STEM", "SIMILAR_SOLUTION"]) expect(REASONS, gone).not.toContain(gone);
+  });
+});
+
+// ── RF3 (M3, Q6) — only what the student is shown is compared, by construction ─────────────────────────────────────────────────────
+describe("H7-3b-2 RF3 — the comparison reads only the student's copy (student-exam-sanitize.js), never the stored question", () => {
+  const fs = cjs("node:fs"), path = cjs("node:path");
+  const SAN = cjs("../src/lib/student-exam-sanitize.js");
+  const { normalizeExamStructure } = cjs("../src/lib/exam-structure.js");
+  const { QUESTION_TYPE_CATALOG } = cjs("../src/lib/shared-finalization/questionTypeCatalog.js");
+  const ROOT = path.resolve(__dirname, "../..");
+  const isObj = v => v !== null && typeof v === "object" && !Array.isArray(v);
+  const stringsOf = (v, acc = []) => {
+    if (typeof v === "string") acc.push(v);
+    else if (Array.isArray(v)) for (const x of v) stringsOf(x, acc);
+    else if (isObj(v)) for (const x of Object.values(v)) stringsOf(x, acc);
+    return acc;
+  };
+  /** What the student is SHOWN of an assignment, computed independently of the module: the assignment route's own sanitizer call (the
+   *  same activity context), then the questions normalizeExamStructure displays (a structured exam's stray flat list is not), and the
+   *  assignment's instructions. */
+  const shownOf = a => {
+    const ac = a.activityContext === "training" || a.activityContext === "exam" ? { activityContext: a.activityContext } : {};
+    const copy = SAN.sanitizeExamForStudent(a.examSnapshot, ac);
+    const shown = stringsOf(normalizeExamStructure(copy).sections.map(s => s.questions));
+    if (typeof a.instructions === "string") shown.push(a.instructions);
+    return shown.join("\u0000");
+  };
+  /** Every line the comparison reads that is NOT a piece of a string the student is shown (must always be empty). */
+  const unseen = a => {
+    const shown = shownOf(a);
+    return S.unitTextsOfAssignment(a).flatMap(u => u.split("\n")).filter(l => l.trim() && !shown.includes(l));
+  };
+  const read = a => S.unitTextsOfAssignment(a).join("\n");
+  const one = (q, over = {}) => ({ examSnapshot: { questions: [q] }, ...over });
+
+  /** Every exam snapshot in the repository's data (the books, the library, the fixtures), as the reviewer's harness found them. */
+  const repositorySnapshots = (() => {
+    const out = [];
+    const walkDir = d => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        if (e.name === "node_modules" || e.name.startsWith(".")) continue;
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) { walkDir(p); continue; }
+        if (!e.name.endsWith(".json")) continue;
+        let doc;
+        try { doc = JSON.parse(fs.readFileSync(p, "utf8")); } catch { continue; }
+        const find = o => { if (isObj(o)) { if (Array.isArray(o.questions) || Array.isArray(o.sections)) out.push({ file: path.relative(ROOT, p), snap: o }); Object.values(o).forEach(find); } else if (Array.isArray(o)) o.forEach(find); };
+        find(doc);
+      }
+    };
+    for (const r of ["api/src/data", "docs", "public", "api/tests/fixtures", "scripts", "src"]) walkDir(path.join(ROOT, r));
+    return out.filter(({ snap }) => { try { return S.questionsOf(snap).length > 0; } catch { return false; } });
+  })();
+
+  const SECRET = /SECRET-[A-Z-]+/g;
+  const SYNTHETIC = {
+    imagePrompt: { id: "q", text: "صف الشكل", image: { exists: true, visible: true, prompt: "SECRET-IMAGE-PROMPT", externalUrl: "SECRET-IMAGE-URL", assets: [{ dataUrl: "data:image/png;base64,AAAA", prompt: "SECRET-ASSET-PROMPT", externalUrl: "SECRET-ASSET-URL" }] } },
+    imagesPrompt: { id: "q", text: "صف الشكل", images: [{ dataUrl: "data:image/png;base64,AAAA", caption: "شكل ظاهر", prompt: "SECRET-IMAGES-PROMPT", externalUrl: "SECRET-IMAGES-URL" }] },
+    hiddenImageCaptions: { id: "q", text: "صف الشكل", image: { exists: true, visible: false, assets: [{ dataUrl: "data:image/png;base64,AAAA", caption: "SECRET-HIDDEN-CAPTION" }] }, images: [{ caption: "SECRET-HIDDEN-IMAGES-CAPTION" }] },
+    assetRequest: { id: "q", text: "صف الشكل", assetRequest: { prompt: "SECRET-ASSET-REQUEST", caption: "SECRET-REQUEST-CAPTION", title: "SECRET-REQUEST-TITLE" } },
+    assessmentMeta: { id: "q", text: "س", assessmentMeta: { label: "SECRET-META-LABEL", objectives: [{ text: "SECRET-META-OBJECTIVE" }] }, parts: [{ id: "p", text: "بند", assessmentMeta: { title: "SECRET-PART-META" } }] },
+    activityInExam: { id: "q", text: "س", activity: { kind: "simulation", key: "automaton-trace", version: 1, title: "نشاط ظاهر", config: { items: [{ text: "SECRET-ACTIVITY-ITEM" }], label: "SECRET-ACTIVITY-LABEL" } } },
+    parametricTemplate: { id: "q", presentationType: "parametricNumeric", questionTypeVersion: 1, text: "احسب {{a}} + {{b}}", parametric: { template: "SECRET-TEMPLATE {{a}}", variables: [{ id: "a", label: "SECRET-VARIABLE-LABEL" }] } },
+    simulation: { examQuestionId: "q", presentationType: "simulation", questionTypeVersion: 1, text: "اضغط ثلاث مرات", simulation: { packageId: "pkg-1", version: 1, title: "عداد", scenario: { level: 2, expectedState: { count: 3 }, hint: "SECRET-SIM-HINT" }, publicConfig: { theme: "dark", answerKey: ["SECRET-SIM-KEY"] } }, answer: { assertions: [{ path: "count", equals: 3 }], rubric: "SECRET-SIM-RUBRIC" }, teacherNote: "SECRET-SIM-NOTE" }
+  };
+  it("PARITY over every question in the repository's data, in all three delivery contexts: every line compared is shown to the student", () => {
+    const bad = [], types = new Set();
+    let questions = 0, hiddenMeshLabels = 0, templates = 0;
+    for (const { file, snap } of repositorySnapshots) {
+      for (const q of S.questionsOf(snap)) {
+        questions++;
+        types.add(q.presentationType || q.type);
+        if (isObj(q.meshPartSelection) && q.meshPartSelection.hideLabels === true) hiddenMeshLabels++;
+        if (/\{\{/.test(String(q.text))) templates++;
+      }
+      for (const activityContext of [undefined, "exam", "training"]) {
+        const a = { instructions: "", examSnapshot: snap, ...(activityContext ? { activityContext } : {}) };
+        for (const line of unseen(a)) bad.push(file + " [" + activityContext + "] " + line.slice(0, 80));
+      }
+    }
+    expect(bad).toEqual([]);
+    // not vacuous: the data holds the cases the review found (hidden mesh labels, parametric templates) and thousands of questions
+    expect(questions).toBeGreaterThan(2500);
+    expect(hiddenMeshLabels).toBeGreaterThan(0);
+    expect(templates).toBeGreaterThan(0);
+    // every registered type is in the data, or covered by a synthetic case below (today only `simulation` is missing from the data)
+    const missing = QUESTION_TYPE_CATALOG.map(r => r.key).filter(k => !types.has(k));
+    const synthetic = new Set(Object.values(SYNTHETIC).map(q => q.presentationType).filter(Boolean));
+    expect(missing.filter(k => !synthetic.has(k)), "a registered type with no question in the data and no synthetic case").toEqual([]);
+  });
+
+  for (const [name, q] of Object.entries(SYNTHETIC)) {
+    it("synthetic " + name + ": no field the sanitizer withholds is read, in any delivery context; what is read is shown", () => {
+      for (const activityContext of [undefined, "exam", "training"]) {
+        const a = one(q, activityContext ? { activityContext } : {});
+        expect(read(a).match(SECRET) || [], name + " / " + activityContext).toEqual(activityContext === "training" && name === "activityInExam" ? ["SECRET-ACTIVITY-ITEM", "SECRET-ACTIVITY-LABEL"] : []);
+        expect(unseen(a), name + " / " + activityContext).toEqual([]);
+      }
+    });
+  }
+  it("the activity follows the assignment's delivery context: withheld in an exam or a homework (its title alone is read), shown — and so read — in a training", () => {
+    const q = SYNTHETIC.activityInExam;
+    expect(read(one(q))).toBe("س\nنشاط ظاهر");
+    expect(read(one(q, { activityContext: "exam" }))).toBe("س\nنشاط ظاهر");
+    expect(read(one(q, { activityContext: "training" }))).toContain("SECRET-ACTIVITY-ITEM");
+    expect(read(one(q, { examSnapshot: { coverPage: { enabled: true, activityType: "training" }, questions: [q] } }))).toContain("SECRET-ACTIVITY-ITEM");
+  });
+  it("a parametric question is compared as the student's no-identity projection: «…» in place of each value, never the authored {{template}}", () => {
+    expect(read(one(SYNTHETIC.parametricTemplate))).toBe("احسب … + …");
+  });
+
+  it("Q6 — a structured exam's stray flat question list is NOT read (the student is not shown it); with no section, the flat list IS what the student sees", async () => {
+    const stray = { sections: [{ id: "s1", questions: [{ id: "q1", text: "سؤال القسم الظاهر للطالب" }] }], questions: [{ id: "q9", text: QUESTION }] };
+    expect(S.unitTextsOfAssignment({ examSnapshot: stray })).toEqual(["سؤال القسم الظاهر للطالب"]);
+    expect(unseen({ examSnapshot: stray })).toEqual([]);
+    expect((await decide({ assignments: [hw("h1", { examSnapshot: stray })] })).result).toEqual(NO_MATCH);
+    const flatOnly = { sections: [], questions: [{ id: "q9", text: QUESTION }] };
+    expect(S.unitTextsOfAssignment({ examSnapshot: flatOnly })).toEqual([QUESTION]);
+    expect((await decide({ assignments: [hw("h1", { examSnapshot: flatOnly })] })).result).toEqual(SIMILAR);
+    // a malformed stray list still fails closed (stored data the code cannot classify)
+    expect((await decide({ assignments: [hw("h1", { examSnapshot: { ...stray, questions: "broken" } })] })).result).toEqual(unknownBy("DOCUMENT_CORRUPT"));
+  });
+
+  it("a sanitizer that throws FAILS CLOSED (DOCUMENT_CORRUPT), for an assignment and for one question — never «no text»", () => {
+    const throwing = () => ({ id: "q1", get text() { throw new Error("unreadable"); } });
+    expect(() => S.unitTextsOfAssignment({ examSnapshot: { questions: [throwing()] } })).toThrow("DOCUMENT_CORRUPT");
+    expect(() => S.stemOfQuestion(throwing())).toThrow("DOCUMENT_CORRUPT");
+  });
+
+  describe("the reviewer's hidden-labels probe (M3, E3), on the repository's own brain question with hideLabels", () => {
+    const fixture = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/fixtures/mesh-models-21db3/ExamBank_21DB3_Mesh_Models_Acceptance.json"), "utf8"));
+    const brain = fixture.sections.flatMap(s => s.questions).find(q => q.examQuestionId === "b3" || q.id === "b3");
+    const HIDDEN = ["الجبهي", "الجداري", "الصدغي", "القذالي"], OTHER = ["المخيخ", "الحصين", "الجسر", "البصلة"];
+    const FILLERS = ["كيف", "تعمل", "الخلايا", "العصبية", "الدماغ", "الإشارات", "الحسية", "الذاكرة", "التفكير", "الحركة", "التوازن", "النوم", "السمع", "اللغة", "الكلام"];
+    const variant = hide => { const q = JSON.parse(JSON.stringify(brain)); if (!hide) delete q.meshPartSelection.hideLabels; return q; };
+    /** The question text plus fillers, as short as it can be while it does not match: just under the threshold. */
+    const baseFor = q => {
+      const unit = T.prepareUnit(S.stemOfQuestion(q));
+      for (let k = 0; k <= FILLERS.length; k++) { const b = q.text + " " + FILLERS.slice(0, k).join(" "); if (!T.unitMatches(T.prepareQuestion(b), unit)) return b; }
+      return null;
+    };
+    it("the repository question hides its labels, and the student's copy does not carry them", () => {
+      expect(brain.meshPartSelection.hideLabels).toBe(true);
+      const copy = JSON.stringify(SAN.sanitizeQuestionForStudent(brain, {}));
+      for (const w of HIDDEN) expect(copy).not.toContain(w);
+      for (const w of HIDDEN) expect(S.stemOfQuestion(brain)).not.toContain(w);
+    });
+    it("hidden labels: a hidden part name and a name that is no part get IDENTICAL decisions (the set of hidden names is not learnable)", async () => {
+      const base = baseFor(brain);
+      expect(base).not.toBeNull();
+      const a = hw("h1", { examSnapshot: { questions: [brain] } });
+      const seen = {};
+      for (const w of [...HIDDEN, ...OTHER]) seen[w] = (await decide({ assignments: [a] }, { question: base + " " + w })).result;
+      expect(new Set(Object.values(seen).map(r => JSON.stringify(r))).size, JSON.stringify(seen)).toBe(1);
+      expect(seen[HIDDEN[0]]).toEqual(NO_MATCH);
+    });
+    it("control: with the labels SHOWN (no hideLabels), the same probe tells them apart — the labels are then the student's text and are read", async () => {
+      const shown = variant(false);
+      const base = baseFor(shown);
+      const a = hw("h1", { examSnapshot: { questions: [shown] } });
+      for (const w of HIDDEN) expect((await decide({ assignments: [a] }, { question: base + " " + w })).result, w).toEqual(SIMILAR);
+      for (const w of OTHER) expect((await decide({ assignments: [a] }, { question: base + " " + w })).result, w).toEqual(NO_MATCH);
+    });
   });
 });

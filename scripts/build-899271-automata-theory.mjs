@@ -47,6 +47,7 @@ export function readExercises(raw = buildCourse().raw) {
   const out = [];
   raw.forEach((r, at) => {
     if (r.block.type !== "practice" || !r.block.question) return;
+    if (r.block._bookOnly === true) return;   // EDU-05: an exercise of the book only — the published exams keep their questions and ids
     const above = raw.slice(0, at).reverse().find(x => x.pageId === r.pageId && x.block.type === "simulation" && x.block.simulationType === "automaton-trace");
     out.push({ unit: r.unit, pageId: r.pageId, id: r.block.id, question: r.block.question, prove: r.block._prove ?? null, machine: above ? above.block.config.automaton : null });
   });

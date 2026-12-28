@@ -126,6 +126,9 @@ export default function LearningPageRenderer({ header, body, activity, training,
           <span className="learning-reader-position">صفحة {header.position.index} من {header.position.total}</span>
           {body.kind === "ready" && body.page.layout === "practice"
             ? <span className="learning-reader-frombook is-enrichment"><IconSparkles size={14} aria-hidden="true" />تدريبات تفاعلية</span>
+            // EDU-09 — a page of an exam names the exam's kind, also when it holds only the answers to one of its items
+            : header.source?.exam
+              ? <span className="learning-reader-frombook"><IconBook size={14} aria-hidden="true" />{header.source.exam === "official" ? "من امتحان بجروت رسمي" : "من امتحان تجريبي — ليس بجروت رسميًّا"}</span>
             : body.kind === "ready" && body.page.blocks.length > 0 && body.page.blocks.every(b => b.origin === "teacher-enrichment")
               // 899371 P6 (plan §19): a page of added blocks only (e.g. a «نحلّ معًا» walkthrough) never claims to be the book
               ? <span className="learning-reader-frombook is-enrichment"><IconSparkles size={14} aria-hidden="true" />إثراء تعليمي</span>
@@ -157,7 +160,7 @@ function SourceLine({ source }: { source: ContentSource }) {
     : `صفحة PDF ${source.pdfPageStart}`;
   return (
     <p className="learning-reader-source">
-      <span>المصدر: كتاب {source.sourceId} · {range}</span>
+      <span>{source.exam ? <>المصدر: {source.sourceNote} · {range} في ملف الامتحان</> : <>المصدر: كتاب {source.sourceId} · {range}</>}</span>
       {source.printedPage !== undefined && <span className="learning-reader-printed">صفحة الكتاب المطبوعة: {source.printedPage}</span>}
     </p>
   );

@@ -20,13 +20,16 @@
 // read deadline, more assignment text than MAX_TEXT_CHARS (before or after normalization), or text nested deeper than MAX_DEPTH → { open: false, code:
 // "ASSISTANT_UNAVAILABLE", reason } (503 in the route, the reason counted and logged as a code) — never "no match".
 //
-// RF1 and RF2 (docs/enterprise-assistant-similarity-h73c.md §13, §14):
-//   • ONLY THE QUESTION SIDE IS READ (RF2, owner decision 2026-12-28): the text the student is shown — the assignment's instructions and
-//     each question's text, options, parts, labels and code. Answer keys of every shape (text, blanks, tables, matching, labels), model
-//     answers, explanations, reference solutions, hints, notes and feedback are never read at all (KEY_SIDE_KEYS, and every key the
-//     student sanitizer's secret-key policy names, secret-key-policy.js): a refusal can say nothing about them;
-//   • what the student never sees and what decides no wording is not read either (NEVER_SHOWN_KEYS: hidden tests, comparators,
-//     grading modes and policies, patterns, ids, weights);
+// RF1, RF2 and RF3 (docs/enterprise-assistant-similarity-h73c.md §13, §14, §15):
+//   • ONLY WHAT THE STUDENT IS SHOWN IS READ (owner decision 2026-12-28, «يُقارن نص السؤال الذي يراه الطالب وحده»), BY CONSTRUCTION
+//     (RF3): the questions are first passed through the student sanitizer itself (student-exam-sanitize.js sanitizeExamForStudent,
+//     the one projection the student's own assignment route delivers, with the same activity context), and the text is taken from
+//     THAT copy only — never from the stored question. So whatever the sanitizer withholds (labels the teacher hid, an image's
+//     generation prompt, a teacher's image request, planning data, an activity withheld in an exam, answer keys of every shape) can
+//     never be compared, whatever its key; and a structured exam's stray flat question list, which the student is not shown, is not
+//     read (the sanitizer's and normalizeExamStructure's own rule: non-empty sections, else the flat list);
+//   • of that copy, the strings under STEM_KEYS — besides, as before, never a key that KEY_SIDE_KEYS, NEVER_SHOWN_KEYS or the
+//     sanitizer's secret-key policy names (RF2: no solution or key side, even if a future sanitizer kept one);
 //   • the bound holds on the text as read and after normalization (RF2, L1: NFKC can expand a character up to 18 times);
 //   • text deeper than MAX_DEPTH fails closed (TEXT_DEPTH) instead of being left out.
 //
@@ -40,6 +43,8 @@ const { normalizeLatePolicy } = require("../late-policy");
 const { studentClasses, openClasses, CLOCK_MARGIN_MS, MIN_TRUSTED_NOW_MS, MAX_TRUSTED_NOW_MS } = require("./exam-lock");
 const { prepareQuestion, prepareUnit, unitMatches, normalizedLengthWithin } = require("./similarity-text");
 const { isSecretConfigKey } = require("../secret-key-policy");
+// RF3: the student's own projection — pure (no storage, no network); its closure is pinned by api/tests/assistant-guard-h73.test.js
+const { sanitizeExamForStudent, sanitizeQuestionForStudent } = require("../student-exam-sanitize");
 
 const SIMILAR_CODE = "ASSISTANT_SIMILAR_TO_ASSIGNMENT";
 const UNKNOWN_CODE = "ASSISTANT_UNAVAILABLE";
@@ -108,9 +113,12 @@ function withDeadline(promise, ms) {
 }
 
 /**
- * The questions of an exam snapshot, in both stored shapes (sections[].questions, or the legacy flat questions). An ABSENT snapshot has
- * no question for the student to see, so nothing to compare; a snapshot that is present but malformed → corrupt (fail closed).
+ * The questions of an exam snapshot the student is shown, in both stored shapes: a non-empty sections[] → its sections' questions only
+ * (a stray flat list beside it is not shown, RF3), else the legacy flat questions — exactly normalizeExamStructure's choice
+ * (exam-structure.js) and the sanitizer's. An ABSENT snapshot has no question for the student to see, so nothing to compare; a snapshot
+ * that is present but malformed (either list, shown or not) → corrupt (fail closed).
  */
+const structuredExam = snapshot => Array.isArray(snapshot.sections) && snapshot.sections.length > 0;
 function questionsOf(snapshot) {
   if (snapshot === undefined || snapshot === null) return [];
   if (!isDoc(snapshot)) fail("DOCUMENT_CORRUPT");
@@ -124,17 +132,41 @@ function questionsOf(snapshot) {
   }
   if (snapshot.questions !== undefined && snapshot.questions !== null) {
     if (!Array.isArray(snapshot.questions)) fail("DOCUMENT_CORRUPT");
-    if (!Array.isArray(snapshot.sections)) for (const q of snapshot.questions) out.push(q);   // a structured exam's stray flat list is not shown
+    if (!structuredExam(snapshot)) for (const q of snapshot.questions) out.push(q);   // a structured exam's stray flat list is not shown
   }
   for (const q of out) if (!isDoc(q)) fail("DOCUMENT_CORRUPT");
   return out;
 }
 
 /**
- * The text of one question as the student sees it: the strings under STEM_KEYS. A key that notRead names is not walked at all, so no
- * answer key or solution is ever read. A string, list or object deeper than MAX_DEPTH → TEXT_DEPTH (fail closed).
+ * RF3 — the options the student's own assignment route gives the sanitizer for this assignment (student-assignment.js studentExam): the
+ * assignment's server-stamped activity context ("training" / "exam"), else the exam's own cover decides (the sanitizer's rule; anything
+ * unreadable ⇒ "exam", the strictest). No parametric identity: a generated question's values are drawn per attempt, so it is compared as
+ * the sanitizer's no-identity projection gives it — its wording with "…" in place of each value, never the authored template.
  */
-function stemOfQuestion(question) {
+function studentDeliveryOptions(assignment) {
+  const ac = assignment.activityContext;
+  return ac === "training" || ac === "exam" ? { activityContext: ac } : {};
+}
+
+/**
+ * RF3 — the student's copy of an assignment's exam: the stored snapshot's shape is checked first (malformed → DOCUMENT_CORRUPT), then
+ * it goes through the student sanitizer, and only its output is read. A sanitizer that throws → DOCUMENT_CORRUPT (fail closed).
+ */
+function studentCopyOf(assignment) {
+  const snapshot = assignment.examSnapshot;
+  if (!questionsOf(snapshot).length) return null;
+  let copy;
+  try { copy = sanitizeExamForStudent(snapshot, studentDeliveryOptions(assignment)); } catch { fail("DOCUMENT_CORRUPT"); }
+  if (!isDoc(copy)) fail("DOCUMENT_CORRUPT");
+  return copy;
+}
+
+/**
+ * The text of one node of the STUDENT'S COPY: the strings under STEM_KEYS. A key that notRead names is not walked at all. A string, list
+ * or object deeper than MAX_DEPTH → TEXT_DEPTH (fail closed). Only ever given the sanitizer's output (RF3).
+ */
+function textOfStudentNode(node) {
   const stem = [];
   const walk = (value, key, depth) => {
     if (depth > MAX_DEPTH && (typeof value === "string" || Array.isArray(value) || isDoc(value))) fail("TEXT_DEPTH");
@@ -142,16 +174,27 @@ function stemOfQuestion(question) {
     if (Array.isArray(value)) { for (const v of value) walk(v, key, depth + 1); return; }
     if (isDoc(value)) for (const [k, v] of Object.entries(value)) if (!notRead(k)) walk(v, k, depth + 1);
   };
-  walk(question, "", 0);
+  walk(node, "", 0);
   return stem.join("\n");
 }
 
-/** The compared texts of one assignment: its instructions, then each question's text (empty texts left out). */
+/**
+ * The text of one stored question as the student sees it (RF3): the sanitizer's student copy of it (activity context absent ⇒ "exam",
+ * the strictest), then its strings under STEM_KEYS.
+ */
+function stemOfQuestion(question, activityContext) {
+  let copy;
+  try { copy = sanitizeQuestionForStudent(question, activityContext === undefined ? {} : { activityContext }); } catch { fail("DOCUMENT_CORRUPT"); }
+  return textOfStudentNode(copy);
+}
+
+/** The compared texts of one assignment: its instructions, then the text of each question of the student's copy (empty texts left out). */
 function unitTextsOfAssignment(assignment) {
   const units = [];
   if (typeof assignment.instructions === "string" && assignment.instructions.trim()) units.push(assignment.instructions);
-  for (const q of questionsOf(assignment.examSnapshot)) {
-    const stem = stemOfQuestion(q);
+  const copy = studentCopyOf(assignment);
+  if (copy) for (const q of questionsOf(copy)) {
+    const stem = textOfStudentNode(q);
     if (stem.trim()) units.push(stem);
   }
   return units;
@@ -261,5 +304,6 @@ async function decideAssignmentSimilarity(input, deps) {
 
 module.exports = {
   SIMILAR_CODE, UNKNOWN_CODE, UNKNOWN_REASONS, SIMILAR_BASIS, RESULTS, DEFAULT_TIMEOUT_MS, MAX_TEXT_CHARS, MAX_DEPTH, STEM_KEYS,
-  NEVER_SHOWN_KEYS, KEY_SIDE_KEYS, notRead, decideAssignmentSimilarity, unitTextsOfAssignment, stemOfQuestion, questionsOf, openForStudent
+  NEVER_SHOWN_KEYS, KEY_SIDE_KEYS, notRead, decideAssignmentSimilarity, unitTextsOfAssignment, stemOfQuestion, questionsOf, openForStudent,
+  studentCopyOf, studentDeliveryOptions, textOfStudentNode
 };
