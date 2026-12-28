@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { COURSE, UNITS } from "./automata-course/index.mjs";
+import { asCounted } from "./automata-course/not-counted.mjs";
 import { escapeMarks, isolate, isolateBlock } from "./automata-course/rtl.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -57,7 +58,7 @@ export function buildCourse() {
           const blocks = p.blocks.map((b, bi) => {
             const id = pid + "-b" + pad(bi + 1);
             raw.push({ unit: u.n, pageId: COURSE.id + "-" + pid, block: { ...b, id } });
-            return isolateBlock(clean({ id, ...b }));   // EDU-01 — `raw` keeps the authored text; what is served has its notation isolated
+            return isolateBlock(clean({ id, ...asCounted(pid, b) }));   // EDU-01 — `raw` keeps the authored text; what is served has its notation isolated
           });
           return {
             id: COURSE.id + "-" + pid, title: isolate(p.title), order: pi + 1, source: sourceOf(p.src, u.src),

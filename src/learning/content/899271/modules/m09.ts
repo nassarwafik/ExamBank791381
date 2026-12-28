@@ -625,7 +625,8 @@ const m09: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m09-l01-p03-b08",
@@ -1669,7 +1670,8 @@ const m09: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم أوتومات مكدّس: صمّم أوتومات مكدّس حتميًا يقبل اللغة {aⁿbⁿ⁺ᵐcᵐ | n, m ≥ 1}."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }

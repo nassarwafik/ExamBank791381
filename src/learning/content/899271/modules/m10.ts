@@ -1357,7 +1357,8 @@ const m10: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم آلة تورنغ: صمّم آلة تورنغ تقبل اللغة {aⁿb²ⁿ | n ≥ 1}. الكلمة مكتوبة بعد ├، والرأس على أول رمز."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -1982,7 +1983,8 @@ const m10: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m10-l03-p04-b06",
@@ -2643,7 +2645,8 @@ const m10: ContentModule = {
                 "rtl",
                 "ltr"
               ],
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m10-l03-p06-b04",
@@ -2678,7 +2681,8 @@ const m10: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m10-l03-p06-b05",
@@ -2936,7 +2940,8 @@ const m10: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم آلة تورنغ: صمّم آلة تورنغ تستقبل 1ˣ#1ʸ، حيث x, y ≥ 0. تكتب الآلة على الشريط $1$ إذا كان x > y، و $0$ في كل حالة أخرى. مدخلات من شكل آخر لا تُفحص."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }

@@ -1095,7 +1095,8 @@ const m11: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم آلة تورنغ: صمّم آلة تورنغ تحسب f(x, y, z): إذا كان x = 0 فالناتج y + z؛ إذا كان x > 0 وزوجيًا فالناتج x + y؛ إذا كان x فرديًا فالناتج x. المدخل 1ˣ#1ʸ#1ᶻ، والناتج بين علامتي $. مدخلات من شكل آخر لا تُفحص."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m11-l01-p04-b06",

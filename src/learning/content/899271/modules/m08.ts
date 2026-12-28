@@ -1247,7 +1247,8 @@ const m08: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2366,7 +2367,8 @@ const m08: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m08-l03-p04-b05",
@@ -2692,7 +2694,8 @@ const m08: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم أوتومات مكدّس: صمّم أوتومات مكدّس حتميًا يقبل اللغة {a²ⁿbⁿ | n ≥ 0}."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m08-l03-p05-b04",
@@ -2834,7 +2837,8 @@ const m08: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم أوتومات مكدّس: صمّم أوتومات مكدّس حتميًا يقبل اللغة {aⁿbᵐ | m > n ≥ 0}."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }

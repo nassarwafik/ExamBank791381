@@ -2399,7 +2399,8 @@ const m05: ContentModule = {
                 "ltr",
                 "rtl"
               ],
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m05-l03-p04-b05",
@@ -2434,7 +2435,8 @@ const m05: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m05-l03-p04-b06",
@@ -2555,7 +2557,8 @@ const m05: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم أوتومات للغة: ارسم في دفترك أوتومات غير حتمي للكلمات فوق {a, b} التي تنتهي بـ ab أو بـ ba. حوّله بجدول المجموعات، وابنِ هنا الأوتومات الحتمي الكامل."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
