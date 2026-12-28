@@ -19,6 +19,7 @@ on:
       - "src/reports/xlsx.ts"
       - "src/App.tsx"
       - "src/session/**"
+      - "src/flatExam/**"
       - "src/TeacherPlatform.tsx"
       - "src/StudentPortal.tsx"
       - "src/design-tokens.css"
