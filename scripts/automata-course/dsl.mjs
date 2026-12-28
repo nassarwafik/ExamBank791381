@@ -116,8 +116,10 @@ export const DESIGN = ({ intro, machine, alphabet, maxStates, complete, accept =
  * machine; the SERVER runs it and `reference` (a pda()/tm() of this file, never served) on every word up to a length. `lang` (authoring
  * only) is the declared language — or, with mode "compute", `fn` the declared function (word → answer): the proof test checks the
  * reference against it, the example words / answers against it, and that the reference itself passes the real judge.
+ * `probes` (EDU-13, never served) — longer words the judge runs too, as it runs the example words: every arrow of the reference must be
+ * needed by a word up to the length tried, by an example or by a probe (scripts/automata-course/judge-words.edu13.test.ts).
  */
-export const DESIGN_MACHINE = ({ intro, reference, maxStates, mode, maxLength, accept = [], reject = [], compute = [], lang, fn, langMax = 7, explanation, hints, title }) => {
+export const DESIGN_MACHINE = ({ intro, reference, maxStates, mode, maxLength, accept = [], reject = [], compute = [], probes = [], lang, fn, langMax = 7, explanation, hints, title }) => {
   const { kind, alphabet, leftEnd } = reference;
   const ref = { states: reference.states, start: reference.start, accept: reference.accept, transitions: reference.transitions };
   return enr({
@@ -127,6 +129,7 @@ export const DESIGN_MACHINE = ({ intro, reference, maxStates, mode, maxLength, a
       task: { intro: plain(intro), machine: kind, alphabet, ...(maxStates ? { maxStates } : {}), ...(mode ? { mode } : {}), ...(kind === "TM" && leftEnd ? { leftEnd: true } : {}), ...(maxLength ? { maxLength } : {}),
         ...(accept.length || reject.length || compute.length ? { examples: { ...(accept.length ? { accept } : {}), ...(reject.length ? { reject } : {}), ...(compute.length ? { compute } : {}) } } : {}) },
       reference: ref,
+      ...(probes.length ? { probes } : {}),
       feedback: { ...(explanation ? { explanation: plain(explanation) } : {}), ...(hints?.length ? { hints: hints.map(plain) } : {}) },
     },
     fallback: { text: "تمرين تفاعلي: صمّم " + (kind === "PDA" ? "أوتومات مكدّس" : "آلة تورنغ") + ": " + plain(intro) },

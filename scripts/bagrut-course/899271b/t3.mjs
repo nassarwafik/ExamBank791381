@@ -117,6 +117,7 @@ export default {
             intro: "ابنِ أوتومات راصّة حتميًّا فوق `{a, b, c}` للّغة `L = {aⁿ bᵐ cⁿ⁺²ᵐ | n ≥ 2, m ≥ 0}`.",
             reference: PDA_8B, maxStates: 8,
             accept: ["aacc", "aaaccc", "aabcccc"], reject: ["acc", "aac", "aabccc", "aabbcc"],
+            probes: ["aaaacccc", "aabcacccc", "aabbaccccccc", "aabbbcccccccc"],
             lang: L8B, langMax: 9,
             why: `
               كل a تدفع رمزًا واحدًا، وكل b تدفع رمزين (لأنّ c عددها n + 2m)، وكل c تسحب رمزًا. أوّل a تدفع S علامةً للقاع، فنعرف أيّ c هي الأخيرة.

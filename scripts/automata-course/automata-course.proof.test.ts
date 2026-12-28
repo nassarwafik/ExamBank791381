@@ -160,11 +160,11 @@ describe("every «صمّم الآلة» exercise is proven through the real serv
 const machineDesigns = raw.filter(r => r.block.type === "simulation" && r.block.simulationType === "machine-design");
 type MachineCfg = { task: { machine: "PDA" | "TM"; alphabet: string[]; maxStates?: number; mode?: string; examples?: { accept?: string[]; reject?: string[]; compute?: { word: string; answer: string }[] } }; reference: Record<string, unknown> };
 describe("the machine-design study key carries every public rule of the task (the judge reads only the key)", () => {
-  it("machine, alphabet, maxStates, mode, leftEnd and maxLength — and nothing of the task's examples or intro", () => {
+  it("machine, alphabet, maxStates, mode, leftEnd and maxLength; EDU-13: the example WORDS too, never their answers — and nothing of the intro", () => {
     const block = { type: "simulation", id: "x", simulationType: "machine-design", version: 1, config: {
       task: { intro: "i", machine: "TM", alphabet: ["a", "b"], maxStates: 5, mode: "compute", leftEnd: true, maxLength: 6, examples: { compute: [{ word: "a", answer: "a" }] } },
       reference: { states: ["q0"], start: "q0", accept: [], transitions: [] } } } as unknown as SimulationBlock;
-    expect(machineDesignKey(block)).toEqual({ kind: "machine-design", rules: { machine: "TM", alphabet: ["a", "b"], maxStates: 5, mode: "compute", leftEnd: true, maxLength: 6 }, reference: { states: ["q0"], start: "q0", accept: [], transitions: [] } });
+    expect(machineDesignKey(block)).toEqual({ kind: "machine-design", rules: { machine: "TM", alphabet: ["a", "b"], maxStates: 5, mode: "compute", leftEnd: true, maxLength: 6 }, reference: { states: ["q0"], start: "q0", accept: [], transitions: [] } , words: ["a"] });
     const bare = { ...block, config: { ...(block.config as object), task: { intro: "i", machine: "PDA", alphabet: ["a"], leftEnd: false } } } as unknown as SimulationBlock;
     expect((machineDesignKey(bare) as { rules: unknown }).rules).toEqual({ machine: "PDA", alphabet: ["a"] });
     expect(machineDesignKey({ ...block, version: 2 } as SimulationBlock)).toBeNull();

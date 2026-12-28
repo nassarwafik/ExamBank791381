@@ -177,6 +177,7 @@ export default {
             intro: "ابنِ أوتومات الراصّة كاملًا بالحالات q0 حتى q10 كما في الرسم: الانتقالات بين q0 وq1 كما هي، وأكمِل رأس الراصّة والعمليّة في الانتقالات 1–17، وعلّم حالات القبول.",
             reference: PDA_8, maxStates: 11,
             accept: ["ac", "abcc", "aabbbc", "aaaccc", "aabbbbcc"], reject: ["aabb", "aaabcc", "abc", "aabbc"],
+            probes: ["abbbcccc", "aaaccbcc", "aaaaaccccc", "aaabbccccc", "aabbbbbccc", "aaaabbaccc", "aabbbaaccc", "aaaabbbbbbbbcccc"],
             lang: L8, langMax: 9,
             why: `
               كل a تدفع رمزًا: S أوّلًا، ثم A. وq0 وq1 تتذكّران زوجيّة n.

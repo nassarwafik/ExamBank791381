@@ -396,6 +396,7 @@ export const isAutomatonDesignBlock = (block: { type: string; simulationType?: u
  *   • task      — PUBLIC: the statement, the machine (PDA / TM), the input alphabet, the state limit, for a TM the mode («recognize» a
  *                 language / «compute» a function, the answer between two $) and the left-end mark, the longest word tried, examples;
  *   • reference — the PRIVATE reference machine (the automaton-trace format of its kind): never served, judged on the server only;
+ *   • probes    — PRIVATE (EDU-13): words longer than the length tried, which the judge runs too, with the page's example words;
  *   • feedback  — right / wrong messages, hints and the explanation: never served.
  * The served body keeps `task` only and carries `serverCheck: true` (checkIndex.ts servedBlock).
  */
@@ -414,6 +415,7 @@ export interface MachineDesignTask {
 export interface MachineDesignConfig {
   task: MachineDesignTask;
   reference?: Record<string, unknown>;
+  probes?: string[];
   feedback?: { correctFeedback?: string; incorrectFeedback?: string; hints?: string[]; explanation?: string };
 }
 /** A machine-design block (any version). A plain boolean, as isAutomatonDesignBlock. */

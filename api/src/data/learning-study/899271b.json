@@ -141,7 +141,19 @@
                 "to": "q6"
               }
             ]
-          }
+          },
+          "words": [
+            "abcdd",
+            "abbccdd",
+            "aaabcdd",
+            "abcbcddd",
+            "aabcdd",
+            "abcd",
+            "acdd",
+            "abddd",
+            "abcccdd",
+            "abcbddd"
+          ]
         }
       }
     },
@@ -334,7 +346,16 @@
                 "to": "q2"
               }
             ]
-          }
+          },
+          "words": [
+            "",
+            "abba",
+            "aabbbbaa",
+            "a",
+            "abb",
+            "abbaa",
+            "aabba"
+          ]
         }
       }
     },
@@ -658,7 +679,18 @@
                 "to": "q5"
               }
             ]
-          }
+          },
+          "words": [
+            "010",
+            "0110",
+            "0010",
+            "000110",
+            "01",
+            "00010",
+            "10",
+            "0001",
+            "000010010"
+          ]
         }
       }
     },
@@ -1096,7 +1128,12 @@
                 "to": "q11"
               }
             ]
-          }
+          },
+          "words": [
+            "11#111",
+            "111#11",
+            "1#1"
+          ]
         }
       }
     },
@@ -1429,7 +1466,25 @@
                 "to": "q5"
               }
             ]
-          }
+          },
+          "words": [
+            "",
+            "abbbb",
+            "cb",
+            "ccbb",
+            "abcbbbb",
+            "ab",
+            "abbb",
+            "cbb",
+            "ba",
+            "abbcbbb",
+            "abbbcbb",
+            "ccabbbbbb",
+            "ababbbbbbb",
+            "abcccbbbbbb",
+            "cccabbbbbbb",
+            "abcabbbbbbbb"
+          ]
         }
       }
     },
@@ -1876,7 +1931,29 @@
                 "to": "q8"
               }
             ]
-          }
+          },
+          "words": [
+            "aabb",
+            "abbc",
+            "ac",
+            "aabbcc",
+            "aaabbccc",
+            "aabbc",
+            "aaaabbcc",
+            "abc",
+            "a",
+            "aaaabbbb",
+            "aaacbbcc",
+            "aaaccbbc",
+            "aabbcccc",
+            "aaaccccc",
+            "aaabbbccc",
+            "aaaaaccccc",
+            "aaabbbbccc",
+            "aaabbcbbcc",
+            "aaaabbaccc",
+            "aaabbabbbb"
+          ]
         }
       }
     },
@@ -1993,7 +2070,17 @@
                 "to": "q5"
               }
             ]
-          }
+          },
+          "words": [
+            "abacc",
+            "abbaacc",
+            "aabacccc",
+            "abac",
+            "aabacc",
+            "abbacc",
+            "bacc",
+            "abbbaaacc"
+          ]
         }
       }
     },
@@ -2411,7 +2498,12 @@
                 "to": "q10"
               }
             ]
-          }
+          },
+          "words": [
+            "111111111",
+            "11111111",
+            "1"
+          ]
         }
       }
     },
@@ -2561,7 +2653,20 @@
                 "to": "q5"
               }
             ]
-          }
+          },
+          "words": [
+            "aacc",
+            "aaaccc",
+            "aabcccc",
+            "acc",
+            "aac",
+            "aabccc",
+            "aabbcc",
+            "aaaacccc",
+            "aabcacccc",
+            "aabbaccccccc",
+            "aabbbcccccccc"
+          ]
         }
       }
     },
@@ -2757,7 +2862,17 @@
                 "to": "q7"
               }
             ]
-          }
+          },
+          "words": [
+            "bccaaaa",
+            "bbccaaaaa",
+            "bccccaaaaa",
+            "bcaaaa",
+            "bccaaa",
+            "bcccaaaa",
+            "ccaaa",
+            "bbbbccccaaaaaaaa"
+          ]
         }
       }
     },
@@ -2936,7 +3051,20 @@
                 "to": "q6"
               }
             ]
-          }
+          },
+          "words": [
+            "abba",
+            "aabbba",
+            "abbbaa",
+            "aba",
+            "abb",
+            "abbaa",
+            "bba",
+            "aaaabbbbba",
+            "aaabbabbba",
+            "abbbbbaaaa",
+            "abbbbaabaa"
+          ]
         }
       }
     },
@@ -3263,7 +3391,12 @@
                 "to": "q10"
               }
             ]
-          }
+          },
+          "words": [
+            "aab#bba",
+            "a#b",
+            "ab#ab"
+          ]
         }
       }
     },
@@ -3575,7 +3708,26 @@
                 "to": "q10"
               }
             ]
-          }
+          },
+          "words": [
+            "ac",
+            "abcc",
+            "aabbbc",
+            "aaaccc",
+            "aabbbbcc",
+            "aabb",
+            "aaabcc",
+            "abc",
+            "aabbc",
+            "abbbcccc",
+            "aaaccbcc",
+            "aaaaaccccc",
+            "aaabbccccc",
+            "aabbbbbccc",
+            "aaaabbaccc",
+            "aabbbaaccc",
+            "aaaabbbbbbbbcccc"
+          ]
         }
       }
     },
@@ -4104,7 +4256,15 @@
                 "to": "q11"
               }
             ]
-          }
+          },
+          "words": [
+            "10110#11100",
+            "0#1",
+            "01#01",
+            "000#000",
+            "101#010",
+            "0110#0011"
+          ]
         }
       }
     },
@@ -4522,7 +4682,24 @@
                 "to": "q5"
               }
             ]
-          }
+          },
+          "words": [
+            "",
+            "aac",
+            "bc",
+            "aabcc",
+            "aaaacc",
+            "a",
+            "aacc",
+            "abc",
+            "bcc",
+            "aabccbc",
+            "aaaacbcc",
+            "aaaabbcccc",
+            "aaaabccbcc",
+            "aabbbbccccc",
+            "aaaaaaaacccc"
+          ]
         }
       }
     },
@@ -4677,7 +4854,14 @@
                 "to": "q6"
               }
             ]
-          }
+          },
+          "words": [
+            "110",
+            "1011",
+            "1",
+            "10000",
+            "10010"
+          ]
         }
       }
     }

@@ -194,7 +194,6 @@ describe("899271b — every «ابنِ الآلة» is proven through the real s
   const designs = authored.filter(a => a.block.type === "simulation" && (a.block.simulationType === "automaton-design" || a.block.simulationType === "machine-design"));
   it("there are machines to build", () => { expect(designs.length).toBeGreaterThan(0); });
   for (const { exam, page, block } of designs) {
-    const exam_ = exam, page_ = page;
     it(exam + " · " + page, () => {
       const cfg = block.config as { task: { machine: string; alphabet: string[]; maxStates?: number; examples?: { accept?: string[]; reject?: string[] } }; reference: Record<string, unknown> };
       const sim = { ...block, id: "x" } as unknown as SimulationBlock;
@@ -236,15 +235,8 @@ describe("899271b — every «ابنِ الآلة» is proven through the real s
         const v = evaluateMachineDesign(key, { kind: "machine-design", machine: block._machine });
         expect([v.status, v.correct]).toEqual(["judged", true]);
         const nothing = evaluateMachineDesign(key, { kind: "machine-design", machine: { states: ["q0"], start: "q0", accept: [], transitions: [] } });
-        if (block._shallow) {
-          // the shortest word is longer than the judge's length: the page tells the learner so (checked here), the reveal does the rest
-          const page = authored.filter(a => a.page === page_ && a.exam === exam_).map(a => JSON.stringify(a.block)).join(" ");
-          expect(page, "a shallow check is announced on its page").toMatch(/الفحص هنا محدود/);
-          expect(all.filter(w => lang(w)).length, "shallow: no word of the language within the judged length").toBeGreaterThanOrEqual(0);
-        } else {
-          expect(nothing.correct).toBe(false);
-          expect(lang(nothing.counterexample.word)).toBe(true);
-        }
+        expect(nothing.correct).toBe(false);
+        expect(lang(nothing.counterexample.word)).toBe(true);
       }
     });
   }
