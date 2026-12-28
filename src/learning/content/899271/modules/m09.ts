@@ -452,7 +452,7 @@ const m09: ContentModule = {
                   "text": "نعود إلى المرآة غير المعلّمة "
                 },
                 {
-                  "text": "L = {wR(w) | w فوق {a,b}}",
+                  "text": "L = {wR(w) | w ∈ {a,b}*}",
                   "dir": "ltr"
                 },
                 {
@@ -664,7 +664,7 @@ const m09: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "L = {a²ⁿbᵐcᵏ | n, m ≥ 0، 0 < k ≤ n + m}",
+                  "text": "L = {a²ⁿbᵐcᵏ | n, m ≥ 0, 0 < k ≤ n + m}",
                   "dir": "ltr"
                 },
                 {
@@ -963,7 +963,7 @@ const m09: ContentModule = {
               "rows": [
                 [
                   "كيف نقرأ السؤال؟",
-                  "ثلاث مجموعات بالترتيب a ثم b ثم c. عدد c يساوي **مجموع** عدد a وعدد b."
+                  "ثلاث مجموعات بالترتيب a ثم b ثم c. عدد c يساوي مجموع عدد a وعدد b."
                 ],
                 [
                   "ما المعطى؟",

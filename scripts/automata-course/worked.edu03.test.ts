@@ -34,6 +34,9 @@ describe("EDU-03 — the pages", () => {
     expect(() => W.WORKED(all)).not.toThrow();
     for (const k of Object.keys(all)) { expect(() => W.WORKED({ ...all, [k]: "" }), k).toThrow(/missing/); if (Array.isArray(all[k as keyof typeof all])) expect(() => W.WORKED({ ...all, [k]: [] }), k).toThrow(/missing/); }
   });
+  it("no table cell, title or caption shows an authored mark (** or a backtick)", () => {
+    for (const p of ours) for (const b of p.blocks.filter(b => b.type === "table" || b.type === "heading")) expect(text([b.headers, b.rows, b.caption, b.text, b.title]), b.id).not.toMatch(/\*\*|`/);
+  });
   it("five worked examples in units 4, 5, 8, 9 and 10: reading, given, asked, plan, steps with reasons, machine, check, mistakes", () => {
     const worked = ours.filter(p => text(p.blocks).includes("كيف نختار الطريق؟") && text(p.blocks).includes("كيف نتحقّق؟"));
     expect(worked.map(p => p.id.slice(7))).toEqual(["m04-l02-p05", "m05-l03-p03", "m08-l02-p04", "m09-l01-p05", "m10-l03-p05"]);
