@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import App from "./App";
 import { EXAM_THEMES } from "./examTheme";
-import { LOAD, button, card, cardOrder, change, click, currentExam, makeExam, makePlan, makeQuestion, notice, ok, openFlatExam, resetBrowser, untilNotice } from "./test-setup/appHarness.h20";
+import { LOAD, builderError, button, card, cardOrder, change, click, currentExam, json, makeExam, makePlan, makeQuestion, notice, ok, openFlatExam, resetBrowser, untilError, untilNotice } from "./test-setup/appHarness.h20";
 
 beforeEach(resetBrowser);
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
@@ -60,6 +60,18 @@ describe("H2-0 pin — another exam takes the place of the open one", () => {
     await click(button("تحليل الطلب"));
     await waitFor(() => expect(document.querySelector(".plan-card h3")?.textContent).toBe("خطة جديدة"), LOAD);
     expect(document.getElementById("generated-exam")).toBeNull();
+  }, 30000);
+
+  it("the exam's warnings are listed; a save that succeeds clears the error of the one before", async () => {
+    const exam = makeExam([makeQuestion("q1")], { warnings: ["عدد أسئلة OSPF أقل من المطلوب."] });
+    const api = await openFlatExam(App, exam);
+    expect([...document.querySelectorAll(".warning-panel li")].map(li => li.textContent)).toEqual(["عدد أسئلة OSPF أقل من المطلوب."]);
+    api.routes["POST /api/save-exam-artifact"] = () => json(500, { ok: false, error: "تعذر الحفظ." });
+    await click(button("حفظ الامتحان"));
+    await untilError("تعذر الحفظ.");
+    api.routes["POST /api/save-exam-artifact"] = () => ok({ kind: "exam", blobName: "b", savedAt: "" });
+    await currentExam(api);
+    expect(builderError()).toBeNull();
   }, 30000);
 
   it("a template used from the teacher's copy opens its exam in the editor", async () => {

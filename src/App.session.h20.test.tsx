@@ -42,6 +42,14 @@ describe("H2-0 pin — signing in", () => {
     expect([teacher.headers.get("x-builder-token"), teacher.headers.get("Authorization")]).toEqual([TOKEN, "Bearer " + TOKEN]);
   }, 30000);
 
+  it("the form cannot be sent twice while its request is under way", async () => {
+    const api = installApi({ "POST /api/platform-login": () => new Promise<Response>(() => {}) });
+    render(<App />);
+    await signIn("T-7", "pw");
+    expect(button("جارٍ الدخول...").disabled).toBe(true);
+    expect(api.to("POST /api/platform-login")).toHaveLength(1);
+  }, 30000);
+
   it("an answer without a role is a teacher's session, without a name an empty one", async () => {
     installApi({ "POST /api/platform-login": () => ok({ token: TOKEN }) });
     render(<App />);

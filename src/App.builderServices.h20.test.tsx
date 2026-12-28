@@ -37,6 +37,19 @@ const last = (api: Api, key: string) => {
   expect([sent.headers.get("x-builder-token"), sent.headers.get("Authorization")], key + " carries the teacher's session").toEqual([TOKEN, "Bearer " + TOKEN]);
   return sent;
 };
+/** Records the raw uploads (they go through XMLHttpRequest, for their progress) and refuses each. */
+function recordUploads() {
+  const uploads: { url: string; headers: Record<string, string>; body: unknown }[] = [];
+  vi.stubGlobal("XMLHttpRequest", class {
+    status = 0; responseText = ""; upload = {}; onload: (() => void) | null = null; onerror = null;
+    private item = { url: "", headers: {} as Record<string, string>, body: undefined as unknown };
+    open(_method: string, url: string) { this.item.url = url; }
+    setRequestHeader(name: string, value: string) { this.item.headers[name] = value; }
+    send(body: unknown) { this.item.body = body; uploads.push(this.item); this.status = 500; this.responseText = "{}"; this.onload?.(); }
+  });
+  return uploads;
+}
+const dirty = () => document.querySelector(".save-status-line strong")?.textContent;
 const nav = (name: string) => click(within(screen.getByRole("complementary", { name: "التنقل الرئيسي" })).getByRole("button", { name }));
 
 describe("H2-0 pin — the structured builder's services", () => {
@@ -88,14 +101,7 @@ describe("H2-0 pin — the structured builder's services", () => {
   }, 30000);
 
   it("simulations and 3D models are listed through the session, and their uploads carry it too", async () => {
-    const uploads: { url: string; headers: Record<string, string>; body: unknown }[] = [];
-    vi.stubGlobal("XMLHttpRequest", class {
-      status = 0; responseText = ""; upload = {}; onload: (() => void) | null = null; onerror = null;
-      private item = { url: "", headers: {} as Record<string, string>, body: undefined as unknown };
-      open(_method: string, url: string) { this.item.url = url; }
-      setRequestHeader(name: string, value: string) { this.item.headers[name] = value; }
-      send(body: unknown) { this.item.body = body; uploads.push(this.item); this.status = 500; this.responseText = "{}"; this.onload?.(); }
-    });
+    const uploads = recordUploads();
     const api = await openStructured({ "GET /api/simulators": () => ok({ packages: [{ packageId: "s1" }] }), "GET /api/simulators/s1": () => ok({ versions: [{ packageHash: "h" }] }), "GET /api/mesh-assets": () => ok({ assets: [{ bad: true }] }) });
     const { simulations, meshAssets } = builder();
     expect(await simulations!.list()).toEqual([{ packageId: "s1" }]);
@@ -165,6 +171,41 @@ describe("H2-0 pin — which exam is the active one", () => {
     expect([cardOrder(), screen.queryByRole("button", { name: CONTINUE }), document.querySelector(".plan-card")]).toEqual([["i1"], null, null]);
   }, 30000);
 
+  it("a flat library copy lets the structured exam go too", async () => {
+    await openStructured();
+    await leaveBuilder();
+    await nav("بنك الامتحانات");
+    await screen.findByText("BANK", {}, LOAD);
+    await act(async () => { bank().onCopyLibraryExamToBuilder({ questions: [makeQuestion("i1")] } as never, "امتحان المكتبة"); });
+    expect([cardOrder(), screen.queryByRole("button", { name: CONTINUE })]).toEqual([["i1"], null]);
+  }, 30000);
+
+  it("a saved structured exam opens in the builder and closes the list; saving it reads an open list again", async () => {
+    const structured = { examId: "S1", title: "منظّم", status: "draft", sections: [{ sectionId: "s1", title: "أ", questions: [] }] };
+    const api = installApi(savedExamRoutes(structured));
+    await openBuilder(App);
+    await click(button("📚 الامتحانات المحفوظة"));
+    await click(await screen.findByRole("button", { name: "فتح وتعديل" }, LOAD));
+    await screen.findByText("BUILDER", {}, LOAD);
+    expect([builder().exam.examId, builder().saveState, document.querySelector(".saved-exams-panel")]).toEqual(["S1", "saved", null]);
+    await leaveBuilder();
+    await click(button("📚 الامتحانات المحفوظة"));
+    await screen.findByText(SAVED.title, {}, LOAD);
+    await click(button(CONTINUE));
+    const reads = api.to("GET /api/saved-exams").length;
+    await act(async () => { await builder().onSave!("draft"); });
+    await waitFor(() => expect(api.to("GET /api/saved-exams")).toHaveLength(reads + 1), LOAD);
+  }, 30000);
+
+  it.each([["building an exam of imported questions", "onBuildNewExam"], ["adding imported questions to the open exam", "onAppendToExam"]] as const)("%s is unsaved work", async (_name, action) => {
+    await openFlatExam(App, makeExam([makeQuestion("q1")]));
+    expect(dirty()).toBe("محفوظ");
+    await nav("استيراد من ملف");
+    await screen.findByText("IMPORT", {}, LOAD);
+    await act(async () => { importPanel()[action]([makeQuestion("i1")]); });
+    expect(dirty()).toBe("تغييرات غير محفوظة");
+  }, 30000);
+
   it("a saved exam opened from the bank page is shown in the builder; a structured library exam opens as a new exam of its own", async () => {
     installApi(savedExamRoutes(makeExam([makeQuestion("q1")])));
     await openBuilder(App);
@@ -186,7 +227,7 @@ describe("H2-0 pin — which exam is the active one", () => {
   // The import session is forgotten at sign-out. TODAY the open structured exam and the open list of saved exams are NOT: the
   // next teacher to sign in on the same tab without a reload finds them (reported to the owner: phase record §4).
   it("TODAY signing out keeps the structured exam and the saved exams already listed for whoever signs in next", async () => {
-    installApi({ ...savedExamRoutes(null), "POST /api/platform-login": () => ok({ role: "teacher", token: "second-token", displayName: "أ. ليلى" }) });
+    const api = installApi({ ...savedExamRoutes(null), "POST /api/platform-login": () => ok({ role: "teacher", token: "second-token", displayName: "أ. ليلى" }) });
     await openBuilder(App);
     await nav("استيراد من ملف");
     await screen.findByText("IMPORT", {}, LOAD);
@@ -207,6 +248,11 @@ describe("H2-0 pin — which exam is the active one", () => {
     await screen.findByText("BUILDER", {}, LOAD);
     expect(builder().exam.title).toBe("امتحان المعلم الأول");
     expect(screen.getByText(SAVED.title)).toBeTruthy();
+    // …but every request of the builder now carries the session of the teacher who signed in.
+    const uploads = recordUploads();
+    await builder().bankPicker!.list();
+    await builder().simulations!.upload(new File(["x"], "a.zip", { type: "application/zip" }));
+    expect([api.to("GET /api/bank-questions")[0].headers.get("x-builder-token"), uploads[0].headers["x-builder-token"], uploads[0].headers.Authorization]).toEqual(["second-token", "second-token", "Bearer second-token"]);
     await nav("استيراد من ملف");
     await screen.findByText("IMPORT", {}, LOAD);
     expect(importPanel().session.filterTopic).toBe("");

@@ -89,6 +89,7 @@ describe("H2-0 pin — one instruction for the whole exam", () => {
       [BANK]: sent => ok({ question: makeQuestion("new", { bankQuestionId: "b-" + sent.body.question.examQuestionId, familyKey: "f-" + sent.body.question.examQuestionId, text: "من المخزن", marks: 1 }) }),
       [AI]: sent => ok({ question: { ...sent.body.question, text: "عدّله: " + sent.body.instruction } })
     });
+    await change(document.querySelector(".model-picker select"), "openai");
     await run("  اجعل الامتحان أسهل ");
     const ask = await dialog();
     expect(ask.textContent).toContain("سيُستبدل سؤالان.");
@@ -96,13 +97,13 @@ describe("H2-0 pin — one instruction for the whole exam", () => {
     expect([api.to(BANK).length, api.to(AI).length]).toEqual([0, 0]);
     await click(within(ask).getByRole("button", { name: "تطبيق التعديلات" }));
     await untilNotice("✓ تم تطبيق التعليمات العامة على 6 عملية. الأسئلة المثبتة لم تتغير.");
-    expect(api.bodies(ANALYSE)).toEqual([{ instruction: "اجعل الامتحان أسهل", exam, provider: "glm" }]);
+    expect(api.bodies(ANALYSE)).toEqual([{ instruction: "اجعل الامتحان أسهل", exam, provider: "openai" }]);
     const ids = ["bank-q1", "bank-q2", "bank-q3", "bank-q4"], families = ["family-q1", "family-q2", "family-q3", "family-q4"];
     expect(api.bodies(BANK)).toEqual([
       { question: exam.questions[0], topic: "VLAN", difficulty: 3, presentationType: "open", usedBankQuestionIds: ids, usedFamilyKeys: families },
       { question: exam.questions[3], usedBankQuestionIds: [...ids, "b-q1"], usedFamilyKeys: [...families, "f-q1"] }                 // …and what the first one brought
     ]);
-    expect(api.bodies(AI).map(b => [b.action, b.question.examQuestionId, b.question.text, b.instruction, b.provider])).toEqual([["modify", "q2", "نص السؤال q2", "أسهل", "glm"], ["modify", "q4", "من المخزن", "اجعل الامتحان أسهل", "glm"]]);
+    expect(api.bodies(AI).map(b => [b.action, b.question.examQuestionId, b.question.text, b.instruction, b.provider])).toEqual([["modify", "q2", "نص السؤال q2", "أسهل", "openai"], ["modify", "q4", "من المخزن", "اجعل الامتحان أسهل", "openai"]]);
     const saved = (await currentExam(api)).questions;
     expect(saved.map(q => [q.examQuestionId, q.text, q.marks, q.history.length])).toEqual([["q1", "من المخزن", 10, 1], ["q2", "عدّله: أسهل", 10, 1], ["q3", "نص السؤال q3", 10, 0], ["q4", "عدّله: اجعل الامتحان أسهل", 10, 2]]);
     expect(field().value).toBe("");

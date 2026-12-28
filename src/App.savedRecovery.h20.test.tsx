@@ -108,6 +108,11 @@ describe("H2-0 pin — the local recovery draft of a flat exam", () => {
     ]);
     await waitFor(() => expect(document.querySelector(".save-status-line")?.textContent).toContain("توجد نسخة استرجاع محلية"));
     expect(bar()).toBeTruthy();
+    await change(document.querySelector(".prompt-card textarea"), "طلب آخر بلا تعديل بعده");      // the request alone is written too
+    await waitFor(() => expect(stored().examPrompt).toBe("طلب آخر بلا تعديل بعده"), LOAD);
+    await click(button("👨‍🏫 نسخة المعلم"));
+    await click(button("استعادة"));
+    expect(document.getElementById("generated-exam")?.className).toBe("generated-exam preview-edit");
     await click(button("💾 حفظ نسخة جديدة"));
     await untilNotice("✓ تم حفظ نسخة جديدة، وأنت الآن تعمل على النسخة الجديدة.");
     expect([bar(), localStorage.getItem(KEY)]).toEqual([null, null]);

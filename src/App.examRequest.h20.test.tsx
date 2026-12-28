@@ -92,6 +92,10 @@ describe("H2-0 pin — analysing a request and creating the exam from the bank",
     expect(api.bodies("POST /api/generate-exam")).toEqual([{ plan: { ...plan, totalQuestions: 2, excludedTopics: ["OSPF", "VLAN"], allowedDifficulties: [2, 4], allowedTypes: ["multipleChoice", "open"] } }]);
     expect(document.querySelector(".save-status-line strong")?.textContent).toBe("تغييرات غير محفوظة");
     expect(await currentExam(api)).toEqual({ ...generated, metadata: { ...DEFAULT_METADATA, school: "مدرسة الخادم" } });
+    api.routes["POST /api/generate-exam"] = () => json(422, { ok: false, error: "لا توجد أسئلة كافية." });
+    await click(button("إنشاء الامتحان"));
+    await untilError("لا توجد أسئلة كافية.");
+    expect(document.getElementById("generated-exam")).toBeNull();                             // the former exam does not come back
   }, 30000);
 
   it("the count is kept between 1 and 40, a larger request says so, and fewer matching questions than the count block the creation", async () => {

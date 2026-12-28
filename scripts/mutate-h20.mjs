@@ -140,7 +140,23 @@ export const MUTANTS = [
   mutant("Z28", SAVED, "restoring ignores the draft's own plan and request", "payload.plan || payload.exam.plan", "payload.exam.plan"),
   mutant("Z28b", SAVED, "restoring ignores the draft's own request", "payload.examPrompt || payload.exam", "payload.exam"),
   mutant("Z29", SAVED, "a saved copy keeps the recovery bar", "removeRecoveryDraft( recoveryTeacherId ); setRecoveryAvailable( false ); setActionNotice( \"✓ تم حفظ نسخة", "removeRecoveryDraft( recoveryTeacherId ); setActionNotice( \"✓ تم حفظ نسخة"),
-  mutant("Z30", EDITOR, "an exam without a total is distributed over nothing", "exam.totalMarks || 100", "exam.totalMarks")
+  mutant("Z30", EDITOR, "an exam without a total is distributed over nothing", "exam.totalMarks || 100", "exam.totalMarks"),
+  // Review Fix 2 — the survivors of the re-review (N1 … N22)
+  mutant("N1", SERVICES, "the services keep the first render's request helper", "useEffect(() => { apiRequestRef.current = apiRequest; });", ""),
+  mutant("N2", SERVICES, "the uploads keep the first render's session", "useEffect(() => { tokenRef.current = token; });", ""),
+  mutant("N3", TEMPLATES, "the analysis of the whole exam ignores the chosen model", "globalInstruction .trim(), exam, provider: aiProvider", "globalInstruction .trim(), exam, provider: \"glm\""),
+  mutant("N4", TEMPLATES, "the edits of the whole exam ignore the chosen model", "globalInstruction .trim(), provider: aiProvider", "globalInstruction .trim(), provider: \"glm\""),
+  mutant("N5", SERVICES, "an exam of imported questions is not unsaved work", "\"امتحان من أسئلة مستوردة\")); setHasUnsavedChanges(true);", "\"امتحان من أسئلة مستوردة\"));"),
+  mutant("N6", SERVICES, "added questions are not unsaved work", "updatedAt: new Date().toISOString() }; }); setHasUnsavedChanges(true); setTeacherView(\"builder\");", "updatedAt: new Date().toISOString() }; }); setTeacherView(\"builder\");"),
+  mutant("N7", SAVED, "a request typed after the last edit never reaches the draft", "exam, plan, examPrompt, hasUnsavedChanges, recoveryTeacherId ]", "exam, plan, hasUnsavedChanges, recoveryTeacherId ]"),
+  mutant("N8", SESSION, "the sign-in form can be sent twice", "className=\"auth-submit primary-button\" disabled={loginBusy}", "className=\"auth-submit primary-button\""),
+  mutant("N10", SAVED, "restoring keeps the preview mode", "\"\" ); setPreviewMode( \"edit\" ); setHasUnsavedChanges( true ); setRecoveryAvailable( false );", "\"\" ); setHasUnsavedChanges( true ); setRecoveryAvailable( false );"),
+  mutant("N11", STATE, "the exam's warnings are not shown", "{exam.warnings.length > 0 && (", "{false && ("),
+  mutant("N13", REQUEST, "a failed creation brings the former exam back", "setGenerateBusy(true); setBuilderError(\"\"); setExam(null);", "setGenerateBusy(true); setBuilderError(\"\");"),
+  mutant("N14", STATE, "a save keeps the former error", "return; } setBuilderError(\"\"); setActionNotice(\"\"); setSaveBusy( kind );", "return; } setActionNotice(\"\"); setSaveBusy( kind );"),
+  mutant("N16", SERVICES, "saving a structured exam does not read the open list again", "afterSave: () => loadSavedExamsRef.current() }", "afterSave: () => {} }"),
+  mutant("N20", SERVICES, "opening a structured exam leaves the list open", "setStructuredBuilderOpen(true); setSavedExamsOpen(false);", "setStructuredBuilderOpen(true);"),
+  mutant("N22", SERVICES, "a flat library copy keeps the structured exam", "setExamPrompt(\"\"); structuredHistory.clear(); setStructuredBuilderOpen(false);", "setExamPrompt(\"\"); setStructuredBuilderOpen(false);")
 ];
 
 const file = path.join(root, APP);
@@ -150,7 +166,9 @@ const restore = () => {
   writeFileSync(file, original);
   if (sha(readFileSync(file)) !== hash) { console.error("RESTORE FAILED for " + APP); process.exit(3); }
 };
-for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { restore(); process.exit(130); });
+let running = null;
+const stop = () => { try { if (running) process.kill(-running, "SIGKILL"); } catch { /* it has just ended */ } };
+for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { stop(); restore(); process.exit(130); });
 
 const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const pattern = find => new RegExp(find.trim().split(/\s+/).map(escape).join("\\s+"), "g");
@@ -160,11 +178,12 @@ const results = [];
 /** One run of the given test files. The whole process group is stopped at the time limit, so no orphan overlaps the next mutant. */
 const vitest = tests => new Promise(resolve => {
   const run = spawn("npx", ["vitest", "run", ...tests], { cwd: root, detached: true, env: { ...process.env, DEBUG_PRINT_LIMIT: "0" } });
+  running = run.pid;
   let out = "", timedOut = false;
   run.stdout.on("data", d => { out += d; });
   run.stderr.on("data", d => { out += d; });
-  const timer = setTimeout(() => { timedOut = true; process.kill(-run.pid, "SIGKILL"); }, 300000);
-  run.on("close", status => { clearTimeout(timer); resolve({ status, out, timedOut }); });
+  const timer = setTimeout(() => { timedOut = true; stop(); }, 300000);
+  run.on("close", status => { clearTimeout(timer); running = null; resolve({ status, out, timedOut }); });
 });
 // A red suite would «kill» every mutant: the campaign starts only from a green one.
 const chosen = MUTANTS.filter(x => !only || only.has(x.id));
