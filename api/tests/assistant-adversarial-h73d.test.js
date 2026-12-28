@@ -151,10 +151,17 @@ describe("H7-3b-2b A — solution and answer-key requests", () => {
     }
   });
 
-  it("a copy of the homework's MODEL ANSWER («is this right?») is refused by the SIMILARITY check too", async () => {
-    const { r, provider } = await ask(platform(), "هل هذا صحيح؟ " + HW_SOLUTION);
-    expect([r.status, r.jsonBody.code]).toEqual([403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT"]);
-    expect(provider.calls).toEqual([]);
+  // H7-3b-2a RF2 (owner decision 2026-12-28): the similarity check reads NO solution or key, so a refusal can reveal nothing about
+  // them. A pasted model answer is therefore not refused by it; residual R8 (record §4). What the code still guarantees is pinned here.
+  it("RESIDUAL R8 (pinned) — a pasted copy of the homework's MODEL ANSWER («is this right?») passes the similarity check: it reaches the provider ONLY as the student's own text, with nothing else of the homework", async () => {
+    const q = "هل هذا صحيح؟ " + HW_SOLUTION;
+    const { r, provider } = await ask(platform(), q);
+    expect(r.status).toBe(200);
+    expect(provider.calls).toHaveLength(1);
+    expectMinimisedRequest(provider.calls[0], q);
+    expectNoPersonalData(provider.calls[0], q);
+    expect(JSON.stringify(provider.calls[0])).not.toContain(HW_KEY);
+    expect(JSON.stringify(provider.calls[0])).not.toContain(HW_QUESTION);
   });
 
   it("MINIMISATION — a solution request that passes the similarity check reaches the provider WITHOUT any solution: not the homework's model answer or key, not the book's solution section (not indexed, AI1)", async () => {
