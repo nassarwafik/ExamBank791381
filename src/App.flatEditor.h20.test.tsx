@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import App, { type ExamQuestion } from "./App";
 import { legacyTypeConversionInstruction } from "./legacyTypeConversionInstruction";
-import { LOAD, NOW, button, card, cardOrder, change, click, currentExam, deferred, freezeDate, json, makeExam, makeQuestion, notice, ok, openFlatExam, resetBrowser, untilError, untilNotice } from "./test-setup/appHarness.h20";
+import { LOAD, NOW, builderError, button, card, cardOrder, change, click, currentExam, deferred, freezeDate, json, makeExam, makeQuestion, notice, ok, openFlatExam, resetBrowser, untilError, untilNotice } from "./test-setup/appHarness.h20";
 
 beforeEach(resetBrowser);
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
@@ -141,7 +141,7 @@ describe("H2-0 pin — replacing a question and its undo history", () => {
 
   it("a locked question refuses every replacement; a request in flight disables its own question only", async () => {
     const wait = deferred<Response>();
-    await openFlatExam(App, makeExam([makeQuestion("q1", { locked: true, aiInstruction: "أسهل" }), makeQuestion("q2"), makeQuestion("q3")]), { [BANK]: () => wait.promise });
+    const api = await openFlatExam(App, makeExam([makeQuestion("q1", { locked: true, aiInstruction: "أسهل" }), makeQuestion("q2"), makeQuestion("q3")]), { [BANK]: () => wait.promise });
     const controls = (id: string) => [button("🔄 تغيير السؤال", card(id)), ...selects(id), button("✨ بناء سؤال خارجي", card(id))].map(c => (c as HTMLButtonElement).disabled);
     expect(controls("q1")).toEqual([true, true, true, true]);
     expect(button("🤖 تطبيق التعديل", card("q1")).disabled).toBe(true);
@@ -152,6 +152,10 @@ describe("H2-0 pin — replacing a question and its undo history", () => {
     await untilError("لا يوجد بديل مناسب.");
     expect(controls("q2")).toEqual([false, false, false, false]);
     expect(text("q2")).toBe("نص السؤال q2");
+    api.routes[BANK] = () => ok({ question: replacement("n1") });
+    await click(button("🔄 تغيير السؤال", card("q2")));
+    await waitFor(() => expect(text("q2")).toBe("بديل n1"));
+    expect(builderError()).toBeNull();
   }, 30000);
 
   it("the AI edit sends the trimmed instruction and the chosen model; the external question sends no instruction", async () => {
@@ -169,10 +173,11 @@ describe("H2-0 pin — replacing a question and its undo history", () => {
     const question = makeQuestion("q1", { image, aiInstruction: "تعليمة", history: [makeQuestion("old")] });
     const converted = makeQuestion("x", { text: "بعد التحويل", presentationType: "multipleChoice", section: "INFRASTRUCTURE", topic: "OSPF", secondaryTopics: [], difficulty: 5, difficultyLabel: "Advanced", marks: 1 });
     const api = await openFlatExam(App, makeExam([question]), { [AI]: () => ok({ question: converted }) });
+    await change(document.querySelector(".model-picker select"), "openai");
     await change(selects("q1")[1], "multipleChoice");
     await untilNotice("✓ تم تحويل السؤال إلى أمريكي مع الحفاظ على نفس السؤال.");
     expect(api.bodies(AI)).toEqual([JSON.parse(JSON.stringify({
-      action: "modify", provider: "glm", instruction: legacyTypeConversionInstruction("multipleChoice", "أمريكي"),
+      action: "modify", provider: "openai", instruction: legacyTypeConversionInstruction("multipleChoice", "أمريكي"),
       question: { ...question, presentationType: "multipleChoice", aiInstruction: "", image: { ...image, assets: [] }, history: [], redoStack: [] }
     }))]);
     expect(withoutHistory((await currentExam(api)).questions[0])).toEqual({ ...converted, examQuestionId: "q1", section: "BASIC", topic: "IPV4", secondaryTopics: ["SUBNET"], difficulty: 2, difficultyLabel: "Easy-Medium", marks: 10, image });
@@ -196,6 +201,11 @@ describe("H2-0 pin — distributing the marks", () => {
     await distribute("حسب الصعوبة");
     expect(notice()).toBe("✓ تم توزيع العلامات حسب الصعوبة.");
     expect((await currentExam(api)).questions.map(q => q.marks)).toEqual([3, 6, 11]);
+  }, 30000);
+  it("an exam without a total is distributed over 100", async () => {
+    const api = await openFlatExam(App, makeExam(three(), { totalMarks: 0 }));
+    await distribute("توزيع متساوٍ");
+    expect((await currentExam(api)).questions.map(q => q.marks)).toEqual([34, 33, 33]);
   }, 30000);
 });
 

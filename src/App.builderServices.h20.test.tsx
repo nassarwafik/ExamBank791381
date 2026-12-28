@@ -6,12 +6,12 @@
 // sends, with which session, and what it returns. The pages themselves have their own suites. Harness: src/test-setup/appHarness.h20.tsx.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ComponentProps } from "react";
-import { act, cleanup, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import App, { type ExamQuestion } from "./App";
 import type StructuredExamBuilder from "./StructuredExamBuilder";
 import type ImportQuestionsPanel from "./ImportQuestionsPanel";
 import type ExamBankPage from "./bank/ExamBankPage";
-import { DEFAULT_METADATA, LOAD, NOW, TOKEN, button, cardOrder, click, currentExam, freezeDate, installApi, json, makeExam, makeQuestion, ok, openBuilder, openFlatExam, resetBrowser, savedExamRoutes, type Api } from "./test-setup/appHarness.h20";
+import { DEFAULT_METADATA, LOAD, NOW, SAVED, TOKEN, button, cardOrder, change, click, currentExam, freezeDate, installApi, json, makeExam, makePlan, makeQuestion, ok, openBuilder, openFlatExam, resetBrowser, savedExamRoutes, type Api } from "./test-setup/appHarness.h20";
 
 type Of<T> = T extends (props: infer P) => unknown ? P : never;
 const probe = vi.hoisted(() => ({ builder: null as unknown, importPanel: null as unknown, bank: null as unknown }));
@@ -137,6 +137,79 @@ describe("H2-0 pin — the structured builder's services", () => {
     await click(button("🧱 تحويل إلى امتحان منظّم"));
     await screen.findByText("BUILDER", {}, LOAD);
     expect([builder().exam.examId, builder().exam.sections?.map(s => s.questions?.map(q => q.examQuestionId)), builder().saveState]).toEqual(["E1", [["q1"]], "dirty"]);
+  }, 30000);
+});
+
+describe("H2-0 pin — which exam is the active one", () => {
+  const CONTINUE = "🧱 متابعة تحرير الامتحان المنظّم";
+  const leaveBuilder = () => act(async () => { builder().onExit!(); });
+  const PLAN_ROUTES = { "POST /api/interpret-exam-request": () => ok({ plan: makePlan({ totalQuestions: 1 }), topics: [] }), "POST /api/exam-question-availability": () => ok({ availableCount: 9, topicFacets: [], difficultyFacets: [], typeFacets: [] }), "POST /api/generate-exam": () => ok({ exam: makeExam([makeQuestion("g1")]) }) };
+
+  it("an exam created from the bank, or built from imported questions, lets the structured one go", async () => {
+    await openStructured(PLAN_ROUTES);
+    await leaveBuilder();
+    await change(document.querySelector(".prompt-card textarea"), "طلب");
+    await click(button("تحليل الطلب"));
+    await waitFor(() => expect(button("إنشاء الامتحان").disabled).toBe(false), LOAD);
+    expect(button(CONTINUE)).toBeTruthy();                                                    // analysing alone does not
+    await click(button("إنشاء الامتحان"));
+    await waitFor(() => expect(cardOrder()).toEqual(["g1"]), LOAD);
+    expect(screen.queryByRole("button", { name: CONTINUE })).toBeNull();
+    await click(button("🧱 امتحان منظّم جديد"));
+    await screen.findByText("BUILDER", {}, LOAD);
+    await leaveBuilder();
+    expect([!!screen.queryByRole("button", { name: CONTINUE }), !!document.querySelector(".plan-card")]).toEqual([true, true]);
+    await nav("استيراد من ملف");
+    await screen.findByText("IMPORT", {}, LOAD);
+    await act(async () => { importPanel().onBuildNewExam([makeQuestion("i1")]); });
+    expect([cardOrder(), screen.queryByRole("button", { name: CONTINUE }), document.querySelector(".plan-card")]).toEqual([["i1"], null, null]);
+  }, 30000);
+
+  it("a saved exam opened from the bank page is shown in the builder; a structured library exam opens as a new exam of its own", async () => {
+    installApi(savedExamRoutes(makeExam([makeQuestion("q1")])));
+    await openBuilder(App);
+    await nav("بنك الامتحانات");
+    await screen.findByText("BANK", {}, LOAD);
+    await act(async () => { await bank().onOpenSavedExam(SAVED as never); });
+    expect([screen.queryByText("BANK"), cardOrder()]).toEqual([null, ["q1"]]);
+    await nav("بنك الامتحانات");
+    await screen.findByText("BANK", {}, LOAD);
+    const source = { examId: "LIB-1", title: "أصل", status: "final", sections: [{ sectionId: "s1", title: "أ", questions: [] }] };
+    await act(async () => { bank().onCopyLibraryExamToBuilder(source as never, "امتحان المكتبة"); });
+    await screen.findByText("BUILDER", {}, LOAD);
+    const copy = builder().exam;
+    expect(copy.examId).toBeTruthy();
+    expect(copy.examId).not.toBe("LIB-1");
+    expect([copy.title, copy.status, copy.sections, builder().saveState]).toEqual(["امتحان المكتبة (نسخة قابلة للتعديل)", "draft", source.sections, "dirty"]);
+  }, 30000);
+
+  // The import session is forgotten at sign-out. TODAY the open structured exam and the open list of saved exams are NOT: the
+  // next teacher to sign in on the same tab without a reload finds them (reported to the owner: phase record §4).
+  it("TODAY signing out keeps the structured exam and the saved exams already listed for whoever signs in next", async () => {
+    installApi({ ...savedExamRoutes(null), "POST /api/platform-login": () => ok({ role: "teacher", token: "second-token", displayName: "أ. ليلى" }) });
+    await openBuilder(App);
+    await nav("استيراد من ملف");
+    await screen.findByText("IMPORT", {}, LOAD);
+    await act(async () => { importPanel().onSessionChange(s => ({ ...s, filterTopic: "OSPF" })); });
+    await nav("باني الامتحان");
+    await click(button("📚 الامتحانات المحفوظة"));
+    await screen.findByText(SAVED.title, {}, LOAD);
+    await click(button("🧱 امتحان منظّم جديد"));
+    await screen.findByText("BUILDER", {}, LOAD);
+    await act(async () => { builder().onChange(exam => ({ ...exam, title: "امتحان المعلم الأول" })); });
+    await click(document.querySelector(".app-sidebar-logout"));
+    await waitFor(() => expect(document.querySelector("form.auth-form")).toBeTruthy(), LOAD);
+    await change(document.querySelector('input[autocomplete="username"]'), "T-8");
+    await change(document.querySelector('input[type="password"]'), "pw");
+    await act(async () => { fireEvent.submit(document.querySelector("form.auth-form") as HTMLFormElement); });
+    probe.builder = null;
+    await click(await screen.findByRole("button", { name: "باني الامتحان" }, LOAD));
+    await screen.findByText("BUILDER", {}, LOAD);
+    expect(builder().exam.title).toBe("امتحان المعلم الأول");
+    expect(screen.getByText(SAVED.title)).toBeTruthy();
+    await nav("استيراد من ملف");
+    await screen.findByText("IMPORT", {}, LOAD);
+    expect(importPanel().session.filterTopic).toBe("");
   }, 30000);
 });
 

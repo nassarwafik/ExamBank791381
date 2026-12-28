@@ -7,7 +7,7 @@
 //   node scripts/mutate-h20.mjs [ids]        (ids separated by commas; run it in a worktree of its own, never beside another test run)
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,7 +15,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
 const APP = "src/App.tsx";
 const suite = name => "src/App." + name + ".h20.test.tsx";
-const [SESSION, REQUEST, EDITOR, IMAGES, SAVING, EXPORT, SAVED, TEMPLATES, SERVICES] = ["session", "examRequest", "flatEditor", "questionImages", "saveQuality", "exportForAi", "savedRecovery", "templates", "builderServices"].map(suite);
+const [SESSION, REQUEST, EDITOR, IMAGES, SAVING, EXPORT, SAVED, TEMPLATES, SERVICES, STATE] = ["session", "examRequest", "flatEditor", "questionImages", "saveQuality", "exportForAi", "savedRecovery", "templates", "builderServices", "unsavedAndResets"].map(suite);
 const mutant = (id, tests, what, find, replace, ...also) => ({ id: "H20-" + id, tests: [tests].flat(), what, edits: [[find, replace], ...also] });
 
 export const MUTANTS = [
@@ -110,7 +110,37 @@ export const MUTANTS = [
   mutant("B5", SERVICES, "imported questions are added without counting them", "questions: merged, summary: rebuildSummary(merged),", "questions: merged,"),
   mutant("B6", SERVICES, "a library copy keeps the former plan", 'const draftTitle = (title || examSnapshot?.title || "امتحان") + " (نسخة قابلة للتعديل)"; setPlan(null);', 'const draftTitle = (title || examSnapshot?.title || "امتحان") + " (نسخة قابلة للتعديل)";'),
   mutant("B7", SERVICES, "the AI author's scenario goes to the question route", '"/api/ai-scenario-author"', '"/api/ai-question-author"'),
-  mutant("B8", SERVICES, "the bank picker is a new object on every render", "const structuredBankPicker = useMemo<BankPickerService>(() => ({", "const structuredBankPicker = ((make: () => BankPickerService, _deps: unknown[]) => make())(() => ({")
+  mutant("B8", SERVICES, "the bank picker is a new object on every render", "const structuredBankPicker = useMemo<BankPickerService>(() => ({", "const structuredBankPicker = ((make: () => BankPickerService, _deps: unknown[]) => make())(() => ({"),
+  // Review Fix 1 — the independent reviewer's own planted defects (Z1 … Z30) that survived the first set of pins
+  mutant("Z1", SESSION, "signing out keeps the plan", 'setExamPrompt(""); setPlan(null); setExamRoute(null); setComposerPrefill(null); setActiveRoute("bank"); setExam(null); setBuilderError("");', 'setExamPrompt(""); setExamRoute(null); setComposerPrefill(null); setActiveRoute("bank"); setExam(null); setBuilderError("");'),
+  mutant("Z2", SERVICES, "signing out keeps the import session", "setManualQuestionCount(0); setImportSession(createEmptyImportSession());", "setManualQuestionCount(0);"),
+  mutant("Z3", STATE, "analysing keeps the open exam", "setExam(null); setAvailability(null); try {", "setAvailability(null); try {"),
+  mutant("Z4", SERVICES, "an exam from the bank keeps the structured one", "clear any active structured exam. structuredHistory.clear();", "clear any active structured exam.\n"),
+  mutant("Z5", SERVICES, "an exam of imported questions keeps the former plan", "setPlan(null); structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));", "structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));"),
+  mutant("Z6", SERVICES, "an exam of imported questions keeps the structured one", "structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));", "setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));"),
+  mutant("Z7", STATE, "distributing the marks is not unsaved work", "questions, summary: rebuildSummary( questions ) }; }); setHasUnsavedChanges( true ); setActionNotice( mode === \"1\"", "questions, summary: rebuildSummary( questions ) }; }); setActionNotice( mode === \"1\""),
+  mutant("Z8", STATE, "moving a question is not unsaved work", "direction: -1 | 1 ) { setHasUnsavedChanges( true );", "direction: -1 | 1 ) {"),
+  mutant("Z9", STATE, "deleting a question is not unsaved work", "if (!confirmed) { return; } setHasUnsavedChanges( true );", "if (!confirmed) { return; }"),
+  mutant("Z10", STATE, "the exam's details are not unsaved work", "field: keyof ExamMetadata, value: string ) { setHasUnsavedChanges( true );", "field: keyof ExamMetadata, value: string ) {"),
+  mutant("Z11", STATE, "the theme is not kept", "{ ...current, presentationTheme: theme,", "{ ...current,"),
+  mutant("Z12", STATE, "the theme is not unsaved work", ": current ); setHasUnsavedChanges(true); } function collectFinalIssues(", ": current ); } function collectFinalIssues("),
+  mutant("Z13", EXPORT, "a picture still being made is no remark", "if ( imageBusy[ question .examQuestionId ] ) { issues.push(", "if (false) { issues.push("),
+  mutant("Z14", SAVING, "the repair request loses the word bank", "wordBank: question.wordBank,", ""),
+  mutant("Z15", STATE, "the instruction for the whole exam is not unsaved work", "setHasUnsavedChanges( true ); setGlobalInstruction(", "setGlobalInstruction("),
+  mutant("Z16", IMAGES, "an uploaded picture keeps what could be redone", "history, redoStack: [], image: { exists: true, visible: true, origin: \"uploaded\",", "history, image: { exists: true, visible: true, origin: \"uploaded\","),
+  mutant("Z17", EDITOR, "the former error stays after a bank action", "setBuilderError(\"\"); setQuestionLoading( question.examQuestionId, true ); try { const usedBankQuestionIds", "setQuestionLoading( question.examQuestionId, true ); try { const usedBankQuestionIds"),
+  mutant("Z18", STATE, "a template keeps the preview mode", "setTemplatesOpen( false ); setPreviewMode( \"edit\" );", "setTemplatesOpen( false );"),
+  mutant("Z19", EXPORT, "the file name's class loses its «u»", "/[<>:\"/\\\\|?*\\\\u0000-\\\\u001F]/g", "/[<>:\"/\\\\|?*0-\\\\001F]/g"),
+  mutant("Z20", SAVING, "the mark of last resort is 1", ": 5; issuesBefore", ": 1; issuesBefore"),
+  mutant("Z22", EDITOR, "the type conversion ignores the chosen model", "question: questionForAi, instruction, provider: aiProvider", "question: questionForAi, instruction, provider: \"glm\""),
+  mutant("Z23", EXPORT, "the remarks are not capped", "preflightIssues .slice( 0, 6 )", "preflightIssues"),
+  mutant("Z24", SERVICES, "an exam opened from the bank page stays there", "await openSavedExam(item); setTeacherView(\"builder\");", "await openSavedExam(item);"),
+  mutant("Z25", SERVICES, "the structured library copy keeps the source's id", "...copy, examId: newExamId(), title: (title", "...copy, title: (title"),
+  mutant("Z27", SAVED, "the draft holds the exam's request", "exam: makeRecoveryExam( exam ), plan, examPrompt,", "exam: makeRecoveryExam( exam ), plan, examPrompt: exam.originalRequest,"),
+  mutant("Z28", SAVED, "restoring ignores the draft's own plan and request", "payload.plan || payload.exam.plan", "payload.exam.plan"),
+  mutant("Z28b", SAVED, "restoring ignores the draft's own request", "payload.examPrompt || payload.exam", "payload.exam"),
+  mutant("Z29", SAVED, "a saved copy keeps the recovery bar", "removeRecoveryDraft( recoveryTeacherId ); setRecoveryAvailable( false ); setActionNotice( \"✓ تم حفظ نسخة", "removeRecoveryDraft( recoveryTeacherId ); setActionNotice( \"✓ تم حفظ نسخة"),
+  mutant("Z30", EDITOR, "an exam without a total is distributed over nothing", "exam.totalMarks || 100", "exam.totalMarks")
 ];
 
 const file = path.join(root, APP);
@@ -127,16 +157,30 @@ const pattern = find => new RegExp(find.trim().split(/\s+/).map(escape).join("\\
 const only = process.argv[2] ? new Set(process.argv[2].split(",")) : null;
 const source = original.toString("utf8");
 const results = [];
-for (const m of MUTANTS.filter(x => !only || only.has(x.id))) {
+/** One run of the given test files. The whole process group is stopped at the time limit, so no orphan overlaps the next mutant. */
+const vitest = tests => new Promise(resolve => {
+  const run = spawn("npx", ["vitest", "run", ...tests], { cwd: root, detached: true, env: { ...process.env, DEBUG_PRINT_LIMIT: "0" } });
+  let out = "", timedOut = false;
+  run.stdout.on("data", d => { out += d; });
+  run.stderr.on("data", d => { out += d; });
+  const timer = setTimeout(() => { timedOut = true; process.kill(-run.pid, "SIGKILL"); }, 300000);
+  run.on("close", status => { clearTimeout(timer); resolve({ status, out, timedOut }); });
+});
+// A red suite would «kill» every mutant: the campaign starts only from a green one.
+const chosen = MUTANTS.filter(x => !only || only.has(x.id));
+const clean = await vitest([...new Set(chosen.flatMap(m => m.tests))]);
+if (clean.status !== 0) { console.error("The suite is not green on the unmutated file; nothing was planted."); process.exit(2); }
+for (const m of chosen) {
   if (m.edits.some(([find]) => [...source.matchAll(pattern(find))].length !== 1)) { results.push({ ...m, verdict: "INVALID" }); console.log(m.id + " INVALID (a find did not match exactly once)"); continue; }
   let verdict, killer = "";
   try {
     writeFileSync(file, m.edits.reduce((text, [find, replace]) => text.replace(pattern(find), () => replace), source));
-    const run = spawnSync("npx", ["vitest", "run", ...m.tests], { cwd: root, encoding: "utf8", timeout: 300000, env: { ...process.env, DEBUG_PRINT_LIMIT: "0" } });
-    if (run.error && run.error.code === "ETIMEDOUT") verdict = "TIMEOUT";
-    else if (run.status === 0) verdict = "SURVIVED";
+    const { status, out, timedOut } = await vitest(m.tests);
+    if (timedOut) verdict = "TIMEOUT";
+    else if (status === 0) verdict = "SURVIVED";
+    // A test that ran into its own time limit is a timeout too, unless another one failed on an assertion.
+    else if (/Test timed out in/.test(out) && !/AssertionError|TestingLibraryElementError/.test(out)) verdict = "TIMEOUT";
     else {
-      const out = (run.stdout || "") + (run.stderr || "");
       const failed = out.match(/FAIL\s+(\S+)\s+>\s+([^\n]+)/);
       verdict = /Tests\s+\d+ failed/.test(out) ? "KILLED" : "ERROR (suite did not run)";
       killer = failed ? failed[1] + " > " + failed[2].trim() : "";

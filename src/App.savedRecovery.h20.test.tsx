@@ -94,18 +94,23 @@ describe("H2-0 pin — the local recovery draft of a flat exam", () => {
     await openFlatExam(App, exam);
     await new Promise(r => setTimeout(r, 2100));                                              // longer than the draft's delay
     expect(localStorage.getItem(KEY)).toBeNull();
+    await change(document.querySelector(".prompt-card textarea"), "طلب كُتب بعد الفتح");
     await change(card("q1").querySelector(".marks-field input"), "3");
     await new Promise(r => setTimeout(r, 500));                                               // timers fire in order: a longer stall cannot pass the draft's
     expect(localStorage.getItem(KEY)).toBeNull();                                             // not on every keystroke
     await waitFor(() => expect(localStorage.getItem(KEY)).toBeTruthy(), LOAD);
     const draft = stored();
     expect(Object.keys(draft)).toEqual(["exam", "plan", "examPrompt", "savedAt"]);
-    expect([draft.plan, draft.examPrompt]).toEqual([exam.plan, "امتحان شبكات من ثلاثة أسئلة"]);
+    expect([draft.plan, draft.examPrompt]).toEqual([exam.plan, "طلب كُتب بعد الفتح"]);
     expect(draft.exam.questions).toEqual([
       { ...exam.questions[0], marks: 3, history: [], image: picture("data:image/png;base64,AA==") },
       { ...exam.questions[1], image: { ...picture(), exists: false, visible: false } }
     ]);
     await waitFor(() => expect(document.querySelector(".save-status-line")?.textContent).toContain("توجد نسخة استرجاع محلية"));
+    expect(bar()).toBeTruthy();
+    await click(button("💾 حفظ نسخة جديدة"));
+    await untilNotice("✓ تم حفظ نسخة جديدة، وأنت الآن تعمل على النسخة الجديدة.");
+    expect([bar(), localStorage.getItem(KEY)]).toEqual([null, null]);
   }, 30000);
 
   it("«استعادة» brings the exam, plan and request back as unsaved work and keeps the stored draft; «حفظ نسخة جديدة» then removes it", async () => {
@@ -123,6 +128,15 @@ describe("H2-0 pin — the local recovery draft of a flat exam", () => {
     await click(button("💾 حفظ نسخة جديدة"));
     await untilNotice("✓ تم حفظ نسخة جديدة، وأنت الآن تعمل على النسخة الجديدة.");
     expect(localStorage.getItem(KEY)).toBeNull();
+  }, 30000);
+
+  it("the draft's own plan and request win over the exam's", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ exam: makeExam([makeQuestion("q1")]), plan: makePlan({ title: "خطة المسودة" }), examPrompt: "طلب المسودة", savedAt: "" }));
+    installApi();
+    await openBuilder(App);
+    await waitFor(() => expect(bar()).toBeTruthy(), LOAD);
+    await click(button("استعادة"));
+    expect([prompt(), document.querySelector(".plan-card h3")?.textContent]).toEqual(["طلب المسودة", "خطة المسودة"]);
   }, 30000);
 
   it("«تجاهل» deletes the draft; a draft without an exam is refused and stays offered", async () => {

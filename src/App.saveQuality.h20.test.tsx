@@ -122,13 +122,22 @@ describe("H2-0 pin — the quality check and its automatic repair", () => {
   }, 30000);
 
   it("a failed repair does not stop the ones after it", async () => {
-    const questions = [makeQuestion("q1", { answer: {} }), makeQuestion("q2", { answer: {} })];
+    const questions = [makeQuestion("q1", { answer: {} }), makeQuestion("q2", { answer: {}, wordBank: ["موجّه"] })];
     const replies = [json(500, { ok: false }), ok({ patch: { answer: { text: "ب" } } })];
     const api = await openFlatExam(App, makeExam(questions, { totalMarks: 20 }), { [FIX]: () => replies.shift() as Response });
     await click(button("✅ فحص جودة الامتحان"));
     await click(button("✨ تصحيح جميع الأخطاء"));
     await waitFor(() => expect(report()).toEqual(["تعذر إصلاح نموذج إجابة السؤال 1 تلقائيًا — يحتاج مراجعة المعلم."]), LOAD);
     expect((await currentExam(api)).questions.map(q => q.answer)).toEqual([{}, { text: "ب" }]);
+    expect(api.bodies(FIX).map(b => b.question.wordBank)).toEqual([undefined, ["موجّه"]]);
+  }, 30000);
+
+  it("an exam where no question has marks gets 5 for each", async () => {
+    const api = await openFlatExam(App, makeExam([makeQuestion("q1", { marks: 0 }), makeQuestion("q2", { marks: 0 })], { totalMarks: 10 }));
+    await click(button("✅ فحص جودة الامتحان"));
+    await click(button("✨ تصحيح جميع الأخطاء"));
+    await waitFor(() => expect(notice()).toMatch(/^✅ /), LOAD);
+    expect((await currentExam(api)).questions.map(q => q.marks)).toEqual([5, 5]);
   }, 30000);
 
   it("shows which question the AI is repairing", async () => {

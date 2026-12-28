@@ -23,13 +23,13 @@ async function upload(id: string, file: File) {
 describe("H2-0 pin — a question's picture", () => {
   it("an uploaded picture is kept inside the exam as a data URL, and the question before it can be undone", async () => {
     freezeDate();
-    const exam = makeExam([makeQuestion("q1"), makeQuestion("q2")]);
+    const exam = makeExam([makeQuestion("q1", { redoStack: [makeQuestion("undone")] }), makeQuestion("q2")]);
     const api = await openFlatExam(App, exam);
     await upload("q1", new File([new Uint8Array([1, 2, 3])], "a.png", { type: "image/png" }));
     await waitFor(() => expect(pictures("q1")).toEqual(["data:image/png;base64,AQID"]));
     const saved = await currentExam(api);
     expect(saved.questions[0]).toEqual({
-      ...exam.questions[0], history: [exam.questions[0]], redoStack: [],
+      ...exam.questions[0], history: [{ ...exam.questions[0], redoStack: [] }], redoStack: [],
       image: { exists: true, visible: true, origin: "uploaded", prompt: null, assets: [{ id: "uploaded-" + Date.parse(NOW), origin: "uploaded", contentType: "image/png", dataUrl: "data:image/png;base64,AQID" }] }
     });
     expect(saved.questions[1]).toEqual(exam.questions[1]);

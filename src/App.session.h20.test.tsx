@@ -70,6 +70,20 @@ describe("H2-0 pin — signing in", () => {
   }, 30000);
 });
 
+describe("H2-0 pin — a sign-in that never got an answer", () => {
+  // TODAY the sign-in form does not use the Arabic network message of the teacher's requests: it shows the browser's own words.
+  it.each([
+    ["a dropped connection", () => Promise.reject(new TypeError("Failed to fetch")), /^Failed to fetch$/],
+    ["a gateway's HTML page", () => html(502), /not valid JSON/]
+  ] as [string, () => Response | Promise<Response>, RegExp][])("TODAY %s shows the browser's own error", async (_name, answer, words) => {
+    installApi({ "POST /api/platform-login": answer });
+    render(<App />);
+    await signIn("T-7", "pw");
+    await waitFor(() => expect(loginError()).toMatch(words));
+    expect([session(), button("دخول").disabled]).toEqual([[null, null, null], false]);
+  }, 30000);
+});
+
 describe("H2-0 pin — ending a session", () => {
   const signedInWithWork = async () => {
     const api = await openFlatExam(App, makeExam([makeQuestion("q1")]), { "POST /api/platform-login": () => ok({ role: "teacher", token: "second-token", displayName: "أ. ليلى" }) });
@@ -82,7 +96,7 @@ describe("H2-0 pin — ending a session", () => {
     expect(session()).toEqual([null, null, null]);
   };
 
-  it("the teacher's own sign-out ends the server session with their token and forgets the work: the next teacher finds an empty builder", async () => {
+  it("the teacher's own sign-out ends the server session with their token and forgets the open FLAT exam, its plan and the request (what it keeps: App.builderServices.h20)", async () => {
     const api = await signedInWithWork();
     await click(document.querySelector(".app-sidebar-logout"));
     await waitFor(expectSignedOut, LOAD);
@@ -90,11 +104,21 @@ describe("H2-0 pin — ending a session", () => {
     await signIn("T-8", "pw");
     await click(await untilTeacher());
     await screen.findByRole("button", { name: /الامتحانات المحفوظة/ }, LOAD);
-    expect(card("q1")).toBeNull();
+    expect([card("q1"), document.querySelector(".plan-card")]).toEqual([null, null]);
     expect((document.querySelector(".prompt-card textarea") as HTMLTextAreaElement).value).toBe("");
     expect(session()).toEqual(["second-token", "teacher", "أ. ليلى"]);
     await click(document.querySelector(".app-sidebar-logout"));
     await waitFor(expectSignedOut, LOAD);                                                 // what was typed to sign in is not left in the form
+  }, 30000);
+
+  it("TODAY unsaved work leaves its warning behind: the sign-in page itself still asks before it is left", async () => {
+    await signedInWithWork();
+    await change(card("q1").querySelector(".marks-field input"), "3");
+    await click(document.querySelector(".app-sidebar-logout"));
+    await waitFor(expectSignedOut, LOAD);
+    const leave = new Event("beforeunload", { cancelable: true });
+    window.dispatchEvent(leave);
+    expect(leave.defaultPrevented).toBe(true);
   }, 30000);
 
   it("a 401 on a teacher's request signs out on this device only: no server sign-out is sent", async () => {

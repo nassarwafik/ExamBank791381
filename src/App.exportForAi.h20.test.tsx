@@ -84,8 +84,8 @@ describe("H2-0 pin — the AI export file", () => {
     expect(file.text).toBe(JSON.stringify(document_, null, 2));                                          // the same key order and layout, byte for byte
   }, 30000);
 
-  // TODAY the file name's cleaning pattern (its backslashes are doubled) also replaces digits and capital letters, and keeps spaces.
-  it.each([["  شبكات: 791381 / A?  ", "شبكات- - - -2026-12-01.ai-exam.json"], ["***", "exam-2026-12-01.ai-exam.json"], ["", "exam-2026-12-01.ai-exam.json"], ["س".repeat(90), "س".repeat(80) + "-2026-12-01.ai-exam.json"]])("the file of an exam titled %j is named %j", async (title, name) => {
+  // TODAY the file name's cleaning pattern (its backslashes are doubled) also replaces digits, capital letters, «u» and ; = @ [, and keeps spaces.
+  it.each([["  شبكات: 791381 / A?  ", "شبكات- - - -2026-12-01.ai-exam.json"], ["suba ;=@[ ] v", "s-ba - ] v-2026-12-01.ai-exam.json"], ["***", "exam-2026-12-01.ai-exam.json"], ["", "exam-2026-12-01.ai-exam.json"], ["س".repeat(90), "س".repeat(80) + "-2026-12-01.ai-exam.json"]])("the file of an exam titled %j is named %j", async (title, name) => {
     await openFlatExam(App, makeExam([makeQuestion("q1", { marks: 30 })], { title, metadata: undefined }));
     const file = await exportFile();
     expect(file.name).toBe(name);
@@ -111,6 +111,20 @@ describe("H2-0 pin — the AI export file", () => {
     await ask("التصدير رغم ذلك");
     await untilNotice(DONE);
     expect(files).toHaveLength(1);
+  }, 30000);
+
+  it("the question before the export names the first six remarks only", async () => {
+    await openFlatExam(App, makeExam(Array.from({ length: 7 }, (_, i) => makeQuestion("q" + (i + 1), { answer: {} })), { totalMarks: 70 }));
+    await click(button("⬇️ تنزيل ملف للـ AI"));
+    const text = (await screen.findByRole("dialog", { name: "ملاحظات قبل التصدير" }, LOAD)).textContent;
+    expect([text?.includes("وجد الفحص 7 ملاحظة"), text?.includes("السؤال 6 بلا"), text?.includes("السؤال 7 بلا"), text?.includes("...")]).toEqual([true, true, false, true]);
+  }, 30000);
+
+  it("a picture still being made is a remark too", async () => {
+    await openFlatExam(App, makeExam([makeQuestion("q1", { marks: 30 })]), { "POST /api/generate-question-image": () => new Promise<Response>(() => {}) });
+    await click(button("إنشاء صورة بالذكاء الاصطناعي"));
+    await click(button("⬇️ تنزيل ملف للـ AI"));
+    expect((await screen.findByRole("dialog", { name: "ملاحظات قبل التصدير" }, LOAD)).textContent).toContain("صورة السؤال 1 ما زالت قيد الإنشاء.");
   }, 30000);
 
   it("both export buttons wait for the pictures, and a failure says so and frees them", async () => {
