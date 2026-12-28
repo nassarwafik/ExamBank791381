@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { buildExamCopy, mergeTemplateIntoGeneratedExam, buildQualityIssues } from "./App";
+import { buildExamCopy, buildQualityIssues } from "./App";
+import { mergeTemplateIntoGeneratedExam } from "./flatExam/flatExamModel";
 import type { ExamDraft, ExamPlan, ExamMetadata, ExamQuestion } from "./App";
 
 function plan(): ExamPlan {
