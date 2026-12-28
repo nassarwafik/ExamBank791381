@@ -43,7 +43,7 @@ for (const book of ["899271", "899271b"]) {
   const dir = path.join(ROOT, "api/src/data/learning-content", book);
   for (const f of fs.readdirSync(dir)) for (const p of pagesOf(JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")))) {
     const sims = p.blocks.filter(b => b.simulationType === "automaton-trace");
-    if (sims.length) PAGES[p.id] = sims.map(b => ({ kind: b.config.automaton.kind, means: !!(b.config.meanings || b.config.automaton.stateLabels) }));
+    if (sims.length) PAGES[p.id] = sims.map(b => ({ kind: b.config.automaton.kind, means: !!(b.config.meanings ?? b.config.automaton.stateLabels)?.[b.config.automaton.start] }));
   }
 }
 const SHOT = ["899271-m03-l02-p01", "899271-m05-l01-p01", "899271-m08-l02-p01", "899271-m10-l02-p01"];
