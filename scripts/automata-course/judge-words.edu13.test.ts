@@ -6,7 +6,7 @@ import { servedBlock } from "../../src/learning/study/checkIndex";
 import { validateLearningCourseContent } from "../../src/learning/content/validation";
 import { cloneCourse } from "../../src/learning/content/content.fixtures";
 import { readAutomatonConfig, runAutomaton } from "../../src/learning/activities/automaton";
-import { machineDesignKey } from "../../src/learning/study/eligibility";
+import { machineDesignJudgeKey } from "../../src/learning/study/judgeWords";
 import type { ContentBlock, SimulationBlock } from "../../src/learning/content/types";
 // The authored courses carry the private proof fields (_lang / _fn).
 import * as u08 from "./u08.mjs";
@@ -159,7 +159,7 @@ describe("EDU-13 — the private longer words", () => {
       const listed = [...(ex.accept ?? []), ...(ex.reject ?? []), ...(ex.compute ?? []).map(x => x.word), ...(b.config.probes ?? [])];
       const key = keys.find(k => JSON.stringify(k.key.reference) === JSON.stringify(b.config.reference))!.key;
       expect(key.words).toEqual([...new Set(listed)]);
-      expect((machineDesignKey(b as unknown as SimulationBlock) as { words?: string[] }).words).toEqual(key.words);
+      expect((machineDesignJudgeKey(b as unknown as SimulationBlock) as { words?: string[] }).words).toEqual(key.words);
     }
   });
   it("the validator refuses probes that are not words over the alphabet, repeated, too long or too many", () => {
