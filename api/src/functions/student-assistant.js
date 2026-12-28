@@ -48,7 +48,7 @@ const { searchPassages, MAX_QUERY_CHARS } = require("../lib/assistant/retrieval-
 const { spendAskToken, readCostSettings, reservationMicroUsd, costMicroUsd, reserveMonthlyCost, settleMonthlyCost, monthOf, MAX_OUTPUT_TOKENS } = require("../lib/assistant/ask-limits");
 const { buildProviderRequest, checkAnswer, ANSWER_SCHEMA, SCHEMA_NAME, NO_SOURCE_ANSWER } = require("../lib/assistant/ask-prompt");
 const { callAssistantProvider } = require("../lib/assistant/provider-call");
-const { recordAskOutcome } = require("../lib/assistant/ask-usage");
+const { recordAskOutcome, REASONS } = require("../lib/assistant/ask-usage");
 
 const COURSE_ID = /^[A-Za-z0-9_-]{1,64}$/;
 const BODY_KEYS = ["courseId", "question"];
@@ -144,10 +144,15 @@ async function handler(request, deps = {}, obs = null) {
 
   // From here every answer is counted (codes only, best-effort).
   const month = monthOf(now());
-  const count = async (outcome, sources = []) => {
-    try { await recordAskOutcome(container, { month, outcome, sources }, writers); } catch { log("assistant.usage.unrecorded", { outcome }); }
+  const count = async (outcome, sources = [], reasons = []) => {
+    try { await recordAskOutcome(container, { month, outcome, sources, reasons }, writers); } catch { log("assistant.usage.unrecorded", { outcome }); }
   };
-  const refuseCounted = async (outcome, response) => { await count(outcome); log("assistant.refused", { outcome }); return response; };
+  // RF1: a refusal may carry fixed reason codes (the similarity check's basis or its unknown reason): counted and logged, never text
+  const refuseCounted = async (outcome, response, reasons = []) => {
+    await count(outcome, [], reasons);
+    log("assistant.refused", reasons.length ? { outcome, reasons } : { outcome });
+    return response;
+  };
 
   // 3. the class that offers this book to the student (from the student's own document)
   let classroom;
@@ -168,8 +173,9 @@ async function handler(request, deps = {}, obs = null) {
   // 5b. the similarity check against the assignments open for this student (the same reads as the lock, from the request's cache)
   const similarity = await decideAssignmentSimilarity({ container, student, question, nowMs: now() }, readers);
   if (!similarity || similarity.open !== true) {
-    if (similarity && similarity.code === SIMILAR_CODE) return refuseCounted("ASSISTANT_SIMILAR_TO_ASSIGNMENT", refuse(403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT"));
-    return refuseCounted("ASSISTANT_SIMILARITY_UNKNOWN", unavailable());
+    if (similarity && similarity.code === SIMILAR_CODE) return refuseCounted("ASSISTANT_SIMILAR_TO_ASSIGNMENT", refuse(403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT"), Array.isArray(similarity.basis) ? [...similarity.basis] : []);
+    const why = "SIMILARITY_" + String(similarity && similarity.reason || "STORAGE_ERROR");
+    return refuseCounted("ASSISTANT_SIMILARITY_UNKNOWN", unavailable(), REASONS.includes(why) ? [why] : ["SIMILARITY_STORAGE_ERROR"]);
   }
 
   // 6. the class's entitlement to the course, and the modules published to it: the ONLY search scope

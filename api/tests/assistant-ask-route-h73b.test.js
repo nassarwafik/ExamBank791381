@@ -148,7 +148,7 @@ describe("H7-3b — an answer from the book, with its source", () => {
     expect(names).toEqual([bucketName("class", CLASS_ID), costDocName("2026-12"), bucketName("student", STUDENT_ID), usageDocName("2026-12")].sort());
     const blob = names.map(n => mem.store.get(n).content.toString("utf8")).join("\n");
     for (const t of ["الراوتر", "وظيفة", "يوجّه", "الشبكات", STUDENT_ID, CLASS_ID, STUDENT_NAME]) expect(blob, t).not.toContain(t);
-    expect(mem.getJson(usageDocName("2026-12"))).toEqual({ schemaVersion: 1, month: "2026-12", outcomes: { ANSWERED: 1 }, sources: { [COURSE + "/791381-m01/791381-m01-l01/791381-m01-p1/b1"]: 1 }, sourcesOther: 0 });
+    expect(mem.getJson(usageDocName("2026-12"))).toEqual({ schemaVersion: 1, month: "2026-12", outcomes: { ANSWERED: 1 }, reasons: {}, sources: { [COURSE + "/791381-m01/791381-m01-l01/791381-m01-p1/b1"]: 1 }, sourcesOther: 0 });
   });
 });
 
@@ -794,5 +794,66 @@ describe("H7-3b-2 (L2) — one student token, spent first; a refusal there costs
     expect(notWritten.next.tokens).toBeCloseTo(written.next.tokens, 9);
     await expect(limitsLib.spendAskToken(mem.container, "teacher", "x")).rejects.toThrow();
     await expect(limitsLib.spendAskToken(mem.container, "student", "")).rejects.toThrow();
+  });
+});
+
+// ── 9. RF1 — the answer-key oracle closed in the route; the similarity reasons counted and logged as codes ─────────────────────────
+describe("H7-3b-2 RF1 — the oracle through the route, and the reasons counted as codes", () => {
+  const keyedHw = (answer, over = {}) => exam({ assignmentId: "hw-key-1", title: "واجب المفتاح", assignmentType: "homework", dueAt: iso(NOW + DAY),
+    examSnapshot: { questions: [{ id: "q1", type: "short", text: "سؤال قصير في الواجب", answer }] }, ...over });
+  const withKey = (answer, over) => platform({ extra: { "platform/assignments/hw-key-1.json": keyedHw(answer, over) } });
+  const captured = () => { const lines = []; return { lines, obs: { logInfo: (event, fields) => lines.push([event, fields]) } }; };
+
+  for (const [label, answer, right, wrong] of [
+    ["DHCP against DNS", { text: "DHCP" }, "DHCP", "DNS"],
+    ["255.255.255.0 against 255.255.0.0", { fields: { f1: "255.255.255.0" } }, "255.255.255.0", "255.255.0.0"],
+    ["62 against 64", { text: "62" }, "62", "64"],
+    ["«الدور» against «الراصّة»", { text: "الدور" }, "الدور", "الراصّة"]
+  ]) {
+    it("the reviewer's case " + label + ": the correct and the wrong guess get the SAME status and body shape", async () => {
+      const a = await ask(withKey(answer), { courseId: COURSE, question: "هل الجواب " + right + "؟ الراوتر" });
+      const b = await ask(withKey(answer), { courseId: COURSE, question: "هل الجواب " + wrong + "؟ الراوتر" });
+      expect([a.r.status, b.r.status]).toEqual([200, 200]);
+      expect(Object.keys(a.r.jsonBody).sort()).toEqual(Object.keys(b.r.jsonBody).sort());
+      for (const g of [right, wrong]) expect((await ask(withKey(answer), { courseId: COURSE, question: g })).r.status, g).not.toBe(403);
+    });
+  }
+
+  it("a similarity refusal is counted with its basis codes and logged with them; no assignment id or text", async () => {
+    const mem = withKey({ text: "x" }, { dueAt: "", assignmentType: "practice", examSnapshot: { questions: [{ id: "q1", text: "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة مستعينًا بجدول التوجيه في الشكل" }] } });
+    const { lines, obs } = captured();
+    const { r } = await ask(mem, { courseId: COURSE, question: "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة مستعينًا بجدول التوجيه في الشكل" }, { obs });
+    refusal(r, 403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT");
+    const usage = mem.getJson(usageDocName("2026-12"));
+    expect(usage.outcomes).toEqual({ ASSISTANT_SIMILAR_TO_ASSIGNMENT: 1 });
+    expect(usage.reasons).toEqual({ SIMILAR_STEM: 1, SIMILAR_UNDATED: 1, SIMILAR_PRACTICE: 1, SIMILAR_ONLY_UNDATED_OR_PRACTICE: 1 });
+    expect(lines).toContainEqual(["assistant.refused", { outcome: "ASSISTANT_SIMILAR_TO_ASSIGNMENT", reasons: ["SIMILAR_STEM", "SIMILAR_UNDATED", "SIMILAR_PRACTICE", "SIMILAR_ONLY_UNDATED_OR_PRACTICE"] }]);
+    expect(JSON.stringify(lines) + JSON.stringify(usage)).not.toMatch(/hw-key-1|واجب المفتاح|يختار/);
+  });
+
+  it("a 503 of the similarity check is counted and logged with its reason code: the text bound, a corrupt document, the depth bound", async () => {
+    const big = "نص طويل جدا للواجب ".repeat(Math.ceil(1.05 * 1000000 / 19));
+    let part = { text: "الجزء الأخير" };
+    for (let i = 0; i < 30; i++) part = { text: "جزء " + i, parts: [part] };
+    for (const [over, code] of [
+      [{ examSnapshot: { questions: [{ id: "q1", text: big }] } }, "SIMILARITY_TEXT_LIMIT"],
+      [{ examSnapshot: { questions: "broken" } }, "SIMILARITY_DOCUMENT_CORRUPT"],
+      [{ examSnapshot: { questions: [{ id: "q1", ...part }] } }, "SIMILARITY_TEXT_DEPTH"]
+    ]) {
+      const mem = withKey({ text: "x" }, over);
+      const { lines, obs } = captured();
+      const { r } = await ask(mem, undefined, { obs });
+      refusal(r, 503, "ASSISTANT_UNAVAILABLE");
+      expect(mem.getJson(usageDocName("2026-12")).reasons, code).toEqual({ [code]: 1 });
+      expect(lines, code).toContainEqual(["assistant.refused", { outcome: "ASSISTANT_SIMILARITY_UNKNOWN", reasons: [code] }]);
+    }
+  });
+
+  it("recordAskOutcome refuses an unknown reason code (codes only, from the fixed list)", async () => {
+    const mem = platform();
+    await expect(recordAskOutcome(mem.container, { month: "2026-12", outcome: "ASSISTANT_SIMILARITY_UNKNOWN", reasons: ["hw-key-1"] })).rejects.toThrow();
+    await expect(recordAskOutcome(mem.container, { month: "2026-12", outcome: "ASSISTANT_SIMILARITY_UNKNOWN", reasons: "SIMILARITY_TEXT_LIMIT" })).rejects.toThrow();
+    await recordAskOutcome(mem.container, { month: "2026-12", outcome: "ASSISTANT_SIMILARITY_UNKNOWN", reasons: ["SIMILARITY_TEXT_LIMIT", "SIMILARITY_TEXT_LIMIT"] });
+    expect(mem.getJson(usageDocName("2026-12")).reasons).toEqual({ SIMILARITY_TEXT_LIMIT: 1 });
   });
 });

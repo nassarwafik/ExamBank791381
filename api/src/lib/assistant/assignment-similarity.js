@@ -17,36 +17,65 @@
 // (docs §4, a fixed-count test). It never writes: the class reader gets a write function that always refuses.
 //
 // FAILS CLOSED: an unreadable or malformed class list, assignment, question structure, window or submission, a storage error or the
-// read deadline, or more assignment text than MAX_TEXT_CHARS → { open: false, code: "ASSISTANT_UNAVAILABLE" } (503 in the route) —
-// never "no match".
+// read deadline, more assignment text than MAX_TEXT_CHARS, or text nested deeper than MAX_DEPTH → { open: false, code:
+// "ASSISTANT_UNAVAILABLE", reason } (503 in the route, the reason counted and logged as a code) — never "no match".
 //
-// The result is one of a fixed set of frozen objects { open, code, reason }: no assignment id, title, text or count of matches.
+// RF1 (docs/enterprise-assistant-similarity-h73c.md §13):
+//   • B1 — a question's SOLUTION side is compared by the solution rule of similarity-text.js (no exact rule; the question must hold most
+//     of the solution; a short solution is never compared), so a refusal never confirms a guess of an answer key;
+//   • M1 — what the student never sees is not compared and does not count towards the bound: hidden tests, comparators, grading modes
+//     and policies, patterns, ids and weights (NEVER_SHOWN_KEYS). MAX_TEXT_CHARS is derived from the code limits (see there);
+//   • L1 — text deeper than MAX_DEPTH fails closed (TEXT_DEPTH) instead of being left out.
+//
+// The result is a frozen { open, code, reason } — and, for a refusal, `basis`: fixed codes only (which side matched; whether an
+// undated or a practice assignment matched; whether ONLY such assignments did), for the pilot's counters (owner decision 2026-12-27:
+// undated and practice assignments stay compared during the pilot, decided afterwards on data). Never an assignment id, title, text or
+// count of matches.
 const { loadPublishedAssignmentsForClasses } = require("../class-assignment-index");
 const { normalizeAssignmentStatus } = require("../assignment-lifecycle");
 const { getAssignmentAvailability, toMs } = require("../assignment-availability");
 const { normalizeLatePolicy } = require("../late-policy");
 const { studentClasses, openClasses, CLOCK_MARGIN_MS, MIN_TRUSTED_NOW_MS, MAX_TRUSTED_NOW_MS } = require("./exam-lock");
-const { prepareQuestion, prepareUnit, matchUnits } = require("./similarity-text");
+const { prepareQuestion, prepareUnit, prepareSolutionUnit, unitMatches } = require("./similarity-text");
 
 const SIMILAR_CODE = "ASSISTANT_SIMILAR_TO_ASSIGNMENT";
 const UNKNOWN_CODE = "ASSISTANT_UNAVAILABLE";
 const UNKNOWN_REASONS = Object.freeze([
   "CLOCK_UNTRUSTED", "IDENTITY_UNKNOWN", "MEMBERSHIP_UNKNOWN", "STORAGE_TIMEOUT", "STORAGE_ERROR", "PARTIAL_READ", "CLASS_UNREADABLE",
-  "DOCUMENT_CORRUPT", "WINDOW_INVALID", "TEXT_LIMIT"
+  "DOCUMENT_CORRUPT", "WINDOW_INVALID", "TEXT_LIMIT", "TEXT_DEPTH"
 ]);
+/** The codes a refusal's `basis` may hold. */
+const SIMILAR_BASIS = Object.freeze(["SIMILAR_STEM", "SIMILAR_SOLUTION", "SIMILAR_UNDATED", "SIMILAR_PRACTICE", "SIMILAR_ONLY_UNDATED_OR_PRACTICE"]);
 const RESULTS = Object.freeze({
   NO_MATCH: Object.freeze({ open: true, code: null, reason: "NO_MATCH" }),
   SIMILAR: Object.freeze({ open: false, code: SIMILAR_CODE, reason: "SIMILAR_TO_OPEN_ASSIGNMENT" }),
   ...Object.fromEntries(UNKNOWN_REASONS.map(r => [r, Object.freeze({ open: false, code: UNKNOWN_CODE, reason: r })]))
 });
 const unknown = reason => RESULTS[reason] || RESULTS.STORAGE_ERROR;
+const similar = basis => Object.freeze({ ...RESULTS.SIMILAR, basis: Object.freeze(basis.filter(b => SIMILAR_BASIS.includes(b))) });
 
 /** The deadline of all reads of one decision (ms), as the exam lock's. */
 const DEFAULT_TIMEOUT_MS = 5000;
-/** The most assignment text one decision compares (characters, all open assignments together); above it: fail closed (TEXT_LIMIT). */
-const MAX_TEXT_CHARS = 400000;
-/** How deep the text of one question node is walked (parts inside parts …); deeper text is not read. */
-const MAX_DEPTH = 10;
+/**
+ * The most assignment text one decision compares (characters, all open assignments together, NEVER_SHOWN_KEYS excluded); above it:
+ * fail closed (TEXT_LIMIT, counted and logged). RF1 (M1) — derived from the code limits, not guessed: the largest text a student can
+ * be shown in one coding question is its starter code plus, on the solution side, its reference solutions, each at most
+ * CODE_SOURCE_MAX_BYTES (65 536 bytes, so at most as many characters) in each of the CODING_LANGUAGES (3): 2 × 3 × 65 536 = 393 216.
+ * The bound holds TWO such questions at their legal maximum and 213 568 characters of other text besides (a bank question is at most
+ * 5 000 characters of text and 12 options of 500; a manual instruction at most 5 000) — far above any assignment in the repository's
+ * data. The decision's CPU at the bound is measured in the record (§13.3).
+ */
+const MAX_TEXT_CHARS = 1000000;
+/**
+ * How deep the text of one question node is walked (parts inside parts …). RF1 (L1): deeper text FAILS CLOSED (TEXT_DEPTH), never left
+ * out. The deepest question structure in the repository's data is 6 levels; a composite question's group → part → rich table cell is 9.
+ */
+const MAX_DEPTH = 16;
+/**
+ * RF1 (M1, B1) — keys whose values the student never sees and that decide no wording: not compared, not walked, not counted (hidden
+ * tests and their input and expected output, the comparator, the grading mode and policies, grading patterns, ids, weights).
+ */
+const NEVER_SHOWN_KEYS = new Set(["hiddenTests", "comparator", "gradingMode", "compileErrorPolicy", "scoringPolicy", "pattern", "patterns", "regex", "regexes", "acceptedPatterns", "gradingPattern", "id", "ids", "testId", "questionId", "weight", "weights"]);
 
 /** The keys whose strings are the task as the student sees it (the question, its options and parts, its code). */
 const STEM_KEYS = new Set(["text", "prompt", "stem", "question", "instructions", "content", "code", "label", "title", "template", "starterCode", "caption", "options", "choices", "items"]);
@@ -94,30 +123,35 @@ function questionsOf(snapshot) {
   return out;
 }
 
-/** The two texts of one question: what the student sees (stem) and the solution side. Strings only; other keys are ignored. */
+/**
+ * The two texts of one question: what the student sees (stem) and the solution side. Strings only; other keys are ignored;
+ * NEVER_SHOWN_KEYS are not walked. A string, list or object deeper than MAX_DEPTH → TEXT_DEPTH (fail closed).
+ */
 function textsOfQuestion(question) {
   const stem = [], solution = [];
   const walk = (value, key, inSolution, depth) => {
-    if (depth > MAX_DEPTH) return;
+    if (depth > MAX_DEPTH && (typeof value === "string" || Array.isArray(value) || isDoc(value))) fail("TEXT_DEPTH");
     if (typeof value === "string") { if (inSolution) solution.push(value); else if (STEM_KEYS.has(key)) stem.push(value); return; }
     if (Array.isArray(value)) { for (const v of value) walk(v, key, inSolution, depth + 1); return; }
-    if (isDoc(value)) for (const [k, v] of Object.entries(value)) walk(v, k, inSolution || SOLUTION_KEYS.has(k), depth + 1);
+    if (isDoc(value)) for (const [k, v] of Object.entries(value)) if (!NEVER_SHOWN_KEYS.has(k)) walk(v, k, inSolution || SOLUTION_KEYS.has(k), depth + 1);
   };
   walk(question, "", false, 0);
   return { stem: stem.join("\n"), solution: solution.join("\n") };
 }
 
-/** The units of one assignment: its instructions, then each question's stem and solution (empty texts left out). */
-function unitTextsOfAssignment(assignment) {
-  const texts = [];
-  if (typeof assignment.instructions === "string" && assignment.instructions.trim()) texts.push(assignment.instructions);
+/** The units of one assignment: its instructions, then each question's stem and solution (empty texts left out) → [{ side, text }]. */
+function unitsOfAssignment(assignment) {
+  const units = [];
+  if (typeof assignment.instructions === "string" && assignment.instructions.trim()) units.push({ side: "stem", text: assignment.instructions });
   for (const q of questionsOf(assignment.examSnapshot)) {
     const { stem, solution } = textsOfQuestion(q);
-    if (stem.trim()) texts.push(stem);
-    if (solution.trim()) texts.push(solution);
+    if (stem.trim()) units.push({ side: "stem", text: stem });
+    if (solution.trim()) units.push({ side: "solution", text: solution });
   }
-  return texts;
+  return units;
 }
+/** A unit prepared for its side: the stem rules, or the solution rule (RF1, B1). */
+const prepareUnitOf = unit => (unit.side === "solution" ? prepareSolutionUnit(unit.text) : prepareUnit(unit.text));
 
 /** The class window of a published assignment (no student) and whether it has closed now. Invalid window values → WINDOW_INVALID. */
 function classWindowClosed(a, nowMs) {
@@ -191,22 +225,38 @@ async function decideAssignmentSimilarity(input, deps) {
 
     const openAssignments = await withDeadline(reads, timeoutMs);
     if (openAssignments === TIMEOUT) return unknown("STORAGE_TIMEOUT");
-    const units = [];
+    const prepared = [];
     let chars = 0;
     for (const a of openAssignments) {
-      for (const text of unitTextsOfAssignment(a)) {
-        chars += text.length;
+      const units = [];
+      for (const unit of unitsOfAssignment(a)) {
+        chars += unit.text.length;
         if (chars > MAX_TEXT_CHARS) return unknown("TEXT_LIMIT");
-        units.push(prepareUnit(text));
+        units.push(prepareUnitOf(unit));
       }
+      prepared.push({ undated: absent(a.dueAt), practice: a.assignmentType === "practice", units });
     }
-    return matchUnits(prepareQuestion(question), units) ? RESULTS.SIMILAR : RESULTS.NO_MATCH;
+    // every assignment is decided (no early exit), so the basis can say whether ONLY undated or practice assignments matched
+    const q = prepareQuestion(question);
+    let matched = false, stemHit = false, undated = false, practice = false, onlySoft = true;
+    for (const p of prepared) {
+      let hitStem = false, hitSolution = false;
+      for (const u of p.units) if (unitMatches(q, u)) { if (u.side === "solution") hitSolution = true; else hitStem = true; }
+      if (!hitStem && !hitSolution) continue;
+      matched = true;
+      if (hitStem) stemHit = true;
+      if (p.undated) undated = true;
+      if (p.practice) practice = true;
+      if (!p.undated && !p.practice) onlySoft = false;
+    }
+    if (!matched) return RESULTS.NO_MATCH;
+    return similar([stemHit ? "SIMILAR_STEM" : "SIMILAR_SOLUTION", ...(undated ? ["SIMILAR_UNDATED"] : []), ...(practice ? ["SIMILAR_PRACTICE"] : []), ...(onlySoft ? ["SIMILAR_ONLY_UNDATED_OR_PRACTICE"] : [])]);
   } catch (e) {
     return unknown(e instanceof Unknown ? e.reason : "STORAGE_ERROR");
   }
 }
 
 module.exports = {
-  SIMILAR_CODE, UNKNOWN_CODE, UNKNOWN_REASONS, RESULTS, DEFAULT_TIMEOUT_MS, MAX_TEXT_CHARS, MAX_DEPTH, STEM_KEYS, SOLUTION_KEYS,
-  decideAssignmentSimilarity, unitTextsOfAssignment, textsOfQuestion, questionsOf, openForStudent
+  SIMILAR_CODE, UNKNOWN_CODE, UNKNOWN_REASONS, SIMILAR_BASIS, RESULTS, DEFAULT_TIMEOUT_MS, MAX_TEXT_CHARS, MAX_DEPTH, STEM_KEYS, SOLUTION_KEYS,
+  NEVER_SHOWN_KEYS, decideAssignmentSimilarity, unitsOfAssignment, prepareUnitOf, textsOfQuestion, questionsOf, openForStudent
 };
