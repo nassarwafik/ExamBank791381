@@ -23,9 +23,9 @@ vi.mock("openai", () => ({
 const { createBuilderToken } = await import("../src/lib/builder-auth.js");
 const INDEX = "index/questions-index.json";
 const stores = {}, handlers = {};
-let log = [], restore;
+let log = [], restore, onNote = null;
 /** The tools' own reads and writes; the operator gate's and the rate limiter's (platform/…) have their own tests. */
-const note = line => { if (!/ bank\/platform\//.test(line)) log.push(line); };
+const note = line => { if (!/ bank\/platform\//.test(line)) { log.push(line); onNote?.(line); } };
 
 const sha = data => createHash("sha256").update(data).digest("hex");
 /** Long texts and pictures as a fingerprint, so the recordings stay readable. */
@@ -80,6 +80,7 @@ beforeEach(() => {
   process.env.AZURE_STORAGE_CONNECTION_STRING = "UseDevelopmentStorage=true";
   process.env.OPENAI_API_KEY = "h27-not-a-real-key";
   delete process.env.OPENAI_MODEL;
+  onNote = null;
 });
 afterAll(() => { vi.useRealTimers(); restore?.(); for (const k of Object.keys(process.env)) if (!(k in SAVED)) delete process.env[k]; Object.assign(process.env, SAVED); });
 
@@ -161,6 +162,32 @@ describe("H2-7 pin — the import of an exam page", () => {
   });
 });
 
+describe("H2-7 pin — the import when storage fails, and its clock", () => {
+  const seed = () => ({ [INDEX]: { schemaVersion: 1, questions: [] } });
+  it("a failure at any step stops there: nothing later is written", async () => {
+    const steps = ["create bank", "upload assets/", "upload raw/", "upload bank/sources/", "read bank/index/", "write bank/index/"], out = {};
+    for (const step of steps) {
+      onNote = line => { if (line.startsWith(step)) throw new Error("storage down"); };
+      const r = await runImport({ ...Q, save: "true" }, EXAM, seed());
+      expect(r.response.status, step).toBe(500);
+      out[step] = { log: r.log, stored: Object.keys(r.stored) };
+    }
+    await recorded("import-storage-failures", out);
+  });
+  it("storage settings that vanish after the gate: a save is refused before anything is written", async () => {
+    freshStores(seed());
+    const response = await handlers.importHtmlExam({ method: "POST", url: "https://x/api/import-html-exam?" + new URLSearchParams({ ...Q, save: "true" }), headers: headers(), text: async () => { delete process.env.AZURE_STORAGE_CONNECTION_STRING; return EXAM; } });
+    expect(response.status).toBe(500);
+    expect(log).toEqual([]);
+  });
+  it("one moment for the whole save, taken before the first write", async () => {
+    onNote = () => vi.setSystemTime(Date.now() + 60_000);
+    const r = await runImport({ ...Q, save: "true" }, EXAM, seed());
+    expect(r.stored["bank/sources/791381-2025-v1.json"].source.processedAt).toBe("2026-03-04T05:06:07.000Z");
+    expect(r.stored["bank/" + INDEX].updatedAt).toBe("2026-03-04T05:06:07.000Z");
+  });
+});
+
 // ------------------------------------------------------------------------------------------------------------ classification
 const SRC = "src-a";
 const q = (id, extra = {}) => ({ id, sourceId: SRC, section: "LEGACY", text: "نص " + id, reviewStatus: "pending", flags: {}, assets: [], ...extra });
@@ -215,5 +242,17 @@ describe("H2-7 pin — the batch classification of the bank", () => {
     delete process.env.AZURE_STORAGE_CONNECTION_STRING;
     await run("no storage", { save: true }, seed(), []);
     await recorded("classify-refusals", out);
+  });
+  it("a failure while saving stops there, and one moment serves both documents", async () => {
+    const out = {};
+    for (const step of ["write bank/sources/", "write bank/index/"]) {
+      onNote = line => { if (line.startsWith(step)) throw new Error("storage down"); };
+      const r = await runClassify({ save: true }, seedOf([q("q1")]), [reply(verdict("q1"))]);
+      expect(r.response.status, step).toBe(500);
+      out[step] = { log: r.log, stored: r.stored };
+    }
+    onNote = () => vi.setSystemTime(Date.now() + 60_000);
+    out.clock = (await runClassify({ save: true }, seedOf([q("q1")]), [reply(verdict("q1"))])).stored;
+    await recorded("classify-storage-failures", out);
   });
 });

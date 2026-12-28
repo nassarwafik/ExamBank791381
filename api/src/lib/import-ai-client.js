@@ -135,7 +135,7 @@ async function callTextJson({ provider, instructions, prompt, schema, schemaName
 }
 
 // Vision fallback for a scanned page image. Always uses OpenAI's responses API + input_image
-// (the one vision mechanism already proven in this codebase, in classify-bank-batch.js), rather
+// (the one vision mechanism already proven in this codebase, in bank-classify/model-input.js), rather
 // than trying to route images through GLM/Qwen (unproven for this codebase's usage).
 async function callVisionJson({ instructions, prompt, schema, schemaName, imageBuffer, contentType, timeoutMs = AI_CALL_TIMEOUT_MS }) {
   const { client, model } = await createClient("openai");

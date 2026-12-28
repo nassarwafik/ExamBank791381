@@ -12,7 +12,7 @@ const TOOLS = ["functions/import-html-exam.js", "functions/classify-bank-batch.j
 const reach = (file, seen = new Set()) => {
   if (seen.has(file)) return seen;
   seen.add(file);
-  for (const [, to] of read(file).matchAll(/require\("(\.[^"]+)"\)/g)) reach(new URL(to + ".js", new URL(file, src)).href.slice(src.href.length), seen);
+  for (const [, to] of read(file).matchAll(/require\(\s*["'`](\.[^"'`]+)["'`]\s*\)/g)) reach(new URL(to + ".js", new URL(file, src)).href.slice(src.href.length), seen);
   return seen;
 };
 
