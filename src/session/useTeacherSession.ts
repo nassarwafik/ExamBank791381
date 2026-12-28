@@ -290,7 +290,7 @@ export function useTeacherSession({ resumeStored, onSessionEnded, onSignedIn }: 
     setLoginBusy(true);
     setLoginError("");
     // P2 — if the sign-in screen's idle preload has not started yet, the teacher's app shell chunk loads WHILE the sign-in request is
-    // answered (the role is not known yet; for a student it is a few KB of public code that is never rendered), so a teacher enters
+    // answered (the role is not known yet; for a student it is public code that is never rendered: the shell, and since H2-5 the builder page), so a teacher enters
     // without waiting for one more round trip afterwards. A no-op when it is already loading or loaded.
     const shellPreload = preloadTeacherAppShell();
 

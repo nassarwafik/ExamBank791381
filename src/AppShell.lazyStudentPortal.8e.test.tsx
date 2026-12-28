@@ -84,20 +84,23 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe("A. source contract — App.tsx", () => {
-  const src = SRC("src/App.tsx");
+  const src = SRC("src/App.tsx"), entry = SRC("src/session/StudentEntry.tsx");   // H2-5: the student's side is StudentEntry
   it("A1 no static StudentPortal import; lazyWithRetry with the key \"student-portal\"; never bare lazy", () => {
     expect(src).not.toMatch(/import\s+StudentPortal\s+from\s+["']\.\/StudentPortal["']/);
-    expect(src).toMatch(/const StudentPortal = lazy\(lazyWithRetry\(\(\)\s*=>\s*import\(["']\.\/StudentPortal["']\),\s*["']student-portal["']\)\);/);
-    expect(src).not.toMatch(/lazy\(\(\)\s*=>\s*import\(["']\.\/StudentPortal["']\)\)/);
-    expect(src).toMatch(/import \{ lazyWithRetry \} from ["']\.\/lazyWithRetry["']/);
+    expect(src).not.toMatch(/import\(["']\.\/StudentPortal["']\)/); expect(entry).not.toMatch(/import\s+StudentPortal\s+from/);
+    expect(entry).toMatch(/const StudentPortal = lazy\(lazyWithRetry\(\(\)\s*=>\s*import\(["']\.\.\/StudentPortal["']\),\s*["']student-portal["']\)\);/);
+    expect(entry).not.toMatch(/lazy\(\(\)\s*=>\s*import\(["']\.\.\/StudentPortal["']\)\)/);
+    expect(entry).toMatch(/import \{ lazyWithRetry \} from ["']\.\.\/lazyWithRetry["']/);
   });
   it("A2 ONE local Suspense boundary with the role=status fallback wraps only the student body, AFTER the session-validation gate and before the teacher shell", () => {
     const fallback = '<Suspense fallback={<p className="eb-muted" role="status" dir="rtl">' + FALLBACK + "</p>}>";
-    const boundary = src.indexOf(fallback);
-    expect(boundary).toBeGreaterThan(0);
-    expect((src.match(new RegExp(FALLBACK, "g")) || []).length).toBe(1);
-    expect(src.slice(boundary, boundary + 600)).toMatch(/<\/p>\}>\s*<StudentPortal\s+token=\{token\}\s+displayName=\{\s*sessionDisplayName\s*\}\s+onLogout=\{\s*handleLogout\s*\}\s*\/>\s*<\/Suspense>/);
-    const validationGate = src.indexOf("if (!sessionValidated) {"), studentBranch = src.indexOf('sessionRole ===\n    "student"'), shell = src.indexOf("<TeacherAppShell");
+    const inEntry = entry.indexOf(fallback), boundary = src.indexOf("<StudentEntry");
+    expect(inEntry).toBeGreaterThan(0); expect(boundary).toBeGreaterThan(0);
+    expect(src.split("<StudentEntry").length - 1).toBe(1);
+    expect(((src + entry).match(new RegExp(FALLBACK, "g")) || []).length).toBe(1);
+    expect(src.slice(boundary, boundary + 200)).toMatch(/^<StudentEntry token=\{token\} displayName=\{sessionDisplayName\} onLogout=\{handleLogout\} school=\{schoolBadge\} \/>/);
+    expect(entry.slice(inEntry, inEntry + 600)).toMatch(/<\/p>\}>\s*<StudentPortal\s+token=\{token\}\s+displayName=\{displayName\}\s+onLogout=\{onLogout\}\s*\/>\s*<\/Suspense>/);
+    const validationGate = src.indexOf("if (!sessionValidated) return <SessionCheckPage"), studentBranch = src.indexOf('if (sessionRole === "student")'), shell = src.indexOf("<TeacherAppShell");
     expect(validationGate).toBeGreaterThan(0); expect(studentBranch).toBeGreaterThan(validationGate);
     expect(boundary).toBeGreaterThan(studentBranch); expect(boundary).toBeLessThan(shell);
     expect(src.slice(validationGate, boundary)).not.toMatch(/<StudentPortal/);                          // nothing renders the portal before the branch
