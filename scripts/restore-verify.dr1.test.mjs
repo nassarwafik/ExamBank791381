@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createHash } from "node:crypto";
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, existsSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, existsSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateSnapshot, writeSnapshot, cloneFiles, seededRandom } from "./lib/restore-verify/fixture.mjs";
-import { verifyRestore, arabicSummary, exitCodeFor, EXIT, MANIFEST_NAME, PRODUCTION_ACK_ENV, PRODUCTION_ACK_VALUE, FINDING_TYPES, INFO_TYPES, canonical, diffPaths, checkInputStrings } from "./lib/restore-verify/verify.mjs";
+import { verifyRestore, arabicSummary, exitCodeFor, EXIT, MANIFEST_NAME, PRODUCTION_ACK_ENV, PRODUCTION_ACK_VALUE, FINDING_TYPES, INFO_TYPES, canonical, diffPaths, checkInputStrings, exactCanonical, printableName } from "./lib/restore-verify/verify.mjs";
 import { classify } from "./lib/restore-verify/inventory.mjs";
 import { main as cliMain } from "./restore-verify.mjs";
 import { main as fixtureMain } from "./restore-verify-fixture.mjs";
@@ -32,6 +32,13 @@ async function restoredWith(change, manifestChange = m => m) {
   return dir;
 }
 const verify = (restored, opts = {}) => verifyRestore({ original, restored, env: ENV, ...opts });
+const expectLoss = (r, type, keyPart) => {
+  expect(r.ok).toBe(false);
+  expect(exitCodeFor(r)).toBe(EXIT.LOSS);
+  const f = r.findings.find(x => x.types.includes(type) && (!keyPart || x.key.includes(keyPart)));
+  expect(f, type + " in " + JSON.stringify(r.findings.map(x => x.types.join("+") + " " + x.key))).toBeTruthy();
+  return f;
+};
 const hashTree = dir => {
   const out = {};
   const walk = (d, rel) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name), r = rel + "/" + e.name; if (e.isDirectory()) { out[r + "/"] = "dir"; walk(p, r); } else { const st = statSync(p); out[r] = createHash("sha256").update(readFileSync(p)).digest("hex") + ":" + st.mtimeMs + ":" + st.size; } } };
@@ -99,13 +106,6 @@ describe("DR1 — an identical restore is NO LOSS", () => {
 });
 
 describe("DR1 — every planted defect is caught (exit non-zero)", () => {
-  const expectLoss = (r, type, keyPart) => {
-    expect(r.ok).toBe(false);
-    expect(exitCodeFor(r)).toBe(EXIT.LOSS);
-    const f = r.findings.find(x => x.types.includes(type) && (!keyPart || x.key.includes(keyPart)));
-    expect(f, type + " in " + JSON.stringify(r.findings.map(x => x.types.join("+") + " " + x.key))).toBeTruthy();
-    return f;
-  };
 
   it("a deleted submission → missing", async () => {
     const key = gradedKey();
@@ -238,7 +238,7 @@ describe("DR1 — differences that are NOT a loss (decided and documented)", () 
 
 describe("DR1 — ignoring is explicit and listed, never implicit; a source of truth is never ignored", () => {
   it("a regenerable or operational document missing is a finding unless --ignore-regenerable is given; then it is listed with counts", async () => {
-    const idx = "bank/index/questions-index.json", lock = keysWhere(snap.files, k => k.startsWith("bank/platform/locks/"))[0];
+    const idx = "bank/platform/assignment-index/summary-cache.json", lock = keysWhere(snap.files, k => k.startsWith("bank/platform/locks/"))[0];
     const dir = await restoredWith(f => { f.delete(idx); f.delete(lock); });
     const strict = await verify(dir);
     expect(strict.ok).toBe(false);
@@ -246,13 +246,13 @@ describe("DR1 — ignoring is explicit and listed, never implicit; a source of t
     const loose = await verify(dir, { ignoreRegenerable: true });
     expect(loose.ok).toBe(true);
     const listed = Object.fromEntries(loose.ignored.map(g => [g.container + "/" + g.prefix, g]));
-    expect(listed["bank/index/questions-index.json"]).toMatchObject({ class: "regenerable", original: 1, restored: 0 });
+    expect(listed["bank/platform/assignment-index/summary-cache.json"]).toMatchObject({ class: "regenerable", original: 1, restored: 0 });
     expect(listed["bank/platform/locks/"]).toMatchObject({ class: "operational", original: 2, restored: 1 });
     expect(loose.ignored.every(g => g.class !== "sourceOfTruth")).toBe(true);
-    expect(arabicSummary(loose)).toContain("bank/index/questions-index.json");
-    const one = await verify(dir, { ignore: ["index/questions-index.json"] });
+    expect(arabicSummary(loose)).toContain("bank/platform/assignment-index/summary-cache.json");
+    const one = await verify(dir, { ignore: ["platform/assignment-index/summary-cache.json"] });
     expect(one.findings.map(f => f.key)).toEqual([lock]);
-    expect(one.ignored.map(g => g.prefix)).toEqual(["index/questions-index.json"]);
+    expect(one.ignored.map(g => g.prefix)).toEqual(["platform/assignment-index/summary-cache.json"]);
   });
 
   it("ignoring a source-of-truth or unknown prefix is refused", async () => {
@@ -260,6 +260,14 @@ describe("DR1 — ignoring is explicit and listed, never implicit; a source of t
     await expect(verify(dir, { ignore: ["platform/submissions/"] })).rejects.toMatchObject({ code: "IGNORE_SOURCE_OF_TRUTH" });
     await expect(verify(dir, { ignore: ["platform/audit/"] })).rejects.toMatchObject({ code: "IGNORE_SOURCE_OF_TRUTH" });
     await expect(verify(dir, { ignore: ["platform/nothing/"] })).rejects.toMatchObject({ code: "IGNORE_UNKNOWN" });
+    await expect(verify(dir, { ignore: ["index/questions-index.json"] })).rejects.toMatchObject({ code: "IGNORE_SOURCE_OF_TRUTH" });
+  });
+
+  it("the questions index has no rebuild tool: losing it is a finding even with --ignore-regenerable (Review Fix 1)", async () => {
+    const idx = "bank/index/questions-index.json";
+    const r = await verify(await restoredWith(f => f.delete(idx)), { ignoreRegenerable: true });
+    expectLoss(r, "missing", idx);
+    expect(r.ignored.map(g => g.prefix)).not.toContain("index/questions-index.json");
   });
 });
 
@@ -374,5 +382,127 @@ describe("DR1 — the command lines", () => {
     expect(await fixtureMain(["--out", dir, "--seed", "7"], io)).toBe(3);
     expect(await fixtureMain(["--out", path.join(work, "x"), "--seed", "0"], io)).toBe(3);
     expect(await fixtureMain(["--out", path.join(work, "y"), "--environment", "production"], io)).toBe(3);
+  });
+});
+
+// DR1 Review Fix 1 — properties the design record states, each pinned by a test (the independent review's surviving mutants RV4–RV17).
+describe("DR1 Review Fix 1 — links, corrupt originals, lossless comparison, the report's place", () => {
+  // a fresh ORIGINAL and RESTORED pair from the synthetic snapshot, each changed by its own function
+  async function freshPair(changeOriginal, changeRestored) {
+    const id = ++n, dirs = [];
+    for (const [side, change] of [["original", changeOriginal], ["restored", changeRestored]]) {
+      const files = cloneFiles(snap.files);
+      change(files);
+      const dir = path.join(work, "pair-" + id + "-" + side);
+      await writeSnapshot(dir, { files, manifest: { ...snap.manifest, label: side + " " + id } });
+      dirs.push(dir);
+    }
+    return dirs;
+  }
+  const classKey = () => keysWhere(snap.files, k => k.startsWith("bank/platform/classes/"))[0];
+
+  it("a link inside a snapshot — to a file, to a folder, at the root — is reported as unsupportedEntry on each side, never followed", async () => {
+    const outside = path.join(work, "link-target-" + ++n);
+    mkdirSync(path.join(outside, "deep"), { recursive: true });
+    writeFileSync(path.join(outside, "secret.json"), JSON.stringify({ planted: true }));
+    writeFileSync(path.join(outside, "deep", "inner.json"), JSON.stringify({ planted: true }));
+    const [a, b] = await freshPair(() => {}, () => {});
+    const links = ["bank/platform/classes/link.json", "bank/platform/linked-folder", "notes"];
+    for (const dir of [a, b]) {   // the SAME links on both sides: a verifier that skipped or followed them would see no difference
+      symlinkSync(path.join(outside, "secret.json"), path.join(dir, "bank/platform/classes/link.json"));
+      symlinkSync(outside, path.join(dir, "bank/platform/linked-folder"));
+      symlinkSync(outside, path.join(dir, "notes"));
+    }
+    const r = await verifyRestore({ original: a, restored: b, env: ENV });
+    expect(r.ok).toBe(false);
+    expect(exitCodeFor(r)).toBe(EXIT.LOSS);
+    for (const key of links) for (const side of ["original", "restored"]) {
+      expect(r.findings.some(f => f.type === "unsupportedEntry" && f.key === key && f.detail.side === side), key + " " + side).toBe(true);
+    }
+    expect(r.findings.every(f => f.type === "unsupportedEntry")).toBe(true);
+    expect(r.findings).toHaveLength(6);
+    expect(r.counts.originalDocuments).toBe(snap.files.size);          // a link is never counted, read or compared as a document
+    expect(r.counts.compared).toBe(snap.files.size);
+    expect(JSON.stringify(r)).not.toMatch(/secret\.json|inner\.json|deep/);
+  });
+
+  it("an input that is itself a link is refused (INPUT_IS_LINK), by the library and the command line", async () => {
+    const restored = await restoredWith(() => {});
+    const link = path.join(work, "input-link-" + ++n);
+    symlinkSync(restored, link);
+    await expect(verifyRestore({ original, restored: link, env: ENV })).rejects.toMatchObject({ code: "INPUT_IS_LINK" });
+    await expect(verifyRestore({ original: link, restored: original, env: ENV })).rejects.toMatchObject({ code: "INPUT_IS_LINK" });
+    const err = [];
+    expect(await cliMain(["--original", original, "--restored", link], { env: ENV, stdout: () => {}, stderr: s => err.push(s) })).toBe(EXIT.REFUSED);
+    expect(err.join("")).toContain("INPUT_IS_LINK");
+  });
+
+  it("the report is never written into an input through a linked folder (OUT_INSIDE_INPUT); a missing input with --out is refused (exit 2)", async () => {
+    const restored = await restoredWith(() => {});
+    const viaLink = path.join(work, "out-link-" + ++n);
+    symlinkSync(path.join(restored, "bank"), viaLink);
+    const err = [], io = { env: ENV, stdout: () => {}, stderr: s => err.push(s) };
+    expect(await cliMain(["--original", original, "--restored", restored, "--out", path.join(viaLink, "report.json")], io)).toBe(EXIT.REFUSED);
+    expect(err.join("")).toContain("OUT_INSIDE_INPUT");
+    expect(existsSync(path.join(restored, "bank", "report.json"))).toBe(false);
+    err.length = 0;
+    expect(await cliMain(["--original", original, "--restored", path.join(work, "no-such-" + n), "--out", path.join(work, "r-" + n + ".json")], io)).toBe(EXIT.REFUSED);
+    expect(err.join("")).toContain("INPUT_NOT_FOUND");
+  });
+
+  it("an ORIGINAL document that is not JSON is never «identical»: corruptOriginal, exit 1", async () => {
+    const key = gradedKey();
+    const [a, b] = await freshPair(f => f.set(key, Buffer.from("{\"attempts\": [", "utf8")), () => {});
+    const r = await verifyRestore({ original: a, restored: b, env: ENV });
+    expectLoss(r, "corruptOriginal", key);
+    expect(r.counts.identical).toBe(snap.files.size - 1);
+  });
+
+  it("a document missing under one name and an UNRELATED extra one are missing + extra, never «misplaced»", async () => {
+    const key = gradedKey(), other = "bank/platform/assignments/unrelated-" + path.basename(key);
+    const r = await verify(await restoredWith(f => { f.delete(key); put(f, other, { assignmentId: "unrelated" }); }));
+    expectLoss(r, "missing", key);
+    expectLoss(r, "extra", other);
+    expect(r.findings.some(f => f.type === "misplaced")).toBe(false);
+  });
+
+  it("the development emulator exemption is anchored: a real connection string that merely mentions it is refused", async () => {
+    const env = cs => ({ AZURE_STORAGE_CONNECTION_STRING: cs });
+    const ins = { original: "/a", restored: "/b" };
+    expect(checkInputStrings({ ...ins, env: env("DefaultEndpointsProtocol=https;AccountName=example;AccountKey=ZmFrZQ==;UseDevelopmentStorage=true") })).toMatchObject({ code: "PRODUCTION_CONTEXT_REFUSED" });
+    expect(checkInputStrings({ ...ins, env: env("UseDevelopmentStorage=true;AccountName=example") })).toMatchObject({ code: "PRODUCTION_CONTEXT_REFUSED" });
+    expect(checkInputStrings({ ...ins, env: env("UseDevelopmentStorage=true;") })).toBe(null);
+    expect(checkInputStrings({ ...ins, env: env(" usedevelopmentstorage=TRUE ") })).toBe(null);
+  });
+
+  it("the comparison is lossless: a digit beyond a double or a repeated key is a contentDiff, not «formatting only»; 1 against 1.0 still is", async () => {
+    const key = classKey();
+    const cases = [
+      ["{\"classId\":\"c\",\"seats\":12345678901234567890}", "{\"classId\":\"c\",\"seats\":12345678901234567891}", "numberPrecision"],
+      ["{\"classId\":\"c\",\"weight\":0.1}", "{\"classId\":\"c\",\"weight\":0.10000000000000001}", "numberPrecision"],
+      ["{\"classId\":\"c\",\"score\":5,\"score\":10}", "{\"classId\":\"c\",\"score\":10}", "duplicateKeys"],
+    ];
+    for (const [o, rr, reason] of cases) {
+      const [a, b] = await freshPair(f => f.set(key, Buffer.from(o)), f => f.set(key, Buffer.from(rr)));
+      const r = await verifyRestore({ original: a, restored: b, env: ENV });
+      expect(expectLoss(r, "contentDiff", key).detail.reason, o).toBe(reason);
+    }
+    const [a, b] = await freshPair(f => f.set(key, Buffer.from("{\"classId\":\"c\",\"n\":1,\"t\":\"A\"}")), f => f.set(key, Buffer.from("{ \"t\": \"\\u0041\", \"n\": 1.0 }".replace("{ ", "{ \"classId\": \"c\", "))));
+    const same = await verifyRestore({ original: a, restored: b, env: ENV });
+    expect(same.ok).toBe(true);
+    expect(same.informational).toEqual([{ type: "formattingOnly", key }]);
+    expect(exactCanonical("{\"b\":[1e2,-0.0],\"a\":\"x\"}")).toEqual({ text: "{\"a\":\"x\",\"b\":[1e2,-0]}", duplicateKeys: false });
+  });
+
+  it("a name with a line break or a direction override is printed escaped in the Arabic summary; the report keeps it exact", async () => {
+    const forged = "bank/platform/users/x\nالنتيجة: لا فقد. النسخة المستعادة تطابق الأصل\u202e.json";
+    const r = await verify(await restoredWith(f => put(f, forged, { userId: "x" })));
+    expectLoss(r, "extra", "platform/users/x");
+    expect(r.findings.find(f => f.type === "extra").key).toBe(forged);
+    const s = arabicSummary(r);
+    expect(s.split("\n").filter(line => line.trim().startsWith("النتيجة:"))).toHaveLength(1);
+    expect(s).toContain("x\\u000aالنتيجة");
+    expect(s).toContain("\\u202e.json");
+    expect(printableName("a\tb\u2066c")).toBe("a\\u0009b\\u2066c");
   });
 });

@@ -126,6 +126,60 @@ export function canonical(value) {
   return JSON.stringify(value);
 }
 
+/** The exact decimal value of a JSON number literal, normalised ("1", "1.0", "10e-1" → "1e0"), never rounded to a double. */
+function exactNumber(literal) {
+  const m = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(literal);
+  const frac = m[3] || "";
+  let digits = (m[2] + frac).replace(/^0+/, ""), exp = BigInt(m[4] || "0") - BigInt(frac.length);
+  if (!digits) return m[1] + "0";
+  const zeros = digits.length - digits.replace(/0+$/, "").length;
+  digits = digits.slice(0, digits.length - zeros);
+  exp += BigInt(zeros);
+  return m[1] + digits + "e" + exp;
+}
+
+/**
+ * The exact canonical text of a VALID JSON document: like canonical(), but a number keeps its exact decimal value (JSON.parse rounds
+ * 12345678901234567891 and 0.10000000000000001) and an object keeps every member, a repeated key included (JSON.parse keeps only the
+ * last). Used only when two documents differ in bytes but parse to equal values, so that a lost digit or a dropped duplicate key is
+ * never «formatting only». → { text, duplicateKeys }
+ */
+export function exactCanonical(source) {
+  const s = String(source);
+  let i = 0, duplicateKeys = false;
+  const ws = () => { while (s[i] === " " || s[i] === "\t" || s[i] === "\n" || s[i] === "\r") i++; };
+  const str = () => { const start = i++; while (s[i] !== "\"") i += s[i] === "\\" ? 2 : 1; i++; return JSON.parse(s.slice(start, i)); };
+  const NUMBER = /-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
+  const value = () => {
+    ws();
+    const c = s[i];
+    if (c === "{") {
+      i++; ws();
+      const members = [];
+      if (s[i] === "}") { i++; return "{}"; }
+      for (;;) { ws(); const k = str(); ws(); i++; members.push([k, value()]); ws(); if (s[i++] === "}") break; }
+      if (new Set(members.map(([k]) => k)).size !== members.length) duplicateKeys = true;
+      members.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));   // stable: repeated keys keep their order
+      return "{" + members.map(([k, v]) => JSON.stringify(k) + ":" + v).join(",") + "}";
+    }
+    if (c === "[") {
+      i++; ws();
+      const items = [];
+      if (s[i] === "]") { i++; return "[]"; }
+      for (;;) { items.push(value()); ws(); if (s[i++] === "]") break; }
+      return "[" + items.join(",") + "]";
+    }
+    if (c === "\"") return JSON.stringify(str());
+    for (const word of ["true", "false", "null"]) if (s.startsWith(word, i)) { i += word.length; return word; }
+    NUMBER.lastIndex = i;
+    const m = NUMBER.exec(s);
+    if (!m) throw new SyntaxError("not JSON at " + i);
+    i = NUMBER.lastIndex;
+    return exactNumber(m[0]);
+  };
+  return { text: value(), duplicateKeys };
+}
+
 /** Every JSON path where two values differ (paths only — never the values, so a report never carries an answer or a name). */
 export function diffPaths(a, b, at = "$", out = []) {
   if (isObj(a) && isObj(b)) {
@@ -259,7 +313,13 @@ export async function verifyRestore({ original, restored, env = {}, ignoreRegene
     let jo, jr;
     try { jo = JSON.parse(bo.toString("utf8")); } catch { findings.push(finding(["corruptOriginal"], key, entry)); continue; }
     try { jr = JSON.parse(br.toString("utf8")); } catch { findings.push(finding(["corrupt"], key, entry, { originalBytes: bo.length, restoredBytes: br.length })); continue; }
-    if (canonical(jo) === canonical(jr)) { counts.identical++; info.push({ type: "formattingOnly", key }); continue; }
+    if (canonical(jo) === canonical(jr)) {
+      // equal once parsed: formatting only — unless parsing lost something (a digit beyond a double, a repeated key)
+      const xo = exactCanonical(bo.toString("utf8")), xr = exactCanonical(br.toString("utf8"));
+      if (xo.text === xr.text) { counts.identical++; info.push({ type: "formattingOnly", key }); continue; }
+      findings.push(finding(["contentDiff"], key, entry, { reason: xo.duplicateKeys || xr.duplicateKeys ? "duplicateKeys" : "numberPrecision" }));
+      continue;
+    }
     const c = jsonCategories(entry, jo, jr);
     findings.push(finding(c.types, key, entry, { paths: c.paths, pathCount: c.pathCount, ...(c.older.length ? { olderFields: c.older } : {}) }));
   }
@@ -307,6 +367,11 @@ const TYPE_AR = Object.freeze({
 });
 export const typeLabel = t => TYPE_AR[t] || t;
 
+// A blob name is data: a control character (a line break could forge a line of the summary) or a bidirectional override in it is
+// printed escaped (\uXXXX), never as is. The JSON report keeps the exact name.
+const unsafeInName = n => n < 0x20 || (n >= 0x7f && n <= 0x9f) || n === 0x2028 || n === 0x2029 || (n >= 0x202a && n <= 0x202e) || (n >= 0x2066 && n <= 0x2069);
+export const printableName = name => Array.from(String(name), c => (unsafeInName(c.charCodeAt(0)) ? "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0") : c)).join("");
+
 /** A short Arabic summary of a report (document names on their own lines). */
 export function arabicSummary(report, { maxLines = 40 } = {}) {
   const c = report.counts, lines = [];
@@ -322,7 +387,7 @@ export function arabicSummary(report, { maxLines = 40 } = {}) {
     lines.push("البنود (" + c.findings + "):");
     for (const [t, n] of Object.entries(c.byType)) lines.push("  " + typeLabel(t) + ": " + n);
     lines.push("أول البنود:");
-    for (const f of report.findings.slice(0, maxLines)) lines.push("  " + typeLabel(f.type) + ":\n    " + f.key + (f.detail && f.detail.restoredAs ? "\n    ← " + f.detail.restoredAs : ""));
+    for (const f of report.findings.slice(0, maxLines)) lines.push("  " + typeLabel(f.type) + ":\n    " + printableName(f.key) + (f.detail && f.detail.restoredAs ? "\n    ← " + printableName(f.detail.restoredAs) : ""));
     if (report.findings.length > maxLines) lines.push("  و" + (report.findings.length - maxLines) + " بندًا آخر في التقرير الآلي.");
   }
   return lines.join("\n");

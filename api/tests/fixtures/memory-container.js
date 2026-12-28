@@ -12,6 +12,18 @@
 // api.setJson) so the pending CAS write observes a changed ETag and conflicts (412), exercising the real
 // mutateJsonWithRetry retry loop. The hook must self-limit (e.g. fire once) to avoid an endless conflict.
 
+// DR1 Review Fix 1 — the dynamic half of the storage inventory guard (docs/enterprise-dr1-restore-verifier.md §2.2): when the test run
+// sets TADRIS_RECORD_BLOB_NAMES to a directory (scripts/test-setup/storage-names-guard.mjs does, for every root `vitest run`), each name
+// the code under test WRITES through getBlockBlobClient(name).upload() is appended to a file there, and the run fails when one matches no
+// entry of the protection inventory. Seeds and the test's own setJson() are not recorded: they are names the test chose. Unset → no-op.
+const nodeFs = require("node:fs");
+const nodePath = require("node:path");
+function recordWrittenName(name) {
+  const dir = process.env.TADRIS_RECORD_BLOB_NAMES;
+  if (!dir) return;
+  nodeFs.appendFileSync(nodePath.join(dir, "written-" + process.pid + ".jsonl"), JSON.stringify(String(name)) + "\n");
+}
+
 function conflict(statusCode, code) {
   const e = new Error(code);
   e.statusCode = statusCode;
@@ -77,6 +89,7 @@ function createMemoryContainer(seed = {}, hooks = {}) {
           if (conditions.ifNoneMatch === "*" && existing) throw conflict(409, "BlobAlreadyExists");
           if (conditions.ifMatch && (!existing || existing.etag !== conditions.ifMatch)) throw conflict(412, "ConditionNotMet");
           writeRaw(name, body, options.blobHTTPHeaders && options.blobHTTPHeaders.blobContentType);
+          recordWrittenName(name);
           return { etag: store.get(name).etag };
         }
       };

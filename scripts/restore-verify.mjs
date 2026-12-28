@@ -10,7 +10,7 @@
 import { lstat, realpath, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { verifyRestore, arabicSummary, exitCodeFor, EXIT, Refusal } from "./lib/restore-verify/verify.mjs";
+import { verifyRestore, resolveInputs, arabicSummary, exitCodeFor, EXIT, Refusal } from "./lib/restore-verify/verify.mjs";
 
 const USAGE = "الاستعمال: node scripts/restore-verify.mjs --original <مجلد> --restored <مجلد> [--ignore-regenerable] [--ignore <مسار>]... [--out <تقرير.json>] [--json]";
 
@@ -32,13 +32,13 @@ export function parseArgs(argv) {
 
 const inside = (child, parent) => { const rel = path.relative(parent, child); return rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel)); };
 
-/** The report's destination must be a NEW file outside both inputs (the verifier never writes into what it compares). */
+/** The report's destination must be a NEW file outside both inputs (the verifier never writes into what it compares). inputs: real paths. */
 async function checkOut(out, inputs) {
   const abs = path.resolve(out);
   let parent;
   try { parent = await realpath(path.dirname(abs)); } catch { throw new Refusal("OUT_DIR_NOT_FOUND", path.dirname(abs)); }
   const target = path.join(parent, path.basename(abs));
-  for (const input of inputs) if (inside(target, await realpath(input))) throw new Refusal("OUT_INSIDE_INPUT", "the report must be written outside both snapshots");
+  for (const input of inputs) if (inside(target, input)) throw new Refusal("OUT_INSIDE_INPUT", "the report must be written outside both snapshots");
   const exists = await lstat(target).then(() => true, () => false);
   if (exists) throw new Refusal("OUT_EXISTS", "the report file already exists; choose a new name");
   return target;
@@ -48,7 +48,9 @@ export async function main(argv, { env = process.env, stdout = s => process.stdo
   let opts;
   try { opts = parseArgs(argv); } catch (e) { stderr(e.message + "\n" + USAGE + "\n"); return EXIT.ERROR; }
   try {
-    const target = opts.out ? await checkOut(opts.out, [opts.original, opts.restored]) : null;
+    // the inputs' own refusals come first (a missing or linked input is refused, exit 2, before the report path is looked at)
+    const { originalReal, restoredReal } = await resolveInputs({ original: opts.original, restored: opts.restored, env });
+    const target = opts.out ? await checkOut(opts.out, [originalReal, restoredReal]) : null;
     const report = await verifyRestore({ original: opts.original, restored: opts.restored, env, ignoreRegenerable: opts.ignoreRegenerable, ignore: opts.ignore });
     const stamped = { ...report, generatedAt: new Date().toISOString() };
     if (target) await writeFile(target, JSON.stringify(stamped, null, 2) + "\n", { flag: "wx" });

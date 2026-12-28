@@ -1,7 +1,11 @@
 // DR1 — the PROTECTION INVENTORY of the platform's storage (docs/enterprise-dr1-restore-verifier.md §2): every blob prefix the API
-// writes, classified. It is DATA, read by the restore verifier (scripts/lib/restore-verify/verify.mjs) and kept complete by the guard
-// test scripts/storage-inventory.dr1.test.mjs: a storage prefix that appears in api/src without an entry here fails CI, and so does an
-// entry whose writer file is gone.
+// writes, classified. It is DATA, read by the restore verifier (scripts/lib/restore-verify/verify.mjs) and kept complete by two guards:
+//   static  scripts/storage-inventory.dr1.test.mjs — a storage text of the forms scan.mjs reads (a literal, CONST + literal in the same
+//           file, a template's head, a stored file name, a prefix variable or property) without an entry here fails CI, and so does an
+//           entry whose writer file is gone. A name joined at run time from parts of other forms escapes it (scan.mjs says which).
+//   dynamic scripts/test-setup/storage-names-guard.mjs — a blob name that the API code writes through the in-memory storage double during
+//           the root test run without an entry here fails that run. It sees only the write paths the tests exercise through that double.
+// Neither proves that every name the API can write in production is classified.
 //
 // Entry fields:
 //   container    "bank" | "assets" | "raw" (README.md, docs/data-storage-inventory.md §1)
@@ -45,13 +49,15 @@ export const INVENTORY = Object.freeze([
     "دفتر علامات الصف: المخطط والعلامات اليدوية والقرارات والاعتمادات المجمّدة"),
   e("bank", "platform/bagrut/data/*/changes/", "audit", SOT, "critical", "appendOnly", true, [L + "bagrut/records.js"],
     "سجل تغييرات علامات «بجروتي+»: القيمة قبل التغيير وبعده (سجل تدقيق)", { evidence: "changes/" }),
+  e("bank", "platform/bagrut/data/*/void/", "audit", SOT, "high", "overwrite", false, [L + "bagrut/records.js"],
+    "علامة «لم يُطبَّق» لتغيير سُجّل ثم خسر سباق الكتابة: جزء من سجل التغييرات", { evidence: "void/" }),
   e("bank", "platform/bagrut/data/", "json", SOT, "critical", "mixed", true,
     [L + "bagrut/records.js", L + "bagrut/rulesets.js", L + "bagrut/import.js", L + "bagrut/reviews.js", L + "bagrut/materials.js", L + "bagrut/snapshots.js"],
     "سجلات «بجروتي+» لكل فوج: علامات الطلاب والقواعد والاستيراد والمراجعات والمواد واللقطات", { evidence: "DATA_PREFIX" }),
   e("bank", "platform/project-exam-forms/", "json", SOT, "critical", "cas", true, [L + "project-tracker/registry.js", L + "project-tracker/service.js"],
     "استمارة امتحان المشروع: أسئلة الصف المجمّدة وإجابات كل طالب وصوره المرفقة"),
-  e("bank", "platform/project-progress/", "json", SOT, "high", "cas", true, [L + "project-tracker/registry.js", L + "project-tracker/service.js"],
-    "تقدّم الطالب في المشروع وعلاماته"),
+  e("bank", "platform/project-progress/", "json", SOT, "critical", "cas", true, [L + "project-tracker/registry.js", L + "project-tracker/service.js"],
+    "تقدّم الطالب في المشروع وعلاماته (تغذّي دفتر العلامات)"),
   e("bank", "platform/games/results/", "json", SOT, "medium", "cas", true, [L + "game-results-store.js", F + "game-live-session.js"],
     "أفضل نتيجة للطالب في الألعاب التي كلّفه بها المعلم (نقاط القوة)"),
 
@@ -107,6 +113,8 @@ export const INVENTORY = Object.freeze([
   e("bank", "platform/bagrut/homerooms/", "json", SOT, "high", "createOnly", true, [L + "bagrut/cohorts.js"], "ربط الصف بفوجه في «بجروتي+»", { evidence: "homerooms/" }),
   e("bank", "platform/bagrut/retention.json", "json", SOT, "high", "cas", true, [L + "bagrut/retention.js"], "مدة الاحتفاظ بسجلات «بجروتي+»", { evidence: "retention.json" }),
   e("bank", "platform/volunteer/", "json", SOT, "high", "mixed", true, [L + "volunteer/centers.js"], "«تطوعي+»: المراكز ومؤشرات المدارس والصفوف وبيانات الساعات والأماكن"),
+  e("bank", "platform/volunteer/data/*/locks/", "json", OPS, "low", "cas", true, [L + "volunteer/signature.js"],
+    "قفل توقيع المشرف بعد خمسة رموز خاطئة (ساعة واحدة، بلا بيانات تطوع)", { evidence: "locks/" }),
   e("bank", "platform/learning-progress/", "json", SOT, "medium", "cas", true, [L + "learning-progress.js"], "تقدّم الطالب في الكتب"),
   e("bank", "platform/learning-practice/", "json", SOT, "medium", "cas", true, [L + "learning-practice.js"], "نتائج تدريب الطالب"),
   e("bank", "platform/learning-study/", "json", SOT, "medium", "cas", true, [L + "learning-study.js"], "دراسة الطالب في الكتب"),
@@ -144,8 +152,11 @@ export const INVENTORY = Object.freeze([
     "مستند التحكم بفهرس الواجبات المنشورة", { regenerate: "عند فقده يعود القرّاء إلى قراءة الواجبات نفسها" }),
   e("bank", "platform/assignment-index/summary-cache.json", "json", REGEN, "low", "cas", true, [L + "assignment-summary-cache.js"],
     "ذاكرة مؤقتة لقائمة الواجبات", { regenerate: "تُعاد كتابتها عند أول قراءة بعد التحقق من الوسم" }),
-  e("bank", "index/questions-index.json", "json", REGEN, "medium", "cas", true, [L + "bank-index-writes.js"],
-    "فهرس أسئلة البنك", { regenerate: "مشتق من مستندات sources/" }),
+  // DR1 Review Fix 1: the questions index was "regenerable" here; no tool in the repository rebuilds it, some entry fields live only in
+  // it, and the question ownership check falls back to it (api/src/functions/bank-questions.js ownershipOf). A source of truth until a
+  // rebuild tool exists, so --ignore-regenerable never skips it.
+  e("bank", "index/questions-index.json", "json", SOT, "high", "cas", true, [L + "bank-index-writes.js"],
+    "فهرس أسئلة البنك. مصدر حقيقة إلى أن توجد أداة لإعادة بنائه: لا أداة لذلك في المستودع، وبعض حقول المدخل تُحفظ فيه وحده، ويقرأ فحص ملكية السؤال منه"),
   e("bank", "exam-governance-inbox/", "json", REGEN, "low", "mixed", true, [L + "governance-inbox.js"],
     "مؤشرات صندوق مهام حوكمة الامتحانات", { regenerate: "المستند الرئيس للحوكمة هو المرجع، ويُتحقق من كل مؤشر به" }),
 
@@ -185,6 +196,24 @@ export const INVENTORY = Object.freeze([
 // inventory: a new fragment must be added either above (it is storage) or here (it is not).
 export const NOT_STORAGE_FRAGMENTS = Object.freeze([
   Object.freeze({ fragment: "dist/", reason: "مسار نسبي داخل حزمة المحاكي simulators/packages/<hash>/dist/، مغطى بمدخل simulators/" }),
+  Object.freeze({ fragment: "dist/index.html", reason: "مثال في تعليق: مسار عضو في حزمة المحاكي نسبةً إلى dist/ (lib/smartsim/package-store.js)" }),
+  Object.freeze({ fragment: "learning-run/", reason: "مفتاح حدّ التشغيل لكل كتاب، يدخل في بصمة اسم العدّاد تحت platform/throttle/coding-run- ولا يكون اسمًا (functions/learning-run.js)" }),
+  Object.freeze({ fragment: "student-tools/csharp/book/", reason: "مفتاح حدّ التشغيل لمحرر الكتاب، يدخل في بصمة اسم العدّاد تحت platform/throttle/coding-run- (functions/student-tool-run.js)" }),
+  Object.freeze({ fragment: "students/", reason: "وسم في قائمة السجلات غير المقروءة في تصدير «بجروتي+» (lib/bagrut/export.js)؛ المسار الحقيقي تحت platform/bagrut/data/" }),
+  Object.freeze({ fragment: "f0/", reason: "اسم منفذ في محاكي الشبكة (f0/1 …)، لا تخزين" }),
+]);
+
+// Folders that only PARENT classified entries: a fragment equal to one of these is covered (the code names the folder to list or to
+// build a child it then classifies). Any OTHER folder fragment must be covered by an entry itself — so a new "platform/" + segment, or a
+// new folder, is not hidden by a broad parent (DR1 Review Fix 1; before it, every folder holding an entry covered everything under it).
+export const PARENT_FOLDERS = Object.freeze([
+  Object.freeze({ fragment: "index/", reason: "مجلد فهرس الأسئلة وحده: index/questions-index.json" }),
+  Object.freeze({ fragment: "platform/system/", reason: "مجلد مستندات النظام؛ كل مستند فيه مدخل باسمه الكامل" }),
+  Object.freeze({ fragment: "platform/catalog/", reason: "مجلد المكتبة؛ مداخله exam-library-* وlibrary-submissions*" }),
+  Object.freeze({ fragment: "platform/assignment-index/", reason: "مجلد فهارس الواجبات؛ مداخله classes/ وcontrol.json وsummary-cache.json" }),
+  Object.freeze({ fragment: "platform/bagrut/", reason: "مجلد «بجروتي+»؛ مداخله data/ وcohorts/ وhomerooms/ وretention.json" }),
+  Object.freeze({ fragment: "platform/owner/", reason: "مجلد المالك؛ مداخله تحته بأسمائها" }),
+  Object.freeze({ fragment: "platform/messages/", reason: "مجلد الرسائل؛ مداخله direct/ وannouncements/ وshared/ وread-state/ وsend-keys/ وpurge/" }),
 ]);
 
 /** The regular expression of a pattern: "*" = one segment, the rest literal, anchored at the start (a prefix). */

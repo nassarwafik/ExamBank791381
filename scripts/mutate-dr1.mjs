@@ -16,11 +16,14 @@ import { vitest } from "./lib/bagrut-mutation-runner.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
-const TESTS = ["scripts/restore-verify.dr1.test.mjs", "scripts/storage-inventory.dr1.test.mjs"];
+const TESTS = ["scripts/restore-verify.dr1.test.mjs", "scripts/storage-inventory.dr1.test.mjs", "scripts/storage-written-names.dr1.test.mjs"];
 const V = "scripts/lib/restore-verify/verify.mjs";
 const INV = "scripts/lib/restore-verify/inventory.mjs";
 const SCAN = "scripts/lib/restore-verify/scan.mjs";
 const CLI = "scripts/restore-verify.mjs";
+const WN = "scripts/lib/restore-verify/written-names.mjs";
+const MC = "api/tests/fixtures/memory-container.js";
+const GS = "scripts/test-setup/storage-names-guard.mjs";
 
 export const MUTANTS = [
   { id: "DR1-M1", what: "a source-of-truth prefix (submissions) is silently skipped", edits: [{ file: V, find: "if (entry && ignoredSet.has(entry)) {", replace: "if (entry && (ignoredSet.has(entry) || entry.pattern === \"platform/submissions/\")) {" }] },
@@ -49,10 +52,37 @@ export const MUTANTS = [
   { id: "DR1-M24", what: "a stray folder at the snapshot root (not a container) is ignored", edits: [{ file: V, find: "    for (const key of s.stray) findings.push(", replace: "    for (const key of []) findings.push(" }] },
   { id: "DR1-M25", what: "classify picks the LEAST specific entry (bagrut changes stop being audit)", edits: [{ file: INV, find: "if (!best || entry.pattern.length > best.pattern.length) best = entry;", replace: "if (!best || entry.pattern.length < best.pattern.length) best = entry;" }] },
   { id: "DR1-M26", what: "the scanner no longer resolves CONST + \"text\" concatenations", edits: [{ file: SCAN, find: "  for (const m of text.matchAll(CONCAT)) if (consts.has(m[1])) out.add(consts.get(m[1]) + m[2]);", replace: "" }] },
-  { id: "DR1-M27", what: "the guard treats any folder fragment as classified", edits: [{ file: SCAN, find: "    if (fragment.endsWith(\"/\") && entry.pattern.startsWith(fragment)) return true;", replace: "    if (fragment.endsWith(\"/\")) return true;" }] },
-  { id: "DR1-M28", what: "the CLI writes its report inside an input", edits: [{ file: CLI, find: "  for (const input of inputs) if (inside(target, await realpath(input))) throw new Refusal(\"OUT_INSIDE_INPUT\"", replace: "  for (const input of inputs) if (false && inside(target, await realpath(input))) throw new Refusal(\"OUT_INSIDE_INPUT\"" }] },
+  { id: "DR1-M27", what: "the guard treats any folder holding an entry as classified again (the parent-folder list ignored)", edits: [{ file: SCAN, find: "    if (parent && entry.pattern.startsWith(fragment)) return true;", replace: "    if (fragment.endsWith(\"/\") && entry.pattern.startsWith(fragment)) return true;" }] },
+  { id: "DR1-M28", what: "the CLI writes its report inside an input", edits: [{ file: CLI, find: "  for (const input of inputs) if (inside(target, input)) throw new Refusal(\"OUT_INSIDE_INPUT\"", replace: "  for (const input of inputs) if (false && inside(target, input)) throw new Refusal(\"OUT_INSIDE_INPUT\"" }] },
   { id: "DR1-M29", what: "the CLI exits 0 whatever the report says", edits: [{ file: CLI, find: "    return exitCodeFor(report);", replace: "    return 0;" }] },
   { id: "DR1-M30", what: "a time field going backwards (draftSavedAt / updatedAt) is not older", edits: [{ file: V, find: "for (const k of [\"updatedAt\", \"draftSavedAt\", \"submittedAt\"]) { const a = time(orig[k]), b = time(rest[k]); if (a !== null && (b === null || b < a))", replace: "for (const k of [\"updatedAt\", \"draftSavedAt\", \"submittedAt\"]) { const a = time(orig[k]), b = time(rest[k]); if (false)" }] },
+  // Review Fix 1 — the properties the independent review found unproven (its RV4–RV17), the lossless comparison, the summary's escaping,
+  // the explicit parent folders and the new scanner rules, and the dynamic guard over the names the API tests write.
+  { id: "DR1-M31", what: "a link inside a snapshot is read as a file (followed)", edits: [{ file: V, find: "else if (x.isFile()) files.set(", replace: "else if (x.isFile() || x.isSymbolicLink()) files.set(" }] },
+  { id: "DR1-M32", what: "a link or device inside a snapshot is silently skipped", edits: [{ file: V, find: "else unsupported.push(container + \"/\" + r);   // a link or a device: never followed", replace: "else {}" }] },
+  { id: "DR1-M33", what: "a link at the snapshot root is ignored", edits: [{ file: V, find: "{ (d.isSymbolicLink() ? unsupported : stray).push(d.name); continue; }", replace: "{ if (!d.isSymbolicLink()) stray.push(d.name); continue; }" }] },
+  { id: "DR1-M34", what: "an input that is itself a link is accepted", edits: [{ file: V, find: "    if (st.isSymbolicLink()) throw new Refusal(\"INPUT_IS_LINK\", side);", replace: "" }] },
+  { id: "DR1-M35", what: "an unparseable ORIGINAL document counts as identical", edits: [{ file: V, find: "try { jo = JSON.parse(bo.toString(\"utf8\")); } catch { findings.push(finding([\"corruptOriginal\"], key, entry)); continue; }", replace: "try { jo = JSON.parse(bo.toString(\"utf8\")); } catch { counts.identical++; continue; }" }] },
+  { id: "DR1-M36", what: "the development-storage exemption is no longer anchored", edits: [{ file: V, find: "const DEV_STORAGE = /^\\s*UseDevelopmentStorage=true;?\\s*$/i;", replace: "const DEV_STORAGE = /UseDevelopmentStorage=true/i;" }] },
+  { id: "DR1-M37", what: "the CLI does not resolve a linked report folder", edits: [{ file: CLI, find: "try { parent = await realpath(path.dirname(abs)); }", replace: "try { parent = path.dirname(abs); }" }] },
+  { id: "DR1-M38", what: "the misplaced pairing ignores content (any extra pairs with any missing)", edits: [{ file: V, find: "const twin = (extraByHash.get(m.hash) || []).find(x => !moved.has(x));", replace: "const twin = extra.find(x => !moved.has(x));" }] },
+  { id: "DR1-M39", what: "equal-once-parsed is «formatting only» again (the exact comparison skipped)", edits: [{ file: V, find: "      if (xo.text === xr.text) { counts.identical++;", replace: "      if (true) { counts.identical++;" }] },
+  { id: "DR1-M40", what: "the exact canonical form rounds numbers like JSON.parse", edits: [{ file: V, find: "    return exactNumber(m[0]);", replace: "    return JSON.stringify(Number(m[0]));" }] },
+  { id: "DR1-M41", what: "the exact canonical form drops a repeated key", edits: [{ file: V, find: "      for (;;) { ws(); const k = str(); ws(); i++; members.push([k, value()]); ws(); if (s[i++] === \"}\") break; }", replace: "      for (;;) { ws(); const k = str(); ws(); i++; const v = value(); const at = members.findIndex(([x]) => x === k); if (at >= 0) members.splice(at, 1); members.push([k, v]); ws(); if (s[i++] === \"}\") break; }" }] },
+  { id: "DR1-M42", what: "a blob name is printed raw in the Arabic summary", edits: [{ file: V, find: "(unsafeInName(c.charCodeAt(0)) ? ", replace: "(false ? " }] },
+  { id: "DR1-M43", what: "the CLI checks the report path before the inputs (a missing input with --out exits 3)", edits: [{ file: CLI, find: "    const { originalReal, restoredReal } = await resolveInputs({ original: opts.original, restored: opts.restored, env });\n    const target = opts.out ? await checkOut(opts.out, [originalReal, restoredReal]) : null;", replace: "    const target = opts.out ? await checkOut(opts.out, [await realpath(opts.original), await realpath(opts.restored)]) : null;" }] },
+  { id: "DR1-M44", what: "project exam forms (student answers) demoted to operational (ignorable)", edits: [{ file: INV, find: "e(\"bank\", \"platform/project-exam-forms/\", \"json\", SOT, \"critical\"", replace: "e(\"bank\", \"platform/project-exam-forms/\", \"json\", OPS, \"critical\"" }] },
+  { id: "DR1-M45", what: "users demoted to operational", edits: [{ file: INV, find: "e(\"bank\", \"platform/users/\", \"json\", SOT, \"high\"", replace: "e(\"bank\", \"platform/users/\", \"json\", OPS, \"high\"" }] },
+  { id: "DR1-M46", what: "the assistant's school consent demoted to operational", edits: [{ file: INV, find: "e(\"bank\", \"platform/assistant/school-consent/\", \"json\", SOT, \"high\"", replace: "e(\"bank\", \"platform/assistant/school-consent/\", \"json\", OPS, \"high\"" }] },
+  { id: "DR1-M47", what: "the questions index is regenerable again (ignorable without a rebuild tool)", edits: [{ file: INV, find: "e(\"bank\", \"index/questions-index.json\", \"json\", SOT, \"high\"", replace: "e(\"bank\", \"index/questions-index.json\", \"json\", REGEN, \"high\"" }] },
+  { id: "DR1-M48", what: "a regenerable entry may be critical (an operational project-progress)", edits: [{ file: INV, find: "e(\"bank\", \"platform/project-progress/\", \"json\", SOT, \"critical\"", replace: "e(\"bank\", \"platform/project-progress/\", \"json\", REGEN, \"critical\"" }] },
+  { id: "DR1-M49", what: "the scanner no longer joins adjacent literals (\"platform/\" + \"x/\" escapes)", edits: [{ file: SCAN, find: "  for (let prev = \"\"; prev !== text;) {", replace: "  for (let prev = text; prev !== text;) {" }] },
+  { id: "DR1-M50", what: "the scanner drops the head of a concatenation (\"ledger/\" + id escapes)", edits: [{ file: SCAN, find: "  for (const m of text.matchAll(CONCAT_HEAD)) out.add(m[1]);", replace: "" }] },
+  { id: "DR1-M51", what: "the scanner cuts a stored file name to its folder again (index/new.json escapes)", edits: [{ file: SCAN, find: "  for (const m of text.matchAll(STORED_FILE)) out.add(m[1]);", replace: "" }] },
+  { id: "DR1-M52", what: "the scanner ignores lower-case prefix variables and prefix properties", edits: [{ file: SCAN, find: "  for (const m of text.matchAll(CAMEL_CONST)) out.add(m[2]);\n  for (const m of text.matchAll(PREFIX_PROP)) out.add(m[1]);", replace: "" }] },
+  { id: "DR1-M53", what: "the dynamic guard counts the whole-container entry (every written name «classified»)", edits: [{ file: WN, find: "inventory.some(entry => entry.pattern !== \"\" && patternRegex(entry.pattern).test(String(name)))", replace: "inventory.some(entry => patternRegex(entry.pattern).test(String(name)))" }] },
+  { id: "DR1-M54", what: "the test double no longer records what the code under test writes", edits: [{ file: MC, find: "          recordWrittenName(name);\n", replace: "" }] },
+  { id: "DR1-M55", what: "the dynamic guard's teardown never fails the run", edits: [{ file: GS, find: "    if (unknown.length) throw new Error(", replace: "    if (false) throw new Error(" }] },
 ];
 
 const originals = new Map();
