@@ -814,6 +814,9 @@
 .learning-automaton-stackcell{ position:relative; display:flex; align-items:center; justify-content:center; min-height:2em; min-width:3rem; border-radius:var(--eb-r-sm); background:var(--eb-warn-bg); color:var(--eb-warn-tx); font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-weight:600; }
 .learning-automaton-stackcell.is-top{ outline:2px solid var(--eb-primary); }
 .learning-automaton-toptag{ position:absolute; inset-inline-start:calc(100% + 6px); font-family:inherit; font-size:11px; font-weight:400; color:var(--eb-muted); white-space:nowrap; }
+/* EDU-16 — in a book's page «القمة» stands on the free side of the stack: on the other side it was cut off on a phone and lay on the drawing on a wide screen. */
+.learning-automaton-stack:not(.alab-run-stack){ padding-inline-end:2.75rem; }
+.learning-automaton-stack:not(.alab-run-stack) .learning-automaton-toptag{ inset-inline:auto calc(100% + 10px); font-family:var(--eb-font); font-size:12px; }
 .learning-automaton-tape{ min-width:0; }
 .learning-automaton-tapecells{ display:flex; gap:2px; overflow-x:auto; padding:var(--eb-space-1) 0 var(--eb-space-3); }
 .learning-automaton-tapecell{ position:relative; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:2.2em; min-height:2.2em; border:1px solid var(--eb-border-strong); background:var(--eb-surface); font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
