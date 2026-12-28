@@ -1,0 +1,74 @@
+{
+ "response": {
+  "status": 200,
+  "jsonBody": {
+   "ok": true,
+   "previewOnly": false,
+   "savedToBank": true,
+   "source": {
+    "sourceId": "F03",
+    "examCode": "791381",
+    "year": 2025,
+    "variant": "v1",
+    "title": "F03",
+    "sha256": "9b7a81d16183f8e7e23657d6bddb05f56a8e57b2efd2dc827e37d0f4a3388c1f"
+   },
+   "questions": {
+    "total": 40,
+    "bySection": {
+     "LEGACY": 40
+    },
+    "byType": {
+     "multipleChoice": 33,
+     "shortAnswer": 3,
+     "multiField": 4
+    },
+    "answered": 40,
+    "manualAnswers": 0,
+    "withImages": 5,
+    "manualAnswerQuestionIds": []
+   },
+   "answerEnrichment": {
+    "mapFound": false,
+    "applied": 0,
+    "suggested": 0,
+    "missing": 0
+   },
+   "assets": {
+    "uniqueEmbeddedImages": 4,
+    "uploaded": 4
+   },
+   "bank": {
+    "sourceBlob": "sources/F03.json",
+    "indexBlob": "index/questions-index.json",
+    "rawBlob": "html/F03.html"
+   },
+   "message": "HTML exam imported into the bank."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "log": [
+  "create raw",
+  "create bank",
+  "create assets",
+  "upload assets/791381/2025/v1/e86b9d7e5f35b94fafb6.png image/png",
+  "upload assets/791381/2025/v1/14c92c4f8ce2582846ec.png image/png",
+  "upload assets/791381/2025/v1/b1e0765c41addc8a3061.png image/png",
+  "upload assets/791381/2025/v1/53d211896954432fb3c4.png image/png",
+  "upload raw/html/F03.html text/html; charset=utf-8",
+  "upload bank/sources/F03.json application/json; charset=utf-8",
+  "read bank/index/questions-index.json",
+  "write bank/index/questions-index.json application/json; charset=utf-8"
+ ],
+ "stored": {
+  "bank/index/questions-index.json": "e960ba2438dec7a72b30639ddedc23128fd8ae3b378e1d09ffa4c89d7370564a",
+  "bank/sources/F03.json": "49fb6683a315f66539343e76ded3a889f7ad9c8d76782629f9351c46e2c03c6b",
+  "raw/html/F03.html": "f762bbfbc91680feb3670a0f01e2284ddd1c602c27acd71f6313a04c74f5ca42",
+  "assets/791381/2025/v1/e86b9d7e5f35b94fafb6.png": "ce63c9d8734993b1ea4b46291097412bae14854c79bd2e33ff22fb8efa053571",
+  "assets/791381/2025/v1/14c92c4f8ce2582846ec.png": "588d6904b04e45db3664558f401f9acb2953764beb9208367c87e2422682e3c0",
+  "assets/791381/2025/v1/b1e0765c41addc8a3061.png": "a4b9e0bcafea904b2a9cf0ddf24fd22284d270ea773dc61e395a037334a25b6d",
+  "assets/791381/2025/v1/53d211896954432fb3c4.png": "e1e022ee0fa60521cba582a5e01e7b5cfbf2fe93e4d099e6fc143a7e1aa8b174"
+ }
+}
