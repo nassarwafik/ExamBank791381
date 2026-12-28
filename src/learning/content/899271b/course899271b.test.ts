@@ -26,7 +26,8 @@ import { buildPageIndex } from "../../progress/buildPageIndex";
 import { COURSE_STUDENT_TOOLS } from "../../../studentTools/courseTools";
 import { readAutomatonConfig, runAutomaton, splitWord, type Machine } from "../../activities/automaton";
 import { servedBlock } from "../../study/checkIndex";
-import { automatonDesignKey, machineDesignKey } from "../../study/eligibility";
+import { automatonDesignKey } from "../../study/eligibility";
+import { machineDesignJudgeKey } from "../../study/judgeWords";
 // @ts-expect-error — the server registry is an untyped CommonJS module; it is imported here on purpose to cross-check it.
 import * as apiRegistry from "../../../../api/src/lib/learning-materials-registry.js";
 // @ts-expect-error — the server judges (untyped CommonJS), imported to prove every exercise against the real judge.
@@ -218,7 +219,7 @@ describe("899271b — every «ابنِ الآلة» is proven through the real s
         const answer = (w: string) => { const c = runOn(m, w).steps.at(-1)!.tape!.cells.filter(x => x !== "├"); const i = c.indexOf("$"), j = c.indexOf("$", i + 1); return i < 0 || j < 0 ? null : c.slice(i + 1, j).join(""); };
         expect(all.filter(w => (fn(w) === null ? accepted(m, w) : !accepted(m, w) || answer(w) !== fn(w))).slice(0, 5), "words on which the reference computes something else").toEqual([]);
         for (const ex of (cfg.task.examples as { compute?: { word: string; answer: string }[] } | undefined)?.compute ?? []) expect(fn(ex.word), "example «" + ex.word + "»").toBe(ex.answer);
-        const v = evaluateMachineDesign(machineDesignKey(sim), { kind: "machine-design", machine: block._machine });
+        const v = evaluateMachineDesign(machineDesignJudgeKey(sim), { kind: "machine-design", machine: block._machine });
         expect([v.status, v.correct]).toEqual(["judged", true]);
         return;
       }
@@ -235,7 +236,7 @@ describe("899271b — every «ابنِ الآلة» is proven through the real s
         expect(v.correct).toBe(false);
         expect(lang(v.counterexample.word)).toBe(false);
       } else {
-        const key = machineDesignKey(sim);
+        const key = machineDesignJudgeKey(sim);
         const v = evaluateMachineDesign(key, { kind: "machine-design", machine: block._machine });
         expect([v.status, v.correct]).toEqual(["judged", true]);
         const nothing = evaluateMachineDesign(key, { kind: "machine-design", machine: { states: ["q0"], start: "q0", accept: [], transitions: [] } });
