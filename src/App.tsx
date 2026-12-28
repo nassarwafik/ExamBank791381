@@ -455,7 +455,15 @@ function getStoredDisplayName() {
   }
 }
 
+// Sign-out hotfix — App keeps everything a session opened, listed or typed in its own state. Ending the session replaces that whole
+// instance (a new key), so nothing of it can reach whoever signs in next on the same tab, whatever state is added later; an answer still on
+// its way belongs to the replaced instance and changes nothing.
 function App() {
+  const [session, setSession] = useState(0);
+  return <SessionApp key={session} onSessionEnded={() => setSession(n => n + 1)} />;
+}
+
+function SessionApp({ onSessionEnded }: { onSessionEnded: () => void }) {
   const [token, setToken] = useState(getStoredToken);
   // 21E.1 — every confirmation goes through the shared accessible ConfirmDialog (never window.confirm / window.prompt);
   // the marks-distribution choice («متساوٍ» / «حسب الصعوبة») is a small Dialog instead of the former window.prompt("1" | "2").
@@ -1291,7 +1299,11 @@ function App() {
     }
   }
 
+  const sessionEndedRef = useRef(false);
   function handleLogout() {
+    // A late 401 of a session that has already ended must not end the one that followed it.
+    if (sessionEndedRef.current) return;
+
     // Batch-4 fix (D2): the teacher's local recovery draft (answer keys included) never outlives the session.
     removeRecoveryDraft(
       recoveryTeacherId
@@ -1306,30 +1318,8 @@ function App() {
       // Ignore storage failures.
     }
 
-    setToken("");
-    setSessionRole("");
-    setSessionDisplayName("");
-    setSessionSchool(null);
-    setSessionValidated(false);
-    setTeacherView("home");
-    setAssignmentDrill(null);                                                   // 12B: a session never inherits a drill
-    setLessonCompose(null);                                                     // TU6: nor a lesson's «مهمة جديدة»
-    setUserCode("");
-    setPassword("");
-    setExamPrompt("");
-    setPlan(null);
-    setExamRoute(null);
-    setComposerPrefill(null);
-    setActiveRoute("bank");
-    setExam(null);
-    setBuilderError("");
-    setAvailability(null);
-    setTopicsCatalog([]);
-    setSelectedTopics([]);
-    setSelectedDifficulties([]);
-    setSelectedTypes([]);
-    setManualQuestionCount(0);
-    setImportSession(createEmptyImportSession());
+    sessionEndedRef.current = true;
+    onSessionEnded();
   }
 
   async function fetchAvailability(

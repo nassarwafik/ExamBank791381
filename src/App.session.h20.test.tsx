@@ -119,14 +119,14 @@ describe("H2-0 pin — ending a session", () => {
     await waitFor(expectSignedOut, LOAD);                                                 // what was typed to sign in is not left in the form
   }, 30000);
 
-  it("TODAY unsaved work leaves its warning behind: the sign-in page itself still asks before it is left", async () => {
+  it("(sign-out hotfix) unsaved work does not leave its warning behind: the sign-in page is left without a question", async () => {
     await signedInWithWork();
     await change(card("q1").querySelector(".marks-field input"), "3");
     await click(document.querySelector(".app-sidebar-logout"));
     await waitFor(expectSignedOut, LOAD);
     const leave = new Event("beforeunload", { cancelable: true });
     window.dispatchEvent(leave);
-    expect(leave.defaultPrevented).toBe(true);
+    expect(leave.defaultPrevented).toBe(false);
   }, 30000);
 
   it("a 401 on a teacher's request signs out on this device only: no server sign-out is sent", async () => {
