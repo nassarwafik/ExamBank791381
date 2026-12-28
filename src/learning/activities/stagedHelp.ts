@@ -1,0 +1,29 @@
+import type { LearningActivityProps } from "./engine";
+import type { RichText } from "../content/types";
+
+// EDU-11 — the reader of `guided / staged-help / v1` and the book's suggested self-assessment, by the kind of question (StagedHelpActivity.tsx).
+export const HELP_KINDS = ["claim", "words", "regular", "closure", "trace", "cases", "example", "build", "short"] as const;
+export type HelpKind = (typeof HELP_KINDS)[number];
+
+/** What to look for in a written answer, and out of ten how much of it that is. General by kind, so it tells no answer. */
+export const RUBRICS: Readonly<Record<HelpKind, readonly (readonly [string, number])[]>> = {
+  claim: [["قرار واضح", 2], ["سبب عامّ، أو مثال مناقض محدّد يحقّق الشرط", 5], ["حساب النتيجة وبيان أنّها تؤيّد القرار", 3]],
+  words: [["قرار صحيح لكل كلمة", 4], ["لكل كلمة مقبولة: كل الشروط فُحصت", 3], ["لكل كلمة مرفوضة: ذُكر الشرط الذي لا يتحقّق", 3]],
+  regular: [["قرار واضح لكل لغة", 3], ["ماذا يجب أن تتذكّر الآلة", 4], ["لماذا يوجد له حدّ أو لا يوجد", 3]],
+  closure: [["تعريف دقيق للغات البسيطة", 3], ["سبب نظاميّة كل واحدة منها", 3], ["كتابة L بالعمليّات الصحيحة", 2], ["ذكر صفات الانغلاق والاستنتاج", 2]],
+  trace: [["كل الخطوات بالترتيب", 5], ["الحالة ومكان الرأس في كل خطوة", 3], ["الشريط الأخير وسبب التوقّف", 2]],
+  cases: [["قرار لكل حالة", 3], ["مثال بشريط المدخَلات وشريط المخرَجات", 4], ["تفسير مكان الخطأ عندما لا تعمل الآلة", 3]],
+  example: [["كلمة تناسب المطلوب في كل بند", 5], ["فحص كل الشروط على الكلمة", 3], ["ذكر الشرط الذي لا يتحقّق", 2]],
+  build: [["فكرة الآلة ومعنى حالاتها", 3], ["الأسهم صحيحة وكاملة", 4], ["حالات القبول", 1], ["الحالات الخاصّة: الكلمة الأقصر، والقيم الصغرى", 2]],
+  short: [["الجواب صحيح وكامل", 6], ["الطريقة أو السبب", 4]],
+};
+
+export interface StagedHelp { kind: HelpKind; stages: readonly RichText[]; why: string; lesson: string }
+
+/** The help a block carries; null = not whole (the block shows its empty state, never a guess). */
+export function readStagedHelp(block: LearningActivityProps["block"]): StagedHelp | null {
+  if (block.type !== "guided" || block.steps?.length !== 3) return null;
+  const { kind, why, lesson } = (block.config ?? {}) as { kind?: unknown; why?: { text?: unknown }; lesson?: { text?: unknown } };
+  if (!HELP_KINDS.includes(kind as HelpKind) || typeof why?.text !== "string" || typeof lesson?.text !== "string") return null;
+  return { kind: kind as HelpKind, stages: block.steps.map(s => s.text), why: why.text, lesson: lesson.text };
+}
