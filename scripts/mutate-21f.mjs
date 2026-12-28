@@ -124,9 +124,9 @@ export const CAMPAIGNS = {
       find: '(experimentalTools || item.key !== "surface-lab")', replace: "true", tests: F9_CUT },
     { id: "F9-M4", what: "the classic layout is the default again", file: "src/studio/studioPreference.ts",
       find: 'export const DEFAULT_BUILDER_LAYOUT: BuilderLayout = "studio";', replace: 'export const DEFAULT_BUILDER_LAYOUT: BuilderLayout = "classic";', tests: [...F9_CUT, ...F9_APP] },
-    { id: "F9-M5", what: "a converted legacy exam keeps the legacy id (its first save could overwrite the original)", file: "src/App.tsx",
-      find: "studio.openExam({ ...converted, examId: newExamId(),", replace: "studio.openExam({ ...converted, examId: converted.examId,", tests: F9_APP },
-    { id: "F9-M6", what: "a converted legacy exam is saved unconditionally (no create-only)", file: "src/App.tsx",
+    { id: "F9-M5", what: "a converted legacy exam keeps the legacy id (its first save could overwrite the original)", file: "src/flatExam/useSavedExams.ts",
+      find: "openStructured({ ...converted, examId: newExamId(),", replace: "openStructured({ ...converted, examId: converted.examId,", tests: F9_APP },
+    { id: "F9-M6", what: "a converted legacy exam is saved unconditionally (no create-only)", file: "src/flatExam/useSavedExams.ts",
       find: '"unsaved", null,\n        "✓ حُوّل', replace: '"unsaved", undefined,\n        "✓ حُوّل', tests: F9_APP }
   ]
 };
