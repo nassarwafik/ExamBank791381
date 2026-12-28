@@ -6,6 +6,7 @@
 import type { LearningCourseManifest, ContentModule } from "../content/types";
 import { orderedModules } from "../content/navigation";
 import { eligibleStudyActivities, type StudyActivityKey } from "./eligibility";
+import { withJudgeWords } from "./judgeWords";
 
 export interface StudyIndexPage { moduleId: string; activities: Record<string, StudyActivityKey>; }
 export interface StudyIndex {
@@ -24,7 +25,7 @@ export async function buildStudyIndex(courseId: string, manifest: LearningCourse
         const specs = eligibleStudyActivities(page);
         if (specs.length === 0) continue;
         const activities: Record<string, StudyActivityKey> = {};
-        for (const s of specs) activities[s.activityId] = s.key;
+        for (const s of specs) activities[s.activityId] = withJudgeWords(s.key, page.blocks.find(b => b.id === s.activityId)!);
         pages[page.id] = { moduleId: mod.id, activities };
       }
     }

@@ -123,11 +123,7 @@ export function machineDesignKey(block: SimulationBlock): StudyActivityKey | nul
   if (task.leftEnd === true) rules.leftEnd = true;
   if (typeof task.maxLength === "number") rules.maxLength = task.maxLength;
   // EDU-13 — the judge also runs the page's example words and the author's private longer words, whatever their length
-  const { probes } = block.config as { probes?: unknown };
-  const examples = isPlainObject(task.examples) ? task.examples : {};
-  const listed = [examples.accept, examples.reject, examples.compute, probes].flatMap(v => (Array.isArray(v) ? (v as unknown[]) : []));
-  const words = [...new Set(listed.map(w => String(isPlainObject(w) ? w.word : w)))];
-  return { kind: "machine-design", rules, reference, ...(words.length ? { words } : {}) };
+  return { kind: "machine-design", rules, reference };   // its words: judgeWords.ts
 }
 
 /** «ابنِ الشبكة» — the key of a build-the-network exercise (v1: the offered kinds, the checks and the solution's network as the reference
