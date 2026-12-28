@@ -242,7 +242,39 @@ const m10: ContentModule = {
               "visualId": "899271/u10/turing-tape",
               "alt": "شريط آلة تورنغ: علامة البداية ├ ثم الرموز a b b ثم خانات فارغة ∆، ورأس القراءة والكتابة تحت الرمز الأول، ووحدة التحكم بالحالة الحالية q0 فوقه",
               "title": "الشريط ورأس القراءة والكتابة",
+              "caption": "الكلمة على الشريط قبل أن تبدأ الآلة؛ والشريط ذاكرة غير محدودة.",
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما الذي تقدر عليه آلة تورنغ ولا يقدر عليه أوتومات المكدّس؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "التذكّر بلا حدّ"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "قراءة كلمة الدخل من اليسار"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "الرجوع إلى أي مكان على الشريط وتغييره",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "ذاكرة المكدّس أيضًا بلا حدّ، لكننا نصل فيها إلى القمة فقط. في الشريط يتحرك الرأس في الاتجاهين ويكتب.",
+                  "hints": [
+                    "المكدّس أيضًا غير محدود. ما القيد عليه؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -448,6 +480,46 @@ const m10: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m10-l01-p02-v01",
+              "type": "visual",
+              "visualId": "899271/u10/one-step",
+              "alt": "الشريط قبل الخطوة: ├ a b والرأس على a في الحالة q0. بعدها: ├ A b والرأس على b في الحالة q3",
+              "title": "خطوة واحدة: \u2066(q0, a, q3, A, R)\u2069",
+              "caption": "كل خطوة ثلاثة أفعال: نكتب A، نتحرّك يمينًا، ننتقل إلى q3.",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l01-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما معنى الخماسية \u2066(q0, a, q3, A, L)\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "في q0 نقرأ A، نكتب a، نتحرك يسارًا وننتقل إلى q3"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "في q0 نقرأ a، نكتب A، نتحرك يسارًا وننتقل إلى q3",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "في q3 نقرأ a، نكتب A، نتحرك يسارًا وننتقل إلى q0"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الترتيب: الحالة الحالية، ما نقرأ، الحالة الهدف، ما نكتب، الاتجاه.",
+                  "hints": [
+                    "قارنها بالمثال أعلاه: \u2066(q0, a, q3, A, R)\u2069. ما الذي تغيّر؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -525,6 +597,37 @@ const m10: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l01-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "متى تتوقف آلة تورنغ؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "حين لا يوجد انتقال للحالة الحالية والرمز الذي تحت الرأس",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "حين يصل الرأس إلى آخر الكلمة"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "بعد عدد خطوات يساوي طول الكلمة"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الرأس يستطيع أن يمرّ على الكلمة ويرجع إليها، فآخر الكلمة لا يوقف الآلة. يوقفها غياب الانتقال.",
+                  "hints": [
+                    "ماذا يحتاج الرأس كي يعمل خطوة أخرى؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -801,6 +904,61 @@ const m10: ContentModule = {
                 "text": "رسم الآلة التفاعلي: TM بحالات q0، q1، q2، q3."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "آلة \u2066(ab)ⁿ\u2069، \u2066‏n > 0\u2069. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "aba"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "\u2066ε\u2069"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "abab"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "ba"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g2",
+                  "c4": "g1",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "الكلمة أزواج ab كاملة، وزوج واحد على الأقل. لذلك \u2066ε\u2069 غير مقبولة هنا، و aba تنتهي في وسط زوج.",
+                  "hints": [
+                    "قسّم الكلمة إلى أزواج. هل كل زوج هو ab؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1015,6 +1173,46 @@ const m10: ContentModule = {
                 "text": "رسم الآلة التفاعلي: TM بحالات q0، q1، q2، q3، q4."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "ordering",
+                "prompt": "رتّب ما تفعله الآلة في جولة واحدة.",
+                "items": [
+                  {
+                    "id": "s3",
+                    "text": "تكتب B مكان b"
+                  },
+                  {
+                    "id": "s4",
+                    "text": "تعود يسارًا حتى A"
+                  },
+                  {
+                    "id": "s1",
+                    "text": "تكتب A مكان أول a"
+                  },
+                  {
+                    "id": "s2",
+                    "text": "تتحرك يمينًا حتى أول b"
+                  }
+                ],
+                "order": [
+                  "s1",
+                  "s2",
+                  "s3",
+                  "s4"
+                ],
+                "feedback": {
+                  "explanation": "في كل جولة تعلّم الآلة a واحدة و b واحدة. ثم ترجع إلى آخر A لتبدأ الجولة التالية من الرمز الذي بعدها.",
+                  "hints": [
+                    "الرجوع إلى اليسار هو آخر ما يحدث في الجولة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1288,6 +1486,37 @@ const m10: ContentModule = {
                 "text": "رسم الآلة التفاعلي: TM بحالات q0، q1، q2، q3، q4، q5."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l02-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يحدث على الكلمة aabbc؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "في الجولة الثانية لا تجد الآلة c، فتتوقف بلا قبول",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "تقبلها الآلة، لأن عدد a يساوي عدد b"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "تدور الآلة بلا توقف"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الجولة الأولى تعلّم a و b و c. في الثانية تعلّم a و b، ثم تصل إلى مكان فارغ بلا انتقال، فتتوقف في حالة ليست حالة قبول.",
+                  "hints": [
+                    "كل جولة تحتاج a و b و c. كم جولة كاملة ممكنة؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1632,6 +1861,23 @@ const m10: ContentModule = {
                 "text": "رسم الآلة التفاعلي: TM بحالات q0، q1، q2، q3، q4، q5."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "المدخل هو \u2066x = 3\u2069. كم مرة يظهر الرمز 1 بين علامتي $ في النهاية؟",
+                "answer": "5",
+                "feedback": {
+                  "explanation": "الآلة تحسب \u2066f(3) = 3 + 2 = 5\u2069، والناتج مكتوب بالتمثيل الأحادي: خمسة رموز 1.",
+                  "hints": [
+                    "في التمثيل الأحادي العدد هو عدد الرموز 1. احسب الدالة أولًا."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1755,6 +2001,37 @@ const m10: ContentModule = {
                 "text": "رسم الآلة التفاعلي: TM بحالات q0، q1، q2، q3."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لماذا تكتب الآلة 1 مكان الرمز #؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأن # رمز ممنوع في الناتج، ويمكن وضع أي رمز مكانه"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأنها كتبت $ مكان أول 1، فتعوّض النقص وتصل العددين",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لتعلّم أين انتهى X"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الناتج يحتاج \u2066X + Y\u2069 من الرموز 1. واحد منها صار $ في البداية، والـ 1 الجديد مكان # يُرجعه ويجعل الرموز متتالية.",
+                  "hints": [
+                    "ماذا حدث لأول 1 على الشريط؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1903,6 +2180,37 @@ const m10: ContentModule = {
                 "text": "رسم الآلة التفاعلي: TM بحالات q0، q1، q2، q3، q4، q5."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l03-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "المدخل هو aba. ماذا تكتب الآلة بين علامتي $؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "1"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "0",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "aba"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الطول 3 فردي، فالآلة تصل إلى ∆ من q1 وتكتب 0. الناتج 1 يعني «الطول زوجي».",
+                  "hints": [
+                    "ما طول الكلمة؟ وماذا يعني كل جواب؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -3249,6 +3557,46 @@ const m10: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m10-l04-p01-v01",
+              "type": "visual",
+              "visualId": "899271/u10/language-families",
+              "alt": "ثلاثة إطارات متداخلة: المنتظمة ومثالها aⁿbᵐ بحالات فقط؛ داخل الخالية من السياق ومثالها aⁿbⁿ بحالات ومكدّس؛ داخل ما تقبله آلة تورنغ ومثاله aⁿbⁿcⁿ بحالات وشريط",
+              "title": "ثلاث عائلات لغات",
+              "caption": "كلما كبرت الذاكرة كبرت عائلة اللغات.",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l04-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا تفعل الآلة الصغيرة أعلاه على الكلمة aa؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "تتوقف وترفض عند آخر الكلمة"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "تقبل بعد خطوتين"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "تتحرك يمينًا بلا توقف، فلا تقبل",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "في q0 يوجد انتقال للرمز a وانتقال لـ ∆ أيضًا، وكلاهما يبقى في q0. الآلة لا تتوقف أبدًا، والكلمة التي لا تتوقف عليها الآلة غير مقبولة.",
+                  "hints": [
+                    "هل يوجد انتقال من q0 حين يكون الرأس على ∆؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }

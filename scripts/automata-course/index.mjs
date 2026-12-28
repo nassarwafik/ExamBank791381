@@ -10,7 +10,9 @@ import u08 from "./u08.mjs";
 import u09 from "./u09.mjs";
 import u10 from "./u10.mjs";
 import u11 from "./u11.mjs";
+import { withChecks } from "./checks.mjs";
 import { withFrame } from "./structure.mjs";
+import { withFigures } from "./figures.mjs";
 
 export const COURSE = {
   id: "899271",
@@ -26,5 +28,6 @@ export const COURSE = {
   ],
 };
 
-/** The units as authored, each with its opening and closing page (EDU-02, structure.mjs). */
-export const UNITS = withFrame([u01, u02, u03, u04, u05, u06, u07, u08, u09, u10, u11]);
+/** The units as authored, each with its opening and closing page (EDU-02, structure.mjs) a check on every teaching page (EDU-07, checks.mjs)
+ *  and the figures beside the ideas they show (EDU-04, figures.mjs). */
+export const UNITS = withFigures(withChecks(withFrame([u01, u02, u03, u04, u05, u06, u07, u08, u09, u10, u11])));

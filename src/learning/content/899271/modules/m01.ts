@@ -269,8 +269,39 @@ const m01: ContentModule = {
               "visualId": "899271/u01/models-ladder",
               "alt": "سلّم النماذج الحسابية: الأوتومات المنتهي، ثم أوتومات المكدّس، ثم آلة تورنغ، وكل نموذج أقوى من الذي قبله",
               "title": "خريطة الوحدة",
-              "caption": "من الأبسط إلى الأقوى: كل نموذج يضيف ذاكرة جديدة.",
+              "caption": "كل نموذج أقوى من الذي قبله: نبدأ بالأبسط ونضيف ذاكرة في كل مرة. من الأبسط إلى الأقوى: كل نموذج يضيف ذاكرة جديدة.",
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لماذا ندرس نموذجًا رياضيًا بسيطًا بدل حاسوب حقيقي؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأن النموذج أسرع من الحاسوب"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن النموذج البسيط يمكن تحليله وإثبات ما يقدر عليه",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأن الحاسوب لا ينفّذ خوارزميات"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الحاسوب الحقيقي معقّد جدًا للتحليل الدقيق. النموذج البسيط يسمح لنا بأن نبرهن ما الذي يمكن حسابه وما الذي لا يمكن.",
+                  "hints": [
+                    "لا نبحث عن السرعة. نبحث عن شيء نستطيع أن نبرهن عليه."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -554,6 +585,37 @@ const m01: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أي مجموعة تساوي \u2066{a, b, c}\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{a, b}\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{ab, c}\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{c, a, b}\u2069",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الترتيب لا يهم في المجموعة، والعناصر الثلاثة هي نفسها. في \u2066{ab, c}\u2069 عنصران فقط، وأحدهما ab.",
+                  "hints": [
+                    "قارن العناصر واحدًا واحدًا، ولا تهتم بالترتيب."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -623,6 +685,7 @@ const m01: ContentModule = {
               "visualId": "899271/u01/subset-venn",
               "alt": "دائرة A داخل دائرة B: كل عنصر في A هو أيضًا في B",
               "title": "\u2066A ⊆ B\u2069",
+              "caption": "كل عنصر في A موجود أيضًا في B.",
               "origin": "teacher-enrichment"
             },
             {
@@ -668,6 +731,41 @@ const m01: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m01-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "\u2066A = {a, abb, bb}\u2069 و \u2066B = {aa, abb, bb}\u2069. أي عنصر يبرهن أن A ليست مجموعة جزئية من B؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "abb"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "a",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "aa"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "bb"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "العنصر a موجود في A وغير موجود في B. عنصر واحد كهذا يكفي. أما aa فهو في B وليس في A، فلا يبرهن شيئًا هنا.",
+                  "hints": [
+                    "نحتاج عنصرًا من A لا نجده في B."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -807,7 +905,66 @@ const m01: ContentModule = {
               "visualId": "899271/u01/word-anatomy",
               "alt": "الكلمة aab مكتوبة في ثلاث خانات، تحتها الأرقام 1 و 2 و 3، وطولها 3",
               "title": "كلمة وطولها",
+              "caption": "الكلمة aab: ثلاثة رموز من الأبجدية.",
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l03-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "matching",
+                "prompt": "صِل كل رمز بمعناه.",
+                "left": [
+                  {
+                    "id": "l1",
+                    "text": "\u2066Σ\u2069"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "w"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "L"
+                  },
+                  {
+                    "id": "l4",
+                    "text": "\u2066|w|\u2069"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r4",
+                    "text": "عدد الرموز في الكلمة"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "لغة: مجموعة كلمات"
+                  },
+                  {
+                    "id": "r2",
+                    "text": "كلمة: سلسلة منتهية من الرموز"
+                  },
+                  {
+                    "id": "r1",
+                    "text": "الأبجدية: مجموعة الرموز المسموحة"
+                  }
+                ],
+                "pairs": {
+                  "l1": "r1",
+                  "l2": "r2",
+                  "l3": "r3",
+                  "l4": "r4"
+                },
+                "feedback": {
+                  "explanation": "نبدأ بالرموز \u2066(Σ)\u2069، ومنها نكتب كلمات \u2066(w)\u2069، ومجموعة كلمات هي لغة \u2066(L)\u2069. الطول \u2066|w|\u2069 عدد وليس كلمة.",
+                  "hints": [
+                    "ابدأ بالطول: هو الوحيد الذي نتيجته عدد."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -886,6 +1043,46 @@ const m01: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l03-p02-v01",
+              "type": "visual",
+              "visualId": "899271/u01/empty-word-language",
+              "alt": "ثلاثة رسوم: ε كلمة بلا رموز طولها 0؛ {ε} لغة فيها كلمة واحدة هي ε؛ ∅ لغة بلا كلمات، ولا حتى ε",
+              "title": "\u2066ε\u2069 و \u2066{ε}\u2069 و ∅",
+              "caption": "الكلمة شيء، واللغة مجموعة كلمات.",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l03-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "قال طالب: «\u2066{ε}\u2069 لغة خالية». هل هو على حق؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نعم، لأن \u2066ε\u2069 بلا رموز"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لا، لأن فيها كلمة واحدة هي \u2066ε\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا، لأن طول \u2066ε\u2069 هو 1"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "اللغة الخالية ∅ لا كلمات فيها. أما \u2066{ε}\u2069 ففيها كلمة واحدة، وطول هذه الكلمة 0.",
+                  "hints": [
+                    "عُدّ الكلمات في المجموعة، لا الرموز في الكلمة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -942,6 +1139,15 @@ const m01: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m01-l03-p03-v01",
+              "type": "visual",
+              "visualId": "899271/u01/substring-window",
+              "alt": "الكلمة aaba مرتين: ab مأخوذة من خانتين متجاورتين فهي كلمة جزئية؛ و aaa تحتاج القفز فوق b فليست كلمة جزئية",
+              "title": "رموز متتالية",
+              "caption": "نأخذ قطعة واحدة من الكلمة، بلا قفز.",
+              "origin": "teacher-enrichment"
             },
             {
               "id": "m01-l03-p03-b03",
@@ -1051,7 +1257,72 @@ const m01: ContentModule = {
               "visualId": "899271/u01/prefix-suffix",
               "alt": "الكلمة aaba وتحتها أقواس: البادئات تبدأ من أولها، واللواحق تنتهي عند آخرها",
               "title": "بادئة ولاحقة",
+              "caption": "البادئات تبدأ من أول الكلمة، واللواحق تنتهي عند آخرها. و \u2066ε\u2069 والكلمة نفسها بادئة ولاحقة دائمًا.",
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l03-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "\u2066w = abcc\u2069. صنّف كل كلمة جزئية من w.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "بادئة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "لاحقة"
+                  },
+                  {
+                    "id": "g3",
+                    "text": "لا بادئة ولا لاحقة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "cc"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "bc"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "abc"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "b"
+                  },
+                  {
+                    "id": "c6",
+                    "text": "bcc"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g3",
+                  "c4": "g1",
+                  "c5": "g3",
+                  "c6": "g2"
+                },
+                "feedback": {
+                  "explanation": "البادئة تبدأ من أول w، واللاحقة تنتهي عند آخر \u2066w\u2069. \u2066bc\u2069 قطعة من الوسط: قبلها a وبعدها c.",
+                  "hints": [
+                    "ضع الكلمة فوق abcc: هل تلمس البداية؟ هل تلمس النهاية؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
