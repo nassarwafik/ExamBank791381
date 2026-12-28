@@ -27,10 +27,16 @@ export class TeacherHttpError extends Error {
 /** QA-7 â€” true for a 409 the server refused because the edited document changed since this page loaded it. */
 export const isStaleEdit = (e: unknown, code: string): boolean => e instanceof TeacherHttpError && e.status === 409 && e.code === code;
 
-/** Tells the app shell that the teacher's session ended (App signs the teacher out). Never throws. */
-export function announceTeacherSessionExpired(): void {
-  try { window.dispatchEvent(new Event(TEACHER_SESSION_EXPIRED_EVENT)); } catch { /* no window (tests / SSR) */ }
+/**
+ * Tells the app shell that the session of this token ended (App signs the teacher out, unless another session has replaced it since: a
+ * late 401 must not end the next teacher's). Never throws.
+ */
+export function announceTeacherSessionExpired(token: string): void {
+  try { window.dispatchEvent(new CustomEvent(TEACHER_SESSION_EXPIRED_EVENT, { detail: { token } })); } catch { /* no window (tests / SSR) */ }
 }
+
+/** The token whose session the event reports as ended; "" when it does not say. */
+export const expiredSessionToken = (event: Event): string => (event as CustomEvent<{ token?: string } | null>).detail?.token || "";
 
 const isBinaryBody = (body: BodyInit | null | undefined) =>
   body instanceof ArrayBuffer || (typeof Blob !== "undefined" && body instanceof Blob) || (typeof FormData !== "undefined" && body instanceof FormData);
@@ -49,7 +55,7 @@ export async function teacherFetchJson<T>(token: string, url: string, options: R
   let body: (T & { error?: unknown; code?: unknown }) | null = null;
   try { body = (await response.json()) as T & { error?: unknown; code?: unknown }; } catch { body = null; }
   if (response.status === 401) {
-    announceTeacherSessionExpired();
+    announceTeacherSessionExpired(token);
     throw new TeacherHttpError(SESSION_EXPIRED_TEXT, 401);
   }
   if (!response.ok) {
@@ -71,7 +77,7 @@ export async function teacherFetchBlob(token: string, url: string, fallback = "Ø
     throw new TeacherHttpError(NETWORK_ERROR_TEXT, 0);
   }
   if (response.status === 401) {
-    announceTeacherSessionExpired();
+    announceTeacherSessionExpired(token);
     throw new TeacherHttpError(SESSION_EXPIRED_TEXT, 401);
   }
   if (!response.ok) throw new TeacherHttpError(fallback, response.status);
