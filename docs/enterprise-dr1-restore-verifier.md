@@ -312,12 +312,45 @@ node scripts/restore-verify.mjs --original <مجلد-الأصل> --restored <م�
 | DR1-M24 | مجلد غريب في جذر اللقطة يُهمل | قُتلت | `restore-verify.dr1.test.mjs`: «an extra unknown document → unclassified; an extra classified one → extra; a stray container folder → unclassified» |
 | DR1-M25 | التصنيف يختار المدخل الأعم (تغييرات «بجروتي+» لا تبقى تدقيقًا) | قُتلت | `storage-inventory.dr1.test.mjs`: «classify picks the most specific entry (a wildcard segment is one id)» |
 | DR1-M26 | الماسح لا يحلّ «ثابت + نص» | قُتلت | `storage-inventory.dr1.test.mjs`: «the scanner reports what is new: a constant, a resolved concatenation, a template name, a new top-level folder» |
-| DR1-M27 | الحارس يعدّ كل مجلد مصنفًا | قُتلت | `storage-inventory.dr1.test.mjs`: «the scanner reports what is new: a constant, a resolved concatenation, a template name, a new top-level folder» |
+| DR1-M27 | الحارس يعدّ كل مجلد يحوي مدخلًا مصنفًا من جديد (قائمة المجلدات الأم مهملة؛ عُدّلت في المراجعة الأولى) | قُتلت | `storage-inventory.dr1.test.mjs`: «the scanner reports what is new: a constant, a resolved concatenation, a template name, a new top-level folder» |
 | DR1-M28 | سطر الأوامر يكتب التقرير داخل مدخل | قُتلت | `restore-verify.dr1.test.mjs`: «the CLI writes its report only to a NEW file outside both inputs» |
 | DR1-M29 | سطر الأوامر يخرج بـ 0 أيًّا كان التقرير | قُتلت | `restore-verify.dr1.test.mjs`: «both inputs are byte-for-byte, mtime and listing unchanged after a run with findings, through the library and the CLI» |
 | DR1-M30 | وقت رجع إلى الوراء (`draftSavedAt` و`updatedAt`) ليس «أقدم» | قُتلت | `restore-verify.dr1.test.mjs`: «an answer brought back at an older draft revision → olderVersion (draftRevision)» |
 
-**30 من 30 قُتلت**، والخط الأساسي أخضر قبل الحملة، وكل ملف أُعيد ببصمته، و`git status` بلا تغيير بعدها. لا مهلة ولا خطأ.
+**30 من 30 قُتلت** قبل المراجعة الأولى، والخط الأساسي أخضر قبل الحملة، وكل ملف أُعيد ببصمته، و`git status` بلا تغيير بعدها. لا مهلة ولا خطأ.
+
+**بعد المراجعة الأولى: 56 طفرة.** عُدّلت M27 وM28 لأن السطرين المزروع فيهما تغيّرا، وأُضيفت M31 إلى M56: خصائص الأداة التي وجدها المراجع غير مثبتة (طفراته RV4 إلى RV17 وRV1)، والمقارنة بلا فقد، وتهريب الأسماء، وقواعد الماسح الجديدة، والنصف الحي من الحارس.
+
+| المعرّف | العيب المزروع | النتيجة | قتلها الاختبار |
+|---|---|---|---|
+| DR1-M31 | رابط داخل اللقطة يُقرأ ملفًا (يُتبع) | قُتلت | `restore-verify.dr1.test.mjs`: «a link inside a snapshot … never followed» |
+| DR1-M32 | رابط أو جهاز داخل اللقطة يُتخطى بصمت | قُتلت | الاختبار نفسه |
+| DR1-M33 | رابط في جذر اللقطة يُهمل | قُتلت | الاختبار نفسه |
+| DR1-M34 | مدخل هو نفسه رابط يُقبل | قُتلت | `restore-verify.dr1.test.mjs`: «an input that is itself a link is refused (INPUT_IS_LINK)…» |
+| DR1-M35 | أصل غير مقروء يُعدّ مطابقًا | قُتلت | `restore-verify.dr1.test.mjs`: «an ORIGINAL document that is not JSON is never «identical»…» |
+| DR1-M36 | استثناء المحاكي المحلي غير مثبّت | قُتلت | `restore-verify.dr1.test.mjs`: «the development emulator exemption is anchored…» |
+| DR1-M37 | سطر الأوامر لا يحلّ مجلد التقرير المرتبط | قُتلت | `restore-verify.dr1.test.mjs`: «the report is never written into an input through a linked folder…» |
+| DR1-M38 | الاقتران «استُعيد باسم آخر» يهمل المحتوى | قُتلت | `restore-verify.dr1.test.mjs`: «a document missing under one name and an UNRELATED extra one…» |
+| DR1-M39 | المتطابق بعد القراءة «تنسيق فقط» من جديد (النص الدقيق متروك) | قُتلت | `restore-verify.dr1.test.mjs`: «the comparison is lossless…» |
+| DR1-M40 | النص الدقيق يقرّب الأعداد كما يقرّبها `JSON.parse` | قُتلت | الاختبار نفسه |
+| DR1-M41 | النص الدقيق يُسقط المفتاح المكرر | قُتلت | الاختبار نفسه |
+| DR1-M42 | الاسم يُطبع في الملخص كما هو | قُتلت | `restore-verify.dr1.test.mjs`: «a name with a line break or a direction override is printed escaped…» |
+| DR1-M43 | مسار التقرير يُفحص قبل المدخلين (مدخل مفقود مع `--out` يخرج برمز 3) | قُتلت | `restore-verify.dr1.test.mjs`: «the report is never written into an input through a linked folder…» |
+| DR1-M44 | استمارات امتحان المشروع تصير تشغيلية | قُتلت | `storage-inventory.dr1.test.mjs`: «every critical entry is a source of truth…» |
+| DR1-M45 | المستخدمون يصيرون تشغيليين | قُتلت | `storage-inventory.dr1.test.mjs`: «the stores of student data and identity are pinned…» |
+| DR1-M46 | موافقة المدرسة على المساعد تصير تشغيلية | قُتلت | الاختبار نفسه |
+| DR1-M47 | فهرس الأسئلة «يُعاد بناؤه» من جديد | قُتلت | `restore-verify.dr1.test.mjs`: «ignoring a source-of-truth or unknown prefix is refused» |
+| DR1-M48 | مدخل «يُعاد بناؤه» حرج (تقدّم المشروع) | قُتلت | `storage-inventory.dr1.test.mjs`: «every entry is well formed…» |
+| DR1-M49 | الماسح لا يجمع النصين المتجاورين | قُتلت | `storage-inventory.dr1.test.mjs`: «the forms the independent review planted are caught…» |
+| DR1-M50 | الماسح يُسقط رأس سلسلة الجمع | قُتلت | الاختبار نفسه |
+| DR1-M51 | الماسح يقطع اسم الملف المخزّن إلى مجلده | قُتلت | الاختبار نفسه |
+| DR1-M52 | الماسح يهمل متغيرات البادئة بالأحرف المختلطة وخصائصها | قُتلت | الاختبار نفسه |
+| DR1-M53 | النصف الحي يعدّ مدخل «الحاوية كلها» تصنيفًا | قُتلت | `storage-written-names.dr1.test.mjs`: «a name under an entry is classified; … the whole-container entry proves nothing» |
+| DR1-M54 | بديل التخزين لا يسجّل ما تكتبه الشيفرة | قُتلت | `storage-written-names.dr1.test.mjs`: «records every uploaded name…» |
+| DR1-M55 | إنهاء النصف الحي لا يُسقط التشغيل أبدًا | قُتلت | `storage-written-names.dr1.test.mjs`: «the global setup records for the whole run and its teardown fails…» |
+| DR1-M56 | القاعدة 1 في الماسح ترى علامات الاقتباس المزدوجة وحدها (RV1 عند المراجع) | قُتلت | `storage-inventory.dr1.test.mjs`: «the forms the independent review planted are caught…» |
+
+**طفرات المراجع الـ 17** (`rv-mutate.mjs` من أدلة المراجعة، أُعيد تشغيلها على هذا الفرع بالاختبارات الثلاثة): في التشغيل الأول بعد الإصلاح قُتلت 16 وبقيت RV1، فأُضيف اختبار نص بعلامة اقتباس مفردة ونص قالب لا تراهما إلا القاعدة 1، وأُضيفت الطفرة نفسها إلى حملتنا (M56). نتيجة إعادة التشغيل الأخيرة في التقرير (`reports/DR1.md`) وفي الأدلة.
 
 ## 6. الحدود
 
@@ -345,8 +378,9 @@ node scripts/restore-verify.mjs --original <مجلد-الأصل> --restored <م�
 ## 8. الأدلة
 
 ```bash
-npx vitest run scripts/restore-verify.dr1.test.mjs scripts/storage-inventory.dr1.test.mjs
+npx vitest run scripts/restore-verify.dr1.test.mjs scripts/storage-inventory.dr1.test.mjs scripts/storage-written-names.dr1.test.mjs
 node scripts/mutate-dr1.mjs
+npx vitest run    # تشغيل الجذر كله: في آخره يطبع النصف الحي عدد الأسماء المكتوبة، أو يُسقط التشغيل بقائمة ما لم يُصنَّف
 node scripts/restore-verify-fixture.mjs --out <مجلد-جديد> --seed 7
 node scripts/restore-verify.mjs --original <مجلد> --restored <مجلد>
 ```

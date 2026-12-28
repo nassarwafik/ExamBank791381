@@ -83,6 +83,7 @@ export const MUTANTS = [
   { id: "DR1-M53", what: "the dynamic guard counts the whole-container entry (every written name «classified»)", edits: [{ file: WN, find: "inventory.some(entry => entry.pattern !== \"\" && patternRegex(entry.pattern).test(String(name)))", replace: "inventory.some(entry => patternRegex(entry.pattern).test(String(name)))" }] },
   { id: "DR1-M54", what: "the test double no longer records what the code under test writes", edits: [{ file: MC, find: "          recordWrittenName(name);\n", replace: "" }] },
   { id: "DR1-M55", what: "the dynamic guard's teardown never fails the run", edits: [{ file: GS, find: "    if (unknown.length) throw new Error(", replace: "    if (false) throw new Error(" }] },
+  { id: "DR1-M56", what: "the scanner's rule 1 reads only double-quoted \"platform/\" text (the review's RV1)", edits: [{ file: SCAN, find: "const PLATFORM_TEXT = /[\"'`](platform", replace: "const PLATFORM_TEXT = /[\"](platform" }] },
 ];
 
 const originals = new Map();

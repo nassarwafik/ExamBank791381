@@ -209,7 +209,10 @@ harmless, repairable state:
   submissions stay (`docs/enterprise-classes-students-hardening.md`, known limitations).
 - **Backups** depend on Azure settings the owner turns on (`docs/operations-backup-restore.md`); the repository cannot tell
   whether they are on.
-- **Protection inventory (DR1).** Every prefix the API writes, classified for restore (source of truth, regenerable or
-  operational; criticality; writer; write mode), is data in `scripts/lib/restore-verify/inventory.mjs`, kept complete by
-  `scripts/storage-inventory.dr1.test.mjs`; the restore verifier compares a restored copy with the original against it
-  (`docs/enterprise-dr1-restore-verifier.md`).
+- **Protection inventory (DR1).** The prefixes the API writes, classified for restore (source of truth, regenerable or
+  operational; criticality; writer; write mode), are data in `scripts/lib/restore-verify/inventory.mjs`. Two guards fail CI
+  on a gap: a static scan of storage texts in `api/src` of the forms it reads (`scripts/storage-inventory.dr1.test.mjs`) and
+  a check of every blob name the API tests write through the in-memory storage double
+  (`scripts/test-setup/storage-names-guard.mjs`). Neither proves that every name the API can write is classified (a name
+  joined at run time in an untested path escapes both). The restore verifier compares a restored copy with the original
+  against the inventory (`docs/enterprise-dr1-restore-verifier.md`).

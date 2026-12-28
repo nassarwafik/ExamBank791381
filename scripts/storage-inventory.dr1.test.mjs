@@ -65,6 +65,9 @@ describe("DR1 — the storage inventory covers every prefix the API writes", () 
     };
     const unknownOf = src => unclassifiedFragments(new Map(fragmentsOf(src).map(f => [f, ["planted.js"]]))).map(u => u.fragment);
     for (const [id, [src, fragment]] of Object.entries(CASES)) expect(unknownOf(src), id).toContain(fragment);
+    // rule 1 reads every quote: a single-quoted or template "platform/" text that no other rule sees (no extension, no + , no ${)
+    expect(unknownOf("const stores = ['platform/single-quoted-store/'];")).toEqual(["platform/single-quoted-store/"]);
+    expect(unknownOf("listFolder(c, `platform/template-store/`);")).toEqual(["platform/template-store/"]);
     // declared: G5 (a name joined from an array at run time) escapes the static scan — the dynamic guard over the names the API tests
     // write (scripts/storage-written-names.dr1.test.mjs) is what catches it; G12 (a sub-folder of a classified prefix) inherits it.
     expect(unknownOf("const parts = [\"platform\", \"secret-ledger\"]; const n = id => parts.join(\"/\") + \"/\" + id + \".json\";")).toEqual([]);
