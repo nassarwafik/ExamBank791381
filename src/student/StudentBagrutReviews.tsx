@@ -47,10 +47,7 @@ export default function StudentBagrutReviews({ card, token, picked, onWritable }
   // Asked before the requests are read, there is no form yet: the summary takes the focus, and the form's first field takes it from there once it comes.
   const waits = useRef(false);
   useEffect(() => {
-    if (!picked) return;
-    box.current?.scrollIntoView?.({ block: "start" });
-    waits.current = !first.current;
-    (first.current || box.current?.querySelector("summary"))?.focus({ preventScroll: true });
+    if (picked) { box.current?.scrollIntoView?.({ block: "start" }); waits.current = !first.current; (first.current || box.current?.querySelector("summary"))?.focus({ preventScroll: true }); }
   }, [picked]);
   useEffect(() => {
     if (!read || !waits.current) return;
