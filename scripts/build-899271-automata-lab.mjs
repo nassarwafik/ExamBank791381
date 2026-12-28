@@ -57,7 +57,7 @@ export function readExercises(units = UNITS) {
     const walk = v => {
       if (Array.isArray(v)) { v.forEach(walk); return; }
       if (!isObj(v)) return;
-      if (v.type === "simulation" && (v.simulationType === "automaton-design" || v.simulationType === "machine-design")) { out.push({ unit: i + 1, k: ++k, activity: v }); return; }
+      if (v.type === "simulation" && (v.simulationType === "automaton-design" || v.simulationType === "machine-design")) { if (v._bookOnly !== true) out.push({ unit: i + 1, k: ++k, activity: v }); return; }
       for (const x of Object.values(v)) walk(x);
     };
     walk(u);

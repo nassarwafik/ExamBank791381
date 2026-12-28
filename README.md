@@ -249,7 +249,8 @@ ships as one phase on its own branch and one pull request:
 
 | Area | Location |
 |---|---|
-| App shell, login, session boot, exam builder | `src/App.tsx` |
+| App shell, login page, exam builder | `src/App.tsx` |
+| Session: sign-in, stored-session check, authenticated requests, sign-out | `src/session/useTeacherSession.ts` |
 | Teacher workspace: students, assignments, dashboard | `src/TeacherPlatform.tsx`, `src/TeacherDashboard.tsx`, `src/students/`, `src/assignments/` |
 | Teacher Today Hub | `src/teacher/` |
 | Student portal and exam taking | `src/StudentPortal.tsx`, `src/StudentExamPage.tsx`, `src/student/` |

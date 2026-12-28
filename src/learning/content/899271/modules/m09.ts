@@ -1957,6 +1957,10 @@ const m09: ContentModule = {
                     }
                   ]
                 },
+                "probes": [
+                  "bbaabbcbbaabb",
+                  "abbcabb"
+                ],
                 "feedback": {
                   "explanation": "c يحدّد المنتصف، والرمز الخاص لأول حرف (S أو T) يحدّد النهاية — حيلة S نفسها في \u2066aⁿbⁿ\u2069.",
                   "hints": [
@@ -2136,6 +2140,11 @@ const m09: ContentModule = {
                     }
                   ]
                 },
+                "probes": [
+                  "aaaaaaaacc",
+                  "aaaabaab",
+                  "aaaabbccc"
+                ],
                 "feedback": {
                   "explanation": "رمز لكل زوج a ولكل b، والأول S علامة لا يسحبها c: فيبقى عدد c أقل من \u2066n + m\u2069.",
                   "hints": [

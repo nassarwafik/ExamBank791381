@@ -110,7 +110,8 @@ describe("B2 — the book: the pages that ask to build a machine and show none",
     ]);
     for (const { page: p, block: b } of STARTS) {
       const after = p.blocks.slice(p.blocks.indexOf(b) + 1);
-      expect(after.every(x => x.simulationType === LAB_START_KEY), b.id).toBe(true);
+      // EDU-09 — the only thing that may follow is the note of the question's source, added after the last block (the ids below stay)
+      expect(after.every((x, i) => x.simulationType === LAB_START_KEY || (i === after.length - 1 && x.title === "من أين هذا السؤال؟")), b.id).toBe(true);
       expect(p.blocks.map(x => x.id), b.id).toEqual(p.blocks.map((_, i) => b.id.slice(0, -2) + String(i + 1).padStart(2, "0")));
       expect([b.origin, b.version, b.capabilities], b.id).toEqual(["teacher-enrichment", 1, { interactive: true }]);
       expect(b.fallback?.text, b.id).toContain("مختبر الآلات");
