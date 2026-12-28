@@ -2,9 +2,12 @@
 // Phase 11A — the CI quality gate is part of the product's safety net: the deploy job must depend on a gate that
 // runs the full test suite, the production build (tsc + vite + bundle guard) and lint, in that order. Lint must stay
 // able to fail the gate on ERROR-level findings (the React rules-of-hooks rule is kept at "error"), while the
-// existing warning baseline does not block. This file reads the workflow and configs as text (no YAML dependency).
+// recorded number of warnings does not block and one more does (LNT1). This file reads the workflow and configs as text (no YAML dependency).
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "fs";
+import { spawnSync } from "child_process";
+import { tmpdir } from "os";
+import { join } from "path";
 import { fileURLToPath } from "url";
 
 const read = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
@@ -20,6 +23,20 @@ function jobBlock(name: string): string {
 }
 
 describe("CI quality gate (Phase 11A)", () => {
+  const pkg = JSON.parse(read("../package.json")) as { scripts: Record<string, string> };
+  it("LNT1: the lint script passes at its record and fails one warning above it", () => {
+    const dir = mkdtempSync(join(tmpdir(), "lnt1-"));
+    try {
+      const record = Number(/--max-warnings=(\d+)/.exec(pkg.scripts.lint)?.[1] ?? 233);
+      const run = (warnings: number) => {
+        writeFileSync(join(dir, "sample.js"), Array.from({ length: warnings }, (_, i) => "const unused" + i + " = " + i + ";\n").join(""));
+        const args = pkg.scripts.lint.split(" ").slice(1);
+        return spawnSync(process.execPath, [fileURLToPath(new URL("../node_modules/oxlint/bin/oxlint", import.meta.url)), ...args, dir], { encoding: "utf8" }).status;
+      };
+      expect([run(record), run(record + 1)]).toEqual([0, 1]);
+    }
+    finally { rmSync(dir, { recursive: true, force: true }); }
+  }, 30000);
   it("the gate runs tests, then the build, then lint — each as its own step", () => {
     const gate = jobBlock("quality_gate");
     const test = gate.indexOf("run: npm test"), build = gate.indexOf("run: npm run build"), lint = gate.indexOf("run: npm run lint");
@@ -51,11 +68,12 @@ describe("CI quality gate (Phase 11A)", () => {
     expect(jobBlock("close_pull_request_job")).toContain("github.event.pull_request.user.login != 'dependabot[bot]'");
   });
   it("the build script keeps typecheck + bundle guard; lint is oxlint with rules-of-hooks at error", () => {
-    const pkg = JSON.parse(read("../package.json")) as { scripts: Record<string, string> };
     expect(pkg.scripts.build).toBe("npm run typecheck && vite build && npm run check:bundle && npm run check:csp && npm run check:protected-assets");   // D2 appended the CSP gate (C17); Tadris+ P5-C the protected-assets gate
     // The typecheck is still `tsc -b` over the project references, the first build step; it only names Node's heap (validation-matrix §10).
     expect(pkg.scripts.typecheck).toMatch(/^node --max-old-space-size=\d+ node_modules\/typescript\/bin\/tsc -b$/);
-    expect(pkg.scripts.lint).toBe("oxlint");
+    // LNT1 (owner decision 2026-12-27) — the number is the RECORD of today's warnings and only ever goes DOWN: one warning more fails the
+    // gate; a phase that removes warnings lowers it here and in package.json. Raising it needs the owner's own decision.
+    expect(pkg.scripts.lint).toBe("oxlint --max-warnings=233");
     const oxlint = JSON.parse(read("../.oxlintrc.json")) as { rules: Record<string, unknown> };
     expect(oxlint.rules["react/rules-of-hooks"]).toBe("error");
   });

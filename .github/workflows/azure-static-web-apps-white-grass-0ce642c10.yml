@@ -40,8 +40,8 @@ jobs:
         run: npm test
       - name: Build application
         run: npm run build
-      # Phase 11A — lint gate. oxlint exits non-zero only on ERROR-level findings (e.g. rules-of-hooks); the existing
-      # warning baseline is reported in the log but does not fail the job.
+      # Phase 11A — lint gate. oxlint exits non-zero on any ERROR-level finding (e.g. rules-of-hooks), and (LNT1, owner decision
+      # 2026-12-27) when there are more warnings than the record in package.json's `lint` script, which only goes down.
       - name: Lint
         run: npm run lint
 
