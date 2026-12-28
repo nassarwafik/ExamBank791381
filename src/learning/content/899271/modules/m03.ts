@@ -5801,9 +5801,420 @@ const m03: ContentModule = {
       "order": 8,
       "pages": [
         {
+          "id": "899271-m03-l07-p04",
+          "title": "مستواك في الوحدة 3",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 65,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+          },
+          "blocks": [
+            {
+              "id": "m03-l07-p04-b01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في هذه الصفحة أربعة أسئلة، من الأسهل إلى الأصعب. توقّف عند أول سؤال لم تنجح فيه وحدك: هذا هو مستواك الآن في هذه الوحدة. افتح الصفحة المكتوبة تحته، ثم عد إليه."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p04-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "الفكرة بأبسط الكلمات",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p04-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "كل حالة هي "
+                },
+                {
+                  "text": "جملة قصيرة",
+                  "style": "strong"
+                },
+                {
+                  "text": " تتذكّرها الآلة. قبل الرسم اسأل: ما أقل شيء يكفي أن أتذكّره؟ مثال: في «تحوي "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "» يكفي أن أتذكّر «لم أرَ "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "» أو «رأيت "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "». جملتان، إذن حالتان."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p04-b04",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 1: تأسيسي",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p04-b05",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "كم حالة تكفي لأوتومات حتمي كامل يقبل الكلمات فوق \u2066{a, b}\u2069 التي تحوي a؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "1"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "2",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "3"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "4"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "نتذكّر جملة من اثنتين: «لم نرَ a» أو «رأينا a».",
+                  "hints": [
+                    "ما الجمل التي يجب أن نتذكّرها؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m03-l01-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m03-l07-p04-b06",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 2: متوسط",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p04-b07",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "نبني أوتومات للغة «تحوي aa». لم يظهر aa بعد، والرمز الأخير كان a. الآن قرأنا b. ماذا نتذكّر؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لم يظهر aa، والرمز الأخير ليس a",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لم يظهر aa، والرمز الأخير a"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ظهر aa"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "الكلمة لن تُقبل أبدًا"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الرمز b قطع التسلسل، فنعود إلى البداية. وما زال ممكنًا أن يظهر aa فيما بعد.",
+                  "hints": [
+                    "هل تكفي a واحدة الآن كي يظهر aa؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m03-l02-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m03-l07-p04-b08",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 3: متقدم",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p04-b09",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "كم حالة يحتاج أوتومات حتمي كامل للغة «فيها a مرتين بالضبط» فوق \u2066{a, b}\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "2"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "3"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "4",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "5"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "لا a، ثم واحدة، ثم اثنتان، ثم مصيدة لأكثر من اثنتين.",
+                  "hints": [
+                    "ماذا يحدث عندما تأتي a الثالثة؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m03-l03-p02",
+              "studyEligible": false
+            },
+            {
+              "id": "m03-l07-p04-b10",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 4: البجروت",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p04-b11",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "كم حالة يحتاج أوتومات حتمي كامل للغة «عدد a يقبل القسمة على 3، والكلمة تنتهي بـ b» فوق \u2066{a, b}\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "3"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "4",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "6"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "9"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الباقي 1 والباقي 2: حالة لكل واحد. وللباقي 0 حالتان: آخر رمز b، أو ليس b.",
+                  "hints": [
+                    "متى يهمّنا الرمز الأخير؟ مع أي باقٍ؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m03-l08-p02",
+              "studyEligible": false
+            },
+            {
+              "id": "m03-l07-p04-b12",
+              "type": "table",
+              "caption": "ماذا أتدرّب الآن؟",
+              "headers": [
+                "مستواك",
+                "تدرّب على هذه الصفحات"
+              ],
+              "rows": [
+                [
+                  "تأسيسي",
+                  "خطوات بناء أوتومات منتهٍ حتمي كامل · المهمة 4: على الأقل a مرتين"
+                ],
+                [
+                  "متوسط",
+                  "نبني معًا: الكلمات التي تحوي aa · المهمة 1: الكلمات التي تحوي aa"
+                ],
+                [
+                  "متقدم",
+                  "المهمة 5: بالضبط a مرتين · المهمة 6: تبدأ وتنتهي بـ a · المهمة 9: التسلسل cc مرتين على الأقل"
+                ],
+                [
+                  "مستوى البجروت",
+                  "بجروت صيف 2010: كتل من الأصفار · بجروت 2018: فرق عدد c وعدد d · نحلّ معًا: عدد b يقبل القسمة على 3"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p04-b13",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "للتعمّق: هل يمكن بحالات أقل؟",
+              "prompt": [
+                {
+                  "text": "بنينا أوتومات للغة «تحوي "
+                },
+                {
+                  "text": "aa",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "» بثلاث حالات. هل تكفي حالتان؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نأخذ ثلاث كلمات: "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "aa",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": نضيف "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " إلى الاثنتين. "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " غير مقبولة، و "
+                    },
+                    {
+                      "text": "aa",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مقبولة. إذن لا يمكن أن تصل "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " إلى الحالة نفسها."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "aa",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مقبولة، و "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " غير مقبولتين. إذن حالة "
+                    },
+                    {
+                      "text": "aa",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مختلفة عن حالتيهما."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "ثلاث كلمات تصل إلى ثلاث حالات مختلفة، فلا يوجد أوتومات حتمي كامل بحالتين. ثلاث حالات هي الأقل."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
           "id": "899271-m03-l07-p01",
           "title": "تدريبات الوحدة \u2066(1)\u2069",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -6066,7 +6477,7 @@ const m03: ContentModule = {
         {
           "id": "899271-m03-l07-p02",
           "title": "تدريبات الوحدة \u2066(2)\u2069",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -6277,7 +6688,7 @@ const m03: ContentModule = {
         {
           "id": "899271-m03-l07-p03",
           "title": "خلاصة الوحدة 3",
-          "order": 3,
+          "order": 4,
           "source": {
             "kind": "book",
             "sourceId": "899271",
