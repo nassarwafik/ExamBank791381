@@ -32,13 +32,6 @@ const m04: ContentModule = {
           "blocks": [
             {
               "id": "m04-l01-p04-b01",
-              "type": "heading",
-              "level": 2,
-              "text": "قبل أن تبدأ",
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l01-p04-b02",
               "type": "list",
               "variant": "plain",
               "title": "في نهاية هذه الوحدة تستطيع أن:",
@@ -79,14 +72,14 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m04-l01-p04-b03",
+              "id": "m04-l01-p04-b02",
               "type": "heading",
-              "level": 3,
+              "level": 2,
               "text": "مثال من الحياة",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m04-l01-p04-b04",
+              "id": "m04-l01-p04-b03",
               "type": "text",
               "spans": [
                 {
@@ -110,7 +103,7 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m04-l01-p04-b05",
+              "id": "m04-l01-p04-b04",
               "type": "table",
               "headers": [
                 "ما الذي تحتاج أن تعرفه؟",
@@ -129,7 +122,7 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m04-l01-p04-b06",
+              "id": "m04-l01-p04-b05",
               "type": "practice",
               "reveal": true,
               "question": {
@@ -4120,13 +4113,6 @@ const m04: ContentModule = {
           "blocks": [
             {
               "id": "m04-l04-p03-b01",
-              "type": "heading",
-              "level": 2,
-              "text": "خلاصة الوحدة",
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l04-p03-b02",
               "type": "list",
               "variant": "plain",
               "items": [
@@ -4180,7 +4166,7 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m04-l04-p03-b03",
+              "id": "m04-l04-p03-b02",
               "type": "table",
               "headers": [
                 "خطأ شائع",
@@ -4203,7 +4189,7 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m04-l04-p03-b04",
+              "id": "m04-l04-p03-b03",
               "type": "practice",
               "reveal": true,
               "question": {
@@ -4235,7 +4221,7 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m04-l04-p03-b05",
+              "id": "m04-l04-p03-b04",
               "type": "table",
               "headers": [
                 "في كتاب «حلول امتحانات بجروت»",
@@ -4258,7 +4244,7 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m04-l04-p03-b06",
+              "id": "m04-l04-p03-b05",
               "type": "callout",
               "kind": "tip",
               "title": "الخطوة التالية",

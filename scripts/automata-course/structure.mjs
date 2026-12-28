@@ -153,9 +153,8 @@ const REQUIRED = ["goals", "prior", "life", "ready", "summary", "mistakes", "che
 const opening = (u, f) => ({
   title: "قبل أن تبدأ الوحدة " + u.n,
   blocks: [
-    ADDED(H("قبل أن تبدأ", 2)),
     ADDED(LIST(f.goals, { title: "في نهاية هذه الوحدة تستطيع أن:" })),
-    ADDED(H("مثال من الحياة", 3)),
+    ADDED(H("مثال من الحياة", 2)),
     E(f.life),
     T(["ما الذي تحتاج أن تعرفه؟", "أين تراجعه؟"], f.prior),
     bookOnly(MC(...f.ready)),
@@ -165,7 +164,6 @@ const opening = (u, f) => ({
 const closing = (u, f, next) => ({
   title: "خلاصة الوحدة " + u.n,
   blocks: [
-    ADDED(H("خلاصة الوحدة", 2)),
     ADDED(LIST(f.summary)),
     T(["خطأ شائع", "الصواب"], f.mistakes),
     bookOnly(MC(...f.check)),

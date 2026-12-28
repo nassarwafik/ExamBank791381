@@ -22,14 +22,14 @@ describe("EDU-02 — every unit has the same frame", () => {
     built.modules.forEach((m, i) => {
       const p = pagesOf(m)[0];
       expect(bare(p.title)).toBe("قبل أن تبدأ الوحدة " + (i + 1));
-      expect(p.blocks.map(b => b.type), p.id).toEqual(["heading", "list", "heading", "text", "table", "practice"]);
+      expect(p.blocks.map(b => b.type), p.id).toEqual(["list", "heading", "text", "table", "practice"]);
     });
   });
   it("closes, after its exercises, with a summary, mistakes, one question, the Bagrut and the next step", () => {
     built.modules.forEach((m, i) => {
       const ps = pagesOf(m).filter(p => !plain(p.title).includes("المنهاج")), p = ps.at(-1)!;
       expect(bare(p.title)).toBe("خلاصة الوحدة " + (i + 1));
-      expect(p.blocks.map(b => b.type), p.id).toEqual(["heading", "list", "table", "practice", "table", "callout"]);
+      expect(p.blocks.map(b => b.type), p.id).toEqual(["list", "table", "practice", "table", "callout"]);
       const next = built.modules[i + 1];
       expect(plain(p.blocks.at(-1))).toContain(next ? bare(next.title) : "أنهيت الكتاب");
     });
