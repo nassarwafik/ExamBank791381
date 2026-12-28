@@ -898,6 +898,7 @@
 /* EDU-10 — «اكتب تعليلك أولًا» (WriteReasoningActivity). The buttons reuse the learning-automaton-btn style (activities.css). */
 .learning-writing{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
 .learning-writing [hidden]{ display:none; }
+.learning-writing .learning-writing-review[hidden]{ display:none; }
 .learning-writing-prompt{ margin:0; line-height:1.8; }
 .learning-writing-label, .learning-writing-heading{ margin:0; padding:0; font-size:var(--eb-fs-16); font-weight:var(--eb-fw-semibold); }
 .learning-writing-text{ width:100%; box-sizing:border-box; min-height:8rem; padding:var(--eb-space-3); border:1px solid var(--eb-border-strong); border-radius:var(--eb-r-sm); background:var(--eb-surface); color:inherit; font:inherit; font-size:var(--eb-fs-16); line-height:1.8; resize:vertical; }

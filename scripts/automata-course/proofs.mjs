@@ -25,7 +25,10 @@ export const CLOSURES = {
 const E = md => ADDED(P(md));
 const HEAD = (t, l) => ADDED(H(t, l));
 
-export const IRREGULARITY_PAGES = [
+/** Exercises of the book only: the published theory exams (scripts/build-899271-automata-theory.mjs) keep their questions and ids. */
+const bookOnly = pages => pages.map(p => ({ ...p, blocks: p.blocks.map(b => (b.type === "practice" ? { ...b, _bookOnly: true } : b)) }));
+
+export const IRREGULARITY_PAGES = bookOnly([
   {
     title: "نكتب البرهان: أربع خطوات",
     blocks: [
@@ -145,9 +148,9 @@ export const IRREGULARITY_PAGES = [
       }),
     ],
   },
-];
+]);
 
-export const CLOSURE_PAGES = [
+export const CLOSURE_PAGES = bookOnly([
   {
     title: "كيف نبرهن بالانغلاق؟",
     keywords: ["برهان بالانغلاق"],
@@ -234,4 +237,4 @@ export const CLOSURE_PAGES = [
       }),
     ],
   },
-];
+]);
