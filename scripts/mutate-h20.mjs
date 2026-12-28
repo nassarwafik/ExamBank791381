@@ -13,11 +13,11 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
-const FILES = ["src/App.tsx", ...["flatExamModel", "exportForAi", "questionActions", "autoFix", "templates", "examInstruction", "loadTools", "examEdits", "useLegacyExamEditor", "aiExportDocument"].map(f => "src/flatExam/" + f + ".ts"), "src/session/useTeacherSession.ts", "src/session/storedSession.ts"];   // H2-1, H2-2 and H2-3 moved parts of App.tsx here
+const FILES = ["src/App.tsx", ...["flatExamModel", "exportForAi", "questionActions", "autoFix", "templates", "examInstruction", "loadTools", "examEdits", "useLegacyExamEditor", "aiExportDocument", "useSavedExams", "useExamTemplates"].map(f => "src/flatExam/" + f + ".ts"), "src/session/useTeacherSession.ts", "src/session/storedSession.ts"];   // H2-1, H2-2 and H2-3 moved parts of App.tsx here
 const suite = name => "src/App." + name + ".h20.test.tsx";
 const [SESSION, REQUEST, EDITOR, IMAGES, SAVING, EXPORT, SAVED, TEMPLATES, SERVICES, STATE] = ["session", "examRequest", "flatEditor", "questionImages", "saveQuality", "exportForAi", "savedRecovery", "templates", "builderServices", "unsavedAndResets"].map(suite);
 const [LAZY, LAZY_EXAM, LAZY_FAILURE, LAZY_REPAIR] = ["src/flatExam/lazyTools.h21.test.tsx", "src/flatExam/lazyToolsExam.h21.test.tsx", "src/flatExam/lazyToolsFailure.h21.test.tsx", "src/flatExam/lazyRepair.h21.test.tsx"];   // H2-1
-const [EDITS, EXPORT_DOC] = ["src/flatExam/examEdits.h23.test.ts", "src/flatExam/aiExportDocument.h23.test.ts"];   // H2-3
+const [EDITS, EXPORT_DOC, LISTS] = ["src/flatExam/examEdits.h23.test.ts", "src/flatExam/aiExportDocument.h23.test.ts", "src/flatExam/savedLists.h24.test.tsx"];   // H2-3, H2-4
 const mutant = (id, tests, what, find, replace, ...also) => ({ id: "H20-" + id, tests: [tests].flat(), what, edits: [[find, replace], ...also] });
 
 export const MUTANTS = [
@@ -87,8 +87,8 @@ export const MUTANTS = [
   mutant("X7", EXPORT, "a failed export leaves the buttons waiting", '"⚠ تعذر تنزيل ملف AI." ); } finally { setExportBusy( false );', '"⚠ تعذر تنزيل ملف AI." ); } finally {'),
   mutant("X8", EXPORT, "the word bank keeps repeated words", "new Set( values .map( value => value.trim() ) .filter( Boolean ) )", "values .map( value => value.trim() ) .filter( Boolean )"),
   // saved exams and the recovery draft
-  mutant("V1", SAVED, "opening keeps the old report", "{} ); setQualityReport( null ); setSavedExamsOpen(", "{} ); setSavedExamsOpen("),
-  mutant("V2", SAVED, "opening keeps the preview mode", 'loadedExam.plan ?.originalRequest || "" ); setPreviewMode( "edit" );', 'loadedExam.plan ?.originalRequest || "" );'),
+  mutant("V1", SAVED, "opening keeps the old report", "setAnswerVisibility({}); setQualityReport(null); }", "setAnswerVisibility({}); }"),
+  mutant("V2", SAVED, "opening keeps the preview mode", 'loadedExam.plan?.originalRequest || ""); setPreviewMode("edit");', 'loadedExam.plan?.originalRequest || "");'),
   mutant("V3", SAVED, "a deletion removes every other row", "saved.blobName !== item.blobName", "saved.blobName === item.blobName"),
   mutant("V4", SAVED, "the draft holds pictures of any size", 'value.length > RECOVERY_PICTURE_LIMIT', 'false'),
   mutant("V5", SAVED, "the draft holds the undo versions", "question.history = []; question.redoStack = []; if (", "if ("),
@@ -100,7 +100,7 @@ export const MUTANTS = [
   // templates and the instruction for the whole exam
   mutant("T1", TEMPLATES, "the template's details are not applied", "mergeTemplateIntoGeneratedExam( generated.exam, template );", "generated.exam;"),
   mutant("T2", TEMPLATES, "a template without a plan is sent", "if (!template.plan) {", "if (false) {"),
-  mutant("T3", TEMPLATES, "the panel stays open after using a template", "setExam( freshExam ); setTemplatesOpen( false );", "setExam( freshExam );"),
+  mutant("T3", TEMPLATES, "the panel stays open after using a template", "openGenerated(freshExam, template); setTemplatesOpen(false);", "openGenerated(freshExam, template);"),
   mutant("T4", TEMPLATES, "a locked question is changed", "if ( currentQuestion.locked ) { continue; }", ""),
   mutant("T5", TEMPLATES, "the second replacement does not know what the first brought", "if ( replacement .bankQuestionId ) {", "if (false) {"),
   mutant("T6", TEMPLATES, "the operations run without asking", '"تم إلغاء تطبيق التعليمات العامة." ); return;', '"تم إلغاء تطبيق التعليمات العامة." );'),
@@ -109,7 +109,7 @@ export const MUTANTS = [
   mutant("B1", SERVICES, "the bank picker loses its scope", 'scope: { subjectId: "networking", courseId: "791381" },', ""),
   mutant("B2", SERVICES, "the uploads lose the session", '(tokenRef.current ? { "x-builder-token": tokenRef.current, Authorization: "Bearer " + tokenRef.current } : {})', "({})"),
   mutant("B3", SERVICES, "the picture's prompt reaches the exam", 'return { id: asset.id, origin: "ai-generated",', 'return { ...result, id: asset.id, origin: "ai-generated",'),
-  mutant("B4", SERVICES, "opening a flat exam keeps the structured one", "structuredHistory.clear(); setStructuredBuilderOpen(false); setExam( loadedExam );", "setStructuredBuilderOpen(false); setExam( loadedExam );"),
+  mutant("B4", SERVICES, "opening a flat exam keeps the structured one", "structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(loadedExam);", "setStructuredBuilderOpen(false); setExam(loadedExam);"),
   mutant("B5", SERVICES, "imported questions are added without counting them", "questions: merged, summary: rebuildSummary(merged),", "questions: merged,"),
   mutant("B6", SERVICES, "a library copy keeps the former plan", 'const draftTitle = (title || examSnapshot?.title || "امتحان") + " (نسخة قابلة للتعديل)"; setPlan(null);', 'const draftTitle = (title || examSnapshot?.title || "امتحان") + " (نسخة قابلة للتعديل)";'),
   mutant("B7", SERVICES, "the AI author's scenario goes to the question route", '"/api/ai-scenario-author"', '"/api/ai-question-author"'),
@@ -130,7 +130,7 @@ export const MUTANTS = [
   mutant("Z15", STATE, "the instruction for the whole exam is not unsaved work", "setHasUnsavedChanges( true ); setGlobalInstruction(", "setGlobalInstruction("),
   mutant("Z16", IMAGES, "an uploaded picture keeps what could be redone", 'replacingImage(question, { exists: true, visible: true, origin: "uploaded", assets: [asset], prompt: null })', 'current => ({ ...replacingImage(question, { exists: true, visible: true, origin: "uploaded", assets: [asset], prompt: null })(current), redoStack: current.redoStack })'),
   mutant("Z17", EDITOR, "the former error stays after a bank action", "setBuilderError(\"\"); setQuestionLoading( question.examQuestionId, true ); try { const { requestBankQuestion }", "setQuestionLoading( question.examQuestionId, true ); try { const { requestBankQuestion }"),
-  mutant("Z18", STATE, "a template keeps the preview mode", "setTemplatesOpen( false ); setPreviewMode( \"edit\" );", "setTemplatesOpen( false );"),
+  mutant("Z18", STATE, "a template keeps the preview mode", "setExam(freshExam); setPreviewMode(\"edit\");", "setExam(freshExam);"),
   mutant("Z19", EXPORT, "the file name's class loses its «u»", "/[<>:\"/\\\\|?*\\\\u0000-\\\\u001F]/g", "/[<>:\"/\\\\|?*0-\\\\001F]/g"),
   mutant("Z20", SAVING, "the mark of last resort is 1", ": 5; issuesBefore", ": 1; issuesBefore"),
   mutant("Z22", EDITOR, "the type conversion ignores the chosen model", "question: questionForAi, instruction, provider", "question: questionForAi, instruction, provider: \"glm\""),
@@ -156,7 +156,7 @@ export const MUTANTS = [
   mutant("N13", REQUEST, "a failed creation brings the former exam back", "setGenerateBusy(true); setBuilderError(\"\"); setExam(null);", "setGenerateBusy(true); setBuilderError(\"\");"),
   mutant("N14", STATE, "a save keeps the former error", "return; } setBuilderError(\"\"); setActionNotice(\"\"); setSaveBusy( kind );", "return; } setActionNotice(\"\"); setSaveBusy( kind );"),
   mutant("N16", SERVICES, "saving a structured exam does not read the open list again", "afterSave: () => loadSavedExamsRef.current() }", "afterSave: () => {} }"),
-  mutant("N20", SERVICES, "opening a structured exam leaves the list open", "setStructuredBuilderOpen(true); setSavedExamsOpen(false);", "setStructuredBuilderOpen(true);"),
+  mutant("N20", SERVICES, "opening a structured exam leaves the list open", "result.etag : undefined); setSavedExamsOpen(false);", "result.etag : undefined);"),
   mutant("N22", SERVICES, "a flat library copy keeps the structured exam", "setExamPrompt(\"\"); structuredHistory.clear(); setStructuredBuilderOpen(false);", "setExamPrompt(\"\"); setStructuredBuilderOpen(false);"),
   // H2-1 — the tools load on demand
   mutant("L1", LAZY, "everyone who opens the page downloads the tools", "if (flatToolsWanted) loadFlatExamTools()", "loadFlatExamTools()"),
@@ -187,7 +187,15 @@ export const MUTANTS = [
   mutant("M6", EDITS, "a detail replaces the others", "...(exam.metadata || {}), [field]: value", "[field]: value"),
   mutant("M7", EDITS, "the recovery draft empties the open exam's versions", "const copy = JSON.parse(JSON.stringify(source)) as ExamDraft; for", "const copy = source; for"),
   mutant("M8", EXPORT_DOC, "every question carries the first one's pictures", "images: pictures[index]", "images: pictures[0]"),
-  mutant("M9", EXPORT_DOC, "the answer key loses the answers", "marks: question.marks, answer: question.answer }) );", "marks: question.marks }) );")
+  mutant("M9", EXPORT_DOC, "the answer key loses the answers", "marks: question.marks, answer: question.answer }) );", "marks: question.marks }) );"),
+  // H2-4 — the two lists, by their own tests
+  mutant("M10", LISTS, "a save starts from no version", 'typeof result.etag === "string" && result.etag ? result.etag : undefined', "undefined"),
+  mutant("M11", LISTS, "a converted exam keeps the old one's id", "...converted, examId: newExamId(),", "...converted,"),
+  mutant("M12", LISTS, "a structured exam is converted again", "if (isStructuredExam(loaded)) { await openSavedExam(item); return; }", ""),
+  mutant("M13", LISTS, "a template is used while an exam is being generated", "if (templatesBusy || generateBusy) return;", "if (templatesBusy) return;"),
+  mutant("M14", LISTS, "a saved exam is deleted without the teacher's yes", 'item.title + "؟" }); if (!confirmed) return; setSavedExamsBusy(true);', 'item.title + "؟" }); void confirmed; setSavedExamsBusy(true);'),
+  mutant("M15", LISTS, "a template is deleted without the teacher's yes", 'item.title + "؟" }); if (!confirmed) return; setTemplatesBusy(true);', 'item.title + "؟" }); void confirmed; setTemplatesBusy(true);'),
+  mutant("M16", LISTS, "closing the list reads it again", "setSavedExamsOpen(false); return; } setSavedExamsOpen(true);", "setSavedExamsOpen(false); } else setSavedExamsOpen(true);")
 ];
 
 const originals = FILES.map(name => { const file = path.join(root, name), bytes = readFileSync(file); return { name, file, bytes, hash: sha(bytes), text: bytes.toString("utf8") }; });
