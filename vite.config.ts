@@ -23,6 +23,9 @@ export default defineConfig({
     exclude: [...configDefaults.exclude, '**/.claude/worktrees/**'],
     // Tadris+ P8-B2b — each test starts on a clean device (the remembered table / view preferences are cleared before every test).
     setupFiles: ['./src/test-setup/devicePrefsReset.ts', './src/test-setup/studentViewReset.ts'],
+    // DR1 Review Fix 1 — the dynamic half of the storage inventory guard: every blob name the API code writes through the in-memory
+    // storage double during the run must be classified by scripts/lib/restore-verify/inventory.mjs, or the run fails at its end.
+    globalSetup: ['./scripts/test-setup/storage-names-guard.mjs'],
     // happy-dom 21 stopped loading iframe documents by default ("Iframe page loading is disabled"); the print reports / login cards
     // (a same-origin about:blank iframe) and the SmartSim bridge tests (an iframe's contentWindow) rely on the version 20 behaviour.
     environmentOptions: { happyDOM: { settings: { enableIframePageLoading: true } } },
