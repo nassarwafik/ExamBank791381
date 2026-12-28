@@ -1214,7 +1214,13 @@ const m04: ContentModule = {
                 "words": [
                   "abba",
                   "ba"
-                ]
+                ],
+                "meanings": {
+                  "q0": "لم نقرأ شيئًا بعد",
+                  "q1": "قرأنا a فقط",
+                  "q2": "بدأت الكلمة بـ ab",
+                  "q3": "بداية الكلمة ليست ab"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
@@ -1273,7 +1279,11 @@ const m04: ContentModule = {
                 "words": [
                   "ab",
                   "aba"
-                ]
+                ],
+                "meanings": {
+                  "p0": "عدد الرموز المقروءة زوجي",
+                  "p1": "عدد الرموز المقروءة فردي"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: DFA بحالات p0، p1."
@@ -1343,7 +1353,12 @@ const m04: ContentModule = {
                 "words": [
                   "baab",
                   "abab"
-                ]
+                ],
+                "meanings": {
+                  "t0": "لم يظهر aa، والرمز الأخير ليس a",
+                  "t1": "لم يظهر aa، والرمز الأخير a",
+                  "t2": "ظهر aa"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: DFA بحالات t0، t1، t2."
@@ -3346,7 +3361,11 @@ const m04: ContentModule = {
                   "babab",
                   ""
                 ],
-                "word": "baaabb"
+                "word": "baaabb",
+                "meanings": {
+                  "q0": "الرمز الأخير ليس a",
+                  "q1": "الرمز الأخير a"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
