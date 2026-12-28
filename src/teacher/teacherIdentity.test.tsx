@@ -47,7 +47,7 @@ describe("display-name authority", () => {
     expect(resolveTeacherDisplayName(profile({ displayName: "المعلم", hasCustomName: false }), "")).toBe("المعلم");
     expect(normalizeTeacherProfile({ teacherId: "b", displayName: "", avatarId: "a1", profilePhoto: { version: "2" } })).toMatchObject({ displayName: "المعلم", profilePhoto: { version: 2 } });
     const read = (rel: string) => readFileSync(path.join(process.cwd(), "src", rel), "utf8");
-    for (const f of ["shell/TeacherAppShell.tsx", "teacher/TeacherIdentity.tsx", "teacher/TeacherProfileDialog.tsx", "App.tsx"]) expect(read(f), f).not.toMatch(/سامر|nassar|wafik/i);
+    for (const f of ["shell/TeacherAppShell.tsx", "teacher/TeacherIdentity.tsx", "teacher/TeacherProfileDialog.tsx", "App.tsx", "flatExam/useLegacyExamEditor.ts", "session/useTeacherSession.ts"]) expect(read(f), f).not.toMatch(/سامر|nassar|wafik/i);
   });
 });
 

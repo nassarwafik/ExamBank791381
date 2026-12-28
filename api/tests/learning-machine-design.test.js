@@ -217,3 +217,57 @@ describe("learning-check — a machine-design verdict reaches the route unchange
     expect(right.nohalt).toBeUndefined();
   });
 });
+
+// EDU-13 (docs/enterprise-edu13-judge-words.md) — the key's `words`: the page's examples and longer words the author chose are run too,
+// whatever their length. The reference decides what is right on them; an exam question has none, so its grade is what it was.
+describe("EDU-13 — words longer than the length tried", () => {
+  // over {a, b, c} every word up to 6 is tried: a machine right only for n ≤ 3 is not caught by the length
+  const LONG = "aaaabbbb";
+  const three = { machine: "PDA", alphabet: ["a", "b", "c"], maxStates: 12 };
+  /** aⁿbⁿ for n ≤ 3 only: one state per a, no stack symbol above the third */
+  const upTo3 = { states: ["q0", "a1", "a2", "a3", "f", "p"], start: "q0", accept: ["q0", "f"], transitions: [
+    { from: "q0", read: "a", top: "⏊", op: "push", write: "S", to: "a1" }, { from: "a1", read: "a", top: "S", op: "push", write: "A", to: "a2" },
+    { from: "a2", read: "a", top: "A", op: "push", write: "A", to: "a3" }, { from: "a1", read: "b", top: "S", op: "pop", write: "S", to: "f" },
+    { from: "a2", read: "b", top: "A", op: "pop", write: "A", to: "p" }, { from: "a3", read: "b", top: "A", op: "pop", write: "A", to: "p" },
+    { from: "p", read: "b", top: "A", op: "pop", write: "A", to: "p" }, { from: "p", read: "b", top: "S", op: "pop", write: "S", to: "f" }] };
+  const key = words => ({ kind: "machine-design", rules: three, reference: ANBN, ...(words ? { words } : {}) });
+
+  it("without words the wrong machine agrees; with a longer word it does not, and the word is named", () => {
+    expect(judge(upTo3, key())).toEqual({ status: "judged", correct: true, agreesUpTo: { length: 6, words: 1093 } });
+    expect(judge(upTo3, key([LONG]))).toEqual({ status: "judged", correct: false, counterexample: { word: LONG, shouldAccept: true } });
+  });
+  it("a right machine agrees; `longer` counts only distinct words beyond the length", () => {
+    expect(judge(ANBN, key(["ab", LONG, LONG, "aaaabbb"]))).toEqual({ status: "judged", correct: true, agreesUpTo: { length: 6, words: 1093, longer: 2 } });
+    expect(judge(ANBN, key(["ab", ""]))).toEqual({ status: "judged", correct: true, agreesUpTo: { length: 6, words: 1093 } });
+  });
+  it("the shortest word is still reported first: up to the length, then the longer words, shorter first", () => {
+    expect(judge({ ...ANBN, accept: ["q2"] }, key([LONG]))).toMatchObject({ counterexample: { word: "" } });
+    expect(judge(upTo3, key(["aaaaabbbbb", LONG]))).toMatchObject({ counterexample: { word: LONG } });
+  });
+  it("words that do not read are not the learner's fault: unavailable, nothing judged", () => {
+    for (const bad of ["ab", [1], ["abd"], ["a".repeat(21)], Array.from({ length: 41 }, (_, i) => "a".repeat(i % 20)), null, {}]) {
+      expect(evaluateMachineDesign({ ...key(), words: bad }, { kind: "machine-design", machine: ANBN }), JSON.stringify(bad)).toEqual({ status: "unavailable" });
+      expect(judge({ ...ANBN, accept: ["q2"] }, { ...key(), words: bad }), "even a machine wrong on a short word").toEqual({ status: "unavailable" });
+    }
+  });
+  it("a Turing machine gets more steps on a longer word, and one that does not halt there is said so, never a counterexample", () => {
+    const rules = { machine: "TM", alphabet: ["a"], maxStates: 6, maxLength: 2 };
+    const any = { states: ["q0", "q1"], start: "q0", accept: ["q1"], transitions: [tmT("q0", "a", "a", "S", "q1"), tmT("q0", "∆", "∆", "S", "q1")] };
+    // walks to the end and back by one mark a time; loops on the third a
+    const loops = { states: ["q0", "q1", "q2", "q3"], start: "q0", accept: ["q3"], transitions: [
+      tmT("q0", "a", "a", "R", "q1"), tmT("q0", "∆", "∆", "S", "q3"), tmT("q1", "a", "a", "R", "q2"), tmT("q1", "∆", "∆", "S", "q3"), tmT("q2", "∆", "∆", "S", "q3"), tmT("q2", "a", "a", "S", "q2")] };
+    expect(judge(loops, { kind: "machine-design", rules, reference: any })).toMatchObject({ correct: true });
+    expect(judge(loops, { kind: "machine-design", rules, reference: any, words: ["aaa"] })).toEqual({ status: "judged", correct: false, nohalt: { word: "aaa", steps: 10000 } });
+    // 2ⁿ steps (a binary counter over the word): 1000 are not enough for n = 10, 10000 are
+    const counter = { states: ["q0", "up", "end"], start: "q0", accept: ["end"], transitions: [
+      tmT("q0", "a", "a", "R", "q0"), tmT("q0", "∆", "∆", "L", "up"), tmT("up", "X", "a", "L", "up"), tmT("up", "a", "X", "R", "q0"), tmT("q0", "X", "X", "R", "q0"), tmT("up", "∆", "∆", "S", "end")] };
+    expect(tmHalt(readAutomatonConfig({ automaton: { kind: "TM", alphabet: ["a"], blank: "∆", ...counter } }).machine, [..."a".repeat(10)]).verdict).toBe("nohalt");
+    expect(judge(counter, { kind: "machine-design", rules, reference: any, words: ["a".repeat(10)] })).toMatchObject({ correct: true, agreesUpTo: { longer: 1 } });
+  });
+  it("a function: a longer word outside the domain is not judged; one inside it is", () => {
+    const COPY = { ...COMPUTE_KEY, rules: { ...COMPUTE_KEY.rules, maxLength: 2 } };
+    expect(judge(EMPTY_ANSWER, { ...COPY, words: ["aba"] })).toMatchObject({ correct: true, agreesUpTo: { longer: 1 } });
+    const onlyA = { ...EMPTY_ANSWER, transitions: EMPTY_ANSWER.transitions.filter(t => t.read !== "b") };   // the domain: words of a only
+    expect(judge(onlyA, { ...COPY, reference: onlyA, words: ["aba", "aaa"] })).toMatchObject({ correct: true, agreesUpTo: { longer: 1 } });
+  });
+});

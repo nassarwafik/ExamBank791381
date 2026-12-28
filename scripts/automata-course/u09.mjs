@@ -1,5 +1,6 @@
 // Unit 9 — اللغات الخالية من السياق: أسئلة متقدمة وخصائص الانغلاق (اللقاء 5، الشرائح 16–46).
 import { P, H, DEF, NOTE, SUM, OL, TABLE, EX, CLAR, SIM, MC, TF, CLASSIFY, ORDER, GUIDED, ADDED, DESIGN_MACHINE, pda, SOLUTION } from "./dsl.mjs";
+import { GUESS_PAGES } from "./worked.mjs";
 
 // L = { a^{2n} b^m c^k | n, m ≥ 0, k < n + m } — the slides' construction idea (S5 22), as a deterministic PDA proven on every word
 export const A2N_BM_CK = pda({ states: ["q0", "q1", "q2", "q3", "q4", "q5"], alphabet: ["a", "b", "c"], accept: ["q2", "q4", "q5"], stack: ["S", "A"], t: [
@@ -63,6 +64,7 @@ export default {
             EX({ mode: "practice", title: "ج.", prompt: "ابنِ أوتومات مكدّس غير حتمي يقبل اللغة التالية، حين يجب أن يكون المكدّس فارغًا في نهاية قراءة الكلمة: L = {a²ⁿbᵐcᵏ | n, m ≥ 0، 0 < k ≤ n + m}." }),
           ],
         },
+        ...GUESS_PAGES,
       ],
     },
     {
@@ -154,6 +156,7 @@ export default {
               intro: "صمّم أوتومات مكدّس حتميًا يقبل اللغة `{wcR(w) | w فوق {a, b}}`: كلمة، ثم c، ثم الكلمة معكوسة.",
               reference: WCRW, maxStates: 5, lang: wcrw, langMax: 7,
               accept: ["c", "aca", "abcba"], reject: ["", "abcab", "cc"],
+              probes: ["bbaabbcbbaabb", "abbcabb"],
               hints: ["قبل `c` ادفع كل رمز تقرؤه، وبعدها اسحب ما يطابقه.", "كيف تعرف أنك سحبت آخر رمز؟ علّم أول رمز يُدفع بحرف مختلف."],
               explanation: "c يحدّد المنتصف، والرمز الخاص لأول حرف (S أو T) يحدّد النهاية — حيلة S نفسها في aⁿbⁿ.",
             }),
@@ -162,6 +165,7 @@ export default {
               intro: "صمّم أوتومات مكدّس حتميًا يقبل اللغة `{a²ⁿbᵐcᵏ | n, m ≥ 0، k < n + m}`.",
               reference: A2N_BM_CK, maxStates: 8, lang: inL, langMax: 7,
               accept: ["aa", "b", "aabc", "bbc"], reject: ["a", "c", "aabcc", "bcc"],
+              probes: ["aaaaaaaacc", "aaaabaab", "aaaabbccc"],
               hints: ["لكل زوج `aa` ادفع رمزًا واحدًا، ولكل `b` رمزًا.", "k أصغر تمامًا: الرمز الأول (S) لا يُسحب بـ c."],
               explanation: "رمز لكل زوج a ولكل b، والأول S علامة لا يسحبها c: فيبقى عدد c أقل من n + m.",
             }),
@@ -205,5 +209,5 @@ export default {
 };
 
 function VIS_DEMORGAN() {
-  return ADDED(NOTE("في الشرائح", "رسم فِن: المستطيل كل الكلمات، ودائرتان `L1` و `L2`. تلوين خارج `L1` بالأخضر وخارج `L2` بالأحمر يغطي كل المستطيل ما عدا التقاطع."));
+  return ADDED(NOTE("نتخيّل الرسم", "رسم فِن: المستطيل كل الكلمات، ودائرتان `L1` و `L2`. تلوين خارج `L1` بالأخضر وخارج `L2` بالأحمر يغطي كل المستطيل ما عدا التقاطع."));
 }

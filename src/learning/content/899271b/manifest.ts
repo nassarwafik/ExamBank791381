@@ -33,7 +33,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2026"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -51,7 +52,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2026"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -62,7 +64,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2026"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -73,7 +76,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2026"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -91,7 +95,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2026"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -102,7 +107,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2026"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -113,7 +119,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2026"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -131,7 +138,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2026"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -142,7 +150,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2026"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -153,7 +162,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2026"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -179,7 +189,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2025"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -197,7 +208,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2025"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -208,7 +220,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2025"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -219,7 +232,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2025"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -237,7 +251,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2025"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -248,7 +263,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2025"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -259,7 +275,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2025"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -270,7 +287,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2025"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -281,7 +299,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2025"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -299,7 +318,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت موعد بديل صيف 2025"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -325,7 +345,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -343,7 +364,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -354,7 +376,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -365,7 +388,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -376,7 +400,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -394,7 +419,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -405,7 +431,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -416,7 +443,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -427,7 +455,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -438,7 +467,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -449,7 +479,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -467,7 +498,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 15,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -478,7 +510,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 15,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -489,7 +522,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 15,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -500,7 +534,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 15,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -511,7 +546,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 15,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — بجروت صيف 2024"
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)"
               }
             }
           ]
@@ -537,7 +572,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 1"
+                "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -555,7 +591,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 1"
+                "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -566,7 +603,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 1"
+                "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -577,7 +615,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 1"
+                "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -588,7 +627,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 1"
+                "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -606,7 +646,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 1"
+                "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -617,7 +658,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 1"
+                "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -628,7 +670,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 1"
+                "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -646,7 +689,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 1"
+                "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -657,7 +701,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 1"
+                "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -668,7 +713,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 1"
+                "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -694,7 +740,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 2"
+                "sourceNote": "امتحان تجريبي 2 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -712,7 +759,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 2"
+                "sourceNote": "امتحان تجريبي 2 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -723,7 +771,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 2"
+                "sourceNote": "امتحان تجريبي 2 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -734,7 +783,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 2"
+                "sourceNote": "امتحان تجريبي 2 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -745,7 +795,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 2"
+                "sourceNote": "امتحان تجريبي 2 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -763,7 +814,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 2"
+                "sourceNote": "امتحان تجريبي 2 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -774,7 +826,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 2"
+                "sourceNote": "امتحان تجريبي 2 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -792,7 +845,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 2"
+                "sourceNote": "امتحان تجريبي 2 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -818,7 +872,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 3"
+                "sourceNote": "امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -836,7 +891,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 3"
+                "sourceNote": "امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -847,7 +903,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 3"
+                "sourceNote": "امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -865,7 +922,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 3"
+                "sourceNote": "امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -876,7 +934,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 3"
+                "sourceNote": "امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -894,7 +953,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 3"
+                "sourceNote": "امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -905,7 +965,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 3"
+                "sourceNote": "امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -916,7 +977,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 3"
+                "sourceNote": "امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -927,7 +989,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 3"
+                "sourceNote": "امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -938,7 +1001,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 3"
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة"
               }
             }
           ]
@@ -964,7 +1027,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 4"
+                "sourceNote": "امتحان تجريبي 4 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -982,7 +1046,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 4"
+                "sourceNote": "امتحان تجريبي 4 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -993,7 +1058,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 4"
+                "sourceNote": "امتحان تجريبي 4 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1004,7 +1070,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 4"
+                "sourceNote": "امتحان تجريبي 4 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -1022,7 +1089,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 4"
+                "sourceNote": "امتحان تجريبي 4 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1033,7 +1101,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 4"
+                "sourceNote": "امتحان تجريبي 4 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -1051,7 +1120,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 4"
+                "sourceNote": "امتحان تجريبي 4 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -1077,7 +1147,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -1095,7 +1166,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1106,7 +1178,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1117,7 +1190,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1128,7 +1202,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة"
               }
             }
           ]
@@ -1146,7 +1220,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1157,7 +1232,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1168,7 +1244,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -1186,7 +1263,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1197,7 +1275,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1208,7 +1287,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1219,7 +1299,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1230,7 +1311,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 5"
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة"
               }
             }
           ]
@@ -1256,7 +1337,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 6"
+                "sourceNote": "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -1274,7 +1356,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 6"
+                "sourceNote": "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1285,7 +1368,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 6"
+                "sourceNote": "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1296,7 +1380,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 6"
+                "sourceNote": "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -1314,7 +1399,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 6"
+                "sourceNote": "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -1332,7 +1418,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 6"
+                "sourceNote": "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1343,7 +1430,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 6"
+                "sourceNote": "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1354,7 +1442,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 6"
+                "sourceNote": "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1365,7 +1454,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 6"
+                "sourceNote": "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1376,7 +1466,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 6"
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة"
               }
             }
           ]
@@ -1402,7 +1492,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 7"
+                "sourceNote": "امتحان تجريبي 7 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -1420,7 +1511,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 7"
+                "sourceNote": "امتحان تجريبي 7 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1431,7 +1523,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 7"
+                "sourceNote": "امتحان تجريبي 7 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1442,7 +1535,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 7"
+                "sourceNote": "امتحان تجريبي 7 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -1460,7 +1554,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 7"
+                "sourceNote": "امتحان تجريبي 7 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1471,7 +1566,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 7"
+                "sourceNote": "امتحان تجريبي 7 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             }
           ]
@@ -1489,7 +1585,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 7"
+                "sourceNote": "امتحان تجريبي 7 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
+                "exam": "mock"
               }
             },
             {
@@ -1500,7 +1597,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899271b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 7"
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: امتحان تجريبي 7 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة"
               }
             }
           ]

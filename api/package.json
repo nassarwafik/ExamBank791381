@@ -13,7 +13,7 @@
         "@azure/functions": "^4.17.1",
         "@azure/storage-blob": "^12.34.0",
         "mammoth": "^1.13.1",
-        "openai": "^7.72.0",
+        "openai": "^7.82.1",
         "pdf-parse": "^1.1.4",
         "sanitize-html": "^2.19.0",
         "sharp": "^0.35.6",

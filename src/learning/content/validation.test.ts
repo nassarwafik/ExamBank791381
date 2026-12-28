@@ -132,6 +132,13 @@ describe("Phase 2 — content validator", () => {
     expect(validateLearningCourseContent(enrich)).toEqual([]);
   });
 
+  it("EDU-09 — a page of an exam names a known kind and its exam", () => {
+    const of = (extra: object) => { const c = cloneCourse(); Object.assign(c.modules[0].lessons[0].pages[0].source, extra); return c; };
+    expect(validateLearningCourseContent(of({ exam: "mock", sourceNote: "امتحان" }))).toEqual([]);
+    has(of({ exam: "bagrut", sourceNote: "امتحان" }), "invalid-source-exam");
+    has(of({ exam: "official", sourceNote: " " }), "invalid-source-exam");
+  });
+
   it("flags a missing page source and an invalid source page number", () => {
     const missing = cloneCourse();
     delete (missing.modules[0].lessons[0].pages[0] as { source?: unknown }).source;

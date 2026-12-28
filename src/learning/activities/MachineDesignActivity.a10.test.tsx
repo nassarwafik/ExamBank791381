@@ -96,6 +96,27 @@ describe("A10 — the server check", () => {
     expect(v.textContent).toContain("وليس برهانًا");
     expect(v.textContent).not.toContain("على كل الكلمات حتى الطول");
   });
+  it("EDU-13 — the longer words the server tried too are said, for a language and for a function; without them nothing is added", async () => {
+    let agrees: { length: number; words: number; longer?: number } = { length: 6, words: 1093, longer: 5 };
+    const check = vi.fn<ActivityCheck>(async () => ({ correct: true, agreesUpTo: agrees }));
+    render(<MachineDesignActivity {...props(blockFor(PDA_TASK), check)} />);
+    buildSmallPda();
+    fireEvent.click(btn("تحقّق من الآلة"));
+    let v = await screen.findByTestId("machine-design-verdict");
+    expect(v.textContent).toContain("على كل الكلمات حتى الطول 6 (1093 كلمة)، وعلى كلمات أطول أيضًا (عددها 5).");
+    expect(v.textContent).toContain("هذا فحص بكل الكلمات حتى هذا الطول، وبكلمات أطول مختارة، وليس برهانًا");
+    cleanup();
+    render(<MachineDesignActivity {...props(blockFor(TM_TASK), check)} />);
+    fireEvent.click(btn("تحقّق من الآلة"));
+    v = await screen.findByTestId("machine-design-verdict");
+    expect(v.textContent).toContain("(1093 مدخلًا)، وعلى مدخلات أطول أيضًا (عددها 5).");
+    cleanup();
+    agrees = { length: 8, words: 511 };
+    render(<MachineDesignActivity {...props(blockFor(PDA_TASK), check)} />);
+    buildSmallPda();
+    fireEvent.click(btn("تحقّق من الآلة"));
+    expect((await screen.findByTestId("machine-design-verdict")).textContent).not.toContain("أطول");
+  });
   it("wrong: the separating word; a function's expected and given answers; not halting; a broken rule", async () => {
     let reply: ActivityCheckResult = { correct: false, counterexample: { word: "aab", shouldAccept: false }, feedback: { hints: ["عدّ."] } };
     const check = vi.fn<ActivityCheck>(async () => reply);
@@ -106,6 +127,8 @@ describe("A10 — the server check", () => {
     expect(screen.getByText("عدّ.")).toBeTruthy();
     for (const [r, text] of [
       [{ correct: false, nohalt: { word: "b" } }, "آلتك لم تتوقف على الكلمة b"],
+      [{ correct: false, nohalt: { word: "b" } }, "(بعد ألف خطوة)"],
+      [{ correct: false, nohalt: { word: "bbbbbbbbb", steps: 10000 } }, "(بعد عشرة آلاف خطوة)"],   // EDU-13 — a longer word gets more steps
       [{ correct: false, issue: { code: "too-many-states", max: 4 } }, "عدد الحالات أكبر من المسموح (4)"],
       [{ correct: false, issue: { code: "malformed" } }, "تعذّر قراءة الآلة"],
     ] as [ActivityCheckResult, string][]) {
