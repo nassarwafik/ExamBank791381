@@ -409,7 +409,7 @@ function checkMachineDesign(block: ActivityBlock, add: (c: ContentIssueCode, m: 
   if ("serverCheck" in (block as object)) bad("serverCheck is a served-body marker, never authored");
   const config = block.config as Record<string, unknown> | undefined;
   if (!config || typeof config !== "object" || Array.isArray(config)) { bad("config must be an object"); return; }
-  for (const k of Object.keys(config)) if (!DESIGN_CONFIG_KEYS.has(k)) bad("unknown config field " + k);
+  for (const k of Object.keys(config)) if (k !== "probes" && !DESIGN_CONFIG_KEYS.has(k)) bad("unknown config field " + k);
   checkDesignReveal(block, config, bad);
   const task = config.task as Record<string, unknown> | undefined;
   if (!task || typeof task !== "object" || Array.isArray(task)) { bad("task is required"); return; }
@@ -428,6 +428,10 @@ function checkMachineDesign(block: ActivityBlock, add: (c: ContentIssueCode, m: 
     const words = (v: unknown) => v === undefined || (Array.isArray(v) && v.length <= 8 && v.every(w => typeof w === "string" && w.length <= 20));
     const compute = (v: unknown) => v === undefined || (Array.isArray(v) && v.length <= 8 && v.every(x => !!x && typeof x === "object" && typeof (x as { word?: unknown }).word === "string" && typeof (x as { answer?: unknown }).answer === "string"));
     if (!e || typeof e !== "object" || Array.isArray(e) || Object.keys(e).some(k => k !== "accept" && k !== "reject" && k !== "compute") || !words(e.accept) || !words(e.reject) || !compute(e.compute)) bad("task.examples holds accept / reject word lists and compute { word, answer } pairs (≤ 8 each)");
+  }
+  if (config.probes !== undefined) {
+    const p = config.probes;
+    if (!Array.isArray(p) || p.length === 0 || p.length > 12 || new Set(p).size !== p.length || !p.every(w => typeof w === "string" && w.length <= 20 && [...w].every(c => (alphabet ?? []).includes(c)))) bad("probes lists 1–12 distinct words over the alphabet (≤ 20 symbols each)");
   }
   const ref = config.reference as Record<string, unknown> | undefined;
   if (!ref || typeof ref !== "object" || Array.isArray(ref) || !Array.isArray(ref.states) || typeof ref.start !== "string" || !Array.isArray(ref.accept) || !Array.isArray(ref.transitions)) bad("reference is the reference machine { states, start, accept, transitions } in the automaton-trace format of its kind");

@@ -100,9 +100,9 @@ export type ActivityCheckResult = {
    *  that computes a function, the word with the expected answer and the machine's (null: no answer between two $). */
   counterexample?: { word: string; shouldAccept?: boolean; expected?: string | null; got?: string | null };
   /** AUTO-A10 — a Turing machine that did not halt (within the step limit) on a word where the reference did. */
-  nohalt?: { word: string };
+  nohalt?: { word: string; steps?: number };
   /** AUTO-A10 — a push-down / Turing machine that agreed with the reference on every word up to `length` (`words` tried). Not a proof. */
-  agreesUpTo?: { length: number; words: number; skipped?: number };
+  agreesUpTo?: { length: number; words: number; skipped?: number; longer?: number };
   /** BGB-A1 — a «صمّم الآلة» exercise in REVEAL mode: the reference machine (automaton-trace shape), sent after the server judged one. */
   reveal?: { kind: string; machine?: Record<string, unknown> };
   /** BGB-A1 — a right machine after the right one was shown: judged, never recorded. */

@@ -238,11 +238,10 @@ export const BUILD_FA = ({ intro, machine, alphabet, maxStates, complete, accept
   return { ...b, reveal: true };
 };
 /** «ابنوا أوتومات راصّة / آلة تورنغ…»: `reference` a pda()/tm(); `lang` (recognize) or `fn` with mode "compute". */
-/** `shallow` (authoring only): the language's shortest word is longer than the judge's bounded length, so the judge cannot tell a wrong
- *  machine — the page must say so to the learner; the course test then checks only that the reference itself is judged right. */
-export const BUILD_MACHINE = ({ intro, reference, maxStates, mode, maxLength, accept = [], reject = [], compute = [], lang, fn, langMax, why, hints, title, shallow }) => {
-  const b = DESIGN_MACHINE({ intro: plain(intro), reference, maxStates, mode, maxLength, accept, reject, compute, lang, fn, langMax, explanation: solution(why), hints: hints?.map(plain), title: title ?? "ابنِ الآلة وافحصها" });
-  return { ...b, reveal: true, ...(shallow ? { _shallow: true } : {}) };
+/** `probes` (EDU-13): longer words the judge runs too, beside the page's examples — needed where the shortest words are long. Never served. */
+export const BUILD_MACHINE = ({ intro, reference, maxStates, mode, maxLength, accept = [], reject = [], compute = [], probes = [], lang, fn, langMax, why, hints, title }) => {
+  const b = DESIGN_MACHINE({ intro: plain(intro), reference, maxStates, mode, maxLength, accept, reject, compute, probes, lang, fn, langMax, explanation: solution(why), hints: hints?.map(plain), title: title ?? "ابنِ الآلة وافحصها" });
+  return { ...b, reveal: true };
 };
 /** A machine of the exam to run step by step (enrichment over the exam's drawing): the simulator with a few words to try. */
 /** `tapes` (authoring only): [input, the tape after it, without ├ and the blanks at its ends] — the course test runs each one. */

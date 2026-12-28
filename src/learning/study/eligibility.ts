@@ -42,7 +42,7 @@ export type StudyActivityKey =
   | { kind: "classify"; assign: Record<string, string> }
   | { kind: "network-lab"; topology: Record<string, unknown>; checks: Record<string, unknown>[] }
   | { kind: "automaton-design"; rules: { machine: string; alphabet: string[]; maxStates?: number; complete?: boolean }; reference: Record<string, unknown> }
-  | { kind: "machine-design"; rules: { machine: string; alphabet: string[]; maxStates?: number; mode?: string; leftEnd?: boolean; maxLength?: number }; reference: Record<string, unknown> }
+  | { kind: "machine-design"; rules: { machine: string; alphabet: string[]; maxStates?: number; mode?: string; leftEnd?: boolean; maxLength?: number }; reference: Record<string, unknown>; words?: string[] }
   | { kind: "network-build"; rules: { kinds: string[]; lab?: true }; reference: Record<string, unknown>; checks: Record<string, unknown>[] }
   | { kind: "exam-item"; itemId: string };
 
@@ -122,7 +122,8 @@ export function machineDesignKey(block: SimulationBlock): StudyActivityKey | nul
   if (typeof task.mode === "string") rules.mode = task.mode;
   if (task.leftEnd === true) rules.leftEnd = true;
   if (typeof task.maxLength === "number") rules.maxLength = task.maxLength;
-  return { kind: "machine-design", rules, reference };
+  // EDU-13 — the judge also runs the page's example words and the author's private longer words, whatever their length
+  return { kind: "machine-design", rules, reference };   // its words: judgeWords.ts
 }
 
 /** «ابنِ الشبكة» — the key of a build-the-network exercise (v1: the offered kinds, the checks and the solution's network as the reference

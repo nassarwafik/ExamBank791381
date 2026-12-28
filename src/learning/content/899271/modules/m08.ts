@@ -1788,6 +1788,10 @@ const m08: ContentModule = {
                     }
                   ]
                 },
+                "probes": [
+                  "aaabbbbbb",
+                  "aabbabbbb"
+                ],
                 "feedback": {
                   "explanation": "ندفع رمزين لكل a (أولهما S للعلامة)، ونسحب واحدًا لكل b؛ حين يُسحب S نكون في حالة القبول.",
                   "hints": [
@@ -1922,6 +1926,11 @@ const m08: ContentModule = {
                     }
                   ]
                 },
+                "probes": [
+                  "abababbbb",
+                  "ababbbabb",
+                  "abababbbabbb"
+                ],
                 "feedback": {
                   "explanation": "ندفع عند a كل زوج (S للأول)، و b الزوج «بلا تغيير»؛ في الجزء الأخير كل b يسحب، وسحب S يعني القبول.",
                   "hints": [

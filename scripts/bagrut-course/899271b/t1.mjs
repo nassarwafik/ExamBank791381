@@ -166,6 +166,7 @@ export default {
             intro: "ابنِ أوتومات الراصّة كاملًا بالحالات q0 حتى q8 كما في الرسم: الانتقالات بين q0 وq1 كما هي، وأكمِل رأس الراصّة والعمليّة في الانتقالات 1–14، وعلّم حالات القبول.",
             reference: PDA_8, maxStates: 9,
             accept: ["aabb", "abbc", "ac", "aabbcc", "aaabbccc"], reject: ["aabbc", "aaaabbcc", "abc", "a"],
+            probes: ["aaaabbbb", "aaacbbcc", "aaaccbbc", "aabbcccc", "aaaccccc", "aaabbbccc", "aaaaaccccc", "aaabbbbccc", "aaabbcbbcc", "aaaabbaccc", "aaabbabbbb"],
             lang: L8, langMax: 9,
             why: `
               الفكرة: كل a تدفع رمزًا: S أوّلًا علامةً للقاع، ثم A. وq0 وq1 تتذكّران هل n زوجيّ (في q0) أم فرديّ (في q1).
@@ -199,6 +200,7 @@ export default {
             intro: "ابنِ أوتومات راصّة حتميًّا فوق `{a, b, c}` للّغة `L1 = {aⁿ bᵏ aᵏ c²ⁿ | n, k ≥ 1}`.",
             reference: PDA_9, maxStates: 8,
             accept: ["abacc", "abbaacc", "aabacccc"], reject: ["abac", "aabacc", "abbacc", "bacc"],
+            probes: ["abbbaaacc"],
             lang: L9, langMax: 10,
             why: `
               كل a في البداية تدفع رمزين، لأنّ عدد c هو 2n: أوّل a تدفع S وA، وS علامة القاع. وكل a بعدها تدفع AA.
