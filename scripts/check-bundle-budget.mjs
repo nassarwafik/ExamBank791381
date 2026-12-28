@@ -201,7 +201,10 @@ const MODULE_BODY_SIGNATURE = /[`"']m\d\d-l\d\d-p\d\d-[A-Za-z]/;
 // readerFirstLoad 42 → 43 KB by the owner (AUTO-A10a, 2026-11-25, «Raise it to 43 KB»): the push-down «صمّم الآلة» exercise type
 // (one registry entry with its preload list, and its study key) put main + A10a at 43,093 / 43,008 B; a redundant CSS import was
 // removed first, and sharing the key code with the A3 key made the gzip larger, not smaller (docs/enterprise-automata-lab-a4.md §14).
-export const LEARNING_BUDGETS_KB = Object.freeze({ readerFirstLoad: 43, manifest: 15, visualGroup: 9, visualsTotal: 75 });
+// readerFirstLoad 43 → 44 KB by the owner (EDU-10, 2026-12-28, «ارفع الحد إلى 44»): «اكتب تعليلك أولًا» (one registry entry) put the
+// graph at 44,038 / 44,032 B after its stylesheet joined the activities' own; sharing the registry's repeated lines made the gzip
+// larger, not smaller (docs/enterprise-edu10-written-reasoning.md §5).
+export const LEARNING_BUDGETS_KB = Object.freeze({ readerFirstLoad: 44, manifest: 15, visualGroup: 9, visualsTotal: 75 });
 // 899371 enrichment P11 (docs/enterprise-899371-enrichment-plan.md §7.3) — the scene engine's own lazy chunk, gzip KB (measured 4.0).
 export const SCENE_ENGINE_GZIP_BUDGET_KB = 8;
 // The manifest is the only chunk that carries the book's course-prefixed page ids (`"791381-m01-l01-p01"`, and for the summary
