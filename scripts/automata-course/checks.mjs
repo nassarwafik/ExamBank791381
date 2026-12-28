@@ -11,7 +11,6 @@ import { f2020 } from "./worked.mjs";
 
 const count = (w, x) => [...w].filter(c => c === x).length;
 const rev = w => [...w].reverse().join("");
-const cat = (A, B) => A.flatMap(u => B.map(v => u + v));
 /** The states a finite automaton can be in after `w`; arrows are written "q0aq1". */
 const after = (arrows, w) => [...w].reduce((S, x) => [...new Set(arrows.split(" ").map(t => /^([a-z]\d)(.)([a-z]\d)$/.exec(t)).filter(m => m[2] === x && S.includes(m[1])).map(m => m[3]))], ["q0"]);
 const accepts = (arrows, F, w) => after(arrows, w).some(q => F.includes(q));
