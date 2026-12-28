@@ -100,9 +100,9 @@ export type ActivityCheckResult = {
    *  that computes a function, the word with the expected answer and the machine's (null: no answer between two $). */
   counterexample?: { word: string; shouldAccept?: boolean; expected?: string | null; got?: string | null };
   /** AUTO-A10 — a Turing machine that did not halt (within the step limit) on a word where the reference did. */
-  nohalt?: { word: string };
+  nohalt?: { word: string; steps?: number };
   /** AUTO-A10 — a push-down / Turing machine that agreed with the reference on every word up to `length` (`words` tried). Not a proof. */
-  agreesUpTo?: { length: number; words: number; skipped?: number };
+  agreesUpTo?: { length: number; words: number; skipped?: number; longer?: number };
   /** BGB-A1 — a «صمّم الآلة» exercise in REVEAL mode: the reference machine (automaton-trace shape), sent after the server judged one. */
   reveal?: { kind: string; machine?: Record<string, unknown> };
   /** BGB-A1 — a right machine after the right one was shown: judged, never recorded. */
@@ -423,6 +423,14 @@ export const productionActivityRegistry: LearningActivityRegistry = createActivi
     capabilities: { interactive: true },
   },
   {
+    // EDU-05 — «نبني الآلة معًا»: a DFA built step by step (predict the next arrow, compare with a common mistake). Nothing marked or sent.
+    kind: "simulation",
+    key: "automaton-build",
+    versions: [1],
+    load: () => import("./AutomatonBuildActivity"),
+    capabilities: { fullscreen: true, reset: true, interactive: true },
+  },
+  {
     // «ابنِ الشبكة» (docs/enterprise-network-build-exercises.md) — the learner BUILDS the network from nothing in the book's network lab
     // (devices, cables, configuration); the SERVER judges the network built (build checks + the simulator's checks), goal by goal.
     kind: "simulation",
@@ -468,6 +476,15 @@ export const productionActivityRegistry: LearningActivityRegistry = createActivi
     versions: [1],
     load: () => import("./DsSolutionActivity"),
     capabilities: { interactive: true },
+  },
+  {
+    // EDU-10 — «اكتب تعليلك أولًا»: the learner writes a justification or a proof before the solution, then reviews it by a list. The text is
+    // never judged, stored or sent.
+    kind: "guided",
+    key: "write-reasoning",
+    versions: [1],
+    load: () => import("./WriteReasoningActivity"),
+    capabilities: { reset: true, interactive: true },
   },
   {
     // HW-A1 (docs/enterprise-791283-course.md) — a computer PART as a 3D model (the platform's own Interactive3DSceneSpecV1 and SVG

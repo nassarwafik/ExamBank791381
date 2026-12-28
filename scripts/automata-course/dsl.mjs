@@ -116,8 +116,10 @@ export const DESIGN = ({ intro, machine, alphabet, maxStates, complete, accept =
  * machine; the SERVER runs it and `reference` (a pda()/tm() of this file, never served) on every word up to a length. `lang` (authoring
  * only) is the declared language — or, with mode "compute", `fn` the declared function (word → answer): the proof test checks the
  * reference against it, the example words / answers against it, and that the reference itself passes the real judge.
+ * `probes` (EDU-13, never served) — longer words the judge runs too, as it runs the example words: every arrow of the reference must be
+ * needed by a word up to the length tried, by an example or by a probe (scripts/automata-course/judge-words.edu13.test.ts).
  */
-export const DESIGN_MACHINE = ({ intro, reference, maxStates, mode, maxLength, accept = [], reject = [], compute = [], lang, fn, langMax = 7, explanation, hints, title }) => {
+export const DESIGN_MACHINE = ({ intro, reference, maxStates, mode, maxLength, accept = [], reject = [], compute = [], probes = [], lang, fn, langMax = 7, explanation, hints, title }) => {
   const { kind, alphabet, leftEnd } = reference;
   const ref = { states: reference.states, start: reference.start, accept: reference.accept, transitions: reference.transitions };
   return enr({
@@ -127,6 +129,7 @@ export const DESIGN_MACHINE = ({ intro, reference, maxStates, mode, maxLength, a
       task: { intro: plain(intro), machine: kind, alphabet, ...(maxStates ? { maxStates } : {}), ...(mode ? { mode } : {}), ...(kind === "TM" && leftEnd ? { leftEnd: true } : {}), ...(maxLength ? { maxLength } : {}),
         ...(accept.length || reject.length || compute.length ? { examples: { ...(accept.length ? { accept } : {}), ...(reject.length ? { reject } : {}), ...(compute.length ? { compute } : {}) } } : {}) },
       reference: ref,
+      ...(probes.length ? { probes } : {}),
       feedback: { ...(explanation ? { explanation: plain(explanation) } : {}), ...(hints?.length ? { hints: hints.map(plain) } : {}) },
     },
     fallback: { text: "تمرين تفاعلي: صمّم " + (kind === "PDA" ? "أوتومات مكدّس" : "آلة تورنغ") + ": " + plain(intro) },
@@ -157,6 +160,23 @@ export const SOLUTION = ({ title, steps, answer, note }) => {
     ...(answer ? { result: spans(answer) } : {}), ...(note ? { explanation: plain(note) } : {}),
     capabilities: { interactive: true }, config: {},
     fallback: { text: "حل السؤال: " + steps.map(plain).join(" ") },
+  });
+};
+
+/**
+ * EDU-10 (docs/enterprise-edu10-written-reasoning.md) — «اكتب تعليلك أولًا»: the learner writes the reasoning before the solution on the page.
+ * `kind` names the shape of the answer and its review list (src/learning/activities/reasoning.ts); `prompt` says what to write and never
+ * tells the answer.
+ */
+export const WRITE_KINDS = ["claim", "words", "regular", "nonregular", "closure", "trace", "cases", "example"];
+export const WRITE = (kind, prompt, title = "اكتب تعليلك أولًا") => {
+  if (!WRITE_KINDS.includes(kind)) throw new Error("WRITE: unknown kind " + kind);
+  if (typeof prompt !== "string" || !prompt.trim()) throw new Error("WRITE: says what to write");
+  return enr({
+    type: "guided", guidedType: "write-reasoning", version: 1, title, prompt: spans(prompt),
+    steps: [{ id: "s1", text: spans("اكتب أولًا، ثم انظر إلى الحل، ثم راجع إجابتك.") }],
+    capabilities: { reset: true, interactive: true }, config: { kind, terms: "course" },
+    fallback: { text: plain(prompt) + " اكتب إجابتك في دفترك أولًا، ثم انظر إلى الحل." },
   });
 };
 
@@ -318,6 +338,10 @@ export function subsets(m, { complete = true, trapName = "qT" } = {}) {
 
 /** Marks a block the author wrote (a table, a paragraph …) on an added page as enrichment, not slide content. */
 export const ADDED = b => ({ ...b, origin: "teacher-enrichment" });
+/** EDU-09 — where a Bagrut question of this book comes from: the course's slides, which name the exam (`exam`); the exam's own file was
+ *  not at hand to compare. Always the LAST block of its page, so no published block id moves. */
+export const FROM_SLIDES = (exam, slides, more = "") =>
+  enr({ type: "callout", kind: "important", title: "من أين هذا السؤال؟", spans: spans("السؤال مأخوذ من شرائح المقرّر (" + slides + ")، والشرائح تنسبه إلى " + exam + ". لم نقارنه بملف الامتحان الأصلي، والحل من الشرائح ومن إعداد الكتاب، وليس حلًّا رسميًّا." + (more ? " " + more : "")) });
 
 // ── the course's closure constructions (اللقاء 3 الشرائح 84–90، اللقاء 4 الشرائح 4–17), as the slides do them ──────────────
 const tri = m => m.transitions.map(t => (Array.isArray(t) ? t : [t.from, t.symbol, t.to]));

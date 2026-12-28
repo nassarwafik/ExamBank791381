@@ -232,6 +232,187 @@
         }
       }
     },
+    "899271-m03-l02-p03": {
+      "moduleId": "899271-m03",
+      "activities": {
+        "m03-l02-p03-b03": {
+          "kind": "classify",
+          "assign": {
+            "c1": "g2",
+            "c2": "g2",
+            "c3": "g1",
+            "c4": "g2",
+            "c5": "g1",
+            "c6": "g2",
+            "c7": "g1"
+          }
+        },
+        "m03-l02-p03-b04": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        }
+      }
+    },
+    "899271-m03-l02-p04": {
+      "moduleId": "899271-m03",
+      "activities": {
+        "m03-l02-p04-b01": {
+          "kind": "automaton-design",
+          "rules": {
+            "machine": "DFA",
+            "alphabet": [
+              "a",
+              "b"
+            ],
+            "maxStates": 5,
+            "complete": true
+          },
+          "reference": {
+            "states": [
+              "q0",
+              "q1",
+              "q2"
+            ],
+            "start": "q0",
+            "accept": [
+              "q2"
+            ],
+            "transitions": [
+              [
+                "q0",
+                "a",
+                "q1"
+              ],
+              [
+                "q0",
+                "b",
+                "q0"
+              ],
+              [
+                "q1",
+                "a",
+                "q2"
+              ],
+              [
+                "q1",
+                "b",
+                "q0"
+              ],
+              [
+                "q2",
+                "a",
+                "q2"
+              ],
+              [
+                "q2",
+                "b",
+                "q2"
+              ]
+            ]
+          }
+        },
+        "m03-l02-p04-b02": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m03-l02-p04-b03": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m03-l02-p04-b05": {
+          "kind": "automaton-design",
+          "rules": {
+            "machine": "DFA",
+            "alphabet": [
+              "a",
+              "b"
+            ],
+            "maxStates": 8,
+            "complete": true
+          },
+          "reference": {
+            "states": [
+              "z0",
+              "z1",
+              "z2",
+              "f0",
+              "f1",
+              "f2"
+            ],
+            "start": "z0",
+            "accept": [
+              "z2"
+            ],
+            "transitions": [
+              [
+                "z0",
+                "a",
+                "z1"
+              ],
+              [
+                "z0",
+                "b",
+                "f0"
+              ],
+              [
+                "z1",
+                "a",
+                "z2"
+              ],
+              [
+                "z1",
+                "b",
+                "f0"
+              ],
+              [
+                "z2",
+                "a",
+                "z2"
+              ],
+              [
+                "z2",
+                "b",
+                "f2"
+              ],
+              [
+                "f0",
+                "a",
+                "f1"
+              ],
+              [
+                "f0",
+                "b",
+                "z0"
+              ],
+              [
+                "f1",
+                "a",
+                "f2"
+              ],
+              [
+                "f1",
+                "b",
+                "z0"
+              ],
+              [
+                "f2",
+                "a",
+                "f2"
+              ],
+              [
+                "f2",
+                "b",
+                "z2"
+              ]
+            ]
+          }
+        }
+      }
+    },
     "899271-m03-l05-p01": {
       "moduleId": "899271-m03",
       "activities": {
@@ -829,6 +1010,39 @@
         }
       }
     },
+    "899271-m06-l02-p04": {
+      "moduleId": "899271-m06",
+      "activities": {
+        "m06-l02-p04-b09": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        }
+      }
+    },
+    "899271-m06-l02-p05": {
+      "moduleId": "899271-m06",
+      "activities": {
+        "m06-l02-p05-b02": {
+          "kind": "wordBank",
+          "answers": {
+            "w1": "{aⁿ | n ≥ 1}",
+            "w2": "الحالة نفسها",
+            "w3": "b²ⁱ",
+            "w4": "في اللغة",
+            "w5": "ليست في اللغة",
+            "w6": "تناقض"
+          }
+        },
+        "m06-l02-p05-b03": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        }
+      }
+    },
     "899271-m06-l03-p01": {
       "moduleId": "899271-m06",
       "activities": {
@@ -1074,6 +1288,52 @@
               ]
             ]
           }
+        }
+      }
+    },
+    "899271-m07-l02-p07": {
+      "moduleId": "899271-m07",
+      "activities": {
+        "m07-l02-p07-b09": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r1",
+            "l2": "r2",
+            "l3": "r3",
+            "l4": "r4"
+          }
+        }
+      }
+    },
+    "899271-m07-l02-p08": {
+      "moduleId": "899271-m07",
+      "activities": {
+        "m07-l02-p08-b03": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        }
+      }
+    },
+    "899271-m07-l02-p09": {
+      "moduleId": "899271-m07",
+      "activities": {
+        "m07-l02-p09-b08": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m07-l02-p09-b09": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m07-l02-p09-b10": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m07-l02-p09-b11": {
+          "kind": "trueFalse",
+          "answer": false
         }
       }
     },
@@ -1385,7 +1645,17 @@
                 "to": "q3"
               }
             ]
-          }
+          },
+          "words": [
+            "",
+            "abb",
+            "aabbbb",
+            "ab",
+            "abbb",
+            "ba",
+            "aaabbbbbb",
+            "aabbabbbb"
+          ]
         },
         "m08-l04-p02-b07": {
           "kind": "machine-design",
@@ -1484,7 +1754,18 @@
                 "to": "q4"
               }
             ]
-          }
+          },
+          "words": [
+            "",
+            "abb",
+            "ababbb",
+            "ab",
+            "abbb",
+            "aabb",
+            "abababbbb",
+            "ababbbabb",
+            "abababbbabbb"
+          ]
         }
       }
     },
@@ -1721,7 +2002,17 @@
                 "to": "q2"
               }
             ]
-          }
+          },
+          "words": [
+            "c",
+            "aca",
+            "abcba",
+            "",
+            "abcab",
+            "cc",
+            "bbaabbcbbaabb",
+            "abbcabb"
+          ]
         },
         "m09-l03-p02-b06": {
           "kind": "machine-design",
@@ -1863,7 +2154,20 @@
                 "to": "q5"
               }
             ]
-          }
+          },
+          "words": [
+            "aa",
+            "b",
+            "aabc",
+            "bbc",
+            "a",
+            "c",
+            "aabcc",
+            "bcc",
+            "aaaaaaaacc",
+            "aaaabaab",
+            "aaaabbccc"
+          ]
         },
         "m09-l03-p02-b07": {
           "kind": "trueFalse",
@@ -1998,7 +2302,16 @@
                 "to": "q3"
               }
             ]
-          }
+          },
+          "words": [
+            "ab",
+            "abb",
+            "aab",
+            "",
+            "a",
+            "ba",
+            "aba"
+          ]
         },
         "m10-l06-p03-b02": {
           "kind": "machine-design",
@@ -2052,7 +2365,15 @@
                 "to": "q3"
               }
             ]
-          }
+          },
+          "words": [
+            "ab",
+            "abab",
+            "",
+            "a",
+            "aba",
+            "ba"
+          ]
         },
         "m10-l06-p03-b03": {
           "kind": "machine-design",
@@ -2156,7 +2477,16 @@
                 "to": "q3"
               }
             ]
-          }
+          },
+          "words": [
+            "",
+            "ab",
+            "aabb",
+            "a",
+            "ba",
+            "aab",
+            "abb"
+          ]
         },
         "m10-l06-p03-b04": {
           "kind": "machine-design",
@@ -2318,7 +2648,16 @@
                 "to": "q0"
               }
             ]
-          }
+          },
+          "words": [
+            "",
+            "a",
+            "aba",
+            "abba",
+            "ab",
+            "abb",
+            "aab"
+          ]
         },
         "m10-l06-p03-b05": {
           "kind": "trueFalse",
@@ -2405,7 +2744,11 @@
                 "to": "q2"
               }
             ]
-          }
+          },
+          "words": [
+            "111",
+            ""
+          ]
         },
         "m10-l06-p04-b02": {
           "kind": "machine-design",
@@ -2474,7 +2817,12 @@
                 "to": "q3"
               }
             ]
-          }
+          },
+          "words": [
+            "11#1",
+            "#11",
+            "#"
+          ]
         },
         "m10-l06-p04-b03": {
           "kind": "machine-design",
@@ -2566,7 +2914,12 @@
                 "to": "q5"
               }
             ]
-          }
+          },
+          "words": [
+            "ab",
+            "aba",
+            ""
+          ]
         },
         "m10-l06-p04-b04": {
           "kind": "shortInput",

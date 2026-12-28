@@ -18,7 +18,7 @@ export const COURSE = {
   title: "899271 حلول امتحانات بجروت الموديلات الحسابية",
   subject: "علم الحاسوب",
   isolateNotation: true,   // EDU-01 — `1#111` in a title or an explanation is shown in its own order (scripts/automata-course/rtl.mjs)
-  sourceNote: "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية»",
+  examSources: true,       // EDU-09 — every exam names its kind and its source, and its first page says what is the exam's and what is the book's
   batches: [
     { id: "b1", label: "امتحانات بجروت رسميّة (2024–2026)", units: [3, 2, 1] },
     { id: "b2", label: "امتحانات تجريبية (ليست بجروت رسميّة، مترجمة من العبريّة)", units: [4, 5, 6, 7, 8, 9, 10] },

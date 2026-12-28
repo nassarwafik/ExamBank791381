@@ -28,9 +28,9 @@ describe("P2-A2b server sign-out", () => {
   it("App: only the teacher's own sign-out button calls it — never the 401 / expiry paths (handleLogout itself does not)", () => {
     const app = readFileSync(path.join(import.meta.dirname, "..", "App.tsx"), "utf8");
     expect(app).toContain("onLogout={() => leavePlatformThen(() => { endTeacherServerSession(token); handleLogout(); })}");
-    const start = app.indexOf("function handleLogout() {");
-    const body = app.slice(start, app.indexOf("\n  }\n", start));
-    expect(body).not.toContain("endTeacherServerSession");
+    const session = readFileSync(path.join(import.meta.dirname, "..", "session", "useTeacherSession.ts"), "utf8");   // H2-2: handleLogout lives there
+    expect(session).toContain("function handleLogout() {");
+    expect(session).not.toContain("endTeacherServerSession");
     expect(app.match(/endTeacherServerSession\(/g)?.length).toBe(1);
   });
 });

@@ -41,7 +41,7 @@ function clean(v) {
 
 /** The whole course: modules with numbered ids, plus the raw blocks (authoring fields kept) for the proof test. */
 export function buildCourse() {
-  const modules = [], raw = [];
+  const modules = [], raw = [], used = new Set();
   UNITS.forEach((u, ui) => {
     const mid = "m" + pad(u.n);
     const lessons = u.lessons.map((l, li) => {
@@ -49,7 +49,11 @@ export function buildCourse() {
       return {
         id: COURSE.id + "-" + lid, title: isolate(l.title), order: li + 1,
         pages: l.pages.map((p, pi) => {
-          const pid = lid + "-p" + pad(pi + 1);
+          // EDU-05 — a page added BEFORE published ones names its own number (`no`), so no published id moves; its place is its `order`
+          const no = p.no ?? pi + 1 - l.pages.slice(0, pi).filter(x => x.no).length;
+          const pid = lid + "-p" + pad(no);
+          if (used.has(pid)) throw new Error("page id used twice: " + pid);
+          used.add(pid);
           const blocks = p.blocks.map((b, bi) => {
             const id = pid + "-b" + pad(bi + 1);
             raw.push({ unit: u.n, pageId: COURSE.id + "-" + pid, block: { ...b, id } });

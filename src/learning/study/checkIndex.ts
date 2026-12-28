@@ -17,7 +17,8 @@
 // itself (studyActivityOf), so the check index's study activities are exactly the study index's.
 import { hintLadder, isNetworkLabBlock, isAutomatonDesignBlock, isMachineDesignBlock, isNetworkBuildBlock, type NetworkBuildConfig, type MachineDesignConfig, type AutomatonDesignConfig, type SimulationBlock, type ContentBlock, type ContentModule, type LearningCourseManifest, type NetworkLabConfig, type PracticeQuestion } from "../content/types";
 import { orderedModules } from "../content/navigation";
-import { automatonDesignKey, machineDesignKey, networkBuildKey, networkLabKey, practiceQuestionKey, practiceTableKey, studyActivityOf, type StudyActivityKey } from "./eligibility";
+import { automatonDesignKey, networkBuildKey, networkLabKey, practiceQuestionKey, practiceTableKey, studyActivityOf, type StudyActivityKey } from "./eligibility";
+import { machineDesignJudgeKey } from "./judgeWords";
 
 /** What the server says after an answer: the right / wrong message, the hint ladder (after a wrong answer), the explanation (after a right one). */
 export interface CheckFeedback { correct?: string; incorrect?: string; hints?: string[]; explanation?: string }
@@ -70,7 +71,7 @@ export function checkActivityOf(block: ContentBlock): CheckActivity | null {
   }
   if (isMachineDesignBlock(block)) {
     const sim = block as SimulationBlock;
-    const key = machineDesignKey(sim);
+    const key = machineDesignJudgeKey(sim);
     return key ? { key, study: studyActivityOf(sim) !== null, feedback: labFeedbackOf((sim.config as Partial<MachineDesignConfig> | undefined)?.feedback), ...(sim.reveal === true ? { reveal: true as const } : {}) } : null;
   }
   if (isAutomatonDesignBlock(block)) {
