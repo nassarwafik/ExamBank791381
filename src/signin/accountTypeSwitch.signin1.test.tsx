@@ -30,9 +30,9 @@ describe("SIGN-IN-1 «نوع الحساب»", () => {
   });
 
   it("both sign-in cards start with it, and the main bundle never imports the owner's screens to show it", () => {
-    const app = read("App.tsx"), owner = read("owner/OwnerApp.tsx"), sw = read("signin/AccountTypeSwitch.tsx");
+    const app = read("signin/LoginPage.tsx"), owner = read("owner/OwnerApp.tsx"), sw = read("signin/AccountTypeSwitch.tsx");
     expect(app).toMatch(/<section className="auth-card login-card">\s*<AccountTypeSwitch current="platform" \/>/);
     expect(owner).toMatch(/<section className="auth-card eb-owner-card"[^>]*>\s*<AccountTypeSwitch current="owner" \/>/);
-    expect(sw).not.toMatch(/from "\.\.\/owner\//);
+    for (const f of [read("App.tsx"), app, sw]) expect(f).not.toMatch(/from "\.{1,2}\/owner\/(?!OwnerEntry)/);
   });
 });
