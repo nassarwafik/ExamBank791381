@@ -18,6 +18,9 @@
 // Review Fix 1b of G2: committed evidence never points to a temporary session file (a path under /tmp/, a session scratch folder);
 // a reviewer or the owner cannot open one. Measurements made outside the repository's tests are kept, with their method, head and
 // date, in docs/development/quality-scorecard-g2-evidence.md, and every evidence string citing that file names a section it has.
+// Review Fix 2 of G2: every file a scorecard, plan or evidence text cites in code marks exists in the repository at the head (a path
+// with a folder must exist there; a bare file name must name a file somewhere in the tree). A review verdict is cited by the merged
+// pull request on GitHub that records it («الطلب N»), never by a session review file.
 import { describe, it, expect } from "vitest";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -344,5 +347,41 @@ describe("Phase G2 re-score — evidence lives in committed files", () => {
       expect(cited.length, id + " names a section of " + EVIDENCE_FILE).toBeGreaterThan(0);
       for (const sec of cited) expect(sections.has(sec), id + " cites §" + sec + " which " + EVIDENCE_FILE + " has").toBe(true);
     }
+  });
+});
+
+const CITED_FILE = /`([^`\s]+?\.(?:md|json|js|mjs|cjs|ts|tsx|jsx|yml|yaml|css|html|sh|txt|log|tsv|py|cs|csv))(?::[\d,-]+)?`/g;
+const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "coverage"]);
+const repoFileNames = () => {
+  const names = new Set();
+  const walk = dir => {
+    for (const name of fs.readdirSync(dir)) {
+      if (SKIP_DIRS.has(name)) continue;
+      const full = path.join(dir, name);
+      let st; try { st = fs.statSync(full); } catch { continue; }
+      if (st.isDirectory()) walk(full); else names.add(name);
+    }
+  };
+  walk(ROOT);
+  return names;
+};
+
+describe("Phase G2 re-score — every cited file exists in the repository", () => {
+  it("each file cited in code marks in the scorecard, its markdown, the plan and the evidence file exists at the head", () => {
+    const names = repoFileNames();
+    const texts = [
+      ...raw.flatMap(r => ["evidence", "improvement_needed", "fix_reference"].map(k => [r?.id + " " + k, r?.[k]])),
+      ...g2Changes.map(c => ["change " + c?.id, c?.evidence]),
+      [MD_FILE, md], [PLAN_FILE, read(PLAN_FILE)], [EVIDENCE_FILE, read(EVIDENCE_FILE)]
+    ].filter(([, t]) => typeof t === "string");
+    const missing = [];
+    for (const [where, text] of texts) {
+      for (const m of text.matchAll(CITED_FILE)) {
+        const cited = m[1];
+        const ok = cited.includes("/") ? !path.isAbsolute(cited) && fs.existsSync(path.join(ROOT, cited)) : names.has(cited);
+        if (!ok) missing.push(where + ": " + cited);
+      }
+    }
+    expect(missing, "files cited but absent from the repository (cite a merged pull request or a committed file instead)").toEqual([]);
   });
 });

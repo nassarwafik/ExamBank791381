@@ -543,7 +543,7 @@
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ المراجعة `review-B-rr2.md`: نظيف على `cb3d3964`، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
+      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ حكم المراجعة المستقلة «CLEAN — approved for owner merge» على `cb3d3964` مسجل في نص الطلب 973 على GitHub، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
     },
     {
       "id": "EX-10",
@@ -557,7 +557,7 @@
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ المراجعة `review-B-rr2.md`: نظيف على `cb3d3964`، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
+      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ حكم المراجعة المستقلة «CLEAN — approved for owner merge» على `cb3d3964` مسجل في نص الطلب 973 على GitHub، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
     },
     {
       "id": "EX-11",
@@ -571,7 +571,7 @@
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ المراجعة `review-B-rr2.md`: نظيف على `cb3d3964`، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
+      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ حكم المراجعة المستقلة «CLEAN — approved for owner merge» على `cb3d3964` مسجل في نص الطلب 973 على GitHub، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
     },
     {
       "id": "EX-12",
@@ -585,7 +585,7 @@
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ المراجعة `review-B-rr2.md`: نظيف على `cb3d3964`، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
+      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ حكم المراجعة المستقلة «CLEAN — approved for owner merge» على `cb3d3964` مسجل في نص الطلب 973 على GitHub، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
     },
     {
       "id": "EX-13",
@@ -599,7 +599,7 @@
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ المراجعة `review-B-rr2.md`: نظيف على `cb3d3964`، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
+      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ حكم المراجعة المستقلة «CLEAN — approved for owner merge» على `cb3d3964` مسجل في نص الطلب 973 على GitHub، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
     },
     {
       "id": "EX-14",
@@ -1044,7 +1044,7 @@
       "pass_condition": "الوضع «فرض» مسجل بقرار المالك.",
       "status_main": "NOT TESTED",
       "evidence": "الوضع الفعلي في الإنتاج غير معروف من المستودع؛ التحويل فعل المالك من وحدته (`docs/operations-access-enforcement.md`). القدرات المدفوعة مثل `reports.ai.use` لا تُفرض إلا في وضع الفرض.",
-      "improvement_needed": "المالك يقرأ الوضع من وحدته ويسجله، ويقرر التحويل.",
+      "improvement_needed": "ACC1 في الخطة الرئيسية: المالك يقرأ وضع الوصول من وحدته ويراجع سجل «سيُرفض»، ويحوّله إلى الفرض من لوحته إن كان السجل نظيفًا (قرار المالك ق7، 2026-12-27).",
       "priority": "P1",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -1169,7 +1169,7 @@
       "measurement_method": "قراءة الشيفرة وقياس زمن تجربة كل الاحتمالات.",
       "pass_condition": "اسم مشتق بمفتاح سري، وأقفال بلا أثر دائم.",
       "status_main": "FAIL",
-      "evidence": "`api/src/lib/student-auth.js:41-43` بصمة بلا ملح لرمز يساوي رقم الهوية؛ `api/src/lib/login-throttle.js:92-94` قفل باسم البصمة نفسها لا يُحذف؛ تقرير `G-login-hash-design.md` (الخطورة منخفضة إلى متوسطة، تصميم فقط).",
+      "evidence": "`api/src/lib/student-auth.js:41-43` بصمة بلا ملح لرمز يساوي رقم الهوية؛ `api/src/lib/login-throttle.js:92-94` قفل باسم البصمة نفسها لا يُحذف؛ تصميم G-login (اسم بمفتاح سري) مذكور غير منفّذ في `docs/enterprise-h1-database-architecture.md:82` و`docs/enterprise-h-architecture-plan.md:54`؛ تقرير التصميم نفسه خارج المستودع (الخطورة منخفضة إلى متوسطة، تصميم فقط).",
       "improvement_needed": "PRV1 في الخطة الرئيسية: تصميم G-login (اسم بمفتاح سري وهجرة بدفتر) بتشغيل تجريبي (قرار المالك ق9، 2026-12-27). الهجرة على الإنتاج قرار منفصل من المالك.",
       "priority": "P2",
       "status_after_fix": "FAIL",
@@ -1506,7 +1506,7 @@
       "pass_condition": "الحالة «معتمد» في مستند التحكم.",
       "status_main": "NOT TESTED",
       "evidence": "`docs/data-storage-inventory.md:140`: الفهرس موثوق فقط عندما يكون مستند التحكم معتمدًا؛ حالته في الإنتاج غير معروفة من المستودع (تقرير C).",
-      "improvement_needed": "المالك يقرأ الحالة ويقرر التفعيل.",
+      "improvement_needed": "IDX1 في الخطة الرئيسية: خطوات قراءة فقط وفحص تطابق لفهرس الواجبات المنشورة وفهرس واجبات الصفوف، ثم يفعّلهما المالك قبل تجربة المساعد (قرار المالك ق6، 2026-12-27).",
       "priority": "P2",
       "status_after_fix": "NOT TESTED",
       "fix_reference": "—"
@@ -1771,7 +1771,7 @@
       "measurement_method": "جولة لوحة مفاتيح في كروميوم.",
       "pass_condition": "صفر محطة بلا مؤشر.",
       "status_main": "PASS",
-      "evidence": "تقرير المرحلة E §3: صفر محطات بلا مؤشر، ورابط التجاوز أولًا، والدرج يحصر التركيز 40 ضغطة ويغلق بالهروب. الدليل خارج المستودع ولا يُعاد إنتاجه منه؛ مراجعته `review-E-rr1.md` نظيفة؛ وأُعيد القياس في G2 على بناء `f4fcd38a` (محليًا، والأرقام في `docs/development/quality-scorecard-g2-evidence.md` §1.4): 83 و68 و72 محطة على المقاسات الثلاثة كلها بمؤشر تركيز (والمحطة الأخيرة التي تعيد التركيز إلى الصفحة نفسها لا تُعد)، ورابط «تجاوز إلى المحتوى» أول محطة وينقل التركيز إلى `#eb-main`، والدرج على 360 و768 بكسل نافذة حوار تحصر التركيز (صفر محطة خارجها) وتعيده إلى زر القائمة عند الإغلاق",
+      "evidence": "تقرير المرحلة E §3: صفر محطات بلا مؤشر، ورابط التجاوز أولًا، والدرج يحصر التركيز 40 ضغطة ويغلق بالهروب. الدليل خارج المستودع ولا يُعاد إنتاجه منه؛ حكم مراجعته المستقلة «CLEAN — approved for owner merge» على `681ed97a` مسجل في نص الطلب 972 على GitHub؛ وأُعيد القياس في G2 على بناء `f4fcd38a` (محليًا، والأرقام في `docs/development/quality-scorecard-g2-evidence.md` §1.4): 83 و68 و72 محطة على المقاسات الثلاثة كلها بمؤشر تركيز (والمحطة الأخيرة التي تعيد التركيز إلى الصفحة نفسها لا تُعد)، ورابط «تجاوز إلى المحتوى» أول محطة وينقل التركيز إلى `#eb-main`، والدرج على 360 و768 بكسل نافذة حوار تحصر التركيز (صفر محطة خارجها) وتعيده إلى زر القائمة عند الإغلاق",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1911,7 +1911,7 @@
       "measurement_method": "عُدة الالتقاط البصري تسجل الفيض لكل صفحة ومقاس، وتفشل الفحص عنده.",
       "pass_condition": "صفر فيض.",
       "status_main": "PASS",
-      "evidence": "`scripts/capture-visual-baseline-ux-r.mjs:5` و`:819-820` و`:865` (الفيض يفشل الفحص) في سير العمل `ux-visual-regression-r19b.yml`؛ آخر تشغيل لسير العمل `ux-visual-regression-r19b.yml` نجح على `c1a9c97e` (التشغيل 51941832530، المحاولة 1)، وهو سلف لـ`f4fcd38a` وملفات `src` و`public` و`index.html` فيه مطابقة له، وهذه البوابة تقيس على 390 و1024 و1440 بكسل (`scripts/capture-visual-baseline-ux-r.mjs:732`)؛ المقاسات المطلوبة 360 و768 و1366 قيست في تقرير المرحلة E §3 وحده (محليًا، خارج المستودع، ومراجعته `review-E-rr1.md` نظيفة)؛ وأُعيد القياس في G2 على بناء `f4fcd38a` بالمقاسات المطلوبة 360 و768 و1366 (محليًا، والأرقام في `docs/development/quality-scorecard-g2-evidence.md` §1.2): 21 لقطة لسبع صفحات منها الامتحان المحفوظ وغير المتصل والخطأ وبوابة الطالب، صفر فيض وصفر خطأ صفحة",
+      "evidence": "`scripts/capture-visual-baseline-ux-r.mjs:5` و`:819-820` و`:865` (الفيض يفشل الفحص) في سير العمل `ux-visual-regression-r19b.yml`؛ آخر تشغيل لسير العمل `ux-visual-regression-r19b.yml` نجح على `c1a9c97e` (التشغيل 51941832530، المحاولة 1)، وهو سلف لـ`f4fcd38a` وملفات `src` و`public` و`index.html` فيه مطابقة له، وهذه البوابة تقيس على 390 و1024 و1440 بكسل (`scripts/capture-visual-baseline-ux-r.mjs:732`)؛ المقاسات المطلوبة 360 و768 و1366 قيست في تقرير المرحلة E §3 وحده (محليًا، خارج المستودع، وحكم مراجعته المستقلة «CLEAN — approved for owner merge» على `681ed97a` مسجل في نص الطلب 972 على GitHub)؛ وأُعيد القياس في G2 على بناء `f4fcd38a` بالمقاسات المطلوبة 360 و768 و1366 (محليًا، والأرقام في `docs/development/quality-scorecard-g2-evidence.md` §1.2): 21 لقطة لسبع صفحات منها الامتحان المحفوظ وغير المتصل والخطأ وبوابة الطالب، صفر فيض وصفر خطأ صفحة",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1939,7 +1939,7 @@
       "measurement_method": "قياس الأبعاد في كروميوم.",
       "pass_condition": "صفر هدف أصغر من 24 بكسل.",
       "status_main": "PASS",
-      "evidence": "تقرير المرحلة E §3: عُدّته قاست أهداف اللمس في كل صفحة وصلتها، ومنها صفحات الطالب والامتحان. الدليل خارج المستودع ولا يُعاد إنتاجه منه؛ مراجعته `review-E-rr1.md` نظيفة؛ وأُعيد القياس في G2 على بناء `f4fcd38a` (محليًا، والأرقام في `docs/development/quality-scorecard-g2-evidence.md` §1.2 و§1.5): صفر هدف أصغر من 24 بكسل على الهاتف واللوحي في الصفحات السبع. على الحاسوب وحده خمسة روابط نصية في جدول لوحة المتابعة بارتفاع 19 بكسل، والمعيار لا يشمل الحاسوب",
+      "evidence": "تقرير المرحلة E §3: عُدّته قاست أهداف اللمس في كل صفحة وصلتها، ومنها صفحات الطالب والامتحان. الدليل خارج المستودع ولا يُعاد إنتاجه منه؛ حكم مراجعته المستقلة «CLEAN — approved for owner merge» على `681ed97a` مسجل في نص الطلب 972 على GitHub؛ وأُعيد القياس في G2 على بناء `f4fcd38a` (محليًا، والأرقام في `docs/development/quality-scorecard-g2-evidence.md` §1.2 و§1.5): صفر هدف أصغر من 24 بكسل على الهاتف واللوحي في الصفحات السبع. على الحاسوب وحده خمسة روابط نصية في جدول لوحة المتابعة بارتفاع 19 بكسل، والمعيار لا يشمل الحاسوب",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -2097,7 +2097,7 @@
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ المراجعة `review-B-rr2.md`: نظيف على `cb3d3964`، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
+      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ حكم المراجعة المستقلة «CLEAN — approved for owner merge» على `cb3d3964` مسجل في نص الطلب 973 على GitHub، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
     },
     {
       "id": "LB-01",
@@ -2611,7 +2611,7 @@
       "measurement_method": "قراءة الوثائق.",
       "pass_condition": "خطة مراجعة مستقلة في المستودع.",
       "status_main": "PASS",
-      "evidence": "`docs/enterprise-h-architecture-plan.md` وثماني وثائق من `docs/enterprise-h1-database-architecture.md` إلى `docs/enterprise-h8-multi-school-architecture.md` على الفرع الرئيسي؛ المراجعة المستقلة `review-H-rr2.md`: نظيف. المرحلة H مدموجة في `d394eae0` (الطلب 977).",
+      "evidence": "`docs/enterprise-h-architecture-plan.md` وثماني وثائق من `docs/enterprise-h1-database-architecture.md` إلى `docs/enterprise-h8-multi-school-architecture.md` على الفرع الرئيسي؛ حكم المراجعة المستقلة «CLEAN — approved for owner merge» على `ba6c37c6` مسجل في نص الطلب 977 على GitHub. المرحلة H مدموجة في `d394eae0` (الطلب 977).",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
