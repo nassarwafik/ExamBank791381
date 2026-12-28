@@ -347,6 +347,37 @@ const m02: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "البوابة مغلقة، وضغطنا الزر 5 مرات. كيف تكون الآن؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "مفتوحة",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "مغلقة"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا يمكن أن نعرف"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل ضغطة تبدّل الحالة. بعد عدد فردي من الضغطات تكون البوابة مفتوحة.",
+                  "hints": [
+                    "هل عدد الضغطات زوجي أم فردي؟ تتبّع الحالة بعد كل ضغطة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -607,6 +638,37 @@ const m02: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l01-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "البوابة مقفلة. حدث بالترتيب: دفع، بطاقة، بطاقة، دفع. كيف تكون الآن؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "غير مقفلة، لأننا مرّرنا بطاقتين"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "مقفلة",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "غير مقفلة، لأن أول دفع لم ينجح"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الدفع الأول لا يغيّر شيئًا. البطاقة الأولى تفتح، والثانية لا تضيف شيئًا. الدفع الأخير يمرّر شخصًا ويقفل البوابة.",
+                  "hints": [
+                    "البوابة لا تعدّ البطاقات. اكتب حالتها بعد كل حدث من الأربعة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -668,6 +730,64 @@ const m02: ContentModule = {
                 ]
               ],
               "origin": "book"
+            },
+            {
+              "id": "m02-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "matching",
+                "prompt": "صِل كل مفهوم بشرحه.",
+                "left": [
+                  {
+                    "id": "l1",
+                    "text": "حالة"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "انتقال"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "حلقة ذاتية"
+                  },
+                  {
+                    "id": "l4",
+                    "text": "حالة البداية"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r4",
+                    "text": "أين يكون الأوتومات قبل قراءة أي رمز"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "سهم يخرج من الحالة ويعود إليها"
+                  },
+                  {
+                    "id": "r2",
+                    "text": "ما يحدث عند قراءة رمز واحد"
+                  },
+                  {
+                    "id": "r1",
+                    "text": "أين يكون الأوتومات في لحظة معيّنة"
+                  }
+                ],
+                "pairs": {
+                  "l1": "r1",
+                  "l2": "r2",
+                  "l3": "r3",
+                  "l4": "r4"
+                },
+                "feedback": {
+                  "explanation": "الحالة مكان، والانتقال حركة بين مكانين. الحلقة الذاتية انتقال أيضًا، لكنه يعود إلى الحالة نفسها.",
+                  "hints": [
+                    "اثنان من المفاهيم «مكان»، واثنان «حركة»."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -839,6 +959,37 @@ const m02: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في أي حالة ينتهي المسار على الكلمة bab؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "q0"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "q1"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "q2",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الرمز الأول b ينقل إلى المصيدة q2، ومنها لا خروج. لذلك لا تنفع a التي تأتي بعده.",
+                  "hints": [
+                    "انظر إلى الرمز الأول فقط. إلى أين يذهب السهم؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -981,6 +1132,23 @@ const m02: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m02-l03-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "أوتومات حتمي كامل فوق \u2066{a, b}\u2069 له 3 حالات. كم انتقالًا فيه؟",
+                "answer": "6",
+                "feedback": {
+                  "explanation": "من كل حالة يخرج انتقال واحد لكل رمز: \u20663 × 2 = 6\u2069. إذا كان العدد أقل فالأوتومات غير كامل.",
+                  "hints": [
+                    "كم سهمًا يخرج من حالة واحدة؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1185,6 +1353,61 @@ const m02: ContentModule = {
               ],
               "result": "قراءة الكلمة تنتهي في حالة ليست حالة قبول، لذلك الكلمة ليست في اللغة.",
               "origin": "book"
+            },
+            {
+              "id": "m02-l03-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "هل يقبل أوتومات الطول الزوجي كل كلمة؟",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "\u2066ε\u2069"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "01"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "011"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "1010"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "0"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g1",
+                  "c3": "g2",
+                  "c4": "g1",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "نعدّ الرموز فقط ولا يهم أي رموز هي. طول \u2066ε\u2069 هو 0، والصفر عدد زوجي.",
+                  "hints": [
+                    "اكتب طول كل كلمة. لا تنسَ الكلمة الفارغة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1496,6 +1719,37 @@ const m02: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l03-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا تتذكّر الحالة q1 في هذا الأوتومات؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "قرأنا b مرة واحدة على الأقل"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "عدد رموز b زوجي"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "آخر رمز قرأناه هو b",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل b ينقل إلى q1، وكل a ينقل إلى q0. جرّب ba: قرأنا b، لكن المسار ينتهي في q0.",
+                  "hints": [
+                    "تتبّع الكلمة ba. أي الأوصاف يبقى صحيحًا؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }

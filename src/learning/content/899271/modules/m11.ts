@@ -481,6 +481,23 @@ const m11: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
+              "id": "m11-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "\u2066x = 7\u2069 و \u2066y = 4\u2069 و \u2066z = 2\u2069. ما قيمة الناتج؟",
+                "answer": "4",
+                "feedback": {
+                  "explanation": "\u20667 % 3 = 1\u2069، لذلك الناتج هو y، أي 4.",
+                  "hints": [
+                    "احسب باقي قسمة x على 3، ثم اختر الفرع."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
               "id": "m11-l01-p01-b05",
               "type": "callout",
               "kind": "important",
@@ -700,6 +717,71 @@ const m11: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m11-l01-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "ماذا يحدث على كل كلمة؟",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "تتوقف وتقبل"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "تتوقف ولا تقبل"
+                  },
+                  {
+                    "id": "g3",
+                    "text": "لا تتوقف"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "ba"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "b"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "baa"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "\u2066ε\u2069"
+                  },
+                  {
+                    "id": "c6",
+                    "text": "bb"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g3",
+                  "c3": "g2",
+                  "c4": "g1",
+                  "c5": "g2",
+                  "c6": "g3"
+                },
+                "feedback": {
+                  "explanation": "كل كلمة تصل إلى q3 تدور بلا توقف: الكلمات التي تبدأ بـ a أو فيها bb في الطريق. على b وعلى \u2066ε\u2069 لا يوجد انتقال لـ ∆، فتتوقف الآلة بلا قبول.",
+                  "hints": [
+                    "أي حالة فيها انتقال على ∆؟ من هذه الحالات فقط تكمل الآلة بعد نهاية الكلمة.",
+                    "عند نهاية الكلمة: q2 تنتقل إلى القبول، و q3 تكمل بلا نهاية."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -777,6 +859,23 @@ const m11: ContentModule = {
                 "text": "رابط تفاعلي: يفتح «مختبر الآلات» بآلة فارغة (آلة تورنغ، Σ = {1, #}) لتبنيها بنفسك."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m11-l01-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "في سؤال \u20662020\u2069: \u2066‏x = 4\u2069 و \u2066y = 3\u2069 و \u2066z = 2\u2069. ما قيمة الناتج؟",
+                "answer": "7",
+                "feedback": {
+                  "explanation": "x زوجي وأكبر من 0، لذلك الناتج هو \u2066x + y = 4 + 3 = 7\u2069.",
+                  "hints": [
+                    "ابدأ من x: هل هو 0؟ هل هو زوجي؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m11-l01-p03-b04",
@@ -1854,6 +1953,61 @@ const m11: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2، q3، q4، q5، q6، q7، q8."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m11-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "اللغة: تبدأ بـ ab، وتحوي abb، وتنتهي بـ ab أو bb. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "abb"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "abab"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "abbab"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "abba"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "cabb"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "abb تحقّق الشروط الثلاثة وحدها، لأن الأجزاء يمكن أن تتداخل. في abab لا يوجد abb، و abba تنتهي بـ ba، و cabb لا تبدأ بـ ab.",
+                  "hints": [
+                    "ثلاثة شروط: البداية، التسلسل abb، والنهاية. يمكن أن يخدم الرمز نفسه أكثر من شرط."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2134,6 +2288,23 @@ const m11: ContentModule = {
                 "text": "رسم الآلة التفاعلي: PDA بحالات q0، q1، q2، q3، q4."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m11-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "قرأ الأوتومات a سبع مرات. كم b يجب أن تأتي بعدها؟",
+                "answer": "4",
+                "feedback": {
+                  "explanation": "\u2066n = 7\u2069: \u2066‏7/2 + 7%2 = 3 + 1 = 4\u2069. هذا هو عدد أزواج a مع الزوج الناقص الأخير.",
+                  "hints": [
+                    "القسمة هنا صحيحة: \u20667/2 = 3\u2069. ثم أضف الباقي."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m11-l02-p02-b05",

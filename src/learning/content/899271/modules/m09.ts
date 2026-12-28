@@ -306,6 +306,37 @@ const m09: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m09-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "«لا يوجد أوتومات مكدّس حتمي للغة L، إذن L ليست خالية من السياق». هل هذا صحيح؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نعم، لأن الحتمي وغير الحتمي متكافئان دائمًا"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لا، يكفي أن يوجد أوتومات مكدّس غير حتمي",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "نعم، لأن التعريف يطلب أوتومات حتميًا"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "لغة المرآة غير المعلّمة مثال مضاد: لها أوتومات غير حتمي فقط، وهي خالية من السياق. التكافؤ صحيح في الأوتومات المنتهي، لا في أوتومات المكدّس.",
+                  "hints": [
+                    "ارجع إلى تعريف «خالية من السياق»: هل فيه كلمة «حتمي»؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -564,6 +595,61 @@ const m09: ContentModule = {
               "prompt": "ابنِ أوتومات مكدّس غير حتمي يقبل اللغة التالية، حين يجب أن يكون المكدّس فارغًا في نهاية قراءة الكلمة: \u2066L = {a²ⁿbᵐcᵏ | n, m ≥ 0، 0 < k ≤ n + m}\u2069.",
               "steps": [],
               "origin": "book"
+            },
+            {
+              "id": "m09-l01-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "اللغة: \u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k < n + m\u2069. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "aabc"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "aac"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "b"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "aabbcc"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "bc"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g1",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "في \u2066aac\u2069: \u2066‏n = 1\u2069 و \u2066m = 0\u2069 و \u2066k = 1\u2069، والشرط \u20661 < 1\u2069 غير صحيح. في \u2066aabbcc\u2069: \u2066‏2 < 3\u2069 صحيح.",
+                  "hints": [
+                    "اكتب n و m و k لكل كلمة. تذكّر أن n هو نصف عدد a."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1999,6 +2085,37 @@ const m09: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m09-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لماذا اللغة \u2066{aⁿbⁿcᵐ | n, m ≥ 1}\u2069 خالية من السياق؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأن كل كلمة فيها منتهية"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن المكدّس يقارن ثلاث قوى معًا"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأننا نقارن a مع b فقط، وعدد c حرّ",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "ندفع مع a ونسحب مع b، ثم نقرأ c بلا عدّ. مقارنة ثالثة تحتاج أن نعرف n بعد أن فرغ المكدّس، وهذا غير ممكن.",
+                  "hints": [
+                    "أي قوى يجب أن تتساوى في هذه اللغة؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2277,6 +2394,37 @@ const m09: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لماذا أوتومات الاتحاد هنا غير حتمي؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأنه من q0new يخرج انتقالان بالرمز a والقمة ⏊",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن له حالتي بداية"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأن اللغتين لا كلمة مشتركة بينهما"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "عند أول a لا نعرف بعد إلى أي لغة تتبع الكلمة، فالآلة تختار أحد الطريقين. حالة البداية واحدة: q0new.",
+                  "hints": [
+                    "انظر إلى الأسهم الخارجة من q0new."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2612,6 +2760,37 @@ const m09: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "\u2066L1 = {aⁿbⁿcᵐ | n, m ≥ 1}\u2069 و \u2066L2 = {aⁿbᵐcᵐ | n, m ≥ 1}\u2069. أي كلمة في \u2066L1 ∩ L2\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "aabbc"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "abbcc"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "aabbcc",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "L1 تطلب \u2066#a = #b\u2069، و L2 تطلب \u2066#b = #c\u2069. الكلمة في التقاطع تحقّق الاثنين، فالأعداد الثلاثة متساوية.",
+                  "hints": [
+                    "افحص كل كلمة: هل \u2066#a = #b\u2069؟ وهل \u2066#b = #c\u2069؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2715,6 +2894,61 @@ const m09: ContentModule = {
                 ]
               ],
               "origin": "book"
+            },
+            {
+              "id": "m09-l02-p04-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "صنّف العمليات حسب الانغلاق.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "اللغات المنتظمة واللغات الخالية من السياق منغلقة عليها"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "اللغات المنتظمة فقط منغلقة عليها"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "الاتحاد"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "التقاطع"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "التسلسل"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "المتمّمة"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "العكس"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g1"
+                },
+                "feedback": {
+                  "explanation": "المنتظمة منغلقة على العمليات الخمس. الخالية من السياق تخسر التقاطع (بسبب \u2066aⁿbⁿcⁿ\u2069) والمتمّمة (بسبب دي مورغان).",
+                  "hints": [
+                    "أي عملية أوصلتنا إلى \u2066aⁿbⁿcⁿ\u2069؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
