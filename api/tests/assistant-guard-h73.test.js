@@ -99,8 +99,9 @@ const EXAM_LOCK_CLOSURE = ["assignment-availability.js", "assignment-lifecycle.j
 Object.assign(MODULES, {
   "similarity-text.js": { direct: [], closure: ["assistant/similarity-text.js"], externals: [] },
   "assignment-similarity.js": {
-    direct: ["../assignment-availability", "../assignment-lifecycle", "../class-assignment-index", "../late-policy", "./exam-lock", "./similarity-text"],
-    closure: [...EXAM_LOCK_CLOSURE, "assistant/assignment-similarity.js", "assistant/similarity-text.js"].sort(),
+    // H7-3b-2 RF2: + the student sanitizer's secret-key policy (pure, no imports), so no answer-key family is ever read
+    direct: ["../assignment-availability", "../assignment-lifecycle", "../class-assignment-index", "../late-policy", "../secret-key-policy", "./exam-lock", "./similarity-text"],
+    closure: [...EXAM_LOCK_CLOSURE, "assistant/assignment-similarity.js", "assistant/similarity-text.js", "secret-key-policy.js"].sort(),
     externals: ["@azure/storage-blob", "fs", "node:crypto", "path"],
     allowed: ["project-tracker/exam-form.js"]
   }

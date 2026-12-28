@@ -13,7 +13,7 @@
 //      recorded consent → 403 ASSISTANT_DISABLED / 403 ASSISTANT_CONSENT_MISSING / 503 ASSISTANT_UNAVAILABLE;
 //   5. the EXAM LOCK (exam-lock.js) on the session's own student document → 403 ASSISTANT_EXAM_LOCK (a live attempt, an open exam
 //      window, an open project exam form — or any state it cannot read: fail closed);
-//   5b. H7-3b-2: the SIMILARITY CHECK (assignment-similarity.js): the question against the questions and solutions of the assignments
+//   5b. H7-3b-2: the SIMILARITY CHECK (assignment-similarity.js): the question against the question text (never a solution or key) of the assignments
 //      OPEN for this student in their classes → 403 ASSISTANT_SIMILAR_TO_ASSIGNMENT, naming no assignment; a state it cannot read →
 //      503 (fail closed). It reads only what the exam lock read: both get the same request-scoped read cache;
 //   6. the course entitlement of the class (classCourseDecision, as the reader) and the modules published to it → the search scope;

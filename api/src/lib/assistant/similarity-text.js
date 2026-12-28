@@ -1,6 +1,6 @@
 "use strict";
 // H7-3b-2 (docs/enterprise-assistant-similarity-h73c.md) — the PURE text side of the similarity check: does a student's question
-// closely match the text of an open assignment's question or of its solution? Deterministic and local: no model, no network, no
+// closely match the text of an open assignment's question? Deterministic and local: no model, no network, no
 // storage, no randomness. The assignment side (which assignments, read how) is assignment-similarity.js.
 //
 // NORMALIZATION (normalizeText): Unicode NFKC; invisible characters removed (zero-width and bidirectional marks, which could split a
@@ -22,15 +22,9 @@
 //     slices of each content word).
 // The result names nothing of the unit: only whether it matched.
 //
-// H7-3b-2 RF1 (B1, the answer-key oracle) — a SOLUTION unit is decided differently: what the student does not see must never be
-// confirmed by a refusal. Measured on the stem rules, a correct short guess of a key («DHCP», «62») was refused and a wrong one was
-// not. So for a solution unit (prepareSolutionUnit):
-//   • NO exact rule;
-//   • the share is measured on the SOLUTION's own features: the question must hold at least `threshold` of them, and at least
-//     `minShared` — i.e. the student must paste most of the solution, so the refusal tells them nothing they did not already have;
-//   • a solution of fewer than MIN_SOLUTION_TOKENS content tokens (a key, a number, a command line, a short sentence) is never compared:
-//     guessing it whole is easy, and a refusal would confirm the guess.
-// The stem side and FROZEN are unchanged.
+// H7-3b-2 RF2 (owner decision 2026-12-28) — there is no solution side: the check compares the question side only, and the solution
+// rule of RF1 is gone. normalizedLengthWithin bounds the cost of normalizing an assignment's text (NFKC can expand it, up to 18
+// characters for one), so the text bound holds after normalization too.
 
 /** Invisible characters: the soft hyphen, joiners, zero-width and bidirectional marks, variation selectors, fillers and the BOM. */
 const isInvisible = c => c === 0x00AD || c === 0x034F || c === 0x061C || c === 0x115F || c === 0x1160 || c === 0x17B4 || c === 0x17B5 || (c >= 0x180B && c <= 0x180F) ||
@@ -50,6 +44,31 @@ const LETTER_MAP = Object.freeze({ "أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا
 const LETTERS = /[أإآٱىةؤئء]/g;
 const DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/g;
 const digitOf = ch => { const c = ch.charCodeAt(0); return String(c >= 0x06F0 ? c - 0x06F0 : c - 0x0660); };
+
+/**
+ * RF2 (L1) — the length of NFKC(raw), measured chunk by chunk, stopping as soon as it passes `budget` (→ budget + 1): the work is
+ * bounded by the budget, however much the text expands. A chunk ends before an ASCII character where it can (an ASCII character starts
+ * no composition and is never a combining mark, so the lengths add up exactly); a run of NORM_CHUNK units with no ASCII character is
+ * cut where it ends (never inside a surrogate pair), which can only move the measure by a character or two at that cut.
+ */
+const NORM_CHUNK = 4096;
+function normalizedLengthWithin(raw, budget) {
+  if (typeof raw !== "string") return 0;
+  let total = 0, start = 0;
+  while (start < raw.length) {
+    let end = Math.min(raw.length, start + NORM_CHUNK);
+    if (end < raw.length) {
+      let cut = end;
+      while (cut > start && raw.charCodeAt(cut) >= 0x80) cut -= 1;
+      if (cut > start) end = cut;
+      else if (raw.charCodeAt(end - 1) >= 0xD800 && raw.charCodeAt(end - 1) <= 0xDBFF) end -= 1;
+    }
+    total += raw.slice(start, end).normalize("NFKC").length;
+    if (total > budget) return budget + 1;
+    start = end;
+  }
+  return total;
+}
 
 /** The normalized text (see the header). Never throws: anything that is not a string is "". */
 function normalizeText(raw) {
@@ -114,13 +133,6 @@ function prepareUnit(text) {
 /** A prepared question. */
 const prepareQuestion = text => prepareUnit(text);
 
-/** RF1 (B1) — the fewest content tokens a solution unit needs to be compared at all (see the header). */
-const MIN_SOLUTION_TOKENS = 12;
-/** A prepared SOLUTION unit: no exact key; its content tokens. */
-function prepareSolutionUnit(text) {
-  return { side: "solution", exact: null, content: contentTokens(text) };
-}
-
 /** The containment of the question in one unit, under a method: { shared, share }. */
 function containment(question, unit, method) {
   const q = featuresOf(question.content, method);
@@ -131,23 +143,8 @@ function containment(question, unit, method) {
   return { shared, share: shared / q.size };
 }
 
-/**
- * RF1 (B1) — whether the question holds most of ONE solution unit: { shared, share } over the SOLUTION's features, and the match. A
- * solution under MIN_SOLUTION_TOKENS content tokens never matches.
- */
-function solutionMatches(question, unit, params = FROZEN) {
-  if (unit.content.length < MIN_SOLUTION_TOKENS) return false;
-  const u = featuresOf(unit.content, params.method);
-  if (!u.size) return false;
-  const q = featuresOf(question.content, params.method);
-  let shared = 0;
-  for (const f of u) if (q.has(f)) shared += 1;
-  return shared >= params.minShared && shared / u.size >= params.threshold;
-}
-
 /** Whether ONE prepared question matches ONE prepared unit, under the given parameters (FROZEN by default). */
 function unitMatches(question, unit, params = FROZEN) {
-  if (unit.side === "solution") return solutionMatches(question, unit, params);
   if (question.exact && question.exact === unit.exact) return true;
   const { shared, share } = containment(question, unit, params.method);
   return shared >= params.minShared && share >= params.threshold;
@@ -160,4 +157,4 @@ function matchUnits(question, units, params = FROZEN) {
   return false;
 }
 
-module.exports = { normalizeText, tokensOf, contentTokens, prepareUnit, prepareSolutionUnit, prepareQuestion, containment, solutionMatches, unitMatches, matchUnits, featuresOf, FROZEN, MIN_SOLUTION_TOKENS, STOP };
+module.exports = { normalizeText, normalizedLengthWithin, NORM_CHUNK, tokensOf, contentTokens, prepareUnit, prepareQuestion, containment, unitMatches, matchUnits, featuresOf, FROZEN, STOP };

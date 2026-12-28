@@ -660,10 +660,15 @@ describe("H7-3b-2 — the similarity check in the route (before retrieval and th
   it("the refusal names nothing of the assignment, and nothing stored names it: no id, title, question or solution text", async () => {
     const mem = withHomework();
     const before = snapshot(mem);
-    const { r } = await ask(mem, { courseId: COURSE, question: "هل هذا صحيح: " + HW_SOLUTION });
+    const { r } = await ask(mem, { courseId: COURSE, question: "ساعدني في هذا: " + HW_QUESTION });
     refusal(r, 403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT");
     const out = JSON.stringify(r) + written(mem, before).map(n => n + mem.store.get(n).content.toString("utf8")).join("\n");
     for (const t of ["hw-secret-77", "واجب التوجيه السري", "أطول تطابق", "اطول تطابق", "المسار الأفضل", "مستعينًا"]) expect(out, t).not.toContain(t);
+  });
+
+  it("RF2 — the homework's pasted MODEL ANSWER is no longer refused on solution grounds: the similarity check never reads it", async () => {
+    const { r } = await ask(withHomework(), { courseId: COURSE, question: "هل هذا صحيح: " + HW_SOLUTION });
+    expect(r.status).toBe(200);
   });
 
   it("a book question while the homework is open is answered (the control); the same copy after the homework closed is answered too", async () => {
@@ -797,8 +802,8 @@ describe("H7-3b-2 (L2) — one student token, spent first; a refusal there costs
   });
 });
 
-// ── 9. RF1 — the answer-key oracle closed in the route; the similarity reasons counted and logged as codes ─────────────────────────
-describe("H7-3b-2 RF1 — the oracle through the route, and the reasons counted as codes", () => {
+// ── 9. RF1 and RF2 — the answer-key oracle closed in the route; the similarity reasons counted and logged as codes ─────────────────
+describe("H7-3b-2 RF1 / RF2 — the oracle through the route, and the reasons counted as codes", () => {
   const keyedHw = (answer, over = {}) => exam({ assignmentId: "hw-key-1", title: "واجب المفتاح", assignmentType: "homework", dueAt: iso(NOW + DAY),
     examSnapshot: { questions: [{ id: "q1", type: "short", text: "سؤال قصير في الواجب", answer }] }, ...over });
   const withKey = (answer, over) => platform({ extra: { "platform/assignments/hw-key-1.json": keyedHw(answer, over) } });
@@ -819,6 +824,55 @@ describe("H7-3b-2 RF1 — the oracle through the route, and the reasons counted 
     });
   }
 
+  it("RF2 — the reviewer's B1-r edge probe through the FULL route: a 16-cell subnetting table key; six easy cells plus .63/.127/.191 (correct) or .61/.125/.189 (wrong) get the SAME response", async () => {
+    const cells = {};
+    [0, 64, 128, 192].forEach((n, i) => { cells["n" + i] = "192.168.1." + n; cells["f" + i] = "192.168.1." + (n + 1); cells["l" + i] = "192.168.1." + (n + 62); cells["b" + i] = "192.168.1." + (n + 63); });
+    const over = { examSnapshot: { questions: [{ id: "q1", type: "tableFill", text: "قسّم الشبكة 192.168.1.0/24 إلى أربع شبكات فرعية وأكمل الجدول", fields: Object.keys(cells).map(k => ({ id: k, label: k })), answer: { fields: cells } }] } };
+    const known = Object.values(cells).filter((_, i) => i % 4 < 2).slice(0, 6).join(" ");
+    const seen = {};
+    for (const c of ["192.168.1.63", "192.168.1.61", "192.168.1.127", "192.168.1.125", "192.168.1.191", "192.168.1.189"]) {
+      const { r, provider } = await ask(withKey(null, over), { courseId: COURSE, question: known + " " + c });
+      seen[c] = [r.status, r.jsonBody.code ?? null, Object.keys(r.jsonBody).sort().join(","), provider.calls.length];
+    }
+    expect(new Set(Object.values(seen).map(v => JSON.stringify(v))).size, JSON.stringify(seen)).toBe(1);
+    expect(seen["192.168.1.63"][0]).toBe(200);
+  });
+
+  it("RF2 — the reviewer's four oracle cases with the key under EVERY key-side field: the same response as with no key at all", async () => {
+    for (const [key, guesses] of [["DHCP", ["DHCP", "DNS"]], ["255.255.255.0", ["255.255.255.0", "255.255.0.0"]], ["62", ["62", "64"]], ["الدور", ["الدور", "الراصّة"]]]) {
+      const keySide = { answer: { text: key, fields: { f1: key }, modelAnswer: key, accepted: [key] }, explanation: key, hints: [key], correctText: key, referenceSolutions: { python: key } };
+      for (const g of guesses) {
+        const plain = await ask(withKey(null), { courseId: COURSE, question: g });
+        const keyed = await ask(platform({ extra: { "platform/assignments/hw-key-1.json": keyedHw(null, { examSnapshot: { questions: [{ id: "q1", type: "short", text: "سؤال قصير في الواجب", ...keySide }] } }) } }), { courseId: COURSE, question: g });
+        expect([keyed.r.status, keyed.r.jsonBody], key + " / " + g).toEqual([plain.r.status, plain.r.jsonBody]);
+      }
+    }
+  });
+
+  it("N10 — the 403 body is EXACTLY { ok, code, error } and the 503 body { ok, code, error, retryable }: the basis and the reasons never reach the student", async () => {
+    const stem = "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة مستعينًا بجدول التوجيه في الشكل";
+    const soft = withKey(null, { dueAt: "", assignmentType: "practice", examSnapshot: { questions: [{ id: "q1", text: stem }] } });
+    const { r } = await ask(soft, { courseId: COURSE, question: stem });
+    expect(r.status).toBe(403);
+    expect(r.jsonBody).toStrictEqual({ ok: false, code: "ASSISTANT_SIMILAR_TO_ASSIGNMENT", error: MESSAGES.ASSISTANT_SIMILAR_TO_ASSIGNMENT });
+    expect(JSON.stringify(r)).not.toMatch(/SIMILAR_(UNDATED|PRACTICE|ONLY)|basis|reasons/);
+    const corrupt = await ask(withKey(null, { examSnapshot: { questions: "broken" } }));
+    expect(corrupt.r.status).toBe(503);
+    expect(corrupt.r.jsonBody).toStrictEqual({ ok: false, code: "ASSISTANT_UNAVAILABLE", error: MESSAGES.ASSISTANT_UNAVAILABLE, retryable: true });
+    expect(JSON.stringify(corrupt.r)).not.toMatch(/SIMILARITY_|DOCUMENT_CORRUPT|basis|reasons/);
+  });
+
+  it("a dated homework's refusal has no basis codes: counted by its outcome only and logged as { outcome } alone", async () => {
+    const stem = "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة مستعينًا بجدول التوجيه في الشكل";
+    const mem = withKey(null, { examSnapshot: { questions: [{ id: "q1", text: stem }] } });
+    const { lines, obs } = captured();
+    const { r } = await ask(mem, { courseId: COURSE, question: stem }, { obs });
+    refusal(r, 403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT");
+    const usage = mem.getJson(usageDocName("2026-12"));
+    expect([usage.outcomes, usage.reasons]).toEqual([{ ASSISTANT_SIMILAR_TO_ASSIGNMENT: 1 }, {}]);
+    expect(lines).toContainEqual(["assistant.refused", { outcome: "ASSISTANT_SIMILAR_TO_ASSIGNMENT" }]);
+  });
+
   it("a similarity refusal is counted with its basis codes and logged with them; no assignment id or text", async () => {
     const mem = withKey({ text: "x" }, { dueAt: "", assignmentType: "practice", examSnapshot: { questions: [{ id: "q1", text: "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة مستعينًا بجدول التوجيه في الشكل" }] } });
     const { lines, obs } = captured();
@@ -826,8 +880,8 @@ describe("H7-3b-2 RF1 — the oracle through the route, and the reasons counted 
     refusal(r, 403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT");
     const usage = mem.getJson(usageDocName("2026-12"));
     expect(usage.outcomes).toEqual({ ASSISTANT_SIMILAR_TO_ASSIGNMENT: 1 });
-    expect(usage.reasons).toEqual({ SIMILAR_STEM: 1, SIMILAR_UNDATED: 1, SIMILAR_PRACTICE: 1, SIMILAR_ONLY_UNDATED_OR_PRACTICE: 1 });
-    expect(lines).toContainEqual(["assistant.refused", { outcome: "ASSISTANT_SIMILAR_TO_ASSIGNMENT", reasons: ["SIMILAR_STEM", "SIMILAR_UNDATED", "SIMILAR_PRACTICE", "SIMILAR_ONLY_UNDATED_OR_PRACTICE"] }]);
+    expect(usage.reasons).toEqual({ SIMILAR_UNDATED: 1, SIMILAR_PRACTICE: 1, SIMILAR_ONLY_UNDATED_OR_PRACTICE: 1 });
+    expect(lines).toContainEqual(["assistant.refused", { outcome: "ASSISTANT_SIMILAR_TO_ASSIGNMENT", reasons: ["SIMILAR_UNDATED", "SIMILAR_PRACTICE", "SIMILAR_ONLY_UNDATED_OR_PRACTICE"] }]);
     expect(JSON.stringify(lines) + JSON.stringify(usage)).not.toMatch(/hw-key-1|واجب المفتاح|يختار/);
   });
 
