@@ -26,6 +26,19 @@ describe("EDU-11 — staged help", () => {
     expect(container.textContent).toContain("تظهران تحت السؤال بعد أن تجيب");
     expect(emit.mock.calls.map(c => c[0].name)).toEqual(["help-stage-1", "help-stage-2", "help-stage-3"]);
   });
+  it("EDU-14: the way through the teaching book comes with the third stage only; a row that is not whole is left out", () => {
+    const { container } = render(ui({ config: { ...config, path: [{ label: "مثال محلول", text: "الوحدة 3، صفحة «س»" }, { label: "تدرّب" }, null] } }));
+    for (let i = 0; i < 3; i++) { expect(container.textContent).not.toContain("صفحة «س»"); fireEvent.click(screen.getByRole("button")); }
+    expect([...container.querySelectorAll("dt")].map(x => x.textContent)).toEqual(["مثال محلول"]);
+    expect(container.querySelector("dd")!.textContent).toBe("الوحدة 3، صفحة «س»");
+    expect(container.textContent).toContain("ثم عد إلى هذا السؤال");
+  });
+  it("without a path (an older body) the third stage shows as before", () => {
+    const { container } = render(ui({}));
+    for (let i = 0; i < 3; i++) fireEvent.click(screen.getByRole("button"));
+    expect(container.querySelector("dl")).toBeNull();
+    expect(container.textContent).not.toContain("كتاب «الأتمتة»");
+  });
   it("a reset closes the stages again", () => {
     const { rerender, container } = render(ui({}));
     fireEvent.click(screen.getByRole("button"));
