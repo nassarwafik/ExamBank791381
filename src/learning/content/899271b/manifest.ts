@@ -56,7 +56,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m03-l02-p02",
-              "title": "السؤال 7 ب (1) — أقصر كلمة في L",
+              "title": "السؤال 7 ب \u2066(1)\u2069 — أقصر كلمة في L",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -67,7 +67,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m03-l02-p03",
-              "title": "السؤال 7 ب (2) — أكمِلوا أوتومات الراصّة",
+              "title": "السؤال 7 ب \u2066(2)\u2069 — أكمِلوا أوتومات الراصّة",
               "order": 3,
               "source": {
                 "kind": "book",
@@ -85,7 +85,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m03-l03-p01",
-              "title": "السؤال 8 أ (1) — هل اللغات نظاميّة؟",
+              "title": "السؤال 8 أ \u2066(1)\u2069 — هل اللغات نظاميّة؟",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -96,7 +96,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m03-l03-p02",
-              "title": "السؤال 8 أ (2) — كلمة في التقاطع",
+              "title": "السؤال 8 أ \u2066(2)\u2069 — كلمة في التقاطع",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -136,7 +136,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m03-l04-p02",
-              "title": "السؤال 9 ب (1) — أقصر كلمة",
+              "title": "السؤال 9 ب \u2066(1)\u2069 — أقصر كلمة",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -147,7 +147,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m03-l04-p03",
-              "title": "السؤال 9 ب (2) — هل L نظاميّة؟",
+              "title": "السؤال 9 ب \u2066(2)\u2069 — هل L نظاميّة؟",
               "order": 3,
               "source": {
                 "kind": "book",
@@ -231,7 +231,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m02-l03-p01",
-              "title": "السؤال 8 أ (1) — كلمة في L1",
+              "title": "السؤال 8 أ \u2066(1)\u2069 — كلمة في L1",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -242,7 +242,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m02-l03-p02",
-              "title": "السؤال 8 أ (2) — كلمة في L2",
+              "title": "السؤال 8 أ \u2066(2)\u2069 — كلمة في L2",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -253,7 +253,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m02-l03-p03",
-              "title": "السؤال 8 أ (3) — عرّفوا L3 بالكلمات",
+              "title": "السؤال 8 أ \u2066(3)\u2069 — عرّفوا L3 بالكلمات",
               "order": 3,
               "source": {
                 "kind": "book",
@@ -264,7 +264,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m02-l03-p04",
-              "title": "السؤال 8 أ (4) — طول الكلمة الصغرى",
+              "title": "السؤال 8 أ \u2066(4)\u2069 — طول الكلمة الصغرى",
               "order": 4,
               "source": {
                 "kind": "book",
@@ -337,7 +337,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m01-l02-p01",
-              "title": "السؤال 9 أ (1) — تقاطع لغتين غير نظاميّتين",
+              "title": "السؤال 9 أ \u2066(1)\u2069 — تقاطع لغتين غير نظاميّتين",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -348,7 +348,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m01-l02-p02",
-              "title": "السؤال 9 أ (2) — قوّة الربط",
+              "title": "السؤال 9 أ \u2066(2)\u2069 — قوّة الربط",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -359,7 +359,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m01-l02-p03",
-              "title": "السؤال 9 ب (1) — هل الكلمة تتبع للغة؟",
+              "title": "السؤال 9 ب \u2066(1)\u2069 — هل الكلمة تتبع للغة؟",
               "order": 3,
               "source": {
                 "kind": "book",
@@ -370,7 +370,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m01-l02-p04",
-              "title": "السؤال 9 ب (2) — ابنوا أوتومات للّغة L",
+              "title": "السؤال 9 ب \u2066(2)\u2069 — ابنوا أوتومات للّغة L",
               "order": 4,
               "source": {
                 "kind": "book",
@@ -388,7 +388,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m01-l03-p01",
-              "title": "السؤال 10 أ (1) — تقاطع",
+              "title": "السؤال 10 أ \u2066(1)\u2069 — تقاطع",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -399,7 +399,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m01-l03-p02",
-              "title": "السؤال 10 أ (2) — العكس",
+              "title": "السؤال 10 أ \u2066(2)\u2069 — العكس",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -410,7 +410,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m01-l03-p03",
-              "title": "السؤال 10 أ (3) — ربط مع اللغة الفارغة",
+              "title": "السؤال 10 أ \u2066(3)\u2069 — ربط مع اللغة الفارغة",
               "order": 3,
               "source": {
                 "kind": "book",
@@ -421,7 +421,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m01-l03-p04",
-              "title": "السؤال 10 أ (4) — ربط مع ⁦{ε}⁩",
+              "title": "السؤال 10 أ \u2066(4)\u2069 — ربط مع \u2066{ε}\u2069",
               "order": 4,
               "source": {
                 "kind": "book",
@@ -432,7 +432,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m01-l03-p05",
-              "title": "السؤال 10 أ (5) — ربط لغتين منتهيتين",
+              "title": "السؤال 10 أ \u2066(5)\u2069 — ربط لغتين منتهيتين",
               "order": 5,
               "source": {
                 "kind": "book",
@@ -461,7 +461,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m01-l04-p01",
-              "title": "السؤال 11 أ — تتبّع الآلة على 1#111",
+              "title": "السؤال 11 أ — تتبّع الآلة على \u20661#111\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -472,7 +472,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m01-l04-p02",
-              "title": "السؤال 11 ب — الشريط 11#1",
+              "title": "السؤال 11 ب — الشريط \u206611#1\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -549,7 +549,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m04-l02-p01",
-              "title": "السؤال 7 أ (1) — اتّحاد لغة نظاميّة ولغة غير نظاميّة",
+              "title": "السؤال 7 أ \u2066(1)\u2069 — اتّحاد لغة نظاميّة ولغة غير نظاميّة",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -560,7 +560,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m04-l02-p02",
-              "title": "السؤال 7 أ (2) — ⁦L* · L*⁩",
+              "title": "السؤال 7 أ \u2066(2)\u2069 — \u2066L* · L*\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -571,7 +571,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m04-l02-p03",
-              "title": "السؤال 7 ب (1) — هل الكلمة تتبع للّغة؟",
+              "title": "السؤال 7 ب \u2066(1)\u2069 — هل الكلمة تتبع للّغة؟",
               "order": 3,
               "source": {
                 "kind": "book",
@@ -582,7 +582,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m04-l02-p04",
-              "title": "السؤال 7 ب (2) — ابنوا أوتومات للّغة L",
+              "title": "السؤال 7 ب \u2066(2)\u2069 — ابنوا أوتومات للّغة L",
               "order": 4,
               "source": {
                 "kind": "book",
@@ -640,7 +640,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m04-l04-p01",
-              "title": "السؤال 9 أ (1) — الكلمة الأقصر في L1",
+              "title": "السؤال 9 أ \u2066(1)\u2069 — الكلمة الأقصر في L1",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -651,7 +651,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m04-l04-p02",
-              "title": "السؤال 9 أ (2) — ابنوا أوتومات راصّة للّغة L1",
+              "title": "السؤال 9 أ \u2066(2)\u2069 — ابنوا أوتومات راصّة للّغة L1",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -706,7 +706,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m05-l02-p01",
-              "title": "السؤال 7 أ (1) — أيّ اللغات نظاميّة؟",
+              "title": "السؤال 7 أ \u2066(1)\u2069 — أيّ اللغات نظاميّة؟",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -717,7 +717,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m05-l02-p02",
-              "title": "السؤال 7 أ (2)–(4) — عمليّات على اللغات",
+              "title": "السؤال 7 أ \u2066(2)\u2069–\u2066(4)\u2069 — عمليّات على اللغات",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -728,7 +728,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m05-l02-p03",
-              "title": "السؤال 7 ب (1) — هل الكلمة تتبع للّغة؟",
+              "title": "السؤال 7 ب \u2066(1)\u2069 — هل الكلمة تتبع للّغة؟",
               "order": 3,
               "source": {
                 "kind": "book",
@@ -739,7 +739,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m05-l02-p04",
-              "title": "السؤال 7 ب (2) — أكمِلوا الأوتومات",
+              "title": "السؤال 7 ب \u2066(2)\u2069 — أكمِلوا الأوتومات",
               "order": 4,
               "source": {
                 "kind": "book",
@@ -888,7 +888,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m06-l04-p01",
-              "title": "السؤال 9 أ (1) — التتبّع للكلمة b",
+              "title": "السؤال 9 أ \u2066(1)\u2069 — التتبّع للكلمة b",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -899,7 +899,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m06-l04-p02",
-              "title": "السؤال 9 أ (2) — التتبّع للكلمة abb",
+              "title": "السؤال 9 أ \u2066(2)\u2069 — التتبّع للكلمة abb",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -910,7 +910,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m06-l04-p03",
-              "title": "السؤال 9 أ (3) — الشريط بعد bbab",
+              "title": "السؤال 9 أ \u2066(3)\u2069 — الشريط بعد bbab",
               "order": 3,
               "source": {
                 "kind": "book",
@@ -976,7 +976,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m07-l02-p01",
-              "title": "السؤال 7 أ (1) — الكلمة الأقصر في L1",
+              "title": "السؤال 7 أ \u2066(1)\u2069 — الكلمة الأقصر في L1",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -987,7 +987,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m07-l02-p02",
-              "title": "السؤال 7 أ (2) — ابنوا أوتومات راصّة للّغة L1",
+              "title": "السؤال 7 أ \u2066(2)\u2069 — ابنوا أوتومات راصّة للّغة L1",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1089,7 +1089,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m08-l02-p01",
-              "title": "السؤال 7 أ (1) — L1، L2، L3: نظاميّة أم لا؟",
+              "title": "السؤال 7 أ \u2066(1)\u2069 — \u2066L1\u2069، \u2066L2\u2069، \u2066L3\u2069: نظاميّة أم لا؟",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1100,7 +1100,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m08-l02-p02",
-              "title": "السؤال 7 أ (2) — L4، L5، L6: نظاميّة أم لا؟",
+              "title": "السؤال 7 أ \u2066(2)\u2069 — \u2066L4\u2069، \u2066L5\u2069، \u2066L6\u2069: نظاميّة أم لا؟",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1180,7 +1180,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m08-l04-p01",
-              "title": "السؤال 9 أ — التتبّع على الشريط 11#1",
+              "title": "السؤال 9 أ — التتبّع على الشريط \u206611#1\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1191,7 +1191,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m08-l04-p02",
-              "title": "السؤال 9 ب — الشريط 11#11",
+              "title": "السؤال 9 ب — الشريط \u206611#11\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1268,7 +1268,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m09-l02-p01",
-              "title": "السؤال 7 أ (1) — L1، L2، L3: نظاميّة أم لا؟",
+              "title": "السؤال 7 أ \u2066(1)\u2069 — \u2066L1\u2069، \u2066L2\u2069، \u2066L3\u2069: نظاميّة أم لا؟",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1279,7 +1279,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m09-l02-p02",
-              "title": "السؤال 7 أ (2) — L4، L5، L6: نظاميّة أم لا؟",
+              "title": "السؤال 7 أ \u2066(2)\u2069 — \u2066L4\u2069، \u2066L5\u2069، \u2066L6\u2069: نظاميّة أم لا؟",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1326,7 +1326,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m09-l04-p01",
-              "title": "السؤال 9 أ — التتبّع على الشريط 11#1",
+              "title": "السؤال 9 أ — التتبّع على الشريط \u206611#1\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1337,7 +1337,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m09-l04-p02",
-              "title": "السؤال 9 ب — الشريط 1#111",
+              "title": "السؤال 9 ب — الشريط \u20661#111\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1425,7 +1425,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m10-l02-p02",
-              "title": "السؤال 7 ب (1) — هل الكلمة في L؟",
+              "title": "السؤال 7 ب \u2066(1)\u2069 — هل الكلمة في L؟",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1436,7 +1436,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271b-m10-l02-p03",
-              "title": "السؤال 7 ب (2) — ابنوا أوتومات للّغة L",
+              "title": "السؤال 7 ب \u2066(2)\u2069 — ابنوا أوتومات للّغة L",
               "order": 3,
               "source": {
                 "kind": "book",

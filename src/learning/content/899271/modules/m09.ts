@@ -75,7 +75,7 @@ const m09: ContentModule = {
               "type": "example",
               "mode": "practice",
               "title": "برهن",
-              "prompt": "برهن أن اللغة L = {wcR(w) | w فوق {a,b}} خالية من السياق. ثم برهن أن اللغة L = {wR(w) | w فوق {a,b}} خالية من السياق.",
+              "prompt": "برهن أن اللغة \u2066L = {wcR(w) | w فوق {a,b}}\u2069 خالية من السياق. ثم برهن أن اللغة \u2066L = {wR(w) | w فوق {a,b}}\u2069 خالية من السياق.",
               "steps": [],
               "origin": "book"
             },
@@ -170,7 +170,7 @@ const m09: ContentModule = {
         },
         {
           "id": "899271-m09-l01-p02",
-          "title": "a²ⁿbᵐcᵏ بحيث k < n + m",
+          "title": "\u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k < n + m\u2069",
           "order": 2,
           "source": {
             "kind": "book",
@@ -184,7 +184,7 @@ const m09: ContentModule = {
               "id": "m09-l01-p02-b01",
               "type": "example",
               "mode": "practice",
-              "title": "ب. ابنِ أوتومات مكدّس حتميًا يقبل اللغة: L = {a²ⁿbᵐcᵏ | n, m ≥ 0، k < n + m}",
+              "title": "ب. ابنِ أوتومات مكدّس حتميًا يقبل اللغة: \u2066L = {a²ⁿbᵐcᵏ | n, m ≥ 0، k < n + m}\u2069",
               "steps": [],
               "origin": "book"
             },
@@ -199,7 +199,7 @@ const m09: ContentModule = {
                   "id": "s1",
                   "text": [
                     {
-                      "text": "1. لـ aa الأول ندفع S."
+                      "text": "لـ aa الأول ندفع S."
                     }
                   ]
                 },
@@ -207,7 +207,7 @@ const m09: ContentModule = {
                   "id": "s2",
                   "text": [
                     {
-                      "text": "2. لكل aa إضافي ندفع A."
+                      "text": "لكل aa إضافي ندفع A."
                     }
                   ]
                 },
@@ -215,7 +215,7 @@ const m09: ContentModule = {
                   "id": "s3",
                   "text": [
                     {
-                      "text": "3. على b الأول — ننتقل حالة إن كان هناك a، ولكل b ندفع A."
+                      "text": "على b الأول — ننتقل حالة إن كان هناك a، ولكل b ندفع A."
                     }
                   ]
                 },
@@ -223,7 +223,7 @@ const m09: ContentModule = {
                   "id": "s4",
                   "text": [
                     {
-                      "text": "4. وإلا، إن كان n = 0، فعلى b الأول ندفع S ولكل b إضافي ندفع A."
+                      "text": "وإلا، إن كان \u2066n = 0\u2069، فعلى b الأول ندفع S ولكل b إضافي ندفع A."
                     }
                   ]
                 },
@@ -231,18 +231,18 @@ const m09: ContentModule = {
                   "id": "s5",
                   "text": [
                     {
-                      "text": "5. على c الأول — ننتقل حالة، ولكل c نُخرج A."
+                      "text": "على c الأول — ننتقل حالة، ولكل c نُخرج A."
                     }
                   ]
                 }
               ],
-              "explanation": "أوتومات مبني على هذه الفكرة: في المكدّس n + m رمزًا (S واحد والباقي A)، و c يسحب A فقط، فيمكن قراءة n + m − 1 من c على الأكثر، أي k < n + m. الحالتان q1 و q3 تتذكّران أن عدد a حتى الآن فردي. الأوتومات مرسوم بعد هذه النافذة.",
+              "explanation": "أوتومات مبني على هذه الفكرة: في المكدّس \u2066n + m\u2069 رمزًا (S واحد والباقي A)، و c يسحب A فقط، فيمكن قراءة \u2066n + m − 1\u2069 من c على الأكثر، أي \u2066k < n + m\u2069. الحالتان q1 و q3 تتذكّران أن عدد a حتى الآن فردي. الأوتومات مرسوم بعد هذه النافذة.",
               "capabilities": {
                 "interactive": true
               },
               "config": {},
               "fallback": {
-                "text": "حل السؤال: 1. لـ aa الأول ندفع S. 2. لكل aa إضافي ندفع A. 3. على b الأول — ننتقل حالة إن كان هناك a، ولكل b ندفع A. 4. وإلا، إن كان n = 0، فعلى b الأول ندفع S ولكل b إضافي ندفع A. 5. على c الأول — ننتقل حالة، ولكل c نُخرج A."
+                "text": "حل السؤال: لـ aa الأول ندفع S. لكل aa إضافي ندفع A. على b الأول — ننتقل حالة إن كان هناك a، ولكل b ندفع A. وإلا، إن كان n = 0، فعلى b الأول ندفع S ولكل b إضافي ندفع A. على c الأول — ننتقل حالة، ولكل c نُخرج A."
               },
               "origin": "teacher-enrichment"
             },
@@ -251,7 +251,7 @@ const m09: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "أوتومات مكدّس حتمي: a²ⁿbᵐcᵏ، k < n + m",
+              "title": "أوتومات مكدّس حتمي: \u2066a²ⁿbᵐcᵏ\u2069، \u2066k < n + m\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -420,7 +420,7 @@ const m09: ContentModule = {
               "type": "example",
               "mode": "practice",
               "title": "ج.",
-              "prompt": "ابنِ أوتومات مكدّس غير حتمي يقبل اللغة التالية، حين يجب أن يكون المكدّس فارغًا في نهاية قراءة الكلمة: L = {a²ⁿbᵐcᵏ | n, m ≥ 0، 0 < k ≤ n + m}.",
+              "prompt": "ابنِ أوتومات مكدّس غير حتمي يقبل اللغة التالية، حين يجب أن يكون المكدّس فارغًا في نهاية قراءة الكلمة: \u2066L = {a²ⁿbᵐcᵏ | n, m ≥ 0، 0 < k ≤ n + m}\u2069.",
               "steps": [],
               "origin": "book"
             }
@@ -495,7 +495,7 @@ const m09: ContentModule = {
               "id": "m09-l02-p01-b03",
               "type": "heading",
               "level": 3,
-              "text": "اللغة الجزئية: `L1 ⊆ L2`",
+              "text": "اللغة الجزئية: \u2066L1 ⊆ L2\u2069",
               "origin": "book"
             },
             {
@@ -556,7 +556,42 @@ const m09: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " خالية من السياق (لا يمكن بناء أوتومات مكدّس يقبلها، لأن هناك علاقة بين ثلاث قوى غير منتهية)، و "
+                  "text": " خالية من السياق (لا يمكن بناء أوتومات مكدّس يقبلها: نقارن "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " بـ "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " بسحب رمز لكل "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، فيفرغ المكدّس، ولا يبقى فيه العدد "
+                },
+                {
+                  "text": "n",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " لنقارنه بـ "
+                },
+                {
+                  "text": "c",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ")، و "
                 },
                 {
                   "text": "L2",
@@ -764,7 +799,7 @@ const m09: ContentModule = {
               "id": "m09-l02-p02-b05",
               "type": "list",
               "variant": "ordered",
-              "title": "خطوات بناء أوتومات مكدّس غير حتمي يقبل L1 ∪ L2",
+              "title": "خطوات بناء أوتومات مكدّس غير حتمي يقبل \u2066L1 ∪ L2\u2069",
               "items": [
                 {
                   "id": "i1",
@@ -871,7 +906,7 @@ const m09: ContentModule = {
               "id": "m09-l02-p03-b01",
               "type": "heading",
               "level": 3,
-              "text": "التقاطع: `L1 ∩ L2`",
+              "text": "التقاطع: \u2066L1 ∩ L2\u2069",
               "origin": "book"
             },
             {
@@ -925,7 +960,70 @@ const m09: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": ". اللغتان خاليتان من السياق، لأنه يمكن بناء أوتومات مكدّس يقبلهما. لكن لغة التقاطع ليست خالية من السياق، لأنه لا يمكن بناء أوتومات مكدّس يعمل مقارنة بين ثلاث قوى غير منتهية."
+                  "text": ". اللغتان خاليتان من السياق، لأنه يمكن بناء أوتومات مكدّس يقبلهما. لكن لغة التقاطع ليست خالية من السياق، لأن العدد "
+                },
+                {
+                  "text": "n",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " نفسه يلزم "
+                },
+                {
+                  "text": "مرتين",
+                  "style": "strong"
+                },
+                {
+                  "text": " (مع "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " ثم مع "
+                },
+                {
+                  "text": "c",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ")، والمكدّس يفرغ بعد المقارنة الأولى. "
+                },
+                {
+                  "text": "انتبه:",
+                  "style": "strong"
+                },
+                {
+                  "text": " وجود ثلاث قوى ليس هو السبب. "
+                },
+                {
+                  "text": "{aⁿbᵐcⁿ⁺ᵐ | n, m ≥ 0}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فيها ثلاث قوى وهي خالية من السياق: ندفع رمزًا لكل "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " ولكل "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ونسحب رمزًا لكل "
+                },
+                {
+                  "text": "c",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
                 }
               ],
               "origin": "book"
@@ -934,7 +1032,7 @@ const m09: ContentModule = {
               "id": "m09-l02-p03-b04",
               "type": "heading",
               "level": 3,
-              "text": "المتمّمة: `L̄`",
+              "text": "المتمّمة: \u2066L̄\u2069",
               "origin": "book"
             },
             {
@@ -1239,7 +1337,7 @@ const m09: ContentModule = {
       "pages": [
         {
           "id": "899271-m09-l03-p01",
-          "title": "تدريبات الوحدة (1)",
+          "title": "تدريبات الوحدة \u2066(1)\u2069",
           "order": 1,
           "source": {
             "kind": "book",
@@ -1301,7 +1399,7 @@ const m09: ContentModule = {
                   "c6": "g2"
                 },
                 "feedback": {
-                  "explanation": "منغلقة على الاتحاد والتسلسل والعكس. غير منغلقة على التقاطع (aⁿbⁿcⁿ) والمتمّمة (دي مورغان) واللغة الجزئية."
+                  "explanation": "منغلقة على الاتحاد والتسلسل والعكس. غير منغلقة على التقاطع \u2066(aⁿbⁿcⁿ)\u2069 والمتمّمة (دي مورغان) واللغة الجزئية."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1312,10 +1410,10 @@ const m09: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "اللغة {aⁿbⁿcⁿ | n ≥ 1} خالية من السياق.",
+                "prompt": "اللغة \u2066{aⁿbⁿcⁿ | n ≥ 1}\u2069 خالية من السياق.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "المكدّس الواحد لا يستطيع مقارنة ثلاث قوى غير منتهية معًا."
+                  "explanation": "العدد n يلزم مرتين: مع b ثم مع c. بعد مقارنة a بـ b يفرغ المكدّس ولا يبقى فيه العدد. أما \u2066aⁿbᵐcⁿ⁺ᵐ\u2069 فيكفيها مكدّس واحد، مع أن فيها ثلاث قوى."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1376,15 +1474,15 @@ const m09: ContentModule = {
                 "items": [
                   {
                     "id": "s3",
-                    "text": "نحسب L1 ∩ L2 = {aⁿbⁿcⁿ}"
+                    "text": "نحسب \u2066L1 ∩ L2 = {aⁿbⁿcⁿ}\u2069"
                   },
                   {
                     "id": "s4",
-                    "text": "نبيّن أن aⁿbⁿcⁿ ليست خالية من السياق"
+                    "text": "نبيّن أن \u2066aⁿbⁿcⁿ\u2069 ليست خالية من السياق"
                   },
                   {
                     "id": "s1",
-                    "text": "نأخذ L1 = {aⁿbⁿcᵐ} و L2 = {aⁿbᵐcᵐ}"
+                    "text": "نأخذ \u2066L1 = {aⁿbⁿcᵐ}\u2069 و \u2066L2 = {aⁿbᵐcᵐ}\u2069"
                   },
                   {
                     "id": "s2",
@@ -1407,7 +1505,7 @@ const m09: ContentModule = {
         },
         {
           "id": "899271-m09-l03-p02",
-          "title": "تدريبات الوحدة (2)",
+          "title": "تدريبات الوحدة \u2066(2)\u2069",
           "order": 2,
           "source": {
             "kind": "book",
@@ -1422,7 +1520,7 @@ const m09: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "أوتومات التمارين 6–8 (a²ⁿbᵐcᵏ، k < n + m)",
+              "title": "أوتومات التمارين \u20666\u2069–\u20668\u2069 (\u2066a²ⁿbᵐcᵏ\u2069، \u2066k < n + m\u2069)",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -1591,7 +1689,7 @@ const m09: ContentModule = {
                 "prompt": "الأوتومات أعلاه يقبل الكلمة aabcc.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "n = 1، m = 1، k = 2: يجب k < 2. في المكدّس S ثم A: c الأول يسحب A، و c الثاني يجد S في القمة فيعلق الأوتومات."
+                  "explanation": "\u2066n = 1\u2069، \u2066m = 1\u2069، \u2066k = 2\u2069: يجب \u2066k < 2\u2069. في المكدّس S ثم \u2066A\u2069: \u2066c\u2069 الأول يسحب A، و c الثاني يجد S في القمة فيعلق الأوتومات."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1638,24 +1736,24 @@ const m09: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "⏊SAA",
+                    "text": "\u2066⏊SAA\u2069",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "⏊SA"
+                    "text": "\u2066⏊SA\u2069"
                   },
                   {
                     "id": "o3",
-                    "text": "⏊SS"
+                    "text": "\u2066⏊SS\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "⏊AA"
+                    "text": "\u2066⏊AA\u2069"
                   }
                 ],
                 "feedback": {
-                  "explanation": "aa تدفع S، وكل b يدفع A: ⏊SAA."
+                  "explanation": "aa تدفع S، وكل b يدفع \u2066A\u2069: \u2066⏊SAA\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1665,7 +1763,7 @@ const m09: ContentModule = {
               "type": "simulation",
               "simulationType": "machine-design",
               "version": 1,
-              "title": "صمّم الآلة: المرآة المعلّمة wcR(w)",
+              "title": "صمّم الآلة: المرآة المعلّمة \u2066wcR(w)\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -1673,7 +1771,7 @@ const m09: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة {wcR(w) | w فوق {a, b}}: كلمة، ثم c، ثم الكلمة معكوسة.",
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{wcR(w) | w فوق {a, b}}\u2069: كلمة، ثم c، ثم الكلمة معكوسة.",
                   "machine": "PDA",
                   "alphabet": [
                     "a",
@@ -1860,7 +1958,7 @@ const m09: ContentModule = {
                   ]
                 },
                 "feedback": {
-                  "explanation": "c يحدّد المنتصف، والرمز الخاص لأول حرف (S أو T) يحدّد النهاية — حيلة S نفسها في aⁿbⁿ.",
+                  "explanation": "c يحدّد المنتصف، والرمز الخاص لأول حرف (S أو T) يحدّد النهاية — حيلة S نفسها في \u2066aⁿbⁿ\u2069.",
                   "hints": [
                     "قبل c ادفع كل رمز تقرؤه، وبعدها اسحب ما يطابقه.",
                     "كيف تعرف أنك سحبت آخر رمز؟ علّم أول رمز يُدفع بحرف مختلف."
@@ -1877,7 +1975,7 @@ const m09: ContentModule = {
               "type": "simulation",
               "simulationType": "machine-design",
               "version": 1,
-              "title": "صمّم الآلة: a²ⁿbᵐcᵏ، k < n + m",
+              "title": "صمّم الآلة: \u2066a²ⁿbᵐcᵏ\u2069، \u2066k < n + m\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -1885,7 +1983,7 @@ const m09: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة {a²ⁿbᵐcᵏ | n, m ≥ 0، k < n + m}.",
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{a²ⁿbᵐcᵏ | n, m ≥ 0، k < n + m}\u2069.",
                   "machine": "PDA",
                   "alphabet": [
                     "a",
@@ -2039,10 +2137,10 @@ const m09: ContentModule = {
                   ]
                 },
                 "feedback": {
-                  "explanation": "رمز لكل زوج a ولكل b، والأول S علامة لا يسحبها c: فيبقى عدد c أقل من n + m.",
+                  "explanation": "رمز لكل زوج a ولكل b، والأول S علامة لا يسحبها c: فيبقى عدد c أقل من \u2066n + m\u2069.",
                   "hints": [
                     "لكل زوج aa ادفع رمزًا واحدًا، ولكل b رمزًا.",
-                    "k أصغر تمامًا: الرمز الأول (S) لا يُسحب بـ c."
+                    "k أصغر تمامًا: الرمز الأول \u2066(S)\u2069 لا يُسحب بـ c."
                   ]
                 }
               },
@@ -2057,10 +2155,10 @@ const m09: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "الكلمة الفارغة ε في اللغة {a²ⁿbᵐcᵏ | k < n + m}.",
+                "prompt": "الكلمة الفارغة \u2066ε\u2069 في اللغة \u2066{a²ⁿbᵐcᵏ | k < n + m}\u2069.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "n = m = k = 0 يعطي 0 < 0، وهذا غير صحيح: ε ليست في اللغة، و q0 ليست حالة قبول."
+                  "explanation": "\u2066n = m = k = 0\u2069 يعطي \u20660 < 0\u2069، وهذا غير صحيح: \u2066ε\u2069 ليست في اللغة، و q0 ليست حالة قبول."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2076,7 +2174,7 @@ const m09: ContentModule = {
       "pages": [
         {
           "id": "899271-m09-l04-p01",
-          "title": "نحلّ معًا: المرآة المعلّمة wcR(w)",
+          "title": "نحلّ معًا: المرآة المعلّمة \u2066wcR(w)\u2069",
           "order": 1,
           "source": {
             "kind": "book",
@@ -2090,7 +2188,7 @@ const m09: ContentModule = {
               "type": "guided",
               "guidedType": "reveal",
               "version": 1,
-              "title": "نحلّ معًا: أوتومات مكدّس حتمي لـ wcR(w)",
+              "title": "نحلّ معًا: أوتومات مكدّس حتمي لـ \u2066wcR(w)\u2069",
               "prompt": [
                 {
                   "text": "ابنِ أوتومات مكدّس حتميًا للغة "
@@ -2308,7 +2406,7 @@ const m09: ContentModule = {
                   "text": " يحدّد المنتصف، والعلامة الخاصة في القاع تحدّد النهاية."
                 }
               ],
-              "explanation": "هذه الحيلة — رمز خاص لأول عنصر — هي نفسها حيلة S في أوتومات aⁿbⁿ.",
+              "explanation": "هذه الحيلة — رمز خاص لأول عنصر — هي نفسها حيلة S في أوتومات \u2066aⁿbⁿ\u2069.",
               "origin": "teacher-enrichment"
             },
             {
@@ -2316,7 +2414,7 @@ const m09: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "جرّب: wcR(w)",
+              "title": "جرّب: \u2066wcR(w)\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,

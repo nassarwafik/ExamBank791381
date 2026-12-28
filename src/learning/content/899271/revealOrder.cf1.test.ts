@@ -24,7 +24,8 @@ function shown(b: ContentBlock): string {
     if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (k !== "config" && k !== "automaton" && k !== "machine") walk(x, k);
   };
   walk(r);
-  return out.join(" ");
+  // EDU-01 — without the invisible direction marks (LRI / PDI): a sentence that must be hidden cannot pass because of one
+  return out.join(" ").replace(/[\u2066\u2069]/g, "");
 }
 const isWindow = (b: ContentBlock) => b.type === "guided" && (b as { guidedType?: string }).guidedType === "ds-solution";
 const isStatement = (b: ContentBlock) => b.type === "example" && b.mode === "practice";

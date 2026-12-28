@@ -146,7 +146,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m01-l04-p01",
-              "title": "المهمة 1: كلمة فوق Σ = {0,1,2}",
+              "title": "المهمة 1: كلمة فوق \u2066Σ = {0,1,2}\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -181,7 +181,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m01-l05-p01",
-              "title": "تدريبات الوحدة (1)",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -192,7 +192,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m01-l05-p02",
-              "title": "تدريبات الوحدة (2)",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -381,7 +381,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m02-l04-p01",
-              "title": "تدريبات الوحدة (1)",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -392,7 +392,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m02-l04-p02",
-              "title": "تدريبات الوحدة (2)",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -421,7 +421,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m02-l05-p02",
-              "title": "نحلّ معًا: هل ε في اللغة؟",
+              "title": "نحلّ معًا: هل \u2066ε\u2069 في اللغة؟",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -481,7 +481,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m03-l02-p02",
-              "title": "المهمتان 2 و 3: aa مع شرط على النهاية",
+              "title": "المهمتان 2 و \u20663\u2069: \u2066aa\u2069 مع شرط على النهاية",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -660,7 +660,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m03-l07-p01",
-              "title": "تدريبات الوحدة (1)",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -671,7 +671,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m03-l07-p02",
-              "title": "تدريبات الوحدة (2)",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -855,7 +855,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m04-l04-p01",
-              "title": "تدريبات الوحدة (1)",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -866,7 +866,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m04-l04-p02",
-              "title": "تدريبات الوحدة (2)",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1042,7 +1042,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m05-l05-p01",
-              "title": "تدريبات الوحدة (1)",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1053,7 +1053,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m05-l05-p02",
-              "title": "تدريبات الوحدة (2)",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1146,7 +1146,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m06-l02-p02",
-              "title": "البرهان: L = {aⁿbⁿ | n ≥ 1} غير منتظمة",
+              "title": "البرهان: \u2066L = {aⁿbⁿ | n ≥ 1}\u2069 غير منتظمة",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1180,7 +1180,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m06-l03-p01",
-              "title": "تدريبات الوحدة (1)",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1191,7 +1191,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m06-l03-p02",
-              "title": "تدريبات الوحدة (2)",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1209,7 +1209,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m06-l04-p01",
-              "title": "نحلّ معًا: #a(w) < #b(w)",
+              "title": "نحلّ معًا: \u2066#a(w) < #b(w)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1370,7 +1370,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m07-l03-p01",
-              "title": "تدريبات الوحدة (1)",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1381,7 +1381,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m07-l03-p02",
-              "title": "تدريبات الوحدة (2)",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1473,7 +1473,7 @@ const manifest: LearningCourseManifest = {
         },
         {
           "id": "899271-m08-l02",
-          "title": "مثال: aⁿbⁿ",
+          "title": "مثال: \u2066aⁿbⁿ\u2069",
           "order": 2,
           "pages": [
             {
@@ -1520,7 +1520,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m08-l03-p02",
-              "title": "تمرين: (ab)ⁿbⁿ",
+              "title": "تمرين: \u2066(ab)ⁿbⁿ\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1554,7 +1554,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m08-l04-p01",
-              "title": "تدريبات الوحدة (1)",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1565,7 +1565,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m08-l04-p02",
-              "title": "تدريبات الوحدة (2)",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1583,7 +1583,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m08-l05-p01",
-              "title": "نحلّ معًا: aⁿb²ⁿ",
+              "title": "نحلّ معًا: \u2066aⁿb²ⁿ\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1636,7 +1636,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m09-l01-p02",
-              "title": "a²ⁿbᵐcᵏ بحيث k < n + m",
+              "title": "\u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k < n + m\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1714,7 +1714,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m09-l03-p01",
-              "title": "تدريبات الوحدة (1)",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1725,7 +1725,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m09-l03-p02",
-              "title": "تدريبات الوحدة (2)",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1743,7 +1743,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m09-l04-p01",
-              "title": "نحلّ معًا: المرآة المعلّمة wcR(w)",
+              "title": "نحلّ معًا: المرآة المعلّمة \u2066wcR(w)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1836,7 +1836,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m10-l02-p02",
-              "title": "مثال: aⁿbⁿ",
+              "title": "مثال: \u2066aⁿbⁿ\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1848,7 +1848,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m10-l02-p03",
-              "title": "مثال: aⁿbⁿcⁿ — ما لا يستطيعه المكدّس",
+              "title": "مثال: \u2066aⁿbⁿcⁿ\u2069 — ما لا يستطيعه المكدّس",
               "order": 3,
               "source": {
                 "kind": "book",
@@ -1867,7 +1867,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m10-l03-p01",
-              "title": "مثال: f(x) = x + 2",
+              "title": "مثال: \u2066f(x) = x + 2\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1883,7 +1883,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m10-l03-p02",
-              "title": "مثال: X + Y",
+              "title": "مثال: \u2066X + Y\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1951,7 +1951,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m10-l06-p01",
-              "title": "تدريبات الوحدة (1)",
+              "title": "تدريبات الوحدة \u2066(1)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1962,7 +1962,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m10-l06-p02",
-              "title": "تدريبات الوحدة (2)",
+              "title": "تدريبات الوحدة \u2066(2)\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1973,7 +1973,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m10-l06-p03",
-              "title": "تدريبات الوحدة (3): صمّم آلة تورنغ تميّز لغة",
+              "title": "تدريبات الوحدة \u2066(3)\u2069: صمّم آلة تورنغ تميّز لغة",
               "order": 3,
               "source": {
                 "kind": "book",
@@ -1984,7 +1984,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m10-l06-p04",
-              "title": "تدريبات الوحدة (4): صمّم آلة تورنغ تحسب دالة",
+              "title": "تدريبات الوحدة \u2066(4)\u2069: صمّم آلة تورنغ تحسب دالة",
               "order": 4,
               "source": {
                 "kind": "book",
@@ -2002,7 +2002,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m10-l07-p01",
-              "title": "نحلّ معًا: المتناظرات w = R(w)",
+              "title": "نحلّ معًا: المتناظرات \u2066w = R(w)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -2094,7 +2094,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m11-l02-p02",
-              "title": "بجروت 2021: أوتومات مكدّس لـ aⁿbᶠᵒᵒ⁽ⁿ⁾",
+              "title": "بجروت 2021: أوتومات مكدّس لـ \u2066aⁿbᶠᵒᵒ⁽ⁿ⁾\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -2131,7 +2131,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m11-l04-p01",
-              "title": "مراجعة شاملة (1)",
+              "title": "مراجعة شاملة \u2066(1)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -2142,7 +2142,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m11-l04-p02",
-              "title": "مراجعة شاملة (2)",
+              "title": "مراجعة شاملة \u2066(2)\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
