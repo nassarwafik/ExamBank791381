@@ -333,8 +333,8 @@ describe("UX-2 focus foundation", () => {
       for (const group of owners) for (const sel of group) expect(b, name + " must cover " + sel).toContain(sel);
     }
     expect(strip(read("review-pro.css"))).not.toMatch(/transition\s*:|animation\s*:/);            // nothing to cover
-    // the legacy builder scrolling is untouched by UX-8b (App.tsx and, since H2-3, the flat editor's hook)
-    const app = read("App.tsx") + read("flatExam/useLegacyExamEditor.ts");
+    // the legacy builder scrolling is untouched by UX-8b (App.tsx and, since H2-3 and H2-4, the hooks taken out of it)
+    const app = read("App.tsx") + read("flatExam/useLegacyExamEditor.ts") + read("flatExam/useSavedExams.ts");
     expect((app.match(/scrollIntoView\(/g) || []).length).toBe(8);
     expect(app).not.toMatch(/scrollIntoView\([^)]*reducedMotion/);
   });
