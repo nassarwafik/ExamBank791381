@@ -300,6 +300,13 @@ describe("H7-3b-2 RF2 — solution and key content cannot influence the decision
     expect((await decide({ assignments: [hw("hk", { examSnapshot: { questions: [q] } })] }, { question: Object.values(cells).join(" ") })).result, "the whole key pasted").toEqual(NO_MATCH);
   });
 
+  it("the question side keeps its exact rule: a one-token copy of what the student SEES matches (no oracle: the text is visible; reviewer's R16)", async () => {
+    expect(T.matchUnits("dhcp", [T.prepareUnit("DHCP")])).toBe(true);
+    expect(T.matchUnits("dns", [T.prepareUnit("DHCP")])).toBe(false);
+    const visible = hw("hv", { examSnapshot: { questions: [{ id: "q1", type: "short", text: "DHCP" }] } });
+    expect((await decide({ assignments: [visible] }, { question: "dhcp" })).result).toEqual(SIMILAR);
+  });
+
   it("a pasted model answer is no longer refused on solution grounds (no basis, no refusal)", async () => {
     const { result } = await decide({ assignments: [keyed({ modelAnswer: LONG_MODEL }, "سؤال لا يشبه الحل")] }, { question: "هل هذا صحيح؟ " + LONG_MODEL });
     expect(result).toEqual(NO_MATCH);
@@ -354,6 +361,9 @@ describe("H7-3b-2 RF1 M1 / RF2 L1 — what the student never sees is not read; t
   it("hidden tests, the comparator, grading modes and policies, patterns, ids and weights are never read (NEVER_SHOWN_KEYS), nor the model answer (RF2)", () => {
     const q = { id: "QID-SECRET-1", text: "نص السؤال", answer: { modelAnswer: "الحل النموذجي", hiddenTests: [{ id: "T-SECRET", input: "IN-SECRET", expectedOutput: "OUT-SECRET", weight: 3 }], comparator: "CMP-SECRET", gradingMode: "GM-SECRET", compileErrorPolicy: "CEP-SECRET", scoringPolicy: "SP-SECRET", acceptedPatterns: ["PAT-SECRET"], regex: "RX-SECRET" } };
     expect(S.stemOfQuestion(q)).toBe("نص السؤال");
+    // the same keys OUTSIDE the answer object (where the key side would not already hide them) are not read either
+    const top = { id: "QID-SECRET-2", text: "نص السؤال", hiddenTests: [{ id: "T-SECRET", title: "TITLE-SECRET", text: "TEXT-SECRET" }], comparator: { label: "CMP-SECRET" }, gradingMode: { text: "GM-SECRET" }, compileErrorPolicy: { text: "CEP-SECRET" }, pattern: { text: "PAT-SECRET" }, patterns: [{ text: "PATS-SECRET" }], regexes: [{ text: "RXS-SECRET" }], weights: { text: "W-SECRET" } };
+    expect(S.stemOfQuestion(top)).toBe("نص السؤال");
     for (const k of ["hiddenTests", "comparator", "gradingMode", "compileErrorPolicy", "scoringPolicy", "acceptedPatterns", "regex", "id", "weight"]) expect(S.NEVER_SHOWN_KEYS.has(k), k).toBe(true);
   });
 
@@ -372,6 +382,23 @@ describe("H7-3b-2 RF1 M1 / RF2 L1 — what the student never sees is not read; t
     expect((await decide({ assignments: [a] }, { question: "سؤال قصير عن شيء آخر تماما" })).result).toEqual(unknownBy("TEXT_LIMIT"));
     const under = hw("hy", { examSnapshot: { questions: [{ id: "q1", text: "\uFDFA".repeat(Math.floor(S.MAX_TEXT_CHARS / 18) - 1000) }] } });
     expect((await decide({ assignments: [under] }, { question: "سؤال قصير عن شيء آخر تماما" })).result).toEqual(NO_MATCH);
+  });
+
+  it("the bound holds AS READ too: text that SHRINKS under normalization («ا» + madda → «آ») over the bound as read → TEXT_LIMIT, in one unit or in total", async () => {
+    const shrinking = n => "\u0627\u0653".repeat(n);
+    expect(shrinking(10).normalize("NFKC").length).toBe(10);
+    const one = hw("hs", { examSnapshot: { questions: [{ id: "q1", text: shrinking(600000) }] } });
+    expect((await decide({ assignments: [one] }, { question: "سؤال قصير عن شيء آخر تماما" })).result).toEqual(unknownBy("TEXT_LIMIT"));
+    const a1 = hw("h1", { examSnapshot: { questions: [{ id: "q1", text: shrinking(300000) }] } }), a2 = hw("h2", { examSnapshot: { questions: [{ id: "q1", text: shrinking(300000) }] } });
+    expect((await decide({ assignments: [a1] }, { question: "سؤال قصير عن شيء آخر تماما" })).result).toEqual(NO_MATCH);
+    expect((await decide({ assignments: [a1, a2] }, { question: "سؤال قصير عن شيء آخر تماما" })).result).toEqual(unknownBy("TEXT_LIMIT"));
+  });
+
+  it("the bound holds AFTER normalization in total too: two assignments each under it after normalization, together over it → TEXT_LIMIT", async () => {
+    const part = "\uFDFA".repeat(Math.ceil(0.6 * S.MAX_TEXT_CHARS / 18));
+    const a1 = hw("h1", { examSnapshot: { questions: [{ id: "q1", text: part }] } }), a2 = hw("h2", { examSnapshot: { questions: [{ id: "q1", text: part }] } });
+    expect((await decide({ assignments: [a1] }, { question: "سؤال قصير عن شيء آخر تماما" })).result).toEqual(NO_MATCH);
+    expect((await decide({ assignments: [a1, a2] }, { question: "سؤال قصير عن شيء آخر تماما" })).result).toEqual(unknownBy("TEXT_LIMIT"));
   });
 
   it("RF2 (L1) — the measure is exact on plain and mixed text and stops early: the work never exceeds the budget by more than one chunk", () => {
