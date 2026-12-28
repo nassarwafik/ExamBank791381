@@ -58,7 +58,7 @@ describe("BGR28 the real-Chromium gate runs in CI", () => {
     expect(browser).toMatch(/path: \.harness-bgr28\/\n\s+include-hidden-files: true/);
   });
   it("runs on pull requests that touch the module's screens, server, the shell, the harness or itself", () => {
-    for (const f of ["src/bagrutScreens/BagrutPage.tsx", "src/bagrutScreens/bagrutRoute.ts", "src/App.tsx", "src/session/useTeacherSession.ts", "api/src/functions/bagrut-records.js", "api/src/functions/owner-bagrut.js", "api/src/lib/bagrut/scope.js", "browser-harness/learning-l8-api.cjs", "scripts/check-bagrut-browser-bgr28.mjs", ".github/workflows/bagrut-browser-bgr28.yml"]) expect(covered(browser, f), f).toBe(true);
+    for (const f of ["src/bagrutScreens/BagrutPage.tsx", "src/bagrutScreens/bagrutRoute.ts", "src/App.tsx", "src/session/useTeacherSession.ts", "src/flatExam/useLegacyExamEditor.ts", "api/src/functions/bagrut-records.js", "api/src/functions/owner-bagrut.js", "api/src/lib/bagrut/scope.js", "browser-harness/learning-l8-api.cjs", "scripts/check-bagrut-browser-bgr28.mjs", ".github/workflows/bagrut-browser-bgr28.yml"]) expect(covered(browser, f), f).toBe(true);
   });
 });
 
