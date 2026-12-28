@@ -155,7 +155,8 @@ const m09: ContentModule = {
                   "explanation": "نسحب من القمة: A ثم A. يبقى S الذي دُفع أولًا. إن أخطأت، فارجع إلى «المكدّس» في الوحدة 8."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -765,7 +766,8 @@ const m09: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m09-l01-p03-b08",
@@ -1809,7 +1811,8 @@ const m09: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم أوتومات مكدّس: صمّم أوتومات مكدّس حتميًا يقبل اللغة {aⁿbⁿ⁺ᵐcᵐ | n, m ≥ 1}."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -4116,7 +4119,8 @@ const m09: ContentModule = {
                   "explanation": "أوتومات غير حتمي يخمّن في البداية أي أوتومات يشغّل. للتقاطع نحتاج مكدّسين معًا، وليس لدينا إلا واحد."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m09-l03-p03-b04",

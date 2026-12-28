@@ -147,7 +147,8 @@ const m05: ContentModule = {
                   "explanation": "في الحتمي انتقال واحد على الأكثر لكل حالة ورمز. هذه الوحدة تترك هذا الشرط. إن أخطأت، فارجع إلى الوحدة 2."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2531,7 +2532,8 @@ const m05: ContentModule = {
                 "ltr",
                 "rtl"
               ],
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m05-l03-p04-b05",
@@ -2566,7 +2568,8 @@ const m05: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m05-l03-p04-b06",
@@ -2687,7 +2690,8 @@ const m05: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم أوتومات للغة: ارسم في دفترك أوتومات غير حتمي للكلمات فوق {a, b} التي تنتهي بـ ab أو بـ ba. حوّله بجدول المجموعات، وابنِ هنا الأوتومات الحتمي الكامل."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -4527,7 +4531,8 @@ const m05: ContentModule = {
                   "explanation": "وصل مسار واحد على الأقل إلى q2، وهذا يكفي."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m05-l05-p03-b04",

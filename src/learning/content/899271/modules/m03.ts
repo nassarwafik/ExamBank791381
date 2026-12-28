@@ -151,7 +151,8 @@ const m03: ContentModule = {
                   "explanation": "سهم واحد لكل رمز، والأبجدية فيها رمزان. إن أخطأت، فارجع إلى «تعريف الأوتومات المنتهي الحتمي الكامل» في الوحدة 2."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -429,7 +430,8 @@ const m03: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l02-p03-b04",
@@ -464,7 +466,8 @@ const m03: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l02-p03-b05",
@@ -1072,7 +1075,8 @@ const m03: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم أوتومات للغة: ابنِ أوتومات منتهيًا حتميًا كاملًا يقبل لغة كل الكلمات فوق {a,b} التي تحوي التسلسل aa. حاول دون الرجوع إلى الصفحة السابقة."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l02-p04-b02",
@@ -1107,7 +1111,8 @@ const m03: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l02-p04-b03",
@@ -1124,7 +1129,8 @@ const m03: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l02-p04-b04",
@@ -1258,7 +1264,8 @@ const m03: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم أوتومات للغة: ابنِ الآلة المطلوبة في البند ج فوق {a,b}: الكلمة تحوي التسلسل aa، والرمز b لا يظهر فيها أبدًا، أو يظهر مرتين أو أربع مرات، وهكذا."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l02-p04-b06",
@@ -2258,7 +2265,8 @@ const m03: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l03-p03-b05",
@@ -5849,7 +5857,8 @@ const m03: ContentModule = {
                   "explanation": "للباقي ثلاث قيم فقط: 0 و 1 و 2، فتكفي ثلاث حالات. العدد كله لا حدّ له، فلا تكفيه حالات منتهية."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l07-p03-b04",

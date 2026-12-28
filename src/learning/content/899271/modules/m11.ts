@@ -141,7 +141,8 @@ const m11: ContentModule = {
                   "explanation": "نقارن عددين بلا حدّ، فلا تكفي حالات منتهية، والمكدّس يكفي. آلة تورنغ تستطيع أيضًا، لكنها أقوى مما نحتاج."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1336,7 +1337,8 @@ const m11: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم آلة تورنغ: صمّم آلة تورنغ تحسب f(x, y, z): إذا كان x = 0 فالناتج y + z؛ إذا كان x > 0 وزوجيًا فالناتج x + y؛ إذا كان x فرديًا فالناتج x. المدخل 1ˣ#1ʸ#1ᶻ، والناتج بين علامتي $. مدخلات من شكل آخر لا تُفحص."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m11-l01-p04-b06",
@@ -2705,7 +2707,8 @@ const m11: ContentModule = {
                   "explanation": "نقارن ثلاثة أعداد بلا حدّ. مكدّس واحد لا يكفي، والشريط يسمح بالرجوع والتعليم."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m11-l04-p03-b04",

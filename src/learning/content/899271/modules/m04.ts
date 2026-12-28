@@ -151,7 +151,8 @@ const m04: ContentModule = {
                   "explanation": "ab هي الكلمة الوحيدة الموجودة في المجموعتين. إن أخطأت، فراجع درس «المجموعات» في الوحدة 1."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2447,7 +2448,8 @@ const m04: ContentModule = {
                 "ltr",
                 "rtl"
               ],
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m04-l02-p06-b05",
@@ -2482,7 +2484,8 @@ const m04: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m04-l02-p06-b06",
@@ -2613,7 +2616,8 @@ const m04: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم أوتومات للغة: صمّم أوتومات منتهيًا حتميًا كاملًا لكل الكلمات فوق {a, b} التي يقبل فيها عدد a القسمة على 3، وفيها b مرة واحدة على الأقل."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2751,7 +2755,8 @@ const m04: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m04-l02-p07-b04",
@@ -4218,7 +4223,8 @@ const m04: ContentModule = {
                   "explanation": "الاتحاد يحتاج نجاح واحد على الأقل، والتقاطع يحتاج نجاح الاثنين."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m04-l04-p03-b04",

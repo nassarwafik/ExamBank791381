@@ -162,7 +162,8 @@ const m07: ContentModule = {
                   "explanation": "الكلمة الفارغة لا رمز أول لها، فهي لا تبدأ بـ a، ولذلك تنتمي إلى المتمّمة. ينساها كثيرون."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2791,7 +2792,8 @@ const m07: ContentModule = {
                   "explanation": "«تليها» تسلسل. «ليست في B» متمّمة، ومعها تقاطع مع A. «أو» اتحاد. «و» تقاطع."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -3002,7 +3004,8 @@ const m07: ContentModule = {
                   "explanation": "aaab فيها 3 مرات a ومرة واحدة b: المجموع 4 زوجي، فهي في L. لكنها ليست في \u2066A₀ · B₀\u2069، لأن 3 فردي. أما aabb و \u2066ε\u2069 فهما في الطرفين معًا، و aab ليست في أي منهما."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -3231,7 +3234,8 @@ const m07: ContentModule = {
                   "explanation": "مثال مضاد: \u2066L1 = {aⁿbⁿ | n ≥ 1}\u2069، و L2 هي المتمّمة \u2066L̄1\u2069. الاتحاد هو كل الكلمات فوق \u2066{a, b}\u2069، وهي لغة منتظمة. لكن L1 غير منتظمة."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m07-l02-p09-b09",
@@ -3245,7 +3249,8 @@ const m07: ContentModule = {
                   "explanation": "سبب عام: اللغات المنتظمة منغلقة على المتمّمة. متمّمة \u2066L̄\u2069 هي L نفسها، إذن L منتظمة. هذا صحيح لكل لغة L."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m07-l02-p09-b10",
@@ -3259,7 +3264,8 @@ const m07: ContentModule = {
                   "explanation": "سبب عام: لو كانت L2 منتظمة، لكان التقاطع \u2066L1 ∩ L2\u2069 منتظمًا حسب الانغلاق. لكنه غير منتظم. إذن L2 غير منتظمة."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m07-l02-p09-b11",
@@ -3273,7 +3279,8 @@ const m07: ContentModule = {
                   "explanation": "مثال مضاد: L1 كل الكلمات فوق \u2066{a, b}\u2069، و \u2066L2 = {aⁿbⁿ | n ≥ 0}\u2069. الكلمة الفارغة في L2، لذلك كل كلمة w هي \u2066w · ε\u2069، أي إن \u2066L1 · L2\u2069 هي كل الكلمات. وهي لغة منتظمة. (L2 غير منتظمة بالبرهان نفسه الذي رأيناه في الوحدة 6.)"
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m07-l02-p09-b12",
@@ -4792,7 +4799,8 @@ const m07: ContentModule = {
                   "explanation": "إذا كانت L1 هي \u2066Σ*\u2069 فالاتحاد \u2066Σ*\u2069 مهما كانت L2. لذلك لا يمكن أن نستنتج شيئًا عنها."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m07-l03-p03-b04",

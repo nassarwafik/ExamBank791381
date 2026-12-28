@@ -133,7 +133,8 @@ const m06: ContentModule = {
                   "explanation": "في \u2066aⁿbⁿ\u2069 الحرف n واحد، فالعددان متساويان. هنا 3 و 2. إن أخطأت، فراجع معنى القوة في الوحدة 1."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1600,7 +1601,8 @@ const m06: ContentModule = {
                   "explanation": "قد يفرّق الأوتومات بين aa و aaa بحالتين مختلفتين. المؤكّد فقط أن في W كلمتين مختلفتين تشتركان في حالة، ولا نعرف أي كلمتين. لذلك يجب أن يصلح البرهان لكل \u2066i ≠ j\u2069."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1690,7 +1692,8 @@ const m06: ContentModule = {
                   "explanation": "W يجب أن تكون غير منتهية، لذلك \u2066{a, aa, aaa}\u2069 لا تصلح. واللاحقة \u2066b²ⁱ\u2069 تكمل \u2066aⁱ\u2069 بالضبط: عدد b هو ضعف i. اللاحقة \u2066bⁱ\u2069 لا تصلح: \u2066aⁱbⁱ\u2069 ليست في اللغة."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m06-l02-p05-b03",
@@ -1722,7 +1725,8 @@ const m06: ContentModule = {
                   "explanation": "نفحص الكلمة حسب شرط اللغة فقط: مع j مرات a يجب أن يأتي b بعدد 2j. لا يجوز أن نستعمل الأوتومات هنا، لأن التناقض يأتي من المقارنة بين اللغة والأوتومات."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -4219,7 +4223,8 @@ const m06: ContentModule = {
                   "explanation": "aabb في اللغة، أما aaaaabb فليست فيها، والأوتومات يعطي الكلمتين الجواب نفسه. هذا تناقض."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m06-l03-p03-b04",

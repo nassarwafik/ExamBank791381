@@ -168,7 +168,8 @@ const m01: ContentModule = {
                   "explanation": "الكلمة سلسلة مرتّبة. الرموز نفسها بترتيب آخر تعطي كلمة أخرى. تذكّر هذا في كل الوحدة."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2292,7 +2293,8 @@ const m01: ContentModule = {
                   "explanation": "\u2066ε\u2069 كلمة مثل غيرها، فنعدّها: \u2066ε\u2069 و a و aa. المجموع ثلاث كلمات."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m01-l05-p03-b04",

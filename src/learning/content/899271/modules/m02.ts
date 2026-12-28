@@ -144,7 +144,8 @@ const m02: ContentModule = {
                   "explanation": "الكلمة 01 أول رمز فيها 0. أما \u2066ε\u2069 فلا رمز أول لها. إن أخطأت، فارجع إلى «الأبجدية والكلمة واللغة» في الوحدة 1."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2685,7 +2686,8 @@ const m02: ContentModule = {
                   "explanation": "لكل حالة انتقال واحد لكل رمز: \u20663 × 2 = 6\u2069. السهم المكتوب عليه \u2066a,b\u2069 يُعدّ انتقالين."
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m02-l04-p03-b04",
