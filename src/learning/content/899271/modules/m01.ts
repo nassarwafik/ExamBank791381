@@ -171,7 +171,7 @@ const m01: ContentModule = {
             {
               "id": "m01-l02-p01-b03",
               "type": "table",
-              "caption": "أمثلة على المجموعات",
+              "caption": "أمثلة على المجموعات (معنى \u2066aⁿ\u2069 والخط | في الصندوق آخر الصفحة)",
               "headers": [
                 "النوع",
                 "أمثلة"
@@ -179,11 +179,11 @@ const m01: ContentModule = {
               "rows": [
                 [
                   "مجموعات منتهية",
-                  "A = {a, b, c}"
+                  "\u2066A = {a, b, c}\u2069"
                 ],
                 [
                   "",
-                  "B = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}"
+                  "\u2066B = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}\u2069"
                 ],
                 [
                   "",
@@ -191,11 +191,11 @@ const m01: ContentModule = {
                 ],
                 [
                   "مجموعات غير منتهية",
-                  "L = {aⁿbᵐ | n, m ≥ 0}"
+                  "\u2066L = {aⁿbᵐ | n, m ≥ 0}\u2069"
                 ],
                 [
                   "",
-                  "L = {abᵐ | m ≥ 0}"
+                  "\u2066L = {abᵐ | m ≥ 0}\u2069"
                 ]
               ],
               "origin": "book"
@@ -300,6 +300,106 @@ const m01: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m01-l02-p01-b08",
+              "type": "callout",
+              "kind": "clarification",
+              "title": "كيف نقرأ هذه الكتابة؟",
+              "spans": [
+                {
+                  "text": "القوة",
+                  "style": "strong"
+                },
+                {
+                  "text": " تعني كم مرة نكتب الرمز متتاليًا: "
+                },
+                {
+                  "text": "a³ = aaa",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، و "
+                },
+                {
+                  "text": "a¹ = a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، و "
+                },
+                {
+                  "text": "a⁰",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " لا نكتب أيّ "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " (الكلمة الفارغة "
+                },
+                {
+                  "text": "ε",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، نشرحها بعد قليل). ومثلًا "
+                },
+                {
+                  "text": "a²b³ = aabbb",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". "
+                },
+                {
+                  "text": "الخط",
+                  "style": "strong"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "|",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " داخل القوسين يُقرأ «بحيث»: "
+                },
+                {
+                  "text": "{aⁿbᵐ | n, m ≥ 0}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " هي كل الكلمات "
+                },
+                {
+                  "text": "aⁿbᵐ",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " بحيث "
+                },
+                {
+                  "text": "n",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "m",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " عددان صحيحان لا يقلّان عن 0."
+                }
+              ],
+              "origin": "teacher-enrichment"
             }
           ]
         },
@@ -368,7 +468,7 @@ const m01: ContentModule = {
               "type": "visual",
               "visualId": "899271/u01/subset-venn",
               "alt": "دائرة A داخل دائرة B: كل عنصر في A هو أيضًا في B",
-              "title": "A ⊆ B",
+              "title": "\u2066A ⊆ B\u2069",
               "origin": "teacher-enrichment"
             },
             {
@@ -494,11 +594,28 @@ const m01: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " هي تجمّع منتهٍ من الرموز من أبجدية اللغة. نرمز لها: "
+                  "text": " هي تسلسل منتهٍ من رموز أبجدية اللغة. نرمز لها: "
                 },
                 {
                   "text": "w",
                   "dir": "ltr"
+                },
+                {
+                  "text": ". ترتيب الرموز مهم، والتكرار مهم: "
+                },
+                {
+                  "text": "ab ≠ ba",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، و "
+                },
+                {
+                  "text": "a ≠ aa",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". (في المجموعة لا يهم أيّ منهما.)"
                 }
               ],
               "origin": "book"
@@ -793,7 +910,7 @@ const m01: ContentModule = {
       "pages": [
         {
           "id": "899271-m01-l04-p01",
-          "title": "المهمة 1: كلمة فوق Σ = {0,1,2}",
+          "title": "المهمة 1: كلمة فوق \u2066Σ = {0,1,2}\u2069",
           "order": 1,
           "source": {
             "kind": "book",
@@ -815,13 +932,13 @@ const m01: ContentModule = {
               "type": "example",
               "mode": "solved",
               "title": "المهمة 1",
-              "prompt": "معطاة الكلمة w = 01102 فوق الأبجدية Σ = {0,1,2}. أ. أعط مثالًا لثلاث كلمات جزئية من w. ب. ما أقصر بادئة للكلمة؟ وما أطولها؟ ج. أعط مثالًا لثلاث لواحق للكلمة. د. ما طول الكلمة؟",
+              "prompt": "معطاة الكلمة \u2066w = 01102\u2069 فوق الأبجدية \u2066Σ = {0,1,2}\u2069. أ. أعط مثالًا لثلاث كلمات جزئية من w. ب. ما أقصر بادئة للكلمة؟ وما أطولها؟ ج. أعط مثالًا لثلاث لواحق للكلمة. د. ما طول الكلمة؟",
               "steps": [
                 {
-                  "text": "ب. أقصر بادئة لأي كلمة هي الكلمة الفارغة ε. وأطول بادئة لأي كلمة هي الكلمة نفسها: 01102."
+                  "text": "ب. أقصر بادئة لأي كلمة هي الكلمة الفارغة \u2066ε\u2069. وأطول بادئة لأي كلمة هي الكلمة نفسها: 01102."
                 },
                 {
-                  "text": "د. |w| = |01102| = 5"
+                  "text": "د. \u2066|w| = |01102| = 5\u2069"
                 }
               ],
               "result": "البندان أ و ج متروكان للطالب في الشرائح.",
@@ -833,7 +950,7 @@ const m01: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "classify",
-                "prompt": "للبندين أ و ج: صنّف كل كلمة بالنسبة إلى w = 01102 (الكلمة الجزئية قطعة متتالية منها):",
+                "prompt": "للبندين أ و ج: صنّف كل كلمة بالنسبة إلى \u2066w = 01102\u2069 (الكلمة الجزئية قطعة متتالية منها):",
                 "groups": [
                   {
                     "id": "g1",
@@ -884,7 +1001,7 @@ const m01: ContentModule = {
                   "c7": "g2"
                 },
                 "feedback": {
-                  "explanation": "الكلمات الجزئية قطع متتالية من 01102: 011 (الرموز 1–3)، 110 (2–4)، 102 (3–5)، 02 (4–5). أما 012 و 201 و 00 فلا تظهر متتالية فيها."
+                  "explanation": "الكلمات الجزئية قطع متتالية من \u206601102\u2069: \u2066011\u2069 (الرموز \u20661\u2069–\u20663\u2069)، \u2066110\u2069 (\u20662\u2069–\u20664\u2069)، \u2066102\u2069 (\u20663\u2069–\u20665\u2069)، \u206602\u2069 (\u20664\u2069–\u20665\u2069). أما 012 و 201 و 00 فلا تظهر متتالية فيها."
                 }
               },
               "origin": "teacher-enrichment"
@@ -895,28 +1012,28 @@ const m01: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "أي مجموعة هي ثلاث لواحق للكلمة w = 01102؟",
+                "prompt": "أي مجموعة هي ثلاث لواحق للكلمة \u2066w = 01102\u2069؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "2، 02، 102",
+                    "text": "\u20662\u2069، \u206602\u2069، \u2066102\u2069",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "0، 01، 011"
+                    "text": "\u20660\u2069، \u206601\u2069، \u2066011\u2069"
                   },
                   {
                     "id": "o3",
-                    "text": "1، 10، 110"
+                    "text": "\u20661\u2069، \u206610\u2069، \u2066110\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "2، 20، 201"
+                    "text": "\u20662\u2069، \u206620\u2069، \u2066201\u2069"
                   }
                 ],
                 "feedback": {
-                  "explanation": "اللاحقة نهاية الكلمة: 2، ثم 02، ثم 102، ثم 1102، ثم 01102 (و ε)."
+                  "explanation": "اللاحقة نهاية الكلمة: 2، ثم 02، ثم 102، ثم 1102، ثم 01102 (و \u2066ε\u2069)."
                 }
               },
               "origin": "teacher-enrichment"
@@ -996,8 +1113,8 @@ const m01: ContentModule = {
               "type": "visual",
               "visualId": "899271/u01/languages-nested",
               "alt": "ثلاث دوائر متداخلة: L1 داخل L2 داخل L3",
-              "title": "L1 ⊆ L2 ⊆ L3",
-              "caption": "الكلمة aⁿbⁿ هي حالة خاصة من aⁿbᵐ، و n, m ≥ 1 حالة خاصة من n, m ≥ 0.",
+              "title": "\u2066L1 ⊆ L2 ⊆ L3\u2069",
+              "caption": "الكلمة \u2066aⁿbⁿ\u2069 هي حالة خاصة من \u2066aⁿbᵐ\u2069، و \u2066n, m ≥ 1\u2069 حالة خاصة من \u2066n, m ≥ 0\u2069.",
               "origin": "teacher-enrichment"
             },
             {
@@ -1020,7 +1137,7 @@ const m01: ContentModule = {
               ],
               "rows": [
                 [
-                  "1) L1 ⊆ L2",
+                  "\u20661\u2069) \u2066L1 ⊆ L2\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -1031,7 +1148,7 @@ const m01: ContentModule = {
                   }
                 ],
                 [
-                  "2) L2 ⊆ L3",
+                  "\u20662\u2069) \u2066L2 ⊆ L3\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -1042,7 +1159,7 @@ const m01: ContentModule = {
                   }
                 ],
                 [
-                  "3) L3 ⊆ L1",
+                  "\u20663\u2069) \u2066L3 ⊆ L1\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -1053,7 +1170,7 @@ const m01: ContentModule = {
                   }
                 ],
                 [
-                  "4) ε ∈ L1",
+                  "\u20664\u2069) \u2066ε ∈ L1\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -1064,7 +1181,7 @@ const m01: ContentModule = {
                   }
                 ],
                 [
-                  "5) ε ∈ L2",
+                  "\u20665\u2069) \u2066ε ∈ L2\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -1075,7 +1192,7 @@ const m01: ContentModule = {
                   }
                 ],
                 [
-                  "6) ε ∈ L3",
+                  "\u20666\u2069) \u2066ε ∈ L3\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -1086,7 +1203,7 @@ const m01: ContentModule = {
                   }
                 ],
                 [
-                  "7) aa ∈ L1",
+                  "\u20667\u2069) \u2066aa ∈ L1\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -1097,7 +1214,7 @@ const m01: ContentModule = {
                   }
                 ],
                 [
-                  "8) aa ∈ L2",
+                  "\u20668\u2069) \u2066aa ∈ L2\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -1108,7 +1225,7 @@ const m01: ContentModule = {
                   }
                 ],
                 [
-                  "9) aa ∈ L3",
+                  "\u20669\u2069) \u2066aa ∈ L3\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -1119,7 +1236,7 @@ const m01: ContentModule = {
                   }
                 ],
                 [
-                  "10) b ∈ L3",
+                  "\u206610\u2069) \u2066b ∈ L3\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -1130,7 +1247,7 @@ const m01: ContentModule = {
                   }
                 ],
                 [
-                  "11) ba ∈ L1",
+                  "\u206611\u2069) \u2066ba ∈ L1\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -1154,37 +1271,37 @@ const m01: ContentModule = {
               "title": "حل المهمة 2: التعليل",
               "steps": [
                 {
-                  "text": "1) صحيح: حالة خاصة (n = m)."
+                  "text": "صحيح: حالة خاصة \u2066(n = m)\u2069."
                 },
                 {
-                  "text": "2) صحيح: كل كلمة في L2 هي في L3 (n, m ≥ 1 جزء من n, m ≥ 0)."
+                  "text": "صحيح: كل كلمة في L2 هي في \u2066L3\u2069 (\u2066n, m ≥ 1\u2069 جزء من \u2066n, m ≥ 0\u2069)."
                 },
                 {
-                  "text": "3) غير صحيح: مثلًا aab في L3 وليست في L1."
+                  "text": "غير صحيح: مثلًا aab في L3 وليست في L1."
                 },
                 {
-                  "text": "4) غير صحيح: أقصر كلمة في اللغة هي ab عندما n = 1."
+                  "text": "غير صحيح: أقصر كلمة في اللغة هي ab عندما \u2066n = 1\u2069."
                 },
                 {
-                  "text": "5) غير صحيح: أقصر كلمة في اللغة هي ab عندما n = m = 1."
+                  "text": "غير صحيح: أقصر كلمة في اللغة هي ab عندما \u2066n = m = 1\u2069."
                 },
                 {
-                  "text": "6) صحيح: أقصر كلمة في اللغة عندما n = m = 0 هي ε."
+                  "text": "صحيح: أقصر كلمة في اللغة عندما \u2066n = m = 0\u2069 هي \u2066ε\u2069."
                 },
                 {
-                  "text": "7) غير صحيح: في اللغة يجب أن يساوي عدد a عدد b."
+                  "text": "غير صحيح: في اللغة يجب أن يساوي عدد a عدد b."
                 },
                 {
-                  "text": "8) غير صحيح: يجب أن يكون في الكلمة b واحد على الأقل (m ≥ 1)."
+                  "text": "غير صحيح: يجب أن يكون في الكلمة b واحد على الأقل \u2066(m ≥ 1)\u2069."
                 },
                 {
-                  "text": "9) صحيح: n = 2، m = 0."
+                  "text": "صحيح: \u2066n = 2\u2069، \u2066m = 0\u2069."
                 },
                 {
-                  "text": "10) صحيح: n = 0، m = 1."
+                  "text": "صحيح: \u2066n = 0\u2069، \u2066m = 1\u2069."
                 },
                 {
-                  "text": "11) غير صحيح: لا يوجد a بعد b."
+                  "text": "غير صحيح: لا يوجد a بعد b."
                 }
               ],
               "origin": "book"
@@ -1200,7 +1317,7 @@ const m01: ContentModule = {
       "pages": [
         {
           "id": "899271-m01-l05-p01",
-          "title": "تدريبات الوحدة (1)",
+          "title": "تدريبات الوحدة \u2066(1)\u2069",
           "order": 1,
           "source": {
             "kind": "book",
@@ -1216,7 +1333,7 @@ const m01: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ما طول الكلمة w = abba؟",
+                "prompt": "ما طول الكلمة \u2066w = abba\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1237,7 +1354,7 @@ const m01: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "|abba| = 4: أربعة رموز a، b، b، a."
+                  "explanation": "\u2066|abba| = 4\u2069: أربعة رموز \u2066a\u2069، \u2066b\u2069، \u2066b\u2069، \u2066a\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1248,10 +1365,10 @@ const m01: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "الكلمة الفارغة ε كلمة طولها 0.",
+                "prompt": "الكلمة الفارغة \u2066ε\u2069 كلمة طولها 0.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "ε كلمة بلا رموز، فطولها |ε| = 0."
+                  "explanation": "\u2066ε\u2069 كلمة بلا رموز، فطولها \u2066|ε| = 0\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1262,7 +1379,7 @@ const m01: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "أي مما يلي ليست بادئة للكلمة w = abc؟",
+                "prompt": "أي مما يلي ليست بادئة للكلمة \u2066w = abc\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1271,7 +1388,7 @@ const m01: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "ε"
+                    "text": "\u2066ε\u2069"
                   },
                   {
                     "id": "o3",
@@ -1283,7 +1400,7 @@ const m01: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "البادئة بداية الكلمة: ε، a، ab، abc. أما bc فلاحقة وليست بادئة."
+                  "explanation": "البادئة بداية الكلمة: \u2066ε\u2069، \u2066a\u2069، \u2066ab\u2069، \u2066abc\u2069. أما bc فلاحقة وليست بادئة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1294,7 +1411,7 @@ const m01: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "classify",
-                "prompt": "صنّف كل كلمة: هل تنتمي إلى اللغة L = {aⁿbⁿ | n ≥ 1}؟",
+                "prompt": "صنّف كل كلمة: هل تنتمي إلى اللغة \u2066L = {aⁿbⁿ | n ≥ 1}\u2069؟",
                 "groups": [
                   {
                     "id": "g1",
@@ -1320,7 +1437,7 @@ const m01: ContentModule = {
                   },
                   {
                     "id": "c4",
-                    "text": "ε"
+                    "text": "\u2066ε\u2069"
                   },
                   {
                     "id": "c5",
@@ -1340,7 +1457,7 @@ const m01: ContentModule = {
                   "c6": "g2"
                 },
                 "feedback": {
-                  "explanation": "في L عدد a يساوي عدد b، وكل a قبل كل b، و n ≥ 1. لذلك ε خارجها (n = 0 غير مسموح)، و aab خارجها (2 ≠ 1)، و ba خارجها (b قبل a)."
+                  "explanation": "في L عدد a يساوي عدد b، وكل a قبل كل b، و \u2066n ≥ 1\u2069. لذلك \u2066ε\u2069 خارجها (\u2066n = 0\u2069 غير مسموح)، و aab خارجها \u2066(2 ≠ 1)\u2069، و ba خارجها (b قبل a)."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1375,7 +1492,7 @@ const m01: ContentModule = {
                   "w2": "اللغة"
                 },
                 "feedback": {
-                  "explanation": "الأبجدية Σ منتهية دائمًا وغير خالية. أما اللغة فقد تكون منتهية أو غير منتهية، وهي مجموعة كلمات."
+                  "explanation": "الأبجدية \u2066Σ\u2069 منتهية دائمًا وغير خالية. أما اللغة فقد تكون منتهية أو غير منتهية، وهي مجموعة كلمات."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1384,7 +1501,7 @@ const m01: ContentModule = {
         },
         {
           "id": "899271-m01-l05-p02",
-          "title": "تدريبات الوحدة (2)",
+          "title": "تدريبات الوحدة \u2066(2)\u2069",
           "order": 2,
           "source": {
             "kind": "book",
@@ -1404,11 +1521,11 @@ const m01: ContentModule = {
                 "left": [
                   {
                     "id": "l1",
-                    "text": "Σ"
+                    "text": "\u2066Σ\u2069"
                   },
                   {
                     "id": "l2",
-                    "text": "ε"
+                    "text": "\u2066ε\u2069"
                   },
                   {
                     "id": "l3",
@@ -1416,7 +1533,7 @@ const m01: ContentModule = {
                   },
                   {
                     "id": "l4",
-                    "text": "|w|"
+                    "text": "\u2066|w|\u2069"
                   },
                   {
                     "id": "l5",
@@ -1453,7 +1570,7 @@ const m01: ContentModule = {
                   "l5": "r5"
                 },
                 "feedback": {
-                  "explanation": "Σ الأبجدية، ε الكلمة الفارغة (طولها 0)، ∅ المجموعة الخالية (لا عناصر فيها)، |w| طول الكلمة، ⊆ مجموعة جزئية."
+                  "explanation": "\u2066Σ\u2069 الأبجدية، \u2066ε\u2069 الكلمة الفارغة (طولها 0)، ∅ المجموعة الخالية (لا عناصر فيها)، \u2066|w|\u2069 طول الكلمة، ⊆ مجموعة جزئية."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1464,10 +1581,10 @@ const m01: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "اللغة {ε} هي نفسها اللغة ∅.",
+                "prompt": "اللغة \u2066{ε}\u2069 هي نفسها اللغة ∅.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "{ε} لغة فيها كلمة واحدة هي الكلمة الفارغة، أما ∅ فلغة لا كلمة فيها أبدًا."
+                  "explanation": "\u2066{ε}\u2069 لغة فيها كلمة واحدة هي الكلمة الفارغة، أما ∅ فلغة لا كلمة فيها أبدًا."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1478,7 +1595,7 @@ const m01: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "كم بادئة مختلفة للكلمة w = 0110 (مع ε والكلمة نفسها)؟",
+                "prompt": "كم بادئة مختلفة للكلمة \u2066w = 0110\u2069 (مع \u2066ε\u2069 والكلمة نفسها)؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1499,7 +1616,7 @@ const m01: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "البادئات: ε، 0، 01، 011، 0110 — خمس. لكل كلمة طولها n بالضبط n + 1 بادئة."
+                  "explanation": "البادئات: \u2066ε\u2069، \u20660\u2069، \u206601\u2069، \u2066011\u2069، \u20660110\u2069 — خمس. لكل كلمة طولها n بالضبط \u2066n + 1\u2069 بادئة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1510,10 +1627,10 @@ const m01: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "{b, ab} ⊆ {aⁿbᵐ | n, m ≥ 0}",
+                "prompt": "\u2066{b, ab} ⊆ {aⁿbᵐ | n, m ≥ 0}\u2069",
                 "answer": true,
                 "feedback": {
-                  "explanation": "b: n = 0، m = 1. ab: n = 1، m = 1. كلتاهما في اللغة، فالمجموعة جزئية منها."
+                  "explanation": "\u2066b\u2069: \u2066n = 0\u2069، \u2066m = 1\u2069. \u2066ab\u2069: \u2066n = 1\u2069، \u2066m = 1\u2069. كلتاهما في اللغة، فالمجموعة جزئية منها."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1523,10 +1640,10 @@ const m01: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "shortInput",
-                "prompt": "ما أقصر كلمة في اللغة L = {aⁿbᵐ | n ≥ 2، m ≥ 1}؟ (اكتب الكلمة)",
+                "prompt": "ما أقصر كلمة في اللغة \u2066L = {aⁿbᵐ | n ≥ 2، m ≥ 1}\u2069؟ (اكتب الكلمة)",
                 "answer": "aab",
                 "feedback": {
-                  "explanation": "أصغر قيم مسموحة: n = 2، m = 1، فالكلمة aab وطولها 3."
+                  "explanation": "أصغر قيم مسموحة: \u2066n = 2\u2069، \u2066m = 1\u2069، فالكلمة aab وطولها 3."
                 }
               },
               "origin": "teacher-enrichment"
