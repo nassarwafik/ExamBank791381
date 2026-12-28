@@ -104,7 +104,7 @@ import type { AssignmentDrill, AssignmentDrillTarget } from "./assignments/drill
 import type { LessonCompose, LessonComposeTarget } from "./tutoring/lessonCompose";
 import { QuestionTextBlock } from "./questionContent";
 import { buildReplacementWithHistory, cloneQuestion, defaultExamMetadata, difficultyNames, extractIpRanges, getHistory, getRedoStack, getWordBank, rebuildSummary, typeNames } from "./flatExam/flatExamModel";
-import { loadFlatExamTools } from "./flatExam/loadTools";   // H2-1 — the export, the AI / bank actions, the repair and the templates load on demand
+import { FLAT_TOOLS_ERROR_TEXT, loadFlatExamTools } from "./flatExam/loadTools";   // H2-1 — the export, the AI / bank actions, the repair and the templates load on demand
 import { buildQualityIssues, questionHasAnswer, type QualityIssue, type QualityIssueCode } from "./examDraftQualityChecks";
 export { buildQualityIssues, type QualityIssue, type QualityIssueCode };
 import { normalizeExamTheme, EXAM_THEMES, THEME_LABELS } from "./examTheme";
@@ -2706,17 +2706,27 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
     }
   }
 
+  // H2-1 — the exam as it is now, for a repair that had to wait for its tool.
+  const latestExamRef = useRef(exam);
+  useEffect(() => { latestExamRef.current = exam; });
+
   async function runAutoFix() {
     if (!exam || autoFixBusy) {
       return;
     }
 
     setAutoFixBusy(true);
-    setPreAutoFixSnapshot(JSON.parse(JSON.stringify(exam)) as ExamDraft);
 
     try {
       const { repairExam } = await loadFlatExamTools();
-      const { finalExam, finalIssues, fixedCount } = await repairExam(apiRequest, exam, setAutoFixProgress);
+      // What the teacher changed while the tool was loading is part of what is repaired; an exam opened meanwhile is not.
+      const current = latestExamRef.current;
+      if (!current || current.examId !== exam.examId) {
+        return;
+      }
+      setBuilderError(shown => shown === FLAT_TOOLS_ERROR_TEXT ? "" : shown);
+      setPreAutoFixSnapshot(JSON.parse(JSON.stringify(current)) as ExamDraft);
+      const { finalExam, finalIssues, fixedCount } = await repairExam(apiRequest, current, setAutoFixProgress);
 
       setAutoFixProgress(null);
 
@@ -2733,8 +2743,7 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
       }
     }
     catch (error) {
-      // Only the tool itself can fail to load (a failed request is one question's remark): nothing was repaired, so nothing to undo.
-      setPreAutoFixSnapshot(preAutoFixSnapshot);
+      // The tool did not load, so nothing was repaired (a failed request never comes here: it is one question's remark).
       setBuilderError(error instanceof Error ? error.message : "تعذر الإصلاح التلقائي.");
     }
     finally {

@@ -16,7 +16,7 @@ const sha = buf => createHash("sha256").update(buf).digest("hex");
 const FILES = ["src/App.tsx", ...["flatExamModel", "exportForAi", "questionActions", "autoFix", "templates", "examInstruction", "loadTools"].map(f => "src/flatExam/" + f + ".ts")];   // H2-1 moved part of App.tsx here
 const suite = name => "src/App." + name + ".h20.test.tsx";
 const [SESSION, REQUEST, EDITOR, IMAGES, SAVING, EXPORT, SAVED, TEMPLATES, SERVICES, STATE] = ["session", "examRequest", "flatEditor", "questionImages", "saveQuality", "exportForAi", "savedRecovery", "templates", "builderServices", "unsavedAndResets"].map(suite);
-const [LAZY, LAZY_EXAM, LAZY_FAILURE] = ["src/flatExam/lazyTools.h21.test.tsx", "src/flatExam/lazyToolsExam.h21.test.tsx", "src/flatExam/lazyToolsFailure.h21.test.tsx"];   // H2-1
+const [LAZY, LAZY_EXAM, LAZY_FAILURE, LAZY_REPAIR] = ["src/flatExam/lazyTools.h21.test.tsx", "src/flatExam/lazyToolsExam.h21.test.tsx", "src/flatExam/lazyToolsFailure.h21.test.tsx", "src/flatExam/lazyRepair.h21.test.tsx"];   // H2-1
 const mutant = (id, tests, what, find, replace, ...also) => ({ id: "H20-" + id, tests: [tests].flat(), what, edits: [[find, replace], ...also] });
 
 export const MUTANTS = [
@@ -162,7 +162,12 @@ export const MUTANTS = [
   mutant("L2", LAZY_EXAM, "the tools wait for the first click", "if (flatToolsWanted) loadFlatExamTools()", "if (false) loadFlatExamTools()"),
   mutant("L3", LAZY, "the templates panel does not prepare the tools", "Boolean(exam) || templatesOpen;", "Boolean(exam);"),
   mutant("L4", LAZY_FAILURE, "a tool that did not load shows the browser's words", "catch { throw new Error(FLAT_TOOLS_ERROR_TEXT); }", "catch (e) { throw e; }"),
-  mutant("L5", LAZY_FAILURE, "a repair that never ran can be undone", "setPreAutoFixSnapshot(preAutoFixSnapshot);", ""),
+  mutant("L5", LAZY_REPAIR, "an edit made while the tool loads is lost", "const current = latestExamRef.current;", "const current = exam;"),
+  mutant("L9", LAZY_REPAIR, "a repair replaces an exam opened meanwhile", "if (!current || current.examId !== exam.examId) {", "if (!current) {"),
+  mutant("L10", LAZY_REPAIR, "a repair that worked keeps the former load error", 'setBuilderError(shown => shown === FLAT_TOOLS_ERROR_TEXT ? "" : shown);', ""),
+  mutant("L11", LAZY_REPAIR, "a repair clears an error that is not its own", 'shown === FLAT_TOOLS_ERROR_TEXT ? "" : shown', '""'),
+  mutant("L12", LAZY_REPAIR, "a repair that never ran drops the undo of the former one", "const { repairExam } = await loadFlatExamTools();", "setPreAutoFixSnapshot(null); const { repairExam } = await loadFlatExamTools();"),
+  mutant("L13", LAZY_REPAIR, "the repair keeps more fields than the table has rows", "fields.length = table.rows.length;", ""),
   mutant("L6", LAZY_FAILURE, "a repair that never ran is silent", 'setBuilderError(error instanceof Error ? error.message : "تعذر الإصلاح التلقائي.");', ""),
   mutant("L7", EDITOR, "the conversion ignores the chosen model", "requestTypeConversion(apiRequest, question, targetType, aiProvider)", 'requestTypeConversion(apiRequest, question, targetType, "glm")'),
   mutant("L8", EDITOR, "the AI's edit ignores the chosen model", "requestAiQuestion(apiRequest, question, action, instruction, aiProvider)", 'requestAiQuestion(apiRequest, question, action, instruction, "glm")')
