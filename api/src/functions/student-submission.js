@@ -35,6 +35,12 @@ const {startRevisionAttempt,lockAnswers,finishRevisionAttempt,closeRequest,stude
 const revisionField=doc=>{const v=studentRevisionView(doc);return v?{revision:v}:{}};
 const AP="platform/assignments/",SP="platform/submissions/";
 const CONFLICT_MESSAGE="حدث تعارض مؤقت أثناء حفظ البيانات. حاول مرة أخرى.";
+// EX-17 (docs/enterprise-ex17-bell-start.md) — a START that could not take the assignment lock (a whole class pressing «ابدأ» at the
+// bell) or exhausted its storage retries is answered with its own retryable 503: a message about starting, never the save message, and
+// the code START_BUSY. Nothing was written (the lock refused before the mutation ran, or every conditional write was refused), so the
+// client may send the same idempotent start again (src/student/exam/startRetry.ts).
+const START_BUSY_MESSAGE="يبدأ زملاؤك الامتحان في اللحظة نفسها. حاول مرة أخرى بعد لحظات.";
+const startBusyResponse=()=>({status:503,jsonBody:{ok:false,error:START_BUSY_MESSAGE,code:"START_BUSY"}});
 // QA-8 — the same attempt open on two devices (or two tabs). Every write of the server draft (saveDraft, pause with answers)
 // advances `draftRevision`, and the state carries it. A client that sends `expectedDraftRevision` asserts the draft it composed
 // its whole-draft snapshot from: when another device has saved since, the write is refused (409 DRAFT_STALE, nothing written)
@@ -154,6 +160,16 @@ async function handler(request,deps={},obs=null){
   if(action==="startAttempt"){
    const rej=startRejection(a,s,Date.now());
    if(rej)return {status:rej.status,jsonBody:{ok:false,error:rej.error}};
+   // EX-17 — the idempotent repeat (a second press, a reload, an automatic retry whose first start did commit) on a LIVE attempt is
+   // answered from the request's own read, WITHOUT the assignment lock and without any write: it creates no state, so it needs no
+   // serialization against archive / purge (Roadmap #7). The checks are those of every read of this route at the same instant:
+   // the class is not archived and the assignment is published (above), and startRejection accepts the live attempt (not expired,
+   // not paused). A first start, or one whose read shows no live attempt, still takes the lock below, where the same idempotent
+   // answer is decided again under the lock (the race of two first starts).
+   if(activeAttemptOf(s)){
+    obs?.logInfo("student.submission.completed",{action:"startAttempt",assignmentId:id,outcome:"existing"});
+    return {status:200,jsonBody:{ok:true,state:state(a,s,Date.now())}};
+   }
    const durMinutes=normalizeDurationMinutes(a.durationMinutes),timed=durMinutes>0,durationMs=durMinutes*60000;
    let resultState=null,created=null;
    // QA2-8 — the class archive and this start write DIFFERENT documents, so neither CAS sees the other: the archive's pending-work check
@@ -190,8 +206,8 @@ async function handler(request,deps={},obs=null){
    }catch(e){
     // Safe technical failure event: action + assignmentId + retryability only — NEVER answers/identity/content.
     obs?.logWarn("student.submission.failed",{action,assignmentId:id,retryable:(e instanceof AssignmentLockBusyError||e instanceof StorageConflictError),errorClass:(e instanceof AssignmentLockBusyError||e instanceof StorageConflictError)?"conflict":(e?.httpStatus?undefined:"internal_error")});
-    if(e instanceof AssignmentLockBusyError)return {status:503,jsonBody:{ok:false,error:CONFLICT_MESSAGE}};
-    if(e instanceof StorageConflictError)return {status:503,jsonBody:{ok:false,error:CONFLICT_MESSAGE}};
+    if(e instanceof AssignmentLockBusyError)return startBusyResponse();   // EX-17: the start's own message, never the save message
+    if(e instanceof StorageConflictError)return startBusyResponse();
     if(e?.httpStatus)return {status:e.httpStatus,jsonBody:failureBody(e)};
     throw e;
    }
