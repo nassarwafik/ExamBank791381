@@ -202,3 +202,7 @@ export function withFrame(units) {
     }) };
   });
 }
+
+/** What this phase added to the book: the 22 pages, and the two blocks after the definitions of unit 7 (the id pins of earlier phases leave them out). */
+export const FRAME_PAGE_IDS = ["m01-l01-p02", "m01-l05-p03", "m02-l01-p03", "m02-l04-p03", "m03-l01-p02", "m03-l07-p03", "m04-l01-p04", "m04-l04-p03", "m05-l01-p03", "m05-l05-p03", "m06-l01-p02", "m06-l03-p03", "m07-l01-p03", "m07-l03-p03", "m08-l01-p03", "m08-l04-p03", "m09-l01-p06", "m09-l03-p03", "m10-l01-p04", "m10-l06-p05", "m11-l04-p03", "m11-l05-p02"];
+export const isFrameBlock = id => FRAME_PAGE_IDS.some(p => id.startsWith(p + "-")) || id === "m07-l01-p01-b07" || id === "m07-l01-p01-b08";
