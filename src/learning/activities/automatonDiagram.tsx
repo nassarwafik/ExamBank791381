@@ -25,20 +25,21 @@ function Label({ pl, className, rtl, move }: { pl: Placed; className: string; rt
 }
 
 /** `hit` (an editor's drawing): every arrow carries its key (`data-edge`) and a wide invisible stroke, so it can be pressed with a mouse.
+ *  `zoom` enlarges it (its box scrolls); `note` replaces the accepting states in its description, where the drawing does not tell them.
  *  `children` are drawn last, in the drawing's own coordinates (an editor's handles and the arrow being drawn). */
-export function Diagram({ machine, scene, step, ids, live = true, hit = false, children }: {
-  machine: Machine; scene: Scene; step: Pick<RunStep, "active" | "used">; ids: string; live?: boolean; hit?: boolean; children?: ReactNode;
+export function Diagram({ machine, scene, step, ids, live = true, hit = false, zoom = 1, note, children }: {
+  machine: Machine; scene: Scene; step: Pick<RunStep, "active" | "used">; ids: string; live?: boolean; hit?: boolean; zoom?: number; note?: string; children?: ReactNode;
 }) {
   const { pos, box, r: R } = scene;
   const width = Math.ceil(box.x2 - box.x1), height = Math.ceil(box.y2 - box.y1);
   const summary = KIND_TEXT[machine.kind] + " حالاته " + machine.states.join("، ") + "؛ البداية " + machine.start
-    + "؛ " + (machine.accept.length ? "القبول " + machine.accept.join("، ") : "لا حالة قبول") + "."
+    + "؛ " + (note ? note : machine.accept.length ? "القبول " + machine.accept.join("، ") : "لا حالة قبول") + "."
     + (live ? " الحالة الآن: " + (step.active.length ? step.active.join("، ") : "لا شيء") + "." : "");
   return (
     // LTR so a drawing wider than a phone scrolls from its LEFT edge, where the start state is
     <div className="learning-automaton-canvas" dir="ltr" tabIndex={0} role="region" aria-label="رسم الآلة">
       <svg className="learning-automaton-svg" viewBox={`${box.x1} ${box.y1} ${width} ${height}`} role="img" aria-label={summary}
-        style={{ width: "100%", maxWidth: width + "px", minWidth: Math.round(width * MIN_SCALE) + "px" }}>
+        style={{ width: zoom * 100 + "%", maxWidth: width * zoom + "px", minWidth: Math.round(width * MIN_SCALE * zoom) + "px" }}>
         <defs>
           <marker id={ids + "-a"} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" className="learning-automaton-head" />

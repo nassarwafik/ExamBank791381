@@ -122,6 +122,7 @@ describe("production registry is an exact allowlist", () => {
       { kind: "simulation", key: "machine-design", versions: [1] },     // AUTO-A10 — «صمّم الآلة» for a push-down automaton / Turing machine (the server judges it on every word up to a length)
       { kind: "simulation", key: "automaton-lab-start", versions: [1] }, // AUTO-B2 — «ابنِها في مختبر الآلات» (opens the book's lab on the task's empty machine; nothing judged)
       { kind: "simulation", key: "automaton-build", versions: [1] },     // EDU-05 — «نبني الآلة معًا» (a DFA built step by step; nothing marked)
+      { kind: "interactive-diagram", key: "machine-figure", versions: [1] }, // EDU-12 — an exam's machine drawing as data (never run)
       { kind: "simulation", key: "network-build", versions: [1] },      // «ابنِ الشبكة» — the learner builds the network; the server judges it goal by goal
       { kind: "simulation", key: "ds-trace", versions: [1] },           // DS-A1 — a program on a data structure, step by step (recorded steps, data only)
       { kind: "simulation", key: "ds-lab", versions: [1] },             // DS-A1 — the data-structure lab (stack / queue / chain / binary tree)
@@ -134,7 +135,7 @@ describe("production registry is an exact allowlist", () => {
       { kind: "simulation", key: "web-editor", versions: [1] },         // WL — the HTML + CSS editor with a sandboxed preview
       { kind: "simulation", key: "regex-tester", versions: [1] },       // WL-V — «محاكي Regex» (own grammar, step budget, never RegExp on input)
     ]);
-    expect(productionActivityRegistry.size).toBe(34);   // + automaton-build/v1 (EDU-05), + write-reasoning/v1 (EDU-10), 32 since «ابنِها في مختبر الآلات» (AUTO-B2)
+    expect(productionActivityRegistry.size).toBe(35);   // + machine-figure/v1 (EDU-12), + automaton-build/v1 (EDU-05), + write-reasoning/v1 (EDU-10), 32 since «ابنِها في مختبر الآلات» (AUTO-B2)
     expect(productionActivityRegistry.list().filter(e => /cli/i.test(e.key)).map(e => e.key)).toEqual(["cli-terminal"]);
     expect(productionActivityRegistry.list().some(e => /vlan|subnet-calc/i.test(e.key))).toBe(false);
   });
