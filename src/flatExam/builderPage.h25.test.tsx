@@ -57,6 +57,7 @@ describe("H2-5 — the builder page behind its gate", () => {
     await expect(shell.preloadTeacherAppShell()).resolves.toBeUndefined();
     expect(shell.teacherAppShellPreloadState()).toBe("ready");
     expect(preload.loadedBuilderPage()).toBeNull();
+    await expect(preload.preloadBuilderPage(() => Promise.reject(new TypeError("Failed to fetch dynamically imported module")))).resolves.toBeUndefined();
     const again = vi.fn(async () => ({ default: StubPage as never }));
     await preload.preloadBuilderPage(again);
     expect(preload.loadedBuilderPage()).toBe(StubPage);
