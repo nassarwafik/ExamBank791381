@@ -52,9 +52,9 @@ const tools = courseStudentTools("899271");
 const labStates = (panel: HTMLElement) => [...panel.querySelectorAll(".learning-autodesign-statename")].map(e => e.textContent);
 
 describe("B1 — the book's simulators", () => {
-  it("the course has 103 simulators — 55 deterministic, 21 non-deterministic, 13 push-down, 14 Turing — and its tool bar's lab allows the four kinds", () => {
+  it("the course has 104 simulators — 56 deterministic, 21 non-deterministic, 13 push-down, 14 Turing — and its tool bar's lab allows the four kinds", () => {
     const count = (k: string) => ALL.filter(b => machineOf(b).kind === k).length;
-    expect([ALL.length, count("DFA"), count("NFA"), count("PDA"), count("TM")]).toEqual([103, 55, 21, 13, 14]);   // 91 / 49 before AUTO-B2 (the parking gate and the turnstile, m02-l01)
+    expect([ALL.length, count("DFA"), count("NFA"), count("PDA"), count("TM")]).toEqual([104, 56, 21, 13, 14]);   // 91 / 49 before AUTO-B2 (the parking gate and the turnstile, m02-l01); 103 / 55 before EDU-04 (the star, m07-l02-p11)
     expect(tools!.tools.find(t => t.id === "automataLab")).toMatchObject({ kinds: ["DFA", "NFA", "PDA", "TM"] });
   });
   it("EVERY simulator opens in the lab as the very machine it shows: none refused, none changed on the way", () => {

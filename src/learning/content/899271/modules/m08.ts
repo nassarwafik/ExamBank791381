@@ -268,6 +268,7 @@ const m08: ContentModule = {
               "visualId": "899271/u08/stack-lifo",
               "alt": "مكدّس فيه من الأعلى A ثم A ثم S ثم القاع ⏊؛ سهم «ادفع» يدخل من الأعلى وسهم «اسحب» يخرج من الأعلى",
               "title": "المكدّس",
+              "caption": "الأخير الذي دخل هو الأول الذي يخرج \u2066(LIFO)\u2069.",
               "origin": "teacher-enrichment"
             },
             {
@@ -285,6 +286,41 @@ const m08: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m08-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "بدأنا بمكدّس فارغ: ادفع A، ادفع B، اسحب، ادفع C. ما محتواه من القاع إلى القمة؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066⏊BC\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066⏊ABC\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066⏊AC\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "\u2066⏊AB\u2069"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "السحب يُخرج B لأنها في القمة، وتبقى A. ثم تُدفع C فوقها.",
+                  "hints": [
+                    "ما الرمز في القمة لحظة السحب؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -487,6 +523,64 @@ const m08: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l01-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "matching",
+                "prompt": "صِل كل كتابة بمعناها.",
+                "left": [
+                  {
+                    "id": "l1",
+                    "text": "ادفع \u2066a,⏊/S\u2069"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "ادفع \u2066a,A/A\u2069"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "اسحب \u2066b,A/A\u2069"
+                  },
+                  {
+                    "id": "l4",
+                    "text": "بلا تغيير \u2066b,S/\u2069"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r4",
+                    "text": "نقرأ b والقمة S، ونترك المكدّس كما هو"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "نقرأ b والقمة A، فنسحبها"
+                  },
+                  {
+                    "id": "r2",
+                    "text": "نقرأ a والقمة A، فندفع A فوقها"
+                  },
+                  {
+                    "id": "r1",
+                    "text": "نقرأ a والمكدّس فارغ، فندفع S"
+                  }
+                ],
+                "pairs": {
+                  "l1": "r1",
+                  "l2": "r2",
+                  "l3": "r3",
+                  "l4": "r4"
+                },
+                "feedback": {
+                  "explanation": "بعد اسم العملية يأتي رمز المدخل، ثم الرمز في القمة، ثم ما ندفعه أو نسحبه.",
+                  "hints": [
+                    "الرمز بعد الفاصلة هو ما نراه في قمة المكدّس."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -641,6 +735,37 @@ const m08: ContentModule = {
                 "text": "رسم الآلة التفاعلي: PDA بحالات q0، q1، q2، q3."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لماذا يرفض الأوتومات الكلمة aaabb؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأن السحب من مكدّس فارغ ممنوع"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن b انتهت وبقي في المكدّس S، والآلة ليست في حالة قبول",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأن المكدّس لا يتّسع لثلاثة رموز"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "ثلاث a دفعت ثلاثة رموز، و b اثنتان سحبتا رمزين. بقي S، والآلة في q3 وليست في حالة قبول.",
+                  "hints": [
+                    "عُدّ: كم رمزًا دُفع؟ وكم رمزًا سُحب؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -679,6 +804,15 @@ const m08: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m08-l02-p02-v01",
+              "type": "visual",
+              "visualId": "899271/u08/stack-steps",
+              "alt": "خمسة رسوم للمكدّس: في البداية القاع وحده في q0؛ بعد a ندفع S في q1؛ بعد a الثانية ندفع A في q1؛ بعد b نسحب A في q3؛ بعد b الثانية نسحب S ويبقى القاع في q2",
+              "title": "المكدّس بعد كل رمز من aabb",
+              "caption": "يكبر المكدّس مع a ويصغر مع b، وفي النهاية يبقى القاع وحده. الخانة الملوّنة هي القمة.",
+              "origin": "teacher-enrichment"
             },
             {
               "id": "m08-l02-p02-b02",
@@ -1062,6 +1196,41 @@ const m08: ContentModule = {
                 "text": "رسم الآلة التفاعلي: PDA بحالات q0، q1، q2، q3."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما محتوى المكدّس بعد قراءة aaabb فقط من الكلمة aaabbb؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066⏊S\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066⏊SA\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066⏊A\u2069"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "⏊"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "بعد aaa المكدّس \u2066⏊SAA\u2069. كل b يسحب A واحدة، فيبقى \u2066⏊S\u2069. الـ b الأخيرة هي التي تسحب S.",
+                  "hints": [
+                    "ابدأ من المكدّس بعد aaa، ثم اسحب مرتين من القمة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2100,6 +2269,73 @@ const m08: ContentModule = {
                 "text": "رابط تفاعلي: يفتح «مختبر الآلات» بآلة فارغة (أوتومات مكدّس، Σ = {a, b}) لتبنيها بنفسك."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l03-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "matching",
+                "prompt": "صِل كل لغة بكلمة منها.",
+                "left": [
+                  {
+                    "id": "l1",
+                    "text": "\u2066{aⁿbⁿ | n ≥ 0}\u2069"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "\u2066{aⁿ⁺¹bⁿ | n ≥ 0}\u2069"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "\u2066{aⁿbⁿ⁺¹ | n ≥ 0}\u2069"
+                  },
+                  {
+                    "id": "l4",
+                    "text": "\u2066{a²ⁿbⁿ | n ≥ 0}\u2069"
+                  },
+                  {
+                    "id": "l5",
+                    "text": "\u2066{aⁿb²ⁿ | n ≥ 0}\u2069"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r2",
+                    "text": "aab"
+                  },
+                  {
+                    "id": "r5",
+                    "text": "aabbbb"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "abb"
+                  },
+                  {
+                    "id": "r1",
+                    "text": "aabb"
+                  },
+                  {
+                    "id": "r4",
+                    "text": "aaaabb"
+                  }
+                ],
+                "pairs": {
+                  "l1": "r1",
+                  "l2": "r2",
+                  "l3": "r3",
+                  "l4": "r4",
+                  "l5": "r5"
+                },
+                "feedback": {
+                  "explanation": "في كل كلمة قارن عدد a بعدد b: متساويان، a أكثر بواحد، b أكثر بواحد، a ضعف \u2066b\u2069، \u2066b\u2069 ضعف a.",
+                  "hints": [
+                    "ابدأ بـ aabb، ثم بالكلمتين الطويلتين."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2261,6 +2497,61 @@ const m08: ContentModule = {
                 "text": "رسم الآلة التفاعلي: PDA بحالات q0، q1، q2، q3، q4."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l03-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "اللغة: \u2066(ab)ⁿbⁿ\u2069. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "abb"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "abab"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "\u2066ε\u2069"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "ababbb"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "abbb"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g1",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "في abab لا توجد b إضافية بعد الأزواج. في abbb زوج واحد وبعده اثنتان. حين \u2066n = 0\u2069 نحصل على \u2066ε\u2069.",
+                  "hints": [
+                    "عُدّ الأزواج ab من البداية، ثم عُدّ b التي بعدها."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2337,6 +2628,37 @@ const m08: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l03-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "متى يكون أوتومات المكدّس غير حتمي؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "حين يدفع أكثر من رمز في انتقال واحد"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "حين يوجد أكثر من انتقال للحالة نفسها والرمز نفسه والقمة نفسها",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "حين تكون له أكثر من حالة قبول"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الحتمية تعني خطوة واحدة ممكنة على الأكثر في كل وضع. دفع عدة رموز في خطوة واحدة لا يخالف ذلك.",
+                  "hints": [
+                    "«غير حتمي» يعني أن لدينا اختيارًا. أين يظهر الاختيار؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },

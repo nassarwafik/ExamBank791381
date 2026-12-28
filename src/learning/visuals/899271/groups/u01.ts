@@ -6,3 +6,5 @@ export { default as SubsetVenn } from "../u01/SubsetVenn";
 export { default as WordAnatomy } from "../u01/WordAnatomy";
 export { default as PrefixSuffix } from "../u01/PrefixSuffix";
 export { default as LanguagesNested } from "../u01/LanguagesNested";
+export { default as EmptyWordLanguage } from "../u01/EmptyWordLanguage";
+export { default as SubstringWindow } from "../u01/SubstringWindow";

@@ -55,8 +55,9 @@ export function buildCourse() {
           const pid = lid + "-p" + pad(no);
           if (used.has(pid)) throw new Error("page id used twice: " + pid);
           used.add(pid);
-          const blocks = p.blocks.map((b, bi) => {
-            const id = pid + "-b" + pad(bi + 1);
+          let n = 0;
+          const blocks = p.blocks.map(b => {
+            const id = b._id ?? pid + "-b" + pad(++n);   // EDU-07, EDU-04 — a check and a figure have their own ids: the numbered ids of the page stay
             raw.push({ unit: u.n, pageId: COURSE.id + "-" + pid, block: { ...b, id } });
             return isolateBlock(clean({ id, ...asCounted(pid, b) }));   // EDU-01 — `raw` keeps the authored text; what is served has its notation isolated
           });

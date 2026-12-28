@@ -43,10 +43,11 @@ describe("AUTO-A15b — the trace exams are exactly the build of the course's si
     // AUTO-B2 — the book has two more simulators (the everyday systems of unit 2, `bookOnly`): they are never read here, so the published
     // items and their question ids are what they were
     // EDU-03 — and the ten of the worked examples
+    const EDU04 = "m07-l02-p11-b08";   // the star's machine, {ab}*
     const EDU03 = ["m03-l03-p03-b03", "m04-l02-p05-b05", "m04-l02-p07-b06", "m05-l03-p03-b05", "m05-l03-p03-b06", "m05-l03-p04-b03", "m08-l02-p04-b05", "m08-l03-p04-b03", "m09-l01-p05-b05", "m10-l03-p05-b05"];
     const raw = (await import("../../scripts/build-automata-course.mjs")).buildCourse().raw.filter(r => r.block.type === "simulation" && r.block.simulationType === "automaton-trace");
-    expect([raw.length, raw.filter(r => r.block._bookOnly === true).map(r => r.block.id)]).toEqual([103, ["m02-l01-p01-b08", "m02-l01-p02-b09", ...EDU03]]);
-    expect(sims.some(s => s.id === "m02-l01-p01-b08" || s.id === "m02-l01-p02-b09" || EDU03.includes(s.id))).toBe(false);
+    expect([raw.length, raw.filter(r => r.block._bookOnly === true).map(r => r.block.id)]).toEqual([104, ["m02-l01-p01-b08", "m02-l01-p02-b09", ...EDU03, EDU04].sort()]);
+    expect(sims.some(s => s.id === "m02-l01-p01-b08" || s.id === "m02-l01-p02-b09" || s.id === EDU04 || EDU03.includes(s.id))).toBe(false);
     expect(sims.filter(s => !s.ok).map(s => [s.id, s.reason])).toEqual([
       ...sims.filter(s => s.reason === "repeat").map(s => [s.id, "repeat"]),
       ["m10-l04-p01-b03", "TRACE_RUN_TOO_LONG"],
