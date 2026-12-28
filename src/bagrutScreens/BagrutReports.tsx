@@ -127,7 +127,7 @@ export default function BagrutReports({ token, scopeRef, scopeLabel, classes, on
       {note && <p className="eb-muted" role="status">{note}</p>}
       {weekKept && <p className="eb-muted" role="status">سُجّلت لقطة أعداد هذا الأسبوع تلقائيًا ({dateText(weekKept)}).</p>}
       <BagrutReportView report={report} onOpenStudent={onOpenStudent} />
-      <BagrutTrend token={token} scopeRef={scopeRef} archived={archived} run={run} />
+      <BagrutTrend token={token} scopeRef={scopeRef} archived={archived} run={run} keptDay={weekKept} />
       {prompt}
     </div>
   );

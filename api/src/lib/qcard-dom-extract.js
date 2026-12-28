@@ -4,7 +4,7 @@
 //     <div class="q-header"> <div class="q-num">N</div> <div class="q-text">...</div> <span class="q-marks">M علامة</span> </div>
 //     (radio group | single text input | a <table> of <select>/<input> rows)
 //   </div>
-// This is deliberately NOT the full generic DOM engine in import-html-exam.js - that file targets a
+// This is deliberately NOT the full generic DOM engine of the exam import (bank-import/html-dom.js) - that file targets a
 // much broader, messier input space; here the shape is regular enough that a small focused parser
 // is more reliable and far easier to maintain. It only reads structure, never executes anything.
 

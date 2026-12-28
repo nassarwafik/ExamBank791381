@@ -1,0 +1,59 @@
+{
+ "response": {
+  "status": 200,
+  "jsonBody": {
+   "ok": true,
+   "previewOnly": true,
+   "savedToBank": false,
+   "source": {
+    "sourceId": "791381-2025-v1",
+    "examCode": "791381",
+    "year": 2025,
+    "variant": "v1",
+    "title": "791381-2025-v1",
+    "sha256": "b18b6a18af10ec52b5dcd289c18b996fcb494f94b22f71d2e30f92b282ae9e2f"
+   },
+   "questions": {
+    "total": 18,
+    "bySection": {
+     "LEGACY": 8,
+     "BASIC": 5,
+     "INFRASTRUCTURE": 5
+    },
+    "byType": {
+     "multipleChoice": 10,
+     "shortAnswer": 3,
+     "multiField": 2,
+     "other": 3
+    },
+    "answered": 13,
+    "manualAnswers": 5,
+    "withImages": 3,
+    "manualAnswerQuestionIds": [
+     "791381-2025-v1-q2",
+     "791381-2025-v1-q10",
+     "791381-2025-v1-e3",
+     "791381-2025-v1-أ)",
+     "791381-2025-v1-أ)-2"
+    ]
+   },
+   "answerEnrichment": {
+    "mapFound": false,
+    "applied": 0,
+    "suggested": 0,
+    "missing": 0
+   },
+   "assets": {
+    "uniqueEmbeddedImages": 4,
+    "uploaded": 0
+   },
+   "bank": null,
+   "message": "HTML exam preview completed; nothing was saved."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "log": [],
+ "stored": {}
+}
