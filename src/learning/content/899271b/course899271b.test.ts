@@ -101,7 +101,7 @@ describe("899271b — the bodies", () => {
       expect(p.source.sourceId, p.id).toBe(CID);
       expect(p.source.pdfPageStart, p.id).toBeGreaterThan(0);
       for (const b of p.blocks) {
-        if (b.type === "practice" || b.type === "callout" || b.type === "simulation") expect(b.origin, b.id).toBe("teacher-enrichment");
+        if (b.type === "practice" || b.type === "callout" || b.type === "simulation" || b.type === "guided") expect(b.origin, b.id).toBe("teacher-enrichment");
         else expect(b.origin, b.id).toBe("book");
       }
     }
@@ -328,7 +328,8 @@ describe("899271b — teacher notes (TN1): in the worked solution, never on the 
     for (const id of ["m04-l03-p03-b06", "m08-l03-p03-b06"]) expect(JSON.stringify(servedPages().flatMap(p => p.blocks).find(b => b.id === id))).not.toMatch(/الانتقال(ات)? \d/);
   });
   it("no block id moved: the dropped notes leave their numbers empty, so no recorded answer moves", () => {
-    const ids = servedPages().flatMap(p => p.blocks.map(b => b.id));
+    // EDU-10 — «اكتب تعليلك أولًا» takes ids of its own (-wNN) and no block number: without them the set is unchanged
+    const ids = servedPages().flatMap(p => p.blocks.map(b => b.id)).filter(id => !/-w\d\d$/.test(id));
     for (const id of DROPPED) expect(ids, id).not.toContain(id);
     // MK1 moved ONE block, and it is answered by nobody: the step-by-step run of mock 7's SOLUTION machine left the «ابنِ الآلة»
     // page of Q9 (where it showed the answer before the check) for a page of its own after it. Mapped back, the set is unchanged.
