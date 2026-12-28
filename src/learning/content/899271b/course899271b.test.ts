@@ -105,7 +105,7 @@ describe("899271b — the bodies", () => {
       expect(p.source.sourceId, p.id).toBe(CID);
       expect(p.source.pdfPageStart, p.id).toBeGreaterThan(0);
       for (const b of p.blocks) {
-        if (b.type === "practice" || b.type === "callout" || b.type === "simulation" || b.type === "guided") expect(b.origin, b.id).toBe("teacher-enrichment");
+        if (b.type === "practice" || b.type === "callout" || b.type === "simulation" || b.type === "guided" || b.type === "interactive-diagram") expect(b.origin, b.id).toBe("teacher-enrichment");
         else if (SOLVERS.has(b.id)) expect(b.origin, b.id).toBe("teacher-enrichment");
         else expect(b.origin, b.id).toBe("book");
       }
@@ -156,8 +156,9 @@ describe("899271b — what the browser and the server are given", () => {
   it("a served body carries no right option, answer, reference machine or solution — every answer is checked by the server", () => {
     for (const m of manifest.modules) {
       const served = JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8"));
-      // a design task's example words are public, and so is a machine the exam prints (the simulator to run it)
-      const answered = (served.lessons as { pages: { blocks: { simulationType?: string }[] }[] }[]).flatMap(l => l.pages.flatMap(p => p.blocks)).filter(b => b.simulationType !== "automaton-trace");
+      // a design task's example words are public, and so is a machine the exam prints (the simulator to run it; EDU-12 its drawing,
+      // which figures.edu12.test.ts keeps to what the image shows)
+      const answered = (served.lessons as { pages: { blocks: { simulationType?: string; interactionType?: string }[] }[] }[]).flatMap(l => l.pages.flatMap(p => p.blocks)).filter(b => b.simulationType !== "automaton-trace" && b.interactionType !== "machine-figure");
       const text = JSON.stringify(answered, (k, v) => (k === "examples" ? undefined : v));
       for (const banned of ['"correct"', '"answer"', '"accept"', '"feedback"', '"explanation"', '"reference"', '"hints"']) expect(text.includes(banned), m.id + " " + banned).toBe(false);
       const blocks = (served.lessons as { pages: { blocks: { type: string; simulationType?: string; serverCheck?: boolean; reveal?: boolean }[] }[] }[]).flatMap(l => l.pages.flatMap(p => p.blocks));
@@ -334,7 +335,7 @@ describe("899271b — teacher notes (TN1): in the worked solution, never on the 
   });
   it("no block id moved: the dropped notes leave their numbers empty, so no recorded answer moves", () => {
     // EDU-10 — «اكتب تعليلك أولًا» takes ids of its own (-wNN) and no block number: without them the set is unchanged
-    const ids = servedPages().flatMap(p => p.blocks.map(b => b.id)).filter(id => !/-[ws]\d\d$/.test(id));   // EDU-09 — `-sNN`: the source box and the map
+    const ids = servedPages().flatMap(p => p.blocks.map(b => b.id)).filter(id => !/-[wsdh]\d\d$/.test(id));   // EDU-09 — `-sNN`: the source box and the map; EDU-12 — `-dNN`: a figure; EDU-11 — `-hNN`: the staged help
     for (const id of DROPPED) expect(ids, id).not.toContain(id);
     // MK1 moved ONE block, and it is answered by nobody: the step-by-step run of mock 7's SOLUTION machine left the «ابنِ الآلة»
     // page of Q9 (where it showed the answer before the check) for a page of its own after it. Mapped back, the set is unchanged.
