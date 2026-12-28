@@ -14,21 +14,39 @@ const isTest = f => /\.(test|spec)\.|\.d\.ts$|^src\/test-setup\//.test(f);
 function table(number) {
   const section = doc.split(/^## /m).find(s => s.startsWith(number + "."));
   const names = cell => [...cell.matchAll(/`([^`]+)`/g)].map(m => m[1]);
-  return section.split("\n").filter(l => l.startsWith("| `")).map(l => { const cells = l.split("|").slice(1, -1); return { folder: names(cells[0])[0], dependsOn: names(cells.at(-1)) }; });
+  return section.split("\n").filter(l => l.startsWith("| `")).map(l => { const cells = l.split("|").slice(1, -1); return { folder: names(cells[0])[0], beforeLast: names(cells.at(-2)), dependsOn: names(cells.at(-1)) }; });
 }
-/** The relative modules a TypeScript file loads for their values, at once (types and import() left out). */
-function valueImports(file) {
-  const source = ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, false);
-  return source.statements.filter(s => (ts.isImportDeclaration(s) || ts.isExportDeclaration(s)) && s.moduleSpecifier?.text.startsWith(".")).filter(s => {
-    if (ts.isExportDeclaration(s)) return !s.isTypeOnly;
-    const clause = s.importClause;
-    if (!clause) return true;
-    if (clause.isTypeOnly) return false;
-    const named = clause.namedBindings && ts.isNamedImports(clause.namedBindings) ? clause.namedBindings.elements : null;
-    return Boolean(clause.name) || !named || named.some(e => !e.isTypeOnly);
-  }).map(s => posix.join(posix.dirname(file), s.moduleSpecifier.text)).filter(t => !/\.css$/.test(t));
+const parse = (file, kind = ts.ScriptKind.Unknown) => ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true, kind);
+const CSS = /\.css$/;
+/** The file a relative import names; null when there is none. */
+const resolve = (from, to) => {
+  const base = posix.join(posix.dirname(from), to);
+  return [base, base + ".ts", base + ".tsx", base + ".js", base.replace(/\.js$/, ".ts"), base + "/index.ts", base + "/index.tsx", base + "/index.js"].find(f => fs.existsSync(f) && fs.statSync(f).isFile()) ?? null;
+};
+/** The files a TypeScript file loads at once. Only `import type` / `export type` loads nothing: with verbatimModuleSyntax, `import { type X }` still loads the module. */
+function loads(file) {
+  return parse(file).statements.flatMap(s => {
+    const to = ts.isImportEqualsDeclaration(s) && ts.isExternalModuleReference(s.moduleReference) ? s.moduleReference.expression : (ts.isImportDeclaration(s) || ts.isExportDeclaration(s)) ? s.moduleSpecifier : null;
+    if (!to?.text.startsWith(".") || CSS.test(to.text) || s.isTypeOnly || s.importClause?.isTypeOnly) return [];
+    return [resolve(file, to.text) ?? `not found: ${to.text} in ${file}`];
+  });
 }
-const folderOf = target => { const parts = target.split("/"); return parts.length === 2 ? "src" : parts[1]; };
+/** Every module an API file asks for, by require or import(): a file for a relative one, the package's name otherwise. */
+function requires(file) {
+  const out = [];
+  const visit = node => {
+    if (ts.isCallExpression(node) && (node.expression.kind === ts.SyntaxKind.ImportKeyword || node.expression.getText() === "require")) {
+      const to = node.arguments[0];
+      const text = to && ts.isStringLiteralLike(to) ? to.text : `not a plain name in ${file}`;
+      out.push(text.startsWith(".") ? resolve(file, text) ?? `not found: ${text} in ${file}` : text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(parse(file, ts.ScriptKind.JS));
+  return out;
+}
+/** The folder of src a file is in ("src" for its root); a file outside src keeps its whole path, which no row can hold. */
+const folderOf = file => { const parts = file.split("/"); return parts[0] !== "src" ? file : parts.length === 2 ? "src" : parts[1]; };
 
 describe("H2-8 — component boundaries", () => {
   const web = table(2), api = table(3);
@@ -39,19 +57,23 @@ describe("H2-8 — component boundaries", () => {
   });
 
   it.each(web)("$folder depends on exactly what the document says", ({ folder, dependsOn }) => {
-    const found = new Set(filesUnder(folder, /\.tsx?$/).filter(f => !isTest(f)).flatMap(valueImports).filter(t => !t.startsWith(folder + "/")).map(folderOf));
+    const found = new Set(filesUnder(folder, /\.tsx?$/).filter(f => !isTest(f)).flatMap(loads).filter(t => !t.startsWith(folder + "/")).map(folderOf));
     expect([...found].sort(), DOC + " §2").toEqual([...dependsOn].sort());
   });
 
   it.each(api)("$folder depends on exactly what the document says", ({ folder, dependsOn }) => {
-    const found = new Set(filesUnder(folder, /\.js$/).flatMap(f => [...fs.readFileSync(f, "utf8").matchAll(/require\(\s*["'`](\.[^"'`]+)["'`]\s*\)/g)].map(m => posix.join(posix.dirname(f), m[1])))
-      .filter(t => !t.startsWith(folder + "/")).map(t => posix.relative("api/src/lib", t)));
+    const found = new Set(filesUnder(folder, /\.js$/).flatMap(requires).filter(t => t.includes("/") && !t.startsWith(folder + "/") && !t.startsWith("@azure/")).map(t => t.replace(/^api\/src\/lib\/(.+)\.js$/, "$1")));
     expect([...found].sort(), DOC + " §3").toEqual([...dependsOn].sort());
   });
 
+  it.each(api)("in $folder, storage is reached from the files the document names, and no other", ({ folder, beforeLast }) => {
+    const reaches = (file, seen = new Set()) => !seen.has(file) && Boolean(seen.add(file)) && requires(file).some(t => t.startsWith("@azure/") || (t.startsWith(folder + "/") ? reaches(t, seen) : t.includes("/")));
+    expect(filesUnder(folder, /\.js$/).filter(f => reaches(f)).map(f => posix.basename(f)).sort(), DOC + " §3").toEqual([...beforeLast].sort());
+  });
+
   it("App.tsx only routes: at most 1500 lines, and nothing loads a value from it but the entry", () => {
-    expect(fs.readFileSync("src/App.tsx", "utf8").split("\n").length).toBeLessThanOrEqual(1500);
-    const loaders = filesUnder("src", /\.tsx?$/).filter(f => !isTest(f)).filter(f => valueImports(f).some(t => /^src\/App(\.tsx)?$/.test(t)));
+    expect(fs.readFileSync("src/App.tsx", "utf8").trimEnd().split("\n").length).toBeLessThanOrEqual(1500);
+    const loaders = filesUnder("src", /\.tsx?$/).filter(f => !isTest(f)).filter(f => loads(f).includes("src/App.tsx"));
     expect(loaders.filter(f => f !== "src/main.tsx")).toEqual([]);
   });
 });
