@@ -4,7 +4,7 @@
 // shell, so it opens in the first render, as when App imported it; without that preload the gate shows the status line, then the page. Each test
 // starts from a fresh module registry (a fresh page), with the page's module stubbed at its import boundary.
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import type { TeacherBuilderPageProps } from "./builderPagePreload";
 
@@ -82,7 +82,7 @@ async function app(check: () => Promise<Response>) {
   sessionStorage.setItem("examBankBuilderToken", "t"); sessionStorage.setItem("examBankSessionRole", "teacher");
   let probes = 0;
   globalThis.fetch = vi.fn((url: RequestInfo | URL) => {
-    if (!String(url).includes("/api/platform-session")) return answer(200, { ok: true });
+    if (!String(url).includes("/api/platform-session")) return answer(200, { ok: true, projects: [] });
     probes += 1;
     return check();
   }) as unknown as typeof fetch;
@@ -112,12 +112,24 @@ describe("H2-5 — the app around the pages", () => {
     }
   }, 15000);
 
-  it("a page whose first load failed is loaded again on idle, before the teacher opens it", async () => {
+  it("a page whose first load failed is loaded again, before the teacher opens it", async () => {
     stub.failures = 1;
     const { App, preload } = await app(() => answer(200, { ok: true, role: "teacher", displayName: "المعلم" }));
     render(<App />);
     await vi.waitFor(() => expect(document.querySelector(".app-sidebar-logout")).not.toBeNull(), { timeout: 5000 });
     expect(shown()).toBeNull();
+    await vi.waitFor(() => expect(preload.loadedBuilderPage()).not.toBeNull(), { timeout: 4000 });
+  }, 15000);
+
+  it("one that failed again is asked for on the next move between pages too", async () => {
+    stub.failures = 2;
+    const { App, preload } = await app(() => answer(200, { ok: true, role: "teacher", displayName: "المعلم" }));
+    render(<App />);
+    await vi.waitFor(() => expect(document.querySelector(".app-sidebar-logout")).not.toBeNull(), { timeout: 5000 });
+    await vi.waitFor(() => expect(stub.failures).toBe(0), { timeout: 4000 });   // with the shell, then once the session is ready: both failed
+    await act(async () => {});
+    expect(preload.loadedBuilderPage()).toBeNull();
+    fireEvent.click(within(screen.getByRole("complementary", { name: "التنقل الرئيسي" })).getByRole("button", { name: "التقارير" }));
     await vi.waitFor(() => expect(preload.loadedBuilderPage()).not.toBeNull(), { timeout: 4000 });
   }, 15000);
 });

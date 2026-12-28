@@ -540,9 +540,9 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
   // 21E.1 slice 2 — once a teacher session is validated, warm the confirmation dialog on idle (no initial-bundle growth; a failed
   // prefetch is silent and never reloads — see prefetchConfirmDialog).
   useEffect(() => { if (!teacherSessionReady) return; return whenIdle(prefetchConfirmDialog); }, [teacherSessionReady]);
-  // H2-5 — the builder page normally came with the shell; if it did not, it is asked for again on idle and on every move between pages, so
-  // it is there before it is opened. A no-op once it is loaded; a failure is silent and never reloads.
-  useEffect(() => { if (!teacherSessionReady) return; return whenIdle(() => { void preloadBuilderPage(); }); }, [teacherSessionReady, teacherView]);
+  // H2-5 — the builder page normally came with the shell; if it did not, it is asked for again now and on every move between pages, so it is
+  // there before it is opened. A no-op once it is loaded; a failure is silent and never reloads.
+  useEffect(() => { if (teacherSessionReady) void preloadBuilderPage(); }, [teacherSessionReady, teacherView]);
   async function loadMessageUnread() {
     if (!teacherSessionReady) return;
     try {

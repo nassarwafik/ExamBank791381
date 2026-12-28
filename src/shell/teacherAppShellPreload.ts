@@ -24,8 +24,8 @@ const setState = (next: TeacherAppShellPreloadState) => { state = next; listener
 const BUILDER_PAGE_WAIT_MS = 500;
 
 /** H2-5 — the shell and the builder page together: both were in the page's first load, so «باني الامتحان» opens at once, as before. The page
- *  never costs the shell: its preload never rejects, and once the shell has arrived it is waited for a moment only (App asks for it again on
- *  idle, and its gate shows a status line if it is opened before it arrives). */
+ *  never costs the shell: its preload never rejects, and once the shell has arrived it is waited for a moment only (App asks for it again,
+ *  and its gate shows a status line if it is opened before it arrives). */
 async function loadTeacherWorkspace() {
   const page = preloadBuilderPage();
   const shell = await import("./TeacherAppShell");

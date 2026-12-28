@@ -206,7 +206,8 @@ export const MUTANTS = [
   mutant("P5", PAGE, "«إعادة المحاولة» does nothing", "onClick={onRetry}", "onClick={() => {}}"),
   mutant("P6", PAGE, "the session card is remounted when the check fails", "<SessionCheckPage onRetry", "<SessionCheckPage key=\"retry\" onRetry"),
   mutant("P7", PAGE, "a slow builder page holds the shell", "await withinTeacherShellWait(page, BUILDER_PAGE_WAIT_MS);", "await page;"),
-  mutant("P8", PAGE, "a builder page that failed to load is not asked for again", "return whenIdle(() => { void preloadBuilderPage(); });", "return undefined;")
+  mutant("P8", PAGE, "a builder page that failed to load is not asked for again", "if (teacherSessionReady) void preloadBuilderPage();", "void preloadBuilderPage;"),
+  mutant("P9", PAGE, "moving between pages does not ask for a builder page that failed", "}, [teacherSessionReady, teacherView]);", "}, [teacherSessionReady]);")
 ];
 
 const originals = FILES.map(name => { const file = path.join(root, name), bytes = readFileSync(file); return { name, file, bytes, hash: sha(bytes), text: bytes.toString("utf8") }; });
