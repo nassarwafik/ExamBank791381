@@ -13,9 +13,10 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
-const APP = "src/App.tsx";
+const FILES = ["src/App.tsx", ...["flatExamModel", "exportForAi", "questionActions", "autoFix", "templates", "examInstruction", "loadTools"].map(f => "src/flatExam/" + f + ".ts")];   // H2-1 moved part of App.tsx here
 const suite = name => "src/App." + name + ".h20.test.tsx";
 const [SESSION, REQUEST, EDITOR, IMAGES, SAVING, EXPORT, SAVED, TEMPLATES, SERVICES, STATE] = ["session", "examRequest", "flatEditor", "questionImages", "saveQuality", "exportForAi", "savedRecovery", "templates", "builderServices", "unsavedAndResets"].map(suite);
+const [LAZY, LAZY_EXAM, LAZY_FAILURE, LAZY_REPAIR] = ["src/flatExam/lazyTools.h21.test.tsx", "src/flatExam/lazyToolsExam.h21.test.tsx", "src/flatExam/lazyToolsFailure.h21.test.tsx", "src/flatExam/lazyRepair.h21.test.tsx"];   // H2-1
 const mutant = (id, tests, what, find, replace, ...also) => ({ id: "H20-" + id, tests: [tests].flat(), what, edits: [[find, replace], ...also] });
 
 export const MUTANTS = [
@@ -23,16 +24,17 @@ export const MUTANTS = [
   mutant("S1", SESSION, "the sign-in code is sent untrimmed", "userCode: userCode.trim(), password })", "userCode, password })"),
   mutant("S2", SESSION, "the display name is not stored", '"examBankSessionDisplayName", data.displayName || "" );', '"examBankSessionDisplayName", "" );'),
   mutant("S3", SESSION, "the tracking code is lost", 'withTrackingCode(data.error || "تعذر تسجيل الدخول.", response.status, response)', 'data.error || "تعذر تسجيل الدخول."'),
-  mutant("S4", SESSION, "signing out keeps the open exam", 'setExam(null); setBuilderError(""); setAvailability(null); setTopicsCatalog([]);', 'setBuilderError(""); setAvailability(null); setTopicsCatalog([]);'),
-  mutant("S5", SESSION, "signing out keeps the typed request", 'setPassword(""); setExamPrompt("");', 'setPassword("");'),
+  // Sign-out hotfix — the state of a session ends with its instance (it replaced the separate resets that S4, S5, S12, Z1 and Z2 dropped)
+  mutant("S13", [SESSION, SERVICES], "signing out keeps the instance and everything in it", "<SessionApp key={session} ", "<SessionApp "),
+  mutant("S15", SERVICES, "a late 401 of another teacher page ends the next session", "if (ended && ended !== token) return;", ""),
+  mutant("S16", SESSION, "a stored session that cannot be deleted signs the teacher back in", "resumeStored={session === 0}", "resumeStored"),
+  mutant("S14", SERVICES, "a late 401 of an ended session ends the next one", "if (sessionEndedRef.current) return;", ""),
   mutant("S6", SESSION, "a 401 no longer signs the teacher out", 'if (response.status === 401 && sessionRole === "teacher") {', "if (false) {"),
   mutant("S7", SESSION, "the expired-session event also signs a student out", 'if (sessionRole === "teacher") handleLogout();', "handleLogout();"),
   mutant("S8", SESSION, "the teacher's sign-out does not reach the server", "endTeacherServerSession(token); handleLogout();", "handleLogout();"),
   mutant("S9", SESSION, "every local sign-out reaches the server", "function handleLogout() {", "function handleLogout() { endTeacherServerSession(token);"),
   mutant("S10", SESSION, "a dropped connection shows the browser's words", "throw new Error(NETWORK_ERROR_TEXT);", 'throw new Error("Failed to fetch");'),
   mutant("S11", SESSION, "the Authorization header is dropped", 'headers.set("Authorization", `Bearer ${token}`);', ""),
-  // Either of the two alone is equivalent: signing in unmounts the form, and every way back to it is handleLogout, which clears it again.
-  mutant("S12", SESSION, "the password is cleared neither by signing in nor by signing out", 'setToken(data.token); setPassword("");', "setToken(data.token);", ['setPassword(""); setExamPrompt("");', 'setExamPrompt("");']),
   // the exam request
   mutant("R1", REQUEST, "an unknown topic of the plan is kept", ".filter(topic => knownTopicCodes.has(topic));", ";"),
   mutant("R2", REQUEST, "no topic selected is sent as «no restriction»", "if (topicsCatalog.length > 0 && topics.length === 0) {", "if (false) {"),
@@ -45,12 +47,12 @@ export const MUTANTS = [
   mutant("E1", EDITOR, "a negative mark is kept", "marks: Math.max(0, marks)", "marks"),
   mutant("E2", EDITOR, "an edit is not unsaved work", "updater: (question: ExamQuestion) => ExamQuestion ) { setHasUnsavedChanges( true );", "updater: (question: ExamQuestion) => ExamQuestion ) {"),
   mutant("E3", EDITOR, "a replacement takes the server's marks", "marks: currentQuestion.marks, locked:", "locked:"),
-  mutant("E4", EDITOR, "a replacement keeps what could be redone", "history, redoStack: [] }; } function applyQuestionReplacement(", "history, redoStack: currentQuestion.redoStack }; } function applyQuestionReplacement("),
+  mutant("E4", EDITOR, "a replacement keeps what could be redone", "history, redoStack: [] }; } export function extractIpRanges(", "history, redoStack: currentQuestion.redoStack }; } export function extractIpRanges("),
   mutant("E5", EDITOR, "the history is not bounded", "cloneQuestion( currentQuestion ) ].slice(-30);", "cloneQuestion( currentQuestion ) ];"),
   mutant("E6", EDITOR, "undo forgets the version it leaves", "previous.redoStack = [ ...getRedoStack( question ), cloneQuestion( question ) ].slice(-30);", "previous.redoStack = getRedoStack( question );"),
   mutant("E7", EDITOR, "«الرجوع للأصل» goes back one step only", "cloneQuestion( history[0] );", "cloneQuestion( history[history.length - 1] );"),
   mutant("E8", EDITOR, "the type conversion sends the picture's bytes", "image: { ...question.image, assets: [] }, history: [], redoStack: [] };", "image: question.image, history: [], redoStack: [] };"),
-  mutant("E9", EDITOR, "the type conversion replaces the picture", "marks: question.marks, image: question.image } );", "marks: question.marks } );"),
+  mutant("E9", EDITOR, "the type conversion replaces the picture", "marks: question.marks, image: question.image };", "marks: question.marks };"),
   mutant("E10", EDITOR, "a wrong converted type is accepted", "result.question .presentationType !== targetType", "false"),
   mutant("E11", EDITOR, "a copy keeps the lock", "copy.locked = false;", ""),
   mutant("E12", EDITOR, "the remainder of the marks is lost", "remainder > 0", "false"),
@@ -112,8 +114,6 @@ export const MUTANTS = [
   mutant("B7", SERVICES, "the AI author's scenario goes to the question route", '"/api/ai-scenario-author"', '"/api/ai-question-author"'),
   mutant("B8", SERVICES, "the bank picker is a new object on every render", "const structuredBankPicker = useMemo<BankPickerService>(() => ({", "const structuredBankPicker = ((make: () => BankPickerService, _deps: unknown[]) => make())(() => ({"),
   // Review Fix 1 — the independent reviewer's own planted defects (Z1 … Z30) that survived the first set of pins
-  mutant("Z1", SESSION, "signing out keeps the plan", 'setExamPrompt(""); setPlan(null); setExamRoute(null); setComposerPrefill(null); setActiveRoute("bank"); setExam(null); setBuilderError("");', 'setExamPrompt(""); setExamRoute(null); setComposerPrefill(null); setActiveRoute("bank"); setExam(null); setBuilderError("");'),
-  mutant("Z2", SERVICES, "signing out keeps the import session", "setManualQuestionCount(0); setImportSession(createEmptyImportSession());", "setManualQuestionCount(0);"),
   mutant("Z3", STATE, "analysing keeps the open exam", "setExam(null); setAvailability(null); try {", "setAvailability(null); try {"),
   mutant("Z4", SERVICES, "an exam from the bank keeps the structured one", "clear any active structured exam. structuredHistory.clear();", "clear any active structured exam.\n"),
   mutant("Z5", SERVICES, "an exam of imported questions keeps the former plan", "setPlan(null); structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));", "structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));"),
@@ -128,11 +128,11 @@ export const MUTANTS = [
   mutant("Z14", SAVING, "the repair request loses the word bank", "wordBank: question.wordBank,", ""),
   mutant("Z15", STATE, "the instruction for the whole exam is not unsaved work", "setHasUnsavedChanges( true ); setGlobalInstruction(", "setGlobalInstruction("),
   mutant("Z16", IMAGES, "an uploaded picture keeps what could be redone", "history, redoStack: [], image: { exists: true, visible: true, origin: \"uploaded\",", "history, image: { exists: true, visible: true, origin: \"uploaded\","),
-  mutant("Z17", EDITOR, "the former error stays after a bank action", "setBuilderError(\"\"); setQuestionLoading( question.examQuestionId, true ); try { const usedBankQuestionIds", "setQuestionLoading( question.examQuestionId, true ); try { const usedBankQuestionIds"),
+  mutant("Z17", EDITOR, "the former error stays after a bank action", "setBuilderError(\"\"); setQuestionLoading( question.examQuestionId, true ); try { const { requestBankQuestion }", "setQuestionLoading( question.examQuestionId, true ); try { const { requestBankQuestion }"),
   mutant("Z18", STATE, "a template keeps the preview mode", "setTemplatesOpen( false ); setPreviewMode( \"edit\" );", "setTemplatesOpen( false );"),
   mutant("Z19", EXPORT, "the file name's class loses its «u»", "/[<>:\"/\\\\|?*\\\\u0000-\\\\u001F]/g", "/[<>:\"/\\\\|?*0-\\\\001F]/g"),
   mutant("Z20", SAVING, "the mark of last resort is 1", ": 5; issuesBefore", ": 1; issuesBefore"),
-  mutant("Z22", EDITOR, "the type conversion ignores the chosen model", "question: questionForAi, instruction, provider: aiProvider", "question: questionForAi, instruction, provider: \"glm\""),
+  mutant("Z22", EDITOR, "the type conversion ignores the chosen model", "question: questionForAi, instruction, provider", "question: questionForAi, instruction, provider: \"glm\""),
   mutant("Z23", EXPORT, "the remarks are not capped", "preflightIssues .slice( 0, 6 )", "preflightIssues"),
   mutant("Z24", SERVICES, "an exam opened from the bank page stays there", "await openSavedExam(item); setTeacherView(\"builder\");", "await openSavedExam(item);"),
   mutant("Z25", SERVICES, "the structured library copy keeps the source's id", "...copy, examId: newExamId(), title: (title", "...copy, title: (title"),
@@ -144,8 +144,8 @@ export const MUTANTS = [
   // Review Fix 2 — the survivors of the re-review (N1 … N22)
   mutant("N1", SERVICES, "the services keep the first render's request helper", "useEffect(() => { apiRequestRef.current = apiRequest; });", ""),
   mutant("N2", SERVICES, "the uploads keep the first render's session", "useEffect(() => { tokenRef.current = token; });", ""),
-  mutant("N3", TEMPLATES, "the analysis of the whole exam ignores the chosen model", "globalInstruction .trim(), exam, provider: aiProvider", "globalInstruction .trim(), exam, provider: \"glm\""),
-  mutant("N4", TEMPLATES, "the edits of the whole exam ignore the chosen model", "globalInstruction .trim(), provider: aiProvider", "globalInstruction .trim(), provider: \"glm\""),
+  mutant("N3", TEMPLATES, "the analysis of the whole exam ignores the chosen model", "globalInstruction .trim(), exam, provider", "globalInstruction .trim(), exam, provider: \"glm\""),
+  mutant("N4", TEMPLATES, "the edits of the whole exam ignore the chosen model", "globalInstruction .trim(), provider", "globalInstruction .trim(), provider: \"glm\""),
   mutant("N5", SERVICES, "an exam of imported questions is not unsaved work", "\"امتحان من أسئلة مستوردة\")); setHasUnsavedChanges(true);", "\"امتحان من أسئلة مستوردة\"));"),
   mutant("N6", SERVICES, "added questions are not unsaved work", "updatedAt: new Date().toISOString() }; }); setHasUnsavedChanges(true); setTeacherView(\"builder\");", "updatedAt: new Date().toISOString() }; }); setTeacherView(\"builder\");"),
   mutant("N7", SAVED, "a request typed after the last edit never reaches the draft", "exam, plan, examPrompt, hasUnsavedChanges, recoveryTeacherId ]", "exam, plan, hasUnsavedChanges, recoveryTeacherId ]"),
@@ -156,15 +156,29 @@ export const MUTANTS = [
   mutant("N14", STATE, "a save keeps the former error", "return; } setBuilderError(\"\"); setActionNotice(\"\"); setSaveBusy( kind );", "return; } setActionNotice(\"\"); setSaveBusy( kind );"),
   mutant("N16", SERVICES, "saving a structured exam does not read the open list again", "afterSave: () => loadSavedExamsRef.current() }", "afterSave: () => {} }"),
   mutant("N20", SERVICES, "opening a structured exam leaves the list open", "setStructuredBuilderOpen(true); setSavedExamsOpen(false);", "setStructuredBuilderOpen(true);"),
-  mutant("N22", SERVICES, "a flat library copy keeps the structured exam", "setExamPrompt(\"\"); structuredHistory.clear(); setStructuredBuilderOpen(false);", "setExamPrompt(\"\"); setStructuredBuilderOpen(false);")
+  mutant("N22", SERVICES, "a flat library copy keeps the structured exam", "setExamPrompt(\"\"); structuredHistory.clear(); setStructuredBuilderOpen(false);", "setExamPrompt(\"\"); setStructuredBuilderOpen(false);"),
+  // H2-1 — the tools load on demand
+  mutant("L1", LAZY, "everyone who opens the page downloads the tools", "if (flatToolsWanted) loadFlatExamTools()", "loadFlatExamTools()"),
+  mutant("L2", LAZY_EXAM, "the tools wait for the first click", "if (flatToolsWanted) loadFlatExamTools()", "if (false) loadFlatExamTools()"),
+  mutant("L3", LAZY, "the templates panel does not prepare the tools", "Boolean(exam) || templatesOpen;", "Boolean(exam);"),
+  mutant("L4", LAZY_FAILURE, "a tool that did not load shows the browser's words", "catch { throw new Error(FLAT_TOOLS_ERROR_TEXT); }", "catch (e) { throw e; }"),
+  mutant("L5", LAZY_REPAIR, "an edit made while the tool loads is lost", "const current = latestExamRef.current;", "const current = exam;"),
+  mutant("L9", LAZY_REPAIR, "a repair replaces an exam opened meanwhile", "if (!current || current.examId !== exam.examId) {", "if (!current) {"),
+  mutant("L10", LAZY_REPAIR, "a repair that worked keeps the former load error", 'setBuilderError(shown => shown === FLAT_TOOLS_ERROR_TEXT ? "" : shown);', ""),
+  mutant("L11", LAZY_REPAIR, "a repair clears an error that is not its own", 'shown === FLAT_TOOLS_ERROR_TEXT ? "" : shown', '""'),
+  mutant("L12", LAZY_REPAIR, "a repair that never ran drops the undo of the former one", "const { repairExam } = await loadFlatExamTools();", "setPreAutoFixSnapshot(null); const { repairExam } = await loadFlatExamTools();"),
+  mutant("L13", LAZY_REPAIR, "the repair keeps more fields than the table has rows", "fields.length = table.rows.length;", ""),
+  mutant("L6", LAZY_FAILURE, "a repair that never ran is silent", 'setBuilderError(error instanceof Error ? error.message : "تعذر الإصلاح التلقائي.");', ""),
+  mutant("L7", EDITOR, "the conversion ignores the chosen model", "requestTypeConversion(apiRequest, question, targetType, aiProvider)", 'requestTypeConversion(apiRequest, question, targetType, "glm")'),
+  mutant("L8", EDITOR, "the AI's edit ignores the chosen model", "requestAiQuestion(apiRequest, question, action, instruction, aiProvider)", 'requestAiQuestion(apiRequest, question, action, instruction, "glm")')
 ];
 
-const file = path.join(root, APP);
-const original = readFileSync(file);
-const hash = sha(original);
+const originals = FILES.map(name => { const file = path.join(root, name), bytes = readFileSync(file); return { name, file, bytes, hash: sha(bytes), text: bytes.toString("utf8") }; });
 const restore = () => {
-  writeFileSync(file, original);
-  if (sha(readFileSync(file)) !== hash) { console.error("RESTORE FAILED for " + APP); process.exit(3); }
+  for (const o of originals) {
+    writeFileSync(o.file, o.bytes);
+    if (sha(readFileSync(o.file)) !== o.hash) { console.error("RESTORE FAILED for " + o.name); process.exit(3); }
+  }
 };
 let running = null;
 const stop = () => { try { if (running) process.kill(-running, "SIGKILL"); } catch { /* it has just ended */ } };
@@ -173,7 +187,6 @@ for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { stop(); restore
 const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const pattern = find => new RegExp(find.trim().split(/\s+/).map(escape).join("\\s+"), "g");
 const only = process.argv[2] ? new Set(process.argv[2].split(",")) : null;
-const source = original.toString("utf8");
 const results = [];
 /** One run of the given test files. The whole process group is stopped at the time limit, so no orphan overlaps the next mutant. */
 const vitest = tests => new Promise(resolve => {
@@ -186,14 +199,19 @@ const vitest = tests => new Promise(resolve => {
   run.on("close", status => { clearTimeout(timer); running = null; resolve({ status, out, timedOut }); });
 });
 // A red suite would «kill» every mutant: the campaign starts only from a green one.
+const unknown = [...(only || [])].filter(id => !MUTANTS.some(m => m.id === id));
+if (unknown.length) { console.error("Unknown mutant ids: " + unknown.join(", ")); process.exit(2); }
 const chosen = MUTANTS.filter(x => !only || only.has(x.id));
 const clean = await vitest([...new Set(chosen.flatMap(m => m.tests))]);
 if (clean.status !== 0) { console.error("The suite is not green on the unmutated file; nothing was planted."); process.exit(2); }
 for (const m of chosen) {
-  if (m.edits.some(([find]) => [...source.matchAll(pattern(find))].length !== 1)) { results.push({ ...m, verdict: "INVALID" }); console.log(m.id + " INVALID (a find did not match exactly once)"); continue; }
+  const holders = m.edits.map(([find]) => originals.flatMap(o => [...o.text.matchAll(pattern(find))].map(() => o)));
+  if (holders.some(h => h.length !== 1)) { results.push({ ...m, verdict: "INVALID" }); console.log(m.id + " INVALID (a find did not match exactly once)"); continue; }
   let verdict, killer = "";
   try {
-    writeFileSync(file, m.edits.reduce((text, [find, replace]) => text.replace(pattern(find), () => replace), source));
+    const planted = new Map();
+    m.edits.forEach(([find, replace], i) => { const o = holders[i][0]; planted.set(o, (planted.get(o) ?? o.text).replace(pattern(find), () => replace)); });
+    for (const [o, text] of planted) writeFileSync(o.file, text);
     const { status, out, timedOut } = await vitest(m.tests);
     if (timedOut) verdict = "TIMEOUT";
     else if (status === 0) verdict = "SURVIVED";
@@ -210,5 +228,5 @@ for (const m of chosen) {
 }
 const status = spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).stdout.trim();
 const killed = results.filter(r => r.verdict === "KILLED").length;
-console.log("\nH2-0: " + killed + "/" + results.length + " KILLED; " + APP + " restored byte-for-byte (sha256 " + hash.slice(0, 12) + "…); git status: " + (status ? "\n" + status : "clean"));
+console.log("\nH2-0: " + killed + "/" + results.length + " KILLED; " + originals.length + " files restored byte-for-byte (sha256 checked); git status: " + (status ? "\n" + status : "clean"));
 process.exitCode = killed === results.length ? 0 : 1;
