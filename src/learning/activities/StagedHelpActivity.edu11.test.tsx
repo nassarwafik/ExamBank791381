@@ -6,10 +6,10 @@ import StagedHelpActivity from "./StagedHelpActivity";
 import type { LearningActivityProps } from "./engine";
 
 afterEach(cleanup);
-const steps = ["تلميح أ", "المطلوب ب", "خطّة ج"].map((text, i) => ({ id: "s" + i, text: [{ text }] }));
-const config = { kind: "claim", why: { text: "السبب د" }, lesson: { text: "الوحدة 7" } };
+const stages = ["تلميح أ", "المطلوب ب", "خطّة ج"].map(text => ({ text }));
+const config = { kind: "claim", stages, why: { text: "السبب د" }, lesson: { text: "الوحدة 7" } };
 const emit = vi.fn();
-const ui = (block: object, reset = 0) => <StagedHelpActivity {...({ block: { id: "h", type: "guided", steps, config, ...block }, commands: { reset }, emit, reducedMotion: false } as unknown as LearningActivityProps)} />;
+const ui = (block: object, reset = 0) => <StagedHelpActivity {...({ block: { id: "h", type: "guided", config, ...block }, commands: { reset }, emit, reducedMotion: false } as unknown as LearningActivityProps)} />;
 
 describe("EDU-11 — staged help", () => {
   it("opens one stage at a press, in order, and says where the solution is", () => {
@@ -37,7 +37,7 @@ describe("EDU-11 — staged help", () => {
     expect(container.textContent).toContain("سبب عامّ، أو مثال مناقض");
     expect(container.textContent).toContain("ليس سلّم تصحيح رسميًّا");
   });
-  it.each([["two stages", { steps: steps.slice(1) }], ["an unknown kind", { config: { ...config, kind: "x" } }], ["no reason", { config: { ...config, why: undefined } }], ["no config", { config: undefined }]])("%s: says it is not available", (_, b) => {
+  it.each([["two stages", { config: { ...config, stages: stages.slice(1) } }], ["an unknown kind", { config: { ...config, kind: "x" } }], ["no reason", { config: { ...config, why: undefined } }], ["no config", { config: undefined }]])("%s: says it is not available", (_, b) => {
     render(ui(b));
     expect(screen.getByRole("note").textContent).toContain("غير متوفرة");
   });

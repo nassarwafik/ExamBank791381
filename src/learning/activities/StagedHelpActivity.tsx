@@ -1,6 +1,5 @@
 import { useState } from "react";
 import type { LearningActivityProps } from "./engine";
-import RichTextRenderer from "../reader/RichTextRenderer";
 import { readStagedHelp, RUBRICS, type StagedHelp } from "./stagedHelp";
 import "./stagedHelp.css";
 
@@ -29,10 +28,10 @@ function Stages({ help, id, emit }: { help: StagedHelp; id: string; emit: Learni
     <div className="learning-help">
       <p>{shown === 0 ? "حاول وحدك أولًا. إذا توقّفت، فاطلب مرحلة واحدة." : "حاول من جديد قبل أن تطلب المرحلة التالية."}</p>
       <ol className="learning-help-stages" role="list" aria-live="polite">
-        {help.stages.slice(0, shown).map((spans, i) => (
+        {help.stages.slice(0, shown).map((text, i) => (
           <li key={i}>
             <h4>{STAGES[i].title}</h4>
-            <p><RichTextRenderer spans={spans} /></p>
+            <p>{text}</p>
             {i === 2 && <p><strong>لماذا تنجح؟ </strong>{help.why}</p>}
             {i === 2 && <p><strong>راجع في كتاب الشرح: </strong>{help.lesson}</p>}
           </li>

@@ -32,11 +32,11 @@ function helpBlock(entry, blocks) {
   const written = blocks.find(b => b?.guidedType === "write-reasoning");
   return {
     _own: "h", type: "guided", guidedType: "staged-help", version: 1, origin: "teacher-enrichment", title: "مساعدة على مراحل",
-    prompt: [{ text: "حاول وحدك أولًا. إذا توقّفت، فاطلب مرحلة واحدة، ثم حاول من جديد." }],
-    steps: [hint, asked, plan].map((t, i) => ({ id: "s" + (i + 1), text: [{ text: plain(t) }] })),
+    // the stages are in `config`, which the assistant's index does not read: a hint is no explanation to answer from, and must not outrank the question (help.edu11.test.ts)
+    steps: [{ id: "s1", text: [{ text: "تلميح" }] }],
     capabilities: { reset: true, interactive: true },
-    config: { kind: written ? written.config.kind : blocks.some(isBuild) ? "build" : "short", why: { text: plain(why) }, lesson: { text: "الوحدة " + Number(unit.slice(1)) + ": " + lessons.map(l => "«" + LESSON_TITLES[l] + "»").join(" و") } },
-    fallback: { text: "تلميح: " + plain(hint) },
+    config: { kind: written ? written.config.kind : blocks.some(isBuild) ? "build" : "short", stages: [hint, asked, plan].map(t => ({ text: plain(t) })), why: { text: plain(why) }, lesson: { text: "الوحدة " + Number(unit.slice(1)) + ": " + lessons.map(l => "«" + LESSON_TITLES[l] + "»").join(" و") } },
+    fallback: { text: "المساعدة غير متوفرة الآن." },
   };
 }
 export function withHelp(units) {
