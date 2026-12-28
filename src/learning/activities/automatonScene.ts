@@ -76,14 +76,14 @@ export type Scene = {
 
 /** Lays the whole drawing out once per machine: arrows, loops on the freest side, labels clear of the arrows, the bounds.
  *  AUTO-A16c — `bends` (arrow key → a bend, or a loop's angle): an arrow the learner bent by hand keeps that bend instead of the
- *  automatic one. Presentation only; a value that is not a finite number is ignored. */
-export function buildScene(machine: Machine, layout: Record<string, [number, number]>, bends?: Record<string, number>): Scene {
+ *  automatic one. Presentation only; a value that is not a finite number is ignored.
+ *  EDU-12 — `all`: the arrows of a drawing that is not a machine to run (an exam's incomplete one); by default the machine's own. */
+export function buildScene(machine: Machine, layout: Record<string, [number, number]>, bends?: Record<string, number>, all = drawnEdges(machine)): Scene {
   const manual = (key: string): number | undefined => { const v = bends?.[key]; return typeof v === "number" && Number.isFinite(v) ? v : undefined; };
   const { r: R, font } = stateSizing(machine.states);
   const cw = Math.max(CELL_W, 2 * R + 100), ch = Math.max(CELL_H, 2 * R + 72);
   const pos: Record<string, Pt> = {};
   for (const s of machine.states) { const [c, r] = layout[s]; pos[s] = { x: c * cw, y: r * ch }; }
-  const all = drawnEdges(machine);
   const pairs = new Set(all.map(e => e.key));
   const touching: Record<string, number[]> = Object.fromEntries(machine.states.map(s => [s, [] as number[]]));
   const startAngle = Math.PI;                                            // the start arrow comes in from the left
