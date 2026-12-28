@@ -386,7 +386,12 @@ describe("H7-3b-2 RF1 M1 / RF2 L1 — what the student never sees is not read; t
     try { T.normalizedLengthWithin(solid, 1000); } finally { String.prototype.normalize = orig; }
     expect(calls).toEqual([T.NORM_CHUNK]);
     expect(T.normalizedLengthWithin(42, 10)).toBe(0);
-    const pairs = "\u{1D400}".repeat(5000);
+    // a chunk never ends inside a composition when an ASCII character follows (here every fixed cut would split «ا» + madda)
+    const composed = "\u0627\u0653 ".repeat(20000);
+    expect(T.NORM_CHUNK % 3).toBe(1);
+    expect(T.normalizedLengthWithin(composed, 1e9)).toBe(composed.normalize("NFKC").length);
+    // a forced cut never splits a surrogate pair (one non-ASCII unit first, so the fixed cut would fall inside a pair)
+    const pairs = "\u00E9" + "\u{1D400}".repeat(5000);
     expect(T.normalizedLengthWithin(pairs, 1e9)).toBe(pairs.normalize("NFKC").length);
   });
 
