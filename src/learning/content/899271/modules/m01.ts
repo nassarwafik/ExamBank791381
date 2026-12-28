@@ -2100,9 +2100,435 @@ const m01: ContentModule = {
       "order": 6,
       "pages": [
         {
+          "id": "899271-m01-l05-p04",
+          "title": "مستواك في الوحدة 1",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 5,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
+          },
+          "blocks": [
+            {
+              "id": "m01-l05-p04-b01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في هذه الصفحة أربعة أسئلة، من الأسهل إلى الأصعب. توقّف عند أول سؤال لم تنجح فيه وحدك: هذا هو مستواك الآن في هذه الوحدة. افتح الصفحة المكتوبة تحته، ثم عد إليه."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p04-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "الفكرة بأبسط الكلمات",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p04-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الأبجدية",
+                  "style": "strong"
+                },
+                {
+                  "text": " هي الرموز المسموحة. "
+                },
+                {
+                  "text": "الكلمة",
+                  "style": "strong"
+                },
+                {
+                  "text": " رموز مرتّبة، واحد بعد الآخر. "
+                },
+                {
+                  "text": "اللغة",
+                  "style": "strong"
+                },
+                {
+                  "text": " كيس نضع فيه الكلمات التي تحقّق القاعدة فقط. مثال: الأبجدية "
+                },
+                {
+                  "text": "{a, b}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، والقاعدة «طول الكلمة 2». ما في الكيس هو "
+                },
+                {
+                  "text": "{aa, ab, ba, bb}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p04-b04",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 1: تأسيسي",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p04-b05",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما طول الكلمة abba؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "3"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "4",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "2"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "8"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الطول هو عدد الرموز: a ثم b ثم b ثم a، أي أربعة.",
+                  "hints": [
+                    "عُدّ الرموز واحدًا واحدًا، والرمز المتكرّر يُعدّ كل مرة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m01-l03-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m01-l05-p04-b06",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 2: متوسط",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p04-b07",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أي كلمة هي بادئة للكلمة abba؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "abb",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "bba"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ba"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "aba"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "البادئة تبدأ من أول الكلمة بلا قفز: abb هي أول ثلاثة رموز.",
+                  "hints": [
+                    "غطِّ آخر الكلمة بإصبعك. ما يبقى ظاهرًا هو بادئة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m01-l03-p03",
+              "studyEligible": false
+            },
+            {
+              "id": "m01-l05-p04-b08",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 3: متقدم",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p04-b09",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "كم كلمة طولها 3 فوق \u2066{a, b}\u2069 فيها a مرة واحدة بالضبط؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "2"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "3",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "4"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "8"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "مكان a هو الأول أو الثاني أو الثالث: abb و bab و bba.",
+                  "hints": [
+                    "ضع a في مكان، واملأ الباقي بـ b."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m01-l04-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m01-l05-p04-b10",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 4: البجروت",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p04-b11",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "L هي الكلمات فوق \u2066{a, b}\u2069 التي طولها زوجي ولا تحوي aa. أي كلمة تتبع لـ L؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "baab"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "aba"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "abba",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "aab"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "abba طولها 4 ولا تحوي aa. الكلمة baab تحوي aa، و aba و aab طولهما 3.",
+                  "hints": [
+                    "افحص الشرطين، كل واحد وحده."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m01-l04-p02",
+              "studyEligible": false
+            },
+            {
+              "id": "m01-l05-p04-b12",
+              "type": "table",
+              "caption": "ماذا أتدرّب الآن؟",
+              "headers": [
+                "مستواك",
+                "تدرّب على هذه الصفحات"
+              ],
+              "rows": [
+                [
+                  "تأسيسي",
+                  "الأبجدية، الكلمة، اللغة، الطول · الكلمة الفارغة"
+                ],
+                [
+                  "متوسط",
+                  "الكلمة الجزئية والبادئة واللاحقة · تدريبات الوحدة \u2066(1)\u2069"
+                ],
+                [
+                  "متقدم",
+                  "المهمة 1: كلمة فوق \u2066Σ = {0,1,2}\u2069 · نحلّ معًا: كل البادئات وكل اللواحق"
+                ],
+                [
+                  "مستوى البجروت",
+                  "المهمة 2: ثلاث لغات · نحلّ معًا: من الوصف إلى الكتابة الرسمية · تدريبات الوحدة \u2066(2)\u2069"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l05-p04-b13",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "للتعمّق: كم كلمة طولها n؟",
+              "prompt": [
+                {
+                  "text": "الأبجدية فيها "
+                },
+                {
+                  "text": "k",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " رموز. كم كلمة طولها "
+                },
+                {
+                  "text": "n",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " يمكن أن نكتب؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "للرمز الأول "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " اختيارات."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "لكل اختيار منها "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " اختيارات للرمز الثاني، فللطول 2 يوجد "
+                    },
+                    {
+                      "text": "k · k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " كلمات."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "كل رمز جديد يضرب العدد بـ "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". للطول "
+                    },
+                    {
+                      "text": "n",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " يوجد "
+                    },
+                    {
+                      "text": "kⁿ",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " كلمات."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "وعندما "
+                    },
+                    {
+                      "text": "n = 0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "؟ "
+                    },
+                    {
+                      "text": "k⁰ = 1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": كلمة واحدة بالضبط، وهي "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "kⁿ",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". مثال: فوق "
+                },
+                {
+                  "text": "{a, b}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " يوجد "
+                },
+                {
+                  "text": "2³ = 8",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " كلمات طولها 3، و "
+                },
+                {
+                  "text": "1 + 2 + 4 + 8 = 15",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " كلمة طولها 3 أو أقل."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
           "id": "899271-m01-l05-p01",
           "title": "تدريبات الوحدة \u2066(1)\u2069",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -2286,7 +2712,7 @@ const m01: ContentModule = {
         {
           "id": "899271-m01-l05-p02",
           "title": "تدريبات الوحدة \u2066(2)\u2069",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -2437,7 +2863,7 @@ const m01: ContentModule = {
         {
           "id": "899271-m01-l05-p03",
           "title": "خلاصة الوحدة 1",
-          "order": 3,
+          "order": 4,
           "source": {
             "kind": "book",
             "sourceId": "899271",

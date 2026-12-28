@@ -2328,9 +2328,330 @@ const m11: ContentModule = {
       "order": 4,
       "pages": [
         {
+          "id": "899271-m11-l04-p04",
+          "title": "مستواك في الوحدة 11",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 3,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 6 · الشريحة 3"
+          },
+          "blocks": [
+            {
+              "id": "m11-l04-p04-b01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في هذه الصفحة أربعة أسئلة، من الأسهل إلى الأصعب. توقّف عند أول سؤال لم تنجح فيه وحدك: هذا هو مستواك الآن في هذه الوحدة. افتح الصفحة المكتوبة تحته، ثم عد إليه."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m11-l04-p04-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "الفكرة بأبسط الكلمات",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m11-l04-p04-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "قبل أن تحلّ سؤال بجروت اسأل ثلاثة أسئلة قصيرة: "
+                },
+                {
+                  "text": "أي آلة؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "ما المطلوب:",
+                  "style": "strong"
+                },
+                {
+                  "text": " بناء أم تتبّع أم برهان؟ "
+                },
+                {
+                  "text": "ما أقصر كلمة",
+                  "style": "strong"
+                },
+                {
+                  "text": " في اللغة؟ إذا أجبت عن الثلاثة، فقد بدأت الحل."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m11-l04-p04-b04",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 1: تأسيسي",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m11-l04-p04-b05",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما أبسط آلة تكفي للغة «الكلمات التي تنتهي بـ ab»؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "أوتومات منتهٍ",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "أوتومات مكدّس"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "آلة تورنغ"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "يكفي أن نتذكّر آخر الرموز، وهذه ذاكرة محدودة.",
+                  "hints": [
+                    "هل نحتاج إلى عدّ بلا حدّ؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m03-l08-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m11-l04-p04-b06",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 2: متوسط",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m11-l04-p04-b07",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما أبسط آلة تكفي للغة \u2066{aⁿbⁿ | n ≥ 1}\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "أوتومات منتهٍ"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "أوتومات مكدّس",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "آلة تورنغ"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "نقارن عددين بلا حدّ. الأوتومات المنتهي لا يكفي، ومكدّس واحد يكفي.",
+                  "hints": [
+                    "كم عددًا نقارن؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m08-l02-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m11-l04-p04-b08",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 3: متقدم",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m11-l04-p04-b09",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما أبسط آلة تكفي للغة \u2066{aⁿbⁿcⁿ | n ≥ 1}\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "أوتومات منتهٍ"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "أوتومات مكدّس"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "آلة تورنغ",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "ثلاثة أعداد متساوية: المكدّس يفرغ بعد أول مقارنة. على الشريط نشطب ونعود.",
+                  "hints": [
+                    "ماذا يبقى في المكدّس بعد مقارنة a بـ b؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m10-l02-p03",
+              "studyEligible": false
+            },
+            {
+              "id": "m11-l04-p04-b10",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 4: البجروت",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m11-l04-p04-b11",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "السؤال: «برهن أن L غير منتظمة». أي بداية صحيحة؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نفرض أن L منتظمة، ونبحث عن تناقض",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "نبني لها أوتومات مكدّس"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "نقول إنها غير منتهية، إذن غير منتظمة"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "نجرّب عشر كلمات على أوتومات واحد"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "أوتومات مكدّس لا يبرهن أنه لا يوجد أوتومات منتهٍ. ولغات كثيرة غير منتهية هي منتظمة.",
+                  "hints": [
+                    "كيف نبرهن أن شيئًا لا يوجد؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m06-l02-p04",
+              "studyEligible": false
+            },
+            {
+              "id": "m11-l04-p04-b12",
+              "type": "table",
+              "caption": "ماذا أتدرّب الآن؟",
+              "headers": [
+                "مستواك",
+                "تدرّب على هذه الصفحات"
+              ],
+              "rows": [
+                [
+                  "تأسيسي",
+                  "نحلّ معًا: كيف نقرأ سؤال بجروت؟ · مراجعة شاملة \u2066(1)\u2069"
+                ],
+                [
+                  "متوسط",
+                  "تدريب كوظائف التسليم: أوتومات غير حتمي"
+                ],
+                [
+                  "متقدم",
+                  "بجروت 2016: دالة حسب باقي القسمة على 3 · آلة تورنغ لا تتوقف"
+                ],
+                [
+                  "مستوى البجروت",
+                  "سؤال بجروت 2020: حل موجّه وفحص · بجروت 2021: أوتومات مكدّس لـ \u2066aⁿbᶠᵒᵒ⁽ⁿ⁾\u2069 · مراجعة شاملة \u2066(2)\u2069"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m11-l04-p04-b13",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "للتعمّق: كل نوع أكبر من الذي قبله",
+              "prompt": [
+                {
+                  "text": "رتّب: اللغات المنتهية، والمنتظمة، والخالية من السياق، والتي تميّزها آلة تورنغ. كيف نبرهن أن كل نوع "
+                },
+                {
+                  "text": "أكبر",
+                  "style": "strong"
+                },
+                {
+                  "text": " من الذي قبله؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "كل لغة منتهية منتظمة، لكن "
+                    },
+                    {
+                      "text": "{aⁿ | n ≥ 1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " منتظمة وغير منتهية."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "كل لغة منتظمة خالية من السياق (مكدّس لا نستعمله)، لكن "
+                    },
+                    {
+                      "text": "{aⁿbⁿ | n ≥ 1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ليست منتظمة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "كل لغة خالية من السياق تميّزها آلة تورنغ، لكن "
+                    },
+                    {
+                      "text": "{aⁿbⁿcⁿ | n ≥ 1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ليست خالية من السياق."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "لكل درجة مثال واحد يكفي. احفظ الأمثلة الثلاثة: بها تختار الآلة المناسبة في سؤال البجروت."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
           "id": "899271-m11-l04-p01",
           "title": "مراجعة شاملة \u2066(1)\u2069",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -2492,7 +2813,7 @@ const m11: ContentModule = {
         {
           "id": "899271-m11-l04-p02",
           "title": "مراجعة شاملة \u2066(2)\u2069",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -2774,7 +3095,7 @@ const m11: ContentModule = {
         {
           "id": "899271-m11-l04-p03",
           "title": "خلاصة الوحدة 11",
-          "order": 3,
+          "order": 4,
           "source": {
             "kind": "book",
             "sourceId": "899271",
