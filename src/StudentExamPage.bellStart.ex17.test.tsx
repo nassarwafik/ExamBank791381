@@ -16,6 +16,12 @@ const SAVE_MESSAGE = "حدث تعارض مؤقت أثناء حفظ البيان�
 // fail-first proof; startRetry.ex17.test.ts asserts the module's START_BUSY_TEXT is this exact text).
 const START_BUSY_TEXT = "تعذّر بدء الامتحان الآن لأن كثيرًا من الطلاب يبدؤون في اللحظة نفسها. اضغط زر البدء مرة أخرى بعد لحظات.";
 const SERVER_START_BUSY = "يبدأ زملاؤك الامتحان في اللحظة نفسها. حاول مرة أخرى بعد لحظات.";
+// Review Fix 1 (F1) — after any 5xx other than START_BUSY nothing is claimed about classmates or the timer (startRetry.ex17.test.ts
+// asserts the module's texts are these).
+const START_FAILED_TEXT = "تعذّر بدء الامتحان الآن. اضغط زر البدء مرة أخرى بعد لحظات.";
+const BUSY_WHY = "الخادم مزدحم بطلبات زملائك في اللحظة نفسها";
+const SERVER_WHY = "لم يكتمل البدء بعد";
+const TIMER_LINE = "لم يبدأ عدّاد الوقت بعد";
 
 const preStartState = {
   attemptsUsed: 0, allowedAttempts: 1, canAttempt: true, dueClosed: false, availability: "open", openAt: "", effectiveDueAt: "",
@@ -98,7 +104,7 @@ describe("EX-17 — a start refused while the class starts together is retried b
     expect(gaps[2]).toBeGreaterThanOrEqual(4000); expect(gaps[2]).toBeLessThan(4500);
   });
 
-  it("an old server's 503 with the SAVE message: never shown; after the eight retries the start's own message and the button again", async () => {
+  it("a 503 START_BUSY whose server text is the SAVE message: never shown; after the eight retries the start's own message and the button again", async () => {
     useClock();
     startHandler = () => busy(SAVE_MESSAGE);
     const r = mount();
@@ -196,6 +202,119 @@ describe("EX-17 — a start refused while the class starts together is retried b
     await r.findByText("سؤال الجرس السري");
     expect(startCalls).toBe(2);
     expect(pageText(r)).not.toContain(SERVER_START_BUSY);
+  });
+});
+
+describe("EX-17 Review Fix 1 — which failure is called «busy», when the timer is named, and the late window", () => {
+  it("a plain 500 on a timed start: a neutral notice (no classmates, no timer); after the retries the neutral message, never the server's", async () => {
+    useClock();
+    startHandler = () => json(500, { ok: false, error: "خطأ داخلي في الخادم" });
+    const r = mount();
+    fireEvent.click(await r.findByText("بدء المحاولة"));
+    await waitFor(() => expect(notice(r)).toContain("يبدأ الامتحان الآن…"));
+    expect(notice(r)).toContain(SERVER_WHY);
+    expect(notice(r)).not.toContain("زملائك");
+    expect(notice(r)).not.toContain(TIMER_LINE);                          // the attempt may have been written before the 500
+    for (let i = 0; i < 60 && !errorText(r); i++) await act(async () => { await vi.advanceTimersByTimeAsync(5000); });
+    await waitFor(() => expect(errorText(r)).toContain(START_FAILED_TEXT));
+    expect(startCalls).toBe(9);
+    expect(pageText(r)).not.toContain(START_BUSY_TEXT);
+    expect(pageText(r)).not.toContain("خطأ داخلي في الخادم");
+    expect(pageText(r)).not.toContain(SAVE_MESSAGE);
+  });
+
+  it("an old server's 503 without a code (the save text): retried with the neutral notice, never the save message nor the timer", async () => {
+    useClock();
+    startHandler = n => (n === 1 ? json(503, { ok: false, error: SAVE_MESSAGE }) : json(200, { ok: true, state: startedState }));
+    const r = mount();
+    fireEvent.click(await r.findByText("بدء المحاولة"));
+    await waitFor(() => expect(notice(r)).toContain(SERVER_WHY));
+    expect(notice(r)).not.toContain(TIMER_LINE);
+    expect(pageText(r)).not.toContain(SAVE_MESSAGE);
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    await r.findByText("سؤال الجرس السري");
+    expect(startCalls).toBe(2);
+  });
+
+  it("no answer, then START_BUSY: the busy notice, but never the timer line (the lost first try may have started the attempt)", async () => {
+    useClock();
+    startHandler = n => (n === 1 ? Promise.reject(new TypeError("Failed to fetch")) : n === 2 ? busy() : json(200, { ok: true, state: startedState }));
+    const r = mount();
+    fireEvent.click(await r.findByText("بدء المحاولة"));
+    await waitFor(() => expect(notice(r)).toContain("لم يصل رد الخادم"));
+    for (let i = 0; i < 10 && startCalls < 2; i++) await act(async () => { await vi.advanceTimersByTimeAsync(500); });
+    await waitFor(() => expect(notice(r)).toContain(BUSY_WHY));
+    expect(notice(r)).not.toContain(TIMER_LINE);
+    for (let i = 0; i < 10 && startCalls < 3; i++) await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+    await r.findByText("سؤال الجرس السري");
+    expect(startCalls).toBe(3);
+  });
+
+  it("no answer through every retry: the network's own message at the end, never a text about the server or classmates", async () => {
+    useClock();
+    startHandler = () => Promise.reject(new TypeError("Failed to fetch"));
+    const r = mount();
+    fireEvent.click(await r.findByText("بدء المحاولة"));
+    await waitFor(() => expect(notice(r)).toContain("لم يصل رد الخادم"));
+    for (let i = 0; i < 60 && !errorText(r); i++) await act(async () => { await vi.advanceTimersByTimeAsync(5000); });
+    await waitFor(() => expect(errorText(r)).toContain("تعذر الاتصال بالخادم"));
+    expect(startCalls).toBe(9);
+    expect(errorText(r)).not.toContain(START_FAILED_TEXT);
+    expect(errorText(r)).not.toContain(START_BUSY_TEXT);
+  });
+
+  it("START_BUSY while the page's state already has a live attempt («متابعة المحاولة»): never the timer line — it IS running", async () => {
+    useClock();
+    subGetHandler = () => json(200, { ok: true, state: startedState });
+    startHandler = n => (n === 1 ? busy() : json(200, { ok: true, state: startedState }));
+    const r = mount();
+    fireEvent.click(await r.findByText("متابعة المحاولة"));
+    await waitFor(() => expect(notice(r)).toContain(BUSY_WHY));
+    expect(notice(r)).not.toContain(TIMER_LINE);
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    await r.findByText("سؤال الجرس السري");
+    expect(startCalls).toBe(2);
+  });
+
+  it("a start inside the late window (the due date passed, the late cutoff ahead) is retried: the bound is the late cutoff", async () => {
+    useClock();
+    vi.spyOn(Math, "random").mockReturnValue(0.5);
+    const lateState = { ...preStartState, effectiveDueAt: "2026-01-01T09:59:00.000Z", lateWindow: { active: true, until: "2026-01-01T11:00:00.000Z", deductionPercent: 10 } };
+    subGetHandler = () => json(200, { ok: true, state: lateState });
+    startHandler = n => (n <= 2 ? busy() : json(200, { ok: true, state: { ...startedState, lateWindow: lateState.lateWindow, effectiveDueAt: lateState.effectiveDueAt } }));
+    const r = mount();
+    fireEvent.click(await r.findByText("بدء المحاولة"));
+    await waitFor(() => expect(notice(r)).toContain("يبدأ الامتحان الآن…"));
+    for (let i = 0; i < 10 && startCalls < 3; i++) await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+    await r.findByText("سؤال الجرس السري");
+    expect(startCalls).toBe(3);
+    expect(errorText(r)).toBe("");
+  });
+
+  it("503 then 409: the 409 is never retried, even after a 5xx; it keeps its reconciliation and the notice ends", async () => {
+    useClock();
+    startHandler = n => (n === 1 ? busy() : json(409, { ok: false, error: "لا توجد محاولة إضافية متاحة." }));
+    const r = mount();
+    fireEvent.click(await r.findByText("بدء المحاولة"));
+    await waitFor(() => expect(notice(r)).toContain("يبدأ الامتحان الآن…"));
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    await waitFor(() => expect(errorText(r)).toContain("لا توجد محاولة إضافية متاحة."));
+    await act(async () => { await vi.advanceTimersByTimeAsync(60000); });
+    expect(startCalls).toBe(2);
+    expect(subGetCalls).toBe(2);                                          // mount + the 409 reconciliation read
+    expect(notice(r)).toBe("");
+  });
+
+  it("two presses before the page re-renders start ONE chain (the double-start guard), never two", async () => {
+    useClock();
+    startHandler = n => (n === 1 ? busy() : json(200, { ok: true, state: startedState }));
+    const r = mount();
+    const button = await r.findByText("بدء المحاولة") as HTMLButtonElement;
+    await act(async () => { button.click(); button.click(); });          // both clicks land before React disables the button
+    await act(async () => { await vi.advanceTimersByTimeAsync(3000); });
+    await r.findByText("سؤال الجرس السري");
+    await act(async () => { await vi.advanceTimersByTimeAsync(30000); });
+    expect(startCalls).toBe(2);                                           // one first try + one retry, a single chain
   });
 });
 

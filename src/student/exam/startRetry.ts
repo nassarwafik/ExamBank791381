@@ -5,8 +5,8 @@
 // that could not take it in time is answered 503 START_BUSY and NOTHING was written, so the same idempotent start can be sent again.
 // The page sends it again by itself after about 1 s, 2 s, 4 s, 8 s and then every 15 s, eight retries in all, each spread by the same
 // ±20 % as the save's retries (saveRetry.ts) so that a class that was refused together does not come back together. While it waits the
-// student reads «يبدأ الامتحان الآن…», never the save message. The attempt's timer is not running yet (the server stamps the start only
-// when it succeeds), so the wait costs the student no exam time; the only bound is the assignment's closing time (the due date, or the
+// student reads «يبدأ الامتحان الآن…», never the save message. After START_BUSY the attempt's timer is not running yet (the server
+// stamps the start only when it succeeds), so the wait costs the student no exam time; the only bound is the assignment's closing time (the due date, or the
 // end of the late window): no retry is sent once that time less the save's 1 s margin is reached (the server would refuse it anyway).
 import { jittered, SAVE_DEADLINE_MARGIN_MS } from "./saveRetry";
 
@@ -28,22 +28,38 @@ export function startRetryDelay(failures: number, random: number, remainingMs: n
   return Math.min(delay, room);
 }
 
-/** A failure worth retrying: no answer at all (the network) or a 5xx (503 START_BUSY); the same rule as the save's retries (B2). */
+/** A failure worth retrying: no answer at all (the network) or any 5xx (503 START_BUSY among them); the same rule as the save's retries (B2). */
 export function isTransientStartFailure(status: number | null): boolean {
   return status === null || status >= 500;
 }
 
 /**
- * What the student reads while the start is being retried. `busy`: the last failure was an answer of the server (a 5xx, the class
- * starting together), not a missing answer (the network). `timerNotStarted`: the attempt is timed and has not started on the server
- * (no live attempt in the page's last state). The timer is mentioned only when both hold: a 503 START_BUSY wrote nothing, so the
- * timer is certainly not running; after a missing answer the server may have started it, so nothing is said about it.
+ * Which kind of transient failure the start met (EX-17 Review Fix 1, F1): "busy" only for the server's own 503 START_BUSY (the class
+ * starting together: the start took no lock and wrote nothing); "server" for any other 5xx (an outage, an old server, or a failure
+ * AFTER the attempt was written — its timer may be running); "network" for no answer at all (the server may have started it).
  */
-export function startRetryText(busy: boolean, timerNotStarted: boolean): string {
-  return "يبدأ الامتحان الآن… "
-    + (busy ? "يبدأ كثير من زملائك في اللحظة نفسها، ونعيد المحاولة تلقائيًا." : "لم يصل رد الخادم، ونعيد المحاولة تلقائيًا.")
-    + (busy && timerNotStarted ? " لم يبدأ عدّاد الوقت بعد، فأبقِ الصفحة مفتوحة." : " أبقِ الصفحة مفتوحة.");
+export type StartFailureKind = "busy" | "server" | "network";
+export function startFailureKind(status: number | null, code: string): StartFailureKind {
+  if (status === null) return "network";
+  return code === "START_BUSY" ? "busy" : "server";
 }
 
-/** What the student reads when the server stayed busy through every retry (never the save message): the start button works again. */
+/**
+ * What the student reads while the start is being retried, by the kind of the last failure. `timerNotStarted`: every failure of this
+ * chain was START_BUSY, the attempt is timed and the page's last state has no live attempt. Only then is it CERTAIN that the timer is
+ * not running (no START_BUSY wrote anything, and no earlier try was lost on its way back), so only then is the timer mentioned; the
+ * page passes false in every other case.
+ */
+export function startRetryText(kind: StartFailureKind, timerNotStarted: boolean): string {
+  const why = kind === "busy" ? "الخادم مزدحم بطلبات زملائك في اللحظة نفسها، ونعيد المحاولة تلقائيًا."
+    : kind === "server" ? "لم يكتمل البدء بعد، ونعيد المحاولة تلقائيًا."
+    : "لم يصل رد الخادم، ونعيد المحاولة تلقائيًا.";
+  return "يبدأ الامتحان الآن… " + why + (kind === "busy" && timerNotStarted ? " لم يبدأ عدّاد الوقت بعد، فأبقِ الصفحة مفتوحة." : " أبقِ الصفحة مفتوحة.");
+}
+
+/** What the student reads when the server stayed busy (START_BUSY) through every retry (never the save message): the button works again. */
 export const START_BUSY_TEXT = "تعذّر بدء الامتحان الآن لأن كثيرًا من الطلاب يبدؤون في اللحظة نفسها. اضغط زر البدء مرة أخرى بعد لحظات.";
+/** The same after any other 5xx: nothing is claimed about classmates or the timer (never the save message, never the server's text). */
+export const START_FAILED_TEXT = "تعذّر بدء الامتحان الآن. اضغط زر البدء مرة أخرى بعد لحظات.";
+/** The message once no retry is left, after an answer of the server; a missing answer keeps the network's own message (the page). */
+export const startGiveUpText = (kind: "busy" | "server"): string => (kind === "busy" ? START_BUSY_TEXT : START_FAILED_TEXT);

@@ -58,7 +58,7 @@ import {createExamAnnouncer} from "./student/exam/examAnnouncer";
 import {installKeyboardReveal,revealDelta} from "./student/exam/keyboardReveal";
 import {mergeStaleDraft} from "./student/exam/draftMerge";
 import {saveRetryDelay,exhaustedSaveGap,actionSaveRetryDelay,leadRemaining,retryTooLate} from "./student/exam/saveRetry";   // B2 — automatic retry of a failed save
-import {startRetryDelay,isTransientStartFailure,startRetryText,START_BUSY_TEXT} from "./student/exam/startRetry";   // EX-17 — automatic retry of a start at the bell
+import {startRetryDelay,isTransientStartFailure,startFailureKind,startRetryText,startGiveUpText,type StartFailureKind} from "./student/exam/startRetry";   // EX-17 — automatic retry of a start at the bell
 import ResultBreakdown,{type QuestionBreakdown} from "./student/exam/ResultBreakdown";
 import {LateWindowNotice,LateResultNote,type LateWindow} from "./student/exam/LateNotice";   // D5 (item 10)
 import {studentIdFromToken,readJournal,writeJournal,clearJournal,type AnswerJournal} from "./student/exam/answerJournal";
@@ -162,7 +162,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
  // attempt starts. A same-attempt resync (timer/state refresh, clean draft adoption) never moves the student.
  const resetPager=useCallback(()=>{setPageIndex(0);setView("answer");setNavOpen(false)},[]);
  // EX-17 — while the start of an attempt waits for its automatic retry: null, else whether the last failure was a server answer (5xx).
- const [startRetry,setStartRetry]=useState<null|{busy:boolean}>(null);
+ const [startRetry,setStartRetry]=useState<null|{kind:StartFailureKind;allBusy:boolean}>(null);
  const [starting,setStarting]=useState(false),[expired,setExpired]=useState(false),[remainingMs,setRemainingMs]=useState<number|null>(null);
  // Phase 7A — pausable «حفظ مؤقت والخروج» in flight; strict attempt ended because the student left the page.
  const [pausing,setPausing]=useState(false),[strictEnded,setStrictEnded]=useState(false),[leaving,setLeaving]=useState(false);   // leaving: a strict exit is saving, then ending the attempt
@@ -670,8 +670,11 @@ export default function StudentExamPage({token,assignment,studentName,className,
  // EX-17 — send the idempotent start, and send it again by itself after a transient failure (no answer while online, or a 5xx such
  // as 503 START_BUSY when the class starts together): about 1 s, 2 s, 4 s, 8 s, then every 15 s (±20 %), eight retries, never at or
  // after the closing time less the margin (startRetry.ts). Meanwhile «يبدأ الامتحان الآن…» is shown, never the save message. Any other
- // answer (a 409, a 403, a 401) is thrown at once, exactly as before. Returns null when the page closed while waiting (nothing sent).
+ // answer (a 409, a 403, a 401) is thrown at once, exactly as before, even after a 5xx in the same chain. Returns null when the page
+ // closed while waiting (nothing sent). Review Fix 1 (F1): only the server's own START_BUSY code counts as "the class starting
+ // together"; allBusy stays true only while EVERY failure of this chain was START_BUSY, the one case the timer is certainly not running.
  async function sendStart():Promise<{state:State}|null>{
+  let allBusy=true;
   for(let failures=0;;failures+=1){
    try{return await api<{state:State}>({method:"POST",body:JSON.stringify({action:"startAttempt"})})}
    catch(e){
@@ -679,14 +682,16 @@ export default function StudentExamPage({token,assignment,studentName,className,
     if(!isTransientStartFailure(status))throw e;
     if(!mountedRef.current)return null;
     if(!onlineRef.current)throw new Error(NETWORK_ERROR_TEXT);   // offline: nothing is sent; the offline banner and the button stay
-    const busy=status!==null;
+    const kind=startFailureKind(status,e instanceof ApiError?e.code:"");
+    if(kind!=="busy")allBusy=false;
+    // No retry left: the start's own message after an answer of the server (never the save message), else the network's.
+    const giveUp=kind==="network"?e:new Error(startGiveUpText(kind));
     const next=startRetryDelay(failures,Math.random(),leadRemaining(startRemainingMs()));
-    // No retry left: the start's own message when the server stayed busy (never the save message), else the network's.
-    if(next===null)throw busy?new Error(START_BUSY_TEXT):e;
-    setStartRetry({busy});
+    if(next===null)throw giveUp;
+    setStartRetry({kind,allBusy});
     if(!(await startWait(next)))return null;
     if(!onlineRef.current)throw new Error(NETWORK_ERROR_TEXT);
-    if(retryTooLate(startRemainingMs()))throw busy?new Error(START_BUSY_TEXT):e;
+    if(retryTooLate(startRemainingMs()))throw giveUp;
    }
   }
  }
@@ -1160,7 +1165,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
  const shell=(children:ReactNode)=>xpOn?<PresentationRoot as="main" className="interactive-exam-page" presentation={xpRaw}>{children}</PresentationRoot>:<main className={"interactive-exam-page exam-theme-"+theme} dir="rtl">{children}</main>;
  if(loading)return <main className="interactive-exam-page" dir="rtl"><div className="iex-wrap"><p className="iex-loading" role="status">جارٍ تجهيز صفحة الامتحان...</p></div></main>;
  // EX-17 — shown on every start button's page while the start waits for its automatic retry (a status, read politely).
- const startRetryNotice=startRetry?<p className="iex-start-retry" role="status" data-testid="start-retry">{startRetryText(startRetry.busy,timed&&!state?.activeAttempt)}</p>:null;
+ const startRetryNotice=startRetry?<p className="iex-start-retry" role="status" data-testid="start-retry">{startRetryText(startRetry.kind,startRetry.allBusy&&timed&&!state?.activeAttempt)}</p>:null;
  if(!started&&result)return shell(<>{/* UX-S3 (docs/enterprise-ux-student-s3.md §2.3): the result page names its assignment, class and attempt */}<ExamTopBar title={assignment.title} titleAs="p" backLabel="رجوع" context={(className||"الصف")+" · المحاولة "+result.attemptNumber+" من "+(state?.allowedAttempts||assignment.maxAttempts)} onBack={onBack} timer={null}/><div className="iex-wrap"><section className="iex-result-card"><span className="iex-eyebrow">النتيجة</span><h1 className="iex-result-title" tabIndex={-1} ref={resultHeadingRef}>تم تسليم المحاولة {result.attemptNumber}{result.endReason==="integrityExit"?" (غادرت صفحة الامتحان)":result.endReason==="teacherEnded"?" (أنهى المعلم المحاولة)":result.timedOut?" (انتهى الوقت)":""}</h1>{error&&<div className="platform-error iex-error">{error}</div>}{startRetryNotice}{(()=>{const withheld=scoreWithheld(result);return <><div className="iex-score" data-testid="result-headline" data-pending={withheld?"true":"false"}>{withheld?PENDING_SCORE_DASH:result.score}<small> / {result.totalMarks}</small></div><strong className={withheld?"iex-score-pending":undefined} data-testid="result-percent">{withheld?withheldScoreLabel(result):result.percentage+"%"}</strong></>})()}{(()=>{const gs=resultGradingStatus(result);const hidden=resultsNotReleased(result);return <>{!hidden&&<span className={"iex-grade-badge iex-grade-"+gradingClass(gs)}>{scoreLabel(gs)}</span>}{result.timedOut&&<p className="iex-timeout-note">تم إنهاء هذه المحاولة تلقائيًا عند انتهاء الوقت، وصُحّحت الإجابات المحفوظة.</p>}{result.endReason==="integrityExit"&&<p className="iex-timeout-note">تم إنهاء هذه المحاولة لأنك غادرت صفحة الامتحان في الوضع الصارم، وصُحّحت الإجابات المحفوظة.</p>}{result.endReason==="teacherEnded"&&<p className="iex-timeout-note">أنهى المعلم هذه المحاولة، وصُحّحت آخر إجابات محفوظة.</p>}{hidden?<p className="iex-provisional" data-testid="result-not-released">{resultsNotReleasedLabel(result)}. ستظهر علامتك وملاحظات المعلم هنا وفي مهامك عندئذٍ.</p>:gs==="pendingReview"?<p className="iex-provisional">العلامة مؤقتة — بانتظار مراجعة المعلم{result.manualReviewMarks>0?" ("+result.manualReviewMarks+" علامة قيد المراجعة)":""}.</p>:<p className="iex-finalized"><IconCheck size={14} aria-hidden="true"/>العلامة النهائية معتمدة.</p>}{(result.technicalHolds||0)>0&&<p className="iex-provisional" data-testid="result-technical-holds">{result.technicalHolds===1?"تعذّر عرض سؤال واحد":"تعذّر عرض "+result.technicalHolds+" أسئلة"} على جهازك أثناء المحاولة. لم يُحتسب ذلك كإجابة خاطئة؛ أُحيل إلى المعلم للمراجعة قبل اعتماد العلامة.</p>}{codingStatus?<CodingGradingStatusPanel status={codingStatus} gradingStatus={gs} windowEnded={codingPoll.windowEnded} refreshFailed={codingPoll.refreshFailed}/>:result.autoGradingPending&&<p className="iex-provisional" data-testid="coding-grading-pending">تم تسليم الامتحان بنجاح. جارٍ استكمال التصحيح الآلي لأسئلة البرمجة.</p>}</>})()}{result.teacherFeedback&&<div className="iex-teacher-feedback"><strong>ملاحظة المعلم</strong><span>{result.teacherFeedback}</span></div>}<LateResultNote result={result} showMarks={!resultsNotReleased(result)&&!scoreWithheld(result)}/>{result.questionBreakdown&&!resultsNotReleased(result)&&!scoreWithheld(result)&&<ResultBreakdown breakdown={result.questionBreakdown}/>}<p className="iex-result-when">تم الحفظ في حسابك بتاريخ {formatDateTimeLatn(result.submittedAt)}</p>{returned&&!returned.started&&<RevisionBanner revision={returned} numbers={returnedNumbers}/>}<div className="iex-result-actions"><button type="button" className="eb-button" onClick={onBack}>العودة إلى المهام</button>{(requiresStart?state?.canStartAttempt:state?.canAttempt)&&<button type="button" className="eb-button is-primary primary" onClick={startNext} disabled={starting}>{starting?"جارٍ البدء...":returned&&!returned.started?"ابدأ التعديل":"بدء محاولة جديدة ("+((state?.attemptsUsed||0)+1)+" من "+(state?.allowedAttempts||assignment.maxAttempts)+")"}</button>}</div>{!(requiresStart?state?.canStartAttempt:state?.canAttempt)&&<div className="iex-no-retry">لا توجد محاولة إضافية متاحة. يستطيع المعلم السماح بمحاولة أخرى من صفحة النتائج.</div>}</section>{/* SIM-2: delivered by the server only when visible */}<SolutionReplayList items={state?.solutionReplays}/></div></>);
  // START GATE (B2A) — questions are NOT delivered by the server until startAttempt succeeds, for TIMED
  // and UNTIMED v2 assignments alike. Shows the structured cover (when enabled) or a compact start card;

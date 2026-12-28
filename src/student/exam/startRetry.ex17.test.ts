@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { START_RETRY_MS, startRetryDelay, isTransientStartFailure, startRetryText, START_BUSY_TEXT } from "./startRetry";
+import { START_RETRY_MS, startRetryDelay, isTransientStartFailure, startFailureKind, startRetryText, startGiveUpText, START_BUSY_TEXT, START_FAILED_TEXT } from "./startRetry";
 import { SAVE_DEADLINE_MARGIN_MS } from "./saveRetry";
 
 // EX-17 — the pure schedule of the start's automatic retries (docs/enterprise-ex17-bell-start.md).
@@ -52,13 +52,34 @@ describe("EX-17 isTransientStartFailure — the same rule as the save's retries"
 });
 
 describe("EX-17 texts — about starting, never about saving", () => {
-  it("the retry notice begins «يبدأ الامتحان الآن…» and names the timer only when a busy answer proves it is not running", () => {
-    expect(startRetryText(true, true)).toMatch(/^يبدأ الامتحان الآن… /);
-    expect(startRetryText(true, true)).toContain("لم يبدأ عدّاد الوقت بعد");
-    expect(startRetryText(true, false)).not.toContain("عدّاد");
-    expect(startRetryText(false, true)).not.toContain("عدّاد");                    // no answer: the server may have started it
-    expect(startRetryText(false, true)).toContain("لم يصل رد الخادم");
+  it("only the server's START_BUSY code is «busy»: any other 5xx is «server», no answer is «network» (Review Fix 1, F1)", () => {
+    expect(startFailureKind(503, "START_BUSY")).toBe("busy");
+    expect(startFailureKind(503, "")).toBe("server");                                 // an old server's 503 (the save text, no code)
+    expect(startFailureKind(500, "")).toBe("server");
+    expect(startFailureKind(500, "START_BUSY_X")).toBe("server");
+    expect(startFailureKind(null, "")).toBe("network");
+    expect(startFailureKind(null, "START_BUSY")).toBe("network");
+  });
+
+  it("the retry notice begins «يبدأ الامتحان الآن…» and names the timer only for START_BUSY with the page's proof that it is not running", () => {
+    for (const k of ["busy", "server", "network"] as const) for (const t of [true, false]) expect(startRetryText(k, t)).toMatch(/^يبدأ الامتحان الآن… /);
+    expect(startRetryText("busy", true)).toContain("لم يبدأ عدّاد الوقت بعد");
+    expect(startRetryText("busy", true)).toContain("الخادم مزدحم بطلبات زملائك");
+    expect(startRetryText("busy", false)).not.toContain("عدّاد");
+    expect(startRetryText("server", true)).not.toContain("عدّاد");                    // another 5xx: the attempt may have been written
+    expect(startRetryText("server", true)).not.toContain("زملائك");
+    expect(startRetryText("server", true)).toContain("لم يكتمل البدء بعد");
+    expect(startRetryText("network", true)).not.toContain("عدّاد");                   // no answer: the server may have started it
+    expect(startRetryText("network", true)).toContain("لم يصل رد الخادم");
+    expect(startRetryText("busy", true).match(/يبدأ/g)?.length).toBe(2);              // «يبدأ الامتحان» and «لم يبدأ عدّاد» only (I4)
+  });
+
+  it("after the last retry: the busy text only after START_BUSY, a neutral one after any other 5xx", () => {
     expect(START_BUSY_TEXT).toBe("تعذّر بدء الامتحان الآن لأن كثيرًا من الطلاب يبدؤون في اللحظة نفسها. اضغط زر البدء مرة أخرى بعد لحظات.");   // as pinned by the page test
-    for (const t of [startRetryText(true, true), startRetryText(false, false), START_BUSY_TEXT]) expect(t).not.toMatch(/حفظ البيانات|تعارض/);
+    expect(START_FAILED_TEXT).toBe("تعذّر بدء الامتحان الآن. اضغط زر البدء مرة أخرى بعد لحظات.");   // as pinned by the page test
+    expect(startGiveUpText("busy")).toBe(START_BUSY_TEXT);
+    expect(startGiveUpText("server")).toBe(START_FAILED_TEXT);
+    const all = [START_BUSY_TEXT, START_FAILED_TEXT, ...(["busy", "server", "network"] as const).flatMap(k => [startRetryText(k, true), startRetryText(k, false)])];
+    for (const t of all) expect(t).not.toMatch(/حفظ البيانات|تعارض/);
   });
 });

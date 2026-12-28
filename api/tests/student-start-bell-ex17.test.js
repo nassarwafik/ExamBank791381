@@ -149,6 +149,66 @@ describe("EX-17 (2) — the idempotent repeat on a live attempt is answered with
   });
 });
 
+describe("EX-17 Review Fix 1 — the repeat's clock, a malformed stored attempt, and START_BUSY confined to the start", () => {
+  it("the repeat carries the server's CURRENT clock (serverNow of this instant, the same as a read's), never an earlier one", async () => {
+    // The page anchors its countdown on the start answer's serverNow: a stale one would shift the student's visible time.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-01T08:00:00.000Z"));
+    const ctx = school(1);
+    const first = await start(ctx, "ca-s0");
+    expect(first.jsonBody.state.serverNow).toBe("2026-12-01T08:00:00.000Z");
+    vi.setSystemTime(new Date("2026-12-01T08:01:30.000Z"));
+    const again = await start(ctx, "ca-s0", { withAssignmentLock: BUSY_LOCK });
+    expect(again.status).toBe(200);
+    expect(again.jsonBody.state.serverNow).toBe("2026-12-01T08:01:30.000Z");
+    expect(again.jsonBody.state).toEqual((await getState(ctx, "ca-s0")).jsonBody.state);   // the whole state, clock included
+  });
+
+  it("a stored attempt without startedAt (malformed) is never answered as live: the start takes the lock and creates a proper attempt", async () => {
+    const ctx = school(1);
+    ctx.setJson(subName("ca-s0"), { assignmentId: EXAM, studentId: "ca-s0", classId: "ca", attempts: [], activeAttempt: { attemptNumber: 1, status: "started" }, draftAnswers: {} });
+    const lock = countingLock();
+    const r = await start(ctx, "ca-s0", { withAssignmentLock: lock });
+    expect(r.status).toBe(200);
+    expect(lock.calls).toBe(1);
+    expect(r.jsonBody.state.activeAttempt).toBeTruthy();
+    expect(r.jsonBody.state.activeAttempt.attemptNumber).toBe(1);
+    expect(Date.parse(r.jsonBody.state.activeAttempt.startedAt)).toBeGreaterThan(0);
+  });
+
+  // Every other write keeps the save message and no code when the lock is busy or the storage retries run out (L2).
+  const THROWS = { "lock busy": () => new AssignmentLockBusyError(EXAM), "storage retries exhausted": () => new StorageConflictError("exhausted") };
+  const failingMut = make => ({ mutateJsonWithRetry: async () => { throw make(); } });
+  const expectSaveConflict = r => { expect(r.status).toBe(503); expect(r.jsonBody.error).toBe(SAVE_MESSAGE); expect(r.jsonBody.code).toBeUndefined(); };
+  const ANSWERS = { q1: { kind: "text", value: "x" } };
+  for (const [why, make] of Object.entries(THROWS)) {
+    it(`${why}: saveDraft, submit and finalizeTimedOutAttempt answer the save message, never START_BUSY`, async () => {
+      const ctx = school(1);
+      const st = (await start(ctx, "ca-s0")).jsonBody.state;
+      expectSaveConflict(await post(ctx, "ca-s0", { action: "saveDraft", answers: ANSWERS, ...identity(st) }, failingMut(make)));
+      expectSaveConflict(await post(ctx, "ca-s0", { action: "submit", answers: ANSWERS, ...identity(st) }, failingMut(make)));
+      expectSaveConflict(await post(ctx, "ca-s0", { action: "finalizeTimedOutAttempt", ...identity(st) }, failingMut(make)));
+    });
+
+    it(`${why}: pauseAttempt and resumeAttempt answer the save message, never START_BUSY`, async () => {
+      const ctx = school(1, { attemptModelVersion: 3, attemptPolicy: "pausable" });
+      const st = (await start(ctx, "ca-s0")).jsonBody.state;
+      const epoch = st.activeAttempt.attemptEpoch;
+      expect(typeof epoch).toBe("number");
+      const pauseBody = { action: "pauseAttempt", answers: ANSWERS, ...identity(st), expectedAttemptEpoch: epoch };
+      expectSaveConflict(await post(ctx, "ca-s0", pauseBody, failingMut(make)));
+      const paused = await post(ctx, "ca-s0", pauseBody);
+      expect(paused.status).toBe(200);
+      expectSaveConflict(await post(ctx, "ca-s0", { action: "resumeAttempt", ...identity(st), expectedAttemptEpoch: epoch + 1 }, failingMut(make)));
+    });
+  }
+
+  it("legacy untimed: a submit refused by a busy lock keeps the save message (no START_BUSY code)", async () => {
+    const ctx = school(1, { durationMinutes: 0, attemptModelVersion: 1 });
+    expectSaveConflict(await post(ctx, "ca-s0", { action: "submit", answers: ANSWERS }, { withAssignmentLock: BUSY_LOCK }));
+  });
+});
+
 describe("EX-17 (3) — a first start keeps the lock, and decides under it", () => {
   it("a first start takes the lock exactly once and creates attempt 1", async () => {
     const ctx = school(1);
