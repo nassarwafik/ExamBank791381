@@ -57,7 +57,7 @@ describe("BRAND-005 — the visible product identity is Tadris+", () => {
     expect(html).not.toMatch(/ExamBank/);
   });
   it("no user-visible «ExamBank» remains on the listed surfaces (identifiers and comments excluded)", () => {
-    const surfaces = ["src/App.tsx", "src/flatExam/useLegacyExamEditor.ts", "src/flatExam/useSavedExams.ts", "src/flatExam/useExamTemplates.ts", "src/session/useTeacherSession.ts", "src/shell/TeacherAppShell.tsx", "src/shell/StudentShell.tsx", "src/pwa/InstallAppCard.tsx", "src/pwa/InstallAppEntry.tsx", "src/pwa/MessagePushCard.tsx", "src/pwa/installPrompt.ts", "src/pwa/InstallGuidanceViews.tsx", "src/meshModels/MeshModel3DView.tsx", "src/TeacherDashboard.tsx", "public/offline.html", "public/manifest.webmanifest"];
+    const surfaces = ["src/App.tsx", "src/signin/LoginPage.tsx", "src/session/StudentEntry.tsx", "src/flatExam/TeacherBuilderPage.tsx", "src/flatExam/BuilderSetup.tsx", "src/flatExam/FlatExamView.tsx", "src/flatExam/useExamRequest.ts", "src/flatExam/useLegacyExamEditor.ts", "src/flatExam/useSavedExams.ts", "src/flatExam/useExamTemplates.ts", "src/session/useTeacherSession.ts", "src/shell/TeacherAppShell.tsx", "src/shell/StudentShell.tsx", "src/pwa/InstallAppCard.tsx", "src/pwa/InstallAppEntry.tsx", "src/pwa/MessagePushCard.tsx", "src/pwa/installPrompt.ts", "src/pwa/InstallGuidanceViews.tsx", "src/meshModels/MeshModel3DView.tsx", "src/TeacherDashboard.tsx", "public/offline.html", "public/manifest.webmanifest"];
     for (const f of surfaces) {
       const code = read(f).split("\n").filter(l => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n")
         .replace(/ExamBankPage/g, "").replace(/ExamBank791381-Recovery-V1/g, "").replace(/examBank[A-Za-z]*/g, "");
@@ -65,7 +65,7 @@ describe("BRAND-005 — the visible product identity is Tadris+", () => {
     }
     expect(read("src/shell/TeacherAppShell.tsx")).toContain('<bdi dir="ltr">{BRAND_NAME}</bdi><small>{BRAND_TAGLINE}</small>');   // LTR island: the "+" never flips in RTL
     expect(read("src/shell/StudentShell.tsx")).toContain('<h1><bdi dir="ltr">{BRAND_NAME}</bdi></h1>');
-    expect(read("src/App.tsx")).toContain('<h1 className="auth-welcome"><bdi dir="ltr">{BRAND_NAME}</bdi></h1>');
+    expect(read("src/signin/LoginPage.tsx")).toContain('<h1 className="auth-welcome"><bdi dir="ltr">{BRAND_NAME}</bdi></h1>');
     expect(read("public/offline.html")).toMatch(/Tadris\+ — التعليم المتكامل/);
   });
 });

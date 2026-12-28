@@ -12,6 +12,7 @@ on:
       - "src/student/student-bagrut.css"
       - "src/App.tsx"
       - "src/session/**"
+      - "src/signin/**"
       - "src/flatExam/**"
       - "src/shell/TeacherAppShell.tsx"
       - "api/src/functions/student-bagrut*.js"

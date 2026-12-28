@@ -9,7 +9,7 @@ import path from "node:path";
 
 const read = (...p: string[]) => readFileSync(path.join(process.cwd(), ...p), "utf8");
 const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "");
-const login = strip(read("src", "login-pro.css")), app = read("src", "App.tsx"), tokens = strip(read("src", "design-tokens.css"));
+const login = strip(read("src", "login-pro.css")), app = read("src", "signin", "LoginPage.tsx"), tokens = strip(read("src", "design-tokens.css"));
 const boundary = read("src", "ErrorBoundary.tsx"), offline = read("public", "offline.html");
 const rule = (css: string, sel: string) => {
   const i = css.indexOf("\n" + sel + "{");
@@ -63,7 +63,7 @@ describe("UX-R16 — the login sheet", () => {
 });
 
 describe("UX-R16 — the login illustration", () => {
-  it("App.tsx carries classes only: no colour attribute is left in the constellation (the mask's white stops stay)", () => {
+  it("the login page carries classes only: no colour attribute is left in the constellation (the mask's white stops stay)", () => {
     const svg = app.slice(app.indexOf('<svg className="auth-net"'), app.indexOf("</svg>", app.indexOf('<svg className="auth-net"')));
     const colours = [...svg.matchAll(/(?:stroke|fill|stopColor)="(#[0-9a-fA-F]{3,6})"/g)].map(m => m[1]);
     expect(colours).toEqual(["#fff", "#fff", "#fff"]);                                     // the three mask-gradient stops
