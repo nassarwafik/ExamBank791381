@@ -175,7 +175,7 @@ export const MUTANTS = [
   mutant("K1", "src/session/sessionSeams.h22.test.tsx", "«إعادة المحاولة» of the access reads nothing", "function retryTeacherAccess() { setTeacherAccessNonce(n => n + 1); }", "function retryTeacherAccess() { }"),
   mutant("K2", ["src/App.learningRoute.l2.test.tsx", "src/AppShell.p3c.test.tsx"], "a sign-in lands on the builder", ': isBagrutLocation() ? "bagrut" : "home") });', ': isBagrutLocation() ? "bagrut" : "builder") });'),
   mutant("K3", "src/session/sessionSeams.h22.test.tsx", "teacher-only work starts before the server confirmed the role", "teacherSessionReady: sessionValidated && !!token", "teacherSessionReady: !!token"),
-  mutant("K4", "src/legacyRecoveryDraft.d2.test.tsx", "signing out leaves the recovery draft on the computer", "removeRecoveryDraft( recoveryTeacherId ); try { sessionStorage", "try { sessionStorage"),
+  mutant("K4", "src/session/sessionSeams.h22.test.tsx", "signing out leaves the recovery draft on the computer", "removeRecoveryDraft( recoveryTeacherId ); try { sessionStorage", "try { sessionStorage"),
   mutant("K5", "src/session/sessionSeams.h22.test.tsx", "«إعادة المحاولة» of the session check reads nothing", "setSessionProbeNonce(n => n + 1);", "")
 ];
 
