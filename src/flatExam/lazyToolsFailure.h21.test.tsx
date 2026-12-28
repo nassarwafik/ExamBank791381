@@ -42,8 +42,8 @@ it("every action that needs a tool says so in the editor, frees its button, send
   await fails(() => click(use()), use);
 
   await click(button("⬇️ تنزيل ملف للـ AI"));
-  const anyway = screen.queryByRole("dialog");
-  if (anyway) await click(within(anyway).getAllByRole("button").at(-1));
+  const remarks = await screen.findByRole("dialog", {}, LOAD);   // the empty answer always asks first, and the dialog itself loads on demand
+  await click(within(remarks).getAllByRole("button").at(-1));
   await untilError(FLAT_TOOLS_ERROR_TEXT);
   await waitFor(() => expect(button("⬇️ تنزيل ملف للـ AI").disabled).toBe(false), LOAD);
   expect(notice()).toBe("⚠ تعذر تنزيل ملف AI.");

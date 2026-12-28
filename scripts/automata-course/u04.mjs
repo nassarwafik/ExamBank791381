@@ -1,5 +1,6 @@
 // Unit 4 — اتحاد اللغات المنتظمة وتقاطعها، والأوتومات الحتمي غير الكامل (اللقاء 2، الشرائح 59–79).
 import { P, H, DEF, NOTE, LIST, OL, EX, VIS, SIM, MC, TF, SHORT, CLASSIFY, ORDER, PTABLE, TRUE_FALSE, GUIDED, dfa, product, tidy, DESIGN } from "./dsl.mjs";
+import { PRODUCT_PAGES } from "./worked.mjs";
 
 const len = w => [...w].length;
 const AB = ["a", "b"];
@@ -125,6 +126,7 @@ export default {
             SIM(FINAL, { title: "أوتومات التقاطع بعد التسمية وجمع المصيدة", words: ["abaa", "abaabb", "aba", "abab"], lang: L, langMax: 8 }),
           ],
         },
+        ...PRODUCT_PAGES,
       ],
     },
     {
