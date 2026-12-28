@@ -66,6 +66,7 @@ describe("H2-8 — component boundaries", () => {
     expect([...found].sort(), DOC + " §3").toEqual([...dependsOn].sort());
   });
 
+  // Any module outside the folder counts, not only a storage one: a decision module that starts to need one is worth a look.
   it.each(api)("in $folder, storage is reached from the files the document names, and no other", ({ folder, beforeLast }) => {
     const reaches = (file, seen = new Set()) => !seen.has(file) && Boolean(seen.add(file)) && requires(file).some(t => t.startsWith("@azure/") || (t.startsWith(folder + "/") ? reaches(t, seen) : t.includes("/")));
     expect(filesUnder(folder, /\.js$/).filter(f => reaches(f)).map(f => posix.basename(f)).sort(), DOC + " §3").toEqual([...beforeLast].sort());
@@ -73,7 +74,7 @@ describe("H2-8 — component boundaries", () => {
 
   it("App.tsx only routes: at most 1500 lines, and nothing loads a value from it but the entry", () => {
     expect(fs.readFileSync("src/App.tsx", "utf8").trimEnd().split("\n").length).toBeLessThanOrEqual(1500);
-    const loaders = filesUnder("src", /\.tsx?$/).filter(f => !isTest(f)).filter(f => loads(f).includes("src/App.tsx"));
+    const loaders = filesUnder("src", /\.tsx?$/).filter(f => !isTest(f)).filter(f => /\/App["'`.]/.test(fs.readFileSync(f, "utf8"))).filter(f => loads(f).includes("src/App.tsx"));
     expect(loaders.filter(f => f !== "src/main.tsx")).toEqual([]);
   });
 });
