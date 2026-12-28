@@ -29,6 +29,8 @@ const { schoolStampOfClass } = require("../lib/school-stamp");   // Tadris+ SK1 
 const { purgeProfilePhotos } = require("../lib/profile-photo-store");
 // Messages M.4 — a deleted student's messaging data (conversation, read markers, rate bucket, notifications, push).
 const { requestStudentPurge, purgeAfterDelete, PURGE_STEP_BUDGET } = require("../lib/student-messaging-purge");
+// PR-15 (owner decision ق10) — a deleted student's identity number and name leave the documents that keep the marks.
+const { requestIdentityRemoval, removeIdentityAfterDelete, batchReads } = require("../lib/deleted-student-identity");
 const { normalizeClassStatus } = require("../lib/class-lifecycle");
 const { isReportableAssessment } = require("../lib/assignment-lifecycle");
 const { deriveGradingStatus } = require("../lib/grading-status");
@@ -681,10 +683,13 @@ async function moveStudent(container, student, targetClassId, obs = null) {
   return { synced: removed.synced && added.synced };
 }
 
-async function deleteStudent(container, student, obs = null, { purgeBudget = PURGE_STEP_BUDGET } = {}) {
+async function deleteStudent(container, student, obs = null, { purgeBudget = PURGE_STEP_BUDGET, actor = "", identityDeps = {} } = {}) {
   // Phase S.1 — the pending-grading check ran against the class read earlier; a student moved meanwhile is refused.
   const fresh = await downloadJsonOrNull(container, USER_PREFIX + student.userId + ".json");
   if (fresh && String(fresh.classId || "") !== String(student.classId || "")) throw new StudentActionError(409, CONCURRENT_MOVE);
+  // PR-15 — the durable identity-removal record comes before anything is deleted, and a failure to write it REFUSES the delete
+  // (nothing is deleted yet): a student is never deleted without a way to finish removing their identity from their submissions.
+  await requestIdentityRemoval(container, student.userId, { actor });
   // Roadmap #25 ordering: authoritative deletes first (auth, then user), index removal last and best-effort.
   // M.4 — the durable purge record goes first, so the messaging purge is finished later even if this request dies
   // after the user document is gone; a failure to write it never blocks the delete (the inline step still runs).
@@ -702,6 +707,8 @@ async function deleteStudent(container, student, obs = null, { purgeBudget = PUR
   } catch (e) { obs?.logError("student.delete.photoCleanup", e); }
   // M.4 — one bounded messaging purge step (never fails the delete; the rest is finished from the purge record).
   const messagingPurged = await purgeAfterDelete(container, student.userId, {}, obs, purgeBudget);
+  // PR-15 — one bounded identity-removal step (never fails the delete; the rest is finished from its record).
+  const identity = await removeIdentityAfterDelete(container, student.userId, identityDeps, obs);
   const roster = await removeFromRosterIndex(container, String(student.classId || ""), [student.userId], { obs, operation: "delete" });
   // Tadris+ P11-A — the classes the student shared lose the id too (best effort: the index is a repairable count cache).
   let sharedSynced = true;
@@ -709,8 +716,12 @@ async function deleteStudent(container, student, obs = null, { purgeBudget = PUR
     try { if (!(await removeFromRosterIndex(container, sharedId, [student.userId], { obs, operation: "delete" })).synced) sharedSynced = false; }
     catch { sharedSynced = false; }
   }
-  return { ...roster, synced: roster.synced && sharedSynced, messagingPurged };
+  return { ...roster, synced: roster.synced && sharedSynced, messagingPurged, identityRemoved: identity.complete, identityRemoval: identity.complete ? identity.counts : null };
 }
+
+// PR-15 — the delete's audit: who deleted whom (the name stays in the audit record under its own retention, D17), whether the identity
+// already left every submission (or is still being removed from its record), and how many documents — never the identity number.
+const deleteAuditDetails = (sync, extra = {}) => ({ ...extra, messagingPurged: sync.messagingPurged, identityRemoved: sync.identityRemoved, ...(sync.identityRemoval ? { identityRemoval: { submissions: sync.identityRemoval.submissions, liveSessions: sync.identityRemoval.liveSessions, feedPosts: sync.identityRemoval.feedPosts, unreadable: sync.identityRemoval.unreadable } } : {}) });
 
 // Tadris+ P11-A — `enrollInto` (the OWNER's preview only): an account that exists in ANOTHER class is reported as "existing" (who,
 // where) — the owner may add that same account to this class too — and one already in this class as a duplicate. The teacher's
@@ -1560,16 +1571,16 @@ async function manageStudentsHandler(request, deps = {}, obs = null) {
         }
 
         await assertNoPendingGrading(createPendingGradingReader(container), student, "delete");
-        const deleteSync = await deleteStudent(container, student, obs);
+        const deleteSync = await deleteStudent(container, student, obs, { actor: String(auth.user?.sub || "") });
         await rec(container, {
           actor: auth.user?.sub,
           action: "student.delete",
           targetType: "student",
           targetId: student.userId,
-          targetLabel: student.displayName || student.code,
-          details: { messagingPurged: deleteSync.messagingPurged }
+          targetLabel: String(student.displayName || ""),
+          details: deleteAuditDetails(deleteSync)
         });
-        return { status: 200, jsonBody: { ok: true, deleted: true, rosterSynced: deleteSync.synced, messagingPurged: deleteSync.messagingPurged } };
+        return { status: 200, jsonBody: { ok: true, deleted: true, rosterSynced: deleteSync.synced, messagingPurged: deleteSync.messagingPurged, identityRemoved: deleteSync.identityRemoved } };
       }
 
       if (action === "bulkaction") {
@@ -1607,6 +1618,8 @@ async function manageStudentsHandler(request, deps = {}, obs = null) {
         let rosterSynced = true;                      // Roadmap #25: aggregate index sync status of the batch
         const note = sync => { if (sync && sync.synced === false) rosterSynced = false; };
         const pendingReader = operation === "move" || operation === "archive" || operation === "delete" ? createPendingGradingReader(container) : null;
+        // PR-15 — one listing of each collection for the whole batch (the deleted students' identity removal), not one per student.
+        const identityDeps = operation === "delete" ? batchReads() : {};
 
         for (const userId of userIds) {
           try {
@@ -1647,15 +1660,15 @@ async function manageStudentsHandler(request, deps = {}, obs = null) {
             } else if (operation === "delete") {
               // M.4 — a smaller inline purge step per student in a batch (up to 250 students); the rest is drained.
               await assertNoPendingGrading(pendingReader, student, "delete");
-              const deleted = await deleteStudent(container, student, obs, { purgeBudget: BULK_PURGE_STEP_BUDGET });
+              const deleted = await deleteStudent(container, student, obs, { purgeBudget: BULK_PURGE_STEP_BUDGET, actor: String(auth.user?.sub || ""), identityDeps });
               note(deleted);
               await rec(container, {
                 actor: auth.user?.sub,
                 action: "student.delete",
                 targetType: "student",
                 targetId: userId,
-                targetLabel: student.displayName || student.code,
-                details: { bulk: true, messagingPurged: deleted.messagingPurged }
+                targetLabel: String(student.displayName || ""),
+                details: deleteAuditDetails(deleted, { bulk: true })
               });
             }
 

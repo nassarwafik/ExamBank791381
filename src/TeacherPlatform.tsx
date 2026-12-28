@@ -728,6 +728,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
    "الطالب: "+student.displayName+"\n"+
    "رقم الهوية: "+identity+"\n\n"+
    "سيتم حذف حساب الطالب وبياناته الأساسية نهائيًا وإزالته من الصف. "+
+   "يُزال رقم هويته واسمه من تسليماته، وتبقى علاماته محفوظة بلا اسم. "+
    "استخدم الأرشفة بدل الحذف إذا أردت الاحتفاظ بالحساب.\n\nهل أنت متأكد؟"
   });
   if(actionBusy||!confirmed)return;
@@ -1005,7 +1006,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
   const names=students.filter(s=>userIds.includes(s.userId)).map(s=>s.displayName);
   const nameList=names.length?"\n\n"+names.slice(0,10).join("، ")+(names.length>10?" و"+(names.length-10)+" آخرين":""):"";
   let question="";
-  if(operation==="delete")question="⚠️ حذف نهائي لـ "+count+" طالب؟"+nameList+"\n\nالأرشفة أكثر أمانًا إذا كنت تريد الاحتفاظ بالبيانات.";
+  if(operation==="delete")question="⚠️ حذف نهائي لـ "+count+" طالب؟"+nameList+"\n\nيُزال رقم الهوية والاسم من تسليماتهم، وتبقى علاماتهم محفوظة بلا اسم.\nالأرشفة أكثر أمانًا إذا كنت تريد الاحتفاظ بالبيانات.";
   else if(operation==="archive")question="أرشفة "+arabicCount(count,STUDENTS_GENITIVE)+" مع منع تسجيل الدخول والاحتفاظ بالبيانات؟";
   else if(operation==="unarchive")question="استعادة "+arabicCount(count,STUDENTS_GENITIVE)+" من الأرشيف وتفعيل حساباتهم؟";
   else if(operation==="resetpasswords")question="إنشاء كلمات مرور جديدة لـ "+arabicCount(count,STUDENTS_GENITIVE)+"؟ ستظهر الكلمات الجديدة مرة واحدة بعد العملية.";

@@ -206,6 +206,7 @@ describe("UX-4 request parity — students", () => {
     expect(within(d).getByText(/حذف نهائي/, { selector: "p" }).textContent?.startsWith("⚠️ حذف نهائي\n\nالطالب: علي حسن")).toBe(true);
     expect(d.textContent).toContain("الطالب: علي حسن");
     expect(d.textContent).toContain("استخدم الأرشفة بدل الحذف إذا أردت الاحتفاظ بالحساب.");
+    expect(d.textContent).toContain("يُزال رقم هويته واسمه من تسليماته، وتبقى علاماته محفوظة بلا اسم.");   // PR-15
     await confirmDialog("cancel");
     expect(posts("/api/students").filter(b => b.action === "delete")).toEqual([]);
     await rowAction("علي", "حذف نهائي"); await confirmDialog();
@@ -290,6 +291,7 @@ describe("UX-4 request parity — students", () => {
     fireEvent.click(within(screen.getByRole("region", { name: "إجراءات جماعية" })).getByRole("button", { name: "حذف نهائي" }));
     expect((await confirmEl()).className).toContain("tone-danger");
     expect((await confirmEl()).textContent).toContain("⚠️ حذف نهائي لـ 2 طالب؟");
+    expect((await confirmEl()).textContent).toContain("يُزال رقم الهوية والاسم من تسليماتهم، وتبقى علاماتهم محفوظة بلا اسم.");   // PR-15
     // S.3 — «حذف نهائي» unlocks only once the number of students is typed.
     const lock = (await confirmEl()).querySelector(".eb-dialog-foot .is-danger") as HTMLButtonElement;
     expect(lock.disabled).toBe(true);
