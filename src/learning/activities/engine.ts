@@ -423,6 +423,14 @@ export const productionActivityRegistry: LearningActivityRegistry = createActivi
     capabilities: { interactive: true },
   },
   {
+    // EDU-05 — «نبني الآلة معًا»: a DFA built step by step (predict the next arrow, compare with a common mistake). Nothing marked or sent.
+    kind: "simulation",
+    key: "automaton-build",
+    versions: [1],
+    load: () => import("./AutomatonBuildActivity"),
+    capabilities: { fullscreen: true, reset: true, interactive: true },
+  },
+  {
     // «ابنِ الشبكة» (docs/enterprise-network-build-exercises.md) — the learner BUILDS the network from nothing in the book's network lab
     // (devices, cables, configuration); the SERVER judges the network built (build checks + the simulator's checks), goal by goal.
     kind: "simulation",

@@ -27,7 +27,7 @@ export const MUTANTS = [
   { id: "P3C-M9", what: "the builder destination keyed to the wrong capability", edits: [{ file: ACCESS, find: "  builder: [\"examBuilder.exam.edit\", \"examBuilder.exam.create\"],", replace: "  builder: [\"classes.class.view\"]," }] },
   // Since the welcome page (nassarwafik/ExamBank791381#646) every sign-in lands on «الرئيسية», which offers only what the access opens;
   // the mutant lands a limited teacher on the builder again instead.
-  { id: "P3C-M10", what: "sign-in lands on the builder instead of the welcome page", edits: [{ file: APP, find: "      setTeacherView(\n        isLearningLocation() ? \"learning\" : \"home\"\n      );", replace: "      setTeacherView(\n        isLearningLocation() ? \"learning\" : \"builder\"\n      );" }] }
+  { id: "P3C-M10", what: "sign-in lands on the builder instead of the welcome page", edits: [{ file: APP, find: "onSignedIn: () => setTeacherView(isLearningLocation() ? \"learning\" : isBagrutLocation() ? \"bagrut\" : \"home\")", replace: "onSignedIn: () => setTeacherView(isLearningLocation() ? \"learning\" : isBagrutLocation() ? \"bagrut\" : \"builder\")" }] }
 ];
 
 const originals = new Map();

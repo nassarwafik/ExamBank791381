@@ -38,7 +38,9 @@ describe("19B — legacy AI-export instructions moved out of the initial graph, 
   it("App.tsx no longer carries the wording and loads it on demand inside the export try block", () => {
     const app = fs.readFileSync(path.join(repo, "src/App.tsx"), "utf8");
     expect(app).not.toContain("أنشئ مستند امتحان احترافيًا وجاهزًا للطباعة");
-    expect(app).toMatch(/const \{ legacyExportInstructionsForAI \} = await import\("\.\/legacyExportInstructions"\);/);
-    expect(app).toContain("instructionsForAI: legacyExportInstructionsForAI(),");
+    // H2-1: the whole export loads on demand (./flatExam/tools), its wording with it; App never imports the wording itself.
+    expect(app).not.toContain("legacyExportInstructions");
+    expect(app).toMatch(/try \{\s*const \{ downloadAiExport \} = await loadFlatExamTools\(\);\s*await downloadAiExport\(exam\);/);
+    expect(fs.readFileSync(path.join(repo, "src/flatExam/exportForAi.ts"), "utf8")).toContain("instructionsForAI: legacyExportInstructionsForAI(),");
   });
 });
