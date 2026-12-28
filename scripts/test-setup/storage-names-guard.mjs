@@ -3,10 +3,11 @@
 // in-memory storage double (api/tests/fixtures/memory-container.js) appends each name the code under test uploads. When the run ends,
 // every recorded name must be classified by an entry of the protection inventory (scripts/lib/restore-verify/inventory.mjs), or the
 // run FAILS with the list. It reads only names the tests drive through that double; see written-names.mjs for what it cannot see.
+// Review Fix 2: it also FAILS when the recording proves nothing (the live sentinel and the floor in written-names.mjs).
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { RECORD_ENV, readRecordedNames, unclassifiedNames } from "../lib/restore-verify/written-names.mjs";
+import { RECORD_ENV, LIVE_SENTINEL, readRecordedNames, unclassifiedNames, vacuityProblem } from "../lib/restore-verify/written-names.mjs";
 
 /** The check itself (separate from Vitest so that a test can drive it). → { names, unknown } */
 export function checkRecordedNames(dir) {
@@ -14,7 +15,21 @@ export function checkRecordedNames(dir) {
   return { names, unknown: unclassifiedNames(names) };
 }
 
-export default function setup() {
+/**
+ * What the run did, from the Vitest project the global setup receives: how many test files ran, and whether the live sentinel test
+ * passed. Without a project (a test driving setup() by itself) nothing is asked. A project whose run cannot be read fails closed: the
+ * guard would otherwise pass silently after a Vitest upgrade. → { filesRun, sentinelPassed }
+ */
+export function runFacts(project) {
+  if (!project) return { filesRun: 0, sentinelPassed: false };
+  const files = project.vitest?.state?.getFiles?.();
+  if (!Array.isArray(files)) throw new Error("DR1 storage names guard: cannot read which test files ran (project.vitest.state.getFiles); the guard would prove nothing");
+  const sentinelFile = files.find(f => String(f.filepath || "").replace(/\\/g, "/").endsWith("/" + LIVE_SENTINEL.file));
+  const passed = task => (task.type === "test" && task.name === LIVE_SENTINEL.test && task.result?.state === "pass") || (task.tasks || []).some(passed);
+  return { filesRun: files.length, sentinelPassed: Boolean(sentinelFile && passed(sentinelFile)) };
+}
+
+export default function setup(project) {
   if (process.env[RECORD_ENV]) return undefined;   // an outer run already records (for example a mutation campaign's own run)
   const dir = mkdtempSync(path.join(tmpdir(), "dr1-written-names-"));
   process.env[RECORD_ENV] = dir;
@@ -22,13 +37,13 @@ export default function setup() {
     let result;
     try { result = checkRecordedNames(dir); } finally { rmSync(dir, { recursive: true, force: true }); delete process.env[RECORD_ENV]; }
     const unknown = result.unknown;
-    if (!unknown.length) {
-      if (result.names.length) process.stdout.write("DR1 storage names guard: " + result.names.length + " blob names written by the code under test, all classified by the inventory.\n");
-      return;
-    }
     if (unknown.length) throw new Error(
       "DR1 storage inventory guard: the code under test wrote " + unknown.length + " blob name(s) that no entry of scripts/lib/restore-verify/inventory.mjs classifies. " +
       "Add an entry (or correct the name):\n  " + unknown.slice(0, 20).map(n => JSON.stringify(n)).join("\n  ") + (unknown.length > 20 ? "\n  … and " + (unknown.length - 20) + " more" : ""),
     );
+    const facts = runFacts(project);
+    const problem = vacuityProblem({ names: result.names, ...facts });
+    if (problem) throw new Error("DR1 storage names guard proves nothing on this run: " + problem + ".");
+    if (project) process.stdout.write("DR1 storage names guard: " + result.names.length + " blob names written by the code under test, all classified by the inventory" + (facts.sentinelPassed ? " (sentinel recorded)" : " (sentinel not run)") + ".\n");
   };
 }

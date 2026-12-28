@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createHash } from "node:crypto";
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, existsSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, existsSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -448,6 +448,24 @@ describe("DR1 Review Fix 1 — links, corrupt originals, lossless comparison, th
     err.length = 0;
     expect(await cliMain(["--original", original, "--restored", path.join(work, "no-such-" + n), "--out", path.join(work, "r-" + n + ".json")], io)).toBe(EXIT.REFUSED);
     expect(err.join("")).toContain("INPUT_NOT_FOUND");
+  });
+
+  it("an input named through a linked PARENT folder is compared by its real place: a report inside its real folder is refused (OUT_INSIDE_INPUT, exit 2)", async () => {
+    // Review Fix 2: the report's place is checked against the inputs' resolved (real) paths, never the text given on the command line.
+    const restored = await restoredWith(() => {});
+    const parentLink = path.join(work, "parent-link-" + ++n);
+    symlinkSync(path.dirname(restored), parentLink);   // the input itself is a real folder; only a folder above it is a link
+    const viaParent = path.join(parentLink, path.basename(restored));
+    const realReport = path.join(realpathSync(restored), "report.json");
+    const err = [], io = { env: ENV, stdout: () => {}, stderr: s => err.push(s) };
+    expect(await cliMain(["--original", original, "--restored", viaParent, "--out", realReport], io)).toBe(EXIT.REFUSED);
+    expect(err.join("")).toContain("OUT_INSIDE_INPUT");
+    expect(existsSync(realReport)).toBe(false);
+    err.length = 0;
+    // and the other way round: the report named through the link, the input by its real place
+    expect(await cliMain(["--original", original, "--restored", restored, "--out", path.join(viaParent, "bank", "report.json")], io)).toBe(EXIT.REFUSED);
+    expect(err.join("")).toContain("OUT_INSIDE_INPUT");
+    expect(existsSync(path.join(restored, "bank", "report.json"))).toBe(false);
   });
 
   it("an ORIGINAL document that is not JSON is never «identical»: corruptOriginal, exit 1", async () => {

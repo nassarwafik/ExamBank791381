@@ -85,6 +85,15 @@ export const MUTANTS = [
   { id: "DR1-M55", what: "the dynamic guard's teardown never fails the run", edits: [{ file: GS, find: "    if (unknown.length) throw new Error(", replace: "    if (false) throw new Error(" }] },
   { id: "DR1-M57", what: "the double records a name a test uploads by itself (not only what the API code writes)", edits: [{ file: MC, find: "  if (!dir || !calledFromApiSource()) return;", replace: "  if (!dir) return;" }] },
   { id: "DR1-M56", what: "the scanner's rule 1 reads only double-quoted \"platform/\" text (the review's RV1)", edits: [{ file: SCAN, find: "const PLATFORM_TEXT = /[\"'`](platform", replace: "const PLATFORM_TEXT = /[\"](platform" }] },
+  // Review Fix 2: the report's place against the inputs' REAL paths (the re-review's N24, N25), and no silent pass of the live guard
+  { id: "DR1-M58", what: "the report's place is checked against the raw input paths, not their real ones (re-review N24)", edits: [{ file: CLI, find: "await checkOut(opts.out, [originalReal, restoredReal])", replace: "await checkOut(opts.out, [opts.original, opts.restored])" }] },
+  { id: "DR1-M59", what: "the report's place is checked before the inputs, against path.resolve of the raw paths (re-review N25)", edits: [{ file: CLI, find: "    const { originalReal, restoredReal } = await resolveInputs({ original: opts.original, restored: opts.restored, env });\n    const target = opts.out ? await checkOut(opts.out, [originalReal, restoredReal]) : null;", replace: "    const target = opts.out ? await checkOut(opts.out, [opts.original, opts.restored].map(p => path.resolve(p))) : null;\n    const { originalReal, restoredReal } = await resolveInputs({ original: opts.original, restored: opts.restored, env });" }] },
+  { id: "DR1-M60", what: "the live guard passes when its recording proves nothing (the vacuous pass)", edits: [{ file: GS, find: "    if (problem) throw new Error(", replace: "    if (false) throw new Error(" }] },
+  { id: "DR1-M61", what: "the sentinel test is never seen as passed", edits: [{ file: GS, find: "task.result?.state === \"pass\")", replace: "task.result?.state === \"passed\")" }] },
+  { id: "DR1-M62", what: "the whole-suite floor is gone", edits: [{ file: WN, find: "  if (filesRun >= FULL_RUN_FILES && names.length < FULL_RUN_MIN_NAMES) {", replace: "  if (false) {" }] },
+  { id: "DR1-M63", what: "an unreadable run is taken as «nothing to ask» (silent pass after a Vitest change)", edits: [{ file: GS, find: "  if (!Array.isArray(files)) throw new Error(", replace: "  if (!Array.isArray(files)) return { filesRun: 0, sentinelPassed: false }; if (false) throw new Error(" }] },
+  { id: "DR1-M64", what: "any recorded name satisfies the sentinel (not its own name)", edits: [{ file: WN, find: "if (sentinelPassed && !names.includes(LIVE_SENTINEL.name)) {", replace: "if (sentinelPassed && names.length === 0) {" }] },
+  { id: "DR1-M65", what: "the sentinel's file is matched anywhere in a path, not as the repository file", edits: [{ file: GS, find: ".endsWith(\"/\" + LIVE_SENTINEL.file)", replace: ".includes(LIVE_SENTINEL.file)" }] },
 ];
 
 const originals = new Map();

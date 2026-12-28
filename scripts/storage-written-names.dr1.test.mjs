@@ -4,8 +4,8 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { RECORD_ENV, isClassifiedName, unclassifiedNames, readRecordedNames } from "./lib/restore-verify/written-names.mjs";
-import setup, { checkRecordedNames } from "./test-setup/storage-names-guard.mjs";
+import { RECORD_ENV, LIVE_SENTINEL, FULL_RUN_FILES, FULL_RUN_MIN_NAMES, isClassifiedName, unclassifiedNames, readRecordedNames } from "./lib/restore-verify/written-names.mjs";
+import setup, { checkRecordedNames, runFacts } from "./test-setup/storage-names-guard.mjs";
 
 // DR1 Review Fix 1 (docs/enterprise-dr1-restore-verifier.md §2.2) — the dynamic half of the storage inventory guard: the in-memory
 // storage double records every name the code under test uploads, and the root test run fails when one matches no inventory entry.
@@ -81,5 +81,59 @@ describe("DR1 RF1 — every written name must be classified", () => {
 
   it("the root Vitest configuration runs the guard on every run", () => {
     expect(readFileSync(path.join(REPO, "vite.config.ts"), "utf8")).toMatch(/globalSetup:\s*\[[^\]]*'\.\/scripts\/test-setup\/storage-names-guard\.mjs'/);
+  });
+});
+
+// DR1 Review Fix 2 (docs/enterprise-dr1-restore-verifier.md §2.2) — the guard never passes silently: a recording that proves nothing fails.
+describe("DR1 RF2 — the live guard proves it recorded something", () => {
+  // THE SENTINEL. Runs in the root run (or under an outer recorder): it writes through the API's own helpers into the run's directory,
+  // and the global teardown then requires this very name. If the variable did not reach this worker, it fails here first.
+  it(LIVE_SENTINEL.test, async () => {
+    const dir = process.env[RECORD_ENV];
+    expect(dir, "the root run's global setup must hand the recording directory to every test worker").toBeTruthy();
+    expect(dir).toBe(outer);
+    await upload(createMemoryContainer(), LIVE_SENTINEL.name);
+    expect(isClassifiedName(LIVE_SENTINEL.name)).toBe(true);
+    expect(readRecordedNames(dir)).toContain(LIVE_SENTINEL.name);
+  });
+
+  const sentinelPath = path.join(REPO, LIVE_SENTINEL.file);
+  const testTask = (name, state) => ({ type: "test", name, result: state ? { state } : undefined });
+  const fileTask = (filepath, tasks = []) => ({ type: "suite", filepath, tasks });
+  const projectOf = files => ({ vitest: { state: { getFiles: () => files } } });
+  const withSentinel = (state = "pass", others = 0) => projectOf([
+    fileTask(sentinelPath, [{ type: "suite", name: "a describe", tasks: [testTask("another test", "pass"), testTask(LIVE_SENTINEL.test, state)] }]),
+    ...Array.from({ length: others }, (_, i) => fileTask(path.join(REPO, "api", "tests", "f" + i + ".test.js"), [testTask("t", "pass")])),
+  ]);
+  const runGuard = async (project, names) => {
+    delete process.env[RECORD_ENV];
+    const teardown = setup(project);
+    for (const name of names) await upload(createMemoryContainer(), name);
+    return () => teardown();
+  };
+
+  it("the vacuous case FAILS: the sentinel passed but nothing was recorded (the variable never reached the workers)", async () => {
+    expect(await runGuard(withSentinel(), [])).toThrow(/proves nothing on this run: the sentinel test passed but its name "platform\/users\/dr1-live-guard-sentinel\.json" was not recorded \(0 name/);
+    expect(await runGuard(withSentinel(), ["platform/users/someone-else.json"])).toThrow(/was not recorded \(1 name/);
+    expect(await runGuard(withSentinel(), [LIVE_SENTINEL.name])).not.toThrow();
+  });
+
+  it("a focused run that did not run the sentinel asks nothing (another file alone, or a -t filter that skipped it)", async () => {
+    expect(await runGuard(projectOf([fileTask(path.join(REPO, "api", "tests", "one.test.js"), [testTask("t", "pass")])]), [])).not.toThrow();
+    expect(await runGuard(withSentinel("skip"), [])).not.toThrow();
+    expect(await runGuard(withSentinel(null), [])).not.toThrow();
+    expect(await runGuard(withSentinel("fail"), [])).not.toThrow();   // that run already fails on the sentinel test itself
+    expect(runFacts(withSentinel())).toEqual({ filesRun: 1, sentinelPassed: true });
+    expect(runFacts(projectOf([fileTask(path.join(REPO, "other", LIVE_SENTINEL.file + ".bak"), [testTask(LIVE_SENTINEL.test, "pass")])]))).toEqual({ filesRun: 1, sentinelPassed: false });
+  });
+
+  it("a whole-suite run below the floor FAILS even with the sentinel recorded", async () => {
+    expect(await runGuard(withSentinel("pass", FULL_RUN_FILES - 1), [LIVE_SENTINEL.name])).toThrow(new RegExp("a run of " + FULL_RUN_FILES + " test files recorded only 1 name\\(s\\), fewer than the floor of " + FULL_RUN_MIN_NAMES));
+    expect(await runGuard(withSentinel("pass", FULL_RUN_FILES - 2), [LIVE_SENTINEL.name])).not.toThrow();
+  });
+
+  it("a project whose run cannot be read fails closed (never a silent pass after a Vitest change)", async () => {
+    expect(await runGuard({ vitest: {} }, [LIVE_SENTINEL.name])).toThrow(/cannot read which test files ran/);
+    expect(await runGuard(undefined, [])).not.toThrow();   // setup() driven by a test, with no project: nothing to ask
   });
 });
