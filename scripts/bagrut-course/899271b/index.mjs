@@ -12,6 +12,7 @@ import t4 from "./t4.mjs";
 import t5 from "./t5.mjs";
 import t6 from "./t6.mjs";
 import t7 from "./t7.mjs";
+import { withFigures } from "./figures.mjs";
 
 export const COURSE = {
   id: "899271b",
@@ -25,4 +26,4 @@ export const COURSE = {
   ],
 };
 
-export const UNITS = [e2026, e2025, e2024, t1, t2, t3, t4, t5, t6, t7];
+export const UNITS = withFigures([e2026, e2025, e2024, t1, t2, t3, t4, t5, t6, t7]);
