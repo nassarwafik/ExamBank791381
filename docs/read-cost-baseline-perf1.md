@@ -115,6 +115,9 @@ bytes, so Arabic text can take up to about 64 MB per storage URL; a connection s
 the signature in the storage URL, so each rotation leaves an old slot that is never released; the kept user documents hold every
 field of the stored user document, as they already did for the student-management routes.
 
+**Update (phase MC1, PF-19):** the first two limitations are closed: the bound counts the UTF-8 bytes the cache holds, and a
+rotation of the signature releases the old slot (`docs/enterprise-mc1-cache-byte-bound.md`). The third is unchanged.
+
 ## Phase A2 — «all classes» downloads only the teacher's own current classes' submissions
 
 This phase closes the finding above. In the scope «all classes» (no class, no student requested),
