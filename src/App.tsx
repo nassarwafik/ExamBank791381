@@ -86,6 +86,7 @@ import type { LessonCompose, LessonComposeTarget } from "./tutoring/lessonCompos
 import { rebuildSummary } from "./flatExam/flatExamModel";
 import { buildDraftFromImportedQuestions, buildExamCopy } from "./flatExam/examEdits";
 export { buildExamCopy };
+import { preloadBuilderPage } from "./flatExam/builderPagePreload";
 import TeacherBuilderPageGate from "./flatExam/TeacherBuilderPageGate";   // H2-5
 import { useExamRequest } from "./flatExam/useExamRequest";
 export type { TopicOption } from "./flatExam/useExamRequest";
@@ -112,7 +113,7 @@ import "./login-pro.css";
 import { isLearningLocation } from "./learning/learningRoute";
 import { isBagrutLocation } from "./bagrutScreens/bagrutRoute";   // BGR26 — a «بجروتي+» link (#/bagrut/…) opens the module
 import { endTeacherServerSession } from "./teacher/teacherServerLogout";
-import { LoginPage, SessionCheckPage, SessionRetryPage } from "./signin/LoginPage";   // H2-5
+import { LoginPage, SessionCheckPage } from "./signin/LoginPage";   // H2-5
 import StudentEntry from "./session/StudentEntry";
 // FINAL_BUILDER_PHASE_6
 // EXAMBANK_2_PHASE_A
@@ -539,6 +540,9 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
   // 21E.1 slice 2 — once a teacher session is validated, warm the confirmation dialog on idle (no initial-bundle growth; a failed
   // prefetch is silent and never reloads — see prefetchConfirmDialog).
   useEffect(() => { if (!teacherSessionReady) return; return whenIdle(prefetchConfirmDialog); }, [teacherSessionReady]);
+  // H2-5 — the builder page normally came with the shell; if it did not, it is asked for again on idle and on every move between pages, so
+  // it is there before it is opened. A no-op once it is loaded; a failure is silent and never reloads.
+  useEffect(() => { if (!teacherSessionReady) return; return whenIdle(() => { void preloadBuilderPage(); }); }, [teacherSessionReady, teacherView]);
   async function loadMessageUnread() {
     if (!teacherSessionReady) return;
     try {
@@ -877,7 +881,7 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
   // stored role — that could fire a wrong-role request and destroy a valid session. Instead we hold a calm retry
   // state: the token/session is fully preserved, and "retry" re-probes /api/platform-session until an authoritative
   // role is established (or a real 401 clears it).
-  if (!sessionValidated) return <SessionRetryPage onRetry={retrySessionValidation} checking={sessionChecking} />;
+  if (!sessionValidated) return <SessionCheckPage onRetry={retrySessionValidation} checking={sessionChecking} />;
 
   if (sessionRole === "student") return <StudentEntry token={token} displayName={sessionDisplayName} onLogout={handleLogout} school={schoolBadge} />;
 

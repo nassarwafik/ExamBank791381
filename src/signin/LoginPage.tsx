@@ -10,34 +10,25 @@ import InstallSignInEntry from "../pwa/InstallSignInEntry";   // PWA-INSTALL-ALL
 import AccountTypeSwitch from "./AccountTypeSwitch";   // Tadris+ SIGN-IN-1
 import { signInPlatformAndReload } from "../qrLogin/qrSession";
 
-export function SessionCheckPage() {
+/** A stored session being checked; with `onRetry`, one that could not be checked. One component, so the card stays the same card between the two
+ *  (its entrance animation is not replayed). */
+export function SessionCheckPage({ onRetry, checking }: { onRetry?: () => void; checking?: boolean }) {
   return (
     <main className="auth" dir="rtl">
       <div className="auth-form-wrap">
         <section className="auth-card login-card" style={{ margin: "auto", textAlign: "center" }}>
           <h1 className="auth-welcome"><bdi dir="ltr">{BRAND_NAME}</bdi></h1>
-          <p className="auth-sub subtitle">جارٍ التحقق من الجلسة…</p>
-        </section>
-      </div>
-    </main>
-  );
-}
-
-export function SessionRetryPage({ onRetry, checking }: { onRetry: () => void; checking: boolean }) {
-  return (
-    <main className="auth" dir="rtl">
-      <div className="auth-form-wrap">
-        <section className="auth-card login-card" style={{ margin: "auto", textAlign: "center" }}>
-          <h1 className="auth-welcome"><bdi dir="ltr">{BRAND_NAME}</bdi></h1>
-          <p className="auth-sub subtitle">تعذّر التحقق من الجلسة مؤقتًا. جلستك محفوظة، حاول مرة أخرى.</p>
-          <button
-            type="button"
-            className="auth-submit primary-button"
-            onClick={onRetry}
-            disabled={checking}
-          >
-            {checking ? "جارٍ التحقق من الجلسة…" : "إعادة المحاولة"}
-          </button>
+          <p className="auth-sub subtitle">{onRetry ? "تعذّر التحقق من الجلسة مؤقتًا. جلستك محفوظة، حاول مرة أخرى." : "جارٍ التحقق من الجلسة…"}</p>
+          {onRetry && (
+            <button
+              type="button"
+              className="auth-submit primary-button"
+              onClick={onRetry}
+              disabled={checking}
+            >
+              {checking ? "جارٍ التحقق من الجلسة…" : "إعادة المحاولة"}
+            </button>
+          )}
         </section>
       </div>
     </main>

@@ -100,7 +100,7 @@ describe("A. source contract — App.tsx", () => {
     expect(((src + entry).match(new RegExp(FALLBACK, "g")) || []).length).toBe(1);
     expect(src.slice(boundary, boundary + 200)).toMatch(/^<StudentEntry token=\{token\} displayName=\{sessionDisplayName\} onLogout=\{handleLogout\} school=\{schoolBadge\} \/>/);
     expect(entry.slice(inEntry, inEntry + 600)).toMatch(/<\/p>\}>\s*<StudentPortal\s+token=\{token\}\s+displayName=\{displayName\}\s+onLogout=\{onLogout\}\s*\/>\s*<\/Suspense>/);
-    const validationGate = src.indexOf("if (!sessionValidated) return <SessionRetryPage"), studentBranch = src.indexOf('if (sessionRole === "student")'), shell = src.indexOf("<TeacherAppShell");
+    const validationGate = src.indexOf("if (!sessionValidated) return <SessionCheckPage"), studentBranch = src.indexOf('if (sessionRole === "student")'), shell = src.indexOf("<TeacherAppShell");
     expect(validationGate).toBeGreaterThan(0); expect(studentBranch).toBeGreaterThan(validationGate);
     expect(boundary).toBeGreaterThan(studentBranch); expect(boundary).toBeLessThan(shell);
     expect(src.slice(validationGate, boundary)).not.toMatch(/<StudentPortal/);                          // nothing renders the portal before the branch

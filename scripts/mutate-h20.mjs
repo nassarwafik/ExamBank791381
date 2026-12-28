@@ -200,11 +200,13 @@ export const MUTANTS = [
   mutant("M17", LISTS, "a second template is used while the first is on its way", "if (templatesBusy || generateBusy) return;", "if (generateBusy) return;"),
   // H2-5 — the pages: the builder's gate and its preload, and the wiring of the pages before the teacher's workspace
   mutant("P1", PAGE, "the builder page shows a loading step although it is loaded", "const [ready] = useState(loadedBuilderPage);", "const [ready] = useState<ReturnType<typeof loadedBuilderPage>>(null);"),
-  mutant("P2", [PAGE, PLATFORM], "the builder page is not loaded with the shell", "Promise.all([import(\"./TeacherAppShell\"), preloadBuilderPage()])", "Promise.all([import(\"./TeacherAppShell\"), Promise.resolve()])"),
+  mutant("P2", [PAGE, PLATFORM], "the builder page is not loaded with the shell", "const page = preloadBuilderPage();", "const page = Promise.resolve(); void preloadBuilderPage;"),
   mutant("P3", PAGE, "a failed load of the builder page costs the shell", "catch { /* left to the page's own first use */ }", "catch (error) { throw error; }"),
   mutant("P4", PAGE, "a preload that lands later remounts the page", "const [ready] = useState(loadedBuilderPage); if (ready)", "const ready = loadedBuilderPage(); void useState; if (ready)"),
-  mutant("P5", SESSION, "«إعادة المحاولة» does nothing", "onClick={onRetry}", "onClick={() => {}}"),
-  mutant("P6", REQUEST, "a created exam keeps the structured one active", "structuredHistory.clear(); setStructuredBuilderOpen(false); }, openCreated:", "setStructuredBuilderOpen(false); }, openCreated:")
+  mutant("P5", PAGE, "«إعادة المحاولة» does nothing", "onClick={onRetry}", "onClick={() => {}}"),
+  mutant("P6", PAGE, "the session card is remounted when the check fails", "<SessionCheckPage onRetry", "<SessionCheckPage key=\"retry\" onRetry"),
+  mutant("P7", PAGE, "a slow builder page holds the shell", "await withinTeacherShellWait(page, BUILDER_PAGE_WAIT_MS);", "await page;"),
+  mutant("P8", PAGE, "a builder page that failed to load is not asked for again", "return whenIdle(() => { void preloadBuilderPage(); });", "return undefined;")
 ];
 
 const originals = FILES.map(name => { const file = path.join(root, name), bytes = readFileSync(file); return { name, file, bytes, hash: sha(bytes), text: bytes.toString("utf8") }; });

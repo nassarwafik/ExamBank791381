@@ -20,10 +20,16 @@ let settledOnce = false;   // some attempt has loaded or failed: App's session-c
 const listeners = new Set<() => void>();
 const setState = (next: TeacherAppShellPreloadState) => { state = next; listeners.forEach(l => l()); };
 
-/** H2-5 — the shell and the builder page together: both were in the page's first load, so a teacher who waits for one finds the other ready and
- *  «باني الامتحان» opens at once, as before. The builder's preload never rejects: its failure never costs the shell. */
+/** H2-5 — the longest a loaded shell waits for the builder page. */
+const BUILDER_PAGE_WAIT_MS = 500;
+
+/** H2-5 — the shell and the builder page together: both were in the page's first load, so «باني الامتحان» opens at once, as before. The page
+ *  never costs the shell: its preload never rejects, and once the shell has arrived it is waited for a moment only (App asks for it again on
+ *  idle, and its gate shows a status line if it is opened before it arrives). */
 async function loadTeacherWorkspace() {
-  const [shell] = await Promise.all([import("./TeacherAppShell"), preloadBuilderPage()]);
+  const page = preloadBuilderPage();
+  const shell = await import("./TeacherAppShell");
+  await withinTeacherShellWait(page, BUILDER_PAGE_WAIT_MS);
   return shell;
 }
 
