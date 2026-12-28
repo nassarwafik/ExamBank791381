@@ -931,6 +931,932 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment"
             }
           ]
+        },
+        {
+          "id": "899271-m08-l02-p03",
+          "title": "ثلاث كلمات مرفوضة، وثلاثة أسباب",
+          "order": 3,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 35,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+          },
+          "blocks": [
+            {
+              "id": "m08-l02-p03-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "كيف يرفض أوتومات \u2066aⁿbⁿ\u2069؟",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p03-b02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تتبّعنا كلمة مقبولة. الآن نتتبّع في الأوتومات نفسه ثلاث كلمات مرفوضة. حالتا القبول هما "
+                },
+                {
+                  "text": "q0",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "q2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". قبل كل جدول توقّع: أين تتوقّف الكلمة؟"
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p03-b03",
+              "type": "table",
+              "caption": "الكلمة aab: عدد a أكبر",
+              "headers": [
+                "قرأنا",
+                "الحالة بعد القراءة",
+                "المكدّس (القمة في اليمين)",
+                "ماذا فعل؟"
+              ],
+              "rows": [
+                [
+                  "—",
+                  "q0",
+                  "⏊",
+                  "البداية"
+                ],
+                [
+                  "a",
+                  "q1",
+                  "\u2066⏊S\u2069",
+                  "ادفع S"
+                ],
+                [
+                  "a",
+                  "q1",
+                  "\u2066⏊SA\u2069",
+                  "ادفع A"
+                ],
+                [
+                  "b",
+                  "q3",
+                  "\u2066⏊S\u2069",
+                  "اسحب A"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "rtl"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p03-b04",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "السبب الأول:",
+                  "style": "strong"
+                },
+                {
+                  "text": " قرأنا الكلمة كلها، لكننا في "
+                },
+                {
+                  "text": "q3",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " وهي ليست حالة قبول. بقي رمز في المكدّس: "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " بلا "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " مقابلها."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p03-b05",
+              "type": "table",
+              "caption": "الكلمة abb: عدد b أكبر",
+              "headers": [
+                "قرأنا",
+                "الحالة بعد القراءة",
+                "المكدّس (القمة في اليمين)",
+                "ماذا فعل؟"
+              ],
+              "rows": [
+                [
+                  "—",
+                  "q0",
+                  "⏊",
+                  "البداية"
+                ],
+                [
+                  "a",
+                  "q1",
+                  "\u2066⏊S\u2069",
+                  "ادفع S"
+                ],
+                [
+                  "b",
+                  "q2",
+                  "⏊",
+                  "اسحب S"
+                ],
+                [
+                  "b",
+                  "—",
+                  "⏊",
+                  "لا يوجد انتقال: الأوتومات يعلق"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "rtl"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p03-b06",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "السبب الثاني:",
+                  "style": "strong"
+                },
+                {
+                  "text": " وصلنا إلى حالة القبول "
+                },
+                {
+                  "text": "q2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "قبل نهاية الكلمة",
+                  "style": "strong"
+                },
+                {
+                  "text": ". بقي "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، والمكدّس فارغ، فلا انتقال. الوصول إلى حالة قبول في الوسط لا يكفي."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p03-b07",
+              "type": "table",
+              "caption": "الكلمة aba: الترتيب خاطئ",
+              "headers": [
+                "قرأنا",
+                "الحالة بعد القراءة",
+                "المكدّس (القمة في اليمين)",
+                "ماذا فعل؟"
+              ],
+              "rows": [
+                [
+                  "—",
+                  "q0",
+                  "⏊",
+                  "البداية"
+                ],
+                [
+                  "a",
+                  "q1",
+                  "\u2066⏊S\u2069",
+                  "ادفع S"
+                ],
+                [
+                  "b",
+                  "q2",
+                  "⏊",
+                  "اسحب S"
+                ],
+                [
+                  "a",
+                  "—",
+                  "⏊",
+                  "لا يوجد انتقال: الأوتومات يعلق"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "rtl"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p03-b08",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "السبب الثالث:",
+                  "style": "strong"
+                },
+                {
+                  "text": " بعد "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " لا يجوز أن يأتي "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". الحالات تحفظ "
+                },
+                {
+                  "text": "الترتيب",
+                  "style": "strong"
+                },
+                {
+                  "text": "، والمكدّس يحفظ "
+                },
+                {
+                  "text": "العدد",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p03-b09",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أيّ سبب يرفض الكلمة aabbb؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "بقي رمز في المكدّس في نهاية الكلمة"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "بقي b والمكدّس فارغ",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "جاء a بعد b"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "بعد aabb نكون في q2 والمكدّس فارغ. الرمز b الثالث لا انتقال له، فيعلق الأوتومات.",
+                  "hints": [
+                    "قارن بين عدد a وعدد b."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m08-l02-p04",
+          "title": "مثال محلول: عدد a أكبر بواحد",
+          "order": 4,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 35,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+          },
+          "blocks": [
+            {
+              "id": "m08-l02-p04-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "\u2066L = {aⁿ⁺¹bⁿ | n ≥ 0}\u2069",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p04-b02",
+              "type": "table",
+              "headers": [
+                "قبل أن نبدأ",
+                ""
+              ],
+              "rows": [
+                [
+                  "كيف نقرأ السؤال؟",
+                  "كل كلمة: مجموعة a ثم مجموعة b، وعدد a أكبر من عدد \u2066b **\u2069بواحد بالضبط**."
+                ],
+                [
+                  "ما المعطى؟",
+                  "الأبجدية \u2066{a, b}\u2069، و n يمكن أن يكون 0. أقصر كلمة: a."
+                ],
+                [
+                  "ما المطلوب؟",
+                  "أوتومات مكدّس حتمي يقبل اللغة."
+                ],
+                [
+                  "كيف نختار الطريق؟",
+                  "تشبه \u2066aⁿbⁿ\u2069: كل b تسحب رمزًا. لكن رمزًا واحدًا يبقى في المكدّس في النهاية. نحتاج أن **نعرف** متى بقي واحد فقط."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p04-b03",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نحلّ خطوة خطوة",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نكتب كلمات: "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، "
+                    },
+                    {
+                      "text": "aab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، "
+                    },
+                    {
+                      "text": "aaabb",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". ونكتب كلمات قريبة ليست في اللغة: "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، "
+                    },
+                    {
+                      "text": "ab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، "
+                    },
+                    {
+                      "text": "aaab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "لـ "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " الأولى ندفع "
+                    },
+                    {
+                      "text": "S",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". لن نسحبها أبدًا: هي الـ "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " الزائدة. الحالة "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " حالة قبول، لأن "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وحدها في اللغة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "لـ "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " الثانية ندفع رمزًا خاصًّا "
+                    },
+                    {
+                      "text": "T",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". "
+                    },
+                    {
+                      "text": "لماذا؟",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " الأوتومات يرى القمة فقط. حين يرى "
+                    },
+                    {
+                      "text": "T",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " يعرف أن هذه آخر "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لها "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مقابلها."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "لكل "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " بعدها ندفع "
+                    },
+                    {
+                      "text": "A",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "كل "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تسحب رمزًا واحدًا. إذا سحبنا "
+                    },
+                    {
+                      "text": "A",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نبقى في حالة المقارنة "
+                    },
+                    {
+                      "text": "q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". إذا سحبنا "
+                    },
+                    {
+                      "text": "T",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ننتقل إلى حالة القبول "
+                    },
+                    {
+                      "text": "q4",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "من "
+                    },
+                    {
+                      "text": "q4",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لا انتقالات. إذا جاء رمز آخر يعلق الأوتومات، وهذا ما نريده."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "خمس حالات، وحالتا القبول "
+                },
+                {
+                  "text": "q1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "q4",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". في نهاية كل كلمة مقبولة يبقى "
+                },
+                {
+                  "text": "S",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " وحده في المكدّس."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p04-b04",
+              "type": "table",
+              "caption": "تتبّع الكلمة aaabb",
+              "headers": [
+                "قرأنا",
+                "الحالة بعد القراءة",
+                "المكدّس (القمة في اليمين)",
+                "ماذا فعل؟"
+              ],
+              "rows": [
+                [
+                  "—",
+                  "q0",
+                  "⏊",
+                  "البداية"
+                ],
+                [
+                  "a",
+                  "q1",
+                  "\u2066⏊S\u2069",
+                  "ادفع S"
+                ],
+                [
+                  "a",
+                  "q2",
+                  "\u2066⏊ST\u2069",
+                  "ادفع T"
+                ],
+                [
+                  "a",
+                  "q2",
+                  "\u2066⏊STA\u2069",
+                  "ادفع A"
+                ],
+                [
+                  "b",
+                  "q3",
+                  "\u2066⏊ST\u2069",
+                  "اسحب A"
+                ],
+                [
+                  "b",
+                  "q4",
+                  "\u2066⏊S\u2069",
+                  "اسحب T"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "rtl"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p04-b05",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "أوتومات \u2066aⁿ⁺¹bⁿ\u2069",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "PDA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2",
+                    "q3",
+                    "q4"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q1",
+                    "q4"
+                  ],
+                  "transitions": [
+                    {
+                      "from": "q0",
+                      "read": "a",
+                      "top": "⏊",
+                      "op": "push",
+                      "write": "S",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "a",
+                      "top": "S",
+                      "op": "push",
+                      "write": "T",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "a",
+                      "top": "T",
+                      "op": "push",
+                      "write": "A",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "a",
+                      "top": "A",
+                      "op": "push",
+                      "write": "A",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "b",
+                      "top": "T",
+                      "op": "pop",
+                      "write": "T",
+                      "to": "q4"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "b",
+                      "top": "A",
+                      "op": "pop",
+                      "write": "A",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "b",
+                      "top": "A",
+                      "op": "pop",
+                      "write": "A",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "b",
+                      "top": "T",
+                      "op": "pop",
+                      "write": "T",
+                      "to": "q4"
+                    }
+                  ],
+                  "stackAlphabet": [
+                    "S",
+                    "T",
+                    "A"
+                  ]
+                },
+                "words": [
+                  "aaabb",
+                  "a",
+                  "ab",
+                  "aaab"
+                ],
+                "word": "aaabb"
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: PDA بحالات q0، q1، q2، q3، q4."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p04-b06",
+              "type": "list",
+              "variant": "plain",
+              "title": "كيف نتحقّق؟",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "الحالة الحدّية "
+                    },
+                    {
+                      "text": "n = 0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": الكلمة "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مقبولة في "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "ينقص "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": "
+                    },
+                    {
+                      "text": "aaab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تنتهي في "
+                    },
+                    {
+                      "text": "q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وتُرفض."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "يزيد "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": "
+                    },
+                    {
+                      "text": "ab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لا انتقال لها من "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عند "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، فتُرفض."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "الترتيب: "
+                    },
+                    {
+                      "text": "aba",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تعلق أيضًا."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l02-p04-b07",
+              "type": "callout",
+              "kind": "warning",
+              "title": "أخطاء شائعة",
+              "spans": [
+                {
+                  "text": "نسيان الحالة \u2066n = 0\u2069. استعمال رمز واحد لكل a: عندها لا يعرف الأوتومات متى بقي واحد. قبول الكلمة لأن المكدّس ليس فارغًا: الشرط في هذا الكتاب هو حالة القبول في نهاية الكلمة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
         }
       ]
     },
@@ -1276,6 +2202,638 @@ const m08: ContentModule = {
                   "text": " فقط، كما في أسئلة البناء في الشرائح. سنرى في الوحدة التالية لغة تحتاج أوتومات غير حتمي: لغة «المرآة غير المعلّمة»."
                 }
               ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m08-l03-p04",
+          "title": "أين الخطأ؟ كلمات تُقبل ولا يجب",
+          "order": 4,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 35,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+          },
+          "blocks": [
+            {
+              "id": "m08-l03-p04-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "أين الخطأ؟",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l03-p04-b02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "طُلب من طالبة أوتومات مكدّس للغة "
+                },
+                {
+                  "text": "{aⁿbⁿ | n ≥ 1}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". بنت هذا الأوتومات، وقالت: «كل "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تسحب "
+                },
+                {
+                  "text": "A",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، إذن العددان متساويان»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l03-p04-b03",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "إجابة الطالبة (فيها خطأ)",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "PDA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    {
+                      "from": "q0",
+                      "read": "a",
+                      "top": "⏊",
+                      "op": "push",
+                      "write": "A",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "a",
+                      "top": "A",
+                      "op": "push",
+                      "write": "A",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "b",
+                      "top": "A",
+                      "op": "pop",
+                      "write": "A",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "b",
+                      "top": "A",
+                      "op": "pop",
+                      "write": "A",
+                      "to": "q2"
+                    }
+                  ],
+                  "stackAlphabet": [
+                    "A"
+                  ]
+                },
+                "words": [
+                  "ab",
+                  "aabb",
+                  "aab",
+                  "abb"
+                ],
+                "word": "aab"
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: PDA بحالات q0، q1، q2."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l03-p04-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أيّ كلمة تكشف الخطأ؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "aabb"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "aab",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "abb"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "aab ليست في اللغة، لكن الأوتومات ينتهي في q2 ويقبلها، ويبقى A في المكدّس. أما abb فيرفضها الأوتومات، وهذا صحيح.",
+                  "hints": [
+                    "أيّ جهة لم تُفحص: a زائدة أم b زائدة؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l03-p04-b05",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نصلح الخطأ معًا",
+              "prompt": [
+                {
+                  "text": "كيف يعرف الأوتومات أن المكدّس أصبح فارغًا؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "حالة القبول "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نصل إليها بعد أول "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، حتى إذا بقيت رموز "
+                    },
+                    {
+                      "text": "A",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "الأوتومات لا يعدّ، ولا يرى إلا القمة. نضع "
+                    },
+                    {
+                      "text": "علامة",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " تحت الجميع: لـ "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " الأولى ندفع "
+                    },
+                    {
+                      "text": "S",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، وللباقي "
+                    },
+                    {
+                      "text": "A",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "عند سحب "
+                    },
+                    {
+                      "text": "A",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نبقى في حالة مقارنة "
+                    },
+                    {
+                      "text": "ليست",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " حالة قبول."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "عند سحب "
+                    },
+                    {
+                      "text": "S",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نعرف أن كل "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وجدت "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". ننتقل عندها إلى حالة القبول."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "هذا هو أوتومات "
+                },
+                {
+                  "text": "aⁿbⁿ",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " من الدرس السابق. الرمز "
+                },
+                {
+                  "text": "S",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " ليس زينة: هو الذي يخبرنا أن المكدّس انتهى."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m08-l03-p05",
+          "title": "مهمتان مستقلتان بلا حل مرسوم",
+          "order": 5,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 35,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+          },
+          "blocks": [
+            {
+              "id": "m08-l03-p05-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "ابنِ وحدك",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l03-p05-b02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لا توجد في الكتاب آلة جاهزة لهاتين اللغتين. قبل البناء اكتب في دفترك: ثلاث كلمات في اللغة، وثلاث كلمات قريبة ليست فيها، وماذا يحفظ المكدّس."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l03-p05-b03",
+              "type": "simulation",
+              "simulationType": "machine-design",
+              "version": 1,
+              "title": "مهمة 1 (متوسطة): اثنان من a مقابل b واحدة",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "task": {
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{a²ⁿbⁿ | n ≥ 0}\u2069.",
+                  "machine": "PDA",
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "maxStates": 8,
+                  "examples": {
+                    "accept": [
+                      "",
+                      "aab",
+                      "aaaabb"
+                    ],
+                    "reject": [
+                      "ab",
+                      "aabb",
+                      "aaab"
+                    ]
+                  }
+                },
+                "reference": {
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2",
+                    "q3",
+                    "q4",
+                    "q5"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q0",
+                    "q5"
+                  ],
+                  "transitions": [
+                    {
+                      "from": "q0",
+                      "read": "a",
+                      "top": "⏊",
+                      "op": "none",
+                      "write": "",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "a",
+                      "top": "⏊",
+                      "op": "push",
+                      "write": "S",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "a",
+                      "top": "S",
+                      "op": "none",
+                      "write": "",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "a",
+                      "top": "A",
+                      "op": "none",
+                      "write": "",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "a",
+                      "top": "S",
+                      "op": "push",
+                      "write": "A",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "a",
+                      "top": "A",
+                      "op": "push",
+                      "write": "A",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "b",
+                      "top": "A",
+                      "op": "pop",
+                      "write": "A",
+                      "to": "q4"
+                    },
+                    {
+                      "from": "q4",
+                      "read": "b",
+                      "top": "A",
+                      "op": "pop",
+                      "write": "A",
+                      "to": "q4"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "b",
+                      "top": "S",
+                      "op": "pop",
+                      "write": "S",
+                      "to": "q5"
+                    },
+                    {
+                      "from": "q4",
+                      "read": "b",
+                      "top": "S",
+                      "op": "pop",
+                      "write": "S",
+                      "to": "q5"
+                    }
+                  ]
+                },
+                "probes": [
+                  "aaaaaabbb"
+                ],
+                "feedback": {
+                  "explanation": "ندفع رمزًا واحدًا لكل زوج من a. الأول S والباقي A. كل b تسحب رمزًا، وسحب S يقود إلى حالة القبول. إذا كان عدد a فرديًا نكون في حالة لا تقرأ b.",
+                  "hints": [
+                    "كم رمزًا يجب أن يكون في المكدّس بعد aaaa؟",
+                    "حالتان تتبادلان على a: في واحدة لا نغيّر المكدّس، وفي الثانية ندفع."
+                  ]
+                }
+              },
+              "fallback": {
+                "text": "تمرين تفاعلي: صمّم أوتومات مكدّس: صمّم أوتومات مكدّس حتميًا يقبل اللغة {a²ⁿbⁿ | n ≥ 0}."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m08-l03-p05-b04",
+              "type": "simulation",
+              "simulationType": "machine-design",
+              "version": 1,
+              "title": "مهمة 2 (أصعب): b أكثر من a",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "task": {
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{aⁿbᵐ | m > n ≥ 0}\u2069.",
+                  "machine": "PDA",
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "maxStates": 8,
+                  "examples": {
+                    "accept": [
+                      "b",
+                      "abb",
+                      "aabbbb"
+                    ],
+                    "reject": [
+                      "",
+                      "ab",
+                      "aabb",
+                      "abba"
+                    ]
+                  }
+                },
+                "reference": {
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2",
+                    "q3",
+                    "q4"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q4"
+                  ],
+                  "transitions": [
+                    {
+                      "from": "q0",
+                      "read": "a",
+                      "top": "⏊",
+                      "op": "push",
+                      "write": "S",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "a",
+                      "top": "S",
+                      "op": "push",
+                      "write": "A",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "a",
+                      "top": "A",
+                      "op": "push",
+                      "write": "A",
+                      "to": "q1"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "b",
+                      "top": "A",
+                      "op": "pop",
+                      "write": "A",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "b",
+                      "top": "A",
+                      "op": "pop",
+                      "write": "A",
+                      "to": "q2"
+                    },
+                    {
+                      "from": "q1",
+                      "read": "b",
+                      "top": "S",
+                      "op": "pop",
+                      "write": "S",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q2",
+                      "read": "b",
+                      "top": "S",
+                      "op": "pop",
+                      "write": "S",
+                      "to": "q3"
+                    },
+                    {
+                      "from": "q3",
+                      "read": "b",
+                      "top": "⏊",
+                      "op": "none",
+                      "write": "",
+                      "to": "q4"
+                    },
+                    {
+                      "from": "q4",
+                      "read": "b",
+                      "top": "⏊",
+                      "op": "none",
+                      "write": "",
+                      "to": "q4"
+                    },
+                    {
+                      "from": "q0",
+                      "read": "b",
+                      "top": "⏊",
+                      "op": "none",
+                      "write": "",
+                      "to": "q4"
+                    }
+                  ]
+                },
+                "feedback": {
+                  "explanation": "كل b تسحب رمزًا. بعد سحب S العددان متساويان، وهذه ليست حالة قبول. b التالية تأتي والمكدّس فارغ: ننتقل إلى حالة القبول ونبقى فيها. إذا كان \u2066n = 0\u2069 فأول b تقود مباشرة إلى حالة القبول.",
+                  "hints": [
+                    "كيف يعرف الأوتومات أن كل a وجدت b؟",
+                    "بعد أن يفرغ المكدّس يجب أن تأتي b واحدة على الأقل. ولا تنسَ الكلمات بلا a."
+                  ]
+                }
+              },
+              "fallback": {
+                "text": "تمرين تفاعلي: صمّم أوتومات مكدّس: صمّم أوتومات مكدّس حتميًا يقبل اللغة {aⁿbᵐ | m > n ≥ 0}."
+              },
               "origin": "teacher-enrichment"
             }
           ]

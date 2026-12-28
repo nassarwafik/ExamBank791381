@@ -1596,6 +1596,968 @@ const m05: ContentModule = {
               "origin": "book"
             }
           ]
+        },
+        {
+          "id": "899271-m05-l03-p03",
+          "title": "مثال محلول: جدول المجموعات",
+          "order": 3,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 80,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+          },
+          "blocks": [
+            {
+              "id": "m05-l03-p03-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "تبدأ بـ a وتنتهي بـ a، وطولها 2 على الأقل",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b02",
+              "type": "table",
+              "headers": [
+                "قبل أن نبدأ",
+                ""
+              ],
+              "rows": [
+                [
+                  "كيف نقرأ السؤال؟",
+                  "السؤال يعطي أوتومات غير حتمي ويطلب أوتومات حتميًا للغة نفسها. لا نغيّر اللغة."
+                ],
+                [
+                  "ما المعطى؟",
+                  "الأوتومات غير الحتمي المرسوم تحت الجدول. من q1 عند a يوجد هدفان: q1 و q2."
+                ],
+                [
+                  "ما المطلوب؟",
+                  "أوتومات حتمي كامل مكافئ."
+                ],
+                [
+                  "كيف نختار الطريق؟",
+                  "نتابع كل الطرق معًا. لذلك كل حالة جديدة هي مجموعة: كل الحالات التي يمكن أن نكون فيها الآن."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b03",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نحلّ خطوة خطوة",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نبدأ من "
+                    },
+                    {
+                      "text": "{q0}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". "
+                    },
+                    {
+                      "text": "لماذا؟",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " قبل القراءة نحن في حالة البداية فقط."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "من "
+                    },
+                    {
+                      "text": "{q0}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عند "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": "
+                    },
+                    {
+                      "text": "{q1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". عند "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": لا هدف، فالمجموعة فارغة "
+                    },
+                    {
+                      "text": "∅",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". نكتبها ولا نتركها."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "من "
+                    },
+                    {
+                      "text": "{q1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عند "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": نجمع كل الأهداف، "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". المجموعة "
+                    },
+                    {
+                      "text": "{q1, q2}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". عند "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": "
+                    },
+                    {
+                      "text": "{q1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "من "
+                    },
+                    {
+                      "text": "{q1, q2}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عند "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": أهداف "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " هي "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ولا هدف من "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". النتيجة "
+                    },
+                    {
+                      "text": "{q1, q2}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". عند "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": "
+                    },
+                    {
+                      "text": "{q1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "من "
+                    },
+                    {
+                      "text": "∅",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نبقى في "
+                    },
+                    {
+                      "text": "∅",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عند كل رمز. هذه حالة المصيدة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "لا مجموعة جديدة، فالجدول انتهى. حالة قبول: كل مجموعة "
+                    },
+                    {
+                      "text": "فيها",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " حالة قبول. هنا "
+                    },
+                    {
+                      "text": "{q1, q2}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " فقط، لأن فيها "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "أربع حالات: "
+                },
+                {
+                  "text": "{q0}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "{q1}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "{q1, q2}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، والمصيدة "
+                },
+                {
+                  "text": "∅",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b04",
+              "type": "table",
+              "caption": "الجدول الكامل",
+              "headers": [
+                "المجموعة",
+                "عند a",
+                "عند b",
+                "حالة قبول؟"
+              ],
+              "rows": [
+                [
+                  "\u2066{q0}\u2069",
+                  "\u2066{q1}\u2069",
+                  "∅",
+                  "لا"
+                ],
+                [
+                  "\u2066{q1}\u2069",
+                  "\u2066{q1, q2}\u2069",
+                  "\u2066{q1}\u2069",
+                  "لا"
+                ],
+                [
+                  "\u2066{q1, q2}\u2069",
+                  "\u2066{q1, q2}\u2069",
+                  "\u2066{q1}\u2069",
+                  "نعم"
+                ],
+                [
+                  "∅",
+                  "∅",
+                  "∅",
+                  "لا"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "rtl"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b05",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "المعطى: الأوتومات غير الحتمي",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "NFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q2"
+                    ]
+                  ]
+                },
+                "words": [
+                  "aba",
+                  "ab",
+                  "a",
+                  "ba"
+                ],
+                "word": "aba"
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b06",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "الناتج: الأوتومات الحتمي (qT هي ∅)",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "DFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q1q2",
+                    "qT"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q1q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "qT"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q1q2"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "q1q2",
+                      "a",
+                      "q1q2"
+                    ],
+                    [
+                      "q1q2",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "qT",
+                      "a",
+                      "qT"
+                    ],
+                    [
+                      "qT",
+                      "b",
+                      "qT"
+                    ]
+                  ],
+                  "stateLabels": {
+                    "qT": "مصيدة"
+                  }
+                },
+                "words": [
+                  "aba",
+                  "ab",
+                  "a",
+                  "ba"
+                ],
+                "word": "aba"
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q1q2، qT."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b07",
+              "type": "list",
+              "variant": "plain",
+              "title": "كيف نتحقّق؟",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نجرّب الكلمة نفسها في الأوتوماتين: "
+                    },
+                    {
+                      "text": "aba",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مقبولة في الاثنين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وحدها تنتهي في "
+                    },
+                    {
+                      "text": "{q1}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وتُرفض: طولها 1."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "ba",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تذهب إلى المصيدة من الرمز الأول."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p03-b08",
+              "type": "callout",
+              "kind": "warning",
+              "title": "أخطاء شائعة",
+              "spans": [
+                {
+                  "text": "ترك الخانة فارغة بدل كتابة ∅ وسطر لها. أخذ هدف واحد فقط حين يوجد هدفان. طلب أن تكون كل حالات المجموعة حالات قبول: تكفي واحدة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m05-l03-p04",
+          "title": "أكمل جدول المجموعات، ثم حوّل وحدك",
+          "order": 4,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 80,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+          },
+          "blocks": [
+            {
+              "id": "m05-l03-p04-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "أكمل الجدول",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p04-b02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذا أوتومات غير حتمي للكلمات التي تنتهي بـ "
+                },
+                {
+                  "text": "bb",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ":"
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p04-b03",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "تنتهي بـ bb (غير حتمي)",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "NFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q2"
+                    ]
+                  ]
+                },
+                "words": [
+                  "abb",
+                  "bab"
+                ],
+                "word": "abb"
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p04-b04",
+              "type": "practice-table",
+              "caption": "أكمل: إلى أيّ مجموعة نصل؟",
+              "headers": [
+                "المجموعة",
+                "عند a",
+                "عند b",
+                "حالة قبول؟"
+              ],
+              "rows": [
+                [
+                  "\u2066{q0}\u2069",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "{q0}",
+                      "{q0, q1}",
+                      "{q0, q1, q2}",
+                      "∅"
+                    ],
+                    "key": "{q0}"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "{q0}",
+                      "{q0, q1}",
+                      "{q0, q1, q2}",
+                      "∅"
+                    ],
+                    "key": "{q0, q1}"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "نعم",
+                      "لا"
+                    ],
+                    "key": "لا"
+                  }
+                ],
+                [
+                  "\u2066{q0, q1}\u2069",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "{q0}",
+                      "{q0, q1}",
+                      "{q0, q1, q2}",
+                      "∅"
+                    ],
+                    "key": "{q0}"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "{q0}",
+                      "{q0, q1}",
+                      "{q0, q1, q2}",
+                      "∅"
+                    ],
+                    "key": "{q0, q1, q2}"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "نعم",
+                      "لا"
+                    ],
+                    "key": "لا"
+                  }
+                ],
+                [
+                  "\u2066{q0, q1, q2}\u2069",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "{q0}",
+                      "{q0, q1}",
+                      "{q0, q1, q2}",
+                      "∅"
+                    ],
+                    "key": "{q0}"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "{q0}",
+                      "{q0, q1}",
+                      "{q0, q1, q2}",
+                      "∅"
+                    ],
+                    "key": "{q0, q1, q2}"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "نعم",
+                      "لا"
+                    ],
+                    "key": "نعم"
+                  }
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "rtl"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p04-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لماذا \u2066{q0, q1, q2}\u2069 حالة قبول؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأنها المجموعة الأكبر"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن q0 فيها"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأن فيها q2، وهي حالة قبول",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "لأنها آخر سطر في الجدول"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "مجموعة هي حالة قبول إذا وُجد فيها طريق واحد على الأقل وصل إلى حالة قبول.",
+                  "hints": [
+                    "ماذا يعني أن يقبل الأوتومات غير الحتمي كلمة؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p04-b06",
+              "type": "heading",
+              "level": 3,
+              "text": "حوّل وحدك",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p04-b07",
+              "type": "simulation",
+              "simulationType": "automaton-design",
+              "version": 1,
+              "title": "مهمة مستقلة: من غير حتمي إلى حتمي",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "task": {
+                  "intro": "ارسم في دفترك أوتومات غير حتمي للكلمات فوق \u2066{a, b}\u2069 التي تنتهي بـ ab أو بـ ba. حوّله بجدول المجموعات، وابنِ هنا الأوتومات الحتمي الكامل.",
+                  "machine": "DFA",
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "maxStates": 8,
+                  "complete": true,
+                  "examples": {
+                    "accept": [
+                      "ab",
+                      "ba",
+                      "aaba"
+                    ],
+                    "reject": [
+                      "",
+                      "a",
+                      "aa",
+                      "abb"
+                    ]
+                  }
+                },
+                "reference": {
+                  "states": [
+                    "q0",
+                    "qa",
+                    "qb",
+                    "qab",
+                    "qba"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "qab",
+                    "qba"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "qa"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "qb"
+                    ],
+                    [
+                      "qa",
+                      "a",
+                      "qa"
+                    ],
+                    [
+                      "qa",
+                      "b",
+                      "qab"
+                    ],
+                    [
+                      "qb",
+                      "b",
+                      "qb"
+                    ],
+                    [
+                      "qb",
+                      "a",
+                      "qba"
+                    ],
+                    [
+                      "qab",
+                      "a",
+                      "qba"
+                    ],
+                    [
+                      "qab",
+                      "b",
+                      "qb"
+                    ],
+                    [
+                      "qba",
+                      "a",
+                      "qa"
+                    ],
+                    [
+                      "qba",
+                      "b",
+                      "qab"
+                    ]
+                  ]
+                },
+                "feedback": {
+                  "explanation": "تكفي خمس حالات: البداية، «الأخير a»، «الأخير b»، «انتهت بـ ab»، «انتهت بـ ba». بعد ab يأتي a فنحصل على ba، وبعد ba يأتي b فنحصل على ab.",
+                  "hints": [
+                    "في غير الحتمي: حلقة على البداية، ومنها طريقان قصيران.",
+                    "إذا كنت في مجموعة انتهت كلمتها بـ ab، ماذا يحدث عند a؟"
+                  ]
+                }
+              },
+              "fallback": {
+                "text": "تمرين تفاعلي: صمّم أوتومات للغة: ارسم في دفترك أوتومات غير حتمي للكلمات فوق {a, b} التي تنتهي بـ ab أو بـ ba. حوّله بجدول المجموعات، وابنِ هنا الأوتومات الحتمي الكامل."
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
         }
       ]
     },

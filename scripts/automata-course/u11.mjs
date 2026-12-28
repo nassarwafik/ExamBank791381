@@ -1,5 +1,6 @@
 // Unit 11 — مراجعة وأسئلة بجروت (اللقاء 6؛ اللقاء 5، الشريحة 91).
 import { P, H, SUM, TABLE, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, ORDER, GUIDED, ADDED, nfa, pda, tm, LAB_START, FROM_SLIDES } from "./dsl.mjs";
+import { BAGRUT_2020_PAGES } from "./worked.mjs";
 
 // Bagrut 2016: foo(x, y, z) = x if x % 3 == 0, y if x % 3 == 1, else z (x, y, z > 0), unary with #; the answer between two $
 export const FOO2016 = tm({ states: ["c0", "c1", "c2", "p", "back", "f", "ys", "skip", "zs", "acc"], start: "c0", alphabet: ["1", "#"], accept: ["acc"], tape: ["$"], t: [
@@ -83,6 +84,7 @@ export default {
             FROM_SLIDES("بجروت 2020", "اللقاء 6، الشرائح 16–19", "جدول الأخطاء من عرض في مؤتمر مجتمعات علوم الحاسوب. هو **ليس سلّم تصحيح رسميًّا**، والنصّ المنقول لا يشرح معنى النسب، فلا تحسب بها علامتك. استعمله قائمةً لفحص آلتك."),
           ],
         },
+        ...BAGRUT_2020_PAGES,
       ],
     },
     {

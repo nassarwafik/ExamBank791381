@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { loadCourse, buildCourse } from "../build-bagrut-course.mjs";
 // @ts-expect-error — authored JavaScript
 import { buildCourse as buildAutomata } from "../build-automata-course.mjs";
+import { WORKED_PAGE_IDS } from "../automata-course/worked.mjs";   // EDU-03: pages added at the end of lessons after this baseline
 
 type Block = { id: string; type: string; origin: string; kind?: string; title?: string; spans?: { text: string }[]; rows?: string[][]; caption?: string };
 type Page = { id: string; title: string; blocks: Block[]; source: { sourceNote?: string; exam?: string; pdfPageStart: number } };
@@ -119,7 +120,7 @@ describe("the Bagrut questions of 899271 come from the course's slides", () => {
     expect(text(bagrut[4].blocks.at(-1)!)).toContain("ليس سلّم تصحيح رسميًّا");
   });
   it("no published block id moved: without the six notes the ids and kinds are the baseline's", () => {
-    const ids = book.flatMap(pages).flatMap(p => p.blocks).filter(b => b.title !== "من أين هذا السؤال؟" && !/^m03-l02-p0[34]-/.test(b.id) /* the aa lesson (EDU-05) came through main later */).map(b => b.id + " " + b.type);
+    const ids = book.flatMap(pages).flatMap(p => p.blocks).filter(b => b.title !== "من أين هذا السؤال؟" && !/^m03-l02-p0[34]-/.test(b.id) /* the aa lesson (EDU-05) came through main later */ && !WORKED_PAGE_IDS.some(id => b.id.startsWith(id + "-"))).map(b => b.id + " " + b.type);
     expect(createHash("sha256").update(ids.join("\n")).digest("hex")).toBe("473424c8067035327c857d35bf61f16f6c1ccd8a28c5f9c491cf953897762943");
   });
 });

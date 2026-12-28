@@ -1,5 +1,6 @@
 // Unit 8 — أوتومات المكدّس (اللقاء 4، الشرائح 35–78؛ محاكاة أوتومات المكدّس).
 import { P, H, DEF, NOTE, OL, LIST, EX, CLAR, VIS, SIM, MC, TF, SHORT, CLASSIFY, ORDER, MATCH, GUIDED, DESIGN_MACHINE, pda, LAB_START } from "./dsl.mjs";
+import { STACK_PAGES, STACK_TASK_PAGES } from "./worked.mjs";
 
 const anbn = w => { const m = /^(a*)(b*)$/.exec(w); return !!m && m[1].length === m[2].length; };
 const abnbn = w => { const m = /^((?:ab)*)(b*)$/.exec(w); return !!m && m[1].length / 2 === m[2].length; };
@@ -97,6 +98,7 @@ export default {
             SIM(ANBN, { title: "تتبّع aaabbb خطوة خطوة", words: ["aaabbb"], word: "aaabbb", lang: anbn, langMax: 9 }),
           ],
         },
+        ...STACK_PAGES,
       ],
     },
     {
@@ -137,6 +139,7 @@ export default {
             CLAR("ملاحظة", "المحاكي في هذه المادة يعرض أوتومات المكدّس **الحتمي** فقط، كما في أسئلة البناء في الشرائح. سنرى في الوحدة التالية لغة تحتاج أوتومات غير حتمي: لغة «المرآة غير المعلّمة»."),
           ],
         },
+        ...STACK_TASK_PAGES,
       ],
     },
     {

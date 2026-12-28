@@ -413,6 +413,17 @@
         }
       }
     },
+    "899271-m03-l03-p03": {
+      "moduleId": "899271-m03",
+      "activities": {
+        "m03-l03-p03-b04": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        }
+      }
+    },
     "899271-m03-l05-p01": {
       "moduleId": "899271-m03",
       "activities": {
@@ -708,6 +719,131 @@
         }
       }
     },
+    "899271-m04-l02-p06": {
+      "moduleId": "899271-m04",
+      "activities": {
+        "m04-l02-p06-b04": {
+          "kind": "practice-table",
+          "cells": {
+            "0:3": "نعم",
+            "1:1": "(q1, p0)",
+            "1:2": "(q1, p1)",
+            "1:3": "نعم",
+            "2:1": "(q1, p1)",
+            "2:2": "(q0, p0)",
+            "2:3": "لا",
+            "3:1": "(q1, p1)",
+            "3:2": "(q1, p0)",
+            "3:3": "نعم"
+          }
+        },
+        "m04-l02-p06-b05": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m04-l02-p06-b07": {
+          "kind": "automaton-design",
+          "rules": {
+            "machine": "DFA",
+            "alphabet": [
+              "a",
+              "b"
+            ],
+            "maxStates": 8,
+            "complete": true
+          },
+          "reference": {
+            "states": [
+              "r0s0",
+              "r1s0",
+              "r0s1",
+              "r2s0",
+              "r1s1",
+              "r2s1"
+            ],
+            "start": "r0s0",
+            "accept": [
+              "r0s1"
+            ],
+            "transitions": [
+              [
+                "r0s0",
+                "a",
+                "r1s0"
+              ],
+              [
+                "r0s0",
+                "b",
+                "r0s1"
+              ],
+              [
+                "r1s0",
+                "a",
+                "r2s0"
+              ],
+              [
+                "r1s0",
+                "b",
+                "r1s1"
+              ],
+              [
+                "r0s1",
+                "a",
+                "r1s1"
+              ],
+              [
+                "r0s1",
+                "b",
+                "r0s1"
+              ],
+              [
+                "r2s0",
+                "a",
+                "r0s0"
+              ],
+              [
+                "r2s0",
+                "b",
+                "r2s1"
+              ],
+              [
+                "r1s1",
+                "a",
+                "r2s1"
+              ],
+              [
+                "r1s1",
+                "b",
+                "r1s1"
+              ],
+              [
+                "r2s1",
+                "a",
+                "r0s1"
+              ],
+              [
+                "r2s1",
+                "b",
+                "r2s1"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "899271-m04-l02-p07": {
+      "moduleId": "899271-m04",
+      "activities": {
+        "m04-l02-p07-b03": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
     "899271-m04-l04-p01": {
       "moduleId": "899271-m04",
       "activities": {
@@ -835,6 +971,109 @@
                 "a1",
                 "b",
                 "a0"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "899271-m05-l03-p04": {
+      "moduleId": "899271-m05",
+      "activities": {
+        "m05-l03-p04-b04": {
+          "kind": "practice-table",
+          "cells": {
+            "0:1": "{q0}",
+            "0:2": "{q0, q1}",
+            "0:3": "لا",
+            "1:1": "{q0}",
+            "1:2": "{q0, q1, q2}",
+            "1:3": "لا",
+            "2:1": "{q0}",
+            "2:2": "{q0, q1, q2}",
+            "2:3": "نعم"
+          }
+        },
+        "m05-l03-p04-b05": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m05-l03-p04-b07": {
+          "kind": "automaton-design",
+          "rules": {
+            "machine": "DFA",
+            "alphabet": [
+              "a",
+              "b"
+            ],
+            "maxStates": 8,
+            "complete": true
+          },
+          "reference": {
+            "states": [
+              "q0",
+              "qa",
+              "qb",
+              "qab",
+              "qba"
+            ],
+            "start": "q0",
+            "accept": [
+              "qab",
+              "qba"
+            ],
+            "transitions": [
+              [
+                "q0",
+                "a",
+                "qa"
+              ],
+              [
+                "q0",
+                "b",
+                "qb"
+              ],
+              [
+                "qa",
+                "a",
+                "qa"
+              ],
+              [
+                "qa",
+                "b",
+                "qab"
+              ],
+              [
+                "qb",
+                "b",
+                "qb"
+              ],
+              [
+                "qb",
+                "a",
+                "qba"
+              ],
+              [
+                "qab",
+                "a",
+                "qba"
+              ],
+              [
+                "qab",
+                "b",
+                "qb"
+              ],
+              [
+                "qba",
+                "a",
+                "qa"
+              ],
+              [
+                "qba",
+                "b",
+                "qab"
               ]
             ]
           }
@@ -1514,6 +1753,265 @@
         }
       }
     },
+    "899271-m08-l02-p03": {
+      "moduleId": "899271-m08",
+      "activities": {
+        "m08-l02-p03-b09": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "899271-m08-l03-p04": {
+      "moduleId": "899271-m08",
+      "activities": {
+        "m08-l03-p04-b04": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        }
+      }
+    },
+    "899271-m08-l03-p05": {
+      "moduleId": "899271-m08",
+      "activities": {
+        "m08-l03-p05-b03": {
+          "kind": "machine-design",
+          "rules": {
+            "machine": "PDA",
+            "alphabet": [
+              "a",
+              "b"
+            ],
+            "maxStates": 8
+          },
+          "reference": {
+            "states": [
+              "q0",
+              "q1",
+              "q2",
+              "q3",
+              "q4",
+              "q5"
+            ],
+            "start": "q0",
+            "accept": [
+              "q0",
+              "q5"
+            ],
+            "transitions": [
+              {
+                "from": "q0",
+                "read": "a",
+                "top": "⏊",
+                "op": "none",
+                "write": "",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "read": "a",
+                "top": "⏊",
+                "op": "push",
+                "write": "S",
+                "to": "q2"
+              },
+              {
+                "from": "q2",
+                "read": "a",
+                "top": "S",
+                "op": "none",
+                "write": "",
+                "to": "q3"
+              },
+              {
+                "from": "q2",
+                "read": "a",
+                "top": "A",
+                "op": "none",
+                "write": "",
+                "to": "q3"
+              },
+              {
+                "from": "q3",
+                "read": "a",
+                "top": "S",
+                "op": "push",
+                "write": "A",
+                "to": "q2"
+              },
+              {
+                "from": "q3",
+                "read": "a",
+                "top": "A",
+                "op": "push",
+                "write": "A",
+                "to": "q2"
+              },
+              {
+                "from": "q2",
+                "read": "b",
+                "top": "A",
+                "op": "pop",
+                "write": "A",
+                "to": "q4"
+              },
+              {
+                "from": "q4",
+                "read": "b",
+                "top": "A",
+                "op": "pop",
+                "write": "A",
+                "to": "q4"
+              },
+              {
+                "from": "q2",
+                "read": "b",
+                "top": "S",
+                "op": "pop",
+                "write": "S",
+                "to": "q5"
+              },
+              {
+                "from": "q4",
+                "read": "b",
+                "top": "S",
+                "op": "pop",
+                "write": "S",
+                "to": "q5"
+              }
+            ]
+          },
+          "words": [
+            "",
+            "aab",
+            "aaaabb",
+            "ab",
+            "aabb",
+            "aaab",
+            "aaaaaabbb"
+          ]
+        },
+        "m08-l03-p05-b04": {
+          "kind": "machine-design",
+          "rules": {
+            "machine": "PDA",
+            "alphabet": [
+              "a",
+              "b"
+            ],
+            "maxStates": 8
+          },
+          "reference": {
+            "states": [
+              "q0",
+              "q1",
+              "q2",
+              "q3",
+              "q4"
+            ],
+            "start": "q0",
+            "accept": [
+              "q4"
+            ],
+            "transitions": [
+              {
+                "from": "q0",
+                "read": "a",
+                "top": "⏊",
+                "op": "push",
+                "write": "S",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "read": "a",
+                "top": "S",
+                "op": "push",
+                "write": "A",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "read": "a",
+                "top": "A",
+                "op": "push",
+                "write": "A",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "read": "b",
+                "top": "A",
+                "op": "pop",
+                "write": "A",
+                "to": "q2"
+              },
+              {
+                "from": "q2",
+                "read": "b",
+                "top": "A",
+                "op": "pop",
+                "write": "A",
+                "to": "q2"
+              },
+              {
+                "from": "q1",
+                "read": "b",
+                "top": "S",
+                "op": "pop",
+                "write": "S",
+                "to": "q3"
+              },
+              {
+                "from": "q2",
+                "read": "b",
+                "top": "S",
+                "op": "pop",
+                "write": "S",
+                "to": "q3"
+              },
+              {
+                "from": "q3",
+                "read": "b",
+                "top": "⏊",
+                "op": "none",
+                "write": "",
+                "to": "q4"
+              },
+              {
+                "from": "q4",
+                "read": "b",
+                "top": "⏊",
+                "op": "none",
+                "write": "",
+                "to": "q4"
+              },
+              {
+                "from": "q0",
+                "read": "b",
+                "top": "⏊",
+                "op": "none",
+                "write": "",
+                "to": "q4"
+              }
+            ]
+          },
+          "words": [
+            "b",
+            "abb",
+            "aabbbb",
+            "",
+            "ab",
+            "aabb",
+            "abba"
+          ]
+        }
+      }
+    },
     "899271-m08-l04-p01": {
       "moduleId": "899271-m08",
       "activities": {
@@ -1765,6 +2263,176 @@
             "abababbbb",
             "ababbbabb",
             "abababbbabbb"
+          ]
+        }
+      }
+    },
+    "899271-m09-l01-p03": {
+      "moduleId": "899271-m09",
+      "activities": {
+        "m09-l01-p03-b07": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "899271-m09-l01-p05": {
+      "moduleId": "899271-m09",
+      "activities": {
+        "m09-l01-p05-b09": {
+          "kind": "machine-design",
+          "rules": {
+            "machine": "PDA",
+            "alphabet": [
+              "a",
+              "b",
+              "c"
+            ],
+            "maxStates": 9
+          },
+          "reference": {
+            "states": [
+              "q0",
+              "q1",
+              "q2",
+              "q3",
+              "q4",
+              "q5",
+              "q6"
+            ],
+            "start": "q0",
+            "accept": [
+              "q6"
+            ],
+            "transitions": [
+              {
+                "from": "q0",
+                "read": "a",
+                "top": "⏊",
+                "op": "push",
+                "write": "S",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "read": "a",
+                "top": "S",
+                "op": "push",
+                "write": "A",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "read": "a",
+                "top": "A",
+                "op": "push",
+                "write": "A",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "read": "b",
+                "top": "A",
+                "op": "pop",
+                "write": "A",
+                "to": "q2"
+              },
+              {
+                "from": "q2",
+                "read": "b",
+                "top": "A",
+                "op": "pop",
+                "write": "A",
+                "to": "q2"
+              },
+              {
+                "from": "q1",
+                "read": "b",
+                "top": "S",
+                "op": "pop",
+                "write": "S",
+                "to": "q3"
+              },
+              {
+                "from": "q2",
+                "read": "b",
+                "top": "S",
+                "op": "pop",
+                "write": "S",
+                "to": "q3"
+              },
+              {
+                "from": "q3",
+                "read": "b",
+                "top": "⏊",
+                "op": "push",
+                "write": "S",
+                "to": "q4"
+              },
+              {
+                "from": "q4",
+                "read": "b",
+                "top": "S",
+                "op": "push",
+                "write": "A",
+                "to": "q4"
+              },
+              {
+                "from": "q4",
+                "read": "b",
+                "top": "A",
+                "op": "push",
+                "write": "A",
+                "to": "q4"
+              },
+              {
+                "from": "q4",
+                "read": "c",
+                "top": "A",
+                "op": "pop",
+                "write": "A",
+                "to": "q5"
+              },
+              {
+                "from": "q5",
+                "read": "c",
+                "top": "A",
+                "op": "pop",
+                "write": "A",
+                "to": "q5"
+              },
+              {
+                "from": "q4",
+                "read": "c",
+                "top": "S",
+                "op": "pop",
+                "write": "S",
+                "to": "q6"
+              },
+              {
+                "from": "q5",
+                "read": "c",
+                "top": "S",
+                "op": "pop",
+                "write": "S",
+                "to": "q6"
+              }
+            ]
+          },
+          "words": [
+            "abbc",
+            "aabbbc",
+            "abbbcc",
+            "abc",
+            "abcc",
+            "aabbcc",
+            "aabbbbcc",
+            "aaabbbbbbccc",
+            "aaabbbbc",
+            "abbbbccc",
+            "aaabbbbbcc"
           ]
         }
       }
@@ -2172,6 +2840,351 @@
         "m09-l03-p02-b07": {
           "kind": "trueFalse",
           "answer": false
+        }
+      }
+    },
+    "899271-m10-l02-p04": {
+      "moduleId": "899271-m10",
+      "activities": {
+        "m10-l02-p04-b03": {
+          "kind": "machine-design",
+          "rules": {
+            "machine": "TM",
+            "alphabet": [
+              "a",
+              "b"
+            ],
+            "maxStates": 8,
+            "leftEnd": true,
+            "maxLength": 9
+          },
+          "reference": {
+            "states": [
+              "q0",
+              "q1",
+              "q2",
+              "q3",
+              "q4",
+              "q5"
+            ],
+            "start": "q0",
+            "accept": [
+              "q5"
+            ],
+            "transitions": [
+              {
+                "from": "q0",
+                "read": "a",
+                "write": "A",
+                "move": "R",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "read": "a",
+                "write": "a",
+                "move": "R",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "read": "B",
+                "write": "B",
+                "move": "R",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "read": "b",
+                "write": "B",
+                "move": "R",
+                "to": "q2"
+              },
+              {
+                "from": "q2",
+                "read": "b",
+                "write": "B",
+                "move": "L",
+                "to": "q3"
+              },
+              {
+                "from": "q3",
+                "read": "a",
+                "write": "a",
+                "move": "L",
+                "to": "q3"
+              },
+              {
+                "from": "q3",
+                "read": "B",
+                "write": "B",
+                "move": "L",
+                "to": "q3"
+              },
+              {
+                "from": "q3",
+                "read": "A",
+                "write": "A",
+                "move": "R",
+                "to": "q0"
+              },
+              {
+                "from": "q0",
+                "read": "B",
+                "write": "B",
+                "move": "R",
+                "to": "q4"
+              },
+              {
+                "from": "q4",
+                "read": "B",
+                "write": "B",
+                "move": "R",
+                "to": "q4"
+              },
+              {
+                "from": "q4",
+                "read": "∆",
+                "write": "∆",
+                "move": "L",
+                "to": "q5"
+              }
+            ]
+          },
+          "words": [
+            "abb",
+            "aabbbb",
+            "",
+            "ab",
+            "abbb",
+            "aabb"
+          ]
+        }
+      }
+    },
+    "899271-m10-l03-p04": {
+      "moduleId": "899271-m10",
+      "activities": {
+        "m10-l03-p04-b05": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "899271-m10-l03-p06": {
+      "moduleId": "899271-m10",
+      "activities": {
+        "m10-l03-p06-b03": {
+          "kind": "practice-table",
+          "cells": {
+            "1:1": "├X111#11",
+            "2:1": "├XX11#1",
+            "3:1": "├XXX1#"
+          }
+        },
+        "m10-l03-p06-b04": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m10-l03-p06-b07": {
+          "kind": "machine-design",
+          "rules": {
+            "machine": "TM",
+            "alphabet": [
+              "1",
+              "#"
+            ],
+            "maxStates": 12,
+            "mode": "compute",
+            "leftEnd": true,
+            "maxLength": 9
+          },
+          "reference": {
+            "states": [
+              "q0",
+              "r",
+              "q1",
+              "q2",
+              "q3",
+              "c",
+              "w1",
+              "w0",
+              "v1",
+              "v0",
+              "e",
+              "acc"
+            ],
+            "start": "q0",
+            "accept": [
+              "acc"
+            ],
+            "transitions": [
+              {
+                "from": "q0",
+                "read": "1",
+                "write": "1",
+                "move": "R",
+                "to": "q0"
+              },
+              {
+                "from": "q0",
+                "read": "#",
+                "write": "#",
+                "move": "R",
+                "to": "r"
+              },
+              {
+                "from": "r",
+                "read": "1",
+                "write": "1",
+                "move": "R",
+                "to": "r"
+              },
+              {
+                "from": "r",
+                "read": "∆",
+                "write": "∆",
+                "move": "L",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "read": "1",
+                "write": "∆",
+                "move": "L",
+                "to": "q2"
+              },
+              {
+                "from": "q2",
+                "read": "1",
+                "write": "1",
+                "move": "L",
+                "to": "q2"
+              },
+              {
+                "from": "q2",
+                "read": "#",
+                "write": "#",
+                "move": "L",
+                "to": "q2"
+              },
+              {
+                "from": "q2",
+                "read": "X",
+                "write": "X",
+                "move": "R",
+                "to": "q3"
+              },
+              {
+                "from": "q2",
+                "read": "├",
+                "write": "├",
+                "move": "R",
+                "to": "q3"
+              },
+              {
+                "from": "q3",
+                "read": "1",
+                "write": "X",
+                "move": "R",
+                "to": "q0"
+              },
+              {
+                "from": "q3",
+                "read": "#",
+                "write": "$",
+                "move": "R",
+                "to": "v0"
+              },
+              {
+                "from": "q1",
+                "read": "#",
+                "write": "#",
+                "move": "L",
+                "to": "c"
+              },
+              {
+                "from": "c",
+                "read": "1",
+                "write": "1",
+                "move": "R",
+                "to": "w1"
+              },
+              {
+                "from": "c",
+                "read": "X",
+                "write": "X",
+                "move": "R",
+                "to": "w0"
+              },
+              {
+                "from": "c",
+                "read": "├",
+                "write": "├",
+                "move": "R",
+                "to": "w0"
+              },
+              {
+                "from": "w1",
+                "read": "#",
+                "write": "$",
+                "move": "R",
+                "to": "v1"
+              },
+              {
+                "from": "w0",
+                "read": "#",
+                "write": "$",
+                "move": "R",
+                "to": "v0"
+              },
+              {
+                "from": "v1",
+                "read": "∆",
+                "write": "1",
+                "move": "R",
+                "to": "e"
+              },
+              {
+                "from": "v0",
+                "read": "∆",
+                "write": "0",
+                "move": "R",
+                "to": "e"
+              },
+              {
+                "from": "v0",
+                "read": "1",
+                "write": "0",
+                "move": "R",
+                "to": "e"
+              },
+              {
+                "from": "e",
+                "read": "∆",
+                "write": "$",
+                "move": "R",
+                "to": "acc"
+              },
+              {
+                "from": "e",
+                "read": "1",
+                "write": "$",
+                "move": "R",
+                "to": "acc"
+              }
+            ]
+          },
+          "words": [
+            "111#1",
+            "11#11",
+            "1#111",
+            "#"
+          ]
         }
       }
     },
@@ -2924,6 +3937,185 @@
         "m10-l06-p04-b04": {
           "kind": "shortInput",
           "answer": "1"
+        }
+      }
+    },
+    "899271-m11-l01-p04": {
+      "moduleId": "899271-m11",
+      "activities": {
+        "m11-l01-p04-b05": {
+          "kind": "machine-design",
+          "rules": {
+            "machine": "TM",
+            "alphabet": [
+              "1",
+              "#"
+            ],
+            "maxStates": 12,
+            "mode": "compute",
+            "leftEnd": true,
+            "maxLength": 9
+          },
+          "reference": {
+            "states": [
+              "q0",
+              "odd",
+              "even",
+              "O",
+              "E",
+              "A",
+              "B",
+              "C",
+              "V1",
+              "V2",
+              "acc"
+            ],
+            "start": "q0",
+            "accept": [
+              "acc"
+            ],
+            "transitions": [
+              {
+                "from": "q0",
+                "read": "1",
+                "write": "$",
+                "move": "R",
+                "to": "odd"
+              },
+              {
+                "from": "odd",
+                "read": "1",
+                "write": "1",
+                "move": "R",
+                "to": "even"
+              },
+              {
+                "from": "even",
+                "read": "1",
+                "write": "1",
+                "move": "R",
+                "to": "odd"
+              },
+              {
+                "from": "odd",
+                "read": "#",
+                "write": "1",
+                "move": "R",
+                "to": "O"
+              },
+              {
+                "from": "even",
+                "read": "#",
+                "write": "1",
+                "move": "R",
+                "to": "E"
+              },
+              {
+                "from": "E",
+                "read": "1",
+                "write": "1",
+                "move": "R",
+                "to": "E"
+              },
+              {
+                "from": "q0",
+                "read": "#",
+                "write": "$",
+                "move": "R",
+                "to": "A"
+              },
+              {
+                "from": "A",
+                "read": "1",
+                "write": "1",
+                "move": "R",
+                "to": "A"
+              },
+              {
+                "from": "A",
+                "read": "#",
+                "write": "1",
+                "move": "R",
+                "to": "B"
+              },
+              {
+                "from": "B",
+                "read": "1",
+                "write": "1",
+                "move": "R",
+                "to": "B"
+              },
+              {
+                "from": "B",
+                "read": "∆",
+                "write": "∆",
+                "move": "L",
+                "to": "C"
+              },
+              {
+                "from": "C",
+                "read": "1",
+                "write": "$",
+                "move": "R",
+                "to": "acc"
+              },
+              {
+                "from": "O",
+                "read": "1",
+                "write": "$",
+                "move": "R",
+                "to": "V1"
+              },
+              {
+                "from": "O",
+                "read": "#",
+                "write": "$",
+                "move": "R",
+                "to": "V2"
+              },
+              {
+                "from": "E",
+                "read": "#",
+                "write": "$",
+                "move": "R",
+                "to": "V2"
+              },
+              {
+                "from": "V1",
+                "read": "1",
+                "write": "1",
+                "move": "R",
+                "to": "V1"
+              },
+              {
+                "from": "V1",
+                "read": "#",
+                "write": "#",
+                "move": "R",
+                "to": "V2"
+              },
+              {
+                "from": "V2",
+                "read": "1",
+                "write": "1",
+                "move": "R",
+                "to": "V2"
+              },
+              {
+                "from": "V2",
+                "read": "∆",
+                "write": "∆",
+                "move": "L",
+                "to": "acc"
+              }
+            ]
+          },
+          "words": [
+            "#11#1",
+            "11#1#1",
+            "111##",
+            "##"
+          ]
         }
       }
     },

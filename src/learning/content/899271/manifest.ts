@@ -553,6 +553,17 @@ const manifest: LearningCourseManifest = {
                 "pdfPageEnd": 93,
                 "sourceNote": "اللقاء 1 · الشرائح 88–93"
               }
+            },
+            {
+              "id": "899271-m03-l03-p03",
+              "title": "أين الخطأ؟ بالضبط a مرتين",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 65,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+              }
             }
           ]
         },
@@ -855,6 +866,39 @@ const manifest: LearningCourseManifest = {
                 "pdfPageEnd": 78,
                 "sourceNote": "اللقاء 2 · الشرائح 77–78"
               }
+            },
+            {
+              "id": "899271-m04-l02-p05",
+              "title": "مثال محلول: جدول الأزواج سطرًا سطرًا",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 59,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
+              }
+            },
+            {
+              "id": "899271-m04-l02-p06",
+              "title": "أكمل جدول الأزواج، ثم ابنِ وحدك",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 59,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
+              }
+            },
+            {
+              "id": "899271-m04-l02-p07",
+              "title": "أين الخطأ؟ أوتومات ناقص في الاتحاد",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 59,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
+              }
             }
           ]
         },
@@ -1044,6 +1088,28 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 26,
                 "pdfPageEnd": 29,
                 "sourceNote": "اللقاء 3 · الشرائح 26–29"
+              }
+            },
+            {
+              "id": "899271-m05-l03-p03",
+              "title": "مثال محلول: جدول المجموعات",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 80,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
+              }
+            },
+            {
+              "id": "899271-m05-l03-p04",
+              "title": "أكمل جدول المجموعات، ثم حوّل وحدك",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 80,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
               }
             }
           ]
@@ -1647,6 +1713,28 @@ const manifest: LearningCourseManifest = {
                 "pdfPageEnd": 17,
                 "sourceNote": "محاكاة أوتومات المكدّس · الشرائح 2–17"
               }
+            },
+            {
+              "id": "899271-m08-l02-p03",
+              "title": "ثلاث كلمات مرفوضة، وثلاثة أسباب",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 35,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+              }
+            },
+            {
+              "id": "899271-m08-l02-p04",
+              "title": "مثال محلول: عدد a أكبر بواحد",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 35,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+              }
             }
           ]
         },
@@ -1692,6 +1780,28 @@ const manifest: LearningCourseManifest = {
               "keywords": [
                 "أوتومات مكدّس غير حتمي"
               ]
+            },
+            {
+              "id": "899271-m08-l03-p04",
+              "title": "أين الخطأ؟ كلمات تُقبل ولا يجب",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 35,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+              }
+            },
+            {
+              "id": "899271-m08-l03-p05",
+              "title": "مهمتان مستقلتان بلا حل مرسوم",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 35,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
+              }
             }
           ]
         },
@@ -1792,6 +1902,39 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 22,
                 "pdfPageEnd": 27,
                 "sourceNote": "اللقاء 5 · الشرائح 22–27"
+              }
+            },
+            {
+              "id": "899271-m09-l01-p03",
+              "title": "كيف يخمّن أوتومات المكدّس؟ الكلمة abba",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 16,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 16"
+              }
+            },
+            {
+              "id": "899271-m09-l01-p04",
+              "title": "حل البند ج: نخمّن ماذا ندفع",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 16,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 16"
+              }
+            },
+            {
+              "id": "899271-m09-l01-p05",
+              "title": "ثلاث مجموعات رموز: ممكن أم لا؟",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 16,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 16"
               }
             }
           ]
@@ -2005,6 +2148,17 @@ const manifest: LearningCourseManifest = {
                 "pdfPageEnd": 67,
                 "sourceNote": "اللقاء 5 · الشرائح 65–67"
               }
+            },
+            {
+              "id": "899271-m10-l02-p04",
+              "title": "مهمة مستقلة: \u2066aⁿb²ⁿ\u2069 على الشريط",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 47,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+              }
             }
           ]
         },
@@ -2050,6 +2204,39 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271",
                 "pdfPageStart": 75,
                 "sourceNote": "اللقاء 5 · الشريحة 75"
+              }
+            },
+            {
+              "id": "899271-m10-l03-p04",
+              "title": "\u2066f(x) = x + 2\u2069: ماذا تفعل كل حالة؟",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 47,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+              }
+            },
+            {
+              "id": "899271-m10-l03-p05",
+              "title": "مثال محلول: الطرح \u2066x − y\u2069",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 47,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
+              }
+            },
+            {
+              "id": "899271-m10-l03-p06",
+              "title": "أكمل التتبّع، ثم قارن وحدك",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 47,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
               }
             }
           ]
@@ -2219,6 +2406,17 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "pdfPageEnd": 19,
                 "sourceNote": "اللقاء 6 · الشرائح 16–19"
+              }
+            },
+            {
+              "id": "899271-m11-l01-p04",
+              "title": "سؤال بجروت 2020: حل موجّه وفحص",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 3,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 6 · الشريحة 3"
               }
             }
           ]

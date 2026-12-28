@@ -1967,6 +1967,358 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment"
             }
           ]
+        },
+        {
+          "id": "899271-m03-l03-p03",
+          "title": "أين الخطأ؟ بالضبط a مرتين",
+          "order": 3,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 65,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+          },
+          "blocks": [
+            {
+              "id": "m03-l03-p03-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "أين الخطأ؟",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p03-b02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "طُلب من طالب أوتومات للغة الكلمات فوق "
+                },
+                {
+                  "text": "{a, b}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " التي فيها "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "بالضبط مرتين",
+                  "style": "strong"
+                },
+                {
+                  "text": ". رسم هذا الأوتومات. جرّب عليه كلمات قبل أن تجيب."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p03-b03",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "إجابة الطالب (فيها خطأ)",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "DFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "b",
+                      "q2"
+                    ]
+                  ]
+                },
+                "words": [
+                  "aa",
+                  "abab",
+                  "ab",
+                  "aaa"
+                ]
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p03-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أيّ كلمة تكشف الخطأ؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "aa"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "aaa",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "bb"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الكلمة aaa فيها a ثلاث مرات، فليست في اللغة، لكن الأوتومات يقبلها. على aa و ab و bb يجيب الأوتومات جوابًا صحيحًا، لذلك لا تكشف الخطأ.",
+                  "hints": [
+                    "ابحث عن كلمة يخالف فيها جواب الأوتومات شرط اللغة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p03-b05",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نصلح الخطأ معًا",
+              "prompt": [
+                {
+                  "text": "ماذا تتذكّر كل حالة؟ وأيّ معلومة ينساها الأوتومات؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": لم نقرأ "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": قرأنا "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مرة. "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": قرأنا "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مرتين."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "عند "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ثالثة يبقى الأوتومات في "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". هكذا ينسى أن العدد زاد عن اثنين."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "نحتاج حالة جديدة "
+                    },
+                    {
+                      "text": "q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": «أكثر من مرتين». نغيّر الانتقال: "
+                    },
+                    {
+                      "text": "q2 -a→ q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "من "
+                    },
+                    {
+                      "text": "q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لا يمكن أن ينقص عدد "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". لذلك هي حالة مصيدة: "
+                    },
+                    {
+                      "text": "q3 -a,b→ q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، وليست حالة قبول."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "نجرّب من جديد: "
+                },
+                {
+                  "text": "aaa",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تنتهي في "
+                },
+                {
+                  "text": "q3",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فتُرفض، و "
+                },
+                {
+                  "text": "aa",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "abab",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تنتهيان في "
+                },
+                {
+                  "text": "q2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فتُقبلان."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p03-b06",
+              "type": "callout",
+              "kind": "tip",
+              "title": "قاعدة عملية",
+              "spans": [
+                {
+                  "text": "جرّب دائمًا كلمة فيها "
+                },
+                {
+                  "text": "زيادة واحدة",
+                  "style": "strong"
+                },
+                {
+                  "text": " عن المطلوب. كلمة «بالضبط» تعني حدًّا من الجهتين: لا أقل ولا أكثر."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
         }
       ]
     },

@@ -178,11 +178,11 @@ describe("the machine-design study key carries every public rule of the task (th
   });
 });
 describe("every push-down / Turing machine «صمّم الآلة» exercise is proven through the real server judge", () => {
-  it("the course has machine-design exercises: four push-down (units 8, 9), four Turing machines that recognise and three that compute (unit 10)", () => {
+  it("the course has machine-design exercises: seven push-down (units 8, 9), five Turing machines that recognise and five that compute (units 10, 11; the last six from EDU-03)", () => {
     const kinds = machineDesigns.map(r => { const t = (r.block.config as unknown as MachineCfg).task; return t.machine + (t.mode === "compute" ? ":compute" : ""); });
-    expect(kinds.filter(k => k === "PDA").length).toBe(4);
-    expect(kinds.filter(k => k === "TM").length).toBe(4);
-    expect(kinds.filter(k => k === "TM:compute").length).toBe(3);
+    expect(kinds.filter(k => k === "PDA").length).toBe(7);
+    expect(kinds.filter(k => k === "TM").length).toBe(5);
+    expect(kinds.filter(k => k === "TM:compute").length).toBe(5);
   });
   for (const r of machineDesigns) {
     it(r.block.id + " — reads, reference = its language (or its function), examples agree, the reference passes the judge, a machine that does nothing does not", () => {

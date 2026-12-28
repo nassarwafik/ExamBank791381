@@ -1,5 +1,6 @@
 // Unit 10 — آلة تورنغ (اللقاء 5، الشرائح 47–93؛ وظائف آلة تورنغ، الفصل 16).
 import { VIS, P, H, DEF, NOTE, TIP, SUM, OL, LIST, TABLE, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, MATCH, ORDER, GUIDED, ADDED, DESIGN_MACHINE, tm, LAB_START, SOLUTION } from "./dsl.mjs";
+import { TAPE_LANGUAGE_PAGES, TAPE_FUNCTION_PAGES } from "./worked.mjs";
 
 const len = w => [...w].length;
 export const AWB = tm({ states: ["q0", "q1", "q2", "q3"], alphabet: ["a", "b"], accept: ["q3"], t: [
@@ -136,6 +137,7 @@ export default {
             SIM(ANBNCN, { title: "آلة aⁿbⁿcⁿ", words: ["abc", "aabbcc", "aabbc", ""], word: "aabbcc", lang: w => { const m = /^(a*)(b*)(c*)$/.exec(w); return !!m && m[1].length === m[2].length && m[2].length === m[3].length; }, langMax: 7 }),
           ],
         },
+        ...TAPE_LANGUAGE_PAGES,
       ],
     },
     {
@@ -178,6 +180,7 @@ export default {
             SIM(PARITY, { title: "آلة زوجية الطول", words: ["ab", "aba", ""], word: "aba", tapes: [["ab", "ab$1$"], ["aba", "aba$0$"], ["", "$1$"], ["b", "b$0$"]] }),
           ],
         },
+        ...TAPE_FUNCTION_PAGES,
       ],
     },
     {
