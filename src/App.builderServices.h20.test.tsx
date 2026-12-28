@@ -8,10 +8,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ComponentProps } from "react";
 import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import App, { type ExamQuestion } from "./App";
+import { teacherFetchJson } from "./teacherFetch";
 import type StructuredExamBuilder from "./StructuredExamBuilder";
 import type ImportQuestionsPanel from "./ImportQuestionsPanel";
 import type ExamBankPage from "./bank/ExamBankPage";
-import { DEFAULT_METADATA, LOAD, NOW, SAVED, TOKEN, button, cardOrder, change, click, currentExam, freezeDate, installApi, json, makeExam, makePlan, makeQuestion, ok, openBuilder, openFlatExam, resetBrowser, savedExamRoutes, type Api } from "./test-setup/appHarness.h20";
+import { DEFAULT_METADATA, LOAD, NOW, SAVED, TOKEN, button, cardOrder, change, click, currentExam, deferred, freezeDate, installApi, json, makeExam, makePlan, makeQuestion, ok, openBuilder, openFlatExam, resetBrowser, savedExamRoutes, type Api } from "./test-setup/appHarness.h20";
 
 type Of<T> = T extends (props: infer P) => unknown ? P : never;
 const probe = vi.hoisted(() => ({ builder: null as unknown, importPanel: null as unknown, bank: null as unknown }));
@@ -246,10 +247,9 @@ describe("H2-0 pin — which exam is the active one", () => {
     expect([api.to("GET /api/bank-questions")[0].headers.get("x-builder-token"), uploads[0].headers["x-builder-token"], uploads[0].headers.Authorization]).toEqual(["second-token", "second-token", "Bearer second-token"]);
   }, 30000);
 
-  // The import session is forgotten at sign-out. TODAY the open structured exam and the open list of saved exams are NOT: the
-  // next teacher to sign in on the same tab without a reload finds them (reported to the owner: phase record §4).
-  it("TODAY signing out keeps the structured exam and the saved exams already listed for whoever signs in next", async () => {
-    installApi({ ...savedExamRoutes(null), ...SECOND });
+  // Sign-out hotfix (owner decision 2026-12-28): nothing the former teacher opened, listed or typed is left for the next one on the tab.
+  it("the next teacher on the same tab finds nothing of the former one: no structured exam, no saved exams, no import session", async () => {
+    const api = installApi({ ...savedExamRoutes(null), ...SECOND });
     await openBuilder(App);
     await nav("استيراد من ملف");
     await screen.findByText("IMPORT", {}, LOAD);
@@ -261,14 +261,43 @@ describe("H2-0 pin — which exam is the active one", () => {
     await screen.findByText("BUILDER", {}, LOAD);
     await act(async () => { builder().onChange(exam => ({ ...exam, title: "امتحان المعلم الأول" })); });
     await signInAsAnother();
-    probe.builder = null;
+    probe.builder = probe.importPanel = null;
     await click(await screen.findByRole("button", { name: "باني الامتحان" }, LOAD));
-    await screen.findByText("BUILDER", {}, LOAD);
-    expect(builder().exam.title).toBe("امتحان المعلم الأول");
-    expect(screen.getByText(SAVED.title)).toBeTruthy();
+    await screen.findByRole("button", { name: "📚 الامتحانات المحفوظة" }, LOAD);
+    expect([screen.queryByText("BUILDER"), probe.builder, screen.queryByRole("button", { name: CONTINUE }), screen.queryByText(SAVED.title)]).toEqual([null, null, null, null]);
+    expect(api.to("GET /api/saved-exams")).toHaveLength(1);
     await nav("استيراد من ملف");
     await screen.findByText("IMPORT", {}, LOAD);
     expect(importPanel().session.filterTopic).toBe("");
+  }, 30000);
+
+  it("a list that arrives after the sign-out is not shown to the next teacher", async () => {
+    const list = deferred<Response>();
+    installApi({ ...SECOND, "GET /api/saved-exams": () => list.promise });
+    await openBuilder(App);
+    await click(button("📚 الامتحانات المحفوظة"));
+    await signInAsAnother();
+    await click(await screen.findByRole("button", { name: "باني الامتحان" }, LOAD));
+    await act(async () => { list.resolve(ok({ exams: [SAVED] })); });
+    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+    expect(screen.queryByText(SAVED.title)).toBeNull();
+    expect(button("📚 الامتحانات المحفوظة")).toBeTruthy();
+  }, 30000);
+
+  it.each([
+    ["App's own requests", () => click(button("🗂 القوالب"))],
+    ["the other teacher pages", async () => { void teacherFetchJson(TOKEN, "/api/templates").catch(() => undefined); }]
+  ])("a late 401 of the former teacher does not end the next teacher's session: %s", async (_, send) => {
+    const late = deferred<Response>();
+    const api = installApi({ ...SECOND, "GET /api/templates": () => late.promise });
+    await openBuilder(App);
+    await send();
+    expect(api.to("GET /api/templates")).toHaveLength(1);
+    await signInAsAnother();
+    await screen.findByRole("button", { name: "باني الامتحان" }, LOAD);
+    await act(async () => { late.resolve(json(401, { ok: false, error: "انتهت الجلسة." })); });
+    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+    expect([document.querySelector("form.auth-form"), sessionStorage.getItem("examBankBuilderToken")]).toEqual([null, "second-token"]);
   }, 30000);
 });
 

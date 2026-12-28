@@ -10,7 +10,7 @@ import App from "./App";
 import { LOAD, TOKEN, builderError, button, card, change, click, html, installApi, json, makeExam, makeQuestion, ok, openBuilder, openFlatExam, resetBrowser, storeTeacherSession, untilError } from "./test-setup/appHarness.h20";
 
 beforeEach(resetBrowser);
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 const form = () => document.querySelector("form.auth-form") as HTMLFormElement;
 const code = () => document.querySelector('input[autocomplete="username"]') as HTMLInputElement;
@@ -119,14 +119,14 @@ describe("H2-0 pin — ending a session", () => {
     await waitFor(expectSignedOut, LOAD);                                                 // what was typed to sign in is not left in the form
   }, 30000);
 
-  it("TODAY unsaved work leaves its warning behind: the sign-in page itself still asks before it is left", async () => {
+  it("(sign-out hotfix) unsaved work does not leave its warning behind: the sign-in page is left without a question", async () => {
     await signedInWithWork();
     await change(card("q1").querySelector(".marks-field input"), "3");
     await click(document.querySelector(".app-sidebar-logout"));
     await waitFor(expectSignedOut, LOAD);
     const leave = new Event("beforeunload", { cancelable: true });
     window.dispatchEvent(leave);
-    expect(leave.defaultPrevented).toBe(true);
+    expect(leave.defaultPrevented).toBe(false);
   }, 30000);
 
   it("a 401 on a teacher's request signs out on this device only: no server sign-out is sent", async () => {
@@ -135,6 +135,19 @@ describe("H2-0 pin — ending a session", () => {
     await click(button(/الامتحانات المحفوظة/));
     await waitFor(expectSignedOut, LOAD);
     expect(api.to("POST /api/teacher-session/logout")).toEqual([]);
+  }, 30000);
+
+  it("(sign-out hotfix) the teacher is signed out even when the browser refuses to delete the stored session", async () => {
+    installApi();
+    storeTeacherSession();
+    render(<App />);
+    await untilTeacher();
+    const stored = sessionStorage;
+    vi.stubGlobal("sessionStorage", { getItem: (k: string) => stored.getItem(k), setItem: () => { throw new Error("refused"); }, removeItem: () => { throw new Error("refused"); } });
+    await act(async () => { window.dispatchEvent(new Event("eb:teacher-session-expired")); });
+    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+    expect(sessionStorage.getItem("examBankBuilderToken")).toBe(TOKEN);
+    expect(form()).toBeTruthy();
   }, 30000);
 
   it("the expired-session event of the other teacher pages signs a teacher out, never a student", async () => {

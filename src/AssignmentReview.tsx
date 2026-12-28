@@ -151,7 +151,7 @@ export default function AssignmentReview({token,assignmentId,studentId,initialAt
   finally{actionRef.current=false}
   if(!mountedRef.current||contextRef.current!==ctx)return {stale:true};
   if(!res)return {ok:false,message:actionErrorMessage(0,"")};
-  if(res.status===401)announceTeacherSessionExpired();
+  if(res.status===401)announceTeacherSessionExpired(token);
   if(res.ok){void load(n);return {ok:true}}
   if(res.status===404||res.status===409)void load(n);
   return {ok:false,message:actionErrorMessage(res.status,typeof body?.code==="string"?body.code:"",extractRequestId(res))};

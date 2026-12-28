@@ -23,16 +23,17 @@ export const MUTANTS = [
   mutant("S1", SESSION, "the sign-in code is sent untrimmed", "userCode: userCode.trim(), password })", "userCode, password })"),
   mutant("S2", SESSION, "the display name is not stored", '"examBankSessionDisplayName", data.displayName || "" );', '"examBankSessionDisplayName", "" );'),
   mutant("S3", SESSION, "the tracking code is lost", 'withTrackingCode(data.error || "تعذر تسجيل الدخول.", response.status, response)', 'data.error || "تعذر تسجيل الدخول."'),
-  mutant("S4", SESSION, "signing out keeps the open exam", 'setExam(null); setBuilderError(""); setAvailability(null); setTopicsCatalog([]);', 'setBuilderError(""); setAvailability(null); setTopicsCatalog([]);'),
-  mutant("S5", SESSION, "signing out keeps the typed request", 'setPassword(""); setExamPrompt("");', 'setPassword("");'),
+  // Sign-out hotfix — the state of a session ends with its instance (it replaced the separate resets that S4, S5, S12, Z1 and Z2 dropped)
+  mutant("S13", [SESSION, SERVICES], "signing out keeps the instance and everything in it", "<SessionApp key={session} ", "<SessionApp "),
+  mutant("S15", SERVICES, "a late 401 of another teacher page ends the next session", "if (ended && ended !== token) return;", ""),
+  mutant("S16", SESSION, "a stored session that cannot be deleted signs the teacher back in", "resumeStored={session === 0}", "resumeStored"),
+  mutant("S14", SERVICES, "a late 401 of an ended session ends the next one", "if (sessionEndedRef.current) return;", ""),
   mutant("S6", SESSION, "a 401 no longer signs the teacher out", 'if (response.status === 401 && sessionRole === "teacher") {', "if (false) {"),
   mutant("S7", SESSION, "the expired-session event also signs a student out", 'if (sessionRole === "teacher") handleLogout();', "handleLogout();"),
   mutant("S8", SESSION, "the teacher's sign-out does not reach the server", "endTeacherServerSession(token); handleLogout();", "handleLogout();"),
   mutant("S9", SESSION, "every local sign-out reaches the server", "function handleLogout() {", "function handleLogout() { endTeacherServerSession(token);"),
   mutant("S10", SESSION, "a dropped connection shows the browser's words", "throw new Error(NETWORK_ERROR_TEXT);", 'throw new Error("Failed to fetch");'),
   mutant("S11", SESSION, "the Authorization header is dropped", 'headers.set("Authorization", `Bearer ${token}`);', ""),
-  // Either of the two alone is equivalent: signing in unmounts the form, and every way back to it is handleLogout, which clears it again.
-  mutant("S12", SESSION, "the password is cleared neither by signing in nor by signing out", 'setToken(data.token); setPassword("");', "setToken(data.token);", ['setPassword(""); setExamPrompt("");', 'setExamPrompt("");']),
   // the exam request
   mutant("R1", REQUEST, "an unknown topic of the plan is kept", ".filter(topic => knownTopicCodes.has(topic));", ";"),
   mutant("R2", REQUEST, "no topic selected is sent as «no restriction»", "if (topicsCatalog.length > 0 && topics.length === 0) {", "if (false) {"),
@@ -112,8 +113,6 @@ export const MUTANTS = [
   mutant("B7", SERVICES, "the AI author's scenario goes to the question route", '"/api/ai-scenario-author"', '"/api/ai-question-author"'),
   mutant("B8", SERVICES, "the bank picker is a new object on every render", "const structuredBankPicker = useMemo<BankPickerService>(() => ({", "const structuredBankPicker = ((make: () => BankPickerService, _deps: unknown[]) => make())(() => ({"),
   // Review Fix 1 — the independent reviewer's own planted defects (Z1 … Z30) that survived the first set of pins
-  mutant("Z1", SESSION, "signing out keeps the plan", 'setExamPrompt(""); setPlan(null); setExamRoute(null); setComposerPrefill(null); setActiveRoute("bank"); setExam(null); setBuilderError("");', 'setExamPrompt(""); setExamRoute(null); setComposerPrefill(null); setActiveRoute("bank"); setExam(null); setBuilderError("");'),
-  mutant("Z2", SERVICES, "signing out keeps the import session", "setManualQuestionCount(0); setImportSession(createEmptyImportSession());", "setManualQuestionCount(0);"),
   mutant("Z3", STATE, "analysing keeps the open exam", "setExam(null); setAvailability(null); try {", "setAvailability(null); try {"),
   mutant("Z4", SERVICES, "an exam from the bank keeps the structured one", "clear any active structured exam. structuredHistory.clear();", "clear any active structured exam.\n"),
   mutant("Z5", SERVICES, "an exam of imported questions keeps the former plan", "setPlan(null); structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));", "structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));"),
@@ -186,6 +185,8 @@ const vitest = tests => new Promise(resolve => {
   run.on("close", status => { clearTimeout(timer); running = null; resolve({ status, out, timedOut }); });
 });
 // A red suite would «kill» every mutant: the campaign starts only from a green one.
+const unknown = [...(only || [])].filter(id => !MUTANTS.some(m => m.id === id));
+if (unknown.length) { console.error("Unknown mutant ids: " + unknown.join(", ")); process.exit(2); }
 const chosen = MUTANTS.filter(x => !only || only.has(x.id));
 const clean = await vitest([...new Set(chosen.flatMap(m => m.tests))]);
 if (clean.status !== 0) { console.error("The suite is not green on the unmutated file; nothing was planted."); process.exit(2); }
