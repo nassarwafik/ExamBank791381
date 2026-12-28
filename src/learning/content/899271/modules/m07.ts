@@ -332,6 +332,15 @@ const m07: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m07-l01-p01-v01",
+              "type": "visual",
+              "visualId": "899271/u07/complement-venn",
+              "alt": "مستطيل كل الكلمات فوق {a, b}؛ الدائرة L1 فيها a و ab؛ وكل ما خارجها مظلّل وهو المتمّمة، وفيه ε و b و aa و ba و abb وغيرها",
+              "title": "متمّمة \u2066L1 = {a, ab}\u2069",
+              "caption": "المظلّل هو المتمّمة: كل كلمة ليست في L1.",
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m07-l01-p01-b05",
               "type": "callout",
               "kind": "important",
@@ -366,6 +375,15 @@ const m07: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m07-l01-p01-v02",
+              "type": "visual",
+              "visualId": "899271/u07/concat-grid",
+              "alt": "جدول L1 · L2 حيث L1 = {a, ab} و L2 = {b, ab}: من a نحصل على ab و aab، ومن ab نحصل على abb و abab",
+              "title": "كل كلمة مع كل كلمة",
+              "caption": "كلمة من L1 أولًا، ثم كلمة من L2. هنا 4 كلمات؛ وقد يقلّ العدد إذا تكرّرت كلمة.",
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m07-l01-p01-b06",
               "type": "callout",
               "kind": "important",
@@ -391,6 +409,15 @@ const m07: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m07-l01-p01-v03",
+              "type": "visual",
+              "visualId": "899271/u07/reverse-mirror",
+              "alt": "على اليسار L1 = {a, ab}، وعلى اليمين R(L1): الكلمة a تبقى a، والكلمة ab تصبح ba",
+              "title": "كل كلمة في المرآة",
+              "caption": "نعكس كل كلمة وحدها، لا ترتيب الكلمات في اللغة.",
+              "origin": "teacher-enrichment"
             },
             {
               "id": "m07-l01-p01-b07",
@@ -784,6 +811,15 @@ const m07: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m07-l02-p01-v01",
+              "type": "visual",
+              "visualId": "899271/u07/closure-idea",
+              "alt": "إطار اللغات المنتظمة: اتحاد L1 و L2 يبقى داخله؛ أما اللغة الجزئية فقد تخرج منه: aⁿbⁿ جزئية من aⁿbᵐ وليست منتظمة",
+              "title": "هل تخرج النتيجة؟",
+              "caption": "منغلقة على العملية: النتيجة لا تخرج أبدًا.",
+              "origin": "teacher-enrichment"
             },
             {
               "id": "m07-l02-p01-b04",
@@ -2541,6 +2577,15 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
+              "id": "m07-l02-p06-v01",
+              "type": "visual",
+              "visualId": "899271/u07/difference-venn",
+              "alt": "دائرتان متقاطعتان L1 و L2؛ المظلّل هو الجزء من L1 الذي ليس في L2",
+              "title": "\u2066L1 − L2\u2069",
+              "caption": "نأخذ L1 ونحذف منها كل كلمة موجودة في L2.",
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m07-l02-p06-q01",
               "type": "practice",
               "question": {
@@ -3898,6 +3943,354 @@ const m07: ContentModule = {
                 "text": "حل السؤال: نفكّك: A الكلمات التي تبدأ بـ a. B الكلمات التي يقبل فيها عدد b القسمة على 3. C الكلمات التي تنتهي بـ bb. A منتظمة: يكفي أن يتذكّر الأوتومات الرمز الأول. B منتظمة: أوتومات بثلاث حالات للباقي 0 أو 1 أو 2. C منتظمة: أوتومات بثلاث حالات: كم b متتالية في النهاية، 0 أو 1 أو 2 فأكثر. كل الشروط معًا: L = A ∩ B ∩ C̄. الشرط الثالث هو «لا»، لذلك نأخذ المتمّمة. اللغات المنتظمة منغلقة على المتمّمة وعلى التقاطع، إذن L منتظمة."
               },
               "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m07-l02-p11",
+          "title": "إثراء: النجمة والتعابير المنتظمة",
+          "order": 11,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 60,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+          },
+          "keywords": [
+            "نجمة",
+            "تعبير منتظم",
+            "Kleene star"
+          ],
+          "blocks": [
+            {
+              "id": "m07-l02-p11-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "عملية النجمة: \u2066L*\u2069",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p11-b02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه الصفحة "
+                },
+                {
+                  "text": "إثراء تعليمي",
+                  "style": "strong"
+                },
+                {
+                  "text": ": شرائح الدورة لا تشرح النجمة، لكننا نكتب "
+                },
+                {
+                  "text": "{a, b}*",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " في الوحدة 9."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p11-b03",
+              "type": "callout",
+              "kind": "important",
+              "title": "النجمة",
+              "spans": [
+                {
+                  "text": "النجمة",
+                  "style": "strong"
+                },
+                {
+                  "text": " \u2066(Kleene star)\u2069 تجمع كل قوى اللغة: "
+                },
+                {
+                  "text": "L* = L⁰ ∪ L¹ ∪ L² ∪ …",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". أي نأخذ أي عدد من كلمات "
+                },
+                {
+                  "text": "L",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ولو صفرًا، ونصلها."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p11-b04",
+              "type": "visual",
+              "visualId": "899271/u07/kleene-star",
+              "alt": "صفوف كلمات L* حيث L = {a, bb}: في L⁰ الكلمة ε؛ في L¹ الكلمتان a و bb؛ في L² الكلمات aa و abb و bba و bbbb؛ وهكذا بلا نهاية",
+              "title": "\u2066L*\u2069 حيث \u2066L = {a, bb}\u2069",
+              "caption": "النجمة تجمع كل الصفوف معًا، ومنها الصف الأول: \u2066ε\u2069.",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p11-b05",
+              "type": "callout",
+              "kind": "warning",
+              "title": "انتبه",
+              "spans": [
+                {
+                  "text": "ε",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " في "
+                },
+                {
+                  "text": "L*",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " دائمًا، لأن "
+                },
+                {
+                  "text": "L⁰ = {ε}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". ولهذا "
+                },
+                {
+                  "text": "∅* = {ε}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". و "
+                },
+                {
+                  "text": "{a, b}*",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " هي كل الكلمات فوق "
+                },
+                {
+                  "text": "{a, b}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p11-b06",
+              "type": "heading",
+              "level": 3,
+              "text": "النجمة تحافظ على الانتظام",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p11-b07",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "اللغات المنتظمة منغلقة على النجمة أيضًا. مثلًا "
+                },
+                {
+                  "text": "{ab}*",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ": بعد كل "
+                },
+                {
+                  "text": "ab",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " نعود إلى حالة البداية، وهي حالة قبول لأن "
+                },
+                {
+                  "text": "ε",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " في اللغة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p11-b08",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "\u2066{ab}*\u2069: نعود إلى البداية بعد كل ab",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "DFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q0"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q2"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "b",
+                      "q2"
+                    ]
+                  ]
+                },
+                "words": [
+                  "abab",
+                  "",
+                  "aba"
+                ]
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p11-b09",
+              "type": "heading",
+              "level": 3,
+              "text": "التعبير المنتظم",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p11-b10",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تعبير منتظم",
+                  "style": "strong"
+                },
+                {
+                  "text": " \u2066(regular expression)\u2069 يصف لغة بالرموز وثلاث عمليات: الاتحاد والتسلسل والنجمة. كل تعبير منتظم يصف لغة منتظمة، ولكل لغة منتظمة تعبير يصفها."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p11-b11",
+              "type": "table",
+              "headers": [
+                "التعبير",
+                "اللغة",
+                "كلمات فيها",
+                "ليست فيها"
+              ],
+              "rows": [
+                [
+                  "\u2066a*b*\u2069",
+                  "عدد من a ثم عدد من b",
+                  "\u2066ε, aab, b\u2069",
+                  "ba"
+                ],
+                [
+                  "\u2066(ab)*\u2069",
+                  "ab مكرّرة",
+                  "\u2066ε, ab, abab\u2069",
+                  "aabb"
+                ],
+                [
+                  "\u2066a(a ∪ b)*\u2069",
+                  "تبدأ بـ a",
+                  "\u2066a, abb\u2069",
+                  "\u2066ε\u2069"
+                ],
+                [
+                  "\u2066(a ∪ b)*aa(a ∪ b)*\u2069",
+                  "تحوي aa",
+                  "\u2066aa, baab\u2069",
+                  "aba"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "rtl",
+                "ltr",
+                "ltr"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p11-b12",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أي كلمة ليست في \u2066{ab, b}*\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066ε\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "bab"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ba",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "abb"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل a في \u2066L*\u2069 تأتي بعدها b، لأن a تظهر فقط داخل ab. في ba تأتي a في النهاية. أما bab فهي b ثم ab، و abb هي ab ثم b.",
+                  "hints": [
+                    "حاول أن تقطّع كل كلمة إلى قطع من ab و b فقط."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
