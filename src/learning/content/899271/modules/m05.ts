@@ -376,6 +376,37 @@ const m05: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "بعد قراءة ab في الأوتومات أعلاه، في أي حالات يمكن أن نكون؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{q0}\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{q1}\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{q0, q1}\u2069",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "من q0 بالرمز b يخرج سهمان: واحد يبقى في q0 وواحد ينتقل إلى q1. المساران ممكنان معًا.",
+                  "hints": [
+                    "تابع كل الأسهم التي عليها b، لا سهمًا واحدًا."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -553,6 +584,37 @@ const m05: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l01-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في المثال 3، للكلمة aab مسار يبقى في q0 وينتهي بلا قبول. هل الكلمة مرفوضة؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نعم، لأن أحد المسارات فشل"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لا، يكفي مسار واحد ينتهي في حالة قبول",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا، لأن كل المسارات تنتهي في حالة قبول"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "المسار \u2066q0\u2069، \u2066q1\u2069، \u2066q2\u2069، \u2066q2\u2069 ينتهي في حالة قبول، وهذا يكفي. الكلمة تُرفض فقط حين تفشل كل المسارات.",
+                  "hints": [
+                    "ابحث عن مسار واحد ناجح."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -925,6 +987,41 @@ const m05: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أضاف طالب إلى الحل 3 السهم \u2066q0 -b→ q1\u2069. أي كلمة ستُقبل خطأً؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ba"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "bb",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "b"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الآن يمكن أن تبدأ الكلمة بـ \u2066b\u2069: \u2066‏q0\u2069 ثم q1 ثم q2. الكلمة bb لا تبدأ بـ a، فهي مثال يكشف الخطأ. أما ab فهي في اللغة أصلًا.",
+                  "hints": [
+                    "نبحث عن كلمة لا تبدأ بـ a، وتقبلها الآلة الجديدة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1188,6 +1285,56 @@ const m05: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1، q2، q3، q4."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "اللغة: cc مرتين على الأقل. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "ccacc"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "cacbc"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "ccc"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "acc"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2"
+                },
+                "feedback": {
+                  "explanation": "في ccacc ظهوران منفصلان، وفي ccc ظهوران متداخلان. في cacbc ثلاثة رموز c، لكن لا اثنان متجاوران.",
+                  "hints": [
+                    "علّم كل موقع يبدأ منه cc."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -1603,6 +1750,37 @@ const m05: ContentModule = {
                 "text": "رسم الآلة التفاعلي: NFA بحالات q0، q1."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l03-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "نحن في المجموعة \u2066{q0, q1}\u2069 ونقرأ a. إلى أي مجموعة ننتقل؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{q0, q1}\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{q0}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "∅"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "من q0 بـ a نبقى في q0. من q1 لا سهم بـ a، فلا يضيف شيئًا. الاتحاد هو \u2066{q0}\u2069.",
+                  "hints": [
+                    "خذ كل حالة في المجموعة وحدها، ثم اجمع النتائج."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1727,6 +1905,37 @@ const m05: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m05-l03-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لماذا q0q1 حالة قبول في الأوتومات الحتمي؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأن فيها q1، وهي حالة قبول في الأصل",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن فيها حالة البداية q0"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأن فيها حالتين"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "المجموعة حالة قبول إذا كان فيها حالة قبول أصلية واحدة على الأقل: عندها يوجد مسار ناجح.",
+                  "hints": [
+                    "أي حالة كانت حالة قبول في الأوتومات غير الحتمي؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -3040,6 +3249,61 @@ const m05: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l04-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "صنّف الكلمات حسب أوتومات السؤال.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "1000"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "0000"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "001000"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "111"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "00100"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "نحتاج 1 لنصل إلى q4، وبعده ثلاثة رموز بالضبط حتى q7. في 0000 لا يوجد 1، وفي 00100 بعد 1 رمزان فقط.",
+                  "hints": [
+                    "ابحث عن السهم الذي يقود إلى q4، ثم عُدّ الرموز التي بعده."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m05-l04-p01-b06",
