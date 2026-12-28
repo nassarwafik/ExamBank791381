@@ -21,7 +21,7 @@ export default function RevealedMachine({ reveal, ids, correct }: { reveal: Acti
         {!correct ? "الآلة الصحيحة (الحل المقترح):"
           : fa ? "آلة الحل المقترح — آلتك صحيحة حتى لو كانت مختلفة عنها:"
           // a push-down / Turing machine is judged on the words up to a bounded length only: passing is not a proof
-          : "آلة الحل المقترح — آلتك اجتازت الفحص على الكلمات القصيرة، فقارنها بها:"}
+          : "آلة الحل المقترح — آلتك اجتازت الفحص على الكلمات المجرَّبة، فقارنها بها:"}
       </p>
       <Diagram machine={machine} scene={scene} step={{ active: [], used: [] }} ids={ids} live={false} />
       <p className="learning-autodesign-help">

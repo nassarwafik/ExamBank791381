@@ -26,7 +26,8 @@ import { buildPageIndex } from "../../progress/buildPageIndex";
 import { COURSE_STUDENT_TOOLS } from "../../../studentTools/courseTools";
 import { readAutomatonConfig, runAutomaton, splitWord, type Machine } from "../../activities/automaton";
 import { servedBlock } from "../../study/checkIndex";
-import { automatonDesignKey, machineDesignKey } from "../../study/eligibility";
+import { automatonDesignKey } from "../../study/eligibility";
+import { machineDesignJudgeKey } from "../../study/judgeWords";
 // @ts-expect-error — the server registry is an untyped CommonJS module; it is imported here on purpose to cross-check it.
 import * as apiRegistry from "../../../../api/src/lib/learning-materials-registry.js";
 // @ts-expect-error — the server judges (untyped CommonJS), imported to prove every exercise against the real judge.
@@ -95,13 +96,17 @@ describe("899271b — the bodies", () => {
     const course: LearningCourseContent = { schemaVersion: LEARNING_CONTENT_SCHEMA_VERSION, courseId: CID, title: manifest.title, direction: "rtl", modules: await loadAll() };
     expect(validateLearningCourseContent(course)).toEqual([]);
   });
+  // EDU-09 — the solver's own paragraphs and tables: the runs' and solutions' lead-ins, the drill of mock 5 Q7ب, the words of two drawings, the maps
+  const SOLVERS = new Set(["m01-l04-p05-b01", "m06-l04-p05-b01", "m08-l02-p04-b01", "m08-l04-p05-b01", "m09-l04-p05-b01", "m08-l02-p03-b09", "m04-l03-p03-b04", "m08-l03-p03-b04",
+    ...["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"].flatMap(n => ["m" + n + "-l01-p01-s01", "m" + n + "-l01-p01-s02"])]);
   it("the exam is the book (sourced to its PDF page); every answer is the teacher's, in reveal mode, with its worked solution", async () => {
     const mods = await loadAll();
     for (const p of pagesOf(mods)) {
       expect(p.source.sourceId, p.id).toBe(CID);
       expect(p.source.pdfPageStart, p.id).toBeGreaterThan(0);
       for (const b of p.blocks) {
-        if (b.type === "practice" || b.type === "callout" || b.type === "simulation") expect(b.origin, b.id).toBe("teacher-enrichment");
+        if (b.type === "practice" || b.type === "callout" || b.type === "simulation" || b.type === "guided") expect(b.origin, b.id).toBe("teacher-enrichment");
+        else if (SOLVERS.has(b.id)) expect(b.origin, b.id).toBe("teacher-enrichment");
         else expect(b.origin, b.id).toBe("book");
       }
     }
@@ -194,7 +199,6 @@ describe("899271b — every «ابنِ الآلة» is proven through the real s
   const designs = authored.filter(a => a.block.type === "simulation" && (a.block.simulationType === "automaton-design" || a.block.simulationType === "machine-design"));
   it("there are machines to build", () => { expect(designs.length).toBeGreaterThan(0); });
   for (const { exam, page, block } of designs) {
-    const exam_ = exam, page_ = page;
     it(exam + " · " + page, () => {
       const cfg = block.config as { task: { machine: string; alphabet: string[]; maxStates?: number; examples?: { accept?: string[]; reject?: string[] } }; reference: Record<string, unknown> };
       const sim = { ...block, id: "x" } as unknown as SimulationBlock;
@@ -215,7 +219,7 @@ describe("899271b — every «ابنِ الآلة» is proven through the real s
         const answer = (w: string) => { const c = runOn(m, w).steps.at(-1)!.tape!.cells.filter(x => x !== "├"); const i = c.indexOf("$"), j = c.indexOf("$", i + 1); return i < 0 || j < 0 ? null : c.slice(i + 1, j).join(""); };
         expect(all.filter(w => (fn(w) === null ? accepted(m, w) : !accepted(m, w) || answer(w) !== fn(w))).slice(0, 5), "words on which the reference computes something else").toEqual([]);
         for (const ex of (cfg.task.examples as { compute?: { word: string; answer: string }[] } | undefined)?.compute ?? []) expect(fn(ex.word), "example «" + ex.word + "»").toBe(ex.answer);
-        const v = evaluateMachineDesign(machineDesignKey(sim), { kind: "machine-design", machine: block._machine });
+        const v = evaluateMachineDesign(machineDesignJudgeKey(sim), { kind: "machine-design", machine: block._machine });
         expect([v.status, v.correct]).toEqual(["judged", true]);
         return;
       }
@@ -232,19 +236,12 @@ describe("899271b — every «ابنِ الآلة» is proven through the real s
         expect(v.correct).toBe(false);
         expect(lang(v.counterexample.word)).toBe(false);
       } else {
-        const key = machineDesignKey(sim);
+        const key = machineDesignJudgeKey(sim);
         const v = evaluateMachineDesign(key, { kind: "machine-design", machine: block._machine });
         expect([v.status, v.correct]).toEqual(["judged", true]);
         const nothing = evaluateMachineDesign(key, { kind: "machine-design", machine: { states: ["q0"], start: "q0", accept: [], transitions: [] } });
-        if (block._shallow) {
-          // the shortest word is longer than the judge's length: the page tells the learner so (checked here), the reveal does the rest
-          const page = authored.filter(a => a.page === page_ && a.exam === exam_).map(a => JSON.stringify(a.block)).join(" ");
-          expect(page, "a shallow check is announced on its page").toMatch(/الفحص هنا محدود/);
-          expect(all.filter(w => lang(w)).length, "shallow: no word of the language within the judged length").toBeGreaterThanOrEqual(0);
-        } else {
-          expect(nothing.correct).toBe(false);
-          expect(lang(nothing.counterexample.word)).toBe(true);
-        }
+        expect(nothing.correct).toBe(false);
+        expect(lang(nothing.counterexample.word)).toBe(true);
       }
     });
   }
@@ -336,7 +333,8 @@ describe("899271b — teacher notes (TN1): in the worked solution, never on the 
     for (const id of ["m04-l03-p03-b06", "m08-l03-p03-b06"]) expect(JSON.stringify(servedPages().flatMap(p => p.blocks).find(b => b.id === id))).not.toMatch(/الانتقال(ات)? \d/);
   });
   it("no block id moved: the dropped notes leave their numbers empty, so no recorded answer moves", () => {
-    const ids = servedPages().flatMap(p => p.blocks.map(b => b.id));
+    // EDU-10 — «اكتب تعليلك أولًا» takes ids of its own (-wNN) and no block number: without them the set is unchanged
+    const ids = servedPages().flatMap(p => p.blocks.map(b => b.id)).filter(id => !/-[ws]\d\d$/.test(id));   // EDU-09 — `-sNN`: the source box and the map
     for (const id of DROPPED) expect(ids, id).not.toContain(id);
     // MK1 moved ONE block, and it is answered by nobody: the step-by-step run of mock 7's SOLUTION machine left the «ابنِ الآلة»
     // page of Q9 (where it showed the answer before the check) for a page of its own after it. Mapped back, the set is unchanged.

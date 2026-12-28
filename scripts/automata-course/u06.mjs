@@ -1,5 +1,6 @@
 // Unit 6 — اللغات المنتظمة وغير المنتظمة، وبرهان عدم الانتظام (اللقاء 3، الشرائح 3–5 و 37–53).
 import { VIS, P, H, DEF, NOTE, REM, OL, EX, CLAR, SIM, MC, TF, CLASSIFY, ORDER, WORDS, GUIDED, dfa, DESIGN, SOLUTION } from "./dsl.mjs";
+import { IRREGULARITY_PAGES } from "./proofs.mjs";
 
 const anbn = max => w => { const m = /^(a*)(b*)$/.exec(w); return !!m && m[1].length === m[2].length && m[1].length <= max; };
 // a^n b^n for 0 ≤ n ≤ 3 — a finite language: a DFA must spend states on every count it remembers
@@ -96,6 +97,7 @@ export default {
             ], result: "لا يوجد أوتومات منتهٍ حتمي يقبل L، أي إن L غير منتظمة. لخّصنا البرهان في 8 ادعاءات حسب القالب." }),
           ],
         },
+        ...IRREGULARITY_PAGES,
       ],
     },
     {

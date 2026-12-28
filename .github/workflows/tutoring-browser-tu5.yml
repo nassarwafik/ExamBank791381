@@ -17,6 +17,8 @@ on:
       - "src/StudentPortal.tsx"
       - "src/TeacherPlatform.tsx"
       - "src/App.tsx"
+      - "src/session/**"
+      - "src/flatExam/**"
       - "src/AssignmentsPanel.tsx"
       - "src/assignments/useAssignmentsController.ts"
       - "src/assignments/AssignmentComposer.tsx"

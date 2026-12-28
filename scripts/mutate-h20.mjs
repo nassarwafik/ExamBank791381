@@ -13,10 +13,11 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
-const FILES = ["src/App.tsx", ...["flatExamModel", "exportForAi", "questionActions", "autoFix", "templates", "examInstruction", "loadTools"].map(f => "src/flatExam/" + f + ".ts")];   // H2-1 moved part of App.tsx here
+const FILES = ["src/App.tsx", ...["flatExamModel", "exportForAi", "questionActions", "autoFix", "templates", "examInstruction", "loadTools", "examEdits", "useLegacyExamEditor", "aiExportDocument"].map(f => "src/flatExam/" + f + ".ts"), "src/session/useTeacherSession.ts", "src/session/storedSession.ts"];   // H2-1, H2-2 and H2-3 moved parts of App.tsx here
 const suite = name => "src/App." + name + ".h20.test.tsx";
 const [SESSION, REQUEST, EDITOR, IMAGES, SAVING, EXPORT, SAVED, TEMPLATES, SERVICES, STATE] = ["session", "examRequest", "flatEditor", "questionImages", "saveQuality", "exportForAi", "savedRecovery", "templates", "builderServices", "unsavedAndResets"].map(suite);
 const [LAZY, LAZY_EXAM, LAZY_FAILURE, LAZY_REPAIR] = ["src/flatExam/lazyTools.h21.test.tsx", "src/flatExam/lazyToolsExam.h21.test.tsx", "src/flatExam/lazyToolsFailure.h21.test.tsx", "src/flatExam/lazyRepair.h21.test.tsx"];   // H2-1
+const [EDITS, EXPORT_DOC] = ["src/flatExam/examEdits.h23.test.ts", "src/flatExam/aiExportDocument.h23.test.ts"];   // H2-3
 const mutant = (id, tests, what, find, replace, ...also) => ({ id: "H20-" + id, tests: [tests].flat(), what, edits: [[find, replace], ...also] });
 
 export const MUTANTS = [
@@ -49,8 +50,8 @@ export const MUTANTS = [
   mutant("E3", EDITOR, "a replacement takes the server's marks", "marks: currentQuestion.marks, locked:", "locked:"),
   mutant("E4", EDITOR, "a replacement keeps what could be redone", "history, redoStack: [] }; } export function extractIpRanges(", "history, redoStack: currentQuestion.redoStack }; } export function extractIpRanges("),
   mutant("E5", EDITOR, "the history is not bounded", "cloneQuestion( currentQuestion ) ].slice(-30);", "cloneQuestion( currentQuestion ) ];"),
-  mutant("E6", EDITOR, "undo forgets the version it leaves", "previous.redoStack = [ ...getRedoStack( question ), cloneQuestion( question ) ].slice(-30);", "previous.redoStack = getRedoStack( question );"),
-  mutant("E7", EDITOR, "«الرجوع للأصل» goes back one step only", "cloneQuestion( history[0] );", "cloneQuestion( history[history.length - 1] );"),
+  mutant("E6", EDITOR, "undo forgets the version it leaves", 'previous.redoStack = redoWithCurrent(question);', 'previous.redoStack = getRedoStack(question);'),
+  mutant("E7", EDITOR, "«الرجوع للأصل» goes back one step only", 'cloneQuestion(history[0]);', 'cloneQuestion(history[history.length - 1]);'),
   mutant("E8", EDITOR, "the type conversion sends the picture's bytes", "image: { ...question.image, assets: [] }, history: [], redoStack: [] };", "image: question.image, history: [], redoStack: [] };"),
   mutant("E9", EDITOR, "the type conversion replaces the picture", "marks: question.marks, image: question.image };", "marks: question.marks };"),
   mutant("E10", EDITOR, "a wrong converted type is accepted", "result.question .presentationType !== targetType", "false"),
@@ -63,15 +64,15 @@ export const MUTANTS = [
   // pictures
   mutant("I1", IMAGES, "any file type is accepted", "!allowedTypes.has( contentType )", "false"),
   mutant("I2", IMAGES, "the size limit is off by one", "file.size > maxBytes", "file.size >= maxBytes"),
-  mutant("I3", IMAGES, "an uploaded picture cannot be undone", 'dataUrl }; updateQuestion( question.examQuestionId, current => ({ ...current, history,', "dataUrl }; updateQuestion( question.examQuestionId, current => ({ ...current,"),
-  mutant("I4", IMAGES, "the AI's prompt is lost", "result.asset ], prompt: result.prompt", "result.asset ], prompt: null"),
-  mutant("I5", IMAGES, "removing a picture cannot be undone", "updateQuestion( question.examQuestionId, current => ({ ...current, history, redoStack: [], image: { exists: false,", "updateQuestion( question.examQuestionId, current => ({ ...current, redoStack: [], image: { exists: false,"),
+  mutant("I3", IMAGES, "an uploaded picture cannot be undone", 'replacingImage(question, { exists: true, visible: true, origin: "uploaded", assets: [asset], prompt: null })', 'current => ({ ...replacingImage(question, { exists: true, visible: true, origin: "uploaded", assets: [asset], prompt: null })(current), history: current.history })'),
+  mutant("I4", IMAGES, "the AI's prompt is lost", 'assets: [result.asset], prompt: result.prompt', 'assets: [result.asset], prompt: null'),
+  mutant("I5", IMAGES, "removing a picture cannot be undone", 'replacingImage(question, noImage())', 'current => ({ ...current, redoStack: [], image: noImage() })'),
   // saving and quality
   mutant("Q1", SAVING, "a template is saved as an exam", "JSON.stringify({ kind, exam })", 'JSON.stringify({ kind: "exam", exam })'),
   mutant("Q2", SAVING, "«حفظ الامتحان» clears the unsaved state (a behaviour change)", '"✓ تم حفظ الامتحان بنجاح." );', '"✓ تم حفظ الامتحان بنجاح." ); setHasUnsavedChanges(false);'),
   mutant("Q3", SAVING, "the page is left without asking", 'window.addEventListener("beforeunload", handleBeforeUnload);', ""),
   mutant("Q4", SAVING, "saving a copy continues on the original", "setExam( copy ); setHasUnsavedChanges(", "setHasUnsavedChanges("),
-  mutant("Q5", SAVING, "the open list is not read again after a copy", "savedExamsOpen ) { await loadSavedExams(); }", "savedExamsOpen ) { }"),
+  mutant("Q5", SAVING, "the open list is not read again after a copy", 'if (savedExamsOpen) await loadSavedExams(); }', '}'),
   mutant("Q6", SAVING, "one failed repair stops the others", "failedQuestionIds.add(questionId); }", "failedQuestionIds.add(questionId); break; }"),
   mutant("Q7", SAVING, "what the AI could not repair is not named", "if (issue.questionId && failedQuestionIds.has(issue.questionId) && AI_FIXABLE_CODES.includes(issue.code)) {", "if (false) {"),
   mutant("Q8", SAVING, "a repaired question cannot be undone", "questionById.set(questionId, buildReplacementWithHistory(question, { ...question, ...response.patch }));", "questionById.set(questionId, { ...question, ...response.patch });"),
@@ -89,7 +90,7 @@ export const MUTANTS = [
   mutant("V1", SAVED, "opening keeps the old report", "{} ); setQualityReport( null ); setSavedExamsOpen(", "{} ); setSavedExamsOpen("),
   mutant("V2", SAVED, "opening keeps the preview mode", 'loadedExam.plan ?.originalRequest || "" ); setPreviewMode( "edit" );', 'loadedExam.plan ?.originalRequest || "" );'),
   mutant("V3", SAVED, "a deletion removes every other row", "saved.blobName !== item.blobName", "saved.blobName === item.blobName"),
-  mutant("V4", SAVED, "the draft holds pictures of any size", "value.length > 300000", "false"),
+  mutant("V4", SAVED, "the draft holds pictures of any size", 'value.length > RECOVERY_PICTURE_LIMIT', 'false'),
   mutant("V5", SAVED, "the draft holds the undo versions", "question.history = []; question.redoStack = []; if (", "if ("),
   mutant("V6", SAVED, "the draft is written on every keystroke", "}, 1800 );", "}, 0 );"),
   mutant("V7", SAVED, "a restored draft is not unsaved work", 'setPreviewMode( "edit" ); setHasUnsavedChanges( true ); setRecoveryAvailable( false );', 'setPreviewMode( "edit" ); setRecoveryAvailable( false );'),
@@ -118,16 +119,16 @@ export const MUTANTS = [
   mutant("Z4", SERVICES, "an exam from the bank keeps the structured one", "clear any active structured exam. structuredHistory.clear();", "clear any active structured exam.\n"),
   mutant("Z5", SERVICES, "an exam of imported questions keeps the former plan", "setPlan(null); structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));", "structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));"),
   mutant("Z6", SERVICES, "an exam of imported questions keeps the structured one", "structuredHistory.clear(); setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));", "setStructuredBuilderOpen(false); setExam(buildDraftFromImportedQuestions(questions, \"امتحان من أسئلة مستوردة\"));"),
-  mutant("Z7", STATE, "distributing the marks is not unsaved work", "questions, summary: rebuildSummary( questions ) }; }); setHasUnsavedChanges( true ); setActionNotice( mode === \"1\"", "questions, summary: rebuildSummary( questions ) }; }); setActionNotice( mode === \"1\""),
+  mutant("Z7", STATE, "distributing the marks is not unsaved work", 'withMarks(current, marks)); setHasUnsavedChanges( true );', 'withMarks(current, marks));'),
   mutant("Z8", STATE, "moving a question is not unsaved work", "direction: -1 | 1 ) { setHasUnsavedChanges( true );", "direction: -1 | 1 ) {"),
   mutant("Z9", STATE, "deleting a question is not unsaved work", "if (!confirmed) { return; } setHasUnsavedChanges( true );", "if (!confirmed) { return; }"),
   mutant("Z10", STATE, "the exam's details are not unsaved work", "field: keyof ExamMetadata, value: string ) { setHasUnsavedChanges( true );", "field: keyof ExamMetadata, value: string ) {"),
   mutant("Z11", STATE, "the theme is not kept", "{ ...current, presentationTheme: theme,", "{ ...current,"),
-  mutant("Z12", STATE, "the theme is not unsaved work", ": current ); setHasUnsavedChanges(true); } function collectFinalIssues(", ": current ); } function collectFinalIssues("),
-  mutant("Z13", EXPORT, "a picture still being made is no remark", "if ( imageBusy[ question .examQuestionId ] ) { issues.push(", "if (false) { issues.push("),
+  mutant("Z12", STATE, "the theme is not unsaved work", ': current ); setHasUnsavedChanges(true); }', ': current ); }'),
+  mutant("Z13", EXPORT, "a picture still being made is no remark", 'if (imageBusy[question.examQuestionId]) issues.push(', 'if (false) issues.push('),
   mutant("Z14", SAVING, "the repair request loses the word bank", "wordBank: question.wordBank,", ""),
   mutant("Z15", STATE, "the instruction for the whole exam is not unsaved work", "setHasUnsavedChanges( true ); setGlobalInstruction(", "setGlobalInstruction("),
-  mutant("Z16", IMAGES, "an uploaded picture keeps what could be redone", "history, redoStack: [], image: { exists: true, visible: true, origin: \"uploaded\",", "history, image: { exists: true, visible: true, origin: \"uploaded\","),
+  mutant("Z16", IMAGES, "an uploaded picture keeps what could be redone", 'replacingImage(question, { exists: true, visible: true, origin: "uploaded", assets: [asset], prompt: null })', 'current => ({ ...replacingImage(question, { exists: true, visible: true, origin: "uploaded", assets: [asset], prompt: null })(current), redoStack: current.redoStack })'),
   mutant("Z17", EDITOR, "the former error stays after a bank action", "setBuilderError(\"\"); setQuestionLoading( question.examQuestionId, true ); try { const { requestBankQuestion }", "setQuestionLoading( question.examQuestionId, true ); try { const { requestBankQuestion }"),
   mutant("Z18", STATE, "a template keeps the preview mode", "setTemplatesOpen( false ); setPreviewMode( \"edit\" );", "setTemplatesOpen( false );"),
   mutant("Z19", EXPORT, "the file name's class loses its «u»", "/[<>:\"/\\\\|?*\\\\u0000-\\\\u001F]/g", "/[<>:\"/\\\\|?*0-\\\\001F]/g"),
@@ -136,7 +137,7 @@ export const MUTANTS = [
   mutant("Z23", EXPORT, "the remarks are not capped", "preflightIssues .slice( 0, 6 )", "preflightIssues"),
   mutant("Z24", SERVICES, "an exam opened from the bank page stays there", "await openSavedExam(item); setTeacherView(\"builder\");", "await openSavedExam(item);"),
   mutant("Z25", SERVICES, "the structured library copy keeps the source's id", "...copy, examId: newExamId(), title: (title", "...copy, title: (title"),
-  mutant("Z27", SAVED, "the draft holds the exam's request", "exam: makeRecoveryExam( exam ), plan, examPrompt,", "exam: makeRecoveryExam( exam ), plan, examPrompt: exam.originalRequest,"),
+  mutant("Z27", SAVED, "the draft holds the exam's request", 'exam: recoveryExam( exam ), plan, examPrompt,', 'exam: recoveryExam( exam ), plan, examPrompt: exam.originalRequest,'),
   mutant("Z28", SAVED, "restoring ignores the draft's own plan and request", "payload.plan || payload.exam.plan", "payload.exam.plan"),
   mutant("Z28b", SAVED, "restoring ignores the draft's own request", "payload.examPrompt || payload.exam", "payload.exam"),
   mutant("Z29", SAVED, "a saved copy keeps the recovery bar", "removeRecoveryDraft( recoveryTeacherId ); setRecoveryAvailable( false ); setActionNotice( \"✓ تم حفظ نسخة", "removeRecoveryDraft( recoveryTeacherId ); setActionNotice( \"✓ تم حفظ نسخة"),
@@ -170,7 +171,23 @@ export const MUTANTS = [
   mutant("L13", LAZY_REPAIR, "the repair keeps more fields than the table has rows", "fields.length = table.rows.length;", ""),
   mutant("L6", LAZY_FAILURE, "a repair that never ran is silent", 'setBuilderError(error instanceof Error ? error.message : "تعذر الإصلاح التلقائي.");', ""),
   mutant("L7", EDITOR, "the conversion ignores the chosen model", "requestTypeConversion(apiRequest, question, targetType, aiProvider)", 'requestTypeConversion(apiRequest, question, targetType, "glm")'),
-  mutant("L8", EDITOR, "the AI's edit ignores the chosen model", "requestAiQuestion(apiRequest, question, action, instruction, aiProvider)", 'requestAiQuestion(apiRequest, question, action, instruction, "glm")')
+  mutant("L8", EDITOR, "the AI's edit ignores the chosen model", "requestAiQuestion(apiRequest, question, action, instruction, aiProvider)", 'requestAiQuestion(apiRequest, question, action, instruction, "glm")'),
+  // H2-2 — the seams between the session and the page
+  mutant("K1", "src/session/sessionSeams.h22.test.tsx", "«إعادة المحاولة» of the access reads nothing", "function retryTeacherAccess() { setTeacherAccessNonce(n => n + 1); }", "function retryTeacherAccess() { }"),
+  mutant("K2", ["src/App.learningRoute.l2.test.tsx", "src/AppShell.p3c.test.tsx"], "a sign-in lands on the builder", ': isBagrutLocation() ? "bagrut" : "home") });', ': isBagrutLocation() ? "bagrut" : "builder") });'),
+  mutant("K3", "src/session/sessionSeams.h22.test.tsx", "teacher-only work starts before the server confirmed the role", "teacherSessionReady: sessionValidated && !!token", "teacherSessionReady: !!token"),
+  mutant("K4", "src/session/sessionSeams.h22.test.tsx", "signing out leaves the recovery draft on the computer", "removeRecoveryDraft( recoveryTeacherId ); try { sessionStorage", "try { sessionStorage"),
+  mutant("K5", "src/session/sessionSeams.h22.test.tsx", "«إعادة المحاولة» of the session check reads nothing", "setSessionProbeNonce(n => n + 1);", ""),
+  // H2-3 — the pure edits and the pure export document, by their own tests
+  mutant("M1", EDITS, "the last question can be moved past the end", "target >= exam.questions.length", "target > exam.questions.length"),
+  mutant("M2", EDITS, "moving changes the exam it was given", "const questions = [...exam.questions]; [questions[index]", "const questions = exam.questions; [questions[index]"),
+  mutant("M3", EDITS, "what is left of the marks goes to the smallest fractions", "b.fraction - a.fraction", "a.fraction - b.fraction"),
+  mutant("M4", EDITS, "the versions are not bounded", "const VERSIONS_KEPT = 30;", "const VERSIONS_KEPT = 300;"),
+  mutant("M5", EDITS, "a new picture's undo returns to a later version", "const history = versionsWithCurrent(before); return current => ({ ...current, history,", "return current => ({ ...current, history: versionsWithCurrent(current),"),
+  mutant("M6", EDITS, "a detail replaces the others", "...(exam.metadata || {}), [field]: value", "[field]: value"),
+  mutant("M7", EDITS, "the recovery draft empties the open exam's versions", "const copy = JSON.parse(JSON.stringify(source)) as ExamDraft; for", "const copy = source; for"),
+  mutant("M8", EXPORT_DOC, "every question carries the first one's pictures", "images: pictures[index]", "images: pictures[0]"),
+  mutant("M9", EXPORT_DOC, "the answer key loses the answers", "marks: question.marks, answer: question.answer }) );", "marks: question.marks }) );")
 ];
 
 const originals = FILES.map(name => { const file = path.join(root, name), bytes = readFileSync(file); return { name, file, bytes, hash: sha(bytes), text: bytes.toString("utf8") }; });
