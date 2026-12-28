@@ -44,6 +44,7 @@ export default function setup(project) {
     const facts = runFacts(project);
     const problem = vacuityProblem({ names: result.names, ...facts });
     if (problem) throw new Error("DR1 storage names guard proves nothing on this run: " + problem + ".");
-    if (project) process.stdout.write("DR1 storage names guard: " + result.names.length + " blob names written by the code under test, all classified by the inventory" + (facts.sentinelPassed ? " (sentinel recorded)" : " (sentinel not run)") + ".\n");
+    // printed once, by Vitest's own run (never by a test driving setup() inside a worker)
+    if (project && !process.env.VITEST_WORKER_ID) process.stdout.write("DR1 storage names guard: " + result.names.length + " blob names written by the code under test, all classified by the inventory" + (facts.sentinelPassed ? " (sentinel recorded)" : " (sentinel not run)") + ".\n");
   };
 }
