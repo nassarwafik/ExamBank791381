@@ -183,7 +183,7 @@
 | S3 | `student-submission.js` | ردّ التكرار قبل `startRejection` (محاولة منتهية أو محفوظة مؤقتًا تُرَدّ حيّة) | KILLED | «a PAUSED attempt is still refused…»، «an EXPIRED attempt is still refused…» |
 | S4 | `student-submission.js` | ردّ التكرار تحت القفل من جديد | KILLED | «a second start while the lock is busy…» |
 | S5 | `student-submission.js` | ردّ التكرار من مستند خاطئ | KILLED | «its answer is exactly the state a read of the same instant gives…» |
-| S6 | `student-submission.js` | إسقاط القفل عن البدء الأول | KILLED | «a first start takes the lock exactly once…»، حارس D |
+| S6 | `student-submission.js` | إسقاط القفل عن البدء الأول | KILLED | «MUTEX: the student write and archive are serialized…» (`assignment-lifecycle-concurrency.test.js`) وغيره |
 | S7 | `student-submission.js` | حذف فحص التكرار داخل القفل (بدءان أولان يعيدان بدء المحاولة) | KILLED | «a first start whose read was taken BEFORE another first start committed…» (أُضيف بعد نجاتها في الحملة الأولى) |
 | S8 | `student-submission.js` | حساب رقم المحاولة من القراءة قبل القفل | KILLED | «the attempt number comes from the document read UNDER the lock…» |
 | S9 | `student-submission.js` | حذف إعادة فحص حدّ المحاولات تحت القفل | KILLED | «the attempt limit is checked again under the lock…» |
