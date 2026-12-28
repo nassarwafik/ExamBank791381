@@ -4,6 +4,7 @@ import { handler as messagesHandler } from "../src/functions/messages.js";
 import { handler as resultsHandler } from "../src/functions/assignment-results.js";
 import { handler as teacherFeed } from "../src/functions/teacher-achievement-feed.js";
 import { handler as liveSession } from "../src/functions/game-live-session.js";
+import { handler as submissionHandler } from "../src/functions/student-submission.js";
 import { studentCodeHash } from "../src/lib/student-auth.js";
 import { createMemoryContainer } from "./fixtures/memory-container.js";
 
@@ -196,6 +197,33 @@ describe("PR-15 — deleting a student removes the identity number and the name,
     expect(ev).toMatchObject({ actor: "teacher-1", targetType: "student", targetId: "s1" });
     expect(ev.details).toMatchObject({ identityRemoved: true, identityRemoval: { submissions: 2, liveSessions: 1, feedPosts: 1 } });
     expect(JSON.stringify(ctx.audit)).not.toContain(ID1);
+  });
+
+  it("R4: the bulk delete is audited the same way; with an empty display name its label never falls back to the identity number", async () => {
+    const ctx = ctxOf();
+    ctx.setJson("platform/users/s1.json", { ...user("s1", ID1, NAME1), displayName: "" });
+    const r = await students(ctx, { action: "bulkAction", operation: "delete", userIds: ["s1"] });
+    expect(r.status).toBe(200);
+    const ev = ctx.audit.find(e => e.action === "student.delete");
+    expect(ev).toMatchObject({ actor: "teacher-1", targetType: "student", targetId: "s1" });
+    expect(ev.details).toMatchObject({ bulk: true, identityRemoved: true });
+    expect(JSON.stringify(ctx.audit)).not.toContain(ID1);
+  });
+
+  it("F3: a request that loaded the student before the delete and writes after it creates a submission without the identity", async () => {
+    const ctx = ctxOf();
+    ctx.setJson("platform/assignments/a2.json", { ...assignment("a2", "c1"), examSnapshot: { questions: [{ id: "q1", type: "text", marks: 10, text: "سؤال" }] } });
+    const stale = ctx.getJson("platform/users/s1.json");                            // the session resolved before the delete
+    await students(ctx, { action: "delete", userId: "s1" });
+    expect(ctx.names(RECORD_PREFIX)).toEqual([]);
+    const r = await submissionHandler({ method: "POST", params: { assignmentId: "a2" }, url: "https://x/api/student-submission/a2", headers: { get: () => null }, json: async () => ({ action: "saveDraft", answers: {} }) },
+      { ...ctx.deps, requireActiveStudentSession: async () => ({ ok: true, container: ctx.container, student: stale }) });
+    expect(r.status, JSON.stringify(r.jsonBody)).toBeLessThan(500);
+    const doc = ctx.getJson("platform/submissions/a2/s1.json");
+    expect(doc).toBeTruthy();
+    expect(doc.studentCode).toBeUndefined();
+    expect(doc.studentName).toBeUndefined();
+    expect(leaks(ctx)).toEqual([]);
   });
 
   it("idempotent: running the removal again changes no document (no write, same ETag)", async () => {
