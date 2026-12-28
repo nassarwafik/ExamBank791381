@@ -260,7 +260,7 @@ const m04: ContentModule = {
             {
               "id": "m04-l01-p01-b05",
               "type": "callout",
-              "kind": "warning",
+              "kind": "important",
               "title": "لكل لغة L يتحقق",
               "spans": [
                 {
@@ -1682,7 +1682,7 @@ const m04: ContentModule = {
             {
               "id": "m04-l02-p04-b04",
               "type": "callout",
-              "kind": "warning",
+              "kind": "tip",
               "title": "ملاحظة",
               "spans": [
                 {

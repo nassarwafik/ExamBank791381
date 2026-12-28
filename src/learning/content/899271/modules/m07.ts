@@ -615,7 +615,7 @@ const m07: ContentModule = {
             {
               "id": "m07-l01-p02-b03",
               "type": "callout",
-              "kind": "warning",
+              "kind": "remember",
               "title": "مهم للتذكر",
               "spans": [
                 {
@@ -3465,7 +3465,7 @@ const m07: ContentModule = {
             {
               "id": "m07-l02-p09-b04",
               "type": "callout",
-              "kind": "warning",
+              "kind": "summary",
               "title": "إذن",
               "spans": [
                 {

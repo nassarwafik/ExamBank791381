@@ -1525,7 +1525,7 @@ const m02: ContentModule = {
             {
               "id": "m02-l03-p03-b04",
               "type": "callout",
-              "kind": "warning",
+              "kind": "tip",
               "title": "يُستحسن!",
               "spans": [
                 {

@@ -1442,7 +1442,7 @@ const m11: ContentModule = {
             {
               "id": "m11-l01-p04-b06",
               "type": "callout",
-              "kind": "warning",
+              "kind": "tip",
               "title": "قائمة فحص قبل التسليم",
               "spans": [
                 {
