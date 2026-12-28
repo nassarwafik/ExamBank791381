@@ -1,6 +1,7 @@
 // Unit 3 — بناء أوتومات منتهٍ حتمي كامل (اللقاء 1، الشرائح 65–107؛ اللقاء 2، الشرائح 3–58).
 import { P, H, NOTE, TIP, OL, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, ORDER, GUIDED, dfa, DESIGN, nfa, LAB_START, SOLUTION, FROM_SLIDES } from "./dsl.mjs";
 import { AA_PAGES } from "./u03-aa.mjs";
+import { FIND_MISTAKE_PAGES } from "./worked.mjs";
 
 const len = w => [...w].length;
 const count = (w, s) => [...w].filter(c => c === s).length;
@@ -122,6 +123,7 @@ export default {
             SIM(T5, { title: "المهمة 5: بالضبط a مرتين", words: ["abca", "aaa", "bab"], lang: w => count(w, "a") === 2 }),
           ],
         },
+        ...FIND_MISTAKE_PAGES,
       ],
     },
     {

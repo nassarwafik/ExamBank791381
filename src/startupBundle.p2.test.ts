@@ -38,7 +38,7 @@ describe("P2 — startup modules keep the teacher's shell and the question type 
 
   it("App.tsx imports nothing at runtime from ./examTypes (its catalog snapshots would come along); isStructuredExam is in ./examShape", () => {
     expect(runtimeImportsOf(app)).not.toContain("./examTypes");
-    expect(runtimeImportsOf(read("session/useTeacherSession.ts"))).not.toContain("../examTypes");
+    for (const hook of ["session/useTeacherSession.ts", "flatExam/useLegacyExamEditor.ts", "flatExam/useSavedExams.ts", "flatExam/useExamTemplates.ts"]) expect(runtimeImportsOf(read(hook)), hook).not.toContain("../examTypes");   // the hooks taken out of it
     expect(runtimeImportsOf(app)).toContain("./examShape");
     expect(runtimeImportsOf(read("examShape.ts"))).toEqual([]);                    // the shape test needs nothing at runtime
     expect(read("examTypes.ts")).toMatch(/export \{ isStructuredExam \} from "\.\/examShape";/);   // every other caller is unchanged

@@ -147,9 +147,9 @@ describe("A11 the grade is the book exercises' judge", () => {
     ...(t.leftEnd ? { leftEnd: true } : {}), ...(t.maxLength ? { maxLength: t.maxLength } : {}),
     ...(t.examples ? { examples: t.mode === "compute" ? { compute: (t.examples.compute ?? []).map(x => ({ word: x.word, output: x.answer })) } : { accept: t.examples.accept ?? [], reject: t.examples.reject ?? [] } } : {}),
   });
-  it("the book's 11 push-down / Turing machine «صمّم الآلة» exercises, as exam questions: valid; each reference answering its own question gets full marks", () => {
+  it("the book's 17 push-down / Turing machine «صمّم الآلة» exercises, as exam questions: valid; each reference answering its own question gets full marks", () => {
     const blocks = book();
-    expect(blocks.length).toBe(11);
+    expect(blocks.length).toBe(17);   // 11 before EDU-03 added the independent tasks of units 8, 10 and 11
     for (const b of blocks) {
       const config = questionOf(b.config.task);
       const question = { presentationType: "machineDesign", questionTypeVersion: 1, machineDesign: config, answer: { reference: b.config.reference } };

@@ -20,9 +20,146 @@ const m03: ContentModule = {
       "order": 1,
       "pages": [
         {
+          "id": "899271-m03-l01-p02",
+          "title": "قبل أن تبدأ الوحدة 3",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 65,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+          },
+          "blocks": [
+            {
+              "id": "m03-l01-p02-b01",
+              "type": "list",
+              "variant": "plain",
+              "title": "في نهاية هذه الوحدة تستطيع أن:",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "تبدأ بناء الأوتومات بسؤالين: هل "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " في اللغة؟ وما أقصر كلمة فيها؟"
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "تكتب لكل حالة جملة واحدة: ماذا تتذكّر عن الجزء المقروء."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "تقرّر متى تحتاج حالة مصيدة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "تفحص الأوتومات بكلمات مقبولة وأخرى مرفوضة، وتجد الخطأ فيه."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l01-p02-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "مثال من الحياة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l01-p02-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "قفل رقمي يفتح إذا ضغطت 2 ثم 7 متتاليين. لا يهمّه كل ما ضغطته من قبل، بل يتذكّر شيئًا واحدًا: كم رمزًا من الرمز السرّي وصل حتى الآن. كل جواب ممكن هو "
+                },
+                {
+                  "text": "حالة",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l01-p02-b04",
+              "type": "table",
+              "headers": [
+                "ما الذي تحتاج أن تعرفه؟",
+                "أين تراجعه؟"
+              ],
+              "rows": [
+                [
+                  "حالة البداية وحالة القبول والمصيدة",
+                  "الوحدة 2، «الأوتومات كنموذج حسابي: مفاهيم أساسية»"
+                ],
+                [
+                  "الأوتومات الكامل وجدول الانتقالات",
+                  "الوحدة 2، «تعريف الأوتومات المنتهي الحتمي الكامل»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l01-p02-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "كم سهمًا يخرج من كل حالة في أوتومات حتمي كامل فوق \u2066{a, b}\u2069؟ (سهم لكل رمز)",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "واحد"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "اثنان",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "حسب الحالة"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "ثلاثة"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "سهم واحد لكل رمز، والأبجدية فيها رمزان. إن أخطأت، فارجع إلى «تعريف الأوتومات المنتهي الحتمي الكامل» في الوحدة 2."
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            }
+          ]
+        },
+        {
           "id": "899271-m03-l01-p01",
           "title": "خطوات بناء أوتومات منتهٍ حتمي كامل",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -136,6 +273,46 @@ const m03: ContentModule = {
                 "text": "رابط تفاعلي: يفتح «مختبر الآلات» بآلة فارغة (أوتومات منتهٍ حتمي، Σ = {a, b}) لتبنيها بنفسك."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "ordering",
+                "prompt": "رتّب خطوات البناء.",
+                "items": [
+                  {
+                    "id": "s3",
+                    "text": "نكمل من كل حالة انتقالًا لكل رمز"
+                  },
+                  {
+                    "id": "s4",
+                    "text": "نعلّم حالات القبول"
+                  },
+                  {
+                    "id": "s1",
+                    "text": "نفحص هل \u2066ε\u2069 في اللغة"
+                  },
+                  {
+                    "id": "s2",
+                    "text": "نبني مسارًا لأقصر كلمة"
+                  }
+                ],
+                "order": [
+                  "s1",
+                  "s2",
+                  "s3",
+                  "s4"
+                ],
+                "feedback": {
+                  "explanation": "نبدأ بما نعرفه بالتأكيد: \u2066ε\u2069 ثم أقصر كلمة. بعدها نكمل الأسهم الناقصة، وفي النهاية نعلّم حالات القبول.",
+                  "hints": [
+                    "لا يمكن إكمال الأسهم قبل أن تكون هناك حالات."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -293,7 +470,8 @@ const m03: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l02-p03-b04",
@@ -328,7 +506,8 @@ const m03: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l02-p03-b05",
@@ -936,7 +1115,8 @@ const m03: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم أوتومات للغة: ابنِ أوتومات منتهيًا حتميًا كاملًا يقبل لغة كل الكلمات فوق {a,b} التي تحوي التسلسل aa. حاول دون الرجوع إلى الصفحة السابقة."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l02-p04-b02",
@@ -971,7 +1151,8 @@ const m03: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l02-p04-b03",
@@ -988,7 +1169,8 @@ const m03: ContentModule = {
                   ]
                 }
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l02-p04-b04",
@@ -1122,7 +1304,8 @@ const m03: ContentModule = {
               "fallback": {
                 "text": "تمرين تفاعلي: صمّم أوتومات للغة: ابنِ الآلة المطلوبة في البند ج فوق {a,b}: الكلمة تحوي التسلسل aa، والرمز b لا يظهر فيها أبدًا، أو يظهر مرتين أو أربع مرات، وهكذا."
               },
-              "origin": "teacher-enrichment"
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             },
             {
               "id": "m03-l02-p04-b06",
@@ -1447,6 +1630,37 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في q2 تبقى الآلة مع كل رمز. لماذا؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأن الكلمة يجب أن تنتهي بـ aa"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن aa ظهرت، وما يأتي بعدها لا يغيّر ذلك",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأن q2 مصيدة، والكلمة مرفوضة"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "المطلوب «تحوي aa». متى ظهرت aa صارت الكلمة في اللغة مهما أضفنا بعدها.",
+                  "hints": [
+                    "هل يمكن أن تفقد كلمة التسلسل aa إذا أضفنا رموزًا بعده؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1700,6 +1914,37 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما الفرق بين أوتومات المهمة 2 وأوتومات المهمة 3؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "حالات القبول فقط",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "عدد الحالات"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "الانتقالات"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الحالات تتذكّر الشيء نفسه: هل ظهرت aa، وما آخر رمز. المهمة 2 تقبل في q2 والمهمة 3 تقبل في q3.",
+                  "hints": [
+                    "قارن السهم نفسه في الرسمين، ثم قارن الدوائر المزدوجة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -1828,6 +2073,37 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في أي حالة تكون الآلة بعد قراءة bacb؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "q0"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "q1",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "q2"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "قرأنا a مرة واحدة، و q1 تعني «a واحدة حتى الآن». الرموز b و c لا تغيّر العدد.",
+                  "hints": [
+                    "عُدّ a فقط."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1964,6 +2240,414 @@ const m03: ContentModule = {
               "fallback": {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "اللغة: بالضبط a مرتين. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "aca"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "aaa"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "abab"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "cbab"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "aa"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g1"
+                },
+                "feedback": {
+                  "explanation": "«بالضبط» تعني لا أقل ولا أكثر. في aaa ثلاث a، وفي cbab واحدة فقط.",
+                  "hints": [
+                    "عُدّ a في كل كلمة. لا يهم أن تكون متتالية."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            }
+          ]
+        },
+        {
+          "id": "899271-m03-l03-p03",
+          "title": "أين الخطأ؟ بالضبط a مرتين",
+          "order": 3,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 65,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+          },
+          "blocks": [
+            {
+              "id": "m03-l03-p03-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "أين الخطأ؟",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p03-b02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "طُلب من طالب أوتومات للغة الكلمات فوق "
+                },
+                {
+                  "text": "{a, b}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " التي فيها "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "بالضبط مرتين",
+                  "style": "strong"
+                },
+                {
+                  "text": ". رسم هذا الأوتومات. جرّب عليه كلمات قبل أن تجيب."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p03-b03",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "إجابة الطالب (فيها خطأ)",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "DFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "b",
+                      "q2"
+                    ]
+                  ]
+                },
+                "words": [
+                  "aa",
+                  "abab",
+                  "ab",
+                  "aaa"
+                ]
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p03-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أيّ كلمة تكشف الخطأ؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "aa"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "aaa",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "bb"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الكلمة aaa فيها a ثلاث مرات، فليست في اللغة، لكن الأوتومات يقبلها. على aa و ab و bb يجيب الأوتومات جوابًا صحيحًا، لذلك لا تكشف الخطأ.",
+                  "hints": [
+                    "ابحث عن كلمة يخالف فيها جواب الأوتومات شرط اللغة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m03-l03-p03-b05",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نصلح الخطأ معًا",
+              "prompt": [
+                {
+                  "text": "ماذا تتذكّر كل حالة؟ وأيّ معلومة ينساها الأوتومات؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": لم نقرأ "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": قرأنا "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مرة. "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": قرأنا "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مرتين."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "عند "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ثالثة يبقى الأوتومات في "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". هكذا ينسى أن العدد زاد عن اثنين."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "نحتاج حالة جديدة "
+                    },
+                    {
+                      "text": "q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": «أكثر من مرتين». نغيّر الانتقال: "
+                    },
+                    {
+                      "text": "q2 -a→ q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "من "
+                    },
+                    {
+                      "text": "q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لا يمكن أن ينقص عدد "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". لذلك هي حالة مصيدة: "
+                    },
+                    {
+                      "text": "q3 -a,b→ q3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، وليست حالة قبول."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "نجرّب من جديد: "
+                },
+                {
+                  "text": "aaa",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تنتهي في "
+                },
+                {
+                  "text": "q3",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فتُرفض، و "
+                },
+                {
+                  "text": "aa",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "abab",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تنتهيان في "
+                },
+                {
+                  "text": "q2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فتُقبلان."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l03-p03-b06",
+              "type": "callout",
+              "kind": "tip",
+              "title": "قاعدة عملية",
+              "spans": [
+                {
+                  "text": "جرّب دائمًا كلمة فيها "
+                },
+                {
+                  "text": "زيادة واحدة",
+                  "style": "strong"
+                },
+                {
+                  "text": " عن المطلوب. كلمة «بالضبط» تعني حدًّا من الجهتين: لا أقل ولا أكثر."
+                }
+              ],
               "origin": "teacher-enrichment"
             }
           ]
@@ -2116,6 +2800,37 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l04-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "هل الكلمة a في لغة «تبدأ وتنتهي بـ a»؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لا، لأننا نحتاج رمزين على الأقل"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "نعم، الرمز نفسه هو الأول والأخير",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا، لأن الأوتومات يبقى في q0"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الشرطان يفحصان أول رمز وآخر رمز. في كلمة من رمز واحد هما الرمز نفسه. لذلك q1 حالة قبول بعد أول a.",
+                  "hints": [
+                    "ما أول رمز في a؟ وما آخر رمز؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -2257,6 +2972,37 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l04-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لماذا q0 حالة قبول في المهمة 7؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "لأن \u2066ε\u2069 لا تبدأ بـ a",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لأن حالة البداية هي دائمًا حالة قبول"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لأن الكلمة a في اللغة"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "\u2066ε\u2069 بلا رموز، فهي لا تبدأ بـ a، إذن هي في اللغة. حالة البداية تكون حالة قبول فقط حين تكون \u2066ε\u2069 في اللغة.",
+                  "hints": [
+                    "أي كلمة تنتهي في q0؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -2983,6 +3729,37 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3، q4."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l05-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "هل الكلمة ccc في اللغة «cc مرتين على الأقل»؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نعم، cc يظهر من الرمز الأول ومن الثاني",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لا، لأن فيها ثلاثة رموز c فقط"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا، لأن الظهورين متداخلان"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الرمزان \u20661\u2069–\u20662\u2069 هما cc، والرمزان \u20662\u2069–\u20663\u2069 هما cc. الأوتومات يعدّ الظهورين المتداخلين، لذلك من q2 ينقل c إلى القبول.",
+                  "hints": [
+                    "من أي مواقع في ccc يمكن أن يبدأ cc؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -3123,6 +3900,61 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l05-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "اللغة: تبدأ بـ a وطولها زوجي. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "ba"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "abca"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "abc"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "\u2066ε\u2069"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "يجب أن يتحقق الشرطان معًا. طول \u2066ε\u2069 زوجي، لكنها لا تبدأ بـ a.",
+                  "hints": [
+                    "افحص الشرط الأول، ثم الثاني. كلمة واحدة تفشل في كل شرط على الأقل."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -3388,6 +4220,23 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3، q4، q5."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l05-p04-q01",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "ما طول أقصر كلمة يقبلها أوتومات المهمة 11؟",
+                "answer": "3",
+                "feedback": {
+                  "explanation": "الكلمة تبدأ بـ aa، فطولها 2 على الأقل. أول طول بعده يقسم على 3 هو 3، مثل aab.",
+                  "hints": [
+                    "اكتب أقصر بداية مسموحة، ثم زد رمزًا بعد رمز حتى يناسب الطول شرط المهمة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -3600,6 +4449,61 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
+              "id": "m03-l06-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "صنّف الكلمات حسب لغة السؤال.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "\u2066000$$$\u2069"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "\u2066000$00$\u2069"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "\u2066000$000000$\u2069"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "\u2066000$\u2069"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "\u20660000$$\u2069"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "تبدأ الكلمة بـ \u2066000$\u2069، ثم كتلة واحدة على الأقل، وعدد الأصفار في كل كتلة يقسم على 3. الكتلة الفارغة مسموحة. في \u2066000$\u2069 لا كتلة بعد البداية.",
+                  "hints": [
+                    "افصل البداية \u2066000$\u2069 أولًا، ثم انظر إلى كل كتلة وحدها."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
               "id": "m03-l06-p01-b05",
               "type": "callout",
               "kind": "important",
@@ -3771,6 +4675,61 @@ const m03: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3، q4، q5، q6."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l06-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "اللغة: تبدأ بـ ab، طولها فردي، ولا aa فيها. صنّف الكلمات.",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "aba"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "abaab"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "abb"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "ab"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "abbab"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g1"
+                },
+                "feedback": {
+                  "explanation": "في abaab يظهر aa، وطول ab زوجي. الكلمات الثلاث الأخرى تحقّق الشروط الثلاثة.",
+                  "hints": [
+                    "افحص ثلاثة شروط بالترتيب: البداية، الطول، ثم aa."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -4146,6 +5105,37 @@ const m03: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m03-l06-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا تتذكّر الحالة q2؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "قرأنا c مرتين"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "عدد c حتى الآن أكبر من عدد d بـ 2",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "قرأنا رمزين"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل c يتقدّم حالة وكل d يرجع حالة، و a و b لا يغيّران شيئًا. جرّب cacbdc: فيها c ثلاث مرات و d مرة، والفرق 2.",
+                  "hints": [
+                    "ماذا يفعل السهم d؟ إذن الحالة لا تعدّ c وحدها."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
               "id": "m03-l06-p03-b05",
               "type": "callout",
               "kind": "important",
@@ -4169,490 +5159,9 @@ const m03: ContentModule = {
       ]
     },
     {
-      "id": "899271-m03-l07",
-      "title": "تدريبات الوحدة",
-      "order": 7,
-      "pages": [
-        {
-          "id": "899271-m03-l07-p01",
-          "title": "تدريبات الوحدة \u2066(1)\u2069",
-          "order": 1,
-          "source": {
-            "kind": "book",
-            "sourceId": "899271",
-            "pdfPageStart": 65,
-            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
-          },
-          "layout": "practice",
-          "blocks": [
-            {
-              "id": "m03-l07-p01-b01",
-              "type": "simulation",
-              "simulationType": "automaton-trace",
-              "version": 1,
-              "title": "أوتومات التمارين \u20661\u2069–\u20663\u2069 (بالضبط a مرتين)",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "automaton": {
-                  "kind": "DFA",
-                  "states": [
-                    "q0",
-                    "q1",
-                    "q2",
-                    "q3"
-                  ],
-                  "alphabet": [
-                    "a",
-                    "b",
-                    "c"
-                  ],
-                  "start": "q0",
-                  "accept": [
-                    "q2"
-                  ],
-                  "transitions": [
-                    [
-                      "q0",
-                      "a",
-                      "q1"
-                    ],
-                    [
-                      "q0",
-                      "b",
-                      "q0"
-                    ],
-                    [
-                      "q0",
-                      "c",
-                      "q0"
-                    ],
-                    [
-                      "q1",
-                      "a",
-                      "q2"
-                    ],
-                    [
-                      "q1",
-                      "b",
-                      "q1"
-                    ],
-                    [
-                      "q1",
-                      "c",
-                      "q1"
-                    ],
-                    [
-                      "q2",
-                      "a",
-                      "q3"
-                    ],
-                    [
-                      "q2",
-                      "b",
-                      "q2"
-                    ],
-                    [
-                      "q2",
-                      "c",
-                      "q2"
-                    ],
-                    [
-                      "q3",
-                      "a",
-                      "q3"
-                    ],
-                    [
-                      "q3",
-                      "b",
-                      "q3"
-                    ],
-                    [
-                      "q3",
-                      "c",
-                      "q3"
-                    ]
-                  ],
-                  "stateLabels": {
-                    "q3": "مصيدة"
-                  }
-                },
-                "words": [
-                  "aba"
-                ]
-              },
-              "fallback": {
-                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l07-p01-b02",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "في أي حالة يكون الأوتومات أعلاه بعد قراءة abaca؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "q3",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "q2"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "q1"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "q0"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "\u2066q0 -a→ q1 -b→ q1 -a→ q2 -c→ q2 -a→ q3\u2069. ثلاثة a تقود إلى المصيدة q3."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l07-p01-b03",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "classify",
-                "prompt": "صنّف الكلمات حسب الأوتومات أعلاه:",
-                "groups": [
-                  {
-                    "id": "g1",
-                    "text": "مقبولة"
-                  },
-                  {
-                    "id": "g2",
-                    "text": "مرفوضة"
-                  }
-                ],
-                "items": [
-                  {
-                    "id": "c1",
-                    "text": "aa"
-                  },
-                  {
-                    "id": "c2",
-                    "text": "bacab"
-                  },
-                  {
-                    "id": "c3",
-                    "text": "cacca"
-                  },
-                  {
-                    "id": "c4",
-                    "text": "a"
-                  },
-                  {
-                    "id": "c5",
-                    "text": "aaab"
-                  },
-                  {
-                    "id": "c6",
-                    "text": "bbb"
-                  }
-                ],
-                "assign": {
-                  "c1": "g1",
-                  "c2": "g1",
-                  "c3": "g1",
-                  "c4": "g2",
-                  "c5": "g2",
-                  "c6": "g2"
-                },
-                "feedback": {
-                  "explanation": "مقبولة الكلمات التي فيها a مرتين بالضبط: \u2066aa\u2069، \u2066bacab\u2069، \u2066cacca\u2069. أما a (مرة) و aaab (ثلاث) و bbb (صفر) فمرفوضة."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l07-p01-b04",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "trueFalse",
-                "prompt": "لو حذفنا حالة المصيدة q3 من الأوتومات أعلاه لبقي أوتومات حتميًا كاملًا.",
-                "answer": false,
-                "feedback": {
-                  "explanation": "بدون q3 لا يبقى انتقال من q2 بالرمز a، فيصبح الأوتومات غير كامل."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l07-p01-b05",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "ordering",
-                "prompt": "رتّب خطوات بناء أوتومات منتهٍ حتمي كامل:",
-                "items": [
-                  {
-                    "id": "s5",
-                    "text": "نعلّم حالات القبول"
-                  },
-                  {
-                    "id": "s4",
-                    "text": "نكرر حتى تُعالج كل الحالات"
-                  },
-                  {
-                    "id": "s3",
-                    "text": "نزور كل حالة ونكمل انتقالًا لكل رمز"
-                  },
-                  {
-                    "id": "s2",
-                    "text": "نجد أقصر كلمة ونبني لها مسارًا إلى حالة قبول"
-                  },
-                  {
-                    "id": "s1",
-                    "text": "نسأل: هل \u2066ε\u2069 في اللغة؟"
-                  }
-                ],
-                "order": [
-                  "s1",
-                  "s2",
-                  "s3",
-                  "s4",
-                  "s5"
-                ],
-                "feedback": {
-                  "explanation": "هذه خطوات البناء كما في الشرائح، بالترتيب."
-                }
-              },
-              "origin": "teacher-enrichment"
-            }
-          ]
-        },
-        {
-          "id": "899271-m03-l07-p02",
-          "title": "تدريبات الوحدة \u2066(2)\u2069",
-          "order": 2,
-          "source": {
-            "kind": "book",
-            "sourceId": "899271",
-            "pdfPageStart": 65,
-            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
-          },
-          "layout": "practice",
-          "blocks": [
-            {
-              "id": "m03-l07-p02-b01",
-              "type": "simulation",
-              "simulationType": "automaton-trace",
-              "version": 1,
-              "title": "أوتومات التمارين \u20666\u2069–\u20668\u2069 (تبدأ بـ a وطولها زوجي)",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "automaton": {
-                  "kind": "DFA",
-                  "states": [
-                    "q0",
-                    "q1",
-                    "q2",
-                    "q3"
-                  ],
-                  "alphabet": [
-                    "a",
-                    "b",
-                    "c"
-                  ],
-                  "start": "q0",
-                  "accept": [
-                    "q2"
-                  ],
-                  "transitions": [
-                    [
-                      "q0",
-                      "a",
-                      "q1"
-                    ],
-                    [
-                      "q0",
-                      "b",
-                      "q3"
-                    ],
-                    [
-                      "q0",
-                      "c",
-                      "q3"
-                    ],
-                    [
-                      "q1",
-                      "a",
-                      "q2"
-                    ],
-                    [
-                      "q1",
-                      "b",
-                      "q2"
-                    ],
-                    [
-                      "q1",
-                      "c",
-                      "q2"
-                    ],
-                    [
-                      "q2",
-                      "a",
-                      "q1"
-                    ],
-                    [
-                      "q2",
-                      "b",
-                      "q1"
-                    ],
-                    [
-                      "q2",
-                      "c",
-                      "q1"
-                    ],
-                    [
-                      "q3",
-                      "a",
-                      "q3"
-                    ],
-                    [
-                      "q3",
-                      "b",
-                      "q3"
-                    ],
-                    [
-                      "q3",
-                      "c",
-                      "q3"
-                    ]
-                  ],
-                  "stateLabels": {
-                    "q1": "فردي",
-                    "q2": "زوجي",
-                    "q3": "مصيدة"
-                  }
-                },
-                "words": [
-                  "ab"
-                ]
-              },
-              "fallback": {
-                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l07-p02-b02",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "trueFalse",
-                "prompt": "الأوتومات أعلاه يقبل الكلمة abca.",
-                "answer": true,
-                "feedback": {
-                  "explanation": "\u2066q0 -a→ q1 -b→ q2 -c→ q1 -a→ q2\u2069، و q2 حالة قبول (تبدأ بـ a وطولها 4)."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l07-p02-b03",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "ما أقصر الكلمات المقبولة في الأوتومات أعلاه؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "\u2066aa\u2069، \u2066ab\u2069، \u2066ac\u2069",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "a"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "ab فقط"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "\u2066ε\u2069"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "أقصر كلمة تبدأ بـ a وطولها زوجي طولها \u20662\u2069: \u2066aa\u2069، \u2066ab\u2069، \u2066ac\u2069."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l07-p02-b04",
-              "type": "practice",
-              "reveal": true,
-              "question": {
-                "kind": "multipleChoice",
-                "prompt": "أوتومات حتمي كامل للغة «الكلمات فوق \u2066{a,b}\u2069 التي تنتهي بـ ab». كم حالة يكفي؟",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "3",
-                    "correct": true
-                  },
-                  {
-                    "id": "o2",
-                    "text": "2"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "4"
-                  },
-                  {
-                    "id": "o4",
-                    "text": "5"
-                  }
-                ],
-                "feedback": {
-                  "explanation": "تكفي ثلاث حالات: لم يبدأ التسلسل، آخر رمز a، آخر رمزين ab (قبول)."
-                }
-              },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l07-p02-b05",
-              "type": "practice",
-              "question": {
-                "kind": "shortInput",
-                "prompt": "كم حالة في أوتومات المهمة 11 (تبدأ بـ aa وطولها يقسم على 3)، بما فيها حالة المصيدة؟",
-                "answer": "6",
-                "feedback": {
-                  "explanation": "\u2066q0\u2069، \u2066q1\u2069، \u2066q2\u2069، \u2066q3\u2069، \u2066q4\u2069 (مصيدة)، q5 — ست حالات."
-                }
-              },
-              "origin": "teacher-enrichment"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "899271-m03-l08",
       "title": "نحلّ معًا",
-      "order": 8,
+      "order": 7,
       "pages": [
         {
           "id": "899271-m03-l08-p01",
@@ -5246,6 +5755,645 @@ const m03: ContentModule = {
               "fallback": {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
               },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899271-m03-l07",
+      "title": "تدريبات الوحدة",
+      "order": 8,
+      "pages": [
+        {
+          "id": "899271-m03-l07-p01",
+          "title": "تدريبات الوحدة \u2066(1)\u2069",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 65,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+          },
+          "layout": "practice",
+          "blocks": [
+            {
+              "id": "m03-l07-p01-b01",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "أوتومات التمارين \u20661\u2069–\u20663\u2069 (بالضبط a مرتين)",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "DFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2",
+                    "q3"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q0",
+                      "c",
+                      "q0"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "c",
+                      "q1"
+                    ],
+                    [
+                      "q2",
+                      "a",
+                      "q3"
+                    ],
+                    [
+                      "q2",
+                      "b",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "c",
+                      "q2"
+                    ],
+                    [
+                      "q3",
+                      "a",
+                      "q3"
+                    ],
+                    [
+                      "q3",
+                      "b",
+                      "q3"
+                    ],
+                    [
+                      "q3",
+                      "c",
+                      "q3"
+                    ]
+                  ],
+                  "stateLabels": {
+                    "q3": "مصيدة"
+                  }
+                },
+                "words": [
+                  "aba"
+                ]
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p01-b02",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في أي حالة يكون الأوتومات أعلاه بعد قراءة abaca؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "q3",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "q2"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "q1"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "q0"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "\u2066q0 -a→ q1 -b→ q1 -a→ q2 -c→ q2 -a→ q3\u2069. ثلاثة a تقود إلى المصيدة q3."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p01-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "classify",
+                "prompt": "صنّف الكلمات حسب الأوتومات أعلاه:",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "مرفوضة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "aa"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "bacab"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "cacca"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "a"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "aaab"
+                  },
+                  {
+                    "id": "c6",
+                    "text": "bbb"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g1",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g2",
+                  "c6": "g2"
+                },
+                "feedback": {
+                  "explanation": "مقبولة الكلمات التي فيها a مرتين بالضبط: \u2066aa\u2069، \u2066bacab\u2069، \u2066cacca\u2069. أما a (مرة) و aaab (ثلاث) و bbb (صفر) فمرفوضة."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p01-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "لو حذفنا حالة المصيدة q3 من الأوتومات أعلاه لبقي أوتومات حتميًا كاملًا.",
+                "answer": false,
+                "feedback": {
+                  "explanation": "بدون q3 لا يبقى انتقال من q2 بالرمز a، فيصبح الأوتومات غير كامل."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p01-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "ordering",
+                "prompt": "رتّب خطوات بناء أوتومات منتهٍ حتمي كامل:",
+                "items": [
+                  {
+                    "id": "s5",
+                    "text": "نعلّم حالات القبول"
+                  },
+                  {
+                    "id": "s4",
+                    "text": "نكرر حتى تُعالج كل الحالات"
+                  },
+                  {
+                    "id": "s3",
+                    "text": "نزور كل حالة ونكمل انتقالًا لكل رمز"
+                  },
+                  {
+                    "id": "s2",
+                    "text": "نجد أقصر كلمة ونبني لها مسارًا إلى حالة قبول"
+                  },
+                  {
+                    "id": "s1",
+                    "text": "نسأل: هل \u2066ε\u2069 في اللغة؟"
+                  }
+                ],
+                "order": [
+                  "s1",
+                  "s2",
+                  "s3",
+                  "s4",
+                  "s5"
+                ],
+                "feedback": {
+                  "explanation": "هذه خطوات البناء كما في الشرائح، بالترتيب."
+                }
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m03-l07-p02",
+          "title": "تدريبات الوحدة \u2066(2)\u2069",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 65,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+          },
+          "layout": "practice",
+          "blocks": [
+            {
+              "id": "m03-l07-p02-b01",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "أوتومات التمارين \u20666\u2069–\u20668\u2069 (تبدأ بـ a وطولها زوجي)",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "DFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2",
+                    "q3"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q3"
+                    ],
+                    [
+                      "q0",
+                      "c",
+                      "q3"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q2"
+                    ],
+                    [
+                      "q1",
+                      "c",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q2",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "q2",
+                      "c",
+                      "q1"
+                    ],
+                    [
+                      "q3",
+                      "a",
+                      "q3"
+                    ],
+                    [
+                      "q3",
+                      "b",
+                      "q3"
+                    ],
+                    [
+                      "q3",
+                      "c",
+                      "q3"
+                    ]
+                  ],
+                  "stateLabels": {
+                    "q1": "فردي",
+                    "q2": "زوجي",
+                    "q3": "مصيدة"
+                  }
+                },
+                "words": [
+                  "ab"
+                ]
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p02-b02",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "الأوتومات أعلاه يقبل الكلمة abca.",
+                "answer": true,
+                "feedback": {
+                  "explanation": "\u2066q0 -a→ q1 -b→ q2 -c→ q1 -a→ q2\u2069، و q2 حالة قبول (تبدأ بـ a وطولها 4)."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p02-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما أقصر الكلمات المقبولة في الأوتومات أعلاه؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066aa\u2069، \u2066ab\u2069، \u2066ac\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "a"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ab فقط"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "\u2066ε\u2069"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "أقصر كلمة تبدأ بـ a وطولها زوجي طولها \u20662\u2069: \u2066aa\u2069، \u2066ab\u2069، \u2066ac\u2069."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p02-b04",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أوتومات حتمي كامل للغة «الكلمات فوق \u2066{a,b}\u2069 التي تنتهي بـ ab». كم حالة يكفي؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "3",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "2"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "4"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "5"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "تكفي ثلاث حالات: لم يبدأ التسلسل، آخر رمز a، آخر رمزين ab (قبول)."
+                }
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p02-b05",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "كم حالة في أوتومات المهمة 11 (تبدأ بـ aa وطولها يقسم على 3)، بما فيها حالة المصيدة؟",
+                "answer": "6",
+                "feedback": {
+                  "explanation": "\u2066q0\u2069، \u2066q1\u2069، \u2066q2\u2069، \u2066q3\u2069، \u2066q4\u2069 (مصيدة)، q5 — ست حالات."
+                }
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m03-l07-p03",
+          "title": "خلاصة الوحدة 3",
+          "order": 3,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 65,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 65"
+          },
+          "blocks": [
+            {
+              "id": "m03-l07-p03-b01",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نبدأ من "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وأقصر كلمة، ثم نكمل الأسهم الناقصة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "كل حالة تتذكّر معلومة محدودة: آخر رمز، أو عددًا حتى حدّ معيّن، أو باقي قسمة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "إذا لم يبقَ أمل في القبول، ننتقل إلى حالة مصيدة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "قبل التسليم: سهم لكل رمز من كل حالة، ثم تجربة كلمات من الجهتين."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p03-b02",
+              "type": "table",
+              "headers": [
+                "خطأ شائع",
+                "الصواب"
+              ],
+              "rows": [
+                [
+                  "بالضبط مرتين تعني أن نبقى في القبول بعد المرة الثالثة",
+                  "المرة الثالثة تقود إلى المصيدة. البقاء يناسب على الأقل مرتين"
+                ],
+                [
+                  "نفحص بكلمات من اللغة فقط",
+                  "نفحص أيضًا كلمات قريبة يجب أن تُرفض"
+                ],
+                [
+                  "بعد انقطاع التسلسل نرجع دائمًا إلى البداية",
+                  "نسأل أولًا: هل الرمز الأخير بداية جديدة للتسلسل؟"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p03-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يجب أن تتذكّر الآلة كي تقبل الكلمات التي عدد a فيها يقبل القسمة على 3؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "عدد a كله"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "باقي قسمة عدد a على 3",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "آخر رمز قرأناه"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "طول الكلمة"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "للباقي ثلاث قيم فقط: 0 و 1 و 2، فتكفي ثلاث حالات. العدد كله لا حدّ له، فلا تكفيه حالات منتهية."
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m03-l07-p03-b04",
+              "type": "table",
+              "headers": [
+                "في كتاب «حلول امتحانات بجروت»",
+                "كيف تفيدك هذه الوحدة؟"
+              ],
+              "rows": [
+                [
+                  "بجروت صيف 2024 · السؤال 9 ب \u2066(2)\u2069",
+                  "نبني أوتومات لشرطين معًا"
+                ],
+                [
+                  "امتحان تجريبي 7 · السؤال 7 ب \u2066(2)\u2069",
+                  "باقي قسمة مع منع تسلسل"
+                ],
+                [
+                  "بجروت موعد بديل صيف 2026 · السؤال 9 أ",
+                  "نعطي كل حالة دورًا ونكمل الأسهم"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l07-p03-b05",
+              "type": "callout",
+              "kind": "tip",
+              "title": "الخطوة التالية",
+              "spans": [
+                {
+                  "text": "إذا أجبت عن السؤال أعلاه وحدك وفهمت الأخطاء الشائعة، فانتقل إلى الوحدة 4: "
+                },
+                {
+                  "text": "اتحاد اللغات المنتظمة وتقاطعها",
+                  "style": "strong"
+                },
+                {
+                  "text": ". وإلا فارجع إلى صفحة «نحلّ معًا» في هذه الوحدة، ثم إلى التدريبات."
+                }
+              ],
               "origin": "teacher-enrichment"
             }
           ]
