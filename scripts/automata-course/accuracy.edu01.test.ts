@@ -10,6 +10,8 @@ import path from "node:path";
 import { readAutomatonConfig, runAutomaton, splitWord, type Machine } from "../../src/learning/activities/automaton";
 // @ts-expect-error — plain ESM authoring tools, untyped on purpose.
 import { dfa, pda } from "./dsl.mjs";
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { isolate } from "./rtl.mjs";
 // @ts-expect-error — the API is CommonJS JavaScript.
 import { tokenize } from "../../api/src/lib/assistant/retrieval-text.js";
 
@@ -66,6 +68,16 @@ describe("notation is shown in its own order", () => {
   it("two Latin symbols with an arrow or a mark between them are two runs (q0 ← q1; aa. q1)", () => {
     const left = TEXTS.filter(([, s]) => /[A-Za-z0-9][.:،؛]? ?[←–—]? ?[A-Za-z]/.test(outside(s).replace(/[A-Za-z]{2,}(?: [A-Za-z]{2,})+/g, "")) && /[A-Za-z0-9](?:[.:] | ?[←–—] ?)[A-Za-z]/.test(outside(s)));
     expect(left.map(([at, s]) => at + " «" + s.slice(0, 80) + "»")).toEqual([]);
+  });
+  // EDU-16 — a bracket-like sign is mirrored by the browser when the line around it is Arabic: «تكتب <» was read «تكتب >»
+  it("a sign that turns round (< > ⊆ ⊂) standing alone in an Arabic sentence is isolated; ∈ between Arabic names is not", () => {
+    const left = TEXTS.filter(([, s]) => /[\u0600-\u06ff]/.test(s) && /(?:^|[\s«(])[<>⊆⊂⊇⊃](?=$|[\s»).،,:؛])/.test(outside(s)) && !/\{[^}]*\|/.test(s));
+    expect(left.map(([at, s]) => at + " «" + s.slice(0, 80) + "»")).toEqual([]);
+    expect(isolate("تكتب <، فالأوّل أصغر")).toBe("تكتب \u2066<\u2069، فالأوّل أصغر");
+    expect(isolate("المخرَج: ├ ∆ 1 >.")).toBe("المخرَج: \u2066├ ∆ 1 >\u2069.");
+    expect(isolate("الإشارة ⊆ تعني مجموعة جزئية")).toBe("الإشارة \u2066⊆\u2069 تعني مجموعة جزئية");
+    expect(isolate("أحمد ∈ {أحمد، سامي}")).toBe("أحمد ∈ {أحمد، سامي}");
+    expect(isolate("إذا كان n < 3 نتوقّف")).toBe("إذا كان \u2066n < 3\u2069 نتوقّف");
   });
   it("the marks are balanced, never nested, and never hold the Arabic word of a stack operation", () => {
     for (const [at, s] of TEXTS) {
