@@ -4,8 +4,9 @@
 //
 // CORRECTNESS BY CONSTRUCTION (the same rule as the 21G.2 summary cache). A cached document is used only when its ETag equals
 // the ETag the listing reports for that blob RIGHT NOW — so any change by any writer is downloaded again, and a blob listed
-// without an ETag is always downloaded. The cache keeps the document TEXT and parses a fresh object on every hit, so no request
-// can see another request's mutation. It is never an authority: an empty or evicted cache only means more downloads.
+// without an ETag is always downloaded. The cache keeps the document's JSON (as UTF-8 bytes since MC1) and parses a fresh
+// object on every hit, so no request can see another request's mutation. It is never an authority: an empty or evicted cache
+// only means more downloads.
 //
 // Bounded: least-recently-used eviction above maxEntries documents or maxBytes per container. Phase S.2 — keyed by the
 // container's storage URL: production builds a NEW container client for every request (BlobServiceClient.fromConnectionString
