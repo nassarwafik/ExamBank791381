@@ -8,7 +8,7 @@ const AB = ["a", "b"];
 const E = md => ADDED(P(md));
 const HEAD = (t, l) => ADDED(H(t, l));
 /** A table cell is plain text in the Reader: an authored mark would be shown as it is. */
-const T = (headers, rows, opts) => {
+export const T = (headers, rows, opts) => {
   if (/\*\*|`/.test(JSON.stringify([headers, rows, opts ?? {}]))) throw new Error("a mark (** or `) in a table: " + headers.join(" | "));
   return ADDED(TABLE(headers, rows, opts));
 };

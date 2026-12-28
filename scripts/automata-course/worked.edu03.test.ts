@@ -34,6 +34,10 @@ describe("EDU-03 — the pages", () => {
     expect(() => W.WORKED(all)).not.toThrow();
     for (const k of Object.keys(all)) { expect(() => W.WORKED({ ...all, [k]: "" }), k).toThrow(/missing/); if (Array.isArray(all[k as keyof typeof all])) expect(() => W.WORKED({ ...all, [k]: [] }), k).toThrow(/missing/); }
   });
+  it("a mark in a table cell or caption stops the build", () => {
+    expect(() => W.T(["h"], [["x"]])).not.toThrow();
+    for (const args of [[["h"], [["**x**"]]], [["h"], [["`x`"]]], [["**h**"], [["x"]]], [["h"], [["x"]], { caption: "`c`" }]]) expect(() => (W.T as (...a: unknown[]) => unknown)(...args)).toThrow(/a mark/);
+  });
   it("no table cell, title or caption shows an authored mark (** or a backtick)", () => {
     for (const p of ours) for (const b of p.blocks.filter(b => b.type === "table" || b.type === "heading")) expect(text([b.headers, b.rows, b.caption, b.text, b.title]), b.id).not.toMatch(/\*\*|`/);
   });
