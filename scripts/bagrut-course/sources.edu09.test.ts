@@ -9,7 +9,10 @@ import { buildCourse as buildAutomata } from "../build-automata-course.mjs";
 import { isFrameBlock } from "../automata-course/structure.mjs";   // EDU-02: the opening and closing pages; its lessons are read in another order, so the ids are sorted
 // @ts-expect-error — plain ESM authoring tools, untyped on purpose.
 import { isCheckBlock } from "../automata-course/checks.mjs";   // EDU-07: a check has its own id (-q01)
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { isFigure, STAR_PAGE_ID } from "../automata-course/figures.mjs";   // EDU-04: so has a figure (-v01); one page added
 import { WORKED_PAGE_IDS } from "../automata-course/worked.mjs";   // EDU-03: pages added at the end of lessons after this baseline
+import { isLevelBlock } from "../automata-course/levels.mjs";   // EDU-08: the pages of levels
 
 type Block = { id: string; type: string; origin: string; kind?: string; title?: string; spans?: { text: string }[]; rows?: string[][]; caption?: string };
 type Page = { id: string; title: string; blocks: Block[]; source: { sourceNote?: string; exam?: string; pdfPageStart: number } };
@@ -123,7 +126,7 @@ describe("the Bagrut questions of 899271 come from the course's slides", () => {
     expect(text(bagrut[4].blocks.at(-1)!)).toContain("ليس سلّم تصحيح رسميًّا");
   });
   it("no published block id moved: without the six notes the ids and kinds are the baseline's", () => {
-    const ids = book.flatMap(pages).flatMap(p => p.blocks).filter(b => b.title !== "من أين هذا السؤال؟" && !/^m03-l02-p0[34]-/.test(b.id) /* the aa lesson (EDU-05) came through main later */ && !WORKED_PAGE_IDS.some(id => b.id.startsWith(id + "-")) && !isFrameBlock(b.id) && !isCheckBlock(b.id)).map(b => b.id + " " + b.type).sort();
+    const ids = book.flatMap(pages).flatMap(p => p.blocks).filter(b => b.title !== "من أين هذا السؤال؟" && !/^m03-l02-p0[34]-/.test(b.id) /* the aa lesson (EDU-05) came through main later */ && !WORKED_PAGE_IDS.some(id => b.id.startsWith(id + "-")) && !isFrameBlock(b.id) && !isCheckBlock(b.id) && !isFigure(b.id) && !isLevelBlock(b.id) && !b.id.startsWith(STAR_PAGE_ID)).map(b => b.id + " " + b.type).sort();
     expect(createHash("sha256").update(ids.join("\n")).digest("hex")).toBe("473424c8067035327c857d35bf61f16f6c1ccd8a28c5f9c491cf953897762943");
   });
 });

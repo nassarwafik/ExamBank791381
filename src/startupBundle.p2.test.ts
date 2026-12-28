@@ -20,7 +20,8 @@ describe("P2 — startup modules keep the teacher's shell and the question type 
     expect(runtimeImportsOf(app)).not.toContain("./shell/TeacherAppShell");
     expect(runtimeImportsOf(read("session/useTeacherSession.ts"))).not.toContain("../shell/TeacherAppShell");   // H2-2: the session loads with the page
     expect(runtimeImportsOf(app)).toContain("./shell/TeacherAppShellGate");
-    expect(runtimeImportsOf(read("shell/teacherAppShellPreload.ts"))).toEqual([]);   // the preload reaches the shell only through import()
+    expect(runtimeImportsOf(read("shell/teacherAppShellPreload.ts"))).toEqual(["../flatExam/builderPagePreload"]);   // the preload reaches the shell only through import()
+    expect(runtimeImportsOf(read("flatExam/builderPagePreload.ts"))).toEqual([]);   // H2-5: and the builder page likewise
     expect(read("shell/TeacherAppShellGate.tsx")).toMatch(/lazy\(lazyWithRetry\(\(\) => import\("\.\/TeacherAppShell"\), "teacher-app-shell"\)\)/);
   });
 
@@ -38,10 +39,18 @@ describe("P2 — startup modules keep the teacher's shell and the question type 
 
   it("App.tsx imports nothing at runtime from ./examTypes (its catalog snapshots would come along); isStructuredExam is in ./examShape", () => {
     expect(runtimeImportsOf(app)).not.toContain("./examTypes");
-    for (const hook of ["session/useTeacherSession.ts", "flatExam/useLegacyExamEditor.ts", "flatExam/useSavedExams.ts", "flatExam/useExamTemplates.ts"]) expect(runtimeImportsOf(read(hook)), hook).not.toContain("../examTypes");   // the hooks taken out of it
+    for (const hook of ["session/useTeacherSession.ts", "flatExam/useLegacyExamEditor.ts", "flatExam/useSavedExams.ts", "flatExam/useExamTemplates.ts", "flatExam/useExamRequest.ts", "signin/LoginPage.tsx", "session/StudentEntry.tsx"]) expect(runtimeImportsOf(read(hook)), hook).not.toContain("../examTypes");   // the hooks taken out of it
     expect(runtimeImportsOf(app)).toContain("./examShape");
     expect(runtimeImportsOf(read("examShape.ts"))).toEqual([]);                    // the shape test needs nothing at runtime
     expect(read("examTypes.ts")).toMatch(/export \{ isStructuredExam \} from "\.\/examShape";/);   // every other caller is unchanged
+  });
+
+  it("App.tsx loads the builder page through its gate, never by a static import (H2-5)", () => {
+    for (const page of ["TeacherBuilderPage", "BuilderSetup", "FlatExamView"]) expect(runtimeImportsOf(app)).not.toContain("./flatExam/" + page);
+    expect(runtimeImportsOf(app)).toContain("./flatExam/TeacherBuilderPageGate");
+    expect(runtimeImportsOf(read("flatExam/TeacherBuilderPageGate.tsx"))).not.toContain("./TeacherBuilderPage");
+    // the page's stylesheets stay in App.tsx: loaded late they would come after the app's own and change the cascade
+    for (const page of ["TeacherBuilderPage", "BuilderSetup", "FlatExamView"]) expect(runtimeImportsOf(read("flatExam/" + page + ".tsx")).filter(s => s.endsWith(".css")), page).toEqual([]);
   });
 
   it("App.tsx keeps useFocusTrap and IconButton in the initial graph (review fix 1: the Reader's first-load headroom)", () => {

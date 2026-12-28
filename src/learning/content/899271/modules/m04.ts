@@ -1214,7 +1214,13 @@ const m04: ContentModule = {
                 "words": [
                   "abba",
                   "ba"
-                ]
+                ],
+                "meanings": {
+                  "q0": "لم نقرأ شيئًا بعد",
+                  "q1": "قرأنا a فقط",
+                  "q2": "بدأت الكلمة بـ ab",
+                  "q3": "بداية الكلمة ليست ab"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3."
@@ -1273,7 +1279,11 @@ const m04: ContentModule = {
                 "words": [
                   "ab",
                   "aba"
-                ]
+                ],
+                "meanings": {
+                  "p0": "عدد الرموز المقروءة زوجي",
+                  "p1": "عدد الرموز المقروءة فردي"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: DFA بحالات p0، p1."
@@ -1343,7 +1353,12 @@ const m04: ContentModule = {
                 "words": [
                   "baab",
                   "abab"
-                ]
+                ],
+                "meanings": {
+                  "t0": "لم يظهر aa، والرمز الأخير ليس a",
+                  "t1": "لم يظهر aa، والرمز الأخير a",
+                  "t2": "ظهر aa"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: DFA بحالات t0، t1، t2."
@@ -3346,7 +3361,11 @@ const m04: ContentModule = {
                   "babab",
                   ""
                 ],
-                "word": "baaabb"
+                "word": "baaabb",
+                "meanings": {
+                  "q0": "الرمز الأخير ليس a",
+                  "q1": "الرمز الأخير a"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
@@ -3868,9 +3887,357 @@ const m04: ContentModule = {
       "order": 5,
       "pages": [
         {
+          "id": "899271-m04-l04-p04",
+          "title": "مستواك في الوحدة 4",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 59,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 59"
+          },
+          "blocks": [
+            {
+              "id": "m04-l04-p04-b01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في هذه الصفحة أربعة أسئلة، من الأسهل إلى الأصعب. توقّف عند أول سؤال لم تنجح فيه وحدك: هذا هو مستواك الآن في هذه الوحدة. افتح الصفحة المكتوبة تحته، ثم عد إليه."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p04-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "الفكرة بأبسط الكلمات",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p04-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "نشغّل أوتوماتين معًا على الكلمة نفسها، ونكتب أين كل واحد منهما: هذا هو "
+                },
+                {
+                  "text": "الزوج",
+                  "style": "strong"
+                },
+                {
+                  "text": ". «تقاطع» يعني أن يقبل "
+                },
+                {
+                  "text": "الاثنان",
+                  "style": "strong"
+                },
+                {
+                  "text": ". «اتحاد» يعني أن يقبل "
+                },
+                {
+                  "text": "واحد على الأقل",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p04-b04",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 1: تأسيسي",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p04-b05",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما \u2066{a, ab} ∩ {ab, ba}\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{ab}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{a, ab, ba}\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "∅"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "\u2066{a, ba}\u2069"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "التقاطع هو الكلمات الموجودة في اللغتين معًا، وهي ab فقط.",
+                  "hints": [
+                    "أي كلمة تراها في المجموعتين؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m04-l01-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m04-l04-p04-b06",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 2: متوسط",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p04-b07",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "بالرمز a ينتقل الأول من q0 إلى q1، والثاني من p1 إلى p0. نحن في الزوج q0p1 وقرأنا a. ما الزوج التالي؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "q1p0",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "q0p0"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "q1p1"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "q0p1"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل أوتومات يمشي وحده على الرمز نفسه: الأول إلى q1، والثاني إلى p0.",
+                  "hints": [
+                    "حرّك الأول، ثم حرّك الثاني، ثم اكتب الاثنين معًا."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m04-l02-p02",
+              "studyEligible": false
+            },
+            {
+              "id": "m04-l04-p04-b08",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 3: متقدم",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p04-b09",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في الأوتومات الأول 3 حالات، وفي الثاني 4. كم زوجًا على الأكثر في أوتومات الضرب؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "7"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "12",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "4"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "24"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "لكل حالة من الثلاث أربعة أزواج: \u20663 · 4 = 12\u2069. وقد نصل إلى أقل من ذلك.",
+                  "hints": [
+                    "كم زوجًا تبدأ به الحالة q0؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m04-l02-p05",
+              "studyEligible": false
+            },
+            {
+              "id": "m04-l04-p04-b10",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 4: البجروت",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p04-b11",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "حالة القبول في الأول q1، وفي الثاني p0. الأزواج التي وصلنا إليها: q0p0 و q1p0 و q1p1 و q0p1. كم منها حالة قبول في أوتومات الاتحاد؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "1"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "2"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "3",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "4"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "يكفي أن يقبل واحد: q0p0 و q1p0 و q1p1. أما q0p1 فلا يقبل فيه أحد.",
+                  "hints": [
+                    "افحص كل زوج: هل فيه q1 أو p0؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m04-l02-p07",
+              "studyEligible": false
+            },
+            {
+              "id": "m04-l04-p04-b12",
+              "type": "table",
+              "caption": "ماذا أتدرّب الآن؟",
+              "headers": [
+                "مستواك",
+                "تدرّب على هذه الصفحات"
+              ],
+              "rows": [
+                [
+                  "تأسيسي",
+                  "اتحاد لغتين وتقاطعهما · مثال 1: لغات منتهية"
+                ],
+                [
+                  "متوسط",
+                  "خطوات الخوارزمية · مثال محلول: جدول الأزواج سطرًا سطرًا"
+                ],
+                [
+                  "متقدم",
+                  "أكمل جدول الأزواج، ثم ابنِ وحدك · نحلّ معًا: أوتومات الاتحاد"
+                ],
+                [
+                  "مستوى البجروت",
+                  "أين الخطأ؟ أوتومات ناقص في الاتحاد · نحلّ معًا: لماذا نحذف ما لا يمكن الوصول إليه؟ · تدريبات الوحدة \u2066(2)\u2069"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l04-p04-b13",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "للتعمّق: في الأولى وليست في الثانية",
+              "prompt": [
+                {
+                  "text": "نريد أوتومات للكلمات التي في "
+                },
+                {
+                  "text": "L1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "وليست",
+                  "style": "strong"
+                },
+                {
+                  "text": " في "
+                },
+                {
+                  "text": "L2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". ماذا نغيّر في أوتومات الضرب؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "الأزواج والأسهم تبقى كما هي: ما زلنا نشغّل الاثنين معًا."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "يتغيّر شيء واحد: أي الأزواج حالات قبول."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "زوج القبول هو الذي يقبل فيه الأول "
+                    },
+                    {
+                      "text": "ولا",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " يقبل فيه الثاني."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "تحذير: يجب أن يكون الأوتومات الثاني كاملًا. إذا توقّف لأن سهمًا ناقص، فالكلمة ليست في "
+                    },
+                    {
+                      "text": "L2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ويجب أن نقبلها إذا قبلها الأول."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "الطريقة نفسها تخدم التقاطع والاتحاد والطرح. الفرق كلّه في اختيار حالات القبول."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
           "id": "899271-m04-l04-p01",
           "title": "تدريبات الوحدة \u2066(1)\u2069",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -4036,7 +4403,7 @@ const m04: ContentModule = {
         {
           "id": "899271-m04-l04-p02",
           "title": "تدريبات الوحدة \u2066(2)\u2069",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -4322,7 +4689,7 @@ const m04: ContentModule = {
         {
           "id": "899271-m04-l04-p03",
           "title": "خلاصة الوحدة 4",
-          "order": 3,
+          "order": 4,
           "source": {
             "kind": "book",
             "sourceId": "899271",
