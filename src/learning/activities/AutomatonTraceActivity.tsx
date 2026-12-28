@@ -3,6 +3,7 @@ import type { LearningActivityProps } from "./engine";
 import { gridLayout, readAutomatonConfig } from "./automaton";
 import { buildScene } from "./automatonScene";
 import { AutomatonPlayer } from "./AutomatonPlayer";
+import { AutoRun, RunDetails } from "./AutomatonRunDetails";
 import { useLabMachineOpener } from "../../studentTools/automataLabHandoff";
 
 /**
@@ -15,7 +16,8 @@ import { useLabMachineOpener } from "../../studentTools/automataLabHandoff";
  *   • the stack beside it for a push-down automaton, the tape and its head for a Turing machine;
  *   • one Arabic sentence per step, and at the end «مقبولة» / «مرفوضة» in words (never by colour alone);
  *   • the transition table (an accessible equivalent of the drawing), the moves of this step marked.
- * The machine is data (automaton.ts reads and runs it); nothing from content is executed. No timers, no network, no persistence:
+ * The machine is data (automaton.ts reads and runs it); nothing from content is executed. EDU-06 adds the run playing
+ * by itself at the learner's press (never with reduced motion), its record, an NFA's paths and a proven endless run. No network, no persistence:
  * the shell's reset returns to the block's first word and step.
  */
 // The player itself (the word, the steps, the drawing, the stack / tape, the table) is AutomatonPlayer.tsx, shared with the automata
@@ -37,6 +39,7 @@ export default function AutomatonTraceActivity({ block, commands, emit, reducedM
   return (
     <>
       <AutomatonPlayer key={commands.reset} machine={cfg.machine} scene={scene} words={cfg.words} initialWord={cfg.word} reducedMotion={reducedMotion}
+        controls={view => <AutoRun view={view} reducedMotion={reducedMotion} />} details={view => <RunDetails view={view} meanings={block.config?.meanings} />}
         onStep={(step, of) => emit({ type: "interaction", activityId: block.id, name: "automaton-step", detail: { step, of } })}
         onRun={(length, verdict) => emit({ type: "interaction", activityId: block.id, name: "automaton-run", detail: { length, verdict } })} />
       {openInLab && (
