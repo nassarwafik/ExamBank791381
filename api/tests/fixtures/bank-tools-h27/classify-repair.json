@@ -1,0 +1,250 @@
+{
+ "saved": {
+  "response": {
+   "status": 200,
+   "jsonBody": {
+    "ok": true,
+    "complete": false,
+    "previewOnly": false,
+    "savedToBank": true,
+    "sourceId": "src-a",
+    "repairedIndexEntries": 2,
+    "processed": 0,
+    "remainingPending": 2,
+    "remainingInSource": 1,
+    "message": "Index repaired from source classifications; no new model classification in this call."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json",
+   "read bank/sources/src-a.json",
+   "read bank/index/questions-index.json",
+   "write bank/index/questions-index.json application/json; charset=utf-8"
+  ],
+  "ai": [],
+  "stored": {
+   "bank/index/questions-index.json": {
+    "schemaVersion": 1,
+    "questions": [
+     {
+      "id": "q1",
+      "sourceId": "src-a",
+      "reviewStatus": "classified",
+      "section": "BASIC",
+      "topic": "T1",
+      "secondaryTopics": [
+       "T2"
+      ],
+      "difficulty": 2,
+      "difficultyLabel": "س",
+      "familyKey": "f",
+      "hasCLI": true,
+      "requiresCalculation": false,
+      "needsReview": false,
+      "classificationConfidence": 0.5
+     },
+     {
+      "id": "q2",
+      "sourceId": "src-a",
+      "reviewStatus": "needs-review",
+      "section": "LEGACY",
+      "topic": "T9",
+      "secondaryTopics": [],
+      "difficulty": 4,
+      "difficultyLabel": null,
+      "familyKey": null,
+      "hasCLI": false,
+      "requiresCalculation": false,
+      "needsReview": true,
+      "classificationConfidence": null
+     },
+     {
+      "id": "gone",
+      "sourceId": "src-a",
+      "reviewStatus": "pending"
+     },
+     {
+      "id": "o",
+      "sourceId": "other",
+      "reviewStatus": "pending"
+     }
+    ],
+    "updatedAt": "2026-03-04T05:06:07.000Z"
+   },
+   "bank/sources/src-a.json": {
+    "sourceId": "src-a",
+    "questions": [
+     {
+      "id": "q1",
+      "sourceId": "src-a",
+      "section": "BASIC",
+      "text": "نص q1",
+      "reviewStatus": "classified",
+      "flags": {
+       "hasCLI": true
+      },
+      "assets": [],
+      "classification": {
+       "status": "classified",
+       "topic": "T1",
+       "secondaryTopics": [
+        "T2"
+       ],
+       "difficulty": 2,
+       "difficultyLabel": "س",
+       "difficultyConfidence": 0.5,
+       "familyKey": "f"
+      }
+     },
+     {
+      "id": "q2",
+      "sourceId": "src-a",
+      "section": "",
+      "text": "نص q2",
+      "reviewStatus": "needs-review",
+      "flags": {},
+      "assets": [],
+      "topic": "T9",
+      "difficulty": 4,
+      "classification": {}
+     }
+    ]
+   }
+  }
+ },
+ "preview": {
+  "response": {
+   "status": 200,
+   "jsonBody": {
+    "ok": true,
+    "complete": false,
+    "previewOnly": true,
+    "savedToBank": false,
+    "sourceId": "src-a",
+    "repairedIndexEntries": 2,
+    "processed": 0,
+    "remainingPending": 2,
+    "remainingInSource": 1,
+    "message": "Index repaired from source classifications; no new model classification in this call."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json",
+   "read bank/sources/src-a.json"
+  ],
+  "ai": [],
+  "stored": {
+   "bank/index/questions-index.json": {
+    "schemaVersion": 1,
+    "questions": [
+     {
+      "id": "q1",
+      "sourceId": "src-a",
+      "reviewStatus": "pending"
+     },
+     {
+      "id": "q2",
+      "sourceId": "src-a",
+      "reviewStatus": "pending"
+     },
+     {
+      "id": "gone",
+      "sourceId": "src-a",
+      "reviewStatus": "pending"
+     },
+     {
+      "id": "o",
+      "sourceId": "other",
+      "reviewStatus": "pending"
+     }
+    ]
+   },
+   "bank/sources/src-a.json": {
+    "sourceId": "src-a",
+    "questions": [
+     {
+      "id": "q1",
+      "sourceId": "src-a",
+      "section": "BASIC",
+      "text": "نص q1",
+      "reviewStatus": "classified",
+      "flags": {
+       "hasCLI": true
+      },
+      "assets": [],
+      "classification": {
+       "status": "classified",
+       "topic": "T1",
+       "secondaryTopics": [
+        "T2"
+       ],
+       "difficulty": 2,
+       "difficultyLabel": "س",
+       "difficultyConfidence": 0.5,
+       "familyKey": "f"
+      }
+     },
+     {
+      "id": "q2",
+      "sourceId": "src-a",
+      "section": "",
+      "text": "نص q2",
+      "reviewStatus": "needs-review",
+      "flags": {},
+      "assets": [],
+      "topic": "T9",
+      "difficulty": 4,
+      "classification": {}
+     }
+    ]
+   }
+  }
+ },
+ "nothing": {
+  "response": {
+   "status": 200,
+   "jsonBody": {
+    "ok": true,
+    "complete": false,
+    "previewOnly": false,
+    "savedToBank": false,
+    "sourceId": "src-a",
+    "repairedIndexEntries": 0,
+    "processed": 0,
+    "remainingPending": 1,
+    "remainingInSource": 1,
+    "message": "No pending source questions found for this source."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json",
+   "read bank/sources/src-a.json"
+  ],
+  "ai": [],
+  "stored": {
+   "bank/index/questions-index.json": {
+    "schemaVersion": 1,
+    "questions": [
+     {
+      "id": "gone",
+      "sourceId": "src-a",
+      "reviewStatus": "pending"
+     }
+    ]
+   },
+   "bank/sources/src-a.json": {
+    "sourceId": "src-a",
+    "questions": []
+   }
+  }
+ }
+}
