@@ -57,7 +57,7 @@ const m01: ContentModule = {
                 ],
                 [
                   "جرّب",
-                  "محاكٍ يشغّل الآلة خطوة بخطوة",
+                  "محاكٍ يشغّل الآلة خطوة بخطوة. زر «توسيع» يملأ به الشاشة",
                   "اكتب كلمة، وتوقّع الجواب قبل أن تشغّلها"
                 ],
                 [
@@ -75,25 +75,8 @@ const m01: ContentModule = {
             },
             {
               "id": "m01-l01-p03-b03",
-              "type": "text",
-              "spans": [
-                {
-                  "text": "زر «توسيع» يملأ الشاشة بالمحاكي، وزر «إغلاق» يعيدك إلى مكانك في الدرس."
-                }
-              ],
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l01-p03-b04",
-              "type": "heading",
-              "level": 2,
-              "text": "ماذا تعني الصناديق؟",
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l01-p03-b05",
               "type": "table",
-              "caption": "لكل معنى شكل واحد في كل الكتاب، وعنوان الصندوق يقول معناه",
+              "caption": "ماذا تعني الصناديق؟",
               "headers": [
                 "الصندوق",
                 "معناه"
@@ -127,7 +110,7 @@ const m01: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m01-l01-p03-b06",
+              "id": "m01-l01-p03-b04",
               "type": "text",
               "spans": [
                 {
