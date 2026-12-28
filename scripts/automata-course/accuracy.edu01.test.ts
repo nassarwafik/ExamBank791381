@@ -33,7 +33,7 @@ const said = (id: string) => bare(textOf(page(id)));
 /** Every plain text a student reads (a field with no direction of its own), with where it is. */
 const plainTexts = (course: string, pages: Page[]) => {
   const out: [string, string][] = [];
-  const skip = new Set(["automaton", "reference", "examples", "answers", "accept", "bank", "answer", "fallback", "code", "alt", "keywords", "source", "id", "words", "word", "layout"]);
+  const skip = new Set(["automaton", "reference", "examples", "answers", "accept", "bank", "answer", "fallback", "code", "alt", "keywords", "source", "id", "words", "word", "layout", "figure"]);   // EDU-12 — a figure draws its labels left to right (MachineFigureActivity)
   const take = new Set(["title", "prompt", "text", "note", "result", "explanation", "caption", "term", "intro", "description"]);
   const lists = new Set(["hints", "headers", "segments"]);
   const walk = (v: unknown, at: string, key = ""): void => {

@@ -179,6 +179,23 @@ describe("visuals registry", () => {
       "899271/u06/same-state-paths",
       "899271/u08/stack-lifo",
       "899271/u10/turing-tape",
+      // EDU-04
+      "899271/u01/empty-word-language",
+      "899271/u01/substring-window",
+      "899271/u02/accept-reject-path",
+      "899271/u05/branch-tree",
+      "899271/u06/regular-map",
+      "899271/u07/complement-venn",
+      "899271/u07/concat-grid",
+      "899271/u07/reverse-mirror",
+      "899271/u07/closure-idea",
+      "899271/u07/difference-venn",
+      "899271/u07/kleene-star",
+      "899271/u08/stack-steps",
+      "899271/u09/mirror-word",
+      "899271/u09/de-morgan-venn",
+      "899271/u10/one-step",
+      "899271/u10/language-families",
       // BGB-D1 — book 791381b «791381 حلول امتحانات بجروت»: the network drawings of its two practice exams
       "791381b/m10/vlan-access-trunk",
       "791381b/m10/router-port-lan",
@@ -186,7 +203,7 @@ describe("visuals registry", () => {
       "791381b/m11/packet-to-other-network",
       "791381b/m11/static-route-r1-r2",
     ]);
-    expect(REGISTERED_VISUAL_IDS.length).toBe(122 + 11 + 5);
+    expect(REGISTERED_VISUAL_IDS.length).toBe(122 + 27 + 5);
   });
 
   it("every id is course/namespace scoped (reusable pattern for later chapters)", () => {
@@ -220,10 +237,10 @@ describe("visuals registry", () => {
   // 85 visuals animate meaningfully, 37 are intentionally static (reference maps, comparison charts, port/command
   // tables, static topology anatomy). visuals.guards.test.tsx separately proves each motion:true actually animates and
   // each still frame is neutralized under reduced motion.
-  it("pins the audited motion split: 138 total = 85 motion:true + 53 motion:false (truthful flag; the 11 visuals of 899271 and the 5 of 791381b are static)", () => {
+  it("pins the audited motion split: 154 total = 85 motion:true + 69 motion:false (truthful flag; the 27 visuals of 899271 and the 5 of 791381b are static)", () => {
     const flags = REGISTERED_VISUAL_IDS.map(id => resolveVisual(id)!.motion);
-    expect(flags.length).toBe(138);
+    expect(flags.length).toBe(154);
     expect(flags.filter(Boolean).length).toBe(85);
-    expect(flags.filter(m => m === false).length).toBe(53);
+    expect(flags.filter(m => m === false).length).toBe(69);
   });
 });

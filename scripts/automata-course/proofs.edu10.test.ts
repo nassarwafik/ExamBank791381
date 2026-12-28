@@ -6,7 +6,12 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { REASONING_KINDS } from "../../src/learning/activities/reasoning";
 import { isFrameBlock } from "./structure.mjs";   // EDU-02: the opening and closing pages; its lessons are read in another order, so the ids are sorted
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { isCheckBlock } from "./checks.mjs";   // EDU-07: a check has its own id (-q01)
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { isFigure, STAR_PAGE_ID } from "./figures.mjs";   // EDU-04: so has a figure (-v01); one page added
 import { WORKED_PAGE_IDS } from "./worked.mjs";   // EDU-03: pages added at the end of lessons after this baseline
+import { isLevelBlock } from "./levels.mjs";   // EDU-08: the pages of levels
 
 type Block = { id: string; type: string; guidedType?: string; config?: { kind?: string; terms?: string }; question?: { kind: string; prompt: string; options?: { id: string; text: string; correct?: boolean }[]; answer?: unknown; answers?: Record<string, string>; feedback: { explanation: string } }; [k: string]: unknown };
 type Page = { id: string; title: string; blocks: Block[]; source: { sourceNote: string } };
@@ -143,7 +148,7 @@ describe("«اكتب تعليلك أولًا» in the pages", () => {
   });
   it("no published id of 899271 moved: without the ten new pages the ids and kinds of blocks are the baseline's (899271b: course899271b.test.ts)", () => {
     const added = /^m06-l02-p0[4-9]-|^m07-l02-p(?:0[789]|10)-/, aaLesson = /^m03-l02-p0[34]-/;   // the aa lesson (EDU-05) came through main after this baseline
-    const all = served("899271").flatMap(p => p.blocks.filter(b => b.title !== "من أين هذا السؤال؟" /* EDU-09: a note after the last block */).map(b => b.id + ":" + b.type)), old = all.filter(x => !added.test(x) && !aaLesson.test(x) && !WORKED_PAGE_IDS.some(id => x.startsWith(id + "-")) && !isFrameBlock(x.split(":")[0])).sort();
+    const all = served("899271").flatMap(p => p.blocks.filter(b => b.title !== "من أين هذا السؤال؟" /* EDU-09: a note after the last block */).map(b => b.id + ":" + b.type)), old = all.filter(x => !added.test(x) && !aaLesson.test(x) && !WORKED_PAGE_IDS.some(id => x.startsWith(id + "-")) && !isFrameBlock(x.split(":")[0]) && !isCheckBlock(x.split(":")[0]) && !isFigure(x.split(":")[0]) && !isLevelBlock(x) && !x.startsWith(STAR_PAGE_ID)).sort();
     expect(new Set(served("899271").map(p => p.id).filter(id => added.test(id.slice("899271-".length) + "-"))).size).toBe(10);
     expect(old).toHaveLength(551);
     expect(createHash("sha256").update(old.join("\n")).digest("hex")).toBe("f26b9e13f2c62147723d466f6557be7b3c99021eb35dc410de730e2b362aa11f");

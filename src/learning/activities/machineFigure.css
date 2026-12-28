@@ -1,0 +1,5 @@
+/* EDU-12 — an exam's machine drawing, drawn again (MachineFigureActivity). Buttons and the drawing reuse activities.css. */
+.learning-figure{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
+.learning-figure .learning-automaton-canvas{ flex:none; }
+.learning-figure p, .learning-figure ul{ margin:0; line-height:1.9; }
+.learning-figure summary{ min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:var(--eb-fw-semibold); color:var(--eb-primary-strong); }
