@@ -133,7 +133,7 @@ describe("Language is data; the engine is domain-neutral", () => {
 });
 
 describe("CM18 — the editor and coding panels never enter the initial graph", () => {
-  const INITIAL_PATH = ["src/main.tsx", "src/App.tsx", "src/StudentExamPage.tsx", "src/StudentQuestionCard.tsx", "src/questionTypeCatalog.ts", "src/answerState.ts", "src/examBuilderState.ts", "src/questionTypeDefaults.ts", "src/examPreviewModel.ts", "src/examStructure.ts"];
+  const INITIAL_PATH = ["src/main.tsx", "src/App.tsx", "src/signin/LoginPage.tsx", "src/session/StudentEntry.tsx", "src/flatExam/useExamRequest.ts", "src/StudentExamPage.tsx", "src/StudentQuestionCard.tsx", "src/questionTypeCatalog.ts", "src/answerState.ts", "src/examBuilderState.ts", "src/questionTypeDefaults.ts", "src/examPreviewModel.ts", "src/examStructure.ts"];
   it("initial-path modules never import a coding module statically", () => {
     for (const f of INITIAL_PATH) expect(read(f), f).not.toMatch(/from\s*["'][./]*(coding\/|codingQuestion|codingContract|questionTypes\/(student|editors)\/Coding)/);
   });

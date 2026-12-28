@@ -5,13 +5,13 @@
 // changing its key, or reusing a key fails here by name.
 import { describe, it, expect } from "vitest";
 
-const RAW = import.meta.glob(["./App.tsx", "./bagrutScreens/BagrutPage.tsx", "./shell/TeacherAppShellGate.tsx", "./questionContent.tsx", "./teacher/TeacherIdentity.tsx", "./AssignmentReview.tsx", "./TeacherPlatform.tsx", "./gradebook/LazyClassGradebook.tsx", "./tutoring/LazyTutoringLessons.tsx", "./StudentPortal.tsx", "./projects/StudentProjectPanel.tsx", "./projects/examForm/ExamFormDiagramStarts.tsx", "./reports/ReportsCenter.tsx", "./learning/LearningMaterialsPage.tsx", "./learning/training/LearningReaderWithTraining.tsx", "./ui/useDeferredConfirm.tsx", "./learning/reader/LearningReader.tsx", "./learning/search/LibrarySearch.tsx", "./owner/OwnerEntry.tsx", "./owner/OwnerApp.tsx", "./owner/OwnerBagrut.tsx", "./owner/OwnerLibrary.tsx", "./owner/OwnerLibrarySubmissions.tsx", "./invite/InviteEntry.tsx", "./handoff/HandoffEntry.tsx", "./qrLogin/QrEntry.tsx", "./qrLogin/QrSignInEntry.tsx", "./pwa/DeferredInstallGuidanceDialog.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const RAW = import.meta.glob(["./App.tsx", "./session/StudentEntry.tsx", "./flatExam/TeacherBuilderPageGate.tsx", "./flatExam/BuilderSetup.tsx", "./flatExam/FlatExamView.tsx", "./bagrutScreens/BagrutPage.tsx", "./shell/TeacherAppShellGate.tsx", "./questionContent.tsx", "./teacher/TeacherIdentity.tsx", "./AssignmentReview.tsx", "./TeacherPlatform.tsx", "./gradebook/LazyClassGradebook.tsx", "./tutoring/LazyTutoringLessons.tsx", "./StudentPortal.tsx", "./projects/StudentProjectPanel.tsx", "./projects/examForm/ExamFormDiagramStarts.tsx", "./reports/ReportsCenter.tsx", "./learning/LearningMaterialsPage.tsx", "./learning/training/LearningReaderWithTraining.tsx", "./ui/useDeferredConfirm.tsx", "./learning/reader/LearningReader.tsx", "./learning/search/LibrarySearch.tsx", "./owner/OwnerEntry.tsx", "./owner/OwnerApp.tsx", "./owner/OwnerBagrut.tsx", "./owner/OwnerLibrary.tsx", "./owner/OwnerLibrarySubmissions.tsx", "./invite/InviteEntry.tsx", "./handoff/HandoffEntry.tsx", "./qrLogin/QrEntry.tsx", "./qrLogin/QrSignInEntry.tsx", "./pwa/DeferredInstallGuidanceDialog.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const ALL = import.meta.glob(["./**/*.ts", "./**/*.tsx", "!./**/*.test.ts", "!./**/*.test.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
 /** [file, component, module path, stable key] — the protected lazy views. */
 const PROTECTED: [string, string, string, string][] = [
   // App.tsx — role gates and teacher / builder destinations
-  ["./App.tsx", "StudentPortal", "./StudentPortal", "student-portal"],
+  ["./session/StudentEntry.tsx", "StudentPortal", "../StudentPortal", "student-portal"],
   // P2 (initial bundle headroom) — the teacher's app shell: its own chunk behind the gate, which renders it directly once preloaded.
   ["./shell/TeacherAppShellGate.tsx", "TeacherAppShell", "./TeacherAppShell", "teacher-app-shell"],
   ["./App.tsx", "TeacherPlatform", "./TeacherPlatform", "teacher-platform"],
@@ -35,9 +35,9 @@ const PROTECTED: [string, string, string, string][] = [
   // Phase 21F.0 — the save-conflict dialog («تعارض في الحفظ») loads on first conflict, with the same stale-chunk recovery.
   ["./App.tsx", "SaveConflictDialog", "./studio/SaveConflictDialog", "save-conflict-dialog"],
   // Phase 21F.7 — «امتحاناتي» (the Studio home) and its academic-preset library, opened from the home.
-  ["./App.tsx", "StudioExamsHome", "./studio/StudioExamsHome", "studio-exams-home"],
-  ["./App.tsx", "ExamRouteCard", "./ExamRouteCard", "exam-route-card"],   // Phase 21I
-  ["./App.tsx", "HomePresetLibrary", "./presets/PresetLibraryPanel", "studio-home-presets"],
+  ["./flatExam/BuilderSetup.tsx", "StudioExamsHome", "../studio/StudioExamsHome", "studio-exams-home"],
+  ["./flatExam/BuilderSetup.tsx", "ExamRouteCard", "../ExamRouteCard", "exam-route-card"],   // Phase 21I
+  ["./flatExam/BuilderSetup.tsx", "HomePresetLibrary", "../presets/PresetLibraryPanel", "studio-home-presets"],
   // E4 — the teacher's read-only question text (App.tsx's builder draft and availability preview, through questionContent's
   // wrapper) loads on demand: it left the initial graph (bundle relief)
   ["./questionContent.tsx", "QuestionTextBlockView", "./QuestionTextBlock", "teacher-question-text"],
@@ -64,7 +64,9 @@ const PROTECTED: [string, string, string, string][] = [
   ["./AssignmentReview.tsx", "MachineDesignReview", "./automata/MachineDesignReview", "teacher-machine-review"],
   // AUTO-A15b — the machineTrace@1 review (the student's rows beside the true run): teacher-only lazy chunk
   ["./AssignmentReview.tsx", "MachineTraceReview", "./automata/MachineTraceReview", "teacher-trace-review"],
-  ["./App.tsx", "ExamPreview", "./ExamPreview", "teacher-theme-preview"],
+  // H2-5 — the builder page: its own chunk behind the gate, which renders it directly once preloaded.
+  ["./flatExam/TeacherBuilderPageGate.tsx", "TeacherBuilderPage", "./TeacherBuilderPage", "teacher-builder-page"],
+  ["./flatExam/FlatExamView.tsx", "ExamPreview", "../ExamPreview", "teacher-theme-preview"],
   // nested views
   ["./TeacherPlatform.tsx", "TeacherDashboard", "./TeacherDashboard", "teacher-dashboard"],
   // Class gradebook GB3 — «سجل العلامات» under the selected class, its own chunk behind a one-line wrapper (TeacherPlatform keeps one Suspense).
