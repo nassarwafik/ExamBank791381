@@ -44,7 +44,16 @@ export default function StudentBagrutReviews({ card, token, picked, onWritable }
   // «اطلب مراجعة» beside a grade opens the form on that questionnaire.
   const [taken, setTaken] = useState(picked);
   if (picked !== taken) { setTaken(picked); if (picked) { setQuestionnaire(picked.key); setReason(""); setExpected(""); setProblem(""); setSent(""); setOpen(true); } }
-  useEffect(() => { if (picked) { box.current?.scrollIntoView?.({ block: "start" }); (first.current || box.current?.querySelector("summary"))?.focus({ preventScroll: true }); } }, [picked]);
+  // Asked before the requests are read, there is no form yet: the summary takes the focus, and the form's first field takes it from there once it comes.
+  const waits = useRef(false);
+  useEffect(() => {
+    if (picked) { box.current?.scrollIntoView?.({ block: "start" }); waits.current = !first.current; (first.current || box.current?.querySelector("summary"))?.focus({ preventScroll: true }); }
+  }, [picked]);
+  useEffect(() => {
+    if (!read || !waits.current) return;
+    waits.current = false;
+    if (document.activeElement === box.current?.querySelector("summary")) first.current?.focus({ preventScroll: true });   // never from where the student went meanwhile
+  }, [read]);
 
   const list = read ? read.reviews : null;
   const waiting = (list || []).filter(r => r.status === "open"), last = (list || []).filter(r => r.answer).sort((a, b) => String(b.answeredAt).localeCompare(String(a.answeredAt)))[0];

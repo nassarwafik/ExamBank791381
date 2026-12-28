@@ -11,8 +11,10 @@ import { REPORT_STATUSES, statusLabel } from "./bagrutReportView";
  * archived layer keeps none: the server refuses it, and the button is not offered. Folded: nothing is asked of the server until the teacher
  * opens it (the reports tab still sends one request).
  */
-export default function BagrutTrend({ token, scopeRef, archived, run }: {
+export default function BagrutTrend({ token, scopeRef, archived, run, keptDay = "" }: {
   token: string; scopeRef: BagrutScopeRef; archived: boolean; run: <T>(call: () => Promise<T>) => Promise<T>;
+  /** The day the reports tab kept by itself (BGR53): an open list is read again when it comes. */
+  keptDay?: string;
 }) {
   const [trend, setTrend] = useState<Trend | null>(null);
   const [error, setError] = useState("");
@@ -28,7 +30,7 @@ export default function BagrutTrend({ token, scopeRef, archived, run }: {
     let live = true;
     bagrutApi.trend(token, scopeRef).then(t => { if (live) { setTrend(t); setError(""); } }, e => { if (live) setError(errorText(e, "تعذّر تحميل الاتجاه.")); });
     return () => { live = false; };
-  }, [token, scopeRef, nonce, open]);
+  }, [token, scopeRef, nonce, open, keptDay]);
 
   async function keep() {
     if (busy) return;
