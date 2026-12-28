@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { COURSE, UNITS } from "./automata-course/index.mjs";
+import { asCounted } from "./automata-course/not-counted.mjs";
 import { escapeMarks, isolate, isolateBlock } from "./automata-course/rtl.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -45,7 +46,7 @@ export function buildCourse() {
   UNITS.forEach((u, ui) => {
     const mid = "m" + pad(u.n);
     const lessons = u.lessons.map((l, li) => {
-      const lid = mid + "-l" + pad(li + 1);
+      const lid = mid + "-l" + pad(l.no ?? li + 1);   // EDU-02 — a lesson read elsewhere keeps its published number (structure.mjs)
       return {
         id: COURSE.id + "-" + lid, title: isolate(l.title), order: li + 1,
         pages: l.pages.map((p, pi) => {
@@ -54,10 +55,11 @@ export function buildCourse() {
           const pid = lid + "-p" + pad(no);
           if (used.has(pid)) throw new Error("page id used twice: " + pid);
           used.add(pid);
-          const blocks = p.blocks.map((b, bi) => {
-            const id = pid + "-b" + pad(bi + 1);
+          let n = 0;
+          const blocks = p.blocks.map(b => {
+            const id = b._id ?? pid + "-b" + pad(++n);   // EDU-07 — a check has its own id: the numbered ids of its page stay
             raw.push({ unit: u.n, pageId: COURSE.id + "-" + pid, block: { ...b, id } });
-            return isolateBlock(clean({ id, ...b }));   // EDU-01 — `raw` keeps the authored text; what is served has its notation isolated
+            return isolateBlock(clean({ id, ...asCounted(pid, b) }));   // EDU-01 — `raw` keeps the authored text; what is served has its notation isolated
           });
           return {
             id: COURSE.id + "-" + pid, title: isolate(p.title), order: pi + 1, source: sourceOf(p.src, u.src),
@@ -69,6 +71,8 @@ export function buildCourse() {
     });
     modules.push({ id: COURSE.id + "-" + mid, title: u.title, ...(u.short ? { shortTitle: u.short } : {}), ...(u.description ? { description: u.description } : {}), order: ui + 1, lessons });
   });
+  // EDU-02 — the published exams take the exercises in the order of their ids: moving a lesson or adding a page in the book changes no exam
+  raw.sort((a, b) => (a.block.id < b.block.id ? -1 : a.block.id > b.block.id ? 1 : 0));
   return { modules, raw };
 }
 

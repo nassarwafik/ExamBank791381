@@ -20,9 +20,139 @@ const m02: ContentModule = {
       "order": 1,
       "pages": [
         {
+          "id": "899271-m02-l01-p03",
+          "title": "قبل أن تبدأ الوحدة 2",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 43,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 43"
+          },
+          "blocks": [
+            {
+              "id": "m02-l01-p03-b01",
+              "type": "list",
+              "variant": "plain",
+              "title": "في نهاية هذه الوحدة تستطيع أن:",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "تصف نظامًا من الحياة بحالات وانتقالات."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "تسمّي مكوّنات الأوتومات المنتهي الحتمي الكامل، وتشرح دور كل واحد."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "تنتقل بين الرسم وجدول الانتقالات في الاتجاهين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "تتبّع كلمة رمزًا بعد رمز، وتقرّر هل تُقبل."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l01-p03-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "مثال من الحياة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l01-p03-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "باب المصعد إما مفتوح أو مغلق. المصعد لا يحتاج أن يتذكّر كل ما حدث منذ الصباح: تكفيه "
+                },
+                {
+                  "text": "الحالة الحالية",
+                  "style": "strong"
+                },
+                {
+                  "text": " والضغطة التالية ليعرف ماذا يفعل. الأوتومات المنتهي يعمل بالفكرة نفسها."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l01-p03-b04",
+              "type": "table",
+              "headers": [
+                "ما الذي تحتاج أن تعرفه؟",
+                "أين تراجعه؟"
+              ],
+              "rows": [
+                [
+                  "الأبجدية والكلمة وطولها",
+                  "الوحدة 1، «الأبجدية والكلمة واللغة»"
+                ],
+                [
+                  "الكلمة الفارغة \u2066ε\u2069",
+                  "الوحدة 1، «الكلمة الفارغة»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l01-p03-b05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أي كلمة تنتمي إلى لغة الكلمات فوق \u2066{0, 1}\u2069 التي تبدأ بـ 0؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "10"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066ε\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "01",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "1"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الكلمة 01 أول رمز فيها 0. أما \u2066ε\u2069 فلا رمز أول لها. إن أخطأت، فارجع إلى «الأبجدية والكلمة واللغة» في الوحدة 1."
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            }
+          ]
+        },
+        {
           "id": "899271-m02-l01-p01",
           "title": "وصف الأنظمة بنموذج حسابي",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -217,13 +347,44 @@ const m02: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "البوابة مغلقة، وضغطنا الزر 5 مرات. كيف تكون الآن؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "مفتوحة",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "مغلقة"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا يمكن أن نعرف"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل ضغطة تبدّل الحالة. بعد عدد فردي من الضغطات تكون البوابة مفتوحة.",
+                  "hints": [
+                    "هل عدد الضغطات زوجي أم فردي؟ تتبّع الحالة بعد كل ضغطة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
         {
           "id": "899271-m02-l01-p02",
           "title": "مثال 2: البوابة الدوّارة",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -477,6 +638,37 @@ const m02: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l01-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "البوابة مقفلة. حدث بالترتيب: دفع، بطاقة، بطاقة، دفع. كيف تكون الآن؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "غير مقفلة، لأننا مرّرنا بطاقتين"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "مقفلة",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "غير مقفلة، لأن أول دفع لم ينجح"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الدفع الأول لا يغيّر شيئًا. البطاقة الأولى تفتح، والثانية لا تضيف شيئًا. الدفع الأخير يمرّر شخصًا ويقفل البوابة.",
+                  "hints": [
+                    "البوابة لا تعدّ البطاقات. اكتب حالتها بعد كل حدث من الأربعة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -538,6 +730,64 @@ const m02: ContentModule = {
                 ]
               ],
               "origin": "book"
+            },
+            {
+              "id": "m02-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "matching",
+                "prompt": "صِل كل مفهوم بشرحه.",
+                "left": [
+                  {
+                    "id": "l1",
+                    "text": "حالة"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "انتقال"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "حلقة ذاتية"
+                  },
+                  {
+                    "id": "l4",
+                    "text": "حالة البداية"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r4",
+                    "text": "أين يكون الأوتومات قبل قراءة أي رمز"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "سهم يخرج من الحالة ويعود إليها"
+                  },
+                  {
+                    "id": "r2",
+                    "text": "ما يحدث عند قراءة رمز واحد"
+                  },
+                  {
+                    "id": "r1",
+                    "text": "أين يكون الأوتومات في لحظة معيّنة"
+                  }
+                ],
+                "pairs": {
+                  "l1": "r1",
+                  "l2": "r2",
+                  "l3": "r3",
+                  "l4": "r4"
+                },
+                "feedback": {
+                  "explanation": "الحالة مكان، والانتقال حركة بين مكانين. الحلقة الذاتية انتقال أيضًا، لكنه يعود إلى الحالة نفسها.",
+                  "hints": [
+                    "اثنان من المفاهيم «مكان»، واثنان «حركة»."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -709,6 +959,37 @@ const m02: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في أي حالة ينتهي المسار على الكلمة bab؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "q0"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "q1"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "q2",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الرمز الأول b ينقل إلى المصيدة q2، ومنها لا خروج. لذلك لا تنفع a التي تأتي بعده.",
+                  "hints": [
+                    "انظر إلى الرمز الأول فقط. إلى أين يذهب السهم؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }
@@ -851,6 +1132,23 @@ const m02: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m02-l03-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "أوتومات حتمي كامل فوق \u2066{a, b}\u2069 له 3 حالات. كم انتقالًا فيه؟",
+                "answer": "6",
+                "feedback": {
+                  "explanation": "من كل حالة يخرج انتقال واحد لكل رمز: \u20663 × 2 = 6\u2069. إذا كان العدد أقل فالأوتومات غير كامل.",
+                  "hints": [
+                    "كم سهمًا يخرج من حالة واحدة؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1055,6 +1353,61 @@ const m02: ContentModule = {
               ],
               "result": "قراءة الكلمة تنتهي في حالة ليست حالة قبول، لذلك الكلمة ليست في اللغة.",
               "origin": "book"
+            },
+            {
+              "id": "m02-l03-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "هل يقبل أوتومات الطول الزوجي كل كلمة؟",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "مقبولة"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "غير مقبولة"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "\u2066ε\u2069"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "01"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "011"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "1010"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "0"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g1",
+                  "c3": "g2",
+                  "c4": "g1",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "نعدّ الرموز فقط ولا يهم أي رموز هي. طول \u2066ε\u2069 هو 0، والصفر عدد زوجي.",
+                  "hints": [
+                    "اكتب طول كل كلمة. لا تنسَ الكلمة الفارغة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1366,6 +1719,566 @@ const m02: ContentModule = {
                 }
               ],
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l03-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا تتذكّر الحالة q1 في هذا الأوتومات؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "قرأنا b مرة واحدة على الأقل"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "عدد رموز b زوجي"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "آخر رمز قرأناه هو b",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل b ينقل إلى q1، وكل a ينقل إلى q0. جرّب ba: قرأنا b، لكن المسار ينتهي في q0.",
+                  "hints": [
+                    "تتبّع الكلمة ba. أي الأوصاف يبقى صحيحًا؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899271-m02-l05",
+      "title": "نحلّ معًا",
+      "order": 4,
+      "pages": [
+        {
+          "id": "899271-m02-l05-p01",
+          "title": "نحلّ معًا: من جدول الانتقالات إلى الرسم",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 43,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 43"
+          },
+          "blocks": [
+            {
+              "id": "m02-l05-p01-b01",
+              "type": "table",
+              "caption": "جدول انتقالات (→ البداية، * القبول)",
+              "headers": [
+                "الحالة",
+                "a",
+                "b"
+              ],
+              "rows": [
+                [
+                  "→ q0",
+                  "q1",
+                  "q0"
+                ],
+                [
+                  "q1",
+                  "q1",
+                  "q2"
+                ],
+                [
+                  "\u2066* q2\u2069",
+                  "q2",
+                  "q2"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l05-p01-b02",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نحلّ معًا: نقرأ الجدول ونفهم اللغة",
+              "prompt": [
+                {
+                  "text": "من الجدول أعلاه: ارسم الأوتومات، ثم اكتشف أي لغة يقبل. ماذا تتذكّر كل حالة؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "من السطر الأول: "
+                    },
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " حالة البداية، "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " إلى "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، و "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " حلقة ذاتية."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تتذكّر أننا رأينا "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": على "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تبقى، وعلى "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تنتقل إلى "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " حالة القبول، وعليها حلقة ذاتية لكل رمز: من وصل إليها لا يخرج."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "نصل إلى "
+                    },
+                    {
+                      "text": "q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " أول مرة يظهر فيها "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " يليه "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مباشرة: أي ظهر التسلسل "
+                    },
+                    {
+                      "text": "ab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "نجرّب: "
+                    },
+                    {
+                      "text": "bab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تمرّ "
+                    },
+                    {
+                      "text": "q0 → q0 → q1 → q2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مقبولة؛ "
+                    },
+                    {
+                      "text": "bba",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تنتهي في "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مرفوضة."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "اللغة: كل الكلمات فوق "
+                },
+                {
+                  "text": "{a, b}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " التي تحوي التسلسل "
+                },
+                {
+                  "text": "ab",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l05-p01-b03",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "جرّب: الأوتومات من الجدول",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "DFA",
+                  "states": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "alphabet": [
+                    "a",
+                    "b"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q2"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q0",
+                      "b",
+                      "q0"
+                    ],
+                    [
+                      "q1",
+                      "a",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "a",
+                      "q2"
+                    ],
+                    [
+                      "q2",
+                      "b",
+                      "q2"
+                    ]
+                  ]
+                },
+                "words": [
+                  "bab",
+                  "bba",
+                  "ab",
+                  "aaab"
+                ]
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
+              },
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
+          "id": "899271-m02-l05-p02",
+          "title": "نحلّ معًا: هل \u2066ε\u2069 في اللغة؟",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 43,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 43"
+          },
+          "blocks": [
+            {
+              "id": "m02-l05-p02-b01",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نحلّ معًا: حالة البداية وحالة القبول",
+              "prompt": [
+                {
+                  "text": "عندنا أوتومات للكلمات ذات الطول الزوجي فوق "
+                },
+                {
+                  "text": "{0,1}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". لماذا يجب أن تكون حالة البداية "
+                },
+                {
+                  "text": "q0",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " حالة قبول؟ وماذا يحدث لو نسينا ذلك؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "الكلمة الفارغة "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " طولها 0، و 0 عدد زوجي، فـ "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " في اللغة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "قبل قراءة أي رمز يكون الأوتومات في "
+                    },
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". بعد قراءة "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " (لا شيء) يبقى في "
+                    },
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "كي تُقبل "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " يجب أن تكون "
+                    },
+                    {
+                      "text": "q0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " حالة قبول."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "لو جعلنا "
+                    },
+                    {
+                      "text": "q1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وحدها حالة قبول لقبل الأوتومات الكلمات ذات الطول "
+                    },
+                    {
+                      "text": "الفردي",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " — لغة أخرى تمامًا."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "قاعدة: "
+                },
+                {
+                  "text": "ε ∈ L",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " ⇔ حالة البداية حالة قبول."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l05-p02-b02",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "جرّب: الكلمة الفارغة",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "DFA",
+                  "states": [
+                    "q0",
+                    "q1"
+                  ],
+                  "alphabet": [
+                    "0",
+                    "1"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q0"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "0",
+                      "q1"
+                    ],
+                    [
+                      "q0",
+                      "1",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "0",
+                      "q0"
+                    ],
+                    [
+                      "q1",
+                      "1",
+                      "q0"
+                    ]
+                  ]
+                },
+                "words": [
+                  "",
+                  "1",
+                  "10"
+                ],
+                "word": ""
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
+              },
+              "origin": "teacher-enrichment"
             }
           ]
         }
@@ -1374,7 +2287,7 @@ const m02: ContentModule = {
     {
       "id": "899271-m02-l04",
       "title": "تدريبات الوحدة",
-      "order": 4,
+      "order": 5,
       "pages": [
         {
           "id": "899271-m02-l04-p01",
@@ -1904,330 +2817,11 @@ const m02: ContentModule = {
               "origin": "teacher-enrichment"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "899271-m02-l05",
-      "title": "نحلّ معًا",
-      "order": 5,
-      "pages": [
-        {
-          "id": "899271-m02-l05-p01",
-          "title": "نحلّ معًا: من جدول الانتقالات إلى الرسم",
-          "order": 1,
-          "source": {
-            "kind": "book",
-            "sourceId": "899271",
-            "pdfPageStart": 43,
-            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 43"
-          },
-          "blocks": [
-            {
-              "id": "m02-l05-p01-b01",
-              "type": "table",
-              "caption": "جدول انتقالات (→ البداية، * القبول)",
-              "headers": [
-                "الحالة",
-                "a",
-                "b"
-              ],
-              "rows": [
-                [
-                  "→ q0",
-                  "q1",
-                  "q0"
-                ],
-                [
-                  "q1",
-                  "q1",
-                  "q2"
-                ],
-                [
-                  "\u2066* q2\u2069",
-                  "q2",
-                  "q2"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "ltr"
-              ],
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m02-l05-p01-b02",
-              "type": "guided",
-              "guidedType": "reveal",
-              "version": 1,
-              "title": "نحلّ معًا: نقرأ الجدول ونفهم اللغة",
-              "prompt": [
-                {
-                  "text": "من الجدول أعلاه: ارسم الأوتومات، ثم اكتشف أي لغة يقبل. ماذا تتذكّر كل حالة؟"
-                }
-              ],
-              "steps": [
-                {
-                  "id": "s1",
-                  "text": [
-                    {
-                      "text": "من السطر الأول: "
-                    },
-                    {
-                      "text": "q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " حالة البداية، "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " إلى "
-                    },
-                    {
-                      "text": "q1",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "، و "
-                    },
-                    {
-                      "text": "b",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " حلقة ذاتية."
-                    }
-                  ]
-                },
-                {
-                  "id": "s2",
-                  "text": [
-                    {
-                      "text": "q1",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " تتذكّر أننا رأينا "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": ": على "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " تبقى، وعلى "
-                    },
-                    {
-                      "text": "b",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " تنتقل إلى "
-                    },
-                    {
-                      "text": "q2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "."
-                    }
-                  ]
-                },
-                {
-                  "id": "s3",
-                  "text": [
-                    {
-                      "text": "q2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " حالة القبول، وعليها حلقة ذاتية لكل رمز: من وصل إليها لا يخرج."
-                    }
-                  ]
-                },
-                {
-                  "id": "s4",
-                  "text": [
-                    {
-                      "text": "نصل إلى "
-                    },
-                    {
-                      "text": "q2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " أول مرة يظهر فيها "
-                    },
-                    {
-                      "text": "a",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " يليه "
-                    },
-                    {
-                      "text": "b",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " مباشرة: أي ظهر التسلسل "
-                    },
-                    {
-                      "text": "ab",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "."
-                    }
-                  ]
-                },
-                {
-                  "id": "s5",
-                  "text": [
-                    {
-                      "text": "نجرّب: "
-                    },
-                    {
-                      "text": "bab",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " تمرّ "
-                    },
-                    {
-                      "text": "q0 → q0 → q1 → q2",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " مقبولة؛ "
-                    },
-                    {
-                      "text": "bba",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " تنتهي في "
-                    },
-                    {
-                      "text": "q1",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " مرفوضة."
-                    }
-                  ]
-                }
-              ],
-              "result": [
-                {
-                  "text": "اللغة: كل الكلمات فوق "
-                },
-                {
-                  "text": "{a, b}",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " التي تحوي التسلسل "
-                },
-                {
-                  "text": "ab",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "."
-                }
-              ],
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m02-l05-p01-b03",
-              "type": "simulation",
-              "simulationType": "automaton-trace",
-              "version": 1,
-              "title": "جرّب: الأوتومات من الجدول",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "automaton": {
-                  "kind": "DFA",
-                  "states": [
-                    "q0",
-                    "q1",
-                    "q2"
-                  ],
-                  "alphabet": [
-                    "a",
-                    "b"
-                  ],
-                  "start": "q0",
-                  "accept": [
-                    "q2"
-                  ],
-                  "transitions": [
-                    [
-                      "q0",
-                      "a",
-                      "q1"
-                    ],
-                    [
-                      "q0",
-                      "b",
-                      "q0"
-                    ],
-                    [
-                      "q1",
-                      "a",
-                      "q1"
-                    ],
-                    [
-                      "q1",
-                      "b",
-                      "q2"
-                    ],
-                    [
-                      "q2",
-                      "a",
-                      "q2"
-                    ],
-                    [
-                      "q2",
-                      "b",
-                      "q2"
-                    ]
-                  ]
-                },
-                "words": [
-                  "bab",
-                  "bba",
-                  "ab",
-                  "aaab"
-                ]
-              },
-              "fallback": {
-                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2."
-              },
-              "origin": "teacher-enrichment"
-            }
-          ]
         },
         {
-          "id": "899271-m02-l05-p02",
-          "title": "نحلّ معًا: هل \u2066ε\u2069 في اللغة؟",
-          "order": 2,
+          "id": "899271-m02-l04-p03",
+          "title": "خلاصة الوحدة 2",
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -2236,200 +2830,155 @@ const m02: ContentModule = {
           },
           "blocks": [
             {
-              "id": "m02-l05-p02-b01",
-              "type": "guided",
-              "guidedType": "reveal",
-              "version": 1,
-              "title": "نحلّ معًا: حالة البداية وحالة القبول",
-              "prompt": [
+              "id": "m02-l04-p03-b01",
+              "type": "list",
+              "variant": "plain",
+              "items": [
                 {
-                  "text": "عندنا أوتومات للكلمات ذات الطول الزوجي فوق "
-                },
-                {
-                  "text": "{0,1}",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". لماذا يجب أن تكون حالة البداية "
-                },
-                {
-                  "text": "q0",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " حالة قبول؟ وماذا يحدث لو نسينا ذلك؟"
-                }
-              ],
-              "steps": [
-                {
-                  "id": "s1",
+                  "id": "i1",
                   "text": [
                     {
-                      "text": "الكلمة الفارغة "
-                    },
-                    {
-                      "text": "ε",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " طولها 0، و 0 عدد زوجي، فـ "
-                    },
-                    {
-                      "text": "ε",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " في اللغة."
+                      "text": "الأوتومات الحتمي الكامل: أبجدية، حالات، حالة بداية، دالة انتقال، حالات قبول."
                     }
                   ]
                 },
                 {
-                  "id": "s2",
+                  "id": "i2",
                   "text": [
                     {
-                      "text": "قبل قراءة أي رمز يكون الأوتومات في "
+                      "text": "من كل حالة يخرج "
                     },
                     {
-                      "text": "q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": ". بعد قراءة "
-                    },
-                    {
-                      "text": "ε",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " (لا شيء) يبقى في "
-                    },
-                    {
-                      "text": "q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": "."
-                    }
-                  ]
-                },
-                {
-                  "id": "s3",
-                  "text": [
-                    {
-                      "text": "كي تُقبل "
-                    },
-                    {
-                      "text": "ε",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " يجب أن تكون "
-                    },
-                    {
-                      "text": "q0",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " حالة قبول."
-                    }
-                  ]
-                },
-                {
-                  "id": "s4",
-                  "text": [
-                    {
-                      "text": "لو جعلنا "
-                    },
-                    {
-                      "text": "q1",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " وحدها حالة قبول لقبل الأوتومات الكلمات ذات الطول "
-                    },
-                    {
-                      "text": "الفردي",
+                      "text": "سهم واحد بالضبط",
                       "style": "strong"
                     },
                     {
-                      "text": " — لغة أخرى تمامًا."
+                      "text": " لكل رمز."
                     }
                   ]
-                }
-              ],
-              "result": [
-                {
-                  "text": "قاعدة: "
                 },
                 {
-                  "text": "ε ∈ L",
-                  "dir": "ltr"
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "الكلمة مقبولة إذا انتهت قراءتها "
+                    },
+                    {
+                      "text": "كلها",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " في حالة قبول."
+                    }
+                  ]
                 },
                 {
-                  "text": " ⇔ حالة البداية حالة قبول."
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مقبولة فقط إذا كانت حالة البداية حالة قبول."
+                    }
+                  ]
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m02-l05-p02-b02",
-              "type": "simulation",
-              "simulationType": "automaton-trace",
-              "version": 1,
-              "title": "جرّب: الكلمة الفارغة",
-              "capabilities": {
-                "fullscreen": true,
-                "reset": true,
-                "interactive": true
-              },
-              "config": {
-                "automaton": {
-                  "kind": "DFA",
-                  "states": [
-                    "q0",
-                    "q1"
-                  ],
-                  "alphabet": [
-                    "0",
-                    "1"
-                  ],
-                  "start": "q0",
-                  "accept": [
-                    "q0"
-                  ],
-                  "transitions": [
-                    [
-                      "q0",
-                      "0",
-                      "q1"
-                    ],
-                    [
-                      "q0",
-                      "1",
-                      "q1"
-                    ],
-                    [
-                      "q1",
-                      "0",
-                      "q0"
-                    ],
-                    [
-                      "q1",
-                      "1",
-                      "q0"
-                    ]
-                  ]
-                },
-                "words": [
-                  "",
-                  "1",
-                  "10"
+              "id": "m02-l04-p03-b02",
+              "type": "table",
+              "headers": [
+                "خطأ شائع",
+                "الصواب"
+              ],
+              "rows": [
+                [
+                  "مررنا بحالة قبول، إذن الكلمة مقبولة",
+                  "نقرّر بعد الرمز الأخير فقط: أين انتهينا؟"
                 ],
-                "word": ""
+                [
+                  "كل حالة لا نخرج منها هي مصيدة",
+                  "المصيدة حالة لا نخرج منها وليست حالة قبول"
+                ],
+                [
+                  "يكفي أن نرسم الأسهم التي نحتاجها",
+                  "الأوتومات الكامل يحتاج سهمًا لكل رمز من كل حالة"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l04-p03-b03",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أوتومات حتمي كامل فيه 3 حالات فوق \u2066{a, b}\u2069. كم انتقالًا فيه؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "3"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "5"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "6",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "9"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "لكل حالة انتقال واحد لكل رمز: \u20663 × 2 = 6\u2069. السهم المكتوب عليه \u2066a,b\u2069 يُعدّ انتقالين."
+                }
               },
-              "fallback": {
-                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
-              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m02-l04-p03-b04",
+              "type": "table",
+              "headers": [
+                "في كتاب «حلول امتحانات بجروت»",
+                "كيف تفيدك هذه الوحدة؟"
+              ],
+              "rows": [
+                [
+                  "امتحان تجريبي 2 · السؤال 7 ب \u2066(2)\u2069",
+                  "نقرأ رسمًا ناقصًا ونكمل رموز الأسهم وحالات القبول"
+                ],
+                [
+                  "بجروت موعد بديل صيف 2026 · السؤال 9 أ",
+                  "نكمل أوتومات كاملًا"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l04-p03-b05",
+              "type": "callout",
+              "kind": "tip",
+              "title": "الخطوة التالية",
+              "spans": [
+                {
+                  "text": "إذا أجبت عن السؤال أعلاه وحدك وفهمت الأخطاء الشائعة، فانتقل إلى الوحدة 3: "
+                },
+                {
+                  "text": "بناء أوتومات منتهٍ حتمي كامل",
+                  "style": "strong"
+                },
+                {
+                  "text": ". وإلا فارجع إلى صفحة «نحلّ معًا» في هذه الوحدة، ثم إلى التدريبات."
+                }
+              ],
               "origin": "teacher-enrichment"
             }
           ]

@@ -56,14 +56,19 @@ describe("H2-1 — one door to the tools", () => {
   const SRC = join(dirname(fileURLToPath(import.meta.url)), "..");
   const files = readdirSync(SRC, { recursive: true, encoding: "utf8" }).filter(f => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f)).map(f => f.replace(/\\/g, "/"));
   const runtimeImports = (f: string) => [...readFileSync(join(SRC, f), "utf8").matchAll(/^\s*(?:import|export)\s+(?!type\b)(?:[^;"']*?\bfrom\s*)?["']([^"']+)["']/gm)].map(m => m[1]);
-  const TOOL_MODULES = /(?:^|\/)flatExam\/(?:tools|exportForAi|questionActions|autoFix|templates|examInstruction)$/;
+  const TOOL_MODULES = /(?:^|\/)flatExam\/(?:tools|exportForAi|aiExportDocument|questionActions|autoFix|templates|examInstruction)$/;
 
   it("no module outside src/flatExam imports a tool statically, and only loadTools.ts loads ./tools", () => {
     expect(files).toContain("flatExam/tools.ts");
     expect(files.filter(f => !f.startsWith("flatExam/") && runtimeImports(f).some(m => TOOL_MODULES.test(m)))).toEqual([]);
+    // H2-3 — the editor's hook and its pure edits load with the page: they reach the tools through ./loadTools only.
+    for (const f of ["flatExam/useLegacyExamEditor.ts", "flatExam/examEdits.ts", "flatExam/useSavedExams.ts", "flatExam/useExamTemplates.ts"]) {
+      expect(runtimeImports(f).length, f).toBeGreaterThan(0);
+      expect(runtimeImports(f).filter(m => /^\.\/(?:tools|exportForAi|aiExportDocument|questionActions|autoFix|templates|examInstruction)$/.test(m)), f).toEqual([]);
+    }
     expect(files.filter(f => /import\(\s*["'][^"']*\/(?:flatExam\/)?tools["']\s*\)/.test(readFileSync(join(SRC, f), "utf8")))).toEqual(["flatExam/loadTools.ts"]);
     // The bundle guard does not follow edges out of the initial graph, where the loader lives: a student's module that called it would pass there.
-    expect(files.filter(f => /["'][^"']*\/loadTools["']/.test(readFileSync(join(SRC, f), "utf8")))).toEqual(["App.tsx"]);
+    expect(files.filter(f => /["'][^"']*\/loadTools["']/.test(readFileSync(join(SRC, f), "utf8"))).sort()).toEqual(["flatExam/useExamTemplates.ts", "flatExam/useLegacyExamEditor.ts"]);   // H2-3, H2-4: the hooks
     for (const f of ["flatExam/loadTools.ts", "flatExam/flatExamModel.ts"]) expect(runtimeImports(f), f).toEqual([]);   // what App does import brings nothing with it
   });
 });
