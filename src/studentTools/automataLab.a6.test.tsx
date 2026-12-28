@@ -31,7 +31,7 @@ function bookMachine(title: string): Machine {
     if (found || !node || typeof node !== "object") return;
     if (Array.isArray(node)) { node.forEach(walk); return; }
     const o = node as Record<string, unknown>;
-    if (o.simulationType === "automaton-trace" && o.title === title) { const c = readAutomatonConfig(o.config); if (c) found = c.machine; }
+    if (o.simulationType === "automaton-trace" && String(o.title).replace(/[\u2066\u2069]/g, "") === title /* EDU-01: without the direction marks */) { const c = readAutomatonConfig(o.config); if (c) found = c.machine; }
     for (const v of Object.values(o)) if (v && typeof v === "object") walk(v);
   };
   for (const mod of Object.values(MODULES)) walk(mod.default);
