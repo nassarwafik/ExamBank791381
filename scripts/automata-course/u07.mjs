@@ -1,5 +1,6 @@
 // Unit 7 — العمليات على اللغات وخصائص الانغلاق للغات المنتظمة (اللقاء 3، الشرائح 60–90؛ اللقاء 4، الشرائح 2–34).
 import { P, H, DEF, NOTE, SUM, OL, TABLE, SIM, MC, TF, SHORT, CLASSIFY, MATCH, GUIDED, ADDED, dfa, unionNew, complement, concat, reverse, DESIGN, nfa } from "./dsl.mjs";
+import { CLOSURE_PAGES } from "./proofs.mjs";
 
 const len = w => [...w].length;
 const AB = ["a", "b"];
@@ -137,6 +138,7 @@ export default {
             ADDED(P("الطرح `L1 − L2` (كلمات `L1` التي ليست في `L2`) يساوي `L1 ∩ L̄2`. المتمّمة والتقاطع يحافظان على الانتظام، إذن اللغات المنتظمة منغلقة على الطرح أيضًا.")),
           ],
         },
+        ...CLOSURE_PAGES,
       ],
     },
     {

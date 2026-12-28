@@ -1,5 +1,5 @@
 // Unit 3 — بناء أوتومات منتهٍ حتمي كامل (اللقاء 1، الشرائح 65–107؛ اللقاء 2، الشرائح 3–58).
-import { P, H, NOTE, TIP, OL, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, ORDER, GUIDED, dfa, DESIGN, nfa, LAB_START, SOLUTION } from "./dsl.mjs";
+import { P, H, NOTE, TIP, OL, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, ORDER, GUIDED, dfa, DESIGN, nfa, LAB_START, SOLUTION, FROM_SLIDES } from "./dsl.mjs";
 import { AA_PAGES } from "./u03-aa.mjs";
 
 const len = w => [...w].length;
@@ -252,6 +252,7 @@ export default {
             ], "حالة القبول: q5."),
             NOTE("صعوبات محتملة عند الطالب", "فهم اللغة؛ فهم أن القوى ليست بالضرورة متساوية؛ معرفة عدد التسلسلات."),
             SIM(BAGRUT2010, { title: "بجروت 2010: الحل", words: ["000$$", "000$000$", "000$0$", "00$$"], lang: w => /^000\$((000)*\$)+$/.test(w), langMax: 10 }),
+            FROM_SLIDES("بجروت صيف 2010", "اللقاء 2، الشرائح 38–43"),
           ],
         },
         {
@@ -281,6 +282,7 @@ export default {
             ], answer: "حالات القبول: `q0`، `q1`، `q2`، `q3`." }),
             SIM(BAGRUT2018, { title: "بجروت 2018: الحل", words: ["acbcd", "ccccd", "dc", "ccc"], lang: prefixOk, langMax: 6 }),
             EX({ mode: "practice", title: "أمثلة للغات إضافية", prompt: "L1 = {0^i₁1^i₁0^i₂1^i₂…0^iₙ1^iₙ | n ≥ 1، iₘ ≥ 1 لكل 1 ≤ m ≤ n}، L2 = {0^i₁1^j₁0^i₂1^j₂…0^iₙ1^jₙ | n ≥ 1، jₘ، iₘ ≥ 1 لكل 1 ≤ m ≤ n}. أ. ما أقصر كلمة في كل لغة؟ علّل. ب. أعط مثالًا لكلمات طولها 6 على الأقل في كل من اللغتين. علّل. ج. أعط مثالًا لكلمة في L2 وليست في L1. علّل. د. لكل لغة حدّد هل هي منتظمة؛ إن كانت كذلك فابنِ أوتومات حتميًا يقبلها." }),
+            FROM_SLIDES("بجروت 2018", "اللقاء 2، الشرائح 44–46", "السؤال في الشريحة صورة، ونصّه هنا **ملخّص** وليس النصّ الحرفي. «أمثلة للغات إضافية» ليس من سؤال 2018."),
           ],
         },
       ],
