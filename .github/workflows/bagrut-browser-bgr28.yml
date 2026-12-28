@@ -11,6 +11,7 @@ on:
       - "src/student/*Bagrut*"
       - "src/student/student-bagrut.css"
       - "src/App.tsx"
+      - "src/session/**"
       - "src/shell/TeacherAppShell.tsx"
       - "api/src/functions/student-bagrut*.js"
       - "src/teacherFetch.ts"
