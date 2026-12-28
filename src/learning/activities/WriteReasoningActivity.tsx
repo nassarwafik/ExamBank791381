@@ -2,7 +2,6 @@ import { useId, useState } from "react";
 import type { LearningActivityProps } from "./engine";
 import RichTextRenderer from "../reader/RichTextRenderer";
 import { readReasoningKind, reasoningGuide, type ReasoningKind } from "./reasoning";
-import "./writeReasoning.css";
 
 /**
  * EDU-10 (docs/enterprise-edu10-written-reasoning.md) — `guided / write-reasoning / v1`: «اكتب تعليلك أولًا».
