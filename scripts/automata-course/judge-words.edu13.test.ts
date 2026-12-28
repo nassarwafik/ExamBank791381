@@ -12,6 +12,7 @@ import type { ContentBlock, SimulationBlock } from "../../src/learning/content/t
 import * as u08 from "./u08.mjs";
 import * as u09 from "./u09.mjs";
 import * as u10 from "./u10.mjs";
+import * as u11 from "./u11.mjs";
 import * as exams from "../bagrut-course/899271b/index.mjs";
 
 // EDU-13 (docs/enterprise-edu13-judge-words.md) — over three symbols the judge tries every word up to length 6 only, so a machine with
@@ -31,6 +32,9 @@ const judge = (key: Key, machine: Ref) => evaluateMachineDesign(key, { kind: "ma
 const name = (t: T) => t.from + " " + t.read + "→ " + t.to;
 /** Arrows of two printed Turing machines that no input ever uses (proven below on every input up to a length): nothing can need them. */
 const UNUSED: Record<string, string[]> = { "899271b m09-l03-p01-b07": ["q8 X→ q8"], "899271b m10-l04-p01-b05": ["q3 0→ q3", "q5 0→ q5"] };
+/** Arrows of a function's reference that only read the rest of the input, so that an input of the wrong form is not accepted (A10b: the
+ *  judge then skips it). They write nothing: a learner's machine without them gives the same answers (proven below). */
+const FORM_ONLY: Record<string, string[]> = { "899271 m11-l01-p04-b05": ["V1 1→ V1", "V1 #→ V2", "V2 1→ V2", "V2 ∆→ acc"] };
 
 function wordsUpTo(alphabet: string[], n: number): string[] {
   const out = [""]; let level = [""];
@@ -50,12 +54,12 @@ function pdaArrows(m: Ref, word: string): number[] {
 }
 
 describe("EDU-13 — every arrow of a book machine is needed by a word the judge runs", () => {
-  it("both books: 11 exercises of 899271 and 16 of 899271b", () => { expect(keys.map(k => k.id.split(" ")[0]).filter(b => b === "899271").length).toBe(11); expect(keys.length).toBe(27); });
+  it("both books: 17 exercises of 899271 (six from EDU-03) and 16 of 899271b", () => { expect(keys.map(k => k.id.split(" ")[0]).filter(b => b === "899271").length).toBe(17); expect(keys.length).toBe(33); });
   for (const { id, key } of keys) {
     it(id + " — without any one arrow the machine is wrong", () => {
       expect(judge(key, key.reference)).toMatchObject({ status: "judged", correct: true });
       const unseen = key.reference.transitions.filter(t => judge(key, { ...key.reference, transitions: key.reference.transitions.filter(x => x !== t) }).correct).map(name);
-      expect(unseen).toEqual(UNUSED[id] ?? []);
+      expect(unseen).toEqual(UNUSED[id] ?? FORM_ONLY[id] ?? []);
     });
   }
   for (const [id, arrows] of Object.entries(UNUSED)) {
@@ -65,6 +69,18 @@ describe("EDU-13 — every arrow of a book machine is needed by a word the judge
       const without = { ...m, transitions: m.transitions.filter((t: T) => !arrows.includes(name(t))) };
       const inputs = key.rules.alphabet.includes("#") ? wordsUpTo(["0", "1"], 4).filter(Boolean).flatMap(x => wordsUpTo(["0", "1"], 4).filter(y => y.length === x.length).map(y => x + "#" + y)) : wordsUpTo(["0", "1"], 6);
       for (const w of inputs) expect(tmHalt(without, [...w], 10000), w).toEqual(tmHalt(m, [...w], 10000));
+    });
+  }
+});
+
+describe("EDU-03 — the arrows that only check the form of an input", () => {
+  for (const [id, arrows] of Object.entries(FORM_ONLY)) {
+    it(id + " — they change no tape", () => {
+      const { key } = keys.find(k => k.id === id)!;
+      const rules = readRules(key.rules), m = readMachine(key.reference, rules, { reference: true }).machine;
+      const without = { ...m, transitions: m.transitions.filter((t: T) => !arrows.includes(name(t))) };
+      expect(m.transitions.length - without.transitions.length).toBe(arrows.length);
+      for (const w of wordsUpTo(key.rules.alphabet, 9)) expect(tmHalt(without, [...w], 10000).tape, w).toEqual(tmHalt(m, [...w], 10000).tape);
     });
   }
 });
@@ -105,7 +121,7 @@ const walk = (v: unknown): void => {
   if (o.type === "simulation" && o.simulationType === "machine-design") { authored.push(o as Block); return; }
   Object.values(o).forEach(walk);
 };
-[u08, u09, u10, exams].forEach(m => Object.values(m as Record<string, unknown>).forEach(walk));
+[u08, u09, u10, u11, exams].forEach(m => Object.values(m as Record<string, unknown>).forEach(walk));
 
 describe("EDU-13 — through the learner's check itself (learning-check.js)", () => {
   it("practice exam 3, 8 ب: a machine without its b arrows is «not yet», and the page's own example «aabcccc» is the word named", () => {
@@ -119,7 +135,7 @@ describe("EDU-13 — through the learner's check itself (learning-check.js)", ()
 });
 
 describe("EDU-13 — the private longer words", () => {
-  it("every machine exercise of both books was read", () => { expect(new Set(authored).size).toBe(27); });
+  it("every machine exercise of both books was read", () => { expect(new Set(authored).size).toBe(33); });
   it("the reference is right on every probe: it answers as the declared language or function does", () => {
     let probes = 0;
     for (const b of authored) for (const w of b.config.probes ?? []) {
