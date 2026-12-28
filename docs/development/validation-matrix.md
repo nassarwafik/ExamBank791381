@@ -181,6 +181,27 @@ Not fixed here (pre-existing, found by the independent review; a separate follow
 `src/AppShell.lazyTeacherPlatform.8e.test.tsx`, `configure({ asyncUtilTimeout: 5000 })` equals the 5 s test limit, so a query that
 never matches ends as `Test timed out in 5000ms` rather than as an assertion error.
 
+`src/bagrutScreens/bagrut.reviews.bgr57.test.tsx`, ««اطلب مراجعة» beside a grade opens the form on it…», failed intermittently under
+load: in the Quality Gate of PR #1032 (job 161782989454, run 52308982498, head `fce39662`, which touches no bagrut file) and once in a
+loaded local run, always at line 52, `expect(document.activeElement).toBe(paper)`, «expected <summary> to be <select>»; 9 of 9 isolated
+runs passed. Root cause — a defect of the **component** (phase T3), not of the test: the card shows «اطلب مراجعة» at once, while
+`StudentBagrutReviews` is still reading the student's list of requests. A press in that window opened the box on «جارٍ التحميل…»; the
+focus effect, finding no form, focused the box's `<summary>` (its intended fallback), and nothing moved the focus when the form arrived.
+A real student on a slow network was left on the summary in the same way. The test presses the button as soon as it appears; under
+load the list's in-memory request had not finished by then. Reproduced deterministically: a scratch copy of the unchanged file that
+delays only the list's GET by 30 ms or 200 ms fails 9 runs of 9 on `c8fa6d7c` with the CI assertion (the line moves to 54 in the
+copy), and the same copy of the fixed file passes 9 runs of 9 (and with no delay). Under a parallel CPU load (4 busy loops, 4 concurrent runs of the file, 4 cores), the unchanged file on `c8fa6d7c` failed
+**10 of 100** runs, every one at line 52 with `<summary>`; the fixed head passed **100 of 100**. Fix (`StudentBagrutReviews.tsx`): a
+pick made before its form was on screen waits, and the form's first field takes the focus in a layout effect — in the same commit that
+shows the form — unless the student moved the focus elsewhere or closed the box meanwhile; decided by default (recommended): the
+conservative choice that never takes the focus from where the student put it. The existing test is unchanged and stays strict. New
+tests hold the list until after the press: «pressed before the list is read…» fails on `c8fa6d7c` («expected <summary> to be
+<select>») and checks, through a mutation record, that the focus is on the field the moment the form is on screen (a passive effect
+would leave a window after it, which is how a `useEffect` version fails); «…then the student moves on or closes the box…» pins that
+the focus is left where the student put it (it passes on the baseline too). Mutants M56–M61 of `scripts/mutate-bgr57.mjs` (the pick
+never waits; the form's arrival not watched; `useEffect` instead of the layout effect; the focus taken from where the student moved
+it; closing keeps the waiting pick; the focus taken with no pick waiting) — 6 KILLED. No assertion, wait or timeout changed.
+
 ### 4.1 Known capture flake — `studio-home`, the «الموديل» select (visual gate)
 
 The visual gate (`ux-visual-regression-r19b.yml`, `scripts/ux-visual-gate.mjs`) occasionally reports an **undeclared**
