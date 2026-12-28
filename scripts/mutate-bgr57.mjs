@@ -60,6 +60,13 @@ export const MUTANTS = [
   one(53, "after a lost reply the list is as it was", FORM, "setRetry(n => n + 1); }   // it may", "}   // it may"),
   one(54, "a typed grade moves to another paper", FORM, "setQuestionnaire(e.target.value); setReason(\"\"); setExpected(\"\");", "setQuestionnaire(e.target.value); setReason(\"\");"),
   one(55, "an archived layer offers a request beside every grade", "src/student/StudentBagrut.tsx", "const review = asking ?", "const review = asking !== null ?"),
+  // a pick made before the list was read (T3): the form's first field takes the focus as the form appears, unless the student moved on
+  one(56, "a pick before the list is read never waits for its form", FORM, "waits.current = first.current ? null : picked;", "waits.current = null;"),
+  one(57, "the form's arrival is not watched", FORM, "}, [formShown, picked]);", "}, [picked]);"),
+  one(58, "the focus moves in a later task, after the form is on screen", FORM, "useLayoutEffect(() => {\n    if (!picked || waits", "useEffect(() => {\n    if (!picked || waits"),
+  one(59, "the focus is taken from where the student moved it", FORM, 'if (!at || at === document.body || at === box.current?.querySelector("summary")) first.current.focus', "if (at !== first.current) first.current.focus"),
+  one(60, "closing the box keeps the waiting pick", FORM, "; if (!e.currentTarget.open) waits.current = null;", ";"),
+  one(61, "the form takes the focus with no pick waiting", FORM, "if (!picked || waits.current !== picked || !first.current) return;", "if (!picked || !first.current) return;"),
   // the screens
   one(40, "the form opens on no paper", FORM, "setQuestionnaire(picked.key);", 'setQuestionnaire("");'),
   one(41, "every reason is offered", FORM, "{paper && reasonsFor(paper, read.magen).map(", "{paper && Object.keys(REVIEW_REASON).map("),

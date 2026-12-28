@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { REVIEW_ANSWER, REVIEW_REASON, reviewDay } from "./studentBagrutReviewWords";
 import { componentText, gradeOf, nameOf, papersOf, type SbLabels, type SbQuestionnaire, type StudentBagrutCard } from "./studentBagrutView";
 
@@ -28,6 +28,7 @@ export default function StudentBagrutReviews({ card, token, picked, onWritable }
   const [sent, setSent] = useState("");
   const [busy, setBusy] = useState(false);
   const box = useRef<HTMLDetailsElement>(null), first = useRef<HTMLSelectElement>(null);
+  const waits = useRef<{ key: string } | null>(null);   // a pick made before its form was on screen
 
   useEffect(() => {
     let live = true;
@@ -44,7 +45,16 @@ export default function StudentBagrutReviews({ card, token, picked, onWritable }
   // «اطلب مراجعة» beside a grade opens the form on that questionnaire.
   const [taken, setTaken] = useState(picked);
   if (picked !== taken) { setTaken(picked); if (picked) { setQuestionnaire(picked.key); setReason(""); setExpected(""); setProblem(""); setSent(""); setOpen(true); } }
-  useEffect(() => { if (picked) { box.current?.scrollIntoView?.({ block: "start" }); (first.current || box.current?.querySelector("summary"))?.focus({ preventScroll: true }); } }, [picked]);
+  // The list may still be loading when the student presses it: the summary holds the focus until the form is there, and then the form's
+  // first field takes it — in the same commit that shows the form — unless the student has moved the focus on, or closed the box, meanwhile.
+  useLayoutEffect(() => { if (picked) { box.current?.scrollIntoView?.({ block: "start" }); (first.current || box.current?.querySelector("summary"))?.focus({ preventScroll: true }); waits.current = first.current ? null : picked; } }, [picked]);
+  const formShown = open && Boolean(read && read.reviews && read.writable) && papers.length > 0;
+  useLayoutEffect(() => {
+    if (!picked || waits.current !== picked || !first.current) return;
+    waits.current = null;
+    const at = document.activeElement;
+    if (!at || at === document.body || at === box.current?.querySelector("summary")) first.current.focus({ preventScroll: true });
+  }, [formShown, picked]);
 
   const list = read ? read.reviews : null;
   const waiting = (list || []).filter(r => r.status === "open"), last = (list || []).filter(r => r.answer).sort((a, b) => String(b.answeredAt).localeCompare(String(a.answeredAt)))[0];
@@ -73,7 +83,7 @@ export default function StudentBagrutReviews({ card, token, picked, onWritable }
   }
 
   return (
-    <details className="eb-sbg-panel eb-sbg-whatif" id="eb-sbg-reviews" ref={box} open={open} onToggle={e => setOpen(e.currentTarget.open)}>
+    <details className="eb-sbg-panel eb-sbg-whatif" id="eb-sbg-reviews" ref={box} open={open} onToggle={e => { setOpen(e.currentTarget.open); if (!e.currentTarget.open) waits.current = null; }}>
       <summary>
         <h2 className="eb-sbg-h2">طلبات مراجعة العلامات</h2>
         <span className="eb-sbg-muted">{waiting.length > 0 ? "بانتظار الردّ: " + waiting.length + "." : last ? "آخر ردّ: " + (REVIEW_ANSWER[last.answer || ""] || "—") + "." : "علامة تظنّها غير صحيحة؟ اطلب من المدرسة أن تراجعها."}</span>

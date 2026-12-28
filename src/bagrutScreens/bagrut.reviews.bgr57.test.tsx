@@ -3,7 +3,7 @@
 // BGR57 — grade review requests on the screen (design record §65): the REAL student card and the REAL staff page in front of the real handlers
 // on the in-memory store (synthetic data only).
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import BagrutPage from "./BagrutPage";
 import { alertsText, alertsTotal } from "./bagrutEntry";
 import StudentBagrutPage from "../student/StudentBagrut";
@@ -38,6 +38,23 @@ function Card() {
   return b.card ? <StudentBagrutPage card={b.card} stale={b.stale} token={token} /> : null;
 }
 const beside = async (key: string) => { render(<Card />); const all = await screen.findAllByRole("button", { name: /^اطلب مراجعة العلامة: / }); fireEvent.click(all[key === "ict.ext" ? 0 : 1]); return screen.findByRole("form", { name: "طلب مراجعة علامة" }); };
+/** The student's list of requests is held until `release()`: «اطلب مراجعة» is pressed before it is read, as on a slow network (T3). */
+function holdList() {
+  const routed = globalThis.fetch;
+  let release!: () => void;
+  const gate = new Promise<void>(r => { release = r; });
+  globalThis.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => { if (String(input).includes("/api/student-bagrut-review") && !init?.method) await gate; return routed(input, init); }) as unknown as typeof fetch;
+  return release;
+}
+const pickEarly = async () => {
+  const release = holdList();
+  render(<Card />);
+  const all = await screen.findAllByRole("button", { name: /^اطلب مراجعة العلامة: / });
+  fireEvent.click(all[0]);
+  const summary = document.querySelector("#eb-sbg-reviews summary") as HTMLElement;
+  expect([document.activeElement === summary, screen.queryByRole("form", { name: "طلب مراجعة علامة" })]).toEqual([true, null]);   // the box is open, loading
+  return { release, all, summary, box: document.querySelector("#eb-sbg-reviews") as HTMLDetailsElement };
+};
 const options = (el: HTMLElement) => within(el).getAllByRole("option").map(o => (o as HTMLOptionElement).value);
 
 describe("BGR57 — the student", () => {
@@ -71,6 +88,37 @@ describe("BGR57 — the student", () => {
     fireEvent.submit(form);
     expect(screen.getByRole("alert").textContent).toContain("لك طلب مفتوح لهذه الاستمارة");
     expect(posts("/api/student-bagrut-review")).toHaveLength(1);
+  });
+
+  it("pressed before the list is read: the summary holds the focus, and the paper's field takes it as the form appears", async () => {
+    vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(() => undefined);
+    const { release } = await pickEarly();
+    let atSight = "";   // where the focus is the moment the form is first on screen (a mutation record, before any later task)
+    const watch = new MutationObserver(() => { const f = document.querySelector("#eb-sbg-reviews form"); if (f && !atSight) atSight = document.activeElement === f.querySelector("select") ? "the paper's field" : String(document.activeElement?.tagName); });
+    watch.observe(document.body, { childList: true, subtree: true });
+    release();
+    const form = await screen.findByRole("form", { name: "طلب مراجعة علامة" }), paper = within(form).getByLabelText("الاستمارة") as HTMLSelectElement;
+    watch.disconnect();
+    expect(paper.value).toBe("ict.ext");
+    expect(document.activeElement).toBe(paper);
+    expect(atSight).toBe("the paper's field");
+  });
+
+  it("pressed before the list is read, then the student moves on or closes the box: the focus is left where the student put it", async () => {
+    vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(() => undefined);
+    const moved = await pickEarly();
+    moved.all[1].focus();
+    moved.release();
+    await screen.findByRole("form", { name: "طلب مراجعة علامة" });
+    expect(document.activeElement).toBe(moved.all[1]);
+    cleanup();
+    calls = routeFetch(() => p);
+    const closed = await pickEarly();
+    act(() => { closed.box.open = false; });
+    act(() => { closed.box.open = true; closed.summary.focus(); });   // opened again from its summary
+    closed.release();
+    await screen.findByRole("form", { name: "طلب مراجعة علامة" });
+    expect(document.activeElement).toBe(closed.summary);
   });
 
   it("the answer is read on the card without a name; a refusal is the server's own words, and keeps what was chosen", async () => {
