@@ -276,6 +276,61 @@ const m04: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m04-l01-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "L لغة فيها كلمات. ما نتيجة كل عملية؟",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "L"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "∅"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "\u2066L ∪ ∅\u2069"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "\u2066L ∩ ∅\u2069"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "\u2066L ∩ L\u2069"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "∅ ∪ ∅"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "\u2066L ∪ L\u2069"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g2",
+                  "c3": "g1",
+                  "c4": "g2",
+                  "c5": "g1"
+                },
+                "feedback": {
+                  "explanation": "الاتحاد مع ∅ لا يضيف كلمات. التقاطع مع ∅ لا يُبقي أي كلمة، لأنه لا كلمة مشتركة.",
+                  "hints": [
+                    "في الاتحاد نجمع الكلمات. في التقاطع نأخذ المشترك فقط."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -334,6 +389,23 @@ const m04: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m04-l01-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "\u2066L1 = {a, ab, b}\u2069 و \u2066L2 = {ab, ba}\u2069. كم كلمة في \u2066L1 ∪ L2\u2069؟",
+                "answer": "4",
+                "feedback": {
+                  "explanation": "الاتحاد هو \u2066{a, ab, b, ba}\u2069. الكلمة ab موجودة في اللغتين، لكنها تُعدّ مرة واحدة.",
+                  "hints": [
+                    "لا تعدّ الكلمة المشتركة مرتين."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -648,6 +720,37 @@ const m04: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m04-l02-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "L: كل الكلمات التي تنتهي بـ b وطولها فردي. كيف نعرضها؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "اتحاد «تنتهي بـ b» و «طولها فردي»"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "تقاطع «تنتهي بـ b» و «طولها فردي»",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "تقاطع «تنتهي بـ b» و «طولها زوجي»"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "حرف العطف «و» يعني أن الشرطين يتحقّقان معًا، وهذا تقاطع. الكلمة ab تنتهي بـ b، لكن طولها زوجي، فهي في الاتحاد وليست في L.",
+                  "hints": [
+                    "هل يكفي شرط واحد، أم يجب أن يتحقّق الاثنان؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -953,6 +1056,37 @@ const m04: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m04-l02-p02-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في أوتومات الاتحاد، متى يكون الزوج \u2066(qi, pj)\u2069 حالة قبول؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "حين تكون qi و pj كلتاهما حالتي قبول"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "حين تكون واحدة منهما على الأقل حالة قبول",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "حين لا تكون أي منهما حالة قبول"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "في الاتحاد يكفي أن تقبل إحدى الآلتين. الشرط «كلتاهما» هو شرط التقاطع.",
+                  "hints": [
+                    "متى تكون كلمة في \u2066L1 ∪ L2\u2069؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1232,6 +1366,37 @@ const m04: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m04-l02-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "نحن في \u2066(q0, p0, t0)\u2069 ونقرأ a. ما الحالة التالية؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066(q1, p0, t1)\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066(q3, p1, t0)\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066(q1, p1, t1)\u2069",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "explanation": "كل آلة تتحرك وحدها على الرمز نفسه: q0 إلى q1، و p0 إلى p1، و t0 إلى t1.",
+                  "hints": [
+                    "اقرأ السهم a من حالة البداية في كل رسم من الثلاثة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -1661,6 +1826,24 @@ const m04: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1، q2، q3، q4، q5، q6، q7، q8."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l02-p04-q01",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "اكتب أقصر كلمة يقبلها أوتومات التقاطع.",
+                "answer": "abaa",
+                "feedback": {
+                  "explanation": "تبدأ بـ ab، ثم نحتاج \u2066aa\u2069: \u2066‏abaa\u2069. طولها 4 وهو زوجي، فالشروط الثلاثة تتحقّق.",
+                  "hints": [
+                    "ابدأ بـ ab، ثم أضف أقل ما يلزم ليظهر aa.",
+                    "افحص الطول في النهاية: هل هو زوجي؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -3169,6 +3352,37 @@ const m04: ContentModule = {
                 "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l03-p01-q01",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "الآلة في حالة قبول، والرمز التالي بلا انتقال، ولم تنتهِ الكلمة. ما النتيجة؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "مقبولة، لأن الآلة في حالة قبول"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "مرفوضة، لأن الكلمة لم تُقرأ كاملة",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "تتخطّى الآلة الرمز وتكمل"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "القبول يُفحص بعد قراءة كل الكلمة. إذا علقت الآلة قبل ذلك فالكلمة مرفوضة، كأنها ذهبت إلى مصيدة.",
+                  "hints": [
+                    "جرّب aa في المحاكي أعلاه."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         }

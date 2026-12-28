@@ -251,6 +251,7 @@ ships as one phase on its own branch and one pull request:
 |---|---|
 | App shell, login page, exam builder page | `src/App.tsx` |
 | Flat exam editor (questions, versions, marks, saving, repair, export) | `src/flatExam/useLegacyExamEditor.ts`, `src/flatExam/examEdits.ts` |
+| Saved exams and templates (lists and actions) | `src/flatExam/useSavedExams.ts`, `src/flatExam/useExamTemplates.ts` |
 | Session: sign-in, stored-session check, authenticated requests, sign-out | `src/session/useTeacherSession.ts` |
 | Teacher workspace: students, assignments, dashboard | `src/TeacherPlatform.tsx`, `src/TeacherDashboard.tsx`, `src/students/`, `src/assignments/` |
 | Teacher Today Hub | `src/teacher/` |
