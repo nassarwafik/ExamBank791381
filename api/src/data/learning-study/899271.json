@@ -232,6 +232,187 @@
         }
       }
     },
+    "899271-m03-l02-p03": {
+      "moduleId": "899271-m03",
+      "activities": {
+        "m03-l02-p03-b03": {
+          "kind": "classify",
+          "assign": {
+            "c1": "g2",
+            "c2": "g2",
+            "c3": "g1",
+            "c4": "g2",
+            "c5": "g1",
+            "c6": "g2",
+            "c7": "g1"
+          }
+        },
+        "m03-l02-p03-b04": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        }
+      }
+    },
+    "899271-m03-l02-p04": {
+      "moduleId": "899271-m03",
+      "activities": {
+        "m03-l02-p04-b01": {
+          "kind": "automaton-design",
+          "rules": {
+            "machine": "DFA",
+            "alphabet": [
+              "a",
+              "b"
+            ],
+            "maxStates": 5,
+            "complete": true
+          },
+          "reference": {
+            "states": [
+              "q0",
+              "q1",
+              "q2"
+            ],
+            "start": "q0",
+            "accept": [
+              "q2"
+            ],
+            "transitions": [
+              [
+                "q0",
+                "a",
+                "q1"
+              ],
+              [
+                "q0",
+                "b",
+                "q0"
+              ],
+              [
+                "q1",
+                "a",
+                "q2"
+              ],
+              [
+                "q1",
+                "b",
+                "q0"
+              ],
+              [
+                "q2",
+                "a",
+                "q2"
+              ],
+              [
+                "q2",
+                "b",
+                "q2"
+              ]
+            ]
+          }
+        },
+        "m03-l02-p04-b02": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m03-l02-p04-b03": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m03-l02-p04-b05": {
+          "kind": "automaton-design",
+          "rules": {
+            "machine": "DFA",
+            "alphabet": [
+              "a",
+              "b"
+            ],
+            "maxStates": 8,
+            "complete": true
+          },
+          "reference": {
+            "states": [
+              "z0",
+              "z1",
+              "z2",
+              "f0",
+              "f1",
+              "f2"
+            ],
+            "start": "z0",
+            "accept": [
+              "z2"
+            ],
+            "transitions": [
+              [
+                "z0",
+                "a",
+                "z1"
+              ],
+              [
+                "z0",
+                "b",
+                "f0"
+              ],
+              [
+                "z1",
+                "a",
+                "z2"
+              ],
+              [
+                "z1",
+                "b",
+                "f0"
+              ],
+              [
+                "z2",
+                "a",
+                "z2"
+              ],
+              [
+                "z2",
+                "b",
+                "f2"
+              ],
+              [
+                "f0",
+                "a",
+                "f1"
+              ],
+              [
+                "f0",
+                "b",
+                "z0"
+              ],
+              [
+                "f1",
+                "a",
+                "f2"
+              ],
+              [
+                "f1",
+                "b",
+                "z0"
+              ],
+              [
+                "f2",
+                "a",
+                "f2"
+              ],
+              [
+                "f2",
+                "b",
+                "z2"
+              ]
+            ]
+          }
+        }
+      }
+    },
     "899271-m03-l05-p01": {
       "moduleId": "899271-m03",
       "activities": {

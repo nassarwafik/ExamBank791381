@@ -48,6 +48,8 @@
 //  20. (P2, initial bundle headroom) the teacher's app shell is not emitted as its own lazy chunk (TeacherAppShell-*.js outside the
 //      initial graph) or any initial file carries its class names; or an initial file carries the Question Type Catalog (more than half
 //      of its production labels, read from src/questionTypeCatalog.ts) — see startupHeadroomFailures.
+//  21. (H2-1) the flat exam editor's tools (src/flatExam/tools.ts) reach the initial graph or anything the Student Portal can load, or are
+//      not one chunk behind a dynamic edge — see flatExamToolsFailures.
 //   7. (Phase 11C) the student rank / stage artwork breaks its image-weight guard (scripts/check-student-visual-assets.mjs):
 //      a missing / oversized / stale sized derivative, a source import of an owner master, or a master shipped in dist.
 // No hashed filename is hard-coded: chunks are recognised by their un-hashed stem and by content signatures that
@@ -298,6 +300,27 @@ export function startupHeadroomFailures({ initial, all, read, catalogLabels }) {
   return out;
 }
 
+// H2-1 — the flat exam editor's tools: the requests only they send and the format of the file they export. Each must exist (no stale
+// list), all in one chunk that is loaded on demand: never in an initial file, and never in a chunk a student's page can load.
+export const FLAT_EXAM_TOOLS_SIGNATURES = ["/api/question-ai-action", "/api/question-bank-action", "/api/exam-quality-fix", "/api/analyze-global-exam-instruction", "TadrisPlus-AI-Export"];
+/** Pure: `studentReach` = every chunk the Student Portal can load beyond the initial graph; `dynamicTargets` = every import() target. */
+export function flatExamToolsFailures({ initial, all, read, studentReach, dynamicTargets }) {
+  const out = [];
+  const holders = new Set();
+  for (const sig of FLAT_EXAM_TOOLS_SIGNATURES) {
+    const found = all.filter(f => read(f).includes(sig));
+    if (!found.length) out.push(`the flat exam tools signature "${sig}" was not found in any chunk — the signature list is stale`);
+    for (const f of found) holders.add(f);
+  }
+  for (const f of holders) {
+    if (initial.includes(f)) out.push(`${f} (initial) carries the flat exam editor's tools — App.tsx loads them through src/flatExam/loadTools.ts only`);
+    else if (!dynamicTargets.includes(f)) out.push(`${f} carries the flat exam editor's tools but is not loaded on demand`);
+    if (studentReach.includes(f)) out.push(`${f} carries the flat exam editor's tools and a student's page can load it`);
+  }
+  if (holders.size > 1) out.push(`the flat exam editor's tools are spread over ${holders.size} chunks (${[...holders].join(", ")}) — they are one`);
+  return out;
+}
+
 export function dynamicEdges(distDir, file) {
   const source = fs.readFileSync(path.join(distDir, "assets", file), "utf8");
   return [...new Set([...source.matchAll(/import\([`"']\.\/([^`"']+\.js)[`"']\)/g)].map(m => m[1]))];
@@ -524,6 +547,11 @@ function main() {
   // Phase 21A.1 — the data-chart platform and the ECharts runtime: lazy, out of the student's no-chart path, behind DataChart's dynamic edges, budgeted.
   for (const sig of DATA_CHART_SIGNATURES) if (!all.some(f => read(f).includes(sig))) failures.push(`the data-chart signature "${sig}" was not found in any chunk — the signature list is stale`);
   const portalClosure = portalChunks.length ? staticClosure(dist, portalChunks) : [];
+  // H2-1 — the flat exam editor's tools load for a teacher with an exam (or the templates) open, never at startup or for a student.
+  const dynamicTargets = new Set(all.flatMap(f => dynamicEdges(dist, f)));
+  const flatToolsFailures = flatExamToolsFailures({ initial, all, read, studentReach: everythingReachable(dist, portalChunks, initial), dynamicTargets: [...dynamicTargets] });
+  failures.push(...flatToolsFailures);
+  console.log(`Flat exam editor tools: ${all.filter(f => read(f).includes(FLAT_EXAM_TOOLS_SIGNATURES[0])).join(", ") || "(none)"} — ${flatToolsFailures.length ? "SEE FAILURES" : "on demand, out of the initial graph and of everything the Student Portal can load"}`);
   for (const sig of FUNCTION_GRAPH_UI_SIGNATURES) {
     const owners = all.filter(f => read(f).includes(sig));
     if (!owners.length) failures.push(`function graph UI signature "${sig}" was not found in any JS chunk — update the lazy guard`);
@@ -663,7 +691,6 @@ function main() {
   // L4 — completion: the C# studio's suggest list only, never where an exam's coding question can reach (any edge, any depth)
   const carriers = all.map(f => ({ file: f, signatures: COMPLETION_SIGNATURES.filter(s => read(f).includes(s)) })).filter(c => c.signatures.length);
   const codingReach = codingRoots.length ? everythingReachable(dist, codingRoots, initial) : [];
-  const dynamicTargets = new Set(all.flatMap(f => dynamicEdges(dist, f)));
   failures.push(...completionFailures({ carriers, initial, codingReach, dynamicTargets }));
   console.log(`C# studio completion (L4): ${carriers.map(c => `${c.file} (${kb(gzOf(c.file))} KB gzip)`).join(", ") || "(missing)"} — ${carriers.every(c => !initial.includes(c.file) && !codingReach.includes(c.file)) ? "unreachable from an exam's coding question (" + codingReach.length + " chunks checked)" : "REACHABLE FROM AN EXAM"}`);
   for (const f of all) {

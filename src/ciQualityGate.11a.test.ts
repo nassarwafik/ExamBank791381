@@ -73,7 +73,7 @@ describe("CI quality gate (Phase 11A)", () => {
     expect(pkg.scripts.typecheck).toMatch(/^node --max-old-space-size=\d+ node_modules\/typescript\/bin\/tsc -b$/);
     // LNT1 (owner decision 2026-12-27) — the number is the RECORD of today's warnings and only ever goes DOWN: one warning more fails the
     // gate; a phase that removes warnings lowers it here and in package.json. Raising it needs the owner's own decision.
-    expect(pkg.scripts.lint).toBe("oxlint --max-warnings=233");
+    expect(pkg.scripts.lint).toBe("oxlint --max-warnings=230");
     const oxlint = JSON.parse(read("../.oxlintrc.json")) as { rules: Record<string, unknown> };
     expect(oxlint.rules["react/rules-of-hooks"]).toBe("error");
   });

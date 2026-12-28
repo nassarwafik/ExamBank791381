@@ -1,5 +1,6 @@
 // Unit 3 — بناء أوتومات منتهٍ حتمي كامل (اللقاء 1، الشرائح 65–107؛ اللقاء 2، الشرائح 3–58).
 import { P, H, NOTE, TIP, OL, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, ORDER, GUIDED, dfa, DESIGN, nfa, LAB_START, SOLUTION } from "./dsl.mjs";
+import { AA_PAGES } from "./u03-aa.mjs";
 
 const len = w => [...w].length;
 const count = (w, s) => [...w].filter(c => c === s).length;
@@ -63,6 +64,7 @@ export default {
     {
       title: "مهام: التسلسل aa",
       pages: [
+        ...AA_PAGES,
         {
           title: "المهمة 1: الكلمات التي تحوي aa",
           src: "S1 66–71",
