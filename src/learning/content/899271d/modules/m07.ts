@@ -10254,9 +10254,2502 @@ const m07: ContentModule = {
    ]
   },
   {
+   "id": "899271d-m07-l95",
+   "title": "بنك التمارين",
+   "order": 10,
+   "pages": [
+    {
+     "id": "899271d-m07-l95-p91",
+     "title": "مبتدئ",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 257,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تكتب عمليات قصيرة تستعمل ترتيب شجرة البحث لتقرّر إلى أين تنزل.",
+     "keywords": [
+      "بنك التمارين",
+      "مجموع بحسب شرط",
+      "إدخال بلا تراجعية",
+      "تتبّع"
+     ],
+     "blocks": [
+      {
+       "id": "m07-l95-p91-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "في كل تمرين اسأل أولًا: هل يساعدني الترتيب على ترك جهة كاملة؟ افتح التلميحات "
+        },
+        {
+         "text": "واحدًا بعد واحد",
+         "style": "strong"
+        },
+        {
+         "text": "، ولا تفتح الحل قبل أن تجرّب."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — مجموع القيم الأصغر من \u2066x\u2069",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تعيد مجموع القيم "
+        },
+        {
+         "text": "الأصغر من",
+         "style": "strong"
+        },
+        {
+         "text": " "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": " في شجرة بحث. لا تنزل إلى جهة تعرف مسبقًا أنّ كل قيمها كبيرة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int SumLess(BinNode<int> bt, int x)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b05",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 (قد تكون فارغة) وعدد \u2066x\u2069."
+        ],
+        [
+         "المطلوب",
+         "مجموع القيم الأصغر من \u2066x\u2069. إذا لم توجد قيمة كهذه: 0."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b06",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           [
+            70,
+            60,
+            80
+           ]
+          ],
+          "label": "للعدد \u2066x = 50\u2069 الجواب \u206610 + 30 + 40 = 80\u2069",
+          "hi": [
+           "L",
+           "LL",
+           "LR"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (للعدد \u2066x = 50\u2069 الجواب \u206610 + 30 + 40 = 80\u2069)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b07",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: مجموع القيم الأصغر من \u2066x\u2069",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الشجرة الفارغة تعيد 0."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "إذا كانت القيمة ليست أصغر من "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " فكل اليمين مثلها: نكمل في اليسار فقط."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "خلاف ذلك نضيف القيمة ونكمل في الجهتين. في اليمين قد توجد أيضًا قيم أصغر من "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int SumLess(BinNode<int> bt, int x)\n{\n    if (bt == null)\n        return 0;\n    if (bt.GetValue() >= x)\n        return SumLess(bt.GetLeft(), x);\n    return bt.GetValue() + SumLess(bt.GetLeft(), x) + SumLess(bt.GetRight(), x);\n}",
+        "hints": [
+         "إذا كانت قيمة الخلية `x` أو أكبر، ماذا تعرف عن كل ما في يمينها؟",
+         "إذا كانت قيمة الخلية أصغر من `x`، هل يكفي أن ننزل إلى جهة واحدة؟",
+         "حالتان: ننزل إلى اليسار فقط، أو نضيف القيمة وننزل إلى الجهتين."
+        ],
+        "efficiency": "`O(n)` في أسوأ الحالات: إذا كانت كل القيم أصغر من `x` نجمعها كلها. في شجرة متوازنة، إذا كانت القيم الصغيرة قليلة، نزور خلايا أقل بكثير. في سلسلة إلى اليسار نمرّ على كل القيم الكبيرة حتى نصل إلى الصغيرة.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "`0`"
+         },
+         {
+          "given": "`x = 10`، أصغر قيمة في الشجرة",
+          "result": "`0`"
+         },
+         {
+          "given": "`x = 1000`، أكبر من كل القيم",
+          "result": "`340`"
+         }
+        ],
+        "mistakes": [
+         "النزول إلى اليسار فقط بعد إضافة القيمة: عند `x = 45` نخسر 40، وهي في **يمين** 30."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الشجرة الفارغة تعيد 0. إذا كانت القيمة ليست أصغر من x فكل اليمين مثلها: نكمل في اليسار فقط. خلاف ذلك نضيف القيمة ونكمل في الجهتين. في اليمين قد توجد أيضًا قيم أصغر من x."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b08",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — إدخال بدون تراجعية",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b09",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تُدخل قيمة إلى شجرة بحث غير فارغة "
+        },
+        {
+         "text": "بحلقة",
+         "style": "strong"
+        },
+        {
+         "text": "، بلا استدعاء تراجعي. القيمة المساوية تذهب إلى اليمين."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b10",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void InsertLoop(BinNode<int> bt, int Value)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b11",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 غير فارغة وعدد \u2066Value\u2069."
+        ],
+        [
+         "المطلوب",
+         "العملية لا تعيد شيئًا. القيمة صارت ورقة جديدة في مكانها الصحيح."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. تُضاف خلية واحدة إلى الشجرة نفسها."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b12",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           70
+          ],
+          "label": "قبل الإدخال"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            [
+             40,
+             35,
+             null
+            ]
+           ],
+           70
+          ],
+          "label": "بعد إدخال 35",
+          "hi": [
+           "LRL"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (قبل الإدخال)؛ شجرة ثنائية (بعد إدخال 35)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b13",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: إدخال بدون تراجعية",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "Pos",
+           "dir": "ltr"
+          },
+          {
+           "text": " ينزل من الجذر، و "
+          },
+          {
+           "text": "Father",
+           "dir": "ltr"
+          },
+          {
+           "text": " يتبعه بخلية واحدة."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "عند كل خلية: القيمة الأصغر إلى اليسار، وغير ذلك إلى اليمين."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "حين يصير "
+          },
+          {
+           "text": "Pos",
+           "dir": "ltr"
+          },
+          {
+           "text": " هو "
+          },
+          {
+           "text": "null",
+           "dir": "ltr"
+          },
+          {
+           "text": " يكون "
+          },
+          {
+           "text": "Father",
+           "dir": "ltr"
+          },
+          {
+           "text": " هو الأب الجديد."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "نقارن مرة أخيرة لنعرف في أي جهة من "
+          },
+          {
+           "text": "Father",
+           "dir": "ltr"
+          },
+          {
+           "text": " نربط الخلية."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void InsertLoop(BinNode<int> bt, int Value)\n{\n    BinNode<int> Father = null;\n    BinNode<int> Pos = bt;\n    while (Pos != null)\n    {\n        Father = Pos;\n        if (Pos.GetValue() > Value)\n            Pos = Pos.GetLeft();\n        else\n            Pos = Pos.GetRight();\n    }\n    if (Father.GetValue() > Value)\n        Father.SetLeft(new BinNode<int>(Value));\n    else\n        Father.SetRight(new BinNode<int>(Value));\n}",
+        "hints": [
+         "كيف تبحث عن مكان القيمة بحلقة؟ تذكّر `ExistsInBST` بدون تراجعية.",
+         "حين تصل إلى `null` لا تستطيع أن تربط خلية. من تحتاج؟",
+         "احفظ مع `Pos` مؤشّرًا ثانيًا إلى الأب، وحدّثه قبل كل نزول."
+        ],
+        "efficiency": "`O(h)`: ننزل في مسار واحد. بخلاف الحل التراجعي لا توجد استدعاءات تنتظر، فالذاكرة الإضافية `O(1)`.",
+        "tests": [
+         {
+          "given": "خلية واحدة 50، ندخل 20",
+          "result": "20 ابن أيسر للجذر"
+         },
+         {
+          "given": "خلية واحدة 50، ندخل 50",
+          "result": "القيمة المساوية ابن أيمن للجذر"
+         },
+         {
+          "given": "سلسلة 1 ثم 2 ثم 3، ندخل 9",
+          "result": "9 ابن أيمن للخلية 3"
+         }
+        ],
+        "mistakes": [
+         "كتابة `Pos = new BinNode<int>(Value);` في النهاية: الخلية الجديدة غير مربوطة بالشجرة."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: Pos ينزل من الجذر، و Father يتبعه بخلية واحدة. عند كل خلية: القيمة الأصغر إلى اليسار، وغير ذلك إلى اليمين. حين يصير Pos هو null يكون Father هو الأب الجديد. نقارن مرة أخيرة لنعرف في أي جهة من Father نربط الخلية."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b14",
+       "type": "heading",
+       "level": 3,
+       "text": "تتبّع: مهمّة عملية مجهولة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int What(BinNode<int> bt, int x)\n{\n    int res = -1;\n    while (bt != null)\n    {\n        if (bt.GetValue() < x)\n        {\n            res = bt.GetValue();\n            bt = bt.GetRight();\n        }\n        else\n            bt = bt.GetLeft();\n    }\n    return res;\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b16",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "شجرة البحث \u2066bt\u2069",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           [
+            70,
+            60,
+            80
+           ]
+          ],
+          "label": "",
+          "pointers": [
+           [
+            "bt",
+            ""
+           ]
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b17",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "ماذا يعيد الاستدعاء \u2066What(bt, 60)\u2069 للشجرة التي في الرسم؟",
+        "answer": "50",
+        "feedback": {
+         "explanation": "50 أصغر من 60: نحفظها وننزل يمينًا. 70 و60 ليستا أصغر من 60: ننزل يسارًا في المرتين حتى \u2066null\u2069. بقي 50.",
+         "hints": [
+          "ما قيمة \u2066res\u2069 بعد كل خلية؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b18",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "كل القيم في الشجرة موجبة. ما مهمّة \u2066What\u2069؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "تعيد أصغر قيمة في الشجرة أكبر من \u2066x\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "تعيد \u2066x\u2069 إذا كانت موجودة، وإلا \u2066-1\u2069"
+         },
+         {
+          "id": "o3",
+          "text": "تعيد أكبر قيمة أصغر من \u2066x\u2069، أو \u2066-1\u2069 إذا لم توجد",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "تعيد عدد القيم الأصغر من \u2066x\u2069"
+         }
+        ],
+        "feedback": {
+         "explanation": "كلما وجدنا قيمة أصغر من \u2066x\u2069 نحفظها، وننزل يمينًا لنبحث عن قيمة أكبر منها ولا تزال أصغر من \u2066x\u2069. القيمة \u2066x\u2069 نفسها لا تُحفظ لأنّ الشرط \u2066<\u2069."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m07-l95-p92",
+     "title": "متوسط",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 257,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تجد قيمة خاصّة في شجرة بحث بالنزول في مسار واحد.",
+     "keywords": [
+      "بنك التمارين",
+      "ثاني أكبر قيمة",
+      "أقرب قيمة",
+      "سلف مشترك"
+     ],
+     "blocks": [
+      {
+       "id": "m07-l95-p92-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — ثاني أكبر قيمة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تعيد "
+        },
+        {
+         "text": "ثاني أكبر",
+         "style": "strong"
+        },
+        {
+         "text": " قيمة في شجرة بحث، دون أن تزور كل الخلايا."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int SecondLargest(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 فيها خليتان على الأقل، والقيم لا تتكرّر."
+        ],
+        [
+         "المطلوب",
+         "القيمة التي لا يوجد أكبر منها إلا قيمة واحدة."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. المؤشّر \u2066bt\u2069 نسخة، وتحريكه لا يغيّر الشجرة."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "حالتان",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           30,
+           [
+            80,
+            [
+             70,
+             60,
+             75
+            ],
+            null
+           ]
+          ],
+          "label": "الأكبر 80 لها ابن أيسر: الجواب 75",
+          "hi": [
+           "RLR"
+          ]
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           30,
+           70
+          ],
+          "label": "الأكبر 70 ورقة: الجواب أبوها 50",
+          "hi": [
+           ""
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (الأكبر 80 لها ابن أيسر: الجواب 75)؛ شجرة ثنائية (الأكبر 70 ورقة: الجواب أبوها 50)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: ثاني أكبر قيمة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نمشي إلى اليمين حتى أكبر قيمة، ونحفظ أباها."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "إذا لم يكن لها ابن أيسر: القيمة الثانية بعد الأكبر هي قيمة الأب."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كان لها ابن أيسر: الجواب هو أكبر قيمة في هذه الشجرة الفرعية. ننزل إليه، ثم إلى اليمين حتى النهاية."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "لأنّ في الشجرة خليتين على الأقل، لا يمكن أن يكون الأب غير موجود والابن الأيسر غير موجود معًا."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int SecondLargest(BinNode<int> bt)\n{\n    BinNode<int> Father = null;\n    while (bt.HasRight())\n    {\n        Father = bt;\n        bt = bt.GetRight();\n    }\n    // bt هي الآن خلية أكبر قيمة\n    if (!bt.HasLeft())\n        return Father.GetValue();\n    bt = bt.GetLeft();\n    while (bt.HasRight())\n        bt = bt.GetRight();\n    return bt.GetValue();\n}",
+        "hints": [
+         "أين الخلية التي فيها أكبر قيمة؟",
+         "ارسم حالتين: لهذه الخلية ابن أيسر، أو ليس لها.",
+         "إذا كان لها ابن أيسر، فكل ما تحته أصغر منها لكن أكبر من أبيها."
+        ],
+        "efficiency": "`O(h)`: ننزل دائمًا إلى الأسفل ولا نعود إلى خلية سبق أن تركناها.",
+        "tests": [
+         {
+          "given": "الجذر 5 وله ابن أيسر 3",
+          "result": "`3`"
+         },
+         {
+          "given": "الجذر 5 وله ابن أيمن 9",
+          "result": "`5`"
+         },
+         {
+          "given": "سلسلة إلى اليسار: 9 ثم 6 ثم 2",
+          "result": "`6`"
+         }
+        ],
+        "mistakes": [
+         "إعادة قيمة الأب دائمًا: في الرسم الأول يخرج 50 بدل 75.",
+         "إعادة قيمة الابن الأيسر مباشرة: يخرج 70، لكنّ في يمينه 75."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نمشي إلى اليمين حتى أكبر قيمة، ونحفظ أباها. إذا لم يكن لها ابن أيسر: القيمة الثانية بعد الأكبر هي قيمة الأب. إذا كان لها ابن أيسر: الجواب هو أكبر قيمة في هذه الشجرة الفرعية. ننزل إليه، ثم إلى اليمين حتى النهاية. لأنّ في الشجرة خليتين على الأقل، لا يمكن أن يكون الأب غير موجود والابن الأيسر غير موجود معًا."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — أقرب قيمة إلى \u2066x\u2069",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تعيد القيمة "
+        },
+        {
+         "text": "الأقرب",
+         "style": "strong"
+        },
+        {
+         "text": " إلى "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": " في شجرة بحث. إذا كانت قيمتان على البعد نفسه تعيد الصغرى."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int Closest(BinNode<int> bt, int x)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 غير فارغة وعدد \u2066x\u2069. ليس من الضروري أن يكون \u2066x\u2069 في الشجرة."
+        ],
+        [
+         "المطلوب",
+         "القيمة التي الفرق بينها وبين \u2066x\u2069 هو الأصغر."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. المؤشّر \u2066bt\u2069 نسخة، وتحريكه لا يغيّر الشجرة."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           [
+            70,
+            60,
+            80
+           ]
+          ],
+          "label": "للعدد \u2066x = 43\u2069 نمرّ على 50 و30 و40: الجواب 40",
+          "hi": [
+           "",
+           "L",
+           "LR"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (للعدد \u2066x = 43\u2069 نمرّ على 50 و30 و40: الجواب 40)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أقرب قيمة إلى \u2066x\u2069",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نبدأ "
+          },
+          {
+           "text": "best",
+           "dir": "ltr"
+          },
+          {
+           "text": " من قيمة الجذر."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "عند كل خلية نقارن بعدها عن "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " ببعد "
+          },
+          {
+           "text": "best",
+           "dir": "ltr"
+          },
+          {
+           "text": "، ونبدّل إذا كانت أقرب، أو على البعد نفسه وأصغر."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "ننزل كما في البحث: إلى اليسار إذا كانت القيمة أكبر من "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": "، وإلا إلى اليمين."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "لماذا يكفي مسار واحد؟ إذا تركنا جهة، فكل قيمها ليست أقرب إلى "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " من قيمة الخلية التي نحن عندها."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int Closest(BinNode<int> bt, int x)\n{\n    int best = bt.GetValue();\n    while (bt != null)\n    {\n        int v = bt.GetValue();\n        int d = Math.Abs(v - x);\n        int dBest = Math.Abs(best - x);\n        if (d < dBest || (d == dBest && v < best))\n            best = v;\n        if (v > x)\n            bt = bt.GetLeft();\n        else\n            bt = bt.GetRight();\n    }\n    return best;\n}",
+        "hints": [
+         "كيف يبحث `ExistsInBST` عن `x`؟ امشِ في المسار نفسه.",
+         "في الطريق احفظ أفضل قيمة رأيتها حتى الآن. متى تبدّلها؟",
+         "`Math.Abs(v - x)` يعطي البعد. لا تنسَ حالة التساوي في البعد."
+        ],
+        "efficiency": "`O(h)`: مسار واحد من الجذر. تمشيط كل الشجرة يعطي جوابًا صحيحًا أيضًا، لكن في `O(n)`.",
+        "tests": [
+         {
+          "given": "خلية واحدة 8، و `x = 100`",
+          "result": "`8`"
+         },
+         {
+          "given": "`x = 60` موجود في الشجرة",
+          "result": "`60`"
+         },
+         {
+          "given": "`x = 45`: البعد نفسه عن 40 و50",
+          "result": "`40`"
+         },
+         {
+          "given": "`x = -7`، أصغر من كل القيم",
+          "result": "`10`"
+         }
+        ],
+        "mistakes": [
+         "إعادة آخر خلية في المسار: عند `x = 53` آخر خلية هي 60، لكنّ 50 أقرب."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نبدأ best من قيمة الجذر. عند كل خلية نقارن بعدها عن x ببعد best، ونبدّل إذا كانت أقرب، أو على البعد نفسه وأصغر. ننزل كما في البحث: إلى اليسار إذا كانت القيمة أكبر من x، وإلا إلى اليمين. لماذا يكفي مسار واحد؟ إذا تركنا جهة، فكل قيمها ليست أقرب إلى x من قيمة الخلية التي نحن عندها."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b13",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — أسفل سلف مشترك",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b14",
+       "type": "text",
+       "spans": [
+        {
+         "text": "سلف خلية هو كل خلية في المسار من الجذر إليها، والخلية نفسها أيضًا. اكتب عملية تتلقّى قيمتين موجودتين في شجرة بحث، وتعيد قيمة "
+        },
+        {
+         "text": "أسفل",
+         "style": "strong"
+        },
+        {
+         "text": " خلية هي سلف للاثنتين."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int CommonAncestor(BinNode<int> bt, int a, int b)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b16",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 قيمها لا تتكرّر، وقيمتان \u2066a\u2069 و \u2066b\u2069 موجودتان فيها."
+        ],
+        [
+         "المطلوب",
+         "قيمة السلف المشترك الأسفل."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b17",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           [
+            70,
+            60,
+            80
+           ]
+          ],
+          "label": "للقيمتين 10 و40 الجواب 30",
+          "hi": [
+           "L",
+           "LL",
+           "LR"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (للقيمتين 10 و40 الجواب 30)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b18",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أسفل سلف مشترك",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "إذا كانت القيمتان أصغر من قيمة الخلية فهما في يسارها: ننزل إلى اليسار."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "إذا كانتا أكبر منها ننزل إلى اليمين."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "خلاف ذلك: كل قيمة في جهة، أو إحداهما هي الخلية نفسها. هذه أسفل خلية مشتركة."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "الحلقة "
+          },
+          {
+           "text": "while (true)",
+           "dir": "ltr"
+          },
+          {
+           "text": " بلا شرط توقّف: نخرج منها بالأمر "
+          },
+          {
+           "text": "return",
+           "dir": "ltr"
+          },
+          {
+           "text": " فقط. وهي تنتهي دائمًا، لأنّ القيمتين موجودتان."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int CommonAncestor(BinNode<int> bt, int a, int b)\n{\n    while (true)\n    {\n        if (a < bt.GetValue() && b < bt.GetValue())\n            bt = bt.GetLeft();\n        else if (a > bt.GetValue() && b > bt.GetValue())\n            bt = bt.GetRight();\n        else\n            return bt.GetValue();\n    }\n}",
+        "hints": [
+         "قف عند الجذر. إذا كانت القيمتان أصغر منه، أين السلف المشترك؟",
+         "متى تفترق الطريقان إلى `a` وإلى `b`؟",
+         "تتوقّف عند أول خلية لا تقع القيمتان فيها في الجهة نفسها."
+        ],
+        "efficiency": "`O(h)`: مسار واحد من الجذر حتى مكان الافتراق.",
+        "tests": [
+         {
+          "given": "قيمتان على جهتي الجذر: 10 و80",
+          "result": "`50`"
+         },
+         {
+          "given": "إحداهما سلف للثانية: 70 و60",
+          "result": "`70`"
+         },
+         {
+          "given": "القيمتان متساويتان: 40 و40",
+          "result": "`40`"
+         }
+        ],
+        "mistakes": [
+         "افتراض أنّ `a` أصغر من `b`: الشرط يجب أن يعمل بالترتيبين.",
+         "كتابة `>=` بدل `>`: عند 70 و80 ننزل من 70 إلى 80، مع أنّ الجواب هو 70."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: إذا كانت القيمتان أصغر من قيمة الخلية فهما في يسارها: ننزل إلى اليسار. إذا كانتا أكبر منها ننزل إلى اليمين. خلاف ذلك: كل قيمة في جهة، أو إحداهما هي الخلية نفسها. هذه أسفل خلية مشتركة. الحلقة while (true) بلا شرط توقّف: نخرج منها بالأمر return فقط. وهي تنتهي دائمًا، لأنّ القيمتين موجودتان."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m07-l95-p93",
+     "title": "متقدّم",
+     "order": 3,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 257,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تغيّر شجرة بحث أو تدمج شجرتين، وأن تستعمل ترتيب \u2066Inorder\u2069 للوصول إلى نجاعة أفضل.",
+     "keywords": [
+      "بنك التمارين",
+      "حذف بحسب شرط",
+      "أصغر فرق",
+      "دمج شجرتي بحث"
+     ],
+     "blocks": [
+      {
+       "id": "m07-l95-p93-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — حذف كل القيم الأكبر من \u2066x\u2069",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تحذف من شجرة بحث "
+        },
+        {
+         "text": "كل",
+         "style": "strong"
+        },
+        {
+         "text": " القيم الأكبر من "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": "، وتعيد جذر الشجرة الباقية. لا تستعمل "
+        },
+        {
+         "text": "DeleteFromBST",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static BinNode<int> DeleteGreater(BinNode<int> bt, int x)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 (قد تكون فارغة) وعدد \u2066x\u2069."
+        ],
+        [
+         "المطلوب",
+         "جذر شجرة بحث فيها فقط القيم التي ليست أكبر من \u2066x\u2069. قد يكون الجذر الجديد خلية أخرى أو \u2066null\u2069."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. الخلايا الكبيرة تُحذف من الشجرة نفسها. نستدعي هكذا: \u2066bt = DeleteGreater(bt, x);\u2069."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           [
+            70,
+            60,
+            80
+           ]
+          ],
+          "label": "قبل: \u2066x = 60\u2069",
+          "hi": [
+           "R",
+           "RR"
+          ]
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           60
+          ],
+          "label": "بعد: 60 أخذت مكان 70",
+          "hi": [
+           "R"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (قبل: \u2066x = 60\u2069)؛ شجرة ثنائية (بعد: 60 أخذت مكان 70)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: حذف كل القيم الأكبر من \u2066x\u2069",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الشجرة الفارغة تعيد "
+          },
+          {
+           "text": "null",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "خلية أكبر من "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": ": هي وكل يمينها يُحذفان. الجواب هو تنظيف يسارها."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "خلية ليست أكبر من "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": ": تبقى هي ويسارها، وننظّف يمينها ونربطه من جديد."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static BinNode<int> DeleteGreater(BinNode<int> bt, int x)\n{\n    if (bt == null)\n        return null;\n    if (bt.GetValue() > x)\n        return DeleteGreater(bt.GetLeft(), x);\n    bt.SetRight(DeleteGreater(bt.GetRight(), x));\n    return bt;\n}",
+        "hints": [
+         "إذا كانت قيمة الجذر أكبر من `x`، ماذا تعرف عن كل يمينه؟",
+         "في هذه الحالة أي شجرة تبقى بعد حذف الجذر وكل يمينه؟ هل هي نظيفة؟",
+         "إذا كانت قيمة الجذر ليست أكبر من `x`، فاليسار سليم كله. أين قد توجد قيم للحذف؟"
+        ],
+        "efficiency": "`O(h)`: عند كل خلية استدعاء **واحد** فقط، إلى اليسار أو إلى اليمين. نحذف أجزاء كاملة بلا زيارتها.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "تبقى فارغة"
+         },
+         {
+          "given": "`x = 45`: الجذر نفسه يُحذف",
+          "result": "الجذر الجديد 30، وابناه 10 و40"
+         },
+         {
+          "given": "`x = 5`: كل القيم أكبر",
+          "result": "تصير الشجرة فارغة"
+         },
+         {
+          "given": "`x = 80`: لا قيمة أكبر",
+          "result": "لا تتغيّر الشجرة"
+         }
+        ],
+        "mistakes": [
+         "كتابة `return bt.GetLeft();` لخلية كبيرة: في يسارها قد توجد أيضًا قيم أكبر من `x`. عند `x = 35` يبقى 40.",
+         "كتابة `return null;` لخلية كبيرة: نخسر القيم الصغيرة التي في يسارها."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الشجرة الفارغة تعيد null. خلية أكبر من x: هي وكل يمينها يُحذفان. الجواب هو تنظيف يسارها. خلية ليست أكبر من x: تبقى هي ويسارها، وننظّف يمينها ونربطه من جديد."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — أصغر فرق بين قيمتين",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تعيد "
+        },
+        {
+         "text": "أصغر فرق",
+         "style": "strong"
+        },
+        {
+         "text": " بين أي قيمتين في شجرة بحث. يجوز استعمال "
+        },
+        {
+         "text": "Size",
+         "dir": "ltr"
+        },
+        {
+         "text": " و "
+        },
+        {
+         "text": "Inorder",
+         "dir": "ltr"
+        },
+        {
+         "text": " (التي تنسخ إلى مصفوفة) من الوحدة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int MinDiff(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 فيها خليتان على الأقل."
+        ],
+        [
+         "المطلوب",
+         "أصغر فرق، وهو عدد غير سالب."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تنسخ القيم إلى مصفوفة، والشجرة لا تتغيّر."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           20,
+           [
+            10,
+            4,
+            17
+           ],
+           [
+            40,
+            28,
+            null
+           ]
+          ],
+          "label": "الجواب 3: الفرق بين 17 و20",
+          "hi": [
+           "",
+           "LR"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (الجواب 3: الفرق بين 17 و20)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أصغر فرق بين قيمتين",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "Inorder",
+           "dir": "ltr"
+          },
+          {
+           "text": " يعطي القيم مرتّبة ترتيبًا تصاعديًا."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "في مصفوفة مرتّبة أقرب قيمة لكل خانة هي في الخانة المجاورة. لذلك نفحص الأزواج المتجاورة فقط."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نبدأ من الفرق بين أول خانتين، ونكمل من الخانة 2."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int MinDiff(BinNode<int> bt)\n{\n    int[] arr = new int[Size(bt)];\n    Inorder(bt, arr, 0);\n    int min = arr[1] - arr[0];\n    for (int i = 2; i < arr.Length; i++)\n        min = Math.Min(min, arr[i] - arr[i - 1]);\n    return min;\n}",
+        "hints": [
+         "هل يكفي أن نقارن كل أب بابنيه؟ انظر إلى 17 و20 في الرسم.",
+         "كيف نحصل على القيم مرتّبة؟",
+         "في مصفوفة مرتّبة، أي أزواج تكفي للفحص؟"
+        ],
+        "efficiency": "`O(n)`: نمشّط الشجرة مرتين (العدد ثم النسخ)، ثم نمرّ على المصفوفة مرة. مقارنة كل زوج من القيم كانت ستكلّف `O(n²)`.",
+        "tests": [
+         {
+          "given": "خليتان: 5 و9",
+          "result": "`4`"
+         },
+         {
+          "given": "قيمة مكرّرة: 5 وابنها الأيمن 5",
+          "result": "`0`"
+         },
+         {
+          "given": "قيم سالبة: `-10` و `-4` و 1",
+          "result": "`5`"
+         }
+        ],
+        "mistakes": [
+         "مقارنة كل أب بابنيه فقط: في الرسم نحصل على 6 بدل 3."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: Inorder يعطي القيم مرتّبة ترتيبًا تصاعديًا. في مصفوفة مرتّبة أقرب قيمة لكل خانة هي في الخانة المجاورة. لذلك نفحص الأزواج المتجاورة فقط. نبدأ من الفرق بين أول خانتين، ونكمل من الخانة 2."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b13",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — دمج شجرتي بحث",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b14",
+       "type": "text",
+       "spans": [
+        {
+         "text": "معطاة شجرتا بحث لا توجد قيمة مشتركة بينهما. اكتب عملية تبني شجرة بحث "
+        },
+        {
+         "text": "جديدة ومتوازنة",
+         "style": "strong"
+        },
+        {
+         "text": " فيها كل القيم. يجوز استعمال "
+        },
+        {
+         "text": "Size",
+         "dir": "ltr"
+        },
+        {
+         "text": " و "
+        },
+        {
+         "text": "Inorder",
+         "dir": "ltr"
+        },
+        {
+         "text": " من الوحدة، و "
+        },
+        {
+         "text": "FromSorted",
+         "dir": "ltr"
+        },
+        {
+         "text": " من درس «الشكل يحدّد النجاعة»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static BinNode<int> MergeBST(BinNode<int> t1, BinNode<int> t2)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b16",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرتا بحث \u2066t1\u2069 و \u2066t2\u2069. قد تكون إحداهما فارغة أو كلتاهما. كل القيم مختلفة."
+        ],
+        [
+         "المطلوب",
+         "جذر شجرة بحث جديدة متوازنة."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. الشجرتان لا تتغيّران، وكل خلايا النتيجة جديدة."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b17",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           20,
+           10,
+           30
+          ],
+          "label": "\u2066t1\u2069"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           25,
+           15,
+           null
+          ],
+          "label": "\u2066t2\u2069"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           20,
+           [
+            10,
+            null,
+            15
+           ],
+           [
+            25,
+            null,
+            30
+           ]
+          ],
+          "label": "النتيجة"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (\u2066t1\u2069)؛ شجرة ثنائية (\u2066t2\u2069)؛ شجرة ثنائية (النتيجة)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b18",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: دمج شجرتي بحث",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "ننسخ كل شجرة إلى مصفوفة بتمشيط "
+          },
+          {
+           "text": "Inorder",
+           "dir": "ltr"
+          },
+          {
+           "text": ": المصفوفتان مرتّبتان."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "ندمجهما: في كل خطوة نقارن أول قيمة باقية في كل مصفوفة، ونأخذ الأصغر. إذا انتهت إحدى المصفوفتين نأخذ من الثانية."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نبني من المصفوفة المرتّبة شجرة متوازنة بالعملية "
+          },
+          {
+           "text": "FromSorted",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static BinNode<int> MergeBST(BinNode<int> t1, BinNode<int> t2)\n{\n    int[] A = new int[Size(t1)];\n    Inorder(t1, A, 0);\n    int[] B = new int[Size(t2)];\n    Inorder(t2, B, 0);\n\n    int[] C = new int[A.Length + B.Length];\n    int a = 0, b = 0;\n    for (int i = 0; i < C.Length; i++)\n    {\n        if (b == B.Length || (a < A.Length && A[a] < B[b]))\n        {\n            C[i] = A[a];\n            a++;\n        }\n        else\n        {\n            C[i] = B[b];\n            b++;\n        }\n    }\n    return FromSorted(C, 0, C.Length - 1);\n}",
+        "hints": [
+         "لماذا لا يكفي أن نُدخل قيم `t2` إلى `t1`؟ اقرأ كلمة «جديدة» وكلمة «متوازنة».",
+         "حوّل كل شجرة إلى مصفوفة مرتّبة. ماذا نعمل بمصفوفتين مرتّبتين؟",
+         "ادمجهما إلى مصفوفة مرتّبة واحدة، كما تدمج سلسلتين مرتّبتين، ثم ابنِ منها شجرة."
+        ],
+        "efficiency": "`O(n + m)`، حيث `n` و `m` عدد خلايا الشجرتين: النسخ والدمج والبناء، كل منها يمرّ على كل قيمة عددًا ثابتًا من المرات.",
+        "tests": [
+         {
+          "given": "الشجرتان فارغتان",
+          "result": "شجرة فارغة"
+         },
+         {
+          "given": "`t1` فارغة و `t2` خلية واحدة 7",
+          "result": "خلية جديدة قيمتها 7"
+         },
+         {
+          "given": "كل قيم `t1` أصغر: 1 و2، و `t2` خلية 9",
+          "result": "الجذر 2 وابناه 1 و9"
+         }
+        ],
+        "mistakes": [
+         "المقارنة `A[a] < B[b]` بلا فحص أنّ `b` لم يصل إلى نهاية `B`: نخرج من حدود المصفوفة.",
+         "إدخال القيم المرتّبة بالعملية `ToBST`: تخرج سلسلة، والبناء `O(n²)`."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: ننسخ كل شجرة إلى مصفوفة بتمشيط Inorder: المصفوفتان مرتّبتان. ندمجهما: في كل خطوة نقارن أول قيمة باقية في كل مصفوفة، ونأخذ الأصغر. إذا انتهت إحدى المصفوفتين نأخذ من الثانية. نبني من المصفوفة المرتّبة شجرة متوازنة بالعملية FromSorted."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m07-l95-p94",
+     "title": "مستوى البجروت",
+     "order": 4,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 257,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تحلّ سؤالًا من عدّة بنود على شجرة بحث: كتابة، تعليل ونجاعة.",
+     "keywords": [
+      "بنك التمارين",
+      "مستوى البجروت",
+      "مرتبة",
+      "احتواء",
+      "نجاعة"
+     ],
+     "blocks": [
+      {
+       "id": "m07-l95-p94-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "أسئلة كتبناها بأسلوب أسئلة الامتحان. هي "
+        },
+        {
+         "text": "ليست",
+         "style": "strong"
+        },
+        {
+         "text": " أسئلة رسمية."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — علامات المتسابقين ومراتبهم",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "شجرة بحث تحفظ علامات متسابقين، وكل العلامات مختلفة. "
+        },
+        {
+         "text": "مرتبة",
+         "style": "strong"
+        },
+        {
+         "text": " العلامة الكبرى 1، والتي بعدها 2، وهكذا. أ. بأي ترتيب يجب أن نزور الخلايا حتى نلتقي العلامات من الكبرى إلى الصغرى؟ ب. اكتب عملية تستبدل كل علامة بمرتبتها، في تمشيط "
+        },
+        {
+         "text": "واحد",
+         "style": "strong"
+        },
+        {
+         "text": ". ج. هل تبقى الشجرة شجرة بحث؟"
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void ReplaceByRank(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b05",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 قيمها لا تتكرّر (قد تكون فارغة)."
+        ],
+        [
+         "المطلوب",
+         "العملية لا تعيد شيئًا. في كل خلية تصير القيمة مرتبتها."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. شكل الشجرة لا يتغيّر، لكنّ العلامات نفسها تضيع."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b06",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           70,
+           [
+            55,
+            40,
+            60
+           ],
+           [
+            90,
+            80,
+            null
+           ]
+          ],
+          "label": "قبل: علامات"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           3,
+           [
+            5,
+            6,
+            4
+           ],
+           [
+            1,
+            2,
+            null
+           ]
+          ],
+          "label": "بعد: مراتب"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (قبل: علامات)؛ شجرة ثنائية (بعد: مراتب)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b07",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: علامات المتسابقين ومراتبهم",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "البند أ: اليمين، ثم الأب، ثم اليسار. هذا "
+          },
+          {
+           "text": "Inorder",
+           "dir": "ltr"
+          },
+          {
+           "text": " معكوس."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "البند ب: العملية المساعدة "
+          },
+          {
+           "text": "Rank",
+           "dir": "ltr"
+          },
+          {
+           "text": " تتلقّى "
+          },
+          {
+           "text": "count",
+           "dir": "ltr"
+          },
+          {
+           "text": "، عدد العلامات الأكبر التي زرناها."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نعالج اليمين ونحفظ العدد الجديد. نزيده بواحد، ونكتبه في الخلية. ثم نمرّره إلى اليسار."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "الشجرة الفارغة تعيد "
+          },
+          {
+           "text": "count",
+           "dir": "ltr"
+          },
+          {
+           "text": " كما تلقّته."
+          }
+         ]
+        },
+        {
+         "id": "s5",
+         "text": [
+          {
+           "text": "البند ج: لا، إذا كان في الشجرة أكثر من خلية. العلامة الأصغر في اليسار أخذت مرتبة "
+          },
+          {
+           "text": "أكبر",
+           "style": "strong"
+          },
+          {
+           "text": "، فانعكس الترتيب."
+          }
+         ]
+        }
+       ],
+       "result": [
+        {
+         "text": "أ. يمين، أب، يسار. ج. لا: في اليسار مراتب أكبر من مرتبة الأب."
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "// count: كم قيمة أكبر رأينا حتى الآن. تعيد العملية العدد بعد هذه الشجرة الفرعية\npublic static int Rank(BinNode<int> bt, int count)\n{\n    if (bt == null)\n        return count;\n    count = Rank(bt.GetRight(), count);\n    count++;\n    bt.SetValue(count);\n    return Rank(bt.GetLeft(), count);\n}\n\npublic static void ReplaceByRank(BinNode<int> bt)\n{\n    Rank(bt, 0);\n}",
+        "hints": [
+         "`InOrder` يزور من الصغرى إلى الكبرى. ماذا تبدّل فيه؟",
+         "حين نصل إلى خلية، مرتبتها هي عدد العلامات الأكبر التي زرناها، زائد 1. كيف ينتقل هذا العدد بين الاستدعاءات؟",
+         "عملية مساعدة تتلقّى العدد قبل الشجرة الفرعية، **وتعيد** العدد بعدها."
+        ],
+        "efficiency": "`O(n)`: كل خلية تُزار مرة واحدة. لو حسبنا لكل خلية من جديد كم علامة أكبر منها في كل الشجرة لوصلنا إلى `O(n²)`.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "تبقى فارغة"
+         },
+         {
+          "given": "متسابق واحد علامته 70",
+          "result": "مرتبته 1"
+         },
+         {
+          "given": "سلسلة إلى اليمين: 60 ثم 75 ثم 90",
+          "result": "تصير 3 ثم 2 ثم 1"
+         }
+        ],
+        "mistakes": [
+         "استدعاء `Rank(bt.GetRight(), count);` بلا حفظ الجواب: الخلية لا تعرف كم علامة أكبر منها زرنا.",
+         "تغيير القيمة قبل معالجة اليمين: يختلّ الترقيم."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: البند أ: اليمين، ثم الأب، ثم اليسار. هذا Inorder معكوس. البند ب: العملية المساعدة Rank تتلقّى count، عدد العلامات الأكبر التي زرناها. نعالج اليمين ونحفظ العدد الجديد. نزيده بواحد، ونكتبه في الخلية. ثم نمرّره إلى اليسار. الشجرة الفارغة تعيد count كما تلقّته. البند ج: لا، إذا كان في الشجرة أكثر من خلية. العلامة الأصغر في اليسار أخذت مرتبة أكبر، فانعكس الترتيب."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b08",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — هل كل قيم الشجرة الأولى في الثانية؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b09",
+       "type": "text",
+       "spans": [
+        {
+         "text": "معطاة شجرتا بحث "
+        },
+        {
+         "text": "t1",
+         "dir": "ltr"
+        },
+        {
+         "text": " و "
+        },
+        {
+         "text": "t2",
+         "dir": "ltr"
+        },
+        {
+         "text": "، في كل واحدة القيم لا تتكرّر. أ. اكتب عملية تفحص هل كل قيمة في "
+        },
+        {
+         "text": "t1",
+         "dir": "ltr"
+        },
+        {
+         "text": " موجودة أيضًا في "
+        },
+        {
+         "text": "t2",
+         "dir": "ltr"
+        },
+        {
+         "text": ". يجوز استعمال "
+        },
+        {
+         "text": "ExistsInBST",
+         "dir": "ltr"
+        },
+        {
+         "text": ". ب. في "
+        },
+        {
+         "text": "t1",
+         "dir": "ltr"
+        },
+        {
+         "text": " يوجد "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " خلايا وفي "
+        },
+        {
+         "text": "t2",
+         "dir": "ltr"
+        },
+        {
+         "text": " يوجد "
+        },
+        {
+         "text": "m",
+         "dir": "ltr"
+        },
+        {
+         "text": " خلايا. ما نجاعة الحل إذا كانت "
+        },
+        {
+         "text": "t2",
+         "dir": "ltr"
+        },
+        {
+         "text": " متوازنة، وإذا كانت سلسلة؟"
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b10",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool AllIn(BinNode<int> t1, BinNode<int> t2)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b11",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرتا بحث \u2066t1\u2069 و \u2066t2\u2069 (قد تكونان فارغتين)."
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 إذا كانت كل قيم \u2066t1\u2069 موجودة في \u2066t2\u2069. إذا كانت \u2066t1\u2069 فارغة: \u2066true\u2069."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b12",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "مثال جوابه \u2066true\u2069",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           40,
+           10,
+           60
+          ],
+          "label": "\u2066t1\u2069"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           60,
+           [
+            30,
+            10,
+            40
+           ],
+           80
+          ],
+          "label": "\u2066t2\u2069: فيها 10 و40 و60",
+          "hi": [
+           "",
+           "LL",
+           "LR"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (\u2066t1\u2069)؛ شجرة ثنائية (\u2066t2\u2069: فيها 10 و40 و60)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b13",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: هل كل قيم الشجرة الأولى في الثانية؟",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "إذا كانت "
+          },
+          {
+           "text": "t1",
+           "dir": "ltr"
+          },
+          {
+           "text": " فارغة: "
+          },
+          {
+           "text": "true",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نبحث عن قيمة جذر "
+          },
+          {
+           "text": "t1",
+           "dir": "ltr"
+          },
+          {
+           "text": " في كل "
+          },
+          {
+           "text": "t2",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نطلب الشيء نفسه من جهتي "
+          },
+          {
+           "text": "t1",
+           "dir": "ltr"
+          },
+          {
+           "text": "، و "
+          },
+          {
+           "text": "t2",
+           "dir": "ltr"
+          },
+          {
+           "text": " تبقى نفسها في كل استدعاء."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "البند ب: لكل خلية من "
+          },
+          {
+           "text": "n",
+           "dir": "ltr"
+          },
+          {
+           "text": " خلايا بحث واحد نجاعته "
+          },
+          {
+           "text": "O(h)",
+           "dir": "ltr"
+          },
+          {
+           "text": "، حيث "
+          },
+          {
+           "text": "h",
+           "dir": "ltr"
+          },
+          {
+           "text": " ارتفاع "
+          },
+          {
+           "text": "t2",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "result": [
+        {
+         "text": "ب. إذا كانت "
+        },
+        {
+         "text": "t2",
+         "dir": "ltr"
+        },
+        {
+         "text": " متوازنة: "
+        },
+        {
+         "text": "O(n log m)",
+         "dir": "ltr"
+        },
+        {
+         "text": ". إذا كانت سلسلة: "
+        },
+        {
+         "text": "O(n * m)",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool AllIn(BinNode<int> t1, BinNode<int> t2)\n{\n    if (t1 == null)\n        return true;\n    return ExistsInBST(t2, t1.GetValue())\n        && AllIn(t1.GetLeft(), t2)\n        && AllIn(t1.GetRight(), t2);\n}",
+        "hints": [
+         "أي شجرة نمشّط كلها، وفي أي شجرة نبحث؟",
+         "هل يجب أن تكون القيمة في المكان نفسه في الشجرتين؟ انظر إلى 40 في الرسم.",
+         "سؤال «هل كل»: الخلية الحالية، والجهة اليسرى، والجهة اليمنى، كلها بالعلامة `&&`. و `t2` تُمرَّر دائمًا كاملة."
+        ],
+        "efficiency": "`O(n * h)`، حيث `n` عدد خلايا `t1` و `h` ارتفاع `t2`: بحث واحد لكل خلية من `t1`.",
+        "tests": [
+         {
+          "given": "`t1` فارغة",
+          "result": "`True`"
+         },
+         {
+          "given": "`t2` فارغة و `t1` فيها خلية",
+          "result": "`False`"
+         },
+         {
+          "given": "قيمة واحدة ناقصة: 99 في `t1`",
+          "result": "`False`"
+         }
+        ],
+        "mistakes": [
+         "النزول في الشجرتين معًا، مثل `AllIn(t1.GetLeft(), t2.GetLeft())`: القيمة 40 هي جذر `t1`، لكنّها في مكان آخر في `t2`."
+        ],
+        "alternative": {
+         "why": "ننسخ كل شجرة إلى مصفوفة مرتّبة بتمشيط `Inorder`، ثم نمشي في المصفوفتين معًا بلا رجوع. النجاعة `O(n + m)` لكل شكل، مقابل ذاكرة إضافية للمصفوفتين.",
+         "code": "public static bool AllIn(BinNode<int> t1, BinNode<int> t2)\n{\n    int[] A = new int[Size(t1)];\n    Inorder(t1, A, 0);\n    int[] B = new int[Size(t2)];\n    Inorder(t2, B, 0);\n    int b = 0;\n    for (int a = 0; a < A.Length; a++)\n    {\n        while (b < B.Length && B[b] < A[a])\n            b++;\n        if (b == B.Length || B[b] != A[a])\n            return false;\n    }\n    return true;\n}"
+        }
+       },
+       "fallback": {
+        "text": "حل السؤال: إذا كانت t1 فارغة: true. نبحث عن قيمة جذر t1 في كل t2. نطلب الشيء نفسه من جهتي t1، و t2 تبقى نفسها في كل استدعاء. البند ب: لكل خلية من n خلايا بحث واحد نجاعته O(h)، حيث h ارتفاع t2."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b14",
+       "type": "heading",
+       "level": 3,
+       "text": "سؤال فهم: حفظ شجرة في مصفوفة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b15",
+       "type": "text",
+       "spans": [
+        {
+         "text": "نسخنا قيم شجرة البحث التي في الرسم إلى المصفوفة "
+        },
+        {
+         "text": "PreA",
+         "dir": "ltr"
+        },
+        {
+         "text": " بترتيب "
+        },
+        {
+         "text": "Preorder",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم نفّذنا البرنامج التالي:"
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b16",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "الشجرة الأصلية",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           [
+            70,
+            60,
+            80
+           ]
+          ],
+          "label": "\u2066Preorder\u2069: \u2066[50,30,10,40,70,60,80]\u2069"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (\u2066Preorder\u2069: \u2066[50,30,10,40,70,60,80]\u2069)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b17",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void Main()\n{\n    int[] PreA = { 50, 30, 10, 40, 70, 60, 80 };\n    BinNode<int> t = ToBST(PreA);\n    PreOrder(t);\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b18",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "ما العلاقة بين الشجرة الجديدة \u2066t\u2069 والشجرة الأصلية؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "القيم نفسها، لكنّ \u2066t\u2069 سلسلة"
+         },
+         {
+          "id": "o2",
+          "text": "القيم نفسها، لكنّ جذر \u2066t\u2069 هو 40"
+         },
+         {
+          "id": "o3",
+          "text": "القيم نفسها والشكل نفسه، والخلايا جديدة",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "\u2066t\u2069 ليست شجرة بحث"
+         }
+        ],
+        "feedback": {
+         "explanation": "في \u2066Preorder\u2069 كل أب يسبق كل ما تحته. لذلك حين نُدخل قيمة يكون كل أسلافها قد دخلوا، فتنزل في المسار نفسه إلى المكان نفسه. مع \u2066Inorder\u2069 كنّا سنحصل على سلسلة.",
+         "hints": [
+          "أدخِل القيم على ورقة واحدة بعد الأخرى وارسم."
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "899271d-m07-l08",
    "title": "أسئلة وتمارين",
-   "order": 10,
+   "order": 11,
    "pages": [
     {
      "id": "899271d-m07-l08-p01",
