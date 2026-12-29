@@ -546,6 +546,15 @@ const m36: ContentModule = {
             { id: "m36-l02-p01-lib-f04", type: "library-training", origin: "teacher-enrichment", trainingId: "F04", label: "الامتحان الرابع", requiredModuleId: "791381s-m30" },
             { id: "m36-l02-p01-lib-f05", type: "library-training", origin: "teacher-enrichment", trainingId: "F05", label: "الامتحان الخامس", requiredModuleId: "791381s-m30" },
             { id: "m36-l02-p01-lib-f06", type: "library-training", origin: "teacher-enrichment", trainingId: "F06", label: "الامتحان السادس", requiredModuleId: "791381s-m30" },
+            {
+              id: "m36-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l07-p09" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l04-p02" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l02-p04" },
+                { id: "i4", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m38-l03-p01" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p06" },
+              ],
+            },
           ],
         },
       ],

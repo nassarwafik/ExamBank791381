@@ -43,6 +43,9 @@ const m25: ContentModule = {
               id: "m25-l00-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "في هذا المرجع أهم الأوامر، وتنقصه أوامر شرحناها في وحداتها: DHCP في الوحدة 22، و" }, { text: "password", style: "code" }, { text: " مع " }, { text: "login", style: "code" }, { text: " والحفظ في الوحدة 24، و" }, { text: "vtp domain", style: "code" }, { text: " في الوحدة 18." }],
             },
+            {
+              id: "m25-l00-p01-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "المرجع الكامل مع زرّ «نسخ الأوامر»، وأوامر الفحص، والأخطاء الشائعة، موجود في الوحدة 40." }],
+            },
           ],
         },
       ],
@@ -124,6 +127,10 @@ const m25: ContentModule = {
                 ],
                 completion: "✓ أحسنت، نفّذت أوامر البداية الستة كما في الكتاب.",
               }),
+            },
+            {
+              id: "m25-l01-p01-rv1", origin: "teacher-enrichment", revision: true, type: "visual", visualId: "791381/m03/cli-mode-ladder", title: "سلّم أوضاع CLI",
+              alt: "سلّم الأوضاع: من وضع المستخدم إلى الوضع المتقدّم، ثم وضع الإعدادات العامة، ثم وضع المنفذ.",
             },
           ],
         },
@@ -235,6 +242,9 @@ const m25: ContentModule = {
               id: "m25-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "كتابتان للأمر نفسه: " }, { text: "show mac address-table", style: "code" }, { text: " في الأجهزة الحديثة، و" }, { text: "show mac-address-table", style: "code" }, { text: " في القديمة." }],
             },
+            {
+              id: "m25-l01-p03-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "وأمران مهمّان ليسا في الجدول: " }, { text: "show interfaces trunk", style: "code" }, { text: " يعرض منافذ Trunk، و " }, { text: "show ip dhcp binding", style: "code" }, { text: " يعرض العناوين التي وزّعها DHCP." }],
+            },
           ],
         },
         {
@@ -246,6 +256,9 @@ const m25: ContentModule = {
             {
               id: "m25-l01-p04-intro", type: "text", origin: "book",
               spans: [{ text: "هذه مواضيع الدفعة التالية، وسيتم شرحها بالتفصيل لاحقًا. الآن يكفي أن تعرف الفكرة:" }],
+            },
+            {
+              id: "m25-l01-p04-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "الوحدة التالية هي 26 (WAN). مفاهيم التوجيه في الوحدة 27، و OSPF في الوحدة 28، و EIGRP في الوحدة 29، و ACL في الوحدة 30." }],
             },
             {
               id: "m25-l01-p04-table", type: "table", origin: "book",
@@ -405,6 +418,14 @@ const m25: ContentModule = {
               },
             },
             { id: "m25-l02-p01-lib-t21", type: "library-training", origin: "teacher-enrichment", trainingId: "T21", label: "تدريب 21", requiredModuleId: "791381s-m25" },
+            {
+              id: "m25-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l05-p06" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l06-p01" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l04-p03" },
+                { id: "i4", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
+              ],
+            },
           ],
         },
       ],

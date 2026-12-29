@@ -262,6 +262,9 @@ const m30: ContentModule = {
               id: "m30-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "هذه الصيغة للقائمة Standard. " }, { text: "في القائمة Extended نكتب:", style: "strong" }, { text: " " }, { text: "access-list 100 permit ip any any", style: "code" }, { text: "، لأنها تطلب البروتوكول ثم المصدر ثم الوجهة." }],
             },
+            {
+              id: "m30-l01-p04-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "نتتبّع حزمة:", style: "strong" }, { text: " القائمة 20 فيها سطران: " }, { text: "deny 192.168.2.0 0.0.0.255", style: "code" }, { text: " ثم " }, { text: "permit any", style: "code" }, { text: ". حزمة من 192.168.2.5 تطابق السطر الأول: تُمنع. حزمة من 192.168.3.5 لا تطابق الأول وتطابق الثاني: تمرّ." }],
+            },
           ],
         },
         {
@@ -483,6 +486,15 @@ const m30: ContentModule = {
             { id: "m30-l02-p01-lib-t28", type: "library-training", origin: "teacher-enrichment", trainingId: "T28", label: "تدريب 28", requiredModuleId: "791381s-m30" },
             { id: "m30-l02-p01-lib-t29", type: "library-training", origin: "teacher-enrichment", trainingId: "T29", label: "تدريب 29", requiredModuleId: "791381s-m30" },
             { id: "m30-l02-p01-lib-t30", type: "library-training", origin: "teacher-enrichment", trainingId: "T30", label: "تدريب 30", requiredModuleId: "791381s-m30" },
+            {
+              id: "m30-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l06-p05" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l05-p04" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l03-p02" },
+                { id: "i4", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m38-l02-p02" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p05" },
+              ],
+            },
           ],
         },
       ],

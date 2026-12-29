@@ -307,7 +307,7 @@ const m05: ContentModule = {
             },
             {
               id: "m05-l02-p01-q07", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "الراوتر يتعامل مع عناوين MAC وليس مع عناوين IP.", answer: false, feedback: { explanation: "الراوتر يعمل غالبًا في طبقة الشبكة، ويتعامل مع عناوين IP (وليس MAC)." } },
+              question: { kind: "trueFalse", prompt: "الراوتر يتعامل مع عناوين MAC وليس مع عناوين IP.", answer: false, feedback: { explanation: "الراوتر يعمل غالبًا في طبقة الشبكة، ويختار الطريق حسب عنوان IP. لكن لكل منفذ فيه عنوان MAC أيضًا، ويستعمله لإرسال الإطار إلى الجهاز التالي." } },
             },
             {
               id: "m05-l02-p01-q08", type: "practice", origin: "teacher-enrichment", reveal: true,
@@ -373,6 +373,13 @@ const m05: ContentModule = {
             // Phase 8C-3 — an advanced exam item (private store api/src/data/learning-exam-items/791381s.json; the official grader judges it).
             { id: "m05-l02-p01-x-adv-devices", type: "exam-item", origin: "teacher-enrichment", itemId: "m05-adv-devices", label: "تدريب متقدّم: Hub و Switch والراوتر" },
             { id: "m05-l02-p01-lib-t06", type: "library-training", origin: "teacher-enrichment", trainingId: "T06", label: "تدريب 6", requiredModuleId: "791381s-m05" },
+            {
+              id: "m05-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l02-p01" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l08-p01" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p01" },
+              ],
+            },
           ],
         },
       ],

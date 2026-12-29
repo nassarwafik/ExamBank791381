@@ -197,6 +197,9 @@ const m04: ContentModule = {
                 task: { prompt: "مهمة: اختر عنوانًا لجهاز آخر في نفس الشبكة (جزء الشبكة نفسه، وجزء الجهاز مختلف).", pick: "اختر" },
               },
             },
+            {
+              id: "m04-l01-p03-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "في الامتحان قد يُكتب جزء الجهاز بكلمة " }, { text: "host", style: "strong" }, { text: "، وعنوان الشبكة باسم «معرّف الشبكة» (Network ID). مثال: ما الجزء host في " }, { text: "192.168.7.200/24", style: "code" }, { text: " بالثنائي؟ القناع \u2066/24\u2069، إذن الجزء host هو القسم الأخير فقط: 200 = 128 + 64 + 8 = " }, { text: "11001000", style: "code" }, { text: "." }],
+            },
           ],
         },
         {
@@ -518,10 +521,10 @@ const m04: ContentModule = {
                   { id: "r2", text: "الباب الذي يخرج منه الجهاز إلى الخارج (الراوتر)." },
                   { id: "r3", text: "أجهزة متصلة لتبادل المعلومات." },
                   { id: "r4", text: "يحدّد جزء الشبكة وجزء الجهاز." },
-                  { id: "r5", text: "عنوان خاص لكل جهاز." },
+                  { id: "r5", text: "رقم يميّز كل جهاز في الشبكة (خاص أو عام)." },
                 ],
                 pairs: { net: "r3", ip: "r5", mask: "r4", cidr: "r1", gw: "r2" },
-                feedback: { explanation: "الشبكة: أجهزة متصلة لتبادل المعلومات. IP: عنوان خاص لكل جهاز. Subnet Mask: يحدّد جزء الشبكة وجزء الجهاز. CIDR: طريقة مختصرة لكتابة القناع، مثل 24/. Gateway: الباب الذي يخرج منه الجهاز إلى الخارج (الراوتر)." },
+                feedback: { explanation: "الشبكة: أجهزة متصلة لتبادل المعلومات. IP: رقم يميّز كل جهاز في الشبكة، وقد يكون خاصًا أو عامًا. Subnet Mask: يحدّد جزء الشبكة وجزء الجهاز. CIDR: طريقة مختصرة لكتابة القناع، مثل 24/. Gateway: الباب الذي يخرج منه الجهاز إلى الخارج (الراوتر)." },
               },
             },
             {
@@ -542,6 +545,13 @@ const m04: ContentModule = {
             // Phase 8C-3 — an advanced exam item (private store api/src/data/learning-exam-items/791381s.json; the official grader judges it).
             { id: "m04-l02-p01-x-adv-classes", type: "exam-item", origin: "teacher-enrichment", itemId: "m04-adv-classes", label: "تدريب متقدّم: الفئات وقناع الشبكة" },
             { id: "m04-l02-p01-lib-t05", type: "library-training", origin: "teacher-enrichment", trainingId: "T05", label: "تدريب 5", requiredModuleId: "791381s-m04" },
+            {
+              id: "m04-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l01-p04" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l06-p02" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p01" },
+              ],
+            },
           ],
         },
       ],

@@ -222,6 +222,9 @@ const m35: ContentModule = {
               ],
             },
             {
+              id: "m35-l01-p03-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "Hybrid و «Distance Vector متطوّر» اسمان لنفس البروتوكول EIGRP. الاسم الأدقّ عند Cisco هو Distance Vector متطوّر. في الامتحان اختر الاسم الموجود في الخيارات." }],
+            },
+            {
               id: "m35-l01-p03-memo2", type: "text", origin: "book",
               spans: [{ text: "في EIGRP يمكن كتابة Wildcard بعد الشبكة أو تركه." }],
             },
@@ -680,6 +683,14 @@ const m35: ContentModule = {
                 options: [{ id: "a", text: "البيانات الخارجة من الواجهة" }, { id: "b", text: "البيانات الداخلة إلى الواجهة", correct: true }, { id: "c", text: "كل بيانات الراوتر على كل الواجهات" }],
                 feedback: { explanation: "السطر ④ في الصندوق: تطبيق القائمة 100 على الواجهة للبيانات الداخلة (in)، أما السطر ② فيطبّق القائمة 10 للبيانات الخارجة (out)." },
               },
+            },
+            {
+              id: "m35-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l08-p07" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l02-p03" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l07-p03" },
+                { id: "i4", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p06" },
+              ],
             },
           ],
         },

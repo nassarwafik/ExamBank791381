@@ -108,6 +108,12 @@ const m07: ContentModule = {
                 scenarioNote: "الحالات مأخوذة من عمود «يُستعمل لـ» في الجدول.",
               },
             },
+            {
+              id: "m07-l01-p01-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "الكابل المستقيم (Straight) بين مجموعتين مختلفتين، مثل حاسوب وسويتش. والمتقاطع (Cross) بين جهازين من المجموعة نفسها، مثل حاسوب وحاسوب، أو حاسوب وراوتر. الشرح والرسم في الوحدة 31." }],
+            },
+            {
+              id: "m07-l01-p01-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "لماذا الألياف سريعة؟ الضوء ينقل بيانات أكثر في الثانية، ولا يتأثّر بالتشويش الكهربائي، ويضعف قليلًا فقط مع المسافة." }],
+            },
           ],
         },
         {
@@ -318,6 +324,13 @@ const m07: ContentModule = {
               },
             },
             { id: "m07-l02-p01-lib-t08", type: "library-training", origin: "teacher-enrichment", trainingId: "T08", label: "تدريب 8", requiredModuleId: "791381s-m07" },
+            {
+              id: "m07-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l02-p03" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l08-p01" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p01" },
+              ],
+            },
           ],
         },
       ],

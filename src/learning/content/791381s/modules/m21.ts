@@ -172,6 +172,12 @@ const m21: ContentModule = {
                 ],
               },
             },
+            {
+              id: "m21-l01-p02-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "إذا وُجدت سلسلتا أصفار، نضع " }, { text: "::", style: "code" }, { text: " مكان الأطول، ونكتب في الثانية " }, { text: "0", style: "code" }, { text: " لكل قسم. مثال: " }, { text: "2001:0db8:0000:0000:0001:0000:0000:0000", style: "code" }, { text: " يصبح " }, { text: "2001:db8:0:0:1::", style: "code" }, { text: "." }],
+            },
+            {
+              id: "m21-l01-p02-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "من المختصر إلى الكامل:", style: "strong" }, { text: " نعدّ الأقسام المكتوبة، ونضع مكان " }, { text: "::", style: "code" }, { text: " أقسام " }, { text: "0000", style: "code" }, { text: " حتى يصبح العدد 8، ثم نكمل كل قسم إلى 4 رموز. مثال: " }, { text: "2001:db8::1", style: "code" }, { text: " فيه 3 أقسام، إذن نضيف 5: " }, { text: "2001:0db8:0000:0000:0000:0000:0000:0001", style: "code" }, { text: "." }],
+            },
           ],
         },
         {
@@ -379,6 +385,15 @@ const m21: ContentModule = {
             // Phase 8C-3 — an advanced exam item (private store api/src/data/learning-exam-items/791381s.json; the official grader judges it).
             { id: "m21-l02-p01-x-adv-ports", type: "exam-item", origin: "teacher-enrichment", itemId: "m21-adv-ports", label: "تدريب متقدّم: IPv6 والمنافذ" },
             { id: "m21-l02-p01-lib-t18", type: "library-training", origin: "teacher-enrichment", trainingId: "T18", label: "تدريب 18", requiredModuleId: "791381s-m21" },
+            {
+              id: "m21-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l05-p02" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l05-p05" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l06-p01" },
+                { id: "i4", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m38-l03-p02" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
+              ],
+            },
           ],
         },
       ],

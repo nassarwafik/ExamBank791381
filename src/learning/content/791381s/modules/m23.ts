@@ -291,6 +291,9 @@ const m23: ContentModule = {
               ],
               columnDirs: ["ltr", "rtl"],
             },
+            {
+              id: "m23-l01-p04-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "توجد عقوبتان أخريان لا تغلقان المنفذ: " }, { text: "protect", style: "code" }, { text: " يمنع الجهاز الغريب بصمت، و " }, { text: "restrict", style: "code" }, { text: " يمنعه ويسجّل المخالفة." }],
+            },
           ],
         },
       ],
@@ -440,6 +443,15 @@ const m23: ContentModule = {
                 },
                 solution: [{"type":"switch.command","deviceId":"sw1","command":"enable"},{"type":"switch.command","deviceId":"sw1","command":"configure terminal"},{"type":"switch.command","deviceId":"sw1","command":"interface f0/1"},{"type":"switch.command","deviceId":"sw1","command":"switchport mode access"},{"type":"switch.command","deviceId":"sw1","command":"switchport port-security"},{"type":"switch.command","deviceId":"sw1","command":"switchport port-security mac-address sticky"},{"type":"switch.command","deviceId":"sw1","command":"switchport port-security maximum 3"},{"type":"switch.command","deviceId":"sw1","command":"switchport port-security violation shutdown"},{"type":"switch.command","deviceId":"sw1","command":"end"}],
               },
+            },
+            {
+              id: "m23-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l05-p04" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l02-p04" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l04-p02" },
+                { id: "i4", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m37-l02-p01" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
+              ],
             },
           ],
         },

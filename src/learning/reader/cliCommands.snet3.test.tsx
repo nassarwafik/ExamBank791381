@@ -22,7 +22,7 @@ describe("commandsOnly", () => {
     expect(commandsOnly("ping 8.8.8.8")).toBe("ping 8.8.8.8");
   });
   it("every listing of the reference: each line has its prompt, and nothing but commands is copied", () => {
-    const listings = pages.flatMap(p => p.blocks.filter((b): b is CodeBlock => b.type === "code").map(b => ({ id: b.id, code: b.code })));
+    const listings = pages.flatMap(p => p.blocks.filter((b): b is CodeBlock => b.type === "code" && b.language === "cli").map(b => ({ id: b.id, code: b.code })));
     expect(listings.length).toBeGreaterThan(30);
     for (const { id, code } of listings) {
       const out = commandsOnly(code).split("\n");
@@ -51,7 +51,7 @@ describe("«نسخ الأوامر»", () => {
     expect(isCommandListing("R1# show ip route\nC 10.0.0.0/8 is directly connected")).toBe(false);
     expect(isCommandListing("Switch(config)# ____ f0/1")).toBe(false);
     expect(isCommandListing("① R1# configure terminal\n! the name\n\n\u2066R1(config)# hostname R2\u2069")).toBe(true);
-    expect(pages.every(p => p.blocks.every(b => b.type !== "code" || isCommandListing(b.code)))).toBe(true);
+    expect(pages.every(p => p.blocks.every(b => b.type !== "code" || (b.language === "cli") === isCommandListing(b.code)))).toBe(true);
   });
   it("a listing of the book has no button", () => {
     render(<CodeBlockView block={block("R1# show ip route", "book")} />);
@@ -68,10 +68,10 @@ describe("the phone wrap", () => {
   });
 });
 
-describe("the reference covers the fifteen groups", () => {
+describe("the reference covers the fifteen groups and the two added ones (SNET6)", () => {
   it("each group page has a when, a listing, a check listing, a mistake and a question", () => {
     const groups = pages.slice(1);
-    expect(groups).toHaveLength(15);
+    expect(groups).toHaveLength(17);
     for (const p of groups) {
       const s = JSON.stringify(p.blocks);
       for (const part of ["متى؟", "انتبه:"]) expect(s, p.id).toContain(part);

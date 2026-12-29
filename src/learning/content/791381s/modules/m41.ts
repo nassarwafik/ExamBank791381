@@ -39,6 +39,22 @@ const content: ContentModule = {
                 { front: "إرسال من جهاز إلى جهاز واحد", back: "Unicast" },
                 { front: "إرسال إلى كل أجهزة الشبكة", back: "Broadcast" },
                 { front: "إرسال إلى مجموعة محدّدة", back: "Multicast" },
+                { front: "شبكة فيها خادم مركزي يعطي الخدمات", back: "Client-Server" },
+                { front: "شبكة كل حاسوب فيها خادم وزبون معًا", back: "Peer-to-Peer" },
+              ] },
+            },
+            {
+              id: "m41-l01-p01-fc2", origin: "teacher-enrichment", type: "guided", guidedType: "flashcards", version: 1, title: "مفاهيم صغيرة تُسأل كثيرًا", steps: [{ id: "s1", text: [{ text: "بطاقات" }] }],
+              capabilities: { reset: true, interactive: true },
+              config: { cards: [
+                { front: "عنوان يبدأ بـ 169.254", back: "APIPA: خادم DHCP لم يجب" },
+                { front: "العنوان 127.0.0.1", back: "Localhost، أي الجهاز نفسه" },
+                { front: "يمنع الحلقات بين السويتشات", back: "STP" },
+                { front: "من يصبح Root Bridge في STP؟", back: "صاحب أصغر Bridge ID: الأولوية أولًا، ثم أصغر MAC" },
+                { front: "من يفصل مجالات البث؟", back: "الراوتر و VLAN" },
+                { front: "كل منفذ في السويتش", back: "مجال تصادم مستقل" },
+                { front: "إرسال واستقبال في نفس الوقت", back: "Full Duplex" },
+                { front: "يسمع الكابل قبل الإرسال ويعالج التصادم", back: "CSMA/CD" },
               ] },
             },
             {
@@ -142,6 +158,20 @@ const content: ContentModule = {
               ] },
             },
             {
+              id: "m41-l01-p04-fc2", origin: "teacher-enrichment", type: "guided", guidedType: "flashcards", version: 1, title: "تقنيات WAN", steps: [{ id: "s1", text: [{ text: "بطاقات" }] }],
+              capabilities: { reset: true, interactive: true },
+              config: { cards: [
+                { front: "شبكة تصل فروعًا بعيدة، غالبًا عن طريق شركة اتصالات", back: "WAN" },
+                { front: "تقنية قديمة تنقل Frames بأحجام مختلفة", back: "Frame Relay" },
+                { front: "تقنية قديمة تنقل خلايا بحجم ثابت: 53 بايت", back: "ATM" },
+                { front: "بروتوكول Cisco الافتراضي على خط Serial بين راوترين", back: "HDLC" },
+                { front: "بروتوكول على خط Serial يدعم اسم مستخدم وكلمة مرور", back: "PPP" },
+                { front: "يربط فروعًا كثيرة داخل مدينة واحدة", back: "Metro Ethernet" },
+                { front: "كيف نفصل بين زبائن Metro Ethernet؟", back: "بـ VLAN لكل زبون" },
+                { front: "أمر السرعة على جهة DCE في كابل Serial", back: "clock rate" },
+              ] },
+            },
+            {
               id: "m41-l01-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "ما المسافة الإدارية (AD) لبروتوكول OSPF؟", answer: "110",
                 feedback: { explanation: "110 لـ OSPF، و 90 لـ EIGRP الداخلي، و 1 للمسار الثابت." } },
@@ -163,7 +193,15 @@ const content: ContentModule = {
                 { front: "اسم الشبكة اللاسلكية", back: "SSID" },
                 { front: "منطقة منفصلة نضع فيها الخوادم التي يصل إليها الناس من الإنترنت", back: "DMZ" },
                 { front: "رسالة مزيّفة تطلب كلمة المرور", back: "Phishing (تصيّد)" },
-                { front: "إغراق الخادم بطلبات كثيرة حتى يتوقّف", back: "DoS" },
+                { front: "إغراق الخادم بطلبات كثيرة من جهاز واحد", back: "DoS" },
+                { front: "إغراق الخادم من أجهزة كثيرة معًا", back: "DDoS" },
+                { front: "شخص يقف بين الطرفين ويقرأ البيانات", back: "MitM" },
+                { front: "تزييف عنوان المرسل", back: "Spoofing" },
+                { front: "السيطرة على جلسة مفتوحة", back: "Session Hijacking" },
+                { front: "نفق مشفّر عبر الإنترنت", back: "VPN" },
+                { front: "شبكة Wi-Fi في البيت أو المدرسة", back: "WLAN" },
+                { front: "شبكة البلوتوث", back: "WPAN" },
+                { front: "شبكة الهاتف الخلوي 4G و 5G", back: "WWAN" },
                 { front: "يسمح للمنفذ بأجهزة معروفة فقط", back: "Port Security" },
                 { front: "وضع المخالفة الذي يغلق المنفذ", back: "shutdown (الافتراضي)" },
                 { front: "كلمة مرور للوضع المتقدّم (\u2066Router#\u2069)، مخزّنة بشكل آمن", back: "enable secret" },
@@ -262,6 +300,15 @@ const content: ContentModule = {
                 feedback: { explanation: "show vlan brief يعرض كل VLAN ومنافذ Access التابعة لها." } },
               reviewPageId: "791381s-m16-l01-p05",
             },
+            {
+              id: "m41-l02-p01-c6", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Switch(config-if)# switchport trunk ____ vlan 99",
+            },
+            {
+              id: "m41-l02-p01-q6", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "هذه الـ VLAN تمرّ بلا Tag. ما الكلمة الناقصة؟", answer: "native",
+                feedback: { explanation: "native هي الـ VLAN التي تمرّ على Trunk بلا Tag، ويجب أن تكون نفسها على الطرفين." } },
+              reviewPageId: "791381s-m17-l01-p04",
+            },
           ],
         },
         {
@@ -300,7 +347,7 @@ const content: ContentModule = {
             {
               id: "m41-l02-p02-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "الـ Wildcard للقناع 255.255.255.0 في OSPF. ما الكلمة الناقصة؟", answer: "0.0.0.255",
-                feedback: { explanation: "255 ناقص كل خانة: 0 ثم 0 ثم 0 ثم 255." } },
+                feedback: { explanation: "255 ناقص كل قسم: 0 ثم 0 ثم 0 ثم 255." } },
               reviewPageId: "791381s-m33-l01-p03",
             },
             {
@@ -370,6 +417,45 @@ const content: ContentModule = {
               question: { kind: "shortInput", prompt: "PAT. ما الكلمة الناقصة؟", answer: "overload",
                 feedback: { explanation: "overload يسمح لأجهزة كثيرة أن تستعمل عنوانًا عامًا واحدًا." } },
               reviewPageId: "791381s-m36-l01-p01",
+            },
+          ],
+        },
+        {
+          id: "791381s-m41-l02-p04", title: "اكتب الإعداد كاملًا على ورقة", order: 4, revision: true, source: src(45, 58),
+          blocks: [
+            {
+              id: "m41-l02-p04-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "في الامتحان نكتب إعدادًا كاملًا. اكتب على ورقة أولًا، ثم أظهر الحل وقارن سطرًا بسطر." }],
+            },
+            {
+              id: "m41-l02-p04-d1", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "192.168.1.0/24   192.168.2.0/24",
+                "      |                |",
+                " g0/0[R1]------------[R2]",
+                "    10.0.0.1   10.0.0.2",
+              ].join("\n"),
+            },
+            {
+              id: "m41-l02-p04-fc1", origin: "teacher-enrichment", type: "guided", guidedType: "flashcards", version: 1, title: "ثماني مهام: من الطلب إلى الأوامر", steps: [{ id: "s1", text: [{ text: "بطاقات" }] }],
+              capabilities: { reset: true, interactive: true },
+              config: { cards: [
+                { front: "على R1: مسار ثابت إلى شبكة R2", back: "R1(config)# ip route 192.168.2.0 255.255.255.0 10.0.0.2" },
+                { front: "على R1: منع Telnet من شبكته إلى كل مكان، والسماح بالباقي", back: "access-list 100 deny tcp 192.168.1.0 0.0.0.255 any eq 23\naccess-list 100 permit ip any any\ninterface g0/0\nip access-group 100 in" },
+                { front: "على R1: تشغيل OSPF في المنطقة 0 للشبكتين الموصولتين (الخط بين الراوترين \u2066/30\u2069)", back: "router ospf 1\nnetwork 192.168.1.0 0.0.0.255 area 0\nnetwork 10.0.0.0 0.0.0.3 area 0" },
+                { front: "على سويتش: VLAN 10 باسم MNG، والمنفذ f0/1 فيها", back: "vlan 10\nname MNG\nexit\ninterface f0/1\nswitchport mode access\nswitchport access vlan 10" },
+                { front: "على سويتش: المنفذ g0/1 من نوع Trunk، و Native هي 99، ومسموح 10 و 20 و 99", back: "interface g0/1\nswitchport mode trunk\nswitchport trunk native vlan 99\nswitchport trunk allowed vlan 10,20,99" },
+                { front: "على سويتش: حماية f0/5 لجهاز واحد يتعلّمه المنفذ وحده", back: "interface f0/5\nswitchport mode access\nswitchport port-security\nswitchport port-security maximum 1\nswitchport port-security mac-address sticky" },
+                { front: "على R1: توزيع عناوين الشبكة 192.168.1.0 بـ DHCP، والبوابة 192.168.1.1", back: "ip dhcp excluded-address 192.168.1.1\nip dhcp pool LAN\nnetwork 192.168.1.0 255.255.255.0\ndefault-router 192.168.1.1" },
+                { front: "على R1: كلمة مرور للدخول عن بُعد", back: "line vty 0 4\npassword cisco\nlogin" },
+              ] },
+            },
+            {
+              id: "m41-l02-p04-t2", origin: "teacher-enrichment", type: "text", spans: [{ text: "كيف تصحّح لنفسك؟", style: "strong" }, { text: " هل دخلت إلى المكان الصحيح (واجهة أو بروتوكول)؟ هل العناوين والأقنعة صحيحة؟ هل نسيت سطر السماح أو " }, { text: "login", style: "code" }, { text: "؟" }],
+            },
+            {
+              id: "m41-l02-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "trueFalse", prompt: "في DHCP نكتب القناع العادي، وفي OSPF نكتب Wildcard.", answer: true,
+                feedback: { explanation: "هذا من أكثر الأخطاء عند كتابة إعداد كامل." } },
+              reviewPageId: "791381s-m33-l01-p03",
             },
           ],
         },
@@ -460,15 +546,17 @@ const content: ContentModule = {
             },
             {
               id: "m41-l03-p02-c3", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
-                "R1(config)# access-list 100 permit ip any any",
                 "R1(config)# access-list 100 deny tcp any any eq 23",
+                "R1(config)# access-list 100 permit ip any any",
+                "R1(config)# interface g0/0",
+                "R1(config-if)# ip access-list 100 in",
               ].join("\n"),
             },
             {
               id: "m41-l03-p02-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "multipleChoice", prompt: "ربطنا القائمة 100 بالواجهة الصحيحة وأردنا منع Telnet، لكنه ما زال يعمل. لماذا؟", options: [{ id: "a", text: "رقم المنفذ خاطئ" }, { id: "b", text: "القائمة 100 من نوع Standard" }, { id: "c", text: "السطر الأول يسمح بكل شيء، فلا يصل الراوتر إلى الثاني", correct: true }, { id: "d", text: "ينقص deny any في النهاية" }],
-                feedback: { explanation: "الراوتر يقرأ من الأعلى ويتوقّف عند أول سطر مناسب. نضع deny أولًا." } },
-              reviewPageId: "791381s-m30-l01-p04",
+              question: { kind: "multipleChoice", prompt: "أردنا منع Telnet، لكن الراوتر رفض السطر الأخير. ما الخطأ؟", options: [{ id: "a", text: "على الواجهة نكتب ip access-group وليس ip access-list", correct: true }, { id: "b", text: "يجب أن يكون السطر permit أولًا" }, { id: "c", text: "القائمة 100 من نوع Standard" }, { id: "d", text: "يجب كتابة area 0 في النهاية" }],
+                feedback: { explanation: "access-list يكتب القائمة، و access-group يربطها بالواجهة." } },
+              reviewPageId: "791381s-m30-l01-p05",
             },
             {
               id: "m41-l03-p02-c4", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
@@ -557,6 +645,8 @@ const content: ContentModule = {
             },
             {
               id: "m41-l04-p01-c2", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
+                "C    10.0.0.0/30 is directly connected, GigabitEthernet0/1",
+                "C    10.0.0.8/30 is directly connected, GigabitEthernet0/2",
                 "C    192.168.1.0/24 is directly connected, GigabitEthernet0/0",
                 "O    192.168.2.0/24 [110/2] via 10.0.0.2, GigabitEthernet0/1",
                 "S*   0.0.0.0/0 [1/0] via 10.0.0.9",
@@ -606,15 +696,91 @@ const content: ContentModule = {
             },
             {
               id: "m41-l04-p02-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "multipleChoice", prompt: "سويتش في وضع VTP Client. كتبنا vlan 30 في وضع الإعدادات. ماذا يحدث؟", options: [{ id: "a", text: "يرفض السويتش، لأن Client لا يستطيع إضافة VLAN", correct: true }, { id: "b", text: "تُضاف VLAN 30 وتنتشر" }, { id: "c", text: "تُضاف على هذا السويتش فقط" }, { id: "d", text: "تُحذف كل شبكات VLAN" }],
-                feedback: { explanation: "Client يأخذ القائمة من Server ولا يغيّرها." } },
+              question: { kind: "multipleChoice", prompt: "سويتش في وضع VTP Transparent. كتبنا عليه vlan 30. أين تظهر VLAN 30؟", options: [{ id: "a", text: "على كل السويتشات" }, { id: "b", text: "على هذا السويتش فقط", correct: true }, { id: "c", text: "على سويتش Server فقط" }, { id: "d", text: "لا تظهر، لأن السويتش يرفض الأمر" }],
+                feedback: { explanation: "Transparent يغيّر قائمته وحده، ولا ينشرها." } },
               reviewPageId: "791381s-m18-l01-p03",
             },
             {
               id: "m41-l04-p02-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "multipleChoice", prompt: "جهازان في VLAN 10 و VLAN 20 على نفس السويتش، ولا يوجد راوتر. هل ينجح ping بينهما؟", options: [{ id: "a", text: "لا، لأن كل VLAN شبكة منفصلة", correct: true }, { id: "b", text: "نعم، لأنهما على نفس السويتش" }, { id: "c", text: "نعم، إذا كان لهما نفس القناع" }, { id: "d", text: "ينجح من جهة واحدة" }],
-                feedback: { explanation: "بين شبكتي VLAN نحتاج جهازًا يعمل توجيهًا، مثل راوتر." } },
-              reviewPageId: "791381s-m19-l01-p05",
+              question: { kind: "multipleChoice", prompt: "القائمة المسموحة على Trunk بين سويتشين هي 10,20. على كل سويتش حاسوب في VLAN 30، والحاسوبان في نفس الشبكة. هل ينجح ping بينهما؟", options: [{ id: "a", text: "لا، لأن VLAN 30 لا تمرّ على هذا الـ Trunk", correct: true }, { id: "b", text: "نعم، لأنهما في نفس VLAN" }, { id: "c", text: "نعم، إذا كان لهما نفس القناع" }, { id: "d", text: "ينجح من جهة واحدة" }],
+                feedback: { explanation: "نضيفها بالأمر switchport trunk allowed vlan add 30 على الطرفين." } },
+              reviewPageId: "791381s-m17-l01-p04",
+            },
+          ],
+        },
+        {
+          id: "791381s-m41-l04-p03", title: "أي أمر أعطى هذا المخرج؟", order: 3, revision: true, source: src(32, 33),
+          blocks: [
+            {
+              id: "m41-l04-p03-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "في البجروت نقرأ مخرجًا حقيقيًا. اقرأ المخرج، وقرّر من أين جاء، ثم اختر." }],
+            },
+            {
+              id: "m41-l04-p03-d1", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "Reply from 192.168.1.1: bytes=32",
+                "time=2ms TTL=64",
+              ].join("\n"),
+            },
+            {
+              id: "m41-l04-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "أي أمر أعطى هذا المخرج؟", options: [{ id: "a", text: "tracert" }, { id: "b", text: "ipconfig" }, { id: "c", text: "ping", correct: true }, { id: "d", text: "arp -a" }],
+                feedback: { explanation: "Reply from يعني أن الهدف أجاب على رسالة ping." } },
+              reviewPageId: "791381s-m11-l01-p01",
+            },
+            {
+              id: "m41-l04-p03-d2", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "192.168.1.1  a4-5e-60-11-22-33",
+              ].join("\n"),
+            },
+            {
+              id: "m41-l04-p03-q2", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "أي أمر أعطى هذا السطر؟", options: [{ id: "a", text: "nslookup" }, { id: "b", text: "arp -a", correct: true }, { id: "c", text: "ping" }, { id: "d", text: "ipconfig" }],
+                feedback: { explanation: "عنوان IP ومقابله عنوان MAC: هذا جدول ARP." } },
+              reviewPageId: "791381s-m11-l01-p01",
+            },
+            {
+              id: "m41-l04-p03-d3", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "VLAN Name     Status  Ports",
+                "1    default  active  Fa0/4, Fa0/5",
+                "10   MNG      active  Fa0/1, Fa0/2",
+                "20   GAZ      active",
+              ].join("\n"),
+            },
+            {
+              id: "m41-l04-p03-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "كم VLAN أنشأ المدير؟", options: [{ id: "a", text: "واحدة" }, { id: "b", text: "ثلاث" }, { id: "c", text: "اثنتان", correct: true }, { id: "d", text: "أربع" }],
+                feedback: { explanation: "VLAN 1 موجودة من البداية. المدير أنشأ 10 و 20." } },
+              reviewPageId: "791381s-m16-l01-p02",
+            },
+            {
+              id: "m41-l04-p03-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "في نفس المخرج: لماذا لا يوجد منفذ أمام VLAN 20؟", options: [{ id: "a", text: "لأنها مغلقة" }, { id: "b", text: "لأن اسمها قصير" }, { id: "c", text: "لأنها شبكة Native" }, { id: "d", text: "لأننا لم نربط بها أي منفذ بعد", correct: true }],
+                feedback: { explanation: "الأمر vlan 20 ينشئ الشبكة فقط. الربط بـ switchport access vlan 20." } },
+              reviewPageId: "791381s-m16-l01-p05",
+            },
+            {
+              id: "m41-l04-p03-d4", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "Interface IP-Address  Status Protocol",
+                "Gig0/0    192.168.1.1 up     up",
+                "Gig0/1    10.0.0.1    up     down",
+              ].join("\n"),
+            },
+            {
+              id: "m41-l04-p03-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "أي أمر أعطى هذا المخرج؟", options: [{ id: "a", text: "show vlan brief" }, { id: "b", text: "show running-config" }, { id: "c", text: "show ip interface brief", correct: true }, { id: "d", text: "show ip route" }],
+                feedback: { explanation: "يعرض الواجهات وعناوينها وحالتها باختصار. في الواجهة Gig0/1 الكلمة down تعني أن الاتصال مع الطرف الآخر لا يعمل." } },
+              reviewPageId: "791381s-m25-l01-p03",
+            },
+            {
+              id: "m41-l04-p03-d5", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "Port     Status    Native vlan",
+                "Gig0/1   trunking  99",
+              ].join("\n"),
+            },
+            {
+              id: "m41-l04-p03-q6", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "ما الأمر الذي يعطي هذا المخرج؟", answer: "show interfaces trunk", accept: ["show interface trunk","sh int trunk","sh interfaces trunk","show int trunk","sh interface trunk"],
+                feedback: { explanation: "كلمة trunking ورقم Native يظهران في show interfaces trunk." } },
+              reviewPageId: "791381s-m19-l01-p03",
             },
           ],
         },
@@ -696,31 +862,87 @@ const content: ContentModule = {
             {
               id: "m41-l06-p01-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "ما القناع العشري لـ \u2066/25\u2069؟", answer: "255.255.255.128",
-                feedback: { explanation: "24 بتًا ثم بت واحد في الخانة الأخيرة: 128." } },
+                feedback: { explanation: "24 بتًا ثم بت واحد في القسم الأخير: 128." } },
               reviewPageId: "791381s-m33-l01-p02",
             },
             {
               id: "m41-l06-p01-q6", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "ما عنوان الشبكة للجهاز 172.16.5.9 مع القناع 255.255.0.0؟", answer: "172.16.0.0",
-                feedback: { explanation: "255 تُبقي الخانة كما هي، و 0 يحوّلها إلى 0." } },
+                feedback: { explanation: "255 تُبقي القسم كما هو، و 0 يحوّله إلى 0." } },
               reviewPageId: "791381s-m04-l01-p05",
             },
             {
               id: "m41-l06-p01-q7", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "ما عنوان البث لشبكة 192.168.5.0/24؟", answer: "192.168.5.255",
-                feedback: { explanation: "آخر عنوان في الشبكة: الخانة الأخيرة 255." } },
+                feedback: { explanation: "آخر عنوان في الشبكة: القسم الأخير 255." } },
               reviewPageId: "791381s-m04-l01-p05",
             },
             {
               id: "m41-l06-p01-q8", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "ما الـ Wildcard للقناع 255.255.255.240؟", answer: "0.0.0.15",
-                feedback: { explanation: "255 − 240 = 15 في الخانة الأخيرة، وباقي الخانات 0." } },
+                feedback: { explanation: "255 − 240 = 15 في القسم الأخير، وباقي الأقسام 0." } },
               reviewPageId: "791381s-m33-l01-p03",
             },
             {
               id: "m41-l06-p01-q9", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "اختصر العنوان 2001:0db8:0000:0000:0000:0000:0000:0005 إلى أقصر شكل.", answer: "2001:db8::5",
-                feedback: { explanation: "نحذف الأصفار في بداية كل قسم، ثم نضع \u2066::\u2069 مكان الأقسام المتتالية التي كلها أصفار." } },
+              question: { kind: "shortInput", prompt: "اختصر العنوان 2001:0db8:0000:00a0:0000:0000:0000:0010 إلى أقصر شكل.", answer: "2001:db8:0:a0::10",
+                feedback: { explanation: "نضع \u2066::\u2069 مكان أطول سلسلة أصفار. والقسم الصفري الوحيد يبقى 0." } },
+              reviewPageId: "791381s-m21-l01-p02",
+            },
+          ],
+        },
+        {
+          id: "791381s-m41-l06-p02", title: "حسابات من نوع البجروت", order: 2, revision: true, source: src(9, 18),
+          blocks: [
+            {
+              id: "m41-l06-p02-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "هذه أنواع تتكرّر في الامتحان. اكتب الخطوات على ورقة، ثم اكتب الجواب." }],
+            },
+            {
+              id: "m41-l06-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "حوّل B7 من Hex إلى عشري.", answer: "183",
+                feedback: { explanation: "11 × 16 + 7 = 183." } },
+              reviewPageId: "791381s-m02-l01-p05",
+            },
+            {
+              id: "m41-l06-p02-q2", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "حوّل 94 إلى Hex.", answer: "5E",
+                feedback: { explanation: "94 = 0101 1110. و 0101 = 5، و 1110 = E." } },
+              reviewPageId: "791381s-m02-l01-p07",
+            },
+            {
+              id: "m41-l06-p02-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "ما الجزء host في 192.168.7.200/24 بالثنائي؟", answer: "11001000",
+                feedback: { explanation: "القناع \u2066/24\u2069، إذن الجزء host هو القسم الأخير فقط: 128 + 64 + 8 = 200." } },
+              reviewPageId: "791381s-m04-l01-p03",
+            },
+            {
+              id: "m41-l06-p02-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "نريد 50 حاسوبًا في كل شبكة. ما أصغر شبكة تكفي؟ اكتب الرقم بعد / فقط.", answer: "26", accept: ["/26"],
+                feedback: { explanation: "5 بتات تعطي 30 جهازًا، لا تكفي. 6 بتات تعطي 62، تكفي. 32 − 6 = 26." } },
+              reviewPageId: "791381s-m33-l01-p02",
+            },
+            {
+              id: "m41-l06-p02-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "نقسم 192.168.1.0/24 إلى 4 شبكات متساوية. ما عنوان الشبكة الثالثة؟", answer: "192.168.1.128", accept: ["192.168.1.128/26"],
+                feedback: { explanation: "القناع الجديد \u2066/26\u2069 والقفزة 64: 0 ثم 64 ثم 128 ثم 192." } },
+              reviewPageId: "791381s-m33-l01-p02",
+            },
+            {
+              id: "m41-l06-p02-q6", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "سرعة الإنترنت 80 Mb في الثانية. كم MB في الثانية؟", answer: "10",
+                feedback: { explanation: "1 بايت = 8 بت، إذن 80 ÷ 8 = 10." } },
+              reviewPageId: "791381s-m08-l01-p03",
+            },
+            {
+              id: "m41-l06-p02-q7", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "أي عنوان يصلح لجهاز؟", options: [{ id: "a", text: "10.0.255.0/8", correct: true }, { id: "b", text: "10.0.0.255/24" }, { id: "c", text: "10.0.0.0/16" }, { id: "d", text: "10.0.0.0/8" }],
+                feedback: { explanation: "مع \u2066/8\u2069 جزء الجهاز هو 0.255.0. ليس كله أصفارًا ولا كله 255، فالعنوان صالح." } },
+              reviewPageId: "791381s-m04-l01-p05",
+            },
+            {
+              id: "m41-l06-p02-q8", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "اكتب العنوان الكامل للقسم الأخير في 2001:db8::1 (4 رموز).", answer: "0001",
+                feedback: { explanation: "نكمل كل قسم إلى 4 رموز بأصفار من اليسار." } },
               reviewPageId: "791381s-m21-l01-p02",
             },
           ],
@@ -803,7 +1025,7 @@ const content: ContentModule = {
             },
             {
               id: "m41-l07-p02-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "multipleChoice", prompt: "أي نوع حماية لاسلكية يستعمل تشفير AES؟", options: [{ id: "a", text: "WPA2", correct: true }, { id: "b", text: "WEP" }, { id: "c", text: "شبكة مفتوحة" }],
+              question: { kind: "multipleChoice", prompt: "أي نوع حماية لاسلكية يستعمل تشفير AES؟", options: [{ id: "a", text: "WEP" }, { id: "b", text: "WPA الأصلي (TKIP)" }, { id: "c", text: "شبكة مفتوحة" }, { id: "d", text: "WPA2", correct: true }],
                 feedback: { explanation: "WPA2 يستعمل AES. أما WEP فقديم وضعيف، والشبكة المفتوحة بلا تشفير." } },
               reviewPageId: "791381s-m20-l01-p05",
             },
@@ -853,6 +1075,141 @@ const content: ContentModule = {
               question: { kind: "trueFalse", prompt: "لإعداد SSH نحتاج اسم مجال (Domain) للجهاز.", answer: true,
                 feedback: { explanation: "اسم الجهاز واسم المجال يلزمان لإنشاء مفتاح التشفير بالأمر العادي." } },
               reviewPageId: "791381s-m35-l01-p06",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "791381s-m41-l08", title: "أسئلة من نوع البجروت", order: 8,
+      pages: [
+        {
+          id: "791381s-m41-l08-p01", title: "أساسيات وأجهزة", order: 1, revision: true, source: src(1, 34),
+          blocks: [
+            {
+              id: "m41-l08-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "ما الأفضلية الأساسية لشبكة خادم–زبون؟", options: [{ id: "a", text: "كل حاسوب خادم أيضًا" }, { id: "b", text: "إدارة مركزية للتحديثات والحماية", correct: true }, { id: "c", text: "لا تحتاج عناوين IP" }, { id: "d", text: "تعمل بلا كوابل فقط" }],
+                feedback: { explanation: "الخادم مكان واحد ندير منه الحماية والتحديثات لكل الزبائن." } },
+              reviewPageId: "791381s-m01-l01-p03",
+            },
+            {
+              id: "m41-l08-p01-q2", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "وصل إلى السويتش إطار، وعنوان MAC الهدف غير موجود في جدوله. ماذا يفعل؟", options: [{ id: "a", text: "يحذف الإطار" }, { id: "b", text: "يرسله إلى الراوتر فقط" }, { id: "c", text: "يرسله إلى كل المنافذ ما عدا المنفذ الذي وصل منه", correct: true }, { id: "d", text: "يعيده إلى المرسِل" }],
+                feedback: { explanation: "هذا اسمه Flooding. وعندما يجيب الهدف يتعلّم السويتش مكانه من MAC المصدر." } },
+              reviewPageId: "791381s-m05-l01-p02",
+            },
+            {
+              id: "m41-l08-p01-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "حاسوب 192.168.1.5/24 يرسل إلى 8.8.8.8. ما MAC الهدف في الإطار الذي يخرج من الحاسوب؟", options: [{ id: "a", text: "MAC الخادم 8.8.8.8" }, { id: "b", text: "FF:FF:FF:FF:FF:FF" }, { id: "c", text: "MAC البوابة (الراوتر)", correct: true }, { id: "d", text: "MAC الحاسوب نفسه" }],
+                feedback: { explanation: "الهدف في شبكة أخرى. عنوان IP الهدف يبقى 8.8.8.8، لكن الإطار يذهب أولًا إلى الراوتر." } },
+              reviewPageId: "791381s-m14-l01-p01",
+            },
+            {
+              id: "m41-l08-p01-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "ما رقم الشركة المنتجة في العنوان 3C:52:82:1A:0F:7B؟", answer: "3C:52:82", accept: ["3C-52-82","3C5282"],
+                feedback: { explanation: "أول ثلاثة أزواج للشركة، وآخر ثلاثة للكرت." } },
+              reviewPageId: "791381s-m07-l01-p02",
+            },
+            {
+              id: "m41-l08-p01-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "أي طبقة تحوّل البتات إلى إشارات؟", options: [{ id: "a", text: "Physical", correct: true }, { id: "b", text: "Data Link" }, { id: "c", text: "Network" }, { id: "d", text: "Transport" }],
+                feedback: { explanation: "الطبقة 1 ترسل 0 و 1 على شكل كهرباء أو ضوء أو موجات." } },
+              reviewPageId: "791381s-m09-l01-p01",
+            },
+            {
+              id: "m41-l08-p01-q6", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "matching", prompt: "ماذا يحدث عند العطل؟",
+                left: [{"id":"l1","text":"انقطع كابل حاسوب في Star"},{"id":"l2","text":"تعطّل السويتش في Star"},{"id":"l3","text":"انقطع الخط المشترك في Bus"},{"id":"l4","text":"انقطع خط واحد في Mesh"}],
+                right: [{"id":"r1","text":"يتوقّف كل من يتصل به"},{"id":"r2","text":"يتوقّف هذا الحاسوب فقط"},{"id":"r3","text":"تستعمل البيانات طريقًا آخر"},{"id":"r4","text":"تتعطّل الشبكة كلها"}],
+                pairs: {"l1":"r2","l2":"r1","l3":"r4","l4":"r3"},
+                feedback: { explanation: "كثرة الطرق في Mesh تحمي من العطل، لكنها تحتاج كوابل أكثر." } },
+              reviewPageId: "791381s-m06-l01-p03",
+            },
+          ],
+        },
+        {
+          id: "791381s-m41-l08-p02", title: "اقرأ الرسم والإعدادات", order: 2, revision: true, source: src(43, 62),
+          blocks: [
+            {
+              id: "m41-l08-p02-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "كل سؤال هنا يعتمد على رسم أو إعداد. انظر إليه جيدًا قبل الخيارات." }],
+            },
+            {
+              id: "m41-l08-p02-d1", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "PC1  192.168.1.10/24",
+                " |",
+                "g0/0 192.168.1.1",
+                "[R1]",
+                "g0/1 192.168.2.1",
+                " |",
+                "PC2  192.168.2.10/24",
+              ].join("\n"),
+            },
+            {
+              id: "m41-l08-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "ما البوابة التي نكتبها على PC2؟", answer: "192.168.2.1",
+                feedback: { explanation: "البوابة هي عنوان واجهة الراوتر التي في نفس شبكة الحاسوب." } },
+              reviewPageId: "791381s-m04-l01-p07",
+            },
+            {
+              id: "m41-l08-p02-q2", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "في نفس الرسم كتبنا على PC1 البوابة 192.168.2.1. ماذا ينجح؟", options: [{ id: "a", text: "كل شيء" }, { id: "b", text: "الاتصال داخل شبكته فقط", correct: true }, { id: "c", text: "الاتصال مع PC2 فقط" }, { id: "d", text: "الإنترنت فقط" }],
+                feedback: { explanation: "البوابة ليست في شبكته، فلا يستطيع الخروج منها." } },
+              reviewPageId: "791381s-m04-l01-p07",
+            },
+            {
+              id: "m41-l08-p02-d2", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "SW1 Priority 32768  MAC 00:0A",
+                "SW2 Priority 4096   MAC 00:0C",
+                "SW3 Priority 32768  MAC 00:0B",
+              ].join("\n"),
+            },
+            {
+              id: "m41-l08-p02-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "ثلاثة سويتشات موصولة في حلقة. أيها يصبح Root Bridge في STP؟", options: [{ id: "a", text: "SW1" }, { id: "b", text: "SW3" }, { id: "c", text: "لا أحد" }, { id: "d", text: "SW2", correct: true }],
+                feedback: { explanation: "الأولوية الأصغر تفوز أولًا: 4096. لو تساوت الأولويات يفوز أصغر MAC." } },
+              reviewPageId: "791381s-m12-l01-p03",
+            },
+            {
+              id: "m41-l08-p02-d3", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "Network Mode   : Mixed",
+                "Network Name   : School-Net",
+                "SSID Broadcast : Enabled",
+              ].join("\n"),
+            },
+            {
+              id: "m41-l08-p02-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "هذه إعدادات راوتر لاسلكي. ما الصحيح؟", options: [{ id: "a", text: "اسم الشبكة مخفي" }, { id: "b", text: "اسم الشبكة School-Net، وهو ظاهر للجميع", correct: true }, { id: "c", text: "اسم الشبكة Mixed" }, { id: "d", text: "الشبكة بلا كلمة مرور بالتأكيد" }],
+                feedback: { explanation: "Enabled تعني أن الاسم يُبثّ للجميع. و Mixed تعني قبول أجهزة من أجيال مختلفة." } },
+              reviewPageId: "791381s-m20-l01-p04",
+            },
+          ],
+        },
+        {
+          id: "791381s-m41-l08-p03", title: "علّل: اكتب السبب", order: 3, revision: true, source: src(28, 93),
+          blocks: [
+            {
+              id: "m41-l08-p03-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "سؤال «علّل» يحتاج سببًا، وليس تعريفًا. اكتب جملتين على ورقة، ثم أظهر الجواب النموذجي وقارن." }],
+            },
+            {
+              id: "m41-l08-p03-fc1", origin: "teacher-enrichment", type: "guided", guidedType: "flashcards", version: 1, title: "علّل", steps: [{ id: "s1", text: [{ text: "بطاقات" }] }],
+              capabilities: { reset: true, interactive: true },
+              config: { cards: [
+                { front: "لماذا نضع Standard ACL قرب الهدف؟", back: "لأنها تفحص عنوان المصدر فقط. إذا وُضعت قرب المصدر تمنع الجهاز من كل الشبكات، وليس من الهدف المطلوب وحده." },
+                { front: "لماذا نضع Extended ACL قرب المصدر؟", back: "لأنها دقيقة: تحدّد المصدر والهدف والخدمة. وبهذا نوقف البيانات الممنوعة قبل أن تشغل الشبكة." },
+                { front: "لماذا نفضّل SSH على Telnet؟", back: "لأن Telnet يرسل كلمة المرور بلا تشفير، ومن يراقب الشبكة يقرؤها. أما SSH فيشفّر كل شيء." },
+                { front: "لماذا نستثني عنوان الراوتر من DHCP؟", back: "لأن عنوانه ثابت. إذا أعطاه DHCP لحاسوب أيضًا يصبح في الشبكة عنوان مكرّر." },
+                { front: "لماذا لا يصل حاسوب في VLAN 10 إلى حاسوب في VLAN 20 على نفس السويتش؟", back: "لأن كل VLAN شبكة منفصلة. الانتقال بين الشبكات يحتاج توجيهًا، أي راوتر أو سويتش طبقة 3." },
+                { front: "لماذا تحتاج الشبكة البيتية إلى NAT؟", back: "لأن العناوين الخاصة لا تُستعمل في الإنترنت. NAT يبدّلها بعنوان عام واحد عند الخروج." },
+                { front: "لماذا نضع خادم الويب في DMZ؟", back: "لأن الناس من الإنترنت يصلون إليه. إذا اختُرق يبقى منفصلًا عن الشبكة الداخلية." },
+                { front: "لماذا يستعمل بث الفيديو المباشر UDP؟", back: "لأن السرعة أهم من إعادة كل حزمة ضاعت. الإعادة في TCP تسبّب تأخيرًا." },
+                { front: "ماذا يحدث إذا لم نحفظ الإعدادات، ولماذا؟", back: "تضيع عند إعادة التشغيل، لأن running-config في RAM، والمحفوظ فقط في startup-config في NVRAM." },
+              ] },
+            },
+            {
+              id: "m41-l08-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "أي جواب هو الأفضل لسؤال: «علّل: لماذا نفضّل VLAN على شبكة واحدة كبيرة؟»", options: [{ id: "a", text: "لأن البث يبقى داخل كل VLAN، فيقلّ الازدحام، ولا يرى قسم بيانات قسم آخر", correct: true }, { id: "b", text: "لأن VLAN شبكة افتراضية" }, { id: "c", text: "لأنها أفضل" }, { id: "d", text: "لأن السويتش يدعمها" }],
+                feedback: { explanation: "الجواب الجيد يذكر السبب والنتيجة. التعريف وحده لا يكفي." } },
+              reviewPageId: "791381s-m16-l01-p01",
             },
           ],
         },

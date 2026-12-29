@@ -409,6 +409,13 @@ const m12: ContentModule = {
               question: { kind: "trueFalse", prompt: "اختبار موقع على Localhost يحتاج اتصالًا بالإنترنت.", answer: false, feedback: { explanation: "Localhost يُستخدم لاختبار المواقع والبرامج محليًا، ولا يحتاج اتصالًا بالإنترنت." } },
             },
             { id: "m12-l02-p01-lib-t13", type: "library-training", origin: "teacher-enrichment", trainingId: "T13", label: "تدريب 13", requiredModuleId: "791381s-m12" },
+            {
+              id: "m12-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l03-p04" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l01-p01" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p02" },
+              ],
+            },
           ],
         },
       ],

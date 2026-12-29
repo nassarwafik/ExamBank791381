@@ -1512,6 +1512,7 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m40-l03-p02", title: "الـ Trunk", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 54, pdfPageEnd: 55, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m40-l03-p03", title: "بروتوكول VTP", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 51, pdfPageEnd: 53, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m40-l03-p04", title: "الراوتر بين شبكات VLAN: Router on a Stick", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 56, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l03-p05", title: "عنوان الإدارة للسويتش (SVI)", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 48, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {
@@ -1532,6 +1533,7 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m40-l05-p02", title: "بروتوكول OSPF", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 85, pdfPageEnd: 86, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m40-l05-p03", title: "بروتوكول EIGRP", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 88, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m40-l05-p04", title: "قوائم التحكم ACL", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 91, pdfPageEnd: 92, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l05-p05", title: "واجهة Serial وعناوين IPv6", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 63, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {
@@ -1571,6 +1573,7 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m41-l02-p01", title: "أكمل: أوامر السويتش", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 55, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m41-l02-p02", title: "أكمل: أوامر الراوتر", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 76, pdfPageEnd: 86, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m41-l02-p03", title: "أكمل: الخدمات والحماية", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 67, pdfPageEnd: 75, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l02-p04", title: "اكتب الإعداد كاملًا على ورقة", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 45, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {
@@ -1590,6 +1593,7 @@ const manifest: LearningCourseManifest = {
           pages: [
             { id: "791381s-m41-l04-p01", title: "ماذا سيظهر؟", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 34, pdfPageEnd: 36, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m41-l04-p02", title: "ماذا سيحدث؟", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 53, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l04-p03", title: "أي أمر أعطى هذا المخرج؟", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 32, pdfPageEnd: 33, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {
@@ -1606,6 +1610,7 @@ const manifest: LearningCourseManifest = {
           order: 6,
           pages: [
             { id: "791381s-m41-l06-p01", title: "حوّل واحسب", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 6, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l06-p02", title: "حسابات من نوع البجروت", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 9, pdfPageEnd: 18, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {
@@ -1616,6 +1621,16 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m41-l07-p01", title: "تحدٍّ 1: أساسيات (6 دقائق)", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 34, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m41-l07-p02", title: "تحدٍّ 2: السويتش والخدمات (6 دقائق)", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 75, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m41-l07-p03", title: "تحدٍّ 3: التوجيه والأمان (6 دقائق)", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 78, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m41-l08",
+          title: "أسئلة من نوع البجروت",
+          order: 8,
+          pages: [
+            { id: "791381s-m41-l08-p01", title: "أساسيات وأجهزة", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 34, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l08-p02", title: "اقرأ الرسم والإعدادات", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 43, pdfPageEnd: 62, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l08-p03", title: "علّل: اكتب السبب", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 28, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
       ],
@@ -1665,6 +1680,7 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m42-l04-p01", title: "أخطاء في العناوين والمفاهيم", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 41, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m42-l04-p02", title: "أخطاء في الأوامر", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m42-l04-p03", title: "كلمات متشابهة", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 9, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l04-p04", title: "كلمات الامتحان", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 9, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {
@@ -1686,6 +1702,7 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m42-l06-p03", title: "السويتش و VLAN (الوحدات 15–19)", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m42-l06-p04", title: "الخدمات والحماية (الوحدات 20–25)", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 59, pdfPageEnd: 78, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m42-l06-p05", title: "التوجيه و ACL (الوحدات 26–30)", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 79, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l06-p06", title: "مواضيع إضافية والوحدات 31–36", order: 6, source: { kind: "book", sourceId: "791381s", pdfPageStart: 94, pdfPageEnd: 112, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {

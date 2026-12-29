@@ -125,6 +125,9 @@ const m26: ContentModule = {
               id: "m26-l01-p02-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [{ text: "تقنيات WAN القديمة تساعدنا على فهم فكرة الربط بين الفروع." }],
             },
+            {
+              id: "m26-l01-p02-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "الفرق السهل: Frame Relay ينقل Frames بأحجام مختلفة. أما ATM فينقل خلايا (Cells) صغيرة بحجم ثابت: 53 بايت. هذا يناسب الصوت والفيديو." }],
+            },
           ],
         },
         {
@@ -174,6 +177,9 @@ const m26: ContentModule = {
             {
               id: "m26-l01-p03-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "كلمة «الأحدث» هنا تعني «ما زالت مستعملة». HDLC نفسه بروتوكول قديم، لكنه ما زال مستعملًا بين راوترات Cisco، أما Frame Relay وATM فقلّ استعمالهما كثيرًا." }],
+            },
+            {
+              id: "m26-l01-p03-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "Metro Ethernet يستطيع أن يوصل كل المواقع مع بعضها مباشرة (Multipoint to Multipoint)، كأنها كلها على سويتش واحد كبير. والفصل بين الزبائن يتمّ بـ VLAN: لكل زبون VLAN خاصة به." }],
             },
           ],
         },
@@ -284,6 +290,14 @@ const m26: ContentModule = {
               },
             },
             { id: "m26-l02-p01-lib-t22", type: "library-training", origin: "teacher-enrichment", trainingId: "T22", label: "تدريب 22", requiredModuleId: "791381s-m26" },
+            {
+              id: "m26-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l06-p01" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l05-p05" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l01-p04" },
+                { id: "i4", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p05" },
+              ],
+            },
           ],
         },
       ],

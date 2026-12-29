@@ -282,15 +282,81 @@ const m37: ContentModule = {
       order: 1,
       pages: [
         page("791381s-m37-l01-p01", "VLAN على سويتشين بـ Trunk", 1, 54, ["Trunk", "VLAN", "switchport mode trunk"], [
-          howTo("m37-l01-p01-how", ["الـ VLAN تُنشأ على كل سويتش تمرّ به.", "الكابل بين السويتشين يكون Trunk."]),
+          howTo("m37-l01-p01-how", ["الـ VLAN تُنشأ على كل سويتش تمرّ به.", "الكابل بين السويتشين يكون Trunk.", "وضعنا PC3 في نفس شبكة IP عمدًا، حتى نرى أن الـ VLAN هي التي تفصل. في الواقع لكل VLAN شبكة IP خاصة بها."]),
+          {
+            id: "m37-l01-p01-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "PC1            PC3        PC2",
+                " |f0/1          |f0/2      |f0/1",
+                "[ SW1 ]---------+        [ SW2 ]",
+                "   |g0/1     Trunk      g0/1|",
+                "   +------------------------+",
+              ].join("\n"),
+          },
+          {
+            id: "m37-l01-p01-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","المنفذ","العنوان","VLAN"],
+              columnDirs: ["ltr","ltr","ltr","ltr"],
+              rows: [
+                ["PC1","SW1 f0/1","192.168.10.1/24","10"],
+                ["PC3","SW1 f0/2","192.168.10.3/24","20"],
+                ["PC2","SW2 f0/1","192.168.10.2/24","10"],
+              ],
+          },
+          {
+            id: "m37-l01-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "أوامر VLAN" }], pageId: "791381s-m40-l03-p01" },
+                { id: "i2", text: [{ text: "أوامر Trunk" }], pageId: "791381s-m40-l03-p02" },
+              ],
+          },
           TRUNK,
         ]),
         page("791381s-m37-l01-p02", "Native VLAN على الـ Trunk", 2, 48, ["Native VLAN", "Tagged", "Untagged", "allowed vlan"], [
           howTo("m37-l01-p02-how", ["الـ Native VLAN تمرّ بلا علامة.", "يجب أن تكون نفسها على طرفي الـ Trunk."]),
+          {
+            id: "m37-l01-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "PC1                       PC2",
+                " |f0/1                     |f0/1",
+                "[SW1]g0/1 --- Trunk --- g0/1[SW2]",
+                "         Native VLAN 99",
+              ].join("\n"),
+          },
+          {
+            id: "m37-l01-p02-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","المنفذ","العنوان","VLAN"],
+              columnDirs: ["ltr","ltr","ltr","ltr"],
+              rows: [
+                ["PC1","SW1 f0/1","192.168.10.1/24","10"],
+                ["PC2","SW2 f0/1","192.168.10.2/24","10"],
+              ],
+          },
+          {
+            id: "m37-l01-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "أوامر Trunk و Native" }], pageId: "791381s-m40-l03-p02" },
+              ],
+          },
           NATIVE,
         ]),
         page("791381s-m37-l01-p03", "VTP — Server وClient", 3, 51, ["VTP", "vtp mode server", "vtp domain"], [
           howTo("m37-l01-p03-how", ["أنشئ الـ VLAN على الـ Server فقط.", "الـ Client يتعلّمها عبر الـ Trunk إذا كان النطاق نفسه."]),
+          {
+            id: "m37-l01-p03-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "PC1                       PC2",
+                " |f0/1                     |f0/1",
+                "[SW1]g0/1 --- Trunk --- g0/1[SW2]",
+                "Server                     Client",
+              ].join("\n"),
+          },
+          {
+            id: "m37-l01-p03-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","المنفذ","العنوان","VLAN"],
+              columnDirs: ["ltr","ltr","ltr","ltr"],
+              rows: [
+                ["PC1","SW1 f0/1","192.168.30.1/24","30"],
+                ["PC2","SW2 f0/1","192.168.30.2/24","30"],
+              ],
+          },
+          {
+            id: "m37-l01-p03-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "أوامر VTP" }], pageId: "791381s-m40-l03-p03" },
+              ],
+          },
           VTP,
         ]),
       ],
@@ -302,10 +368,49 @@ const m37: ContentModule = {
       pages: [
         page("791381s-m37-l02-p01", "حماية المنافذ Port Security", 1, 70, ["Port Security", "sticky", "violation"], [
           howTo("m37-l02-p01-how", ["Port Security على منفذ access فقط.", "جرّب show port-security interface f0/1."]),
+          {
+            id: "m37-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "PC1            PC2",
+                " |f0/1          |f0/2",
+                " +---[ SW1 ]----+",
+              ].join("\n"),
+          },
+          {
+            id: "m37-l02-p01-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","المنفذ","العنوان"],
+              columnDirs: ["ltr","ltr","ltr"],
+              rows: [
+                ["PC1","SW1 f0/1","192.168.1.1/24"],
+                ["PC2","SW1 f0/2","192.168.1.2/24"],
+              ],
+          },
+          {
+            id: "m37-l02-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "أوامر Port Security" }], pageId: "791381s-m40-l02-p04" },
+              ],
+          },
           PORTSEC,
         ]),
         page("791381s-m37-l02-p02", "احمِ الراوتر بكلمات المرور", 2, 73, ["enable secret", "line console", "line vty", "service password-encryption"], [
           howTo("m37-l02-p02-how", ["enable secret تُكتب في وضع الإعدادات العامة. وكلمتا مرور Console وVTY تُكتبان بعد line console 0 وline vty 0 4.", "جرّب show running-config لترى الإعدادات."]),
+          {
+            id: "m37-l02-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "[R1]g0/0 ---- [SW1] ---- PC1",
+              ].join("\n"),
+          },
+          {
+            id: "m37-l02-p02-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","العنوان"],
+              columnDirs: ["ltr","ltr"],
+              rows: [
+                ["R1 g0/0","192.168.1.1/24"],
+                ["PC1","192.168.1.10/24"],
+                ["بوابة PC1","192.168.1.1"],
+              ],
+          },
+          {
+            id: "m37-l02-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "أوامر كلمات المرور" }], pageId: "791381s-m40-l02-p02" },
+              ],
+          },
           PASSWORDS,
         ]),
       ],
@@ -317,10 +422,54 @@ const m37: ContentModule = {
       pages: [
         page("791381s-m37-l03-p01", "خادم DHCP في الشبكة", 1, 66, ["DHCP", "Server", "DORA"], [
           howTo("m37-l03-p01-how", ["الخادم نفسه يحتاج عنوانًا ثابتًا.", "جرّب ipconfig /all في الحاسوب بعد DHCP."]),
+          {
+            id: "m37-l03-p01-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "SRV1 ---- [SW1] ---- PC1",
+                "            |",
+                "            +------- PC2",
+              ].join("\n"),
+          },
+          {
+            id: "m37-l03-p01-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","العنوان"],
+              columnDirs: ["ltr","ltr"],
+              rows: [
+                ["SRV1","192.168.1.2/24"],
+                ["PC1","DHCP"],
+                ["PC2","DHCP"],
+              ],
+          },
+          {
+            id: "m37-l03-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت خطوة؟", items: [
+                { id: "i1", text: [{ text: "بروتوكول DHCP باختصار" }], pageId: "791381s-m39-l05-p03" },
+              ],
+          },
           DHCP_SERVER,
         ]),
         page("791381s-m37-l03-p02", "خادم ويب في المنطقة العازلة DMZ", 2, 59, ["DMZ", "HTTP", "Router"], [
           howTo("m37-l03-p02-how", ["الـ DMZ شبكة منفصلة على منفذ آخر في الراوتر.", "كل جهاز يحتاج بوابة للوصول إلى الشبكة الأخرى."]),
+          {
+            id: "m37-l03-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "PC1 -- [SW1] -- g0/0[R1]g0/1 -- SRV1",
+                "     LAN                    DMZ",
+              ].join("\n"),
+          },
+          {
+            id: "m37-l03-p02-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","العنوان"],
+              columnDirs: ["ltr","ltr"],
+              rows: [
+                ["R1 g0/0","192.168.1.1/24"],
+                ["PC1","192.168.1.10/24"],
+                ["بوابة PC1","192.168.1.1"],
+                ["R1 g0/1","172.16.1.1/24"],
+                ["SRV1","172.16.1.10/24"],
+                ["بوابة SRV1","172.16.1.1"],
+              ],
+          },
+          {
+            id: "m37-l03-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "إعطاء الواجهة عنوانًا" }], pageId: "791381s-m40-l02-p01" },
+              ],
+          },
           DMZ,
         ]),
       ],

@@ -178,6 +178,9 @@ const m01: ContentModule = {
                 { text: ": PAN الأصغر \u200F←\u200F LAN \u200F←\u200F WAN الأكبر (العالم كله)." },
               ],
             },
+            {
+              id: "m01-l01-p03-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "نقسم الشبكات أيضًا حسب من يقدّم الخدمة. " }, { text: "خادم–زبون (Client-Server):", style: "strong" }, { text: " حاسوب مركزي اسمه الخادم يقدّم الملفات والخدمات، والزبائن يطلبون منه. الأفضلية: إدارة مركزية للتحديثات والحماية. " }, { text: "نظير إلى نظير (Peer-to-Peer):", style: "strong" }, { text: " لا يوجد خادم مركزي، وكل حاسوب خادم وزبون معًا. تناسب شبكة صغيرة." }],
+            },
           ],
         },
         {
@@ -387,6 +390,13 @@ const m01: ContentModule = {
               },
             },
             { id: "m01-l02-p01-lib-t01", type: "library-training", origin: "teacher-enrichment", trainingId: "T01", label: "تدريب 1", requiredModuleId: "791381s-m01" },
+            {
+              id: "m01-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l01-p01" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l08-p01" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p01" },
+              ],
+            },
           ],
         },
       ],

@@ -18,13 +18,13 @@ const paths = lists.filter(l => l.items.some(i => i.note && minutesOf(i.note) !=
 const DATA = new Set(["id", "type", "origin", "kind", "style", "source", "dir", "columnDirs", "language", "visualId", "alt", "reviewPageId", "variant", "accept", "explanation", "guidedType", "steps", "capabilities", "pageId"]);
 const words = (v: unknown): number => typeof v === "string" ? v.trim().split(/\s+/).length : Array.isArray(v) ? v.reduce<number>((a, x) => a + words(x), 0)
   : v && typeof v === "object" ? Object.entries(v).reduce((a, [k, x]) => DATA.has(k) ? a : a + words(x), 0) : 0;
-/** 100 words a minute, 45 seconds a question, 12 seconds a card, 8 minutes a network to build, a minute and a half a table to fill or an exam item. */
+/** 100 words a minute, 45 seconds a question, 12 seconds a card, 20 minutes a network to build (25 with several routers, m38), 8 another simulation, a minute and a half a table to fill or an exam item. */
 function minutes(page: ContentPage): number {
   let t = 0;
   for (const b of page.blocks) {
     if (b.type === "practice") t += 0.75 + words(b.question) / 100;
     else if (b.type === "guided" && b.guidedType === "flashcards") t += 0.2 * (b.config as { cards: unknown[] }).cards.length;
-    else if (b.type === "simulation") t += 8;
+    else if (b.type === "simulation") t += b.simulationType !== "network-build" ? 8 : page.id.includes("-m38-") ? 25 : 20;
     else if (b.type === "practice-table" || b.type === "exam-item") t += 1.5;
     else t += words(b) / 100;
   }
@@ -63,12 +63,12 @@ describe("791381s m42 — exam preparation", () => {
 
   // The ids are strict. A title belongs to the other book, whose window may reword it, so only a shared word is asked of it; a question is shown by
   // its exam and number alone, so its title (which may tell an answer) is never copied here.
-  it("the thirty topics name lessons of 791381 and questions of 791381b that exist", () => {
+  it("the thirty units and the three added topics name lessons of 791381 and questions of 791381b that exist", () => {
     const lessons = new Map(teaching.modules.flatMap(m => m.lessons.flatMap(l => l.pages.map(p => [p.id, p.title] as const))));
     const questions = new Map(bagrut.modules.flatMap(m => m.lessons.flatMap(l => l.pages.map(p => [p.id, m.title + ": " + p.title.split(" — ")[0]] as const))));
     const wordsOf = (s: string) => new Set(s.split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 3));
     const topics = lists.flatMap(l => l.items).filter(i => /^u\d+$/.test(i.id));
-    expect(topics.map(t => t.id)).toEqual(Array.from({ length: 30 }, (_, i) => "u" + (i + 1)));
+    expect(topics.map(t => t.id)).toEqual(Array.from({ length: 33 }, (_, i) => "u" + (i + 1)));
     for (const t of topics) {
       const shown = t.text.map(s => s.text).join(""), ids = (topicIds as Record<string, { lessons: string[]; questions: string[] }>)[t.id];
       const named = [...shown.matchAll(/«([^»]+)»/g)].map(m => m[1]);

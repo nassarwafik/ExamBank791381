@@ -244,9 +244,105 @@ const m38: ContentModule = {
       title: "WAN من ثلاثة راوترات",
       order: 1,
       pages: [
-        page("791381s-m38-l01-p01", "ثلاثة راوترات — توجيه ثابت ومسار افتراضي", 1, 82, [howTo("m38-l01-p01-how", ["المسار الافتراضي: \u2066ip route 0.0.0.0 0.0.0.0 NEXT-HOP\u2069، وبدل NEXT-HOP نكتب عنوان الراوتر التالي.", "الراوتر الأوسط يحتاج مسارًا إلى كل طرف."]), STATIC3]),
-        page("791381s-m38-l01-p02", "ثلاثة راوترات — OSPF", 2, 84, [howTo("m38-l01-p02-how", ["أعلن عن كل شبكة متصلة في area 0.", "R2 له جاران: جرّب show ip ospf neighbor."]), OSPF3]),
-        page("791381s-m38-l01-p03", "ثلاثة راوترات — EIGRP", 3, 87, [howTo("m38-l01-p03-how", ["رقم AS نفسه على الثلاثة.", "الحرف D في show ip route يعني مسارًا من EIGRP."]), EIGRP3]),
+        page("791381s-m38-l01-p01", "ثلاثة راوترات — توجيه ثابت ومسار افتراضي", 1, 82, [howTo("m38-l01-p01-how", ["المسار الافتراضي: \u2066ip route 0.0.0.0 0.0.0.0 NEXT-HOP\u2069، وبدل NEXT-HOP نكتب عنوان الراوتر التالي.", "الراوتر الأوسط يحتاج مسارًا إلى كل طرف."]),
+          {
+            id: "m38-l01-p01-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "PC1 -- g0/0[R1]s0/0/0",
+                "               |",
+                "       s0/0/0[R2]s0/0/1",
+                "               |",
+                "PC3 -- g0/0[R3]s0/0/0",
+              ].join("\n"),
+          },
+          {
+            id: "m38-l01-p01-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","العنوان"],
+              columnDirs: ["ltr","ltr"],
+              rows: [
+                ["PC1","192.168.1.10/24"],
+                ["بوابة PC1","192.168.1.1"],
+                ["R1 g0/0","192.168.1.1/24"],
+                ["R1 s0/0/0","10.0.0.1/30"],
+                ["R2 s0/0/0","10.0.0.2/30"],
+                ["R2 s0/0/1","10.0.0.5/30"],
+                ["R3 s0/0/0","10.0.0.6/30"],
+                ["R3 g0/0","192.168.3.1/24"],
+                ["PC3","192.168.3.10/24"],
+                ["بوابة PC3","192.168.3.1"],
+              ],
+          },
+          {
+            id: "m38-l01-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "أوامر التوجيه الثابت" }], pageId: "791381s-m40-l05-p01" },
+                { id: "i2", text: [{ text: "أوامر Serial و clock rate" }], pageId: "791381s-m40-l05-p05" },
+              ],
+          },
+          STATIC3]),
+        page("791381s-m38-l01-p02", "ثلاثة راوترات — OSPF", 2, 84, [howTo("m38-l01-p02-how", ["أعلن عن كل شبكة متصلة في area 0.", "R2 له جاران: جرّب show ip ospf neighbor."]),
+          {
+            id: "m38-l01-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "PC1 -- g0/0[R1]s0/0/0",
+                "               |",
+                "       s0/0/0[R2]s0/0/1",
+                "               |",
+                "PC3 -- g0/0[R3]s0/0/0",
+              ].join("\n"),
+          },
+          {
+            id: "m38-l01-p02-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","العنوان"],
+              columnDirs: ["ltr","ltr"],
+              rows: [
+                ["PC1","192.168.1.10/24"],
+                ["بوابة PC1","192.168.1.1"],
+                ["R1 g0/0","192.168.1.1/24"],
+                ["R1 s0/0/0","10.0.0.1/30"],
+                ["R2 s0/0/0","10.0.0.2/30"],
+                ["R2 s0/0/1","10.0.0.5/30"],
+                ["R3 s0/0/0","10.0.0.6/30"],
+                ["R3 g0/0","192.168.3.1/24"],
+                ["PC3","192.168.3.10/24"],
+                ["بوابة PC3","192.168.3.1"],
+              ],
+          },
+          {
+            id: "m38-l01-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "أوامر OSPF" }], pageId: "791381s-m40-l05-p02" },
+                { id: "i2", text: [{ text: "أوامر Serial و clock rate" }], pageId: "791381s-m40-l05-p05" },
+              ],
+          },
+          OSPF3]),
+        page("791381s-m38-l01-p03", "ثلاثة راوترات — EIGRP", 3, 87, [howTo("m38-l01-p03-how", ["رقم AS نفسه على الثلاثة.", "الحرف D في show ip route يعني مسارًا من EIGRP."]),
+          {
+            id: "m38-l01-p03-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "PC1 -- g0/0[R1]s0/0/0",
+                "               |",
+                "       s0/0/0[R2]s0/0/1",
+                "               |",
+                "PC3 -- g0/0[R3]s0/0/0",
+              ].join("\n"),
+          },
+          {
+            id: "m38-l01-p03-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","العنوان"],
+              columnDirs: ["ltr","ltr"],
+              rows: [
+                ["PC1","192.168.1.10/24"],
+                ["بوابة PC1","192.168.1.1"],
+                ["R1 g0/0","192.168.1.1/24"],
+                ["R1 s0/0/0","10.0.0.1/30"],
+                ["R2 s0/0/0","10.0.0.2/30"],
+                ["R2 s0/0/1","10.0.0.5/30"],
+                ["R3 s0/0/0","10.0.0.6/30"],
+                ["R3 g0/0","192.168.3.1/24"],
+                ["PC3","192.168.3.10/24"],
+                ["بوابة PC3","192.168.3.1"],
+              ],
+          },
+          {
+            id: "m38-l01-p03-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "أوامر EIGRP" }], pageId: "791381s-m40-l05-p03" },
+                { id: "i2", text: [{ text: "أوامر Serial و clock rate" }], pageId: "791381s-m40-l05-p05" },
+              ],
+          },
+          EIGRP3]),
       ],
     },
     {
@@ -254,8 +350,58 @@ const m38: ContentModule = {
       title: "قوائم التحكم ACL",
       order: 2,
       pages: [
-        page("791381s-m38-l02-p01", "Standard ACL — شبكة واحدة فقط إلى الخوادم", 1, 90, [howTo("m38-l02-p01-how", ["الـ Wildcard 0.0.0.255 يطابق شبكة /24 كاملة.", "Standard: قريبًا من الهدف."]), ACL_ONLY]),
-        page("791381s-m38-l02-p02", "Extended ACL — بلا ويب للطلاب", 2, 90, [howTo("m38-l02-p02-how", ["eq 80 يحدد الويب فقط.", "Extended: قريبًا من المصدر."]), ACL_WEB]),
+        page("791381s-m38-l02-p01", "Standard ACL — شبكة واحدة فقط إلى الخوادم", 1, 90, [howTo("m38-l02-p01-how", ["الـ Wildcard 0.0.0.255 يطابق شبكة /24 كاملة.", "Standard: قريبًا من الهدف."]),
+          {
+            id: "m38-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "PC1 -- g0/0[R1]g0/2 -- SRV1",
+                "             |g0/1",
+                "            PC2",
+              ].join("\n"),
+          },
+          {
+            id: "m38-l02-p01-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","العنوان"],
+              columnDirs: ["ltr","ltr"],
+              rows: [
+                ["PC1","192.168.1.10/24"],
+                ["بوابة PC1","192.168.1.1"],
+                ["PC2","192.168.2.10/24"],
+                ["بوابة PC2","192.168.2.1"],
+                ["SRV1","192.168.3.100/24"],
+                ["بوابة SRV1","192.168.3.1"],
+              ],
+          },
+          {
+            id: "m38-l02-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "أوامر ACL" }], pageId: "791381s-m40-l05-p04" },
+              ],
+          },
+          ACL_ONLY]),
+        page("791381s-m38-l02-p02", "Extended ACL — بلا ويب للطلاب", 2, 90, [howTo("m38-l02-p02-how", ["eq 80 يحدد الويب فقط.", "لا تنسَ السماح بالباقي في السطر الأخير: permit ip any any.", "Extended: قريبًا من المصدر."]),
+          {
+            id: "m38-l02-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "PC1 -- g0/0[R1]g0/2 -- SRV1",
+                "             |g0/1",
+                "            PC2",
+              ].join("\n"),
+          },
+          {
+            id: "m38-l02-p02-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","العنوان"],
+              columnDirs: ["ltr","ltr"],
+              rows: [
+                ["PC1","192.168.1.10/24"],
+                ["بوابة PC1","192.168.1.1"],
+                ["PC2","192.168.2.10/24"],
+                ["بوابة PC2","192.168.2.1"],
+                ["SRV1","192.168.3.100/24"],
+                ["بوابة SRV1","192.168.3.1"],
+              ],
+          },
+          {
+            id: "m38-l02-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "أوامر ACL" }], pageId: "791381s-m40-l05-p04" },
+              ],
+          },
+          ACL_WEB]),
       ],
     },
     {
@@ -263,8 +409,63 @@ const m38: ContentModule = {
       title: "NAT و IPv6",
       order: 3,
       pages: [
-        page("791381s-m38-l03-p01", "Static NAT — نشر خادم للإنترنت", 1, 109, [howTo("m38-l03-p01-how", ["Static NAT: عنوان خاص ↔ عنوان عام ثابت.", "جرّب show ip nat translations."]), STATIC_NAT]),
-        page("791381s-m38-l03-p02", "IPv6 بين راوترين — توجيه ثابت", 2, 63, [howTo("m38-l03-p02-how", ["ipv6 unicast-routing على كل راوتر.", "\u2066ipv6 route PREFIX/LENGTH NEXT-HOP\u2069، أي الشبكة البعيدة وطولها ثم عنوان الراوتر التالي."]), IPV6_STATIC]),
+        page("791381s-m38-l03-p01", "Static NAT — نشر خادم للإنترنت", 1, 109, [howTo("m38-l03-p01-how", ["Static NAT: عنوان خاص ↔ عنوان عام ثابت.", "جرّب show ip nat translations."]),
+          {
+            id: "m38-l03-p01-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "SRV1 -- g0/0[R1]s0/0/0",
+                "                 |",
+                "PC1  -- g0/0[R2]s0/0/0",
+              ].join("\n"),
+          },
+          {
+            id: "m38-l03-p01-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","العنوان"],
+              columnDirs: ["ltr","ltr"],
+              rows: [
+                ["SRV1","192.168.1.100/24"],
+                ["بوابة SRV1","192.168.1.1"],
+                ["R1 g0/0","192.168.1.1/24"],
+                ["R1 s0/0/0","200.0.0.1/30"],
+                ["R2 s0/0/0","200.0.0.2/30"],
+                ["R2 g0/0","8.8.8.1/24"],
+                ["PC1","8.8.8.10/24"],
+                ["بوابة PC1","8.8.8.1"],
+              ],
+          },
+          {
+            id: "m38-l03-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "أوامر NAT" }], pageId: "791381s-m40-l04-p02" },
+                { id: "i2", text: [{ text: "أوامر Serial و clock rate" }], pageId: "791381s-m40-l05-p05" },
+              ],
+          },
+          STATIC_NAT]),
+        page("791381s-m38-l03-p02", "IPv6 بين راوترين — توجيه ثابت", 2, 63, [howTo("m38-l03-p02-how", ["ipv6 unicast-routing على كل راوتر.", "\u2066ipv6 route PREFIX/LENGTH NEXT-HOP\u2069، أي الشبكة البعيدة وطولها ثم عنوان الراوتر التالي."]),
+          {
+            id: "m38-l03-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "PC1 -- g0/0[R1]g0/1",
+                "               |",
+                "PC2 -- g0/0[R2]g0/1",
+              ].join("\n"),
+          },
+          {
+            id: "m38-l03-p02-rv2", origin: "teacher-enrichment", revision: true, type: "table", caption: "عناوين الشبكة", headers: ["الجهاز","العنوان"],
+              columnDirs: ["ltr","ltr"],
+              rows: [
+                ["R1 g0/0","2001:db8:1::1/64"],
+                ["PC1","2001:db8:1::10/64"],
+                ["بوابة PC1","2001:db8:1::1"],
+                ["R1 g0/1","2001:db8:12::1/64"],
+                ["R2 g0/1","2001:db8:12::2/64"],
+                ["R2 g0/0","2001:db8:2::1/64"],
+                ["PC2","2001:db8:2::10/64"],
+                ["بوابة PC2","2001:db8:2::1"],
+              ],
+          },
+          {
+            id: "m38-l03-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
+                { id: "i1", text: [{ text: "أوامر IPv6" }], pageId: "791381s-m40-l05-p05" },
+              ],
+          },
+          IPV6_STATIC]),
       ],
     },
   ],

@@ -311,6 +311,16 @@ const m22: ContentModule = {
               alt: "شريط عناوين الشبكة 192.168.1.0/24 من ثلاثة أجزاء: ‎.1 – .9 «لا توزَّع»، ثم «نطاق DHCP» من 192.168.1.10 إلى 192.168.1.50 «تُوزَّع تلقائيًا»، ثم ‎.51 – .253 «لا توزَّع»؛ وتحته «الراوتر: خادم DHCP في هذا المثال وهو البوابة أيضًا» و«البوابة 192.168.1.254 خارج النطاق».",
               caption: "مع استثناء 1 إلى 9 و 51 إلى 254، يوزّع DHCP فقط العناوين من 192.168.1.10 حتى 192.168.1.50.",
             },
+            {
+              id: "m22-l01-p03-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "cli", dir: "ltr", code: [
+                "Router# show ip dhcp binding",
+                "IP address      Hardware address",
+                "192.168.1.10    0060.2F3A.1B02",
+              ].join("\n"),
+            },
+            {
+              id: "m22-l01-p03-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "هكذا نقرأ المخرج: أول عنوان وُزّع هو 192.168.1.10، لأننا استثنينا العناوين من 1 إلى 9." }],
+            },
           ],
         },
         {
@@ -394,6 +404,9 @@ const m22: ContentModule = {
             {
               id: "m22-l01-p05-example", type: "callout", origin: "book", kind: "tip", title: "مثال",
               spans: [{ text: "الشبكة 192.168.10.0/24: البوابة 192.168.10.1، و DNS\u200F 8.8.8.8، و Start IP\u200F 192.168.10.10." }],
+            },
+            {
+              id: "m22-l01-p05-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "خانة عدد العناوين اسمها في البرنامج " }, { text: "Maximum Number of Users", style: "code" }, { text: "." }],
             },
           ],
         },
@@ -563,6 +576,15 @@ const m22: ContentModule = {
               },
             },
             { id: "m22-l02-p01-lib-t19", type: "library-training", origin: "teacher-enrichment", trainingId: "T19", label: "تدريب 19", requiredModuleId: "791381s-m22" },
+            {
+              id: "m22-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l05-p03" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l04-p01" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l02-p03" },
+                { id: "i4", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m37-l03-p01" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
+              ],
+            },
           ],
         },
       ],

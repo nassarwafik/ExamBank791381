@@ -513,6 +513,13 @@ const m02: ContentModule = {
             // Phase 8C-3 — an advanced exam item (private store api/src/data/learning-exam-items/791381s.json; the official grader judges it).
             { id: "m02-l02-p01-x-adv-numbers", type: "exam-item", origin: "teacher-enrichment", itemId: "m02-adv-numbers", label: "تدريب متقدّم: أنظمة العد" },
             { id: "m02-l02-p01-lib-t02", type: "library-training", origin: "teacher-enrichment", trainingId: "T02", label: "تدريب 2", requiredModuleId: "791381s-m02" },
+            {
+              id: "m02-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l01-p02" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l06-p01" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p01" },
+              ],
+            },
           ],
         },
       ],

@@ -48,6 +48,16 @@ describe("flashcards", () => {
     set.mockRestore();
   });
 
+  it("a configuration keeps its lines, on the card and in the list (SNET6)", () => {
+    show({ cards: [{ front: "Trunk", back: "interface g0/1\nswitchport mode trunk" }, cards[1]] });
+    press("أظهر الجواب");
+    const back = screen.getByText(/switchport mode trunk/);
+    expect(back.className).toContain("learning-cards-lines");
+    expect(back.textContent).toBe("interface g0/1\nswitchport mode trunk");
+    press("عرفتها"); press("أظهر الجواب");
+    expect(screen.getByText("22").className).not.toContain("learning-cards-lines");
+  });
+
   it("a card that is not whole is left out; no whole card is an honest empty state", () => {
     show({ cards: [{ front: "x" }, cards[1]] });
     expect(screen.getByText("عرفت 0 من 1")).toBeTruthy();

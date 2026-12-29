@@ -180,6 +180,9 @@ const m32: ContentModule = {
               id: "m32-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "أضف إلى عمود TCP: POP3 وIMAP وTelnet. وDNS يستعمل UDP للأسئلة العادية، وTCP للإجابات الكبيرة." }],
             },
+            {
+              id: "m32-l01-p03-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "منافذ للمعرفة: RIP هو 520، و SNMP هو 161 و 162، وكلها UDP." }],
+            },
           ],
         },
         {
@@ -406,6 +409,13 @@ const m32: ContentModule = {
                 options: [{ id: "a", text: "موثوق — يضمن الوصول" }, { id: "b", text: "يرسل تأكيد استلام ACK" }, { id: "c", text: "يتصل أولًا (Connection-Oriented)" }, { id: "d", text: "سريع جدًا", correct: true }],
                 feedback: { explanation: "UDP بدون اتصال، لا يرسل تأكيدًا، وقد تضيع البيانات، لكنه سريع جدًا؛ والصفات الثلاث الأخرى صفات TCP." },
               },
+            },
+            {
+              id: "m32-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l08-p01" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l01-p02" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p06" },
+              ],
             },
           ],
         },

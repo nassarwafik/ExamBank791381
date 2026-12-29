@@ -138,6 +138,9 @@ const m10: ContentModule = {
               alt: "ثلاث خطوات مرقّمة من اليمين: 1 DHCP يمنح الجهاز عنوان IP تلقائيًا، 2 DNS يحوّل google.com إلى عنوان IP، 3 HTTP يجلب صفحة الويب من الخادم، وعلامة تتقدّم من خطوة إلى التي بعدها.",
               caption: "DHCP يمنح الجهاز عنوانه، ثم DNS يجد عنوان الموقع، ثم HTTP يجلب الصفحة.",
             },
+            {
+              id: "m10-l01-p01-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "يستعمل DNS بروتوكول UDP للسؤال العادي، و TCP عندما يكون الجواب كبيرًا. والموقع اليوم يُفتح عادة بـ HTTPS، وهو HTTP مع تشفير." }],
+            },
           ],
         },
       ],
@@ -281,6 +284,13 @@ const m10: ContentModule = {
             // Phase 8C-3 — an advanced exam item (private store api/src/data/learning-exam-items/791381s.json; the official grader judges it).
             { id: "m10-l02-p01-x-adv-protocols", type: "exam-item", origin: "teacher-enrichment", itemId: "m10-adv-protocols", label: "تدريب متقدّم: البروتوكولات وطريقة النقل" },
             { id: "m10-l02-p01-lib-t11", type: "library-training", origin: "teacher-enrichment", trainingId: "T11", label: "تدريب 11", requiredModuleId: "791381s-m10" },
+            {
+              id: "m10-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l03-p02" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l01-p02" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p02" },
+              ],
+            },
           ],
         },
       ],

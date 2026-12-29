@@ -94,6 +94,9 @@ const m20: ContentModule = {
               id: "m20-l01-p01-example", type: "callout", origin: "book", kind: "tip", title: "مثال",
               spans: [{ text: "نضع خادم موقع المدرسة في DMZ، وليس داخل شبكة الموظفين. هكذا يستطيع الجميع فتح الموقع، وتبقى ملفات الموظفين محمية." }],
             },
+            {
+              id: "m20-l01-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للتطبيق: في الوحدة 37 تمرين «خادم ويب في المنطقة العازلة DMZ». تبنيه بنفسك، والمختبر يفحصه." }],
+            },
           ],
         },
         {
@@ -465,6 +468,14 @@ const m20: ContentModule = {
             {
               id: "m20-l02-p01-q12", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: { kind: "trueFalse", prompt: "يمكن ترك شبكة Wi-Fi مفتوحة بدون كلمة مرور إذا كان SSID مخفيًا.", answer: false, feedback: { explanation: "القاعدة: لا تترك شبكة Wi-Fi مفتوحة بدون كلمة مرور أبدًا. وإخفاء SSID يخفي الاسم من القائمة فقط، ولا يمنع الدخول." } },
+            },
+            {
+              id: "m20-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l05-p01" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l08-p02" },
+                { id: "i3", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m37-l03-p02" },
+                { id: "i4", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
+              ],
             },
           ],
         },

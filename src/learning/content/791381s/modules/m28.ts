@@ -286,6 +286,16 @@ const m28: ContentModule = {
               id: "m28-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "للفحص:", style: "strong" }, { text: " " }, { text: "show ip ospf neighbor", style: "code" }, { text: " يعرض الجيران، و" }, { text: "show ip route", style: "code" }, { text: " يعرض الشبكات البعيدة بالحرف O. ومثال آخر على Wildcard: القناع " }, { text: "255.255.255.192", style: "code" }, { text: " يصبح " }, { text: "0.0.0.63", style: "code" }, { text: "، لأن 255 − 192 = 63." }],
             },
+            {
+              id: "m28-l01-p04-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "cli", dir: "ltr", code: [
+                "R1# show ip ospf neighbor",
+                "Neighbor ID  Pri  State    Address",
+                "2.2.2.2        1  FULL/DR  10.0.0.2",
+              ].join("\n"),
+            },
+            {
+              id: "m28-l01-p04-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "في عمود State يجب أن نرى FULL. إذا كان الجدول فارغًا نفحص رقم area، والقناع، وهل الواجهة تعمل." }],
+            },
           ],
         },
       ],
@@ -402,6 +412,15 @@ const m28: ContentModule = {
                 answers: { b1: "متصلة", b2: "Wildcard", b3: "area" },
                 feedback: { explanation: "كل أمر network يعلن عن شبكة متصلة بالراوتر. في OSPF نكتب: الشبكة + Wildcard + area." },
               },
+            },
+            {
+              id: "m28-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l06-p03" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l05-p02" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l02-p02" },
+                { id: "i4", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m38-l01-p02" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p05" },
+              ],
             },
           ],
         },

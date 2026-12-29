@@ -148,6 +148,9 @@ const m09: ContentModule = {
               ],
             },
             {
+              id: "m09-l01-p02-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "الطبقة 1 في TCP/IP لها أكثر من اسم: Link أو Network Access. المقصود نفس الطبقة: الكابل وعنوان MAC." }],
+            },
+            {
               // ENRICHMENT: SVG — the table above as two aligned columns: OSI 7·6·5 → one Application, 4 → Transport,
               // 3 → Internet, 2·1 → Link.
               id: "m09-l01-p02-v-osi-tcpip", type: "visual", origin: "teacher-enrichment",
@@ -375,6 +378,13 @@ const m09: ContentModule = {
             // Phase 8C-3 — an advanced exam item (private store api/src/data/learning-exam-items/791381s.json; the official grader judges it).
             { id: "m09-l02-p01-x-adv-osi", type: "exam-item", origin: "teacher-enrichment", itemId: "m09-adv-osi", label: "تدريب متقدّم: طبقات OSI" },
             { id: "m09-l02-p01-lib-t10", type: "library-training", origin: "teacher-enrichment", trainingId: "T10", label: "تدريب 10", requiredModuleId: "791381s-m09" },
+            {
+              id: "m09-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l03-p01" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l05-p01" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p02" },
+              ],
+            },
           ],
         },
       ],
