@@ -91,6 +91,8 @@ const PROTECTED: [string, string, string, string][] = [
   // Phase T7 — the course book's student tools (CourseToolDock: the course's set in the exam's tool bar) load on demand in the Reader.
   ["./learning/reader/LearningReader.tsx", "CourseToolDock", "../../studentTools/CourseToolDock", "reader-student-tools"],
   // «إعدادات القراءة» loads on its first open: the Reader's first load stays within its budget (the dialog layer is not in it).
+  // CS5 — «ملاحظاتي», opened on demand (the Reader's first-load budget)
+  ["./learning/reader/LearningReader.tsx", "AnnotationsPanel", "../annotations/AnnotationsPanel", "reader-annotations"],
   ["./learning/reader/LearningReader.tsx", "ReadingSettingsDialog", "./ReadingSettingsDialog", "reader-settings-dialog"],
   // CS4 — the worked solution of an exam question, shown after its answer
   ["./learning/reader/PracticeBlockView.tsx", "SolutionText", "./SolutionText", "reader-solution"],
