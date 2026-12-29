@@ -5,7 +5,7 @@
 //     (learning-run.js wrapProgram) and run with the API's own limits through the runner's practice path, COMPILES on the real
 //     worker (its first run: success, or a runtime error for a program that waits for input it was not given — never a compile
 //     error, never an internal error); the programs left out of the index really do not compile alone
-//     (two pieces of the book, and the 14 deliberate mistakes of the «أخطاء شائعة» pages: CS1);
+//     (two pieces of the book, 11 deliberate mistakes of the «أخطاء شائعة» pages and 3 pieces that exercises ask about: CS1);
 //   • end to end through the API handler (learning-run.js) with the real sandbox as its execution provider: a student's run of a
 //     book program prints what C# prints, the learner's edit and input are what runs, a compile error reaches the learner with the
 //     learner's own line number;
