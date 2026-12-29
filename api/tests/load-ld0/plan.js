@@ -43,6 +43,7 @@ const DEFAULTS = Object.freeze({
   submitSpreadMs: 0,
   manualRepressMs: 3000,          // a student who READ a start error presses again after this long …
   manualRepresses: 3,             // … at most this many times
+  doublePressShare: 0.1,          // the share of students who press «ابدأ» twice at once (two concurrent starts)
   questions: 20
 });
 
@@ -56,6 +57,7 @@ function normalizeConfig(input = {}) {
   int("saveIntervalSeconds", ...LIMITS.saveIntervalSeconds); int("teacherIntervalSeconds", ...LIMITS.teacherIntervalSeconds);
   int("latencyMinMs", 0, LIMITS.latencyMaxMs[1]); int("latencyMaxMs", ...LIMITS.latencyMaxMs); int("bellSpreadMs", 0, 60000);
   int("submitSpreadMs", 0, 60000); int("manualRepressMs", 0, 60000); int("manualRepresses", 0, 10); int("questions", ...LIMITS.questions);
+  if (typeof cfg.doublePressShare !== "number" || !(cfg.doublePressShare >= 0 && cfg.doublePressShare <= 1)) throw new TypeError("LD0 config: doublePressShare must be a number in [0, 1]");
   if (cfg.latencyMinMs > cfg.latencyMaxMs) throw new TypeError("LD0 config: latencyMinMs must not exceed latencyMaxMs");
   if (!["azure", "fifo"].includes(cfg.lease)) throw new TypeError("LD0 config: lease must be azure | fifo");
   if (typeof cfg.seed !== "string" || !/^[A-Za-z0-9._-]{1,64}$/.test(cfg.seed)) throw new TypeError("LD0 config: seed must be 1-64 characters of [A-Za-z0-9._-]");
@@ -122,7 +124,8 @@ function buildPlan(input = {}, runTag = "r") {
         startRetryRandom: Array.from({ length: 8 }, () => rnd()),
         saveRetryRandom: Array.from({ length: 4 }, () => rnd()),
         saveAtMs: saves,
-        submitAtMs: cfg.submitSpreadMs ? Math.floor(rnd() * cfg.submitSpreadMs) : 0
+        submitAtMs: cfg.submitSpreadMs ? Math.floor(rnd() * cfg.submitSpreadMs) : 0,
+        doublePress: rnd() < cfg.doublePressShare
       });
     }
     // Teachers: one round of their pages at the bell, every interval ± 20 % during the storm (the routes in turn, from a seeded

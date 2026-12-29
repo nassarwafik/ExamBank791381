@@ -4,7 +4,7 @@
 // storage with injected latency, one Node process), never a measurement of the service; the counts and the invariants are exact.
 const os = require("node:os");
 const { KINDS, opsByKind, emptyTally, addTally } = require("../fixtures/ld0-counted-storage.js");
-const { OPS, STUDENT_OPS } = require("./harness");
+const { OPS, LOGICAL_OPS } = require("./harness");
 
 const SCHEMA = "ld0-local-load-report/1";
 const LOCAL_NOTICE = "محلي — لا يُحسب نجاحًا لـ PF-11..14";
@@ -51,6 +51,8 @@ function summarizeRun(run, repeat, priceTable) {
     operations[op] = {
       requests: s.requests.length, actions: s.actions.length,
       latencyMs: dist(s.requests), actionLatencyMs: dist(s.actions),
+      // Review Fix 1 (F8): a teacher's first request of a page in the run (cold) apart from the later ones (warm); empty for students.
+      coldMs: dist(s.cold || []), warmMs: dist(s.warm || []),
       statuses: { ...s.statuses }, errors: { ...s.errors }, retries: s.retries,
       visible503: s.actionsVisible503, visibleErrors: s.actionsVisibleError,
       storage: { all: opsByKind(s.tally), logical: opsByKind(s.logical), overhead: opsByKind(s.overhead), outcomes: outcomes(s.tally), bytesRead: s.tally.bytesRead, bytesWritten: s.tally.bytesWritten, logicalExcludedTries: s.logicalExcludedTries }
@@ -76,13 +78,14 @@ function summarizeRun(run, repeat, priceTable) {
     startToReady: { students: run.students.length, started: run.students.filter(s => s.started).length, neverStarted: run.students.filter(s => !s.started).length, timeToStartMs: dist(times.filter(x => x !== null)), visibleStartErrors: run.students.reduce((s, x) => s + x.visibleStartErrors, 0), studentsWithVisibleStartError: run.students.filter(x => x.visibleStartErrors > 0).length, classes },
     storage: { total: opsByKind(total), logical: opsByKind(logical), overhead: opsByKind(overhead), outcomes: outcomes(total), bytesRead: total.bytesRead, bytesWritten: total.bytesWritten, setup: opsByKind(run.setupStorage), unattributed: opsByKind(run.unattributedStorage) },
     cost: estimateCost(total, requests, run.users, priceTable),
-    invariants: run.invariants, findings: run.findings, indicativeTargets: indicative
+    invariants: run.invariants, outcome: run.outcome, findings: run.findings, indicativeTargets: indicative
   };
 }
 
-/** The student operations' logical storage work: the part the same seed must reproduce exactly. */
+/** The student operations' logical storage work: the part the same seed must reproduce exactly (LOGICAL_OPS: not the racing double
+ *  presses). */
 function logicalSignature(run) {
-  return JSON.stringify(STUDENT_OPS.map(op => [op, run.operations[op].storage.logical, run.operations[op].storage.logicalExcludedTries]));
+  return JSON.stringify(LOGICAL_OPS.map(op => [op, run.operations[op].storage.logical, run.operations[op].storage.logicalExcludedTries]));
 }
 
 function machine() {
@@ -96,19 +99,22 @@ function buildSummary(summarized, sizes) {
     const mine = summarized.filter(r => r.users === users);
     const latencySpread = {};
     for (const op of OPS) latencySpread[op] = { p50: spread(mine.map(r => r.operations[op].latencyMs.p50)), p95: spread(mine.map(r => r.operations[op].latencyMs.p95)), p99: spread(mine.map(r => r.operations[op].latencyMs.p99)), actionP95: spread(mine.map(r => r.operations[op].actionLatencyMs.p95)) };
+    const teacherColdWarm = {};
+    for (const op of OPS.filter(o => o.startsWith("teacher."))) teacherColdWarm[op] = { coldCount: mine[0] ? mine[0].operations[op].coldMs.count : 0, coldP95: spread(mine.map(r => r.operations[op].coldMs.p95)), coldMax: spread(mine.map(r => r.operations[op].coldMs.max)), warmCount: mine[0] ? mine[0].operations[op].warmMs.count : 0, warmP50: spread(mine.map(r => r.operations[op].warmMs.p50)), warmP95: spread(mine.map(r => r.operations[op].warmMs.p95)) };
     return {
       users, repeats: mine.length, classes: mine[0] ? mine[0].classes : 0,
       planFingerprintsIdentical: new Set(mine.map(r => r.planFingerprint)).size <= 1,
       logicalCountsIdentical: new Set(mine.map(logicalSignature)).size <= 1,
-      latencySpread,
+      latencySpread, teacherColdWarm,
       timeToStartP95: spread(mine.map(r => r.startToReady.timeToStartMs.p95)),
       worstClassStartP95: spread(mine.map(r => r.indicativeTargets.classStartP95Ms.value)),
       storageTotal: spread(mine.map(r => r.storage.total.total)), storageOverhead: spread(mine.map(r => r.storage.overhead.total)), storageLogicalTotal: spread(mine.map(r => r.storage.logical.total)),
-      studentLogicalTotal: spread(mine.map(r => STUDENT_OPS.reduce((n, op) => n + r.operations[op].storage.logical.total, 0))),
+      studentLogicalTotal: spread(mine.map(r => LOGICAL_OPS.reduce((n, op) => n + r.operations[op].storage.logical.total, 0))),
       cost: spread(mine.map(r => r.cost.total)),
       visible503: spread(mine.map(r => r.indicativeTargets.visible503.value)),
       errors: { 503: spread(mine.map(r => OPS.reduce((s, op) => s + r.operations[op].errors[503], 0))), 409: spread(mine.map(r => OPS.reduce((s, op) => s + r.operations[op].errors[409], 0))), 500: spread(mine.map(r => OPS.reduce((s, op) => s + r.operations[op].errors[500], 0))) },
-      invariantsOk: mine.every(r => r.invariants.ok), findings: mine.reduce((s, r) => s + r.findings.length, 0)
+      invariantsOk: mine.every(r => r.invariants.ok), outcomeOk: mine.every(r => r.outcome.ok),
+      visibleFailures: spread(mine.map(r => r.outcome.visibleFailures)), neverStarted: spread(mine.map(r => r.outcome.neverStarted)), findings: mine.reduce((s, r) => s + r.findings.length, 0)
     };
   });
 }
@@ -163,17 +169,19 @@ function validateReport(rep) {
     need(r.cost && r.cost.assumption === true && num(r.cost.total), at + "cost must be an assumption with a total");
     const inv = r.invariants || {};
     need(typeof inv.ok === "boolean" && inv.attempts && Number.isInteger(inv.attempts.duplicateAttempts) && Number.isInteger(inv.attempts.wrongAttemptNumber) && Number.isInteger(inv.lostSaves) && Number.isInteger(inv.manufacturedZeros), at + "invariants");
+    need(r.outcome && typeof r.outcome.ok === "boolean" && Number.isInteger(r.outcome.visibleFailures) && Number.isInteger(r.outcome.neverStarted) && (!r.outcome.ok || (inv.ok === true && r.outcome.visibleFailures === 0 && r.outcome.neverStarted === 0)), at + "outcome (ok only with the invariants, no visible failure and every student started)");
+    for (const op of OPS) if (r.operations && r.operations[op]) need(r.operations[op].coldMs && r.operations[op].warmMs && Number.isInteger(r.operations[op].coldMs.count) && Number.isInteger(r.operations[op].warmMs.count), at + op + ".coldMs / warmMs");
     need(Array.isArray(r.findings), at + "findings must be a list");
     for (const k of ["saveP95Ms", "dashboardP95Ms", "classStartP95Ms", "visible503"]) need(r.indicativeTargets && r.indicativeTargets[k] && typeof r.indicativeTargets[k].metLocally === "boolean", at + "indicativeTargets." + k);
   }
   need(Array.isArray(rep.summary) && rep.summary.length === h.sizes.length, "summary must hold one entry per size");
-  for (const s of rep.summary || []) need(typeof s.logicalCountsIdentical === "boolean" && typeof s.planFingerprintsIdentical === "boolean" && typeof s.invariantsOk === "boolean", "summary[" + s.users + "] flags");
+  for (const s of rep.summary || []) need(typeof s.logicalCountsIdentical === "boolean" && typeof s.planFingerprintsIdentical === "boolean" && typeof s.invariantsOk === "boolean" && typeof s.outcomeOk === "boolean", "summary[" + s.users + "] flags");
   return errs;
 }
 
 // ── the Arabic markdown summary ──
 const OP_AR = Object.freeze({
-  "bell.openExam": "فتح الامتحان قبل البدء", "bell.openState": "قراءة الحالة قبل البدء", "bell.start": "طلب البدء", "bell.examBody": "جسم الامتحان بعد البدء",
+  "bell.openExam": "فتح الامتحان قبل البدء", "bell.openState": "قراءة الحالة قبل البدء", "bell.start": "طلب البدء", "bell.startDouble": "طلب البدء بضغطتين معًا", "bell.examBody": "جسم الامتحان بعد البدء",
   "bell.readDraft": "قراءة المسودة", "storm.save": "الحفظ التلقائي", "submit.save": "حفظ ما قبل التسليم", "submit.submit": "التسليم",
   "teacher.today": "لوحة المعلم «اليوم»", "teacher.progress": "تقدّم الواجبات", "teacher.results": "نتائج الامتحان", "teacher.roster": "قائمة الطلاب"
 });
@@ -189,10 +197,15 @@ function toMarkdown(rep) {
   L.push("- العاصفة: " + h.config.stormSeconds + " ثانية، حفظ كل " + h.config.saveIntervalSeconds + " ثوانٍ لكل طالب، وصفحة معلم كل " + h.config.teacherIntervalSeconds + " ثوانٍ لكل معلم");
   if (h.git) L.push("- الالتزام: `" + h.git + "`");
   L.push("", "القيمة في كل خانة وسيط التكرارات، وبين قوسين أدناها وأعلاها.", "");
+  L.push("> **حجم نتيجة الجرس يتبع نموذج التأخير.** زمن بدء الصف هنا ناتج عن التأخير المحقون (" + h.config.latencyMinMs + "–" + h.config.latencyMaxMs + " مللي ثانية لكل عملية تخزين) وعن نموذج الإيجار وجدول إعادة المحاولة؛ بتأخير آخر يتغير الرقم كثيرًا (انظر الجدول في `docs/enterprise-ld0-local-load-harness.md` §8). الثابت هو الآلية — قفل واحد لكل امتحان يمرّر طالبًا واحدًا في كل مرة — لا مقدار الزمن.", "");
   for (const s of rep.summary) {
     L.push("## " + s.users + " مستخدمًا (" + s.classes + " صفًا)", "");
     L.push("| العملية | المئين 50 (مللي ثانية) | المئين 95 | المئين 99 | المئين 95 للفعل كما يراه المستخدم |", "|---|---|---|---|---|");
     for (const op of OPS) { const x = s.latencySpread[op]; L.push("| " + OP_AR[op] + " | " + fmtSpread(x.p50) + " | " + fmtSpread(x.p95) + " | " + fmtSpread(x.p99) + " | " + fmtSpread(x.actionP95) + " |"); }
+    L.push("");
+    L.push("صفحات المعلم: أول طلب لكل معلم لكل صفحة في التشغيل (بارد) منفصلًا عن الطلبات التالية (دافئ):", "");
+    L.push("| الصفحة | طلبات باردة | بارد: المئين 95 | بارد: الأقصى | طلبات دافئة | دافئ: المئين 50 | دافئ: المئين 95 |", "|---|---|---|---|---|---|---|");
+    for (const [op, x] of Object.entries(s.teacherColdWarm)) L.push("| " + OP_AR[op] + " | " + x.coldCount + " | " + fmtSpread(x.coldP95) + " | " + fmtSpread(x.coldMax) + " | " + x.warmCount + " | " + fmtSpread(x.warmP50) + " | " + fmtSpread(x.warmP95) + " |");
     L.push("");
     L.push("| المقياس | القيمة |", "|---|---|");
     L.push("| زمن البدء للطالب، المئين 95 (من الضغط إلى محاولة بدأت) | " + fmtSpread(s.timeToStartP95) + " |");
@@ -208,7 +221,10 @@ function toMarkdown(rep) {
     L.push("| الكلفة التقديرية (" + rep.priceTable.currency + "، أسعار افتراضية) | " + fmtSpread(s.cost) + " |");
     L.push("| بصمة الخطة متطابقة في التكرارات | " + (s.planFingerprintsIdentical ? "نعم" : "لا") + " |");
     L.push("| العمل المنطقي للطالب متطابق في التكرارات | " + (s.logicalCountsIdentical ? "نعم" : "لا") + " |");
-    L.push("| الثوابت (لا حفظ مفقود، لا محاولة مكررة، لا رقم محاولة خاطئ، لا صفر مصطنع) | " + (s.invariantsOk ? "سليمة" : "**مخالفة**") + " |");
+    L.push("| الثوابت (لا حفظ مفقود، لا محاولة مكررة، لا رقم محاولة خاطئ، لا صفر مصطنع، نتائج المعلم تطابق التخزين) | " + (s.invariantsOk ? "سليمة" : "**مخالفة**") + " |");
+    L.push("| إخفاقات ظاهرة للمستخدم بعد إعادة المحاولة الآلية (فتح، بدء، حفظ، تسليم، صفحة معلم) | " + fmtSpread(s.visibleFailures) + " |");
+    L.push("| طلاب لم يبدؤوا | " + fmtSpread(s.neverStarted) + " |");
+    L.push("| نتيجة التشغيل (الثوابت + لا إخفاق ظاهر + بدأ الجميع) | " + (s.outcomeOk ? "سليمة" : "**غير سليمة**") + " |");
     L.push("| الملاحظات المسجلة | " + s.findings + " |", "");
     const first = rep.runs.find(r => r.users === s.users);
     if (first) {

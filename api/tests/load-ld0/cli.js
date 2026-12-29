@@ -58,14 +58,25 @@ async function main() {
     priceTable: o.priceTable ? loadPriceTable(o.priceTable) : undefined,
     env: process.env,
     git: gitHead(),
-    onRun: (run, repeat) => console.log("  " + run.users + " users, repeat " + repeat + ": " + Math.round(run.wallMs) + " ms, invariants " + (run.invariants.ok ? "ok" : "VIOLATED") + ", findings " + run.findings.length)
+    onRun: (run, repeat) => console.log("  " + run.users + " users, repeat " + repeat + ": " + Math.round(run.wallMs) + " ms, invariants " + (run.invariants.ok ? "ok" : "VIOLATED") + ", outcome " + (run.outcome.ok ? "ok" : "NOT OK") + ", findings " + run.findings.length)
   });
   const files = writeReport(report, o.out);
   console.log("report: " + files.json + "\n        " + files.md);
-  if (problems.length) { console.error("report schema problems:\n- " + problems.join("\n- ")); process.exitCode = 1; }
-  if (report.runs.some(r => !r.invariants.ok)) { console.error("an invariant was violated: see the findings in the report"); process.exitCode = 1; }
+  const verdict = exitVerdict(report, problems);
+  for (const m of verdict.messages) console.error(m);
+  if (verdict.code) process.exitCode = verdict.code;
+}
+
+/** The command's exit code for a finished suite: 1 on a schema problem, a violated invariant, or (Review Fix 1, F5) a failure a student
+ *  or a teacher would have SEEN after the page's own retries, or a student who never started; 0 otherwise. */
+function exitVerdict(report, problems = []) {
+  const messages = [];
+  if (problems.length) messages.push("report schema problems:\n- " + problems.join("\n- "));
+  if (report.runs.some(r => !r.invariants.ok)) messages.push("an invariant was violated: see the findings in the report");
+  if (report.runs.some(r => !r.outcome || !r.outcome.ok)) messages.push("the run is not ok (an invariant, a visible failure or a student who never started): see the outcome and the findings in the report");
+  return { code: messages.length ? 1 : 0, messages };
 }
 
 if (require.main === module) main().catch(e => { console.error(e && e.code ? e.message : e); process.exitCode = 2; });
 
-module.exports = { parseArgs, USAGE };
+module.exports = { parseArgs, exitVerdict, USAGE };

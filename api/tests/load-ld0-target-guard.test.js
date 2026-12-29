@@ -73,3 +73,91 @@ describe("LD0 target guard — a production-looking target is ALWAYS refused (no
     expect(runs).toBe(0);
   });
 });
+
+// Review Fix 1 (F1) — the connection string is read the strict way: the Azure SDK takes the FIRST value of a repeated key, so a guard
+// that read another value would check one account and connect to another. Each row below was ACCEPTED by the guard before the fix
+// while the SDK would have connected to the other (production-like) account; all synthetic, nothing connects.
+describe("LD0 target guard — a connection string the SDK would read differently is refused (F1)", () => {
+  const SAS = "sv=2024-01-01&sig=not-a-real-signature";
+  const probe = (cs, declared = "ld0iso") => resolveTarget({ storage: "azure-blob", container: "ld0-run", env: { [ISOLATED_ENV]: ISOLATED_VALUE, [ACCOUNT_ENV]: declared, [CONNECTION_ENV]: cs } });
+  // [connection string, the refusal expected] — the exact code, so that each layer of the guard is proven on its own (the Azure SDK
+  // cross-check behind them would refuse most of these too).
+  const rows = {
+    "a repeated AccountName whose FIRST value is production": ["TARGET_CONNECTION_STRING_INVALID", "DefaultEndpointsProtocol=https;AccountName=tadrisprodstore;AccountKey=" + FAKE_KEY + ";EndpointSuffix=core.windows.net;AccountName=ld0iso"],
+    "a repeated BlobEndpoint whose FIRST value is production": ["TARGET_CONNECTION_STRING_INVALID", "DefaultEndpointsProtocol=https;AccountName=ld0iso;AccountKey=" + FAKE_KEY + ";BlobEndpoint=https://tadrisprodstore.blob.core.windows.net;BlobEndpoint=https://ld0iso.blob.core.windows.net"],
+    "AccountName of the declared account, BlobEndpoint of another account (key)": ["TARGET_ACCOUNT_MISMATCH", "DefaultEndpointsProtocol=https;AccountName=ld0iso;AccountKey=" + FAKE_KEY + ";BlobEndpoint=https://examappstorage.blob.core.windows.net/"],
+    "a SAS string whose BlobEndpoint is another account, AccountName the declared one": ["TARGET_ACCOUNT_MISMATCH", "BlobEndpoint=https://examappstorage.blob.core.windows.net/;SharedAccessSignature=" + SAS + ";AccountName=ld0iso"],
+    "a BlobEndpoint with user information (the request host is the part after @)": ["TARGET_ENDPOINT_INVALID", "DefaultEndpointsProtocol=https;AccountName=ld0iso;AccountKey=" + FAKE_KEY + ";BlobEndpoint=https://ld0iso.blob.core.windows.net@examappstorage.blob.core.windows.net/"]
+  };
+  for (const [name, [code, cs]] of Object.entries(rows)) {
+    it("refused: " + name, () => {
+      const t = probe(cs);
+      expect(t.ok, JSON.stringify(t)).toBe(false);
+      expect(t.code).toBe(code);
+    });
+  }
+  it("keys in another case, unknown keys, empty values, userinfo, ports, paths, an IP, a trailing-dot or nested host are refused too", () => {
+    const base = "DefaultEndpointsProtocol=https;AccountName=ld0iso;AccountKey=" + FAKE_KEY;
+    const cases = [
+      ["TARGET_CONNECTION_STRING_INVALID", base + ";accountname=ld0iso"], ["TARGET_CONNECTION_STRING_INVALID", base + ";AccountName=ld0iso"],
+      ["TARGET_CONNECTION_STRING_INVALID", base + ";BlobEndPoint=https://ld0iso.blob.core.windows.net"], ["TARGET_CONNECTION_STRING_INVALID", base + ";EndpointSuffix="],
+      ["TARGET_CONNECTION_STRING_INVALID", base + ";Junk"], ["TARGET_CONNECTION_STRING_INVALID", "https://ld0iso.blob.core.windows.net/?" + SAS],
+      ["TARGET_ENDPOINT_INVALID", base + ";BlobEndpoint=https://u@ld0iso.blob.core.windows.net/"],
+      ["TARGET_ENDPOINT_INVALID", base + ";BlobEndpoint=https://ld0iso.blob.core.windows.net:444/"], ["TARGET_ENDPOINT_INVALID", base + ";BlobEndpoint=https://ld0iso.blob.core.windows.net/other"],
+      ["TARGET_ENDPOINT_INVALID", base + ";BlobEndpoint=https://20.60.1.1/ld0iso"],
+      ["TARGET_NOT_BLOB_STORAGE", base + ";BlobEndpoint=https://ld0iso.blob.core.windows.net./"], ["TARGET_NOT_BLOB_STORAGE", base + ";EndpointSuffix=core.chinacloudapi.cn"],
+      ["TARGET_NOT_BLOB_STORAGE", "BlobEndpoint=https://x.ld0iso.blob.core.windows.net/;SharedAccessSignature=" + SAS]
+    ];
+    for (const [code, cs] of cases) expect(probe(cs).code, cs.replace(FAKE_KEY, "<key>")).toBe(code);
+    // https on both: the declared protocol and the endpoint itself
+    expect(probe("DefaultEndpointsProtocol=https;AccountName=ld0iso;AccountKey=" + FAKE_KEY + ";BlobEndpoint=http://ld0iso.blob.core.windows.net/").code).toBe("TARGET_REQUIRES_HTTPS");
+    expect(probe("DefaultEndpointsProtocol=http;AccountName=ld0iso;AccountKey=" + FAKE_KEY + ";BlobEndpoint=https://ld0iso.blob.core.windows.net/").code).toBe("TARGET_REQUIRES_HTTPS");
+    // a host that merely ends like an account (no ".blob.core.windows.net") is not Blob Storage
+    expect(probe("BlobEndpoint=https://ld0iso-blob-core-windows-net/;SharedAccessSignature=" + SAS).code).toBe("TARGET_NOT_BLOB_STORAGE");
+    // an empty key is no key: a SAS string with an empty AccountKey is malformed, not "a key without AccountName"
+    expect(probe("BlobEndpoint=https://ld0iso.blob.core.windows.net/;SharedAccessSignature=" + SAS + ";AccountKey=").code).toBe("TARGET_CONNECTION_STRING_INVALID");
+    // a declared account that looks like production is refused as such, whatever the string names
+    expect(probe(cs("ld0iso"), "tadrisprod").code).toBe("PRODUCTION_TARGET_REFUSED");
+    // a nested host is refused even when the declaration repeats it
+    expect(probe("BlobEndpoint=https://x.ld0iso.blob.core.windows.net/;SharedAccessSignature=" + SAS, "x.ld0iso")).toMatchObject({ ok: false, code: "TARGET_NOT_BLOB_STORAGE" });
+  });
+  it("AccountName, the endpoint host and the declared account must all name one account", () => {
+    expect(probe(cs("ld0iso"), "ld0other")).toMatchObject({ ok: false, code: "TARGET_ACCOUNT_MISMATCH" });
+    expect(probe("DefaultEndpointsProtocol=https;AccountName=ld0iso;AccountKey=" + FAKE_KEY + ";BlobEndpoint=https://ld0other.blob.core.windows.net/", "ld0other")).toMatchObject({ ok: false, code: "TARGET_ACCOUNT_MISMATCH" });
+    expect(probe(cs("ld0iso", ";BlobEndpoint=https://ld0iso.blob.core.windows.net/"))).toMatchObject({ ok: true, describe: { account: "ld0iso" } });
+  });
+  it("a portal SAS string needs no hand-added AccountName: the account is derived from the endpoint host and checked against the declaration", () => {
+    const sas = "BlobEndpoint=https://ld0iso.blob.core.windows.net/;SharedAccessSignature=" + SAS;
+    const t = probe(sas);
+    expect(t).toMatchObject({ ok: true, kind: "azure-blob", describe: { kind: "azure-blob", account: "ld0iso", container: "ld0-run" } });
+    expect(JSON.stringify(t)).not.toContain("sig=");
+    expect(probe(sas, "ld0other")).toMatchObject({ ok: false, code: "TARGET_ACCOUNT_MISMATCH" });
+    expect(probe("BlobEndpoint=https://ld0iso.blob.core.windows.net/")).toMatchObject({ ok: false, code: "TARGET_NOT_CONFIGURED" });
+    expect(probe("BlobEndpoint=https://ld0iso.blob.core.windows.net/;AccountKey=" + FAKE_KEY)).toMatchObject({ ok: false, code: "TARGET_NOT_CONFIGURED" });
+  });
+  it("the production refusal by name is a heuristic: a production account named without a marker is accepted ONLY with the owner's double declaration", () => {
+    // Documented limitation (docs §5): the name check cannot recognize every production account; the declaration is the control.
+    expect(resolveTarget({ storage: "azure-blob", container: "ld0-run", env: { [CONNECTION_ENV]: cs("examappstorage") } })).toMatchObject({ ok: false, code: "TARGET_NOT_DECLARED_ISOLATED" });
+    expect(probe(cs("examappstorage"), "ld0iso")).toMatchObject({ ok: false, code: "TARGET_ACCOUNT_MISMATCH" });
+  });
+});
+
+// Review Fix 1 (F6) — the handlers read process.env, so THIS process holding the application's connection string is a production
+// context even when the caller passes an empty environment: refused by the in-process check, the suite and a run.
+describe("LD0 target guard — the process's own AZURE_STORAGE_CONNECTION_STRING is refused whatever env the caller passes (F6)", () => {
+  it("resolveTargetInProcess, runSuite and runOnce refuse with PRODUCTION_CONTEXT_REFUSED", async () => {
+    const before = Object.prototype.hasOwnProperty.call(process.env, APP_CONNECTION_ENV) ? process.env[APP_CONNECTION_ENV] : undefined;
+    process.env[APP_CONNECTION_ENV] = cs("ld0appacct");
+    let runs = 0;
+    try {
+      expect(resolveTargetInProcess({}, {})).toMatchObject({ ok: false, code: "PRODUCTION_CONTEXT_REFUSED" });
+      expect(resolveTargetInProcess({ storage: "azure-blob", container: "ld0-run" }, isolated("ld0isolatedacct"))).toMatchObject({ ok: false, code: "PRODUCTION_CONTEXT_REFUSED" });
+      await expect(runSuite({ sizes: [2], repeats: 1, env: {}, onRun: () => { runs++; } })).rejects.toMatchObject({ code: "PRODUCTION_CONTEXT_REFUSED" });
+      await expect(runOnce({ users: 2 }, { storage: "memory" }, { env: {} })).rejects.toMatchObject({ code: "PRODUCTION_CONTEXT_REFUSED" });
+    } finally {
+      if (before === undefined) delete process.env[APP_CONNECTION_ENV]; else process.env[APP_CONNECTION_ENV] = before;
+    }
+    expect(runs).toBe(0);
+    expect(process.env[APP_CONNECTION_ENV]).toBe(before);
+  });
+});
