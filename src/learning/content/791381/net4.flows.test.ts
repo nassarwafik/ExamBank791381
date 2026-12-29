@@ -27,7 +27,7 @@ function wordsOf(cfg: NetFlowConfig): Word[] {
   cfg.links.forEach((l, i) => {
     const a = at.get(l.a)!, b = at.get(l.b)!, d = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x) / d, uy = (b.y - a.y) / d, steep = Math.abs(uy) > 0.7;
     const edge = Math.min(Math.abs(ux) > 0.001 ? HALF.w / Math.abs(ux) : 1e9, Math.abs(uy) > 0.001 ? HALF.h / Math.abs(uy) : 1e9);
-    const port = (n: NetFlowNode, dir: 1 | -1, t: string) => out.push(word(t, n.x + dir * ux * (edge + 17) + (steep ? 18 : 0), n.y + dir * uy * (edge + 9) + (steep ? 4 : -5), 10, 0.6, i));
+    const port = (n: NetFlowNode, dir: 1 | -1, t: string) => out.push(word(t, n.x + dir * ux * (edge + Math.max(17, t.length * 3 + 4)) + (steep ? 18 : 0), n.y + dir * uy * (edge + 9) + (steep ? 4 : -5), 10, 0.6, i));
     if (l.aPort) port(a, 1, l.aPort);
     if (l.bPort) port(b, -1, l.bPort);
     if (l.label) out.push(word(l.label, (a.x + b.x) / 2 - (steep ? 26 : 0), (a.y + b.y) / 2 + (steep ? 4 : 14), 10, 0.6, i));
@@ -96,7 +96,7 @@ describe("NET4 — the flows of book 791381", () => {
   });
   it("the geometry above is the drawing's own", async () => {
     const src = (await import("../../activities/NetFlowActivity.tsx?raw")).default as string;
-    for (const line of ["const HALF = { w: 32, h: 15 };", "dir * ux * (edge + 17) + (Math.abs(uy) > 0.7 ? 18 : 0)", "dir * uy * (edge + 9) + (Math.abs(uy) > 0.7 ? 4 : -5)", "y={n.y + HALF.h + 12 + i * 12}", "y={z.y + 13}", "(a.x + b.x) / 2 - (Math.abs(uy) > 0.7 ? 26 : 0)", "(a.y + b.y) / 2 + (Math.abs(uy) > 0.7 ? 4 : 14)"]) expect(src).toContain(line);
+    for (const line of ["const HALF = { w: 32, h: 15 };", "dir * ux * (edge + Math.max(17, name.length * 3 + 4)) + (Math.abs(uy) > 0.7 ? 18 : 0)", "dir * uy * (edge + 9) + (Math.abs(uy) > 0.7 ? 4 : -5)", "y={n.y + HALF.h + 12 + i * 12}", "y={z.y + 13}", "(a.x + b.x) / 2 - (Math.abs(uy) > 0.7 ? 26 : 0)", "(a.y + b.y) / 2 + (Math.abs(uy) > 0.7 ? 4 : 14)"]) expect(src).toContain(line);
   });
   it("throws on a page or a block that is not there", () => {
     expect(() => enrich(m09, [{ page: "791381-m09-l09-p99", blocks: [] }])).toThrow(/no page/);
