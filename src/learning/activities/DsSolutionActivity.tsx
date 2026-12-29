@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import Dialog from "../../ui/Dialog";
+import { codeLine } from "./codeLine";
 import type { LearningActivityProps } from "./engine";
 import { readDsSolution } from "./ds";
 import { Marked, Spans } from "./DsDraw";
@@ -117,7 +118,7 @@ function Listing({ code, label }: { code: string; label: string }) {
   return (
     <ol className="learning-trace-code" dir="ltr" tabIndex={0} aria-label={label}>
       {code.split("\n").map((l, i) => (
-        <li key={i} className="learning-trace-line"><span className="learning-trace-lineno" aria-hidden="true">{i + 1}</span><code className="learning-trace-linecode">{l || " "}</code></li>
+        <li key={i} className="learning-trace-line"><span className="learning-trace-lineno" aria-hidden="true">{i + 1}</span><code className="learning-trace-linecode">{codeLine(l)}</code></li>
       ))}
     </ol>
   );

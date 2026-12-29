@@ -9620,7 +9620,7 @@ const m02: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "public static int CountAbove(int[] A)\n{\n    int count = 0;\n    for (int i = 0; i < A.Length; i++)\n        if (A[i] > Average(A)) count++;   // بطيء: المعدّل يُحسب من جديد في كل دورة\n    return count;\n}\npublic static double Average(int[] A)\n{\n    int sum = 0;\n    for (int i = 0; i < A.Length; i++)\n        sum += A[i];\n    return (double)sum / A.Length;\n}\n// الصحيح: قبل الحلقة  double average = Average(A);  وداخلها  if (A[i] > average) count++;",
+       "code": "public static int CountAbove(int[] A)\n{\n    int count = 0;\n    for (int i = 0; i < A.Length; i++)\n        if (A[i] > Average(A)) count++;   // بطيء: المعدّل يُحسب من جديد في كل دورة\n    return count;\n}\npublic static double Average(int[] A)\n{\n    int sum = 0;\n    for (int i = 0; i < A.Length; i++)\n        sum += A[i];\n    return (double)sum / A.Length;\n}\n// الصحيح، قبل الحلقة:\n//   double average = Average(A);\n// وداخل الحلقة:\n//   if (A[i] > average) count++;",
        "origin": "teacher-enrichment"
       },
       {
@@ -9683,7 +9683,7 @@ const m02: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "public static int MaxOf(int[] A)\n{\n    int max = 0;   // خطأ: ربما لا توجد القيمة 0 في المصفوفة\n    for (int i = 0; i < A.Length; i++)\n        if (A[i] > max) max = A[i];\n    return max;\n}\n// الصحيح:  int max = A[0];  والحلقة تبدأ من i = 1، بشرط أن في المصفوفة خلية واحدة على الأقل",
+       "code": "public static int MaxOf(int[] A)\n{\n    int max = 0;   // خطأ: ربما لا توجد القيمة 0 في المصفوفة\n    for (int i = 0; i < A.Length; i++)\n        if (A[i] > max) max = A[i];\n    return max;\n}\n// الصحيح، بشرط أن في المصفوفة خلية واحدة على الأقل:\n//   int max = A[0];\n//   for (int i = 1; i < A.Length; i++)",
        "origin": "teacher-enrichment"
       },
       {

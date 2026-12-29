@@ -76,6 +76,9 @@
   min-height: 44px;
 }
 
+/* DS5: the shared small button is 34 px where the pointer is a mouse; on a touch tablet these stay a full target */
+@media (pointer: coarse) { .learning-activity .learning-activity-ctl { min-height: 44px; } }
+
 .learning-activity-expand {
   min-height: 44px;
   flex: 0 0 auto;
@@ -874,6 +877,8 @@
 .learning-ds-pointer.learning-ds-head{ fill:var(--eb-primary); }
 .learning-ds-pick{ cursor:pointer; }
 .learning-ds-code{ display:inline-block; max-width:100%; padding:0 4px; border-radius:var(--eb-r-sm); background:var(--eb-surface-2); font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size:.95em; unicode-bidi:isolate; overflow-wrap:anywhere; }   /* a code run stays on one line when it fits */
+.learning-ds-codeend{ white-space:nowrap; }
+.learning-ds-codeend > .learning-ds-code{ white-space:normal; }
 .learning-ds-given{ margin:0; padding:var(--eb-space-2) var(--eb-space-3); border:1px dashed var(--eb-border-strong); border-radius:var(--eb-r-sm); line-height:var(--eb-lh-body); }
 .learning-ds-error{ border-inline-start-color:var(--eb-danger-tx); background:var(--eb-danger-bg); color:var(--eb-danger-tx); }
 .learning-ds-structures{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; padding:var(--eb-space-2); border:1px solid var(--eb-line-2); border-radius:var(--eb-r); background:var(--eb-surface); }
@@ -952,4 +957,5 @@
 .learning-ds-hints{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--eb-space-2); flex-basis:100%; }
 .learning-ds-tests{ inline-size:100%; border-collapse:collapse; font-size:var(--eb-fs-14); }
 .learning-ds-tests th, .learning-ds-tests td{ padding:var(--eb-space-2); border:1px solid var(--eb-line-2); text-align:start; vertical-align:top; }
+.learning-ds-tests .learning-ds-code{ overflow-wrap:break-word; }   /* DS5: «False» is never cut in two; the table's column makes room */
 .learning-ds-tests th{ background:var(--eb-surface-2); }

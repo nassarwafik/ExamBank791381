@@ -16,7 +16,7 @@ import { chainLabelKey, chainLayout, queueLayout, rowArrowKey, rowLayout, stackL
  * player (useStepTweens.ts) slides those parts from where they were. The course never passes `tag`: its markup is unchanged.
  */
 export type DrawMotion = { enter?: boolean; leaving?: string };
-const MIN_SCALE = 0.72;
+const MIN_SCALE = 0.78;   // DS5: 0.72 left words under 11 px on a phone; at 0.85 drawings that fit a desktop page began to scroll
 export type DrawLabel = { name: string; top?: boolean };
 
 function Canvas({ w, h, label, children }: { w: number; h: number; label: string; children: ReactNode }) {
@@ -334,7 +334,12 @@ export function Spans({ spans }: { spans: RichText }) {
 
 /** Text with `code` runs (backticks) and **bold** — the notes of a trace, the lab's messages, a solution's checklist. */
 export function Marked({ text }: { text: string }) {
-  return <>{text.split("`").map((part, i) => (i % 2
-    ? <code key={i} className="learning-ds-code" dir="ltr">{part}</code>
-    : part.split("**").map((piece, j) => (j % 2 ? <strong key={i + "-" + j}>{piece}</strong> : piece))))}</>;
+  const parts = text.split("`");
+  // DS5: the mark after a code run («`x`.») stays on its line, never alone on the next
+  const mark = (i: number) => /^[.،؛:؟!)»]+/.exec(parts[i] ?? "")?.[0] ?? "";
+  return <>{parts.map((part, i) => {
+    if (i % 2 === 0) return part.slice(i ? mark(i).length : 0).split("**").map((piece, j) => (j % 2 ? <strong key={i + "-" + j}>{piece}</strong> : piece));
+    const code = <code key={i} className="learning-ds-code" dir="ltr">{part}</code>, end = mark(i + 1);
+    return end ? <span key={i} className="learning-ds-codeend">{code}{end}</span> : code;
+  })}</>;
 }
