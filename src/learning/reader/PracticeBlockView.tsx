@@ -240,7 +240,7 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
                 : <><IconClose size={14} aria-hidden="true" />✕ غير صحيح — حاول مرة أخرى</>}
           </p>
           {message && <p className="learning-reader-practice-message">{message}</p>}
-          {(status === "right" || reveal) && explanation && <Explained text={explanation} />}
+          {(status === "right" || reveal) && explanation && <p className="learning-reader-practice-explain"><span className="learning-reader-practice-explain-label">الشرح: </span>{explanation}</p>}
           {status === "right" && outcome?.revealedBefore && <p className="learning-reader-study-outcome is-revealed" role="status">عُرضت الإجابة الصحيحة لهذا السؤال من قبل، لذلك لا تُحسب له نقاط قوة.</p>}
           {status === "right" && outcome && !outcome.revealedBefore && <StudyOutcome outcome={outcome} />}
           {status === "wrong" && shownHints.length > 0 && (
