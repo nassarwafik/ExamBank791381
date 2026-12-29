@@ -334,6 +334,7 @@ describe("BGR52 the number on «بجروتي+»", () => {
     globalThis.fetch = vi.fn(async () => ({ ok: false, status: 503, json: async () => ({}) })) as unknown as typeof fetch;
     act(() => result.current.refresh());
     await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(1));
+    await act(async () => { await new Promise(done => setTimeout(done, 0)); });   // the refusal has reached the hook
     expect(result.current.alerts).toMatchObject({ due: 1 });
     rerender({ on: false });
     expect(result.current.alerts).toBeNull();
