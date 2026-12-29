@@ -92,70 +92,21 @@ const m09: ContentModule = {
               "title": "كيف تتدرّب هنا؟",
               "spans": [
                 {
-                  "text": "في هذا الكتاب أسئلة "
-                },
-                {
-                  "text": "الفصل الأوّل",
-                  "style": "strong"
-                },
-                {
-                  "text": " فقط (مبنى المعطيات)، كل سؤال في صفحة، والحلول بلغة "
-                },
-                {
-                  "text": "C#",
-                  "style": "strong"
-                },
-                {
-                  "text": ". أجب عن أسئلة الفحص، فتظهر إجابتك "
-                },
-                {
-                  "text": "بالأخضر",
-                  "style": "strong"
-                },
-                {
-                  "text": " إذا كانت صحيحة أو "
-                },
-                {
-                  "text": "بالأحمر",
-                  "style": "strong"
-                },
-                {
-                  "text": " إذا كانت خاطئة، ومعها الإجابة الصحيحة والشرح. في آخر كل سؤال "
-                },
-                {
-                  "text": "برنامج حلّ كامل",
-                  "style": "strong"
-                },
-                {
-                  "text": ": اضغط «افتح في محرر C#» لتشغيله وتجربته وتغييره. حاول أن تكتب حلّك بنفسك قبل أن تقرأ البرنامج. الحلول "
-                },
-                {
-                  "text": "حل مقترح",
-                  "style": "strong"
-                },
-                {
-                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى. "
+                  "text": "أجب عن أسئلة الفحص، ثم اكتب حلّك بنفسك، ثم افتح «الحل». إذا احتجت إلى مساعدة اضغط «أعطني تلميحًا». "
                 },
                 {
                   "text": "كلمات مختلفة لنفس الشيء:",
                   "style": "strong"
                 },
                 {
-                  "text": " «الحلقة» أو «العقدة» في الامتحانات هي "
+                  "text": " «الحلقة» أو «العقدة» في الامتحان هي "
                 },
                 {
                   "text": "الخلية",
                   "style": "strong"
                 },
                 {
-                  "text": " في كتاب مبنى المعطيات، و«تعقيد زمن التشغيل» هو "
-                },
-                {
-                  "text": "درجة النجاعة",
-                  "style": "strong"
-                },
-                {
-                  "text": "."
+                  "text": " في كتاب مبنى المعطيات."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -167,175 +118,35 @@ const m09: ContentModule = {
               "title": "فئات الكتاب في المحرّر",
               "spans": [
                 {
-                  "text": "محرّر C# في هذا الكتاب يعرف فئات «مبنى المعطيات» كما في الكتاب، بدون أن تكتبها: "
+                  "text": "محرّر C# يعرف "
                 },
                 {
                   "text": "Node<T>",
                   "dir": "ltr"
                 },
                 {
-                  "text": " (الحلقة: "
-                },
-                {
-                  "text": "GetValue",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "GetNext",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "SetNext",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "HasNext",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ")، "
+                  "text": "، و"
                 },
                 {
                   "text": "Queue<T>",
                   "dir": "ltr"
                 },
                 {
-                  "text": " (الدَّوْر: "
-                },
-                {
-                  "text": "Insert",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "Remove",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "Head",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "IsEmpty",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ")، "
+                  "text": "، و"
                 },
                 {
                   "text": "Stack<T>",
                   "dir": "ltr"
                 },
                 {
-                  "text": " (الراصّة: "
-                },
-                {
-                  "text": "Push",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "Pop",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "Top",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "IsEmpty",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ")، و "
+                  "text": "، و"
                 },
                 {
                   "text": "BinNode<T>",
                   "dir": "ltr"
                 },
                 {
-                  "text": " (الشجرة الثنائيّة: "
-                },
-                {
-                  "text": "GetValue",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "GetLeft",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "GetRight",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "SetLeft",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "SetRight",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "HasLeft",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "HasRight",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "). طباعة دَوْر أو راصّة تعرض قيمها من الرأس: "
-                },
-                {
-                  "text": "[5,11,6]",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "."
+                  "text": ". لا تكتب هذه الفئات بنفسك. أسماء عملياتها في الصفحة الأولى من أول امتحان في الكتاب."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -360,6 +171,37 @@ const m09: ContentModule = {
             "sourceNote": "علم الحاسوب، نموذج 899271، الفصل الأوّل: مبنى المعطيات — امتحان تجريبي 6"
           },
           "blocks": [
+            {
+              "id": "m09-l02-p01-h01",
+              "type": "table",
+              "headers": [
+                "بطاقة السؤال",
+                ""
+              ],
+              "rows": [
+                [
+                  "المصدر",
+                  "امتحان تجريبي 6، السؤال 1 (تجريبي، ليس بجروت رسميًّا)"
+                ],
+                [
+                  "الموضوع",
+                  "دَوْر مرتّب: إدخال عمل في مكانه ودمج عملين"
+                ],
+                [
+                  "المهارات",
+                  "إدخال في دَوْر مرتّب، الحفاظ على ترتيب الأعمال المتساوية، إخراج أعمال محدّدة من دَوْر، استعمال عملية داخل عملية"
+                ],
+                [
+                  "المستوى (تقدير الكتاب)",
+                  "متوسط"
+                ],
+                [
+                  "راجع قبل الحل",
+                  "في كتاب «مبنى المعطيات»: الوحدة 5، صفحة «دور في السوبرماركت: صندوق الدفع السريع»؛ الوحدة 5، صفحة «بناء دور وطوله ونسخه»؛ الوحدة 5، صفحة «واجهة الفئة ⁦Queue<T>⁩»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m09-l02-p01-b01",
               "type": "text",
@@ -713,6 +555,58 @@ const m09: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m09-l02-p01-h02",
+              "type": "heading",
+              "level": 3,
+              "text": "قبل أن تكتب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-h03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ارسم الدَّوْر، واكتب في كل خانة رمز العمل وعدد صفحاته. بجانبه ارسم دَوْرًا مساعدًا فارغًا: من الدَّوْر نستطيع أن نُخرج من الرأس فقط."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-h04",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "دَوْر المثال، والعمل الجديد خارج الدَّوْر",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "queue",
+                    "label": "⁦q⁩: رمز العمل وعدد صفحاته",
+                    "items": [
+                      "2041(2)",
+                      "3310(5)",
+                      "1187(5)",
+                      "4402(12)",
+                      "2390(20)",
+                      "5120(40)"
+                    ]
+                  },
+                  {
+                    "kind": "queue",
+                    "label": "دَوْر مساعد ⁦temp⁩",
+                    "items": []
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: دور من الرأس إلى النهاية: 2041(2)، 3310(5)، 1187(5)، 4402(12)، 2390(20)، 5120(40) (⁦q⁩: رمز العمل وعدد صفحاته)؛ دور من الرأس إلى النهاية: فارغ (دَوْر مساعد ⁦temp⁩)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m09-l02-p01-b10",
               "type": "practice",
               "reveal": true,
@@ -722,11 +616,11 @@ const m09: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. في رأس الدَّوْر"
+                    "text": "أ. بعد العمل 5120، في نهاية الدَّوْر"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. قبل العمل 4402"
+                    "text": "ب. بعد العمل 1187 وقبل العمل 4402"
                   },
                   {
                     "id": "o3",
@@ -735,7 +629,7 @@ const m09: ContentModule = {
                   },
                   {
                     "id": "o4",
-                    "text": "د. في نهاية الدَّوْر"
+                    "text": "د. بعد العمل 2390 وقبل العمل 5120"
                   }
                 ],
                 "feedback": {
@@ -754,24 +648,24 @@ const m09: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. قبل أوّل عمل عدد صفحاته أكبر أو يساوي عدد صفحات ⁦job⁩"
+                    "text": "أ. قبل أوّل عمل عدد صفحاته أكبر أو يساوي عدد صفحات ⁦job⁩؛ وإذا لم يوجد، في النهاية"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. دائمًا في البداية، ثم نرتّب الدَّوْر"
+                    "text": "ب. قبل كل عمل عدد صفحاته أكبر من عدد صفحات ⁦job⁩، أي ربّما أكثر من مرّة واحدة"
                   },
                   {
                     "id": "o3",
-                    "text": "ج. بعد آخر عمل عدد صفحاته أصغر من عدد صفحات ⁦job⁩، حتى لو كانت بعده أعمال بنفس عدد الصفحات"
+                    "text": "ج. بعد أوّل عمل عدد صفحاته يساوي عدد صفحات ⁦job⁩؛ وإذا لم يوجد، في النهاية"
                   },
                   {
                     "id": "o4",
-                    "text": "د. قبل أوّل عمل عدد صفحاته أكبر من عدد صفحات ⁦job⁩ (وإذا لم يوجد عمل كهذا، في النهاية)",
+                    "text": "د. قبل أوّل عمل عدد صفحاته أكبر من عدد صفحات ⁦job⁩؛ وإذا لم يوجد، في النهاية",
                     "correct": true
                   }
                 ],
                 "feedback": {
-                  "explanation": "الأعمال التي فيها صفحات أقلّ، وأيضًا الأعمال التي فيها نفس عدد الصفحات (أُرسلت قبله)، تبقى قبل job.\nلذلك نُدخل job عندما نصل إلى أوّل عمل فيه صفحات أكثر منه. إذا لم نجد عملًا كهذا، نُدخل job في النهاية.\nالشرط \"أكبر أو يساوي\" يضع job قبل أعمال بنفس عدد صفحاته أُرسلت قبله — وهذا خطأ."
+                  "explanation": "الأعمال التي فيها صفحات أقلّ، وأيضًا الأعمال التي فيها نفس عدد الصفحات (أُرسلت قبله)، تبقى قبل job.\nلذلك نُدخل job عندما نصل إلى أوّل عمل فيه صفحات أكثر منه. إذا لم نجد عملًا كهذا، نُدخل job في النهاية.\nالشرط \"أكبر أو يساوي\" يضع job قبل أعمال بنفس عدد صفحاته أُرسلت قبله — وهذا خطأ.\nوإذا أدخلناه قبل كل عمل أكبر منه، يظهر في الدَّوْر عدّة مرّات. والخيار الثالث يضعه بعد أوّل عمل مساوٍ فقط، مع أنّه يجب أن يكون بعد كل الأعمال المساوية."
                 }
               },
               "origin": "teacher-enrichment"
@@ -782,10 +676,10 @@ const m09: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "في البند ب يكفي أن نُخرج العملَين ⁦code1⁩ و ⁦code2⁩ من الدَّوْر، نُضيف إلى ⁦code1⁩ صفحات ⁦code2⁩، ثم نستدعي ⁦AddJob⁩ للعمل المدموج.",
-                "answer": true,
+                "prompt": "في البند ب نُخرج من الدَّوْر العمل ⁦code2⁩ فقط، ونُضيف صفحاته إلى ⁦code1⁩، ثم نستدعي ⁦AddJob⁩ للعمل ⁦code1⁩. هذا يكفي.",
+                "answer": false,
                 "feedback": {
-                  "explanation": "AddJob تُدخل العمل بعد كل الأعمال التي عدد صفحاتها أصغر من عدد صفحاته أو يساويه.\nهذا بالضبط ما يطلبه البند ب: إذا كانت في الدَّوْر أعمال بنفس عدد الصفحات الجديد، يوضع العمل المدموج بعدها.\nلا يجوز أن نترك code1 في مكانه: عدد صفحاته كبر، وقد يجب أن ينتقل إلى الخلف."
+                  "explanation": "العمل code1 ما زال في الدَّوْر عندما نستدعي AddJob. لذلك يدخل مرّة ثانية، ويظهر في الدَّوْر مرّتين.\nمثلًا في دَوْر المثال الأوّل، مع ⁦Combine(1187, 2390)⁩: يصبح في 1187 عدد صفحات ⁦5 + 20 = 25⁩. نحصل على ⁦2041(2), 3310(5), 1187(25), 4402(12), 1187(25), 5120(40)⁩. العمل 1187 يظهر مرّتين، والدَّوْر ليس مرتّبًا.\nالصحيح: نُخرج العملَين، نُضيف إلى code1 صفحات code2، ثم نستدعي AddJob للعمل المدموج."
                 }
               },
               "origin": "teacher-enrichment"
@@ -821,94 +715,549 @@ const m09: ContentModule = {
               "id": "m09-l02-p01-b14",
               "type": "heading",
               "level": 3,
-              "text": "الحل المقترح: برنامج كامل",
+              "text": "اكتب حلّك، ثم افتح الحل",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m09-l02-p01-b15",
+              "id": "m09-l02-p01-b16",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال 1",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "ننقل الأعمال من "
+                    },
+                    {
+                      "text": "q",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " إلى دَوْر مساعد بالترتيب، ونحفظ في "
+                    },
+                    {
+                      "text": "done",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " هل أدخلنا "
+                    },
+                    {
+                      "text": "job",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "عندما نصل إلى أوّل عمل عدد صفحاته أكبر من عدد صفحات "
+                    },
+                    {
+                      "text": "job",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، نُدخل "
+                    },
+                    {
+                      "text": "job",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " قبله."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "الأعمال التي تساويه بعدد الصفحات أُرسلت قبله، لذلك تبقى قبله."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "إذا انتهى الدَّوْر ولم نُدخل "
+                    },
+                    {
+                      "text": "job",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، نُدخله في النهاية. ثم يصبح الدَّوْر المساعد هو "
+                    },
+                    {
+                      "text": "q",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "في البند ب ننقل كل الأعمال ما عدا العملين، ونحفظهما في "
+                    },
+                    {
+                      "text": "job1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "job2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "نُضيف إلى "
+                    },
+                    {
+                      "text": "job1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " صفحات "
+                    },
+                    {
+                      "text": "job2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ونستدعي "
+                    },
+                    {
+                      "text": "AddJob(job1)",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". هذه العملية تضعه بعد كل الأعمال المساوية، كما يطلب السؤال."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public class PrintJob\n{\n    private int code;\n    private int pages;\n    public PrintJob(int code, int pages) { this.code = code; this.pages = pages; }\n    public int GetCode() { return code; }\n    public int GetPages() { return pages; }\n    public void SetPages(int pages) { this.pages = pages; }\n    public override string ToString() { return code + \"(\" + pages + \")\"; }\n}\n\npublic class PrintQueue\n{\n    private Queue<PrintJob> q = new Queue<PrintJob>();\n\n    // أ: عمل جديد يُدخَل بعد كل عمل عدد صفحاته أصغر من عدد صفحاته أو يساويه\n    public void AddJob(PrintJob job)\n    {\n        Queue<PrintJob> temp = new Queue<PrintJob>();\n        bool done = false;\n        while (!q.IsEmpty())\n        {\n            PrintJob x = q.Remove();\n            if (!done && x.GetPages() > job.GetPages())\n            {\n                temp.Insert(job);        // أوّل عمل فيه صفحات أكثر: job قبله\n                done = true;\n            }\n            temp.Insert(x);\n        }\n        if (!done)\n            temp.Insert(job);            // لا يوجد عمل فيه صفحات أكثر: job في النهاية\n        q = temp;\n    }\n\n    // ب: نُخرج العملَين، نُضيف إلى code1 صفحات code2، ونُدخل العمل المدموج من جديد\n    public void Combine(int code1, int code2)\n    {\n        Queue<PrintJob> temp = new Queue<PrintJob>();\n        PrintJob job1 = null, job2 = null;\n        while (!q.IsEmpty())\n        {\n            PrintJob x = q.Remove();\n            if (x.GetCode() == code1)\n                job1 = x;\n            else if (x.GetCode() == code2)\n                job2 = x;\n            else\n                temp.Insert(x);\n        }\n        q = temp;\n        job1.SetPages(job1.GetPages() + job2.GetPages());\n        AddJob(job1);\n    }\n\n    public override string ToString() { return q.ToString(); }\n}\n\npublic class Program\n{\n    static void Main()\n    {\n        PrintQueue pq = new PrintQueue();\n        pq.AddJob(new PrintJob(2041, 2));\n        pq.AddJob(new PrintJob(3310, 5));\n        pq.AddJob(new PrintJob(1187, 5));\n        pq.AddJob(new PrintJob(4402, 12));\n        pq.AddJob(new PrintJob(2390, 20));\n        pq.AddJob(new PrintJob(5120, 40));\n        Console.WriteLine(pq);\n        pq.AddJob(new PrintJob(6075, 5));      // مثال الامتحان\n        Console.WriteLine(pq);\n        pq.Combine(3310, 2041);                // 3310 يصبح فيه 7 صفحات\n        Console.WriteLine(pq);\n        pq.Combine(1187, 2390);                // 1187 يصبح فيه 25 صفحة\n        Console.WriteLine(pq);\n    }\n}",
+                "trace": {
+                  "code": "public class PrintQueue\n{\n    private Queue<PrintJob> q;\n    public PrintQueue(Queue<PrintJob> q) { this.q = q; }\n\n    public void AddJob(PrintJob job)\n    {\n        Queue<PrintJob> temp = new Queue<PrintJob>();\n        bool done = false;\n        while (!q.IsEmpty())\n        {\n            PrintJob x = q.Remove();\n            if (!done && x.GetPages() > job.GetPages())\n            {\n                temp.Insert(job);\n                done = true;\n            }\n            temp.Insert(x);\n        }\n        if (!done)\n            temp.Insert(job);\n        q = temp;\n    }\n\n    public void Combine(int code1, int code2)\n    {\n        Queue<PrintJob> temp = new Queue<PrintJob>();\n        PrintJob job1 = null, job2 = null;\n        while (!q.IsEmpty())\n        {\n            PrintJob x = q.Remove();\n            if (x.GetCode() == code1)\n                job1 = x;\n            else if (x.GetCode() == code2)\n                job2 = x;\n            else\n                temp.Insert(x);\n        }\n        q = temp;\n        job1.SetPages(job1.GetPages() + job2.GetPages());\n        AddJob(job1);\n    }\n\n    public override string ToString() { return q.ToString(); }\n}",
+                  "program": "public class Program\n{\n    public class PrintQueue\n    {\n        private Queue<PrintJob> q;\n        public PrintQueue(Queue<PrintJob> q) { this.q = q; }\n\n        public void AddJob(PrintJob job)\n        {\n            Queue<PrintJob> temp = new Queue<PrintJob>();\n            bool done = false;\n            while (!q.IsEmpty())\n            {\n                PrintJob x = q.Remove();\n                if (!done && x.GetPages() > job.GetPages())\n                {\n                    temp.Insert(job);\n                    done = true;\n                }\n                temp.Insert(x);\n            }\n            if (!done)\n                temp.Insert(job);\n            q = temp;\n        }\n\n        public void Combine(int code1, int code2)\n        {\n            Queue<PrintJob> temp = new Queue<PrintJob>();\n            PrintJob job1 = null, job2 = null;\n            while (!q.IsEmpty())\n            {\n                PrintJob x = q.Remove();\n                if (x.GetCode() == code1)\n                    job1 = x;\n                else if (x.GetCode() == code2)\n                    job2 = x;\n                else\n                    temp.Insert(x);\n            }\n            q = temp;\n            job1.SetPages(job1.GetPages() + job2.GetPages());\n            AddJob(job1);\n        }\n\n        public override string ToString() { return q.ToString(); }\n    }\n\n    public class PrintJob\n    {\n        private int code;\n        private int pages;\n        public PrintJob(int code, int pages) { this.code = code; this.pages = pages; }\n        public int GetCode() { return code; }\n        public int GetPages() { return pages; }\n        public void SetPages(int pages) { this.pages = pages; }\n        public override string ToString() { return code + \"(\" + pages + \")\"; }\n    }\n\n    static void Main()\n    {\n        Queue<PrintJob> d = new Queue<PrintJob>();\n        d.Insert(new PrintJob(11, 2));\n        d.Insert(new PrintJob(12, 5));\n        d.Insert(new PrintJob(13, 7));\n        d.Insert(new PrintJob(14, 9));\n        PrintQueue pq = new PrintQueue(d);\n        pq.Combine(12, 11);\n        Console.WriteLine(pq);\n    }\n}",
+                  "given": "الدَّوْر `11(2), 12(5), 13(7), 14(9)`، والاستدعاء `Combine(12, 11)`. يصبح في العمل 12 عدد صفحات يساوي 7، مثل العمل 13. أضفنا عملية بنائية كي نبدأ من دَوْر جاهز.",
+                  "out": "[13(7),12(7),14(9)]\n",
+                  "steps": JSON.parse(`[
+{"l":4,"n":"تبدأ العملية البنائية \`PrintQueue\` مع \`q\` = الدور \`[11(2),12(5),13(7),14(9)]\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}]]},{"name":"PrintQueue","vars":[["this",{"t":"ref","id":6}],["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":["11(2)","12(5)","13(7)","14(9)"]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"null"}]]}]},
+{"l":4,"n":"\`this.q\` يشير الآن إلى الدور \`[11(2),12(5),13(7),14(9)]\`.","o":0,"h":[{"id":1,"k":"queue","items":["11(2)","12(5)","13(7)","14(9)"]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"تنتهي العملية \`PrintQueue\` ونعود إلى من استدعاها.","o":0},
+{"l":25,"n":"تبدأ العملية \`Combine\` مع \`code1 = 12\`، \`code2 = 11\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}]]}]},
+{"l":27,"n":"ننشئ دورًا فارغًا باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}]]}],"h":[{"id":1,"k":"queue","items":["11(2)","12(5)","13(7)","14(9)"]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":1}]]},{"id":7,"k":"queue","items":[]}]},
+{"l":28,"n":"\`job1\` يشير الآن إلى \`null\`. \`job2\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"null"}],["job2",{"t":"null"}]]}]},
+{"l":29,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":31,"n":"نُخرج \`11(2)\` من رأس الدور \`q\`. \`x\` يشير الآن إلى \`11(2)\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"null"}],["job2",{"t":"null"}],["x",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"queue","items":["12(5)","13(7)","14(9)"]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":1}]]},{"id":7,"k":"queue","items":[]}]},
+{"l":32,"n":"الشرط \`x.GetCode() == code1\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":34,"n":"الشرط \`x.GetCode() == code2\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":35,"n":"\`job2\` يشير الآن إلى \`11(2)\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"null"}],["job2",{"t":"ref","id":2}],["x",{"t":"ref","id":2}]]}]},
+{"l":29,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"null"}],["job2",{"t":"ref","id":2}]]}]},
+{"l":31,"n":"نُخرج \`12(5)\` من رأس الدور \`q\`. \`x\` يشير الآن إلى \`12(5)\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"null"}],["job2",{"t":"ref","id":2}],["x",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"queue","items":["13(7)","14(9)"]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"5"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":1}]]},{"id":7,"k":"queue","items":[]}]},
+{"l":32,"n":"الشرط \`x.GetCode() == code1\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":33,"n":"\`job1\` يشير الآن إلى \`12(5)\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}],["x",{"t":"ref","id":3}]]}]},
+{"l":29,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}]]}]},
+{"l":31,"n":"نُخرج \`13(7)\` من رأس الدور \`q\`. \`x\` يشير الآن إلى \`13(7)\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}],["x",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"queue","items":["14(9)"]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"5"}]]},{"id":4,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"13"}],["pages",{"t":"v","s":"7"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":1}]]},{"id":7,"k":"queue","items":[]}]},
+{"l":32,"n":"الشرط \`x.GetCode() == code1\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":34,"n":"الشرط \`x.GetCode() == code2\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":37,"n":"نُدخل \`13(7)\` إلى نهاية الدور \`temp\`.","o":0,"h":[{"id":1,"k":"queue","items":["14(9)"]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"5"}]]},{"id":4,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"13"}],["pages",{"t":"v","s":"7"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":1}]]},{"id":7,"k":"queue","items":["13(7)"]}]},
+{"l":29,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"queue","items":["14(9)"]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"5"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":1}]]},{"id":7,"k":"queue","items":["13(7)"]}]},
+{"l":31,"n":"نُخرج \`14(9)\` من رأس الدور \`q\`. \`x\` يشير الآن إلى \`14(9)\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}],["x",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"5"}]]},{"id":5,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"14"}],["pages",{"t":"v","s":"9"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":1}]]},{"id":7,"k":"queue","items":["13(7)"]}]},
+{"l":32,"n":"الشرط \`x.GetCode() == code1\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":34,"n":"الشرط \`x.GetCode() == code2\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":37,"n":"نُدخل \`14(9)\` إلى نهاية الدور \`temp\`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"5"}]]},{"id":5,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"14"}],["pages",{"t":"v","s":"9"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":1}]]},{"id":7,"k":"queue","items":["13(7)","14(9)"]}]},
+{"l":29,"n":"الشرط \`!q.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"5"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":1}]]},{"id":7,"k":"queue","items":["13(7)","14(9)"]}]},
+{"l":39,"n":"\`q\` يشير الآن إلى الدور \`[13(7),14(9)]\`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"5"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":7}]]},{"id":7,"k":"queue","items":["13(7)","14(9)"]}]},
+{"l":40,"n":"","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"7"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":7}]]},{"id":7,"k":"queue","items":["13(7)","14(9)"]}]},
+{"l":6,"n":"تبدأ العملية \`AddJob\` مع \`job\` = \`12(7)\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}]]},{"name":"AddJob","vars":[["this",{"t":"ref","id":6}],["job",{"t":"ref","id":3}]]}]},
+{"l":8,"n":"ننشئ دورًا فارغًا باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}]]},{"name":"AddJob","vars":[["this",{"t":"ref","id":6}],["job",{"t":"ref","id":3}],["temp",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"7"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":7}]]},{"id":7,"k":"queue","items":["13(7)","14(9)"]},{"id":8,"k":"queue","items":[]}]},
+{"l":9,"n":"\`done = false\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}]]},{"name":"AddJob","vars":[["this",{"t":"ref","id":6}],["job",{"t":"ref","id":3}],["temp",{"t":"ref","id":8}],["done",{"t":"v","s":"false"}]]}]},
+{"l":10,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":12,"n":"نُخرج \`13(7)\` من رأس الدور \`q\`. \`x\` يشير الآن إلى \`13(7)\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}]]},{"name":"AddJob","vars":[["this",{"t":"ref","id":6}],["job",{"t":"ref","id":3}],["temp",{"t":"ref","id":8}],["done",{"t":"v","s":"false"}],["x",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"7"}]]},{"id":4,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"13"}],["pages",{"t":"v","s":"7"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":7}]]},{"id":7,"k":"queue","items":["14(9)"]},{"id":8,"k":"queue","items":[]}]},
+{"l":13,"n":"الشرط \`!done && x.GetPages() > job.GetPages()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":18,"n":"نُدخل \`13(7)\` إلى نهاية الدور \`temp\`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"7"}]]},{"id":4,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"13"}],["pages",{"t":"v","s":"7"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":7}]]},{"id":7,"k":"queue","items":["14(9)"]},{"id":8,"k":"queue","items":["13(7)"]}]},
+{"l":10,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}]]},{"name":"AddJob","vars":[["this",{"t":"ref","id":6}],["job",{"t":"ref","id":3}],["temp",{"t":"ref","id":8}],["done",{"t":"v","s":"false"}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"7"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":7}]]},{"id":7,"k":"queue","items":["14(9)"]},{"id":8,"k":"queue","items":["13(7)"]}]},
+{"l":12,"n":"نُخرج \`14(9)\` من رأس الدور \`q\`. \`x\` يشير الآن إلى \`14(9)\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}]]},{"name":"AddJob","vars":[["this",{"t":"ref","id":6}],["job",{"t":"ref","id":3}],["temp",{"t":"ref","id":8}],["done",{"t":"v","s":"false"}],["x",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"7"}]]},{"id":5,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"14"}],["pages",{"t":"v","s":"9"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":7}]]},{"id":7,"k":"queue","items":[]},{"id":8,"k":"queue","items":["13(7)"]}]},
+{"l":13,"n":"الشرط \`!done && x.GetPages() > job.GetPages()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":15,"n":"نُدخل \`12(7)\` إلى نهاية الدور \`temp\`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"7"}]]},{"id":5,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"14"}],["pages",{"t":"v","s":"9"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":7}]]},{"id":7,"k":"queue","items":[]},{"id":8,"k":"queue","items":["13(7)","12(7)"]}]},
+{"l":16,"n":"\`done = true\`.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}]]},{"name":"AddJob","vars":[["this",{"t":"ref","id":6}],["job",{"t":"ref","id":3}],["temp",{"t":"ref","id":8}],["done",{"t":"v","s":"true"}],["x",{"t":"ref","id":5}]]}]},
+{"l":18,"n":"نُدخل \`14(9)\` إلى نهاية الدور \`temp\`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"7"}]]},{"id":5,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"14"}],["pages",{"t":"v","s":"9"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":7}]]},{"id":7,"k":"queue","items":[]},{"id":8,"k":"queue","items":["13(7)","12(7)","14(9)"]}]},
+{"l":10,"n":"الشرط \`!q.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}]]},{"name":"AddJob","vars":[["this",{"t":"ref","id":6}],["job",{"t":"ref","id":3}],["temp",{"t":"ref","id":8}],["done",{"t":"v","s":"true"}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"7"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":7}]]},{"id":7,"k":"queue","items":[]},{"id":8,"k":"queue","items":["13(7)","12(7)","14(9)"]}]},
+{"l":20,"n":"الشرط \`!done\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":22,"n":"\`q\` يشير الآن إلى الدور \`[13(7),12(7),14(9)]\`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"11"}],["pages",{"t":"v","s":"2"}]]},{"id":3,"k":"obj","type":"PrintJob","fields":[["code",{"t":"v","s":"12"}],["pages",{"t":"v","s":"7"}]]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":8}]]},{"id":7,"k":"queue","items":[]},{"id":8,"k":"queue","items":["13(7)","12(7)","14(9)"]}]},
+{"l":23,"n":"تنتهي العملية \`AddJob\` ونعود إلى من استدعاها.","o":0},
+{"l":41,"n":"","o":0,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]},{"name":"Combine","vars":[["this",{"t":"ref","id":6}],["code1",{"t":"v","s":"12"}],["code2",{"t":"v","s":"11"}],["temp",{"t":"ref","id":7}],["job1",{"t":"ref","id":3}],["job2",{"t":"ref","id":2}]]}]},
+{"l":42,"n":"تنتهي العملية \`Combine\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[13(7),12(7),14(9)]\`. انتهى التنفيذ.","o":20,"f":[{"name":"Main","vars":[["d",{"t":"ref","id":1}],["pq",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":6,"k":"obj","type":"PrintQueue","fields":[["q",{"t":"ref","id":8}]]},{"id":8,"k":"queue","items":["13(7)","12(7)","14(9)"]}]}
+]`)
+                },
+                "hints": [
+                  "لا نستطيع أن نُدخل عملًا في وسط الدَّوْر. إلى أين ننقل الأعمال التي قبل المكان المناسب؟",
+                  "قف على كل عمل تُخرجه واسأل: هل يُطبع قبل `job` أم بعده؟ ماذا تقرّر عندما يتساوى عدد الصفحات؟ وماذا إذا انتهى الدَّوْر ولم تُدخل `job`؟",
+                  "في البند ب احفظ العملين في متغيّرين عندما تلتقي بهما. لا تعرف أيّهما يأتي أوّلًا. بعد المرور كله تعرف عدد الصفحات الجديد."
+                ],
+                "after": [
+                  {
+                    "kind": "queue",
+                    "label": "بعد إدخال العمل 6075 وفيه 5 صفحات",
+                    "items": [
+                      "2041(2)",
+                      "3310(5)",
+                      "1187(5)",
+                      "6075(5)",
+                      "4402(12)",
+                      "2390(20)",
+                      "5120(40)"
+                    ]
+                  },
+                  {
+                    "kind": "queue",
+                    "label": "بعد ⁦Combine(3310, 2041)⁩",
+                    "items": [
+                      "1187(5)",
+                      "6075(5)",
+                      "3310(7)",
+                      "4402(12)",
+                      "2390(20)",
+                      "5120(40)"
+                    ]
+                  }
+                ],
+                "efficiency": "نسمّي عدد الأعمال في الدَّوْر `n`. في `AddJob` كل عمل يخرج مرّة ويدخل مرّة: `O(n)`. في `Combine` مرور واحد، ثم استدعاء واحد للعملية `AddJob`: `O(n) + O(n) = O(n)`.",
+                "tests": [
+                  {
+                    "given": "إدخال إلى دَوْر فارغ",
+                    "result": "`[1(5)]`"
+                  },
+                  {
+                    "given": "إدخال إلى الرأس: عمل فيه صفحة واحدة",
+                    "result": "`[3(1),1(4),2(6)]`"
+                  },
+                  {
+                    "given": "إدخال إلى النهاية، مع عمل مساوٍ في النهاية",
+                    "result": "`[1(4),2(6),3(6)]`"
+                  },
+                  {
+                    "given": "`Combine(3, 1)`: العمل `code2` يأتي في الدَّوْر قبل `code1`",
+                    "result": "`[2(4),4(6),3(7)]`"
+                  },
+                  {
+                    "given": "`Combine(1, 2)`: في الدَّوْر عملان فقط",
+                    "result": "`[1(6)]`"
+                  }
+                ],
+                "mistakes": [
+                  "كتابة `>=` بدل `>`: العمل الجديد يدخل قبل أعمال مساوية أُرسلت قبله.",
+                  "نسيان الإدخال بعد الحلقة: عمل فيه صفحات أكثر من كل الأعمال يضيع ولا يدخل إلى الدَّوْر.",
+                  "حذف `done` من الشرط: يدخل `job` مرّة قبل كل عمل أكبر منه.",
+                  "ترك العمل `code1` في مكانه بعد إضافة الصفحات: الدَّوْر لا يبقى مرتّبًا.",
+                  "البحث عن `code2` بعد `code1` فقط: إذا كان `code2` أقرب إلى الرأس لا نجده."
+                ],
+                "alternative": {
+                  "why": "بلا المتغيّر `done`: ننظر إلى الرأس قبل أن نُخرجه. الحلقة الأولى تنقل الأعمال التي تُطبع قبل `job`، ثم نُدخل `job`، والحلقة الثانية تنقل الباقي. حالة النهاية تُحلّ وحدها.",
+                  "code": "public class PrintQueue\n{\n    private Queue<PrintJob> q = new Queue<PrintJob>();\n\n    public void AddJob(PrintJob job)\n    {\n        Queue<PrintJob> temp = new Queue<PrintJob>();\n        while (!q.IsEmpty() && q.Head().GetPages() <= job.GetPages())\n            temp.Insert(q.Remove());\n        temp.Insert(job);\n        while (!q.IsEmpty())\n            temp.Insert(q.Remove());\n        q = temp;\n    }\n\n    public override string ToString() { return q.ToString(); }\n}"
+                },
+                "runs": true
+              },
+              "fallback": {
+                "text": "حل السؤال: ننقل الأعمال من q إلى دَوْر مساعد بالترتيب، ونحفظ في done هل أدخلنا job. عندما نصل إلى أوّل عمل عدد صفحاته أكبر من عدد صفحات job، نُدخل job قبله. الأعمال التي تساويه بعدد الصفحات أُرسلت قبله، لذلك تبقى قبله. إذا انتهى الدَّوْر ولم نُدخل job، نُدخله في النهاية. ثم يصبح الدَّوْر المساعد هو q. في البند ب ننقل كل الأعمال ما عدا العملين، ونحفظهما في job1 و job2. نُضيف إلى job1 صفحات job2، ونستدعي AddJob(job1). هذه العملية تضعه بعد كل الأعمال المساوية، كما يطلب السؤال."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-h05",
+              "type": "heading",
+              "level": 2,
+              "text": "سؤال مشابه من إعداد الكتاب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-h06",
               "type": "callout",
-              "kind": "tip",
-              "title": "فكرة الحل",
+              "kind": "warning",
+              "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "أ.",
-                  "style": "strong"
-                },
-                {
-                  "text": " ننقل الأعمال من "
-                },
-                {
-                  "text": "q",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " إلى دَوْر مساعد بالترتيب؛ قبل أوّل عمل عدد صفحاته أكبر من عدد صفحات "
-                },
-                {
-                  "text": "job",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " نُدخل "
-                },
-                {
-                  "text": "job",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". إذا لم نُدخله حتى النهاية نُدخله في آخر الدَّوْر المساعد. ثم يصبح الدَّوْر المساعد هو الدَّوْر الجديد. "
-                },
-                {
-                  "text": "ب.",
-                  "style": "strong"
-                },
-                {
-                  "text": " ننقل الأعمال إلى دَوْر مساعد بدون العملَين "
-                },
-                {
-                  "text": "code1",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " و "
-                },
-                {
-                  "text": "code2",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " (ونحفظهما)، نُضيف إلى "
-                },
-                {
-                  "text": "code1",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " صفحات "
-                },
-                {
-                  "text": "code2",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم نستدعي "
-                },
-                {
-                  "text": "AddJob",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " للعمل المدموج. اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m09-l02-p01-b16",
+              "id": "m09-l02-p01-h07",
+              "type": "heading",
+              "level": 3,
+              "text": "مستوى البجروت — حجز ملعب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-h08",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "حجوزات ملعب ليوم واحد محفوظة في دَوْر، مرتّبة حسب ساعة البداية: الأبكر في الرأس. للفئة "
+                },
+                {
+                  "text": "Booking",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " صفتان: "
+                },
+                {
+                  "text": "start",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " ساعة البداية، و "
+                },
+                {
+                  "text": "end",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " ساعة النهاية، ولهما عمليات "
+                },
+                {
+                  "text": "Get",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". الحجوزات في الدَّوْر لا تتداخل. اكتب عملية تتلقّى حجزًا جديدًا. إذا كان يتداخل مع حجز موجود، لا يتغيّر الدَّوْر وتُعيد العملية "
+                },
+                {
+                  "text": "false",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". وإلا تُدخل العملية الحجز في مكانه وتُعيد "
+                },
+                {
+                  "text": "true",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". حجز ينتهي في الساعة 10 وحجز يبدأ في الساعة 10 لا يتداخلان. استعمل الدَّوْر فقط، بلا مصفوفة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-h09",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public class PrintJob\n{\n    private int code;\n    private int pages;\n    public PrintJob(int code, int pages) { this.code = code; this.pages = pages; }\n    public int GetCode() { return code; }\n    public int GetPages() { return pages; }\n    public void SetPages(int pages) { this.pages = pages; }\n    public override string ToString() { return code + \"(\" + pages + \")\"; }\n}\n\npublic class PrintQueue\n{\n    private Queue<PrintJob> q = new Queue<PrintJob>();\n\n    // أ: عمل جديد يُدخَل بعد كل عمل عدد صفحاته أصغر من عدد صفحاته أو يساويه\n    public void AddJob(PrintJob job)\n    {\n        Queue<PrintJob> temp = new Queue<PrintJob>();\n        bool done = false;\n        while (!q.IsEmpty())\n        {\n            PrintJob x = q.Remove();\n            if (!done && x.GetPages() > job.GetPages())\n            {\n                temp.Insert(job);        // أوّل عمل فيه صفحات أكثر: job قبله\n                done = true;\n            }\n            temp.Insert(x);\n        }\n        if (!done)\n            temp.Insert(job);            // لا يوجد عمل فيه صفحات أكثر: job في النهاية\n        q = temp;\n    }\n\n    // ب: نُخرج العملَين، نُضيف إلى code1 صفحات code2، ونُدخل العمل المدموج من جديد\n    public void Combine(int code1, int code2)\n    {\n        Queue<PrintJob> temp = new Queue<PrintJob>();\n        PrintJob job1 = null, job2 = null;\n        while (!q.IsEmpty())\n        {\n            PrintJob x = q.Remove();\n            if (x.GetCode() == code1)\n                job1 = x;\n            else if (x.GetCode() == code2)\n                job2 = x;\n            else\n                temp.Insert(x);\n        }\n        q = temp;\n        job1.SetPages(job1.GetPages() + job2.GetPages());\n        AddJob(job1);\n    }\n\n    public override string ToString() { return q.ToString(); }\n}\n\npublic class Program\n{\n    static void Main()\n    {\n        PrintQueue pq = new PrintQueue();\n        pq.AddJob(new PrintJob(2041, 2));\n        pq.AddJob(new PrintJob(3310, 5));\n        pq.AddJob(new PrintJob(1187, 5));\n        pq.AddJob(new PrintJob(4402, 12));\n        pq.AddJob(new PrintJob(2390, 20));\n        pq.AddJob(new PrintJob(5120, 40));\n        Console.WriteLine(pq);\n        pq.AddJob(new PrintJob(6075, 5));      // مثال الامتحان\n        Console.WriteLine(pq);\n        pq.Combine(3310, 2041);                // 3310 يصبح فيه 7 صفحات\n        Console.WriteLine(pq);\n        pq.Combine(1187, 2390);                // 1187 يصبح فيه 25 صفحة\n        Console.WriteLine(pq);\n    }\n}",
+              "code": "public static bool AddBooking(Queue<Booking> q, Booking b)",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-h10",
+              "type": "table",
+              "headers": [
+                "",
+                "التفصيل"
+              ],
+              "rows": [
+                [
+                  "المعطى",
+                  "دَوْر مرتّب ⁦q⁩، وقد يكون فارغًا، وحجز جديد ⁦b⁩. في كل حجز البداية أصغر من النهاية."
+                ],
+                [
+                  "المطلوب",
+                  "⁦true⁩ إذا دخل الحجز إلى الدَّوْر، وإلا ⁦false⁩."
+                ],
+                [
+                  "هل يجب أن يبقى المبنى الأصلي؟",
+                  "لا، يجوز أن يتغيّر. يتغيّر الدَّوْر فقط عندما يدخل الحجز."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-h11",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "المثال: حجز جديد من 10 إلى 12",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "queue",
+                    "label": "⁦q⁩ قبل العملية",
+                    "items": [
+                      "8-10",
+                      "12-13",
+                      "15-17"
+                    ]
+                  },
+                  {
+                    "kind": "queue",
+                    "label": "⁦q⁩ بعد العملية",
+                    "items": [
+                      "8-10",
+                      "10-12",
+                      "12-13",
+                      "15-17"
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: دور من الرأس إلى النهاية: 8-10، 12-13، 15-17 (⁦q⁩ قبل العملية)؛ دور من الرأس إلى النهاية: 8-10، 10-12، 12-13، 15-17 (⁦q⁩ بعد العملية)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    public class Booking\n    {\n        private int start;\n        private int end;\n        public Booking(int start, int end) { this.start = start; this.end = end; }\n        public int GetStart() { return start; }\n        public int GetEnd() { return end; }\n        public override string ToString() { return start + \"-\" + end; }\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Queue<Booking> q = new Queue<Booking>();\n            q.Insert(new Booking(8, 10));\n            q.Insert(new Booking(12, 13));\n            q.Insert(new Booking(15, 17));\n            Console.WriteLine(AddBooking(q, new Booking(10, 12)));\n            Console.WriteLine(q);\n            // المتوقّع:\n            //   True\n            //   [8-10,10-12,12-13,15-17]\n        }\n        {   // دَوْر فارغ\n            Queue<Booking> q = new Queue<Booking>();\n            Console.WriteLine(AddBooking(q, new Booking(9, 11)));\n            Console.WriteLine(q);\n            // المتوقّع:\n            //   True\n            //   [9-11]\n        }\n        {   // التداخل مع الحجز الأخير فقط: 16-18\n            Queue<Booking> q = new Queue<Booking>();\n            q.Insert(new Booking(8, 10));\n            q.Insert(new Booking(12, 13));\n            q.Insert(new Booking(15, 17));\n            Console.WriteLine(AddBooking(q, new Booking(16, 18)));\n            Console.WriteLine(q);\n            // المتوقّع:\n            //   False\n            //   [8-10,12-13,15-17]\n        }\n        {   // الحجز الجديد هو الأخير: 17-19\n            Queue<Booking> q = new Queue<Booking>();\n            q.Insert(new Booking(8, 10));\n            q.Insert(new Booking(15, 17));\n            Console.WriteLine(AddBooking(q, new Booking(17, 19)));\n            Console.WriteLine(q);\n            // المتوقّع:\n            //   True\n            //   [8-10,15-17,17-19]\n        }\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-h12",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل: حجز ملعب",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "حجزان يتداخلان إذا بدأ كل واحد منهما قبل أن ينتهي الآخر."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "مرور أوّل: ننقل كل الحجوزات إلى دَوْر مساعد، ونحفظ في "
+                    },
+                    {
+                      "text": "free",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " هل المكان فارغ."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "مرور ثانٍ: نُعيد الحجوزات إلى "
+                    },
+                    {
+                      "text": "q",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". إذا كان "
+                    },
+                    {
+                      "text": "free",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " صحيحًا، نُدخل الحجز الجديد قبل أوّل حجز يبدأ بعده."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "إذا لم نجد حجزًا يبدأ بعده، نُدخله في النهاية."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static bool AddBooking(Queue<Booking> q, Booking b)\n{\n    Queue<Booking> temp = new Queue<Booking>();\n    bool free = true;\n    while (!q.IsEmpty())\n    {\n        Booking x = q.Remove();\n        if (x.GetStart() < b.GetEnd() && b.GetStart() < x.GetEnd())\n            free = false;\n        temp.Insert(x);\n    }\n    bool done = false;\n    while (!temp.IsEmpty())\n    {\n        Booking x = temp.Remove();\n        if (free && !done && x.GetStart() > b.GetStart())\n        {\n            q.Insert(b);\n            done = true;\n        }\n        q.Insert(x);\n    }\n    if (free && !done)\n        q.Insert(b);\n    return free;\n}",
+                "hints": [
+                  "متى تعرف بالتأكيد أن الحجز لا يتداخل مع أي حجز؟ هل تستطيع أن تُدخله قبل ذلك؟",
+                  "في مرور أوّل انقل الحجوزات إلى دَوْر مساعد وافحص التداخل. في المرور الثاني أعِدها إلى `q`، وأدخل الحجز الجديد في مكانه إذا كان ذلك مسموحًا."
+                ],
+                "efficiency": "`n` هو عدد الحجوزات في الدَّوْر. مروران، وفي كل مرور عمل ثابت لكل حجز: `O(n)`.",
+                "tests": [
+                  {
+                    "given": "دَوْر فارغ",
+                    "result": "`True ↵ [9-11]`"
+                  },
+                  {
+                    "given": "التداخل مع الحجز الأخير فقط: `16-18`",
+                    "result": "`False ↵ [8-10,12-13,15-17]`"
+                  },
+                  {
+                    "given": "الحجز الجديد هو الأخير: `17-19`",
+                    "result": "`True ↵ [8-10,15-17,17-19]`"
+                  },
+                  {
+                    "given": "الحجز الجديد يغطّي حجزًا كاملًا: `11-14`",
+                    "result": "`False ↵ [12-13]`"
+                  }
+                ],
+                "mistakes": [
+                  "إدخال الحجز في المرور الأوّل: قد نكتشف بعد ذلك تداخلًا مع حجز تالٍ، والحجز صار في الدَّوْر.",
+                  "الخروج من المرور الأوّل لحظة إيجاد تداخل: باقي الحجوزات بقي في `q`، وما في الدَّوْر المساعد يعود بعدها، فيتغيّر الترتيب.",
+                  "كتابة `<=` في فحص التداخل: نرفض حجزًا يبدأ لحظة انتهاء حجز آخر."
+                ]
+              },
+              "fallback": {
+                "text": "حل السؤال: حجزان يتداخلان إذا بدأ كل واحد منهما قبل أن ينتهي الآخر. مرور أوّل: ننقل كل الحجوزات إلى دَوْر مساعد، ونحفظ في free هل المكان فارغ. مرور ثانٍ: نُعيد الحجوزات إلى q. إذا كان free صحيحًا، نُدخل الحجز الجديد قبل أوّل حجز يبدأ بعده. إذا لم نجد حجزًا يبدأ بعده، نُدخله في النهاية."
+              },
               "origin": "teacher-enrichment"
             }
           ]
@@ -924,6 +1273,37 @@ const m09: ContentModule = {
             "sourceNote": "علم الحاسوب، نموذج 899271، الفصل الأوّل: مبنى المعطيات — امتحان تجريبي 6"
           },
           "blocks": [
+            {
+              "id": "m09-l02-p02-h01",
+              "type": "table",
+              "headers": [
+                "بطاقة السؤال",
+                ""
+              ],
+              "rows": [
+                [
+                  "المصدر",
+                  "امتحان تجريبي 6، السؤال 2 (تجريبي، ليس بجروت رسميًّا)"
+                ],
+                [
+                  "الموضوع",
+                  "سلسلة حلقات: حذف كل الحلقات من المرّة رقم ⁦k⁩ فصاعدًا"
+                ],
+                [
+                  "المهارات",
+                  "العدّ أثناء المرور، حذف حلقة بمؤشّرين، حذف الحلقة الأولى، استعمال القيمة المُعادة من عملية أخرى"
+                ],
+                [
+                  "المستوى (تقدير الكتاب)",
+                  "متوسط"
+                ],
+                [
+                  "راجع قبل الحل",
+                  "في كتاب «مبنى المعطيات»: الوحدة 3، صفحة «حذف خلية من السلسلة»؛ الوحدة 3، صفحة «الفئة العامة ⁦Node<T>⁩»؛ الوحدة 3، صفحة «قالب التمشيط: طباعة، طول، مجموع، بحث»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m09-l02-p02-b01",
               "type": "text",
@@ -1404,6 +1784,60 @@ const m09: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m09-l02-p02-h02",
+              "type": "heading",
+              "level": 3,
+              "text": "قبل أن تكتب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-h03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ارسم السلسلة بالأوزان فقط. مرّ عليها من البداية، واكتب فوق كل طرد وزنه 12 رقمه بين الطرود التي وزنها 12."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-h04",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "سلسلة المثال: أوزان الطرود",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "chain",
+                    "label": "⁦lst⁩ قبل العملية",
+                    "items": [
+                      12,
+                      7,
+                      12,
+                      5,
+                      12,
+                      7,
+                      12
+                    ],
+                    "pointers": [
+                      [
+                        "lst",
+                        0
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: سلسلة خلايا: 12 ← 7 ← 12 ← 5 ← 12 ← 7 ← 12 ← null (⁦lst⁩ قبل العملية)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m09-l02-p02-b14",
               "type": "practice",
               "reveal": true,
@@ -1459,24 +1893,24 @@ const m09: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. دائمًا، في كل استدعاء"
+                    "text": "أ. في كل استدعاء تُحذف فيه حلقة واحدة على الأقلّ، مهما كان مكانها"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. عندما يكون وزن الطرد الأوّل في السلسلة ⁦w⁩ و ⁦k = 1⁩",
+                    "text": "ب. عندما يكون وزن الطرد الأوّل في السلسلة ⁦w⁩ وأيضًا ⁦k = 1⁩",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "ج. عندما يكون وزن الطرد الأخير في السلسلة ⁦w⁩"
+                    "text": "ج. عندما يكون وزن الطرد الأوّل في السلسلة ⁦w⁩، مهما كانت قيمة ⁦k⁩"
                   },
                   {
                     "id": "o4",
-                    "text": "د. أبدًا: لا يجوز حذف الحلقة الأولى"
+                    "text": "د. عندما يكون ⁦k = 1⁩، مهما كان وزن الطرد الأوّل في السلسلة"
                   }
                 ],
                 "feedback": {
-                  "explanation": "الطرد الأوّل بين الطرود التي وزنها w يُحذف فقط إذا كان ⁦k = 1⁩. وإذا كان هو أيضًا الطرد الأوّل في السلسلة، يجب أن تشير lst إلى الحلقة التي بعده.\nهذا ما يحدث في المثال الثاني: حُذف P1، فأصبحت السلسلة تبدأ بـ P2.\nلذلك نحتفظ بمؤشّر إلى الحلقة السابقة (prev): إذا كان null نغيّر lst، وإلّا نستدعي ⁦prev.SetNext(...)⁩."
+                  "explanation": "الطرد الأوّل بين الطرود التي وزنها w يُحذف فقط إذا كان ⁦k = 1⁩. وإذا كان هو أيضًا الطرد الأوّل في السلسلة، يجب أن تشير lst إلى الحلقة التي بعده.\nهذا ما يحدث في المثال الثاني: حُذف P1، فأصبحت السلسلة تبدأ بـ P2.\nشرط واحد لا يكفي: مع ⁦w = 12⁩ و ⁦k = 2⁩ يبقى P1، ومع ⁦w = 7⁩ و ⁦k = 1⁩ الطرد الأوّل وزنه 12 فلا يُحذف.\nلذلك نحتفظ بمؤشّر إلى الحلقة السابقة (prev): إذا كان null نغيّر lst، وإلّا نستدعي ⁦prev.SetNext(...)⁩."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1487,10 +1921,10 @@ const m09: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "يمكن تطبيق ⁦RemoveRepeats⁩ هكذا: نمرّ على السلسلة من البداية، ولكل طرد نستدعي ⁦RemoveFrom(w, 2)⁩ بوزنه ⁦w⁩، ونجمع ⁦w⁩ مضروبًا بعدد الطرود التي حُذفت.",
-                "answer": true,
+                "prompt": "يمكن تطبيق ⁦RemoveRepeats⁩ هكذا: نمرّ على السلسلة من البداية، ولكل طرد نستدعي ⁦RemoveFrom(w, 1)⁩ بوزنه ⁦w⁩، ونجمع الأعداد التي تُعيدها.",
+                "answer": false,
                 "feedback": {
-                  "explanation": "عندما نصل إلى طرد ما، كل الطرود التي قبله بنفس الوزن (إن وُجدت) كانت ستحذفه. إذن هو الطرد الأوّل الباقي بهذا الوزن.\n⁦RemoveFrom(w, 2)⁩ تُبقي الطرد الأوّل بهذا الوزن (هو نفسه) وتحذف كل الطرود بعده بنفس الوزن، وتُعيد عددها.\nكل طرد محذوف وزنه w، إذن مجموع أوزانها هو ⁦w × العدد⁩. في المثال: ⁦12 × 3 + 7 × 1 = 43⁩."
+                  "explanation": "في هذه الخطّة خطآن. الأوّل: مع ⁦k = 1⁩ يُحذف كل طرد وزنه w، وأيضًا الطرد الأوّل الذي يجب أن يبقى. نحتاج ⁦k = 2⁩.\nالثاني: RemoveFrom تُعيد عدد الطرود التي حُذفت، والبند ب يطلب مجموع أوزانها. كل طرد محذوف وزنه w، إذن نجمع ⁦w × العدد⁩. في المثال: ⁦12 × 3 + 7 × 1 = 43⁩.\nعندما نصل إلى طرد ما، فهو الطرد الأوّل الباقي بهذا الوزن: لو كان قبله طرد بنفس الوزن، لكنّا حذفناه."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1499,94 +1933,608 @@ const m09: ContentModule = {
               "id": "m09-l02-p02-b18",
               "type": "heading",
               "level": 3,
-              "text": "الحل المقترح: برنامج كامل",
+              "text": "اكتب حلّك، ثم افتح الحل",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m09-l02-p02-b19",
+              "id": "m09-l02-p02-b20",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال 2",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نمرّ على السلسلة بمؤشّرين: "
+                    },
+                    {
+                      "text": "cur",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " هو الحلقة الحاليّة، و "
+                    },
+                    {
+                      "text": "prev",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " هو الحلقة الباقية التي قبلها."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "لكل طرد وزنه "
+                    },
+                    {
+                      "text": "w",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نزيد العدّاد. ما دام العدّاد أصغر من "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نترك الطرد في السلسلة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "إذا وصل العدّاد إلى "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " أو أكثر نحذف الحلقة: نغيّر "
+                    },
+                    {
+                      "text": "lst",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " إذا كانت الأولى، وإلا نربط "
+                    },
+                    {
+                      "text": "prev",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " بالحلقة التالية."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "بعد الحذف يتقدّم "
+                    },
+                    {
+                      "text": "cur",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " فقط. "
+                    },
+                    {
+                      "text": "prev",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " يبقى في مكانه."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "في البند ب نمرّ على السلسلة، ولكل طرد وزنه "
+                    },
+                    {
+                      "text": "w",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نستدعي "
+                    },
+                    {
+                      "text": "RemoveFrom(w, 2)",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". الطرد الذي نقف عليه هو الأوّل بهذا الوزن، فلا يُحذف."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "العملية تُعيد عدد الطرود المحذوفة، ولكل منها وزن "
+                    },
+                    {
+                      "text": "w",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". لذلك نجمع "
+                    },
+                    {
+                      "text": "w",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مضروبًا بهذا العدد."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public class Parcel\n{\n    private string code;\n    private int weight;\n    public Parcel(string code, int weight) { this.code = code; this.weight = weight; }\n    public string GetCode() { return code; }\n    public int GetWeight() { return weight; }\n}\n\npublic class Truck\n{\n    private Node<Parcel> lst;\n    public Truck(Node<Parcel> lst) { this.lst = lst; }\n\n    // أ: تُبقي أوّل k-1 طرود وزنها w، وتحذف باقي الطرود التي وزنها w\n    public int RemoveFrom(int w, int k)\n    {\n        int count = 0, removed = 0;\n        Node<Parcel> prev = null, cur = lst;\n        while (cur != null)\n        {\n            if (cur.GetValue().GetWeight() == w)\n            {\n                count++;\n                if (count >= k)             // الطرد رقم k بهذا الوزن وما بعده: نحذف\n                {\n                    removed++;\n                    if (prev == null)\n                        lst = cur.GetNext();         // حذف الحلقة الأولى\n                    else\n                        prev.SetNext(cur.GetNext());\n                    cur = cur.GetNext();\n                    continue;                        // prev لا يتغيّر\n                }\n            }\n            prev = cur;\n            cur = cur.GetNext();\n        }\n        return removed;\n    }\n\n    // ب: من كل وزن يبقى الطرد الأوّل فقط؛ تُعيد مجموع أوزان المحذوفين\n    public int RemoveRepeats()\n    {\n        int sum = 0;\n        Node<Parcel> p = lst;\n        while (p != null)\n        {\n            int w = p.GetValue().GetWeight();\n            sum += w * RemoveFrom(w, 2);    // p هو الطرد الأوّل الباقي بهذا الوزن\n            p = p.GetNext();\n        }\n        return sum;\n    }\n\n    public override string ToString()\n    {\n        string s = \"\";\n        for (Node<Parcel> p = lst; p != null; p = p.GetNext())\n            s += p.GetValue().GetCode() + \"(\" + p.GetValue().GetWeight() + \") → \";\n        return s + \"null\";\n    }\n}\n\npublic class Program\n{\n    // سلسلة الامتحان من جديد في كل مرّة\n    static Truck Example()\n    {\n        string[] codes = { \"P1\", \"P2\", \"P3\", \"P4\", \"P5\", \"P6\", \"P7\" };\n        int[] weights = { 12, 7, 12, 5, 12, 7, 12 };\n        Node<Parcel> lst = null;\n        for (int i = codes.Length - 1; i >= 0; i--)\n            lst = new Node<Parcel>(new Parcel(codes[i], weights[i]), lst);\n        return new Truck(lst);\n    }\n\n    static void Main()\n    {\n        Truck t = Example();\n        Console.WriteLine(\"lst: \" + t);\n        Console.WriteLine(\"RemoveFrom(12, 2) = \" + t.RemoveFrom(12, 2) + \" : \" + t);\n        t = Example();\n        Console.WriteLine(\"RemoveFrom(12, 1) = \" + t.RemoveFrom(12, 1) + \" : \" + t);\n        t = Example();\n        Console.WriteLine(\"RemoveFrom(12, 3) = \" + t.RemoveFrom(12, 3) + \" : \" + t);\n        t = Example();\n        Console.WriteLine(\"RemoveFrom(7, 3) = \" + t.RemoveFrom(7, 3) + \" : \" + t);\n        t = Example();\n        Console.WriteLine(\"RemoveRepeats() = \" + t.RemoveRepeats() + \" : \" + t);\n    }\n}",
+                "trace": {
+                  "code": "public class Truck\n{\n    private Node<Parcel> lst;\n    public Truck(Node<Parcel> lst) { this.lst = lst; }\n\n    public int RemoveFrom(int w, int k)\n    {\n        int count = 0, removed = 0;\n        Node<Parcel> prev = null, cur = lst;\n        while (cur != null)\n        {\n            if (cur.GetValue().GetWeight() == w)\n            {\n                count++;\n                if (count >= k)\n                {\n                    removed++;\n                    if (prev == null)\n                        lst = cur.GetNext();\n                    else\n                        prev.SetNext(cur.GetNext());\n                    cur = cur.GetNext();\n                    continue;\n                }\n            }\n            prev = cur;\n            cur = cur.GetNext();\n        }\n        return removed;\n    }\n\n    public int RemoveRepeats()\n    {\n        int sum = 0;\n        Node<Parcel> p = lst;\n        while (p != null)\n        {\n            int w = p.GetValue().GetWeight();\n            sum += w * RemoveFrom(w, 2);\n            p = p.GetNext();\n        }\n        return sum;\n    }\n}",
+                  "program": "public class Program\n{\n    public class Truck\n    {\n        private Node<Parcel> lst;\n        public Truck(Node<Parcel> lst) { this.lst = lst; }\n\n        public int RemoveFrom(int w, int k)\n        {\n            int count = 0, removed = 0;\n            Node<Parcel> prev = null, cur = lst;\n            while (cur != null)\n            {\n                if (cur.GetValue().GetWeight() == w)\n                {\n                    count++;\n                    if (count >= k)\n                    {\n                        removed++;\n                        if (prev == null)\n                            lst = cur.GetNext();\n                        else\n                            prev.SetNext(cur.GetNext());\n                        cur = cur.GetNext();\n                        continue;\n                    }\n                }\n                prev = cur;\n                cur = cur.GetNext();\n            }\n            return removed;\n        }\n\n        public int RemoveRepeats()\n        {\n            int sum = 0;\n            Node<Parcel> p = lst;\n            while (p != null)\n            {\n                int w = p.GetValue().GetWeight();\n                sum += w * RemoveFrom(w, 2);\n                p = p.GetNext();\n            }\n            return sum;\n        }\n    }\n\n    public class Parcel\n    {\n        private string code;\n        private int weight;\n        public Parcel(string code, int weight) { this.code = code; this.weight = weight; }\n        public string GetCode() { return code; }\n        public int GetWeight() { return weight; }\n        public override string ToString() { return code + \"(\" + weight + \")\"; }\n    }\n    static Truck Make(int[] weights)\n    {\n        Node<Parcel> first = null;\n        for (int i = weights.Length - 1; i >= 0; i--)\n            first = new Node<Parcel>(new Parcel(\"P\" + (i + 1), weights[i]), first);\n        return new Truck(first);\n    }\n\n    static void Main()\n    {\n        Truck t = Make(new int[] { 4, 4, 7, 4 });\n        Console.WriteLine(t.RemoveRepeats());\n    }\n}",
+                  "given": "أربعة طرود أوزانها `4, 4, 7, 4`. نستدعي `RemoveRepeats()`.",
+                  "out": "8\n",
+                  "steps": JSON.parse(`[
+{"l":4,"n":"تبدأ العملية البنائية \`Truck\` مع \`lst\` = الخلية التي قيمتها \`P1(4)\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Make","vars":[["weights",{"t":"arr","items":["4","4","7","4"]}],["first",{"t":"ref","id":9}]]},{"name":"Truck","vars":[["this",{"t":"ref","id":10}],["lst",{"t":"ref","id":9}]]}],"h":[{"id":3,"k":"node","v":"P4(4)","next":null},{"id":5,"k":"node","v":"P3(7)","next":3},{"id":7,"k":"node","v":"P2(4)","next":5},{"id":9,"k":"node","v":"P1(4)","next":7},{"id":10,"k":"obj","type":"Truck","fields":[["lst",{"t":"null"}]]}]},
+{"l":4,"n":"\`this.lst\` يشير الآن إلى الخلية التي قيمتها \`P1(4)\`.","o":0,"h":[{"id":3,"k":"node","v":"P4(4)","next":null},{"id":5,"k":"node","v":"P3(7)","next":3},{"id":7,"k":"node","v":"P2(4)","next":5},{"id":9,"k":"node","v":"P1(4)","next":7},{"id":10,"k":"obj","type":"Truck","fields":[["lst",{"t":"ref","id":9}]]}]},
+{"l":4,"n":"تنتهي العملية \`Truck\` ونعود إلى من استدعاها.","o":0},
+{"l":32,"n":"تبدأ العملية \`RemoveRepeats\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}]]}]},
+{"l":34,"n":"\`sum = 0\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}]]}]},
+{"l":35,"n":"\`p\` يشير الآن إلى الخلية التي قيمتها \`P1(4)\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}]]}]},
+{"l":36,"n":"الشرط \`p != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":38,"n":"\`w = 4\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]}]},
+{"l":6,"n":"تبدأ العملية \`RemoveFrom\` مع \`w = 4\`، \`k = 2\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}]]}]},
+{"l":8,"n":"\`count = 0\`. \`removed = 0\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"0"}],["removed",{"t":"v","s":"0"}]]}]},
+{"l":9,"n":"\`prev\` يشير الآن إلى \`null\`. \`cur\` يشير الآن إلى الخلية التي قيمتها \`P1(4)\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"0"}],["removed",{"t":"v","s":"0"}],["prev",{"t":"null"}],["cur",{"t":"ref","id":9}]]}]},
+{"l":10,"n":"الشرط \`cur != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":12,"n":"الشرط \`cur.GetValue().GetWeight() == w\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":14,"n":"قيمة \`count\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"1"}],["removed",{"t":"v","s":"0"}],["prev",{"t":"null"}],["cur",{"t":"ref","id":9}]]}]},
+{"l":15,"n":"الشرط \`count >= k\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":26,"n":"\`prev\` يشير الآن إلى الخلية التي قيمتها \`P1(4)\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"1"}],["removed",{"t":"v","s":"0"}],["prev",{"t":"ref","id":9}],["cur",{"t":"ref","id":9}]]}]},
+{"l":27,"n":"\`cur\` يشير الآن إلى الخلية التي قيمتها \`P2(4)\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"1"}],["removed",{"t":"v","s":"0"}],["prev",{"t":"ref","id":9}],["cur",{"t":"ref","id":7}]]}]},
+{"l":10,"n":"الشرط \`cur != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":12,"n":"الشرط \`cur.GetValue().GetWeight() == w\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":14,"n":"قيمة \`count\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"2"}],["removed",{"t":"v","s":"0"}],["prev",{"t":"ref","id":9}],["cur",{"t":"ref","id":7}]]}]},
+{"l":15,"n":"الشرط \`count >= k\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":17,"n":"قيمة \`removed\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"2"}],["removed",{"t":"v","s":"1"}],["prev",{"t":"ref","id":9}],["cur",{"t":"ref","id":7}]]}]},
+{"l":18,"n":"الشرط \`prev == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":21,"n":"الخلية \`prev\` (قيمتها \`P1(4)\`) تشير الآن إلى الخلية التي قيمتها \`P3(7)\`.","o":0,"h":[{"id":3,"k":"node","v":"P4(4)","next":null},{"id":5,"k":"node","v":"P3(7)","next":3},{"id":7,"k":"node","v":"P2(4)","next":5},{"id":9,"k":"node","v":"P1(4)","next":5},{"id":10,"k":"obj","type":"Truck","fields":[["lst",{"t":"ref","id":9}]]}]},
+{"l":22,"n":"\`cur\` يشير الآن إلى الخلية التي قيمتها \`P3(7)\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"2"}],["removed",{"t":"v","s":"1"}],["prev",{"t":"ref","id":9}],["cur",{"t":"ref","id":5}]]}],"h":[{"id":3,"k":"node","v":"P4(4)","next":null},{"id":5,"k":"node","v":"P3(7)","next":3},{"id":9,"k":"node","v":"P1(4)","next":5},{"id":10,"k":"obj","type":"Truck","fields":[["lst",{"t":"ref","id":9}]]}]},
+{"l":23,"n":"\`continue\`: ننتقل إلى الدورة التالية.","o":0},
+{"l":10,"n":"الشرط \`cur != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":12,"n":"الشرط \`cur.GetValue().GetWeight() == w\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":26,"n":"\`prev\` يشير الآن إلى الخلية التي قيمتها \`P3(7)\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"2"}],["removed",{"t":"v","s":"1"}],["prev",{"t":"ref","id":5}],["cur",{"t":"ref","id":5}]]}]},
+{"l":27,"n":"\`cur\` يشير الآن إلى الخلية التي قيمتها \`P4(4)\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"2"}],["removed",{"t":"v","s":"1"}],["prev",{"t":"ref","id":5}],["cur",{"t":"ref","id":3}]]}]},
+{"l":10,"n":"الشرط \`cur != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":12,"n":"الشرط \`cur.GetValue().GetWeight() == w\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":14,"n":"قيمة \`count\` تزيد بواحد وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"3"}],["removed",{"t":"v","s":"1"}],["prev",{"t":"ref","id":5}],["cur",{"t":"ref","id":3}]]}]},
+{"l":15,"n":"الشرط \`count >= k\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":17,"n":"قيمة \`removed\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"3"}],["removed",{"t":"v","s":"2"}],["prev",{"t":"ref","id":5}],["cur",{"t":"ref","id":3}]]}]},
+{"l":18,"n":"الشرط \`prev == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":21,"n":"الخلية \`prev\` (قيمتها \`P3(7)\`) تشير الآن إلى \`null\`.","o":0,"h":[{"id":3,"k":"node","v":"P4(4)","next":null},{"id":5,"k":"node","v":"P3(7)","next":null},{"id":9,"k":"node","v":"P1(4)","next":5},{"id":10,"k":"obj","type":"Truck","fields":[["lst",{"t":"ref","id":9}]]}]},
+{"l":22,"n":"\`cur\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"0"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"4"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"3"}],["removed",{"t":"v","s":"2"}],["prev",{"t":"ref","id":5}],["cur",{"t":"null"}]]}],"h":[{"id":5,"k":"node","v":"P3(7)","next":null},{"id":9,"k":"node","v":"P1(4)","next":5},{"id":10,"k":"obj","type":"Truck","fields":[["lst",{"t":"ref","id":9}]]}]},
+{"l":23,"n":"\`continue\`: ننتقل إلى الدورة التالية.","o":0},
+{"l":10,"n":"الشرط \`cur != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":29,"n":"العملية \`RemoveFrom\` تُعيد \`2\`.","o":0},
+{"l":39,"n":"قيمة \`sum\` كانت \`0\` وتصبح \`8\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":9}],["w",{"t":"v","s":"4"}]]}]},
+{"l":40,"n":"\`p\` يشير الآن إلى الخلية التي قيمتها \`P3(7)\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":5}],["w",{"t":"v","s":"4"}]]}]},
+{"l":36,"n":"الشرط \`p != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":5}]]}]},
+{"l":38,"n":"\`w = 7\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":5}],["w",{"t":"v","s":"7"}]]}]},
+{"l":6,"n":"تبدأ العملية \`RemoveFrom\` مع \`w = 7\`، \`k = 2\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":5}],["w",{"t":"v","s":"7"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"7"}],["k",{"t":"v","s":"2"}]]}]},
+{"l":8,"n":"\`count = 0\`. \`removed = 0\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":5}],["w",{"t":"v","s":"7"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"7"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"0"}],["removed",{"t":"v","s":"0"}]]}]},
+{"l":9,"n":"\`prev\` يشير الآن إلى \`null\`. \`cur\` يشير الآن إلى الخلية التي قيمتها \`P1(4)\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":5}],["w",{"t":"v","s":"7"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"7"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"0"}],["removed",{"t":"v","s":"0"}],["prev",{"t":"null"}],["cur",{"t":"ref","id":9}]]}]},
+{"l":10,"n":"الشرط \`cur != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":12,"n":"الشرط \`cur.GetValue().GetWeight() == w\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":26,"n":"\`prev\` يشير الآن إلى الخلية التي قيمتها \`P1(4)\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":5}],["w",{"t":"v","s":"7"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"7"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"0"}],["removed",{"t":"v","s":"0"}],["prev",{"t":"ref","id":9}],["cur",{"t":"ref","id":9}]]}]},
+{"l":27,"n":"\`cur\` يشير الآن إلى الخلية التي قيمتها \`P3(7)\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":5}],["w",{"t":"v","s":"7"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"7"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"0"}],["removed",{"t":"v","s":"0"}],["prev",{"t":"ref","id":9}],["cur",{"t":"ref","id":5}]]}]},
+{"l":10,"n":"الشرط \`cur != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":12,"n":"الشرط \`cur.GetValue().GetWeight() == w\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":14,"n":"قيمة \`count\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":5}],["w",{"t":"v","s":"7"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"7"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"1"}],["removed",{"t":"v","s":"0"}],["prev",{"t":"ref","id":9}],["cur",{"t":"ref","id":5}]]}]},
+{"l":15,"n":"الشرط \`count >= k\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":26,"n":"\`prev\` يشير الآن إلى الخلية التي قيمتها \`P3(7)\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":5}],["w",{"t":"v","s":"7"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"7"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"1"}],["removed",{"t":"v","s":"0"}],["prev",{"t":"ref","id":5}],["cur",{"t":"ref","id":5}]]}]},
+{"l":27,"n":"\`cur\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":5}],["w",{"t":"v","s":"7"}]]},{"name":"RemoveFrom","vars":[["this",{"t":"ref","id":10}],["w",{"t":"v","s":"7"}],["k",{"t":"v","s":"2"}],["count",{"t":"v","s":"1"}],["removed",{"t":"v","s":"0"}],["prev",{"t":"ref","id":5}],["cur",{"t":"null"}]]}]},
+{"l":10,"n":"الشرط \`cur != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":29,"n":"العملية \`RemoveFrom\` تُعيد \`0\`.","o":0},
+{"l":39,"n":"قيمة \`sum\` كانت \`8\` وتصبح \`8\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"ref","id":5}],["w",{"t":"v","s":"7"}]]}]},
+{"l":40,"n":"\`p\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"null"}],["w",{"t":"v","s":"7"}]]}]},
+{"l":36,"n":"الشرط \`p != null\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]},{"name":"RemoveRepeats","vars":[["this",{"t":"ref","id":10}],["sum",{"t":"v","s":"8"}],["p",{"t":"null"}]]}]},
+{"l":42,"n":"العملية \`RemoveRepeats\` تُعيد \`8\`.","o":0},
+{"l":0,"n":"نطبع: \`8\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":10}]]}]}
+]`)
+                },
+                "hints": [
+                  "عندما تصل إلى طرد وزنه `w`، ما العدد الذي يقرّر هل يبقى أم يُحذف؟",
+                  "كي تحذف حلقة تحتاج إلى الحلقة التي قبلها. ماذا يشير إليه المؤشّر السابق عندما تقف على الحلقة الأولى؟ وأين يقف بعد الحذف؟",
+                  "في البند ب اختر قيمة `k` بحيث يبقى طرد واحد من كل وزن. انتبه: ماذا تُعيد `RemoveFrom`، وماذا يطلب البند ب؟"
+                ],
+                "after": [
+                  {
+                    "kind": "chain",
+                    "label": "بعد ⁦RemoveFrom(12, 2)⁩",
+                    "items": [
+                      12,
+                      7,
+                      5,
+                      7
+                    ],
+                    "pointers": [
+                      [
+                        "lst",
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "chain",
+                    "label": "بعد ⁦RemoveFrom(12, 1)⁩: الحلقة الأولى حُذفت",
+                    "items": [
+                      7,
+                      5,
+                      7
+                    ],
+                    "pointers": [
+                      [
+                        "lst",
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "chain",
+                    "label": "بعد ⁦RemoveRepeats()⁩",
+                    "items": [
+                      12,
+                      7,
+                      5
+                    ],
+                    "pointers": [
+                      [
+                        "lst",
+                        0
+                      ]
+                    ]
+                  }
+                ],
+                "efficiency": "نسمّي عدد الطرود `n`. في `RemoveFrom` مرور واحد: `O(n)`. في `RemoveRepeats` نستدعيها مرّة لكل وزن مختلف. إذا كانت كل الأوزان مختلفة نستدعيها `n` مرّات، لذلك أسوأ حالة `O(n²)`.",
+                "tests": [
+                  {
+                    "given": "أوزان `4,4,7`، مع `w = 4` و `k = 1`: حذف أوّل حلقتين",
+                    "result": "`2 ↵ P3(7) → null`"
+                  },
+                  {
+                    "given": "أوزان `3,4,4,4`، مع `w = 4` و `k = 2`: حلقتان متجاورتان في النهاية",
+                    "result": "`2 ↵ P1(3) → P2(4) → null`"
+                  },
+                  {
+                    "given": "الوزن غير موجود: أوزان `3,5`، مع `w = 9` و `k = 1`",
+                    "result": "`0 ↵ P1(3) → P2(5) → null`"
+                  },
+                  {
+                    "given": "`RemoveRepeats` على طرد واحد: وزنه 6",
+                    "result": "`0 ↵ P1(6) → null`"
+                  },
+                  {
+                    "given": "`RemoveRepeats`، كل الأوزان متساوية: `5,5,5`",
+                    "result": "`10 ↵ P1(5) → null`"
+                  }
+                ],
+                "mistakes": [
+                  "تحريك `prev` بعد الحذف: يشير إلى حلقة محذوفة. إذا كانت الحلقة التالية أيضًا للحذف، تبقى في السلسلة.",
+                  "إعادة العدّاد إلى 0 بعد كل حذف: الطرد التالي بنفس الوزن يبقى في السلسلة.",
+                  "حذف الطرد عندما `count > k`: يبقى `k` طرود بدل `k - 1`.",
+                  "في البند ب، جمع عدد الطرود المحذوفة بدل أوزانها: في مثال السؤال نحصل على 4 بدل 43."
+                ],
+                "alternative": {
+                  "why": "ما يتغيّر هنا هو `RemoveFrom` فقط: ضعها مكان العملية التي في الحل، واترك باقي الفئة كما هو هناك. الفكرة بلا `continue`: نقرّر أوّلًا هل نحذف، ثم نكتب `if` و `else`، ونتقدّم في سطر واحد، هو السطر الأخير داخل `while`. هكذا نرى بوضوح أن `prev` يتحرّك فقط عندما لا نحذف.",
+                  "code": "public class Truck\n{\n    private Node<Parcel> lst;\n    public Truck(Node<Parcel> lst) { this.lst = lst; }\n\n    public int RemoveFrom(int w, int k)\n    {\n        int count = 0, removed = 0;\n        Node<Parcel> prev = null, cur = lst;\n        while (cur != null)\n        {\n            bool same = cur.GetValue().GetWeight() == w;\n            if (same)\n                count++;\n            if (same && count >= k)\n            {\n                removed++;\n                if (prev == null)\n                    lst = cur.GetNext();\n                else\n                    prev.SetNext(cur.GetNext());\n            }\n            else\n                prev = cur;\n            cur = cur.GetNext();\n        }\n        return removed;\n    }\n\n    public override string ToString()\n    {\n        string s = \"\";\n        for (Node<Parcel> p = lst; p != null; p = p.GetNext())\n            s += p.GetValue() + \" → \";\n        return s + \"null\";\n    }\n}"
+                },
+                "runs": true
+              },
+              "fallback": {
+                "text": "حل السؤال: نمرّ على السلسلة بمؤشّرين: cur هو الحلقة الحاليّة، و prev هو الحلقة الباقية التي قبلها. لكل طرد وزنه w نزيد العدّاد. ما دام العدّاد أصغر من k نترك الطرد في السلسلة. إذا وصل العدّاد إلى k أو أكثر نحذف الحلقة: نغيّر lst إذا كانت الأولى، وإلا نربط prev بالحلقة التالية. بعد الحذف يتقدّم cur فقط. prev يبقى في مكانه. في البند ب نمرّ على السلسلة، ولكل طرد وزنه w نستدعي RemoveFrom(w, 2). الطرد الذي نقف عليه هو الأوّل بهذا الوزن، فلا يُحذف. العملية تُعيد عدد الطرود المحذوفة، ولكل منها وزن w. لذلك نجمع w مضروبًا بهذا العدد."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-h05",
+              "type": "heading",
+              "level": 2,
+              "text": "سؤال مشابه من إعداد الكتاب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-h06",
               "type": "callout",
-              "kind": "tip",
-              "title": "فكرة الحل",
+              "kind": "warning",
+              "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "أ.",
-                  "style": "strong"
-                },
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-h07",
+              "type": "heading",
+              "level": 3,
+              "text": "مستوى البجروت — لوحة المفاتيح العالقة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-h08",
+              "type": "text",
+              "spans": [
                 {
-                  "text": " نمرّ على السلسلة بمؤشّرَين: "
-                },
-                {
-                  "text": "cur",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " (الحلقة الحاليّة) و "
-                },
-                {
-                  "text": "prev",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " (التي قبلها). لكل طرد وزنه "
-                },
-                {
-                  "text": "w",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " نزيد عدّادًا؛ إذا وصل العدّاد إلى "
+                  "text": "لوحة مفاتيح قديمة تكتب أحيانًا نفس الحرف مرّات كثيرة متتالية. النصّ محفوظ في سلسلة حلقات من أحرف. اكتب عملية تصلح النصّ: من كل مجموعة أحرف متساوية ومتجاورة يبقى "
                 },
                 {
                   "text": "k",
                   "dir": "ltr"
                 },
                 {
-                  "text": " أو أكثر نحذف الحلقة: إذا كانت الأولى نغيّر "
-                },
-                {
-                  "text": "lst",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، وإلّا "
-                },
-                {
-                  "text": "prev.SetNext(cur.GetNext())",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". "
-                },
-                {
-                  "text": "ب.",
-                  "style": "strong"
-                },
-                {
-                  "text": " نمرّ على السلسلة، ولكل طرد نستدعي "
-                },
-                {
-                  "text": "RemoveFrom(w, 2)",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " ونجمع "
-                },
-                {
-                  "text": "w",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " مضروبًا بعدد المحذوفين. اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": " أحرف على الأكثر، والباقي يُحذف. نفس الحرف يمكن أن يظهر مرّة أخرى في مكان بعيد، وعندها نبدأ العدّ من جديد. تُعيد العملية عدد الأحرف التي حُذفت."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m09-l02-p02-b20",
+              "id": "m09-l02-p02-h09",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public class Parcel\n{\n    private string code;\n    private int weight;\n    public Parcel(string code, int weight) { this.code = code; this.weight = weight; }\n    public string GetCode() { return code; }\n    public int GetWeight() { return weight; }\n}\n\npublic class Truck\n{\n    private Node<Parcel> lst;\n    public Truck(Node<Parcel> lst) { this.lst = lst; }\n\n    // أ: تُبقي أوّل k-1 طرود وزنها w، وتحذف باقي الطرود التي وزنها w\n    public int RemoveFrom(int w, int k)\n    {\n        int count = 0, removed = 0;\n        Node<Parcel> prev = null, cur = lst;\n        while (cur != null)\n        {\n            if (cur.GetValue().GetWeight() == w)\n            {\n                count++;\n                if (count >= k)             // الطرد رقم k بهذا الوزن وما بعده: نحذف\n                {\n                    removed++;\n                    if (prev == null)\n                        lst = cur.GetNext();         // حذف الحلقة الأولى\n                    else\n                        prev.SetNext(cur.GetNext());\n                    cur = cur.GetNext();\n                    continue;                        // prev لا يتغيّر\n                }\n            }\n            prev = cur;\n            cur = cur.GetNext();\n        }\n        return removed;\n    }\n\n    // ب: من كل وزن يبقى الطرد الأوّل فقط؛ تُعيد مجموع أوزان المحذوفين\n    public int RemoveRepeats()\n    {\n        int sum = 0;\n        Node<Parcel> p = lst;\n        while (p != null)\n        {\n            int w = p.GetValue().GetWeight();\n            sum += w * RemoveFrom(w, 2);    // p هو الطرد الأوّل الباقي بهذا الوزن\n            p = p.GetNext();\n        }\n        return sum;\n    }\n\n    public override string ToString()\n    {\n        string s = \"\";\n        for (Node<Parcel> p = lst; p != null; p = p.GetNext())\n            s += p.GetValue().GetCode() + \"(\" + p.GetValue().GetWeight() + \") → \";\n        return s + \"null\";\n    }\n}\n\npublic class Program\n{\n    // سلسلة الامتحان من جديد في كل مرّة\n    static Truck Example()\n    {\n        string[] codes = { \"P1\", \"P2\", \"P3\", \"P4\", \"P5\", \"P6\", \"P7\" };\n        int[] weights = { 12, 7, 12, 5, 12, 7, 12 };\n        Node<Parcel> lst = null;\n        for (int i = codes.Length - 1; i >= 0; i--)\n            lst = new Node<Parcel>(new Parcel(codes[i], weights[i]), lst);\n        return new Truck(lst);\n    }\n\n    static void Main()\n    {\n        Truck t = Example();\n        Console.WriteLine(\"lst: \" + t);\n        Console.WriteLine(\"RemoveFrom(12, 2) = \" + t.RemoveFrom(12, 2) + \" : \" + t);\n        t = Example();\n        Console.WriteLine(\"RemoveFrom(12, 1) = \" + t.RemoveFrom(12, 1) + \" : \" + t);\n        t = Example();\n        Console.WriteLine(\"RemoveFrom(12, 3) = \" + t.RemoveFrom(12, 3) + \" : \" + t);\n        t = Example();\n        Console.WriteLine(\"RemoveFrom(7, 3) = \" + t.RemoveFrom(7, 3) + \" : \" + t);\n        t = Example();\n        Console.WriteLine(\"RemoveRepeats() = \" + t.RemoveRepeats() + \" : \" + t);\n    }\n}",
+              "code": "public static int FixText(Node<char> lst, int k)",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-h10",
+              "type": "table",
+              "headers": [
+                "",
+                "التفصيل"
+              ],
+              "rows": [
+                [
+                  "المعطى",
+                  "سلسلة حلقات ⁦lst⁩ من أحرف، ليست فارغة، وعدد ⁦k⁩ أكبر من 0."
+                ],
+                [
+                  "المطلوب",
+                  "عدد الأحرف المحذوفة. السلسلة ⁦lst⁩ تتغيّر."
+                ],
+                [
+                  "هل يجب أن يبقى المبنى الأصلي؟",
+                  "لا، يجوز أن يتغيّر."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-h11",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "المثال: قبل وبعد",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "chain",
+                    "label": "قبل: ⁦k = 2⁩",
+                    "items": [
+                      "c",
+                      "o",
+                      "o",
+                      "o",
+                      "l",
+                      "l",
+                      "l",
+                      "l",
+                      "o"
+                    ],
+                    "pointers": [
+                      [
+                        "lst",
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "chain",
+                    "label": "بعد: حُذفت 3 أحرف",
+                    "items": [
+                      "c",
+                      "o",
+                      "o",
+                      "l",
+                      "l",
+                      "o"
+                    ],
+                    "pointers": [
+                      [
+                        "lst",
+                        0
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: سلسلة خلايا: c ← o ← o ← o ← l ← l ← l ← l ← o ← null (قبل: ⁦k = 2⁩)؛ سلسلة خلايا: c ← o ← o ← l ← l ← o ← null (بعد: حُذفت 3 أحرف)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic void Print(Node<char> p)\n{\n    while (p != null)\n    {\n        Console.Write(p.GetValue());\n        p = p.GetNext();\n    }\n    Console.WriteLine();\n}\n\nstatic void Main()\n{\n    {   // مثال\n        Node<char> a = new Node<char>('c', new Node<char>('o', new Node<char>('o', new Node<char>('o', new Node<char>('l', new Node<char>('l', new Node<char>('l', new Node<char>('l', new Node<char>('o')))))))));\n        Console.WriteLine(FixText(a, 2));\n        Print(a);\n        // المتوقّع:\n        //   3\n        //   coollo\n    }\n    {   // حرف واحد: a، k = 1\n        Node<char> a = new Node<char>('a');\n        Console.WriteLine(FixText(a, 1));\n        Print(a);\n        // المتوقّع:\n        //   0\n        //   a\n    }\n    {   // كل الأحرف متساوية: zzzz، k = 1\n        Node<char> a = new Node<char>('z', new Node<char>('z', new Node<char>('z', new Node<char>('z'))));\n        Console.WriteLine(FixText(a, 1));\n        Print(a);\n        // المتوقّع:\n        //   3\n        //   z\n    }\n    {   // الحرف يعود في مكان آخر: aabaa، k = 2\n        Node<char> a = new Node<char>('a', new Node<char>('a', new Node<char>('b', new Node<char>('a', new Node<char>('a')))));\n        Console.WriteLine(FixText(a, 2));\n        Print(a);\n        // المتوقّع:\n        //   0\n        //   aabaa\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-h12",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل: لوحة المفاتيح العالقة",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نبدأ مع "
+                    },
+                    {
+                      "text": "prev",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " في الحلقة الأولى، و "
+                    },
+                    {
+                      "text": "cur",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " في الثانية، والعدّاد 1."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "إذا كان الحرف يساوي حرف "
+                    },
+                    {
+                      "text": "prev",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نزيد العدّاد، وإلا نعيده إلى 1."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "إذا أصبح العدّاد أكبر من "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نحذف الحلقة، و "
+                    },
+                    {
+                      "text": "prev",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لا يتحرّك. وإلا يتقدّم "
+                    },
+                    {
+                      "text": "prev",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "المقارنة مع "
+                    },
+                    {
+                      "text": "prev",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " صحيحة بعد الحذف أيضًا: "
+                    },
+                    {
+                      "text": "prev",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " هو آخر حرف بقي من نفس المجموعة."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static int FixText(Node<char> lst, int k)\n{\n    int count = 1, removed = 0;\n    Node<char> prev = lst, cur = lst.GetNext();\n    while (cur != null)\n    {\n        if (cur.GetValue() == prev.GetValue())\n            count++;\n        else\n            count = 1;\n        if (count > k)\n        {\n            prev.SetNext(cur.GetNext());\n            removed++;\n        }\n        else\n            prev = cur;\n        cur = cur.GetNext();\n    }\n    return removed;\n}",
+                "hints": [
+                  "متى يعود العدّاد إلى 1؟ مع أي حلقة تقارن الحلقة الحاليّة؟",
+                  "الحلقة الأولى لا تُحذف أبدًا، لأن `k` أكبر من 0. لذلك يمكن أن تبدأ من الحلقة الثانية، و `prev` هو الأولى."
+                ],
+                "efficiency": "`n` هو عدد الحلقات. مرور واحد، وفي كل حلقة عمل ثابت: `O(n)`.",
+                "tests": [
+                  {
+                    "given": "حرف واحد: `a`، `k = 1`",
+                    "result": "`0 ↵ a`"
+                  },
+                  {
+                    "given": "كل الأحرف متساوية: `zzzz`، `k = 1`",
+                    "result": "`3 ↵ z`"
+                  },
+                  {
+                    "given": "الحرف يعود في مكان آخر: `aabaa`، `k = 2`",
+                    "result": "`0 ↵ aabaa`"
+                  }
+                ],
+                "mistakes": [
+                  "عدّ كل ظهور للحرف في السلسلة كلها: نحذف أحرفًا بعيدة ليست متجاورة.",
+                  "تحريك `prev` بعد الحذف: يشير إلى حلقة محذوفة. إذا كان الحرف التالي أيضًا للحذف، يبقى في السلسلة."
+                ]
+              },
+              "fallback": {
+                "text": "حل السؤال: نبدأ مع prev في الحلقة الأولى، و cur في الثانية، والعدّاد 1. إذا كان الحرف يساوي حرف prev نزيد العدّاد، وإلا نعيده إلى 1. إذا أصبح العدّاد أكبر من k نحذف الحلقة، و prev لا يتحرّك. وإلا يتقدّم prev. المقارنة مع prev صحيحة بعد الحذف أيضًا: prev هو آخر حرف بقي من نفس المجموعة."
+              },
               "origin": "teacher-enrichment"
             }
           ]
@@ -1602,6 +2550,37 @@ const m09: ContentModule = {
             "sourceNote": "علم الحاسوب، نموذج 899271، الفصل الأوّل: مبنى المعطيات — امتحان تجريبي 6"
           },
           "blocks": [
+            {
+              "id": "m09-l02-p03-h01",
+              "type": "table",
+              "headers": [
+                "بطاقة السؤال",
+                ""
+              ],
+              "rows": [
+                [
+                  "المصدر",
+                  "امتحان تجريبي 6، السؤال 3 (تجريبي، ليس بجروت رسميًّا)"
+                ],
+                [
+                  "الموضوع",
+                  "شجرة ثنائيّة: فحص كل المسارات من الجذر إلى الأوراق"
+                ],
+                [
+                  "المهارات",
+                  "التمييز بين ورقة وابن وحيد وابنين، عملية تراجعية تحمل رصيدًا، بناء شجرة حسب شروط، فحص يجب أن يتحقّق في كل المسارات"
+                ],
+                [
+                  "المستوى (تقدير الكتاب)",
+                  "متوسط"
+                ],
+                [
+                  "راجع قبل الحل",
+                  "في كتاب «مبنى المعطيات»: الوحدة 6، صفحة «الشجرة الثنائية ومصطلحاتها»؛ الوحدة 6، صفحة «المبنى التراجعي: مجموع القيم وعدد الخلايا»؛ الوحدة 6، صفحة «أسئلة كتابة محلولة»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m09-l02-p03-b01",
               "type": "text",
@@ -1894,15 +2873,77 @@ const m09: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m09-l02-p03-h02",
+              "type": "heading",
+              "level": 3,
+              "text": "قبل أن تكتب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-h03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "مرّ بإصبعك على كل مسار من الجذر إلى ورقة. في كل مسار أحِط العُقد التي لها ابن وحيد."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-h04",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "شجرة المثال: الأرقام هي أسماء العُقد",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "tree",
+                    "label": "الجذر هو العقدة 1",
+                    "tree": [
+                      1,
+                      2,
+                      [
+                        3,
+                        [
+                          4,
+                          [
+                            5,
+                            null,
+                            7
+                          ],
+                          6
+                        ],
+                        null
+                      ]
+                    ],
+                    "pointers": [
+                      [
+                        "root",
+                        ""
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: شجرة ثنائية (الجذر هو العقدة 1)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m09-l02-p03-b08",
               "type": "practice",
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "كم عقدة لها ابن وحيد توجد في شجرة المثال كلّها؟",
-                "answer": "2",
+                "prompt": "كم مسارًا من الجذر إلى ورقة في شجرة المثال فيه عقدة واحدة بالضبط لها ابن وحيد؟",
+                "answer": "1",
                 "feedback": {
-                  "explanation": "نفحص كل عقدة: 1 لها ابنان، 2 ورقة، 3 لها ابن أيسر فقط (ابن وحيد)، 4 لها ابنان، 5 لها ابن أيمن فقط (ابن وحيد)، 6 و 7 ورقتان.\nإذن عقدتان: 3 و 5، وكلتاهما في المسار المُبرَز ⁦1 → 3 → 4 → 5 → 7⁩."
+                  "explanation": "العُقد التي لها ابن وحيد هي 3 (ابن أيسر فقط) و 5 (ابن أيمن فقط). في الشجرة ثلاث ورقات، إذن ثلاثة مسارات:\nالمسار ⁦1 → 2⁩: لا توجد فيه عقدة كهذه.\nالمسار ⁦1 → 3 → 4 → 6⁩: توجد فيه عقدة واحدة، 3.\nالمسار ⁦1 → 3 → 4 → 5 → 7⁩: توجد فيه عقدتان، 3 و 5.\nإذن مسار واحد فقط."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1913,10 +2954,10 @@ const m09: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "شجرة المثال هي «شجرة ⁦3⁩-متناثرة».",
+                "prompt": "إذا حذفنا العقدة 7 من شجرة المثال، نحصل على «شجرة ⁦1⁩-متناثرة».",
                 "answer": true,
                 "feedback": {
-                  "explanation": "في كل مسار من الجذر إلى ورقة توجد على الأكثر عقدتان لهما ابن وحيد (المسار المُبرَز فيه عقدتان، والمسار ⁦1 → 2⁩ لا شيء فيه).\n⁦2 ≤ 3⁩، إذن هي «شجرة ⁦3⁩-متناثرة» — ومن التعريف: كل شجرة ⁦K⁩-متناثرة هي أيضًا ⁦(K + 1)⁩-متناثرة."
+                  "explanation": "بعد حذف العقدة 7 تصبح العقدة 5 ورقة، فلا تُحسب بعد الآن: ليس لها أيّ ابن.\nتبقى عقدة واحدة لها ابن وحيد: العقدة 3. في كل مسار توجد إذن على الأكثر عقدة واحدة كهذه.\n⁦1 ≤ 1⁩، إذن هي «شجرة ⁦1⁩-متناثرة» — ومن التعريف: كل شجرة ⁦K⁩-متناثرة هي أيضًا ⁦(K + 1)⁩-متناثرة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1963,24 +3004,24 @@ const m09: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. كانت فيها عقدة واحدة فقط"
+                    "text": "أ. كانت فيها عقدة واحدة فقط، وهذه العقدة هي الجذر والورقة معًا"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. لم تكن فيها أيّ عقدة لها ابن وحيد: لكل عقدة ابنان أو لا ابن لها",
+                    "text": "ب. كان لكل عقدة فيها ابنان أو لا ابن لها، أيًّا كان مستوى الأوراق",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "ج. كانت كل أوراقها في نفس المستوى"
+                    "text": "ج. كانت كل أوراقها في نفس المستوى، وكل مستوى فيها ممتلئًا بالعُقد"
                   },
                   {
                     "id": "o4",
-                    "text": "د. كان لكل عقدة ابن أيسر"
+                    "text": "د. كان في كل مسار فيها عقدة واحدة على الأكثر لها ابن وحيد"
                   }
                 ],
                 "feedback": {
-                  "explanation": "⁦K = 0⁩ معناه: في كل مسار من الجذر إلى ورقة لا توجد ولا عقدة لها ابن وحيد.\nكل عقدة في الشجرة موجودة في مسار ما من الجذر إلى ورقة، إذن لا توجد في الشجرة كلّها عقدة لها ابن وحيد.\nالشجرة التي فيها عقدة واحدة هي مثال واحد فقط لذلك (الجذر ورقة)، وليست الحالة الوحيدة."
+                  "explanation": "⁦K = 0⁩ معناه: في كل مسار من الجذر إلى ورقة لا توجد ولا عقدة لها ابن وحيد.\nكل عقدة في الشجرة موجودة في مسار ما من الجذر إلى ورقة، إذن لا توجد في الشجرة كلّها عقدة لها ابن وحيد.\nالشجرة التي فيها عقدة واحدة، أو التي كل مستوياتها ممتلئة، هي أمثلة فقط لذلك، وليست الحالة الوحيدة. والخيار الأخير يصف «شجرة ⁦1⁩-متناثرة»."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1991,15 +3032,15 @@ const m09: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في الحلّ التراجعيّ ⁦IsSparseK(t, k)⁩: ماذا نفعل عندما تكون للعقدة ⁦t⁩ ابن وحيد ⁦c⁩؟",
+                "prompt": "في الحلّ التراجعيّ ⁦IsSparseK(t, k)⁩: ماذا نفعل عندما يكون للعقدة ⁦t⁩ ابن وحيد ⁦c⁩؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. نُعيد ⁦IsSparseK(c, k)⁩"
+                    "text": "أ. نُعيد ⁦IsSparseK(c, k)⁩؛ العقدة ⁦t⁩ تُحسب عندما نصل إلى الورقة"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. نُعيد ⁦false⁩ دائمًا"
+                    "text": "ب. إذا كان ⁦k == 1⁩ نُعيد ⁦false⁩، وإلّا نُعيد ⁦IsSparseK(c, k − 1)⁩"
                   },
                   {
                     "id": "o3",
@@ -2008,11 +3049,11 @@ const m09: ContentModule = {
                   },
                   {
                     "id": "o4",
-                    "text": "د. نُعيد ⁦IsSparseK(c, k + 1)⁩"
+                    "text": "د. إذا كان ⁦k == 0⁩ نُعيد ⁦true⁩، وإلّا نُعيد ⁦IsSparseK(c, k − 1)⁩"
                   }
                 ],
                 "feedback": {
-                  "explanation": "العقدة t نفسها هي عقدة لها ابن وحيد في كل مسار يمرّ بها. إذا لم يبقَ لنا \"رصيد\" (⁦k == 0⁩) فالمسار فيه عُقد كهذه أكثر من المسموح: false.\nوإلّا نستهلك واحدًا من الرصيد ونفحص الشجرة الجزئيّة التي تبدأ بالابن: ⁦IsSparseK(c, k − 1)⁩.\nعقدة لها ابنان لا تستهلك من الرصيد: نفحص الابنَين بنفس k، ويجب أن يكون كلاهما صحيحًا. والورقة تُعيد true."
+                  "explanation": "العقدة t نفسها هي عقدة لها ابن وحيد في كل مسار يمرّ بها. إذا لم يبقَ لنا \"رصيد\" (⁦k == 0⁩) فالمسار فيه عُقد كهذه أكثر من المسموح: false.\nوإلّا نستهلك واحدًا من الرصيد ونفحص الشجرة الجزئيّة التي تبدأ بالابن: ⁦IsSparseK(c, k − 1)⁩.\nإذا كان ⁦k == 1⁩ ما زال مسموحًا بعقدة واحدة، وهي t، لذلك لا نُعيد false فورًا.\nعقدة لها ابنان لا تستهلك من الرصيد: نفحص الابنَين بنفس k، ويجب أن يكون كلاهما صحيحًا. والورقة تُعيد true."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2033,73 +3074,560 @@ const m09: ContentModule = {
               "id": "m09-l02-p03-b14",
               "type": "heading",
               "level": 3,
-              "text": "الحل المقترح: برنامج كامل",
+              "text": "اكتب حلّك، ثم افتح الحل",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m09-l02-p03-b15",
+              "id": "m09-l02-p03-b16",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال 3",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "البند أ: نملأ ثلاثة مستويات، فنحصل على 7 عُقد. في المستوى الأخير نضع 3 عُقد، كل واحدة تحت أب آخر. هكذا يوجد 3 آباء لكل منهم ابن وحيد، وكل واحد في مسار آخر."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "البند ب: "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " هو عدد العُقد ذات الابن الوحيد التي ما زالت مسموحة في باقي المسار."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "الورقة تُعيد "
+                    },
+                    {
+                      "text": "true",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": انتهى المسار بلا مشكلة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "عقدة لها ابنان لا تُنقص من "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". نفحص الابنين مع نفس "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ويجب أن ينجح كلاهما."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "عقدة لها ابن وحيد: إذا كان "
+                    },
+                    {
+                      "text": "k = 0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نُعيد "
+                    },
+                    {
+                      "text": "false",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، وإلا نفحص الابن الموجود مع "
+                    },
+                    {
+                      "text": "k - 1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "برنامج الحل يفحص شجرة المثال والشجرة المقترحة، ويعدّ أيضًا العُقد والمستويات."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "// ب: هل في كل مسار من الجذر إلى ورقة على الأكثر k عُقد لها ابن وحيد؟\npublic static bool IsSparseK(BinNode<int> root, int k)\n{\n    if (!root.HasLeft() && !root.HasRight())          // ورقة\n        return true;\n    if (root.HasLeft() && root.HasRight())            // ابنان: لا نستهلك من k\n        return IsSparseK(root.GetLeft(), k) && IsSparseK(root.GetRight(), k);\n    if (k == 0)                                        // ابن وحيد ولم يبقَ رصيد\n        return false;\n    if (root.HasLeft())\n        return IsSparseK(root.GetLeft(), k - 1);\n    return IsSparseK(root.GetRight(), k - 1);\n}\n\n// للفحص: عدد العُقد، عدد المستويات، وعدد العُقد التي لها ابن وحيد\nstatic int Count(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Count(t.GetLeft()) + Count(t.GetRight());\n}\n\nstatic int Levels(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Math.Max(Levels(t.GetLeft()), Levels(t.GetRight()));\n}\n\nstatic int Singles(BinNode<int> t)\n{\n    if (t == null) return 0;\n    int me = 0;\n    if (t.HasLeft() != t.HasRight())\n        me = 1;\n    return me + Singles(t.GetLeft()) + Singles(t.GetRight());\n}\n\nstatic void Main()\n{\n    // شجرة المثال (العُقد مرقّمة 1–7)\n    BinNode<int> n5 = new BinNode<int>(null, 5, new BinNode<int>(7));\n    BinNode<int> n4 = new BinNode<int>(n5, 4, new BinNode<int>(6));\n    BinNode<int> n3 = new BinNode<int>(n4, 3, null);\n    BinNode<int> ex = new BinNode<int>(new BinNode<int>(2), 1, n3);\n    Console.WriteLine(\"شجرة المثال: عُقد = \" + Count(ex) + \", ابن وحيد = \" + Singles(ex));\n    for (int k = 0; k <= 3; k++)\n        Console.WriteLine(\"IsSparseK(ex, \" + k + \") = \" + IsSparseK(ex, k));\n\n    // أ: شجرة 1-متناثرة مقترحة\n    BinNode<int> n2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(8), 4, null), 2, new BinNode<int>(5));\n    BinNode<int> m3 = new BinNode<int>(new BinNode<int>(null, 6, new BinNode<int>(9)), 3,\n                                       new BinNode<int>(new BinNode<int>(10), 7, null));\n    BinNode<int> a = new BinNode<int>(n2, 1, m3);\n    Console.WriteLine(\"الشجرة المقترحة: عُقد = \" + Count(a) + \", مستويات = \" + Levels(a) + \", ابن وحيد = \" + Singles(a));\n    Console.WriteLine(\"IsSparseK(a, 1) = \" + IsSparseK(a, 1));\n    Console.WriteLine(\"IsSparseK(a, 0) = \" + IsSparseK(a, 0));\n}",
+                "checklist": [
+                  "في شجرتك للبند أ 10 عُقد بالضبط.",
+                  "في الشجرة 4 مستويات على الأكثر: الجذر، وثلاثة مستويات تحته.",
+                  "توجد عقدتان على الأقل، لكل واحدة منهما ابن وحيد.",
+                  "لا يوجد مسار من الجذر إلى ورقة فيه عقدتان كهاتين. افحص كل ورقة وحدها.",
+                  "في البند ب توجد حالات منفصلة: ورقة، ابنان، ابن وحيد."
+                ],
+                "trace": {
+                  "code": "// ب: هل في كل مسار من الجذر إلى ورقة على الأكثر k عُقد لها ابن وحيد؟\npublic static bool IsSparseK(BinNode<int> root, int k)\n{\n    if (!root.HasLeft() && !root.HasRight())          // ورقة\n        return true;\n    if (root.HasLeft() && root.HasRight())            // ابنان: لا نستهلك من k\n        return IsSparseK(root.GetLeft(), k) && IsSparseK(root.GetRight(), k);\n    if (k == 0)                                        // ابن وحيد ولم يبقَ رصيد\n        return false;\n    if (root.HasLeft())\n        return IsSparseK(root.GetLeft(), k - 1);\n    return IsSparseK(root.GetRight(), k - 1);\n}\n\n// للفحص: عدد العُقد، عدد المستويات، وعدد العُقد التي لها ابن وحيد\nstatic int Count(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Count(t.GetLeft()) + Count(t.GetRight());\n}\n\nstatic int Levels(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Math.Max(Levels(t.GetLeft()), Levels(t.GetRight()));\n}\n\nstatic int Singles(BinNode<int> t)\n{\n    if (t == null) return 0;\n    int me = 0;\n    if (t.HasLeft() != t.HasRight())\n        me = 1;\n    return me + Singles(t.GetLeft()) + Singles(t.GetRight());\n}",
+                  "program": "// ب: هل في كل مسار من الجذر إلى ورقة على الأكثر k عُقد لها ابن وحيد؟\npublic static bool IsSparseK(BinNode<int> root, int k)\n{\n    if (!root.HasLeft() && !root.HasRight())          // ورقة\n        return true;\n    if (root.HasLeft() && root.HasRight())            // ابنان: لا نستهلك من k\n        return IsSparseK(root.GetLeft(), k) && IsSparseK(root.GetRight(), k);\n    if (k == 0)                                        // ابن وحيد ولم يبقَ رصيد\n        return false;\n    if (root.HasLeft())\n        return IsSparseK(root.GetLeft(), k - 1);\n    return IsSparseK(root.GetRight(), k - 1);\n}\n\n// للفحص: عدد العُقد، عدد المستويات، وعدد العُقد التي لها ابن وحيد\nstatic int Count(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Count(t.GetLeft()) + Count(t.GetRight());\n}\n\nstatic int Levels(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Math.Max(Levels(t.GetLeft()), Levels(t.GetRight()));\n}\n\nstatic int Singles(BinNode<int> t)\n{\n    if (t == null) return 0;\n    int me = 0;\n    if (t.HasLeft() != t.HasRight())\n        me = 1;\n    return me + Singles(t.GetLeft()) + Singles(t.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> root = new BinNode<int>(new BinNode<int>(2), 1, new BinNode<int>(new BinNode<int>(new BinNode<int>(null, 5, new BinNode<int>(7)), 4, new BinNode<int>(6)), 3, null));\n    Console.WriteLine(IsSparseK(root, 1));\n}",
+                  "given": "شجرة المثال، مع `k = 1`.",
+                  "out": "False\n",
+                  "flow": {
+                    "calls": [
+                      [
+                        1,
+                        2
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        4
+                      ],
+                      null,
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        4,
+                        5
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        4,
+                        5,
+                        6
+                      ],
+                      null,
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        4,
+                        5
+                      ],
+                      [
+                        1,
+                        2,
+                        4
+                      ],
+                      [
+                        1,
+                        2
+                      ],
+                      [
+                        1
+                      ]
+                    ],
+                    "returns": [
+                      [
+                        5,
+                        "true"
+                      ],
+                      [
+                        18,
+                        "false"
+                      ],
+                      [
+                        19,
+                        "false"
+                      ],
+                      [
+                        20,
+                        "false"
+                      ],
+                      [
+                        21,
+                        "false"
+                      ]
+                    ]
+                  },
+                  "steps": JSON.parse(`[
+{"l":2,"n":"تبدأ العملية \`IsSparseK\` مع \`root\` = الخلية التي قيمتها \`1\`، \`k = 1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"6","l":null,"r":null},{"id":5,"k":"bin","v":"4","l":3,"r":4},{"id":6,"k":"bin","v":"3","l":5,"r":null},{"id":7,"k":"bin","v":"1","l":1,"r":6}]},
+{"l":4,"n":"الشرط \`!root.HasLeft() && !root.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"الشرط \`root.HasLeft() && root.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":2,"n":"تبدأ العملية \`IsSparseK\` مع \`root\` = الخلية التي قيمتها \`2\`، \`k = 1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":1}],["k",{"t":"v","s":"1"}]]}]},
+{"l":4,"n":"الشرط \`!root.HasLeft() && !root.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":5,"n":"العملية \`IsSparseK\` تُعيد \`true\`.","o":0},
+{"l":2,"n":"تبدأ العملية \`IsSparseK\` مع \`root\` = الخلية التي قيمتها \`3\`، \`k = 1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}]]}]},
+{"l":4,"n":"الشرط \`!root.HasLeft() && !root.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"الشرط \`root.HasLeft() && root.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"الشرط \`k == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"الشرط \`root.HasLeft()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":2,"n":"تبدأ العملية \`IsSparseK\` مع \`root\` = الخلية التي قيمتها \`4\`، \`k = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":5}],["k",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"الشرط \`!root.HasLeft() && !root.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"الشرط \`root.HasLeft() && root.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":2,"n":"تبدأ العملية \`IsSparseK\` مع \`root\` = الخلية التي قيمتها \`5\`، \`k = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":5}],["k",{"t":"v","s":"0"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":3}],["k",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"الشرط \`!root.HasLeft() && !root.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"الشرط \`root.HasLeft() && root.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"الشرط \`k == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"العملية \`IsSparseK\` تُعيد \`false\`.","o":0},
+{"l":7,"n":"العملية \`IsSparseK\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":5}],["k",{"t":"v","s":"0"}]]}]},
+{"l":11,"n":"العملية \`IsSparseK\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"العملية \`IsSparseK\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]}]},
+{"l":0,"n":"نطبع: \`False\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]}]}
+]`)
+                },
+                "hints": [
+                  "كم ابنًا يمكن أن يكون للعقدة؟ اكتب الحالات، وقرّر في كل حالة هل العقدة تُحسب في المسار.",
+                  "الشرط يخصّ كل مسار وحده، وليس الشجرة كلها. ماذا ننقل إلى الابن كي يعرف كم عقدة كهذه ما زالت مسموحة؟",
+                  "ابدأ بالورقة: ماذا تُعيد؟ عندما يوجد ابنان، هل يكفي أن ينجح أحدهما؟ وفي حالة الابن الوحيد لا تستدعِ العملية مع الابن غير الموجود."
+                ],
+                "after": [
+                  {
+                    "kind": "tree",
+                    "label": "شجرة مقترحة للبند أ: ثلاث عُقد لها ابن وحيد، 4 و 6 و 7",
+                    "tree": [
+                      1,
+                      [
+                        2,
+                        [
+                          4,
+                          8,
+                          null
+                        ],
+                        5
+                      ],
+                      [
+                        3,
+                        [
+                          6,
+                          null,
+                          9
+                        ],
+                        [
+                          7,
+                          10,
+                          null
+                        ]
+                      ]
+                    ],
+                    "hi": [
+                      "LL",
+                      "RL",
+                      "RR"
+                    ]
+                  }
+                ],
+                "efficiency": "نسمّي عدد العُقد `n`. نصل إلى كل عقدة مرّة واحدة على الأكثر، وفيها عمل ثابت: `O(n)`. إذا وجدنا مسارًا غير صحيح نتوقّف قبل أن نمرّ على كل العُقد.",
+                "tests": [
+                  {
+                    "given": "عقدة واحدة، `k = 0`",
+                    "result": "`True`"
+                  },
+                  {
+                    "given": "الجذر وابن أيمن فقط، `k = 0`",
+                    "result": "`False`"
+                  },
+                  {
+                    "given": "سلسلة من 4 عُقد، `k = 2`: فيها 3 عُقد لها ابن وحيد",
+                    "result": "`False`"
+                  },
+                  {
+                    "given": "نفس السلسلة، `k = 3`",
+                    "result": "`True`"
+                  },
+                  {
+                    "given": "الشجرة المقترحة للبند أ، `k = 1`",
+                    "result": "`True`"
+                  }
+                ],
+                "mistakes": [
+                  "عدّ العُقد ذات الابن الوحيد في كل الشجرة: في الشجرة المقترحة يوجد 3 كهذه، لكن في كل مسار واحدة فقط.",
+                  "كتابة `||` بدل `&&` عند وجود ابنين: يكفي عندها مسار واحد صحيح، والمطلوب كل المسارات.",
+                  "إنقاص `k` في كل عقدة، حتى عندما يوجد ابنان.",
+                  "استدعاء العملية مع الابن غير الموجود: `root` يساوي `null`، والبرنامج يتوقّف بخطأ.",
+                  "في البند أ، وضع الابن الوحيد تحت ابن وحيد آخر: في هذا المسار توجد عقدتان كهاتين."
+                ],
+                "alternative": {
+                  "why": "نحسب أكبر عدد من العُقد ذات الابن الوحيد في مسار واحد، ثم نقارنه مع `k` مرّة واحدة. هنا تصل العملية إلى `null` بأمان، فلا نحتاج حالات منفصلة. لكنها تمرّ دائمًا على كل الشجرة.",
+                  "code": "static int MaxSingles(BinNode<int> t)\n{\n    if (t == null)\n        return 0;\n    int me = 0;\n    if (t.HasLeft() != t.HasRight())      // ابن وحيد\n        me = 1;\n    return me + Math.Max(MaxSingles(t.GetLeft()), MaxSingles(t.GetRight()));\n}\n\npublic static bool IsSparseK(BinNode<int> root, int k)\n{\n    return MaxSingles(root) <= k;\n}"
+                },
+                "runs": true
+              },
+              "fallback": {
+                "text": "حل السؤال: البند أ: نملأ ثلاثة مستويات، فنحصل على 7 عُقد. في المستوى الأخير نضع 3 عُقد، كل واحدة تحت أب آخر. هكذا يوجد 3 آباء لكل منهم ابن وحيد، وكل واحد في مسار آخر. البند ب: k هو عدد العُقد ذات الابن الوحيد التي ما زالت مسموحة في باقي المسار. الورقة تُعيد true: انتهى المسار بلا مشكلة. عقدة لها ابنان لا تُنقص من k. نفحص الابنين مع نفس k، ويجب أن ينجح كلاهما. عقدة لها ابن وحيد: إذا كان k = 0 نُعيد false، وإلا نفحص الابن الموجود مع k - 1. برنامج الحل يفحص شجرة المثال والشجرة المقترحة، ويعدّ أيضًا العُقد والمستويات."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-h05",
+              "type": "heading",
+              "level": 2,
+              "text": "سؤال مشابه من إعداد الكتاب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-h06",
               "type": "callout",
-              "kind": "tip",
-              "title": "فكرة الحل",
+              "kind": "warning",
+              "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "أ.",
-                  "style": "strong"
-                },
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-h07",
+              "type": "heading",
+              "level": 3,
+              "text": "مستوى البجروت — نزهة سهلة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-h08",
+              "type": "text",
+              "spans": [
                 {
-                  "text": " شجرة مقترحة: الجذر 1 وابناه 2 و 3؛ للعقدة 2 الابنان 4 و 5، وللعقدة 3 الابنان 6 و 7 (ثلاثة مستويات ممتلئة، 7 عُقد). في المستوى الأخير (المستوى 3): للعقدة 4 ابن أيسر فقط 8، للعقدة 6 ابن أيمن فقط 9، للعقدة 7 ابن أيسر فقط 10؛ و 5 ورقة. فيها 10 عُقد، 4 مستويات، وثلاث عُقد لها ابن وحيد — كل واحدة منها في مسار آخر، إذن في كل مسار عقدة واحدة على الأكثر. "
-                },
-                {
-                  "text": "ب.",
-                  "style": "strong"
-                },
-                {
-                  "text": " تراجعيّة: الورقة تُعيد "
+                  "text": "خريطة متنزّه مرسومة كشجرة ثنائيّة. الجذر هو المدخل، وكل ورقة هي نقطة مشاهدة. قيمة كل عقدة هي درجة الصعوبة في المحطة. محطة صعوبتها أكبر من 5 هي محطة صعبة. اكتب عملية تُعيد "
                 },
                 {
                   "text": "true",
                   "dir": "ltr"
                 },
                 {
-                  "text": "؛ عقدة لها ابنان: كلا الابنَين بنفس "
+                  "text": " إذا وُجد مسار واحد على الأقل من المدخل إلى نقطة مشاهدة، فيه "
                 },
                 {
                   "text": "k",
                   "dir": "ltr"
                 },
                 {
-                  "text": "؛ عقدة لها ابن وحيد: إذا كان "
-                },
-                {
-                  "text": "k == 0",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " نُعيد "
-                },
-                {
-                  "text": "false",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، وإلّا نفحص الابن مع "
-                },
-                {
-                  "text": "k − 1",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". البرنامج يفحص شجرة المثال والشجرة المقترحة. اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": " محطات صعبة على الأكثر."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m09-l02-p03-b16",
+              "id": "m09-l02-p03-h09",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// ب: هل في كل مسار من الجذر إلى ورقة على الأكثر k عُقد لها ابن وحيد؟\npublic static bool IsSparseK(BinNode<int> root, int k)\n{\n    if (!root.HasLeft() && !root.HasRight())          // ورقة\n        return true;\n    if (root.HasLeft() && root.HasRight())            // ابنان: لا نستهلك من k\n        return IsSparseK(root.GetLeft(), k) && IsSparseK(root.GetRight(), k);\n    if (k == 0)                                        // ابن وحيد ولم يبقَ رصيد\n        return false;\n    BinNode<int> child = root.HasLeft() ? root.GetLeft() : root.GetRight();\n    return IsSparseK(child, k - 1);\n}\n\n// للفحص: عدد العُقد، عدد المستويات، وعدد العُقد التي لها ابن وحيد\nstatic int Count(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Count(t.GetLeft()) + Count(t.GetRight());\n}\n\nstatic int Levels(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Math.Max(Levels(t.GetLeft()), Levels(t.GetRight()));\n}\n\nstatic int Singles(BinNode<int> t)\n{\n    if (t == null) return 0;\n    int me = (t.HasLeft() != t.HasRight()) ? 1 : 0;\n    return me + Singles(t.GetLeft()) + Singles(t.GetRight());\n}\n\nstatic void Main()\n{\n    // شجرة المثال (العُقد مرقّمة 1–7)\n    BinNode<int> n5 = new BinNode<int>(null, 5, new BinNode<int>(7));\n    BinNode<int> n4 = new BinNode<int>(n5, 4, new BinNode<int>(6));\n    BinNode<int> n3 = new BinNode<int>(n4, 3, null);\n    BinNode<int> ex = new BinNode<int>(new BinNode<int>(2), 1, n3);\n    Console.WriteLine(\"شجرة المثال: عُقد = \" + Count(ex) + \", ابن وحيد = \" + Singles(ex));\n    for (int k = 0; k <= 3; k++)\n        Console.WriteLine(\"IsSparseK(ex, \" + k + \") = \" + IsSparseK(ex, k));\n\n    // أ: شجرة 1-متناثرة مقترحة\n    BinNode<int> n2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(8), 4, null), 2, new BinNode<int>(5));\n    BinNode<int> m3 = new BinNode<int>(new BinNode<int>(null, 6, new BinNode<int>(9)), 3,\n                                       new BinNode<int>(new BinNode<int>(10), 7, null));\n    BinNode<int> a = new BinNode<int>(n2, 1, m3);\n    Console.WriteLine(\"الشجرة المقترحة: عُقد = \" + Count(a) + \", مستويات = \" + Levels(a) + \", ابن وحيد = \" + Singles(a));\n    Console.WriteLine(\"IsSparseK(a, 1) = \" + IsSparseK(a, 1));\n    Console.WriteLine(\"IsSparseK(a, 0) = \" + IsSparseK(a, 0));\n}",
+              "code": "public static bool HasEasyPath(BinNode<int> t, int k)",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-h10",
+              "type": "table",
+              "headers": [
+                "",
+                "التفصيل"
+              ],
+              "rows": [
+                [
+                  "المعطى",
+                  "شجرة ثنائيّة ⁦t⁩ ليست فارغة، وعدد ⁦k⁩ ليس سالبًا."
+                ],
+                [
+                  "المطلوب",
+                  "⁦true⁩ إذا وُجد مسار مناسب، وإلا ⁦false⁩."
+                ],
+                [
+                  "هل يجب أن يبقى المبنى الأصلي؟",
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-h11",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "المثال: المحطات الصعبة ملوّنة",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "tree",
+                    "label": "مع ⁦k = 1⁩ يوجد مسار مناسب: 2 ثم 8 ثم 3",
+                    "tree": [
+                      2,
+                      [
+                        8,
+                        9,
+                        3
+                      ],
+                      [
+                        7,
+                        null,
+                        6
+                      ]
+                    ],
+                    "hi": [
+                      "L",
+                      "LL",
+                      "R",
+                      "RR"
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: شجرة ثنائية (مع ⁦k = 1⁩ يوجد مسار مناسب: 2 ثم 8 ثم 3)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(new BinNode<int>(9), 8, new BinNode<int>(3)), 2, new BinNode<int>(null, 7, new BinNode<int>(6)));\n        Console.WriteLine(HasEasyPath(t, 1));\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   True\n        //   False\n    }\n    {   // محطة واحدة سهلة: 4، k = 0\n        BinNode<int> t = new BinNode<int>(4);\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   True\n    }\n    {   // محطة واحدة صعبة: 9، k = 0\n        BinNode<int> t = new BinNode<int>(9);\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   False\n    }\n    {   // الجذر 1 وابن أيمن فقط قيمته 8، k = 0: الجهة الفارغة ليست مسارًا\n        BinNode<int> t = new BinNode<int>(null, 1, new BinNode<int>(8));\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   False\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-h12",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل: نزهة سهلة",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "إذا كانت العقدة صعبة نُنقص "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " بواحد. إذا أصبح "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " سالبًا نُعيد "
+                    },
+                    {
+                      "text": "false",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": لا فائدة من النزول أكثر."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "إذا وصلنا إلى ورقة و "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ليس سالبًا، وجدنا مسارًا مناسبًا."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "وإلا نفحص كل ابن موجود. يكفي أن ينجح واحد منهما."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static bool HasEasyPath(BinNode<int> t, int k)\n{\n    if (t.GetValue() > 5)\n        k--;\n    if (k < 0)\n        return false;\n    if (!t.HasLeft() && !t.HasRight())\n        return true;\n    if (t.HasLeft() && HasEasyPath(t.GetLeft(), k))\n        return true;\n    return t.HasRight() && HasEasyPath(t.GetRight(), k);\n}",
+                "hints": [
+                  "يكفي مسار واحد. أي إشارة منطقيّة تربط بين الابنين؟",
+                  "إذا كان للعقدة ابن أيمن فقط، لا يوجد مسار من جهة اليسار. ماذا يجب أن تُعيد هذه الجهة؟"
+                ],
+                "efficiency": "`n` هو عدد العُقد. نصل إلى كل عقدة مرّة واحدة على الأكثر: `O(n)`.",
+                "tests": [
+                  {
+                    "given": "محطة واحدة سهلة: 4، `k = 0`",
+                    "result": "`True`"
+                  },
+                  {
+                    "given": "محطة واحدة صعبة: 9، `k = 0`",
+                    "result": "`False`"
+                  },
+                  {
+                    "given": "الجذر 1 وابن أيمن فقط قيمته 8، `k = 0`: الجهة الفارغة ليست مسارًا",
+                    "result": "`False`"
+                  }
+                ],
+                "mistakes": [
+                  "إعادة `true` عند `null`: الجهة الفارغة تبدو مسارًا مناسبًا، مع أننا لم نصل إلى ورقة.",
+                  "كتابة `&&` بين الابنين: نطلب أن تكون كل المسارات سهلة، والمطلوب مسار واحد."
+                ]
+              },
+              "fallback": {
+                "text": "حل السؤال: إذا كانت العقدة صعبة نُنقص k بواحد. إذا أصبح k سالبًا نُعيد false: لا فائدة من النزول أكثر. إذا وصلنا إلى ورقة و k ليس سالبًا، وجدنا مسارًا مناسبًا. وإلا نفحص كل ابن موجود. يكفي أن ينجح واحد منهما."
+              },
               "origin": "teacher-enrichment"
             }
           ]

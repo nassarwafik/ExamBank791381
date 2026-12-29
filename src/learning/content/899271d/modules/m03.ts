@@ -586,17 +586,17 @@ const m03: ContentModule = {
           "text": "100 مؤشّر: واحد لكل خلية"
          },
          {
-          "id": "o2",
-          "text": "مؤشّر واحد إلى الخلية الأولى",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "مؤشّران: إلى الأولى وإلى الأخيرة"
          },
          {
           "id": "o4",
           "text": "لا نحتاج إلى أي مؤشّر"
+         },
+         {
+          "id": "o2",
+          "text": "مؤشّر واحد إلى الخلية الأولى",
+          "correct": true
          }
         ],
         "feedback": {
@@ -1056,13 +1056,13 @@ const m03: ContentModule = {
         "prompt": "لماذا نستعمل المؤشّر المساعد \u2066Last\u2069 ولا نقدّم \u2066Head\u2069 نفسه؟",
         "options": [
          {
-          "id": "o1",
-          "text": "لأنّ \u2066Head\u2069 لا يملك العملية \u2066SetNext\u2069"
-         },
-         {
           "id": "o2",
           "text": "لأنّ السلسلة تُعرف برأسها: لو تقدّم \u2066Head\u2069 لضاعت الخلايا الأولى",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "لأنّ \u2066Head\u2069 لا يملك العملية \u2066SetNext\u2069"
          },
          {
           "id": "o3",
@@ -1563,11 +1563,6 @@ const m03: ContentModule = {
         "prompt": "معطاة السلسلة \u2066Head = [4,9,2]\u2069. ماذا يطبع مقطع المجموع؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066Sum = 15\u2069",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "\u2066Sum = 3\u2069"
          },
@@ -1578,6 +1573,11 @@ const m03: ContentModule = {
          {
           "id": "o4",
           "text": "\u2066Sum = 0\u2069"
+         },
+         {
+          "id": "o1",
+          "text": "\u2066Sum = 15\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -1599,13 +1599,13 @@ const m03: ContentModule = {
           "text": "تُطبع الخلية الأولى مرة واحدة فقط"
          },
          {
+          "id": "o3",
+          "text": "خطأ في الترجمة"
+         },
+         {
           "id": "o2",
           "text": "حلقة لانهائية: \u2066Pos\u2069 يبقى على الخلية الأولى ولا يصير \u2066null\u2069 أبدًا",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "خطأ في الترجمة"
          },
          {
           "id": "o4",
@@ -1635,13 +1635,13 @@ const m03: ContentModule = {
         "prompt": "طالب كتب شرط الحلقة \u2066Pos.HasNext()\u2069 كما في المقطع أعلاه. ماذا يُطبع للسلسلة \u2066[13,15,17]\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u206613 15 17\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u206613 15\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u206613 15 17\u2069"
          },
          {
           "id": "o3",
@@ -2018,13 +2018,13 @@ const m03: ContentModule = {
           "text": "\u2066[13,15,17]\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u2066[50,15,17]\u2069"
+         },
+         {
           "id": "o2",
           "text": "\u2066[13,50,17]\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[50,15,17]\u2069"
          },
          {
           "id": "o4",
@@ -2884,6 +2884,32 @@ const m03: ContentModule = {
        "origin": "book"
       },
       {
+       "id": "m03-l04-p01-d04",
+       "type": "callout",
+       "kind": "warning",
+       "title": "انتبه قبل أن تقرأ الكود",
+       "spans": [
+        {
+         "text": "ننقل الكود كما هو مطبوع في الكتاب، وفيه خطأ مطبعي في السطر الأخير. بعد حذف ناجح يجب أن تعيد العملية "
+        },
+        {
+         "text": "true",
+         "dir": "ltr"
+        },
+        {
+         "text": ": اقرأ السطر الأخير "
+        },
+        {
+         "text": "return true;",
+         "dir": "ltr"
+        },
+        {
+         "text": " وانسخه هكذا."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m03-l04-p01-b11",
        "type": "code",
        "language": "csharp",
@@ -2937,7 +2963,7 @@ const m03: ContentModule = {
        "simulationType": "ds-trace",
        "version": 1,
        "title": "\u2066DeleteNode\u2069 تحذف 17 من \u2066[13,15,17,19]\u2069 (بعد التصحيح)",
-       "description": "الحلقة تتوقّف حين يكون \u2066Pos\u2069 على الخلية **السابقة** للخلية المطلوبة.",
+       "description": "الحلقة تتوقّف حين يكون \u2066Pos\u2069 على الخلية السابقة للخلية المطلوبة.",
        "capabilities": {
         "fullscreen": true,
         "reset": true,
@@ -3109,7 +3135,7 @@ const m03: ContentModule = {
        "simulationType": "ds-lab",
        "version": 1,
        "title": "جرّب: احذف خلية",
-       "description": "اضغط على الخلية **السابقة** للخلية التي تريد حذفها فيشير إليها \u2066p\u2069، ثم اضغط «احذف التي بعد p». المؤشّر \u2066p\u2069 يقوم هنا بدور \u2066Previous\u2069.",
+       "description": "اضغط على الخلية السابقة للخلية التي تريد حذفها فيشير إليها \u2066p\u2069، ثم اضغط «احذف التي بعد p». المؤشّر \u2066p\u2069 يقوم هنا بدور \u2066Previous\u2069.",
        "capabilities": {
         "fullscreen": true,
         "reset": true,
@@ -3149,13 +3175,13 @@ const m03: ContentModule = {
         "prompt": "معطاة السلسلة \u2066Head = [4,8,6,1]\u2069. كيف تبدو بعد تنفيذ الأمر أعلاه؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[8,6,1]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[4,6,1]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[8,6,1]\u2069"
          },
          {
           "id": "o3",
@@ -3236,13 +3262,13 @@ const m03: ContentModule = {
           "text": "تبقى في السلسلة لكنها مخفيّة"
          },
          {
-          "id": "o2",
-          "text": "يجب أن نحذفها نحن بأمر خاص"
-         },
-         {
           "id": "o3",
           "text": "تحرّرها لغة \u2066C#\u2069 تلقائيًا (\u2066Garbage Collection\u2069)",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "يجب أن نحذفها نحن بأمر خاص"
          },
          {
           "id": "o4",
@@ -3743,17 +3769,17 @@ const m03: ContentModule = {
         "prompt": "في سلسلة من نمط \u2066Node<Point>\u2069، ما نمط القيمة التي تعيدها \u2066Pos.GetValue()\u2069؟",
         "options": [
          {
+          "id": "o3",
+          "text": "\u2066Point\u2069",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "\u2066int\u2069"
          },
          {
           "id": "o2",
           "text": "\u2066Node<Point>\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "\u2066Point\u2069",
-          "correct": true
          },
          {
           "id": "o4",
@@ -3814,7 +3840,7 @@ const m03: ContentModule = {
        "simulationType": "ds-trace",
        "version": 1,
        "title": "\u2066GetLastPos\u2069 على السلسلة \u2066[2,4,6]\u2069",
-       "description": "قارن مع قالب التمشيط: هناك تنتهي الحلقة و \u2066Pos\u2069 يساوي \u2066null\u2069، وهنا تنتهي والمؤشّر **على** الخلية الأخيرة.",
+       "description": "قارن مع قالب التمشيط: هناك تنتهي الحلقة و \u2066Pos\u2069 يساوي \u2066null\u2069، وهنا تنتهي والمؤشّر على الخلية الأخيرة.",
        "capabilities": {
         "fullscreen": true,
         "reset": true,
@@ -4146,11 +4172,6 @@ const m03: ContentModule = {
         "prompt": "ماذا يطبع السطر الأخير من كود فحص \u2066GetPrevious\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066GetPrevious() succeeded\u2069",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "\u2066GetPrevious() failed\u2069"
          },
@@ -4161,6 +4182,11 @@ const m03: ContentModule = {
          {
           "id": "o4",
           "text": "خطأ في التشغيل"
+         },
+         {
+          "id": "o1",
+          "text": "\u2066GetPrevious() succeeded\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -4186,13 +4212,13 @@ const m03: ContentModule = {
           "text": "مؤشّرًا إلى الخلية الأخيرة"
          },
          {
+          "id": "o4",
+          "text": "خطأ في التشغيل"
+         },
+         {
           "id": "o3",
           "text": "\u2066null\u2069: لا خلية قبل الرأس",
           "correct": true
-         },
-         {
-          "id": "o4",
-          "text": "خطأ في التشغيل"
          }
         ],
         "feedback": {
@@ -4222,13 +4248,13 @@ const m03: ContentModule = {
           "text": "\u2066[1,8,2,4]\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066[8,1,2,4]\u2069"
-         },
-         {
           "id": "o3",
           "text": "\u2066[2,4,8,1]\u2069",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[8,1,2,4]\u2069"
          },
          {
           "id": "o4",
@@ -4787,13 +4813,13 @@ const m03: ContentModule = {
           "text": "\u2066[2,5,4,6]\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u2066[5,2,4,6]\u2069"
+         },
+         {
           "id": "o2",
           "text": "\u2066[2,4,5,6]\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[5,2,4,6]\u2069"
          },
          {
           "id": "o4",
@@ -4827,17 +4853,17 @@ const m03: ContentModule = {
           "text": "الإدخال صحيح كما في \u2066AddAfter\u2069"
          },
          {
-          "id": "o2",
-          "text": "الخلية الجديدة تشير إلى نفسها، وبقية السلسلة تضيع",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "الخلية الجديدة تدخل قبل \u2066Pos\u2069"
          },
          {
           "id": "o4",
           "text": "خطأ في الترجمة"
+         },
+         {
+          "id": "o2",
+          "text": "الخلية الجديدة تشير إلى نفسها، وبقية السلسلة تضيع",
+          "correct": true
          }
         ],
         "feedback": {
@@ -4855,13 +4881,13 @@ const m03: ContentModule = {
         "prompt": "ما درجة نجاعة العملية \u2066AddAfter\u2069 لسلسلة فيها \u2066n\u2069 خلايا؟",
         "options": [
          {
+          "id": "o2",
+          "text": "\u2066O(n)\u2069: يجب تمشيط السلسلة"
+         },
+         {
           "id": "o1",
           "text": "\u2066O(1)\u2069: أمران فقط، بلا تمشيط",
           "correct": true
-         },
-         {
-          "id": "o2",
-          "text": "\u2066O(n)\u2069: يجب تمشيط السلسلة"
          },
          {
           "id": "o3",
@@ -5487,13 +5513,13 @@ const m03: ContentModule = {
         "prompt": "ماذا يحدث لو حذفنا من \u2066GetLength\u2069 السطرين \u2066if (Head == null)\u2069 و \u2066return 0;\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "تعيد العملية طولًا أكبر بواحد"
-         },
-         {
           "id": "o2",
           "text": "خطأ في التشغيل: عند نهاية السلسلة نستدعي \u2066GetNext()\u2069 على \u2066null\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "تعيد العملية طولًا أكبر بواحد"
          },
          {
           "id": "o3",
@@ -6212,17 +6238,17 @@ const m03: ContentModule = {
         "prompt": "نفّذنا \u2066Reverse\u2069 على السلسلة \u2066[2,5,9]\u2069، لكن حذفنا السطر \u2066Node<int> Next = Pos.GetNext();\u2069 وكتبنا في آخر الحلقة \u2066Pos = Pos.GetNext();\u2069. أي سلسلة تعيد العملية؟",
         "options": [
          {
+          "id": "o3",
+          "text": "\u2066[2]\u2069",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "\u2066[9,5,2]\u2069"
          },
          {
           "id": "o2",
           "text": "\u2066[2,5,9]\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[2]\u2069",
-          "correct": true
          },
          {
           "id": "o4",
@@ -6735,17 +6761,17 @@ const m03: ContentModule = {
           "text": "\u2066[8]\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066[5,8]\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "\u2066[5]\u2069"
          },
          {
           "id": "o4",
           "text": "خطأ في التشغيل"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[5,8]\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -7078,13 +7104,13 @@ const m03: ContentModule = {
           "text": "نكتب \u2066return true\u2069 بدل \u2066return false\u2069"
          },
          {
+          "id": "o3",
+          "text": "نكتب \u2066<\u2069 بدل \u2066>\u2069"
+         },
+         {
           "id": "o2",
           "text": "نكتب \u2066>=\u2069 بدل \u2066>\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "نكتب \u2066<\u2069 بدل \u2066>\u2069"
          },
          {
           "id": "o4",
@@ -7628,17 +7654,17 @@ const m03: ContentModule = {
           "text": "\u2066[3,8]\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066[6,3,8]\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "لا شيء: السلسلة صارت فارغة"
          },
          {
           "id": "o4",
           "text": "\u2066[8]\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[6,3,8]\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -7664,11 +7690,6 @@ const m03: ContentModule = {
         "prompt": "السلسلتان \u2066A\u2069 و \u2066B\u2069 فيهما القيم نفسها. ماذا يطبع المقطع أعلاه، ولماذا؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066False\u2069: المقارنة بين مؤشّرين إلى خليتين مختلفتين",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "\u2066True\u2069: القيم متساوية"
          },
@@ -7679,6 +7700,11 @@ const m03: ContentModule = {
          {
           "id": "o4",
           "text": "\u2066True\u2069: لأن الطولين متساويان"
+         },
+         {
+          "id": "o1",
+          "text": "\u2066False\u2069: المقارنة بين مؤشّرين إلى خليتين مختلفتين",
+          "correct": true
          }
         ],
         "feedback": {
@@ -7715,13 +7741,13 @@ const m03: ContentModule = {
           "text": "ينقصها متغيّر \u2066Pos\u2069"
          },
          {
+          "id": "o4",
+          "text": "لا خطأ: تعيد طول السلسلة"
+         },
+         {
           "id": "o3",
           "text": "السلسلة لا تقصر من استدعاء إلى آخر",
           "correct": true
-         },
-         {
-          "id": "o4",
-          "text": "لا خطأ: تعيد طول السلسلة"
          }
         ],
         "feedback": {
@@ -7735,9 +7761,3430 @@ const m03: ContentModule = {
    ]
   },
   {
+   "id": "899271d-m03-l95",
+   "title": "بنك التمارين",
+   "order": 10,
+   "pages": [
+    {
+     "id": "899271d-m03-l95-p91",
+     "title": "بنك التمارين: مبتدئ",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 105,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الثالث «سلاسل الخلايا المترابطة»"
+     },
+     "learningObjective": "أن تكتب عمليات بتمشيط واحد: معدّل، أكبر وأصغر قيمة، فحص شرط على كل القيم.",
+     "keywords": [
+      "بنك التمارين",
+      "معدّل",
+      "أصغر قيمة",
+      "فحص"
+     ],
+     "blocks": [
+      {
+       "id": "m03-l95-p91-d90",
+       "type": "callout",
+       "kind": "warning",
+       "title": "بأي شيء تبدأ؟",
+       "spans": [
+        {
+         "text": "التمارين هنا للكتابة من الصفر. إذا لم تكن واثقًا بعد، فابدأ بدرس «أسئلة وتمارين» الذي يأتي بعد البنك: فيه أسئلة تتبّع محلولة. ثم ارجع إلى هنا، وتقدّم من المستوى الأسهل إلى مستوى البجروت."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "حاول أن تكتب الحل قبل أن تفتحه. إذا توقّفت، اطلب تلميحًا واحدًا في كل مرة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — معدّل القيم",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "Average",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تتلقّى سلسلة أعداد صحيحة "
+        },
+        {
+         "text": "غير فارغة",
+         "style": "strong"
+        },
+        {
+         "text": " وتعيد معدّل قيمها."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static double Average(Node<int> Head)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b05",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "\u2066Head\u2069: رأس سلسلة غير فارغة. مثال: \u2066[4,7,2,5]\u2069"
+        ],
+        [
+         "المطلوب",
+         "المعدّل، عدد من نوع \u2066double\u2069. في المثال: \u20664.5\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> Head = new Node<int>(4, new Node<int>(7, new Node<int>(2, new Node<int>(5))));\n        Console.WriteLine(Average(Head));\n        // المتوقّع:\n        //   4.5\n    }\n    {   // [7]\n        Node<int> Head = new Node<int>(7);\n        Console.Write(Average(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // [3,4]\n        Node<int> Head = new Node<int>(3, new Node<int>(4));\n        Console.Write(Average(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3.5\n    }\n    {   // [-2,2]\n        Node<int> Head = new Node<int>(-2, new Node<int>(2));\n        Console.Write(Average(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: معدّل القيم",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نمشّط مرة واحدة. في كل خلية نزيد المجموع بقيمتها والعدّاد بواحد."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "متغيّر المجموع من نمط "
+          },
+          {
+           "text": "double",
+           "dir": "ltr"
+          },
+          {
+           "text": "، فتكون القسمة قسمة عادية ولا يضيع الكسر."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "السلسلة غير فارغة، فالعدّاد أكبر من 0 عند القسمة."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static double Average(Node<int> Head)\n{\n    double Sum = 0;\n    int Count = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Sum += Pos.GetValue();\n        Count++;\n        Pos = Pos.GetNext();\n    }\n    return Sum / Count;\n}",
+        "trace": {
+         "code": "public static double Average(Node<int> Head)\n{\n    double Sum = 0;\n    int Count = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Sum += Pos.GetValue();\n        Count++;\n        Pos = Pos.GetNext();\n    }\n    return Sum / Count;\n}",
+         "program": "public static double Average(Node<int> Head)\n{\n    double Sum = 0;\n    int Count = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Sum += Pos.GetValue();\n        Count++;\n        Pos = Pos.GetNext();\n    }\n    return Sum / Count;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(4, new Node<int>(7, new Node<int>(2, new Node<int>(5))));\n    Console.WriteLine(Average(Head));\n}",
+         "given": "السلسلة `Head = [4,7,2,5]`، والاستدعاء `Average(Head)`.",
+         "out": "4.5\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Average\` مع \`Head\` = الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"4","next":3}]},
+{"l":3,"n":"\`Sum = 0\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"\`Count = 0\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"0"}],["Count",{"t":"v","s":"0"}]]}]},
+{"l":5,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"0"}],["Count",{"t":"v","s":"0"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"قيمة \`Sum\` كانت \`0\` وتصبح \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"4"}],["Count",{"t":"v","s":"0"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":9,"n":"قيمة \`Count\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"4"}],["Count",{"t":"v","s":"1"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"4"}],["Count",{"t":"v","s":"1"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"قيمة \`Sum\` كانت \`4\` وتصبح \`11\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"11"}],["Count",{"t":"v","s":"1"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":9,"n":"قيمة \`Count\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"11"}],["Count",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"11"}],["Count",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"قيمة \`Sum\` كانت \`11\` وتصبح \`13\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"13"}],["Count",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":9,"n":"قيمة \`Count\` تزيد بواحد وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"13"}],["Count",{"t":"v","s":"3"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"13"}],["Count",{"t":"v","s":"3"}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"قيمة \`Sum\` كانت \`13\` وتصبح \`18\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"18"}],["Count",{"t":"v","s":"3"}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":9,"n":"قيمة \`Count\` تزيد بواحد وتصبح \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"18"}],["Count",{"t":"v","s":"4"}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Average","vars":[["Head",{"t":"ref","id":4}],["Sum",{"t":"v","s":"18"}],["Count",{"t":"v","s":"4"}],["Pos",{"t":"null"}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":12,"n":"العملية \`Average\` تُعيد \`4.5\`.","o":0},
+{"l":0,"n":"نطبع: \`4.5\`. انتهى التنفيذ.","o":4,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
+]`)
+        },
+        "hints": [
+         "أي عددين تحتاج لتحسب المعدّل؟",
+         "هل تحتاج إلى تمشيطين، أم يكفي تمشيط واحد فيه متغيّران؟",
+         "انتبه إلى نمط متغيّر المجموع: قسمة عدد صحيح على عدد صحيح تُسقط الكسر."
+        ],
+        "efficiency": "`O(n)`: تمشيط واحد، وفي كل خلية عدد ثابت من الأوامر.",
+        "tests": [
+         {
+          "given": "`[7]`",
+          "result": "`7`"
+         },
+         {
+          "given": "`[3,4]`",
+          "result": "`3.5`"
+         },
+         {
+          "given": "`[-2,2]`",
+          "result": "`0`"
+         },
+         {
+          "given": "`[5,5,5]`",
+          "result": "`5`"
+         }
+        ],
+        "mistakes": [
+         "نكتب `int Sum` ثم `return Sum / Count;`، فنحصل للسلسلة `[3,4]` على 3 بدل 3.5.",
+         "نقسم داخل الحلقة بدل أن نقسم مرة واحدة بعدها."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نمشّط مرة واحدة. في كل خلية نزيد المجموع بقيمتها والعدّاد بواحد. متغيّر المجموع من نمط double، فتكون القسمة قسمة عادية ولا يضيع الكسر. السلسلة غير فارغة، فالعدّاد أكبر من 0 عند القسمة."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — الفرق بين أكبر قيمة وأصغر قيمة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "Gap",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تتلقّى سلسلة "
+        },
+        {
+         "text": "غير فارغة",
+         "style": "strong"
+        },
+        {
+         "text": " وتعيد الفرق بين أكبر قيمة وأصغر قيمة فيها. اكتبها بتمشيط واحد."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int Gap(Node<int> Head)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "\u2066Head\u2069: رأس سلسلة غير فارغة. مثال: \u2066[6,-1,9,3]\u2069"
+        ],
+        [
+         "المطلوب",
+         "أكبر قيمة ناقص أصغر قيمة. في المثال: \u20669 - (-1) = 10\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> Head = new Node<int>(6, new Node<int>(-1, new Node<int>(9, new Node<int>(3))));\n        Console.WriteLine(Gap(Head));\n        // المتوقّع:\n        //   10\n    }\n    {   // [6]: الأكبر هو الأصغر\n        Node<int> Head = new Node<int>(6);\n        Console.Write(Gap(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [-3,-8]\n        Node<int> Head = new Node<int>(-3, new Node<int>(-8));\n        Console.Write(Gap(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // [4,4,4]\n        Node<int> Head = new Node<int>(4, new Node<int>(4, new Node<int>(4)));\n        Console.Write(Gap(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b11",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: الفرق بين أكبر قيمة وأصغر قيمة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نبدأ "
+          },
+          {
+           "text": "Max",
+           "dir": "ltr"
+          },
+          {
+           "text": " و "
+          },
+          {
+           "text": "Min",
+           "dir": "ltr"
+          },
+          {
+           "text": " بقيمة الخلية الأولى."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نمشّط من الخلية الثانية، ونقارن كل قيمة بالمتغيّرين."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نعيد الفرق بعد انتهاء الحلقة."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int Gap(Node<int> Head)\n{\n    int Max = Head.GetValue();\n    int Min = Head.GetValue();\n    Node<int> Pos = Head.GetNext();\n    while (Pos != null)\n    {\n        int x = Pos.GetValue();\n        if (x > Max)\n            Max = x;\n        if (x < Min)\n            Min = x;\n        Pos = Pos.GetNext();\n    }\n    return Max - Min;\n}",
+        "trace": {
+         "code": "public static int Gap(Node<int> Head)\n{\n    int Max = Head.GetValue();\n    int Min = Head.GetValue();\n    Node<int> Pos = Head.GetNext();\n    while (Pos != null)\n    {\n        int x = Pos.GetValue();\n        if (x > Max)\n            Max = x;\n        if (x < Min)\n            Min = x;\n        Pos = Pos.GetNext();\n    }\n    return Max - Min;\n}",
+         "program": "public static int Gap(Node<int> Head)\n{\n    int Max = Head.GetValue();\n    int Min = Head.GetValue();\n    Node<int> Pos = Head.GetNext();\n    while (Pos != null)\n    {\n        int x = Pos.GetValue();\n        if (x > Max)\n            Max = x;\n        if (x < Min)\n            Min = x;\n        Pos = Pos.GetNext();\n    }\n    return Max - Min;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(6, new Node<int>(-1, new Node<int>(9, new Node<int>(3))));\n    Console.WriteLine(Gap(Head));\n}",
+         "given": "السلسلة `Head = [6,-1,9,3]`، والاستدعاء `Gap(Head)`.",
+         "out": "10\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Gap\` مع \`Head\` = الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"9","next":1},{"id":3,"k":"node","v":"-1","next":2},{"id":4,"k":"node","v":"6","next":3}]},
+{"l":3,"n":"\`Max = 6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"6"}]]}]},
+{"l":4,"n":"\`Min = 6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"6"}],["Min",{"t":"v","s":"6"}]]}]},
+{"l":5,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`-1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"6"}],["Min",{"t":"v","s":"6"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"\`x = -1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"6"}],["Min",{"t":"v","s":"6"}],["Pos",{"t":"ref","id":3}],["x",{"t":"v","s":"-1"}]]}]},
+{"l":9,"n":"الشرط \`x > Max\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":11,"n":"الشرط \`x < Min\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"\`Min = -1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"6"}],["Min",{"t":"v","s":"-1"}],["Pos",{"t":"ref","id":3}],["x",{"t":"v","s":"-1"}]]}]},
+{"l":13,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"6"}],["Min",{"t":"v","s":"-1"}],["Pos",{"t":"ref","id":2}],["x",{"t":"v","s":"-1"}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"6"}],["Min",{"t":"v","s":"-1"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":8,"n":"\`x = 9\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"6"}],["Min",{"t":"v","s":"-1"}],["Pos",{"t":"ref","id":2}],["x",{"t":"v","s":"9"}]]}]},
+{"l":9,"n":"الشرط \`x > Max\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":10,"n":"\`Max = 9\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"9"}],["Min",{"t":"v","s":"-1"}],["Pos",{"t":"ref","id":2}],["x",{"t":"v","s":"9"}]]}]},
+{"l":11,"n":"الشرط \`x < Min\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":13,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"9"}],["Min",{"t":"v","s":"-1"}],["Pos",{"t":"ref","id":1}],["x",{"t":"v","s":"9"}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"9"}],["Min",{"t":"v","s":"-1"}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":8,"n":"\`x = 3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"9"}],["Min",{"t":"v","s":"-1"}],["Pos",{"t":"ref","id":1}],["x",{"t":"v","s":"3"}]]}]},
+{"l":9,"n":"الشرط \`x > Max\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":11,"n":"الشرط \`x < Min\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":13,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"9"}],["Min",{"t":"v","s":"-1"}],["Pos",{"t":"null"}],["x",{"t":"v","s":"3"}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Gap","vars":[["Head",{"t":"ref","id":4}],["Max",{"t":"v","s":"9"}],["Min",{"t":"v","s":"-1"}],["Pos",{"t":"null"}]]}]},
+{"l":15,"n":"العملية \`Gap\` تُعيد \`10\`.","o":0},
+{"l":0,"n":"نطبع: \`10\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
+]`)
+        },
+        "hints": [
+         "ما أول قيمة تعرفها وتصلح أن تكون الأكبر والأصغر معًا؟",
+         "في كل خلية اسأل سؤالين: هل هذه أكبر من الأكبر؟ هل هي أصغر من الأصغر؟"
+        ],
+        "efficiency": "`O(n)`: تمشيط واحد. تمشيطان، واحد للأكبر وواحد للأصغر، هما أيضًا `O(n)`، لكن بعدد أوامر أكبر.",
+        "tests": [
+         {
+          "given": "`[6]`: الأكبر هو الأصغر",
+          "result": "`0`"
+         },
+         {
+          "given": "`[-3,-8]`",
+          "result": "`5`"
+         },
+         {
+          "given": "`[4,4,4]`",
+          "result": "`0`"
+         }
+        ],
+        "mistakes": [
+         "نبدأ `Min` بصفر، فلا يتغيّر أبدًا إذا كانت كل القيم موجبة.",
+         "نبدأ `Max` بصفر، فيبقى صفرًا إذا كانت كل القيم سالبة."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نبدأ Max و Min بقيمة الخلية الأولى. نمشّط من الخلية الثانية، ونقارن كل قيمة بالمتغيّرين. نعيد الفرق بعد انتهاء الحلقة."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b12",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — هل كل القيم زوجية؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b13",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "AllEven",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعيد "
+        },
+        {
+         "text": "true",
+         "dir": "ltr"
+        },
+        {
+         "text": " إذا كانت كل قيم السلسلة زوجية، وإلا تعيد "
+        },
+        {
+         "text": "false",
+         "dir": "ltr"
+        },
+        {
+         "text": ". للسلسلة الفارغة تعيد "
+        },
+        {
+         "text": "true",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b14",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool AllEven(Node<int> Head)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b15",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "\u2066Head\u2069: رأس سلسلة، وقد تكون فارغة. مثال: \u2066[4,6,7,2]\u2069"
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 أو \u2066false\u2069. في المثال: \u2066false\u2069، بسبب 7"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> Head = new Node<int>(4, new Node<int>(6, new Node<int>(7, new Node<int>(2))));\n        Console.WriteLine(AllEven(Head));\n        // المتوقّع:\n        //   False\n    }\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(AllEven(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [8]\n        Node<int> Head = new Node<int>(8);\n        Console.Write(AllEven(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [2,4,3]\n        Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(3)));\n        Console.Write(AllEven(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b16",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: هل كل القيم زوجية؟",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نمشّط السلسلة ونبحث عن قيمة "
+          },
+          {
+           "text": "فردية",
+           "style": "strong"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "عند أول قيمة فردية نعيد "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": " ونتوقّف."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا انتهت الحلقة فلم نجد أي قيمة فردية، ونعيد "
+          },
+          {
+           "text": "true",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool AllEven(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 != 0)\n            return false;\n        Pos = Pos.GetNext();\n    }\n    return true;\n}",
+        "trace": {
+         "code": "public static bool AllEven(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 != 0)\n            return false;\n        Pos = Pos.GetNext();\n    }\n    return true;\n}",
+         "program": "public static bool AllEven(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 != 0)\n            return false;\n        Pos = Pos.GetNext();\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(4, new Node<int>(6, new Node<int>(7, new Node<int>(2))));\n    Console.WriteLine(AllEven(Head));\n}",
+         "given": "السلسلة `Head = [4,6,7,2]`، والاستدعاء `AllEven(Head)`.",
+         "out": "False\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`AllEven\` مع \`Head\` = الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"AllEven","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"7","next":1},{"id":3,"k":"node","v":"6","next":2},{"id":4,"k":"node","v":"4","next":3}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"AllEven","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() % 2 != 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"AllEven","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() % 2 != 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"AllEven","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() % 2 != 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"العملية \`AllEven\` تُعيد \`false\`.","o":0},
+{"l":0,"n":"نطبع: \`False\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
+]`)
+        },
+        "hints": [
+         "كم قيمة فردية تكفي لتعرف الجواب؟",
+         "متى يمكن أن تعيد `false`: داخل الحلقة أم بعدها؟ ومتى تعيد `true`؟"
+        ],
+        "efficiency": "في أسوأ حالة `O(n)`: كل القيم زوجية، أو الفردية في النهاية. في أفضل حالة `O(1)`: الخلية الأولى فردية.",
+        "tests": [
+         {
+          "given": "سلسلة فارغة",
+          "result": "`true`"
+         },
+         {
+          "given": "`[8]`",
+          "result": "`true`"
+         },
+         {
+          "given": "`[2,4,3]`",
+          "result": "`false`"
+         },
+         {
+          "given": "`[-2,0]`",
+          "result": "`true`"
+         }
+        ],
+        "mistakes": [
+         "نكتب `return true` داخل الحلقة عند أول قيمة زوجية، فنحكم على السلسلة كلها من خلية واحدة."
+        ],
+        "alternative": {
+         "why": "عملية تراجعية: السلسلة الفارغة `true`، والقيمة الفردية `false`، وإلا نسأل بقية السلسلة.",
+         "code": "public static bool AllEven(Node<int> Head)\n{\n    if (Head == null)\n        return true;\n    if (Head.GetValue() % 2 != 0)\n        return false;\n    return AllEven(Head.GetNext());\n}"
+        }
+       },
+       "fallback": {
+        "text": "حل السؤال: نمشّط السلسلة ونبحث عن قيمة فردية. عند أول قيمة فردية نعيد false ونتوقّف. إذا انتهت الحلقة فلم نجد أي قيمة فردية، ونعيد true."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m03-l95-p92",
+     "title": "بنك التمارين: متوسط — بحث وفحص وتراجعية",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 105,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الثالث «سلاسل الخلايا المترابطة»"
+     },
+     "learningObjective": "أن تعيد مؤشّرًا إلى خلية، وأن تقارن خليتين متجاورتين، وأن تتتبّع عملية تراجعية وتكتبها.",
+     "keywords": [
+      "بنك التمارين",
+      "بحث",
+      "تناوب",
+      "تراجعية"
+     ],
+     "blocks": [
+      {
+       "id": "m03-l95-p92-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — آخر ظهور لقيمة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "GetLastOf",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعيد مؤشّرًا إلى "
+        },
+        {
+         "text": "آخر",
+         "style": "strong"
+        },
+        {
+         "text": " خلية قيمتها "
+        },
+        {
+         "text": "Num",
+         "dir": "ltr"
+        },
+        {
+         "text": ". إذا لم توجد القيمة تعيد "
+        },
+        {
+         "text": "null",
+         "dir": "ltr"
+        },
+        {
+         "text": ". مشّط السلسلة مرة واحدة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static Node<int> GetLastOf(Node<int> Head, int Num)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "رأس سلسلة، وعدد \u2066Num\u2069. مثال: \u2066[3,8,3,5]\u2069 والعدد 3"
+        ],
+        [
+         "المطلوب",
+         "مؤشّر إلى خلية. في المثال: الخلية الثالثة"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "آخر خلية قيمتها 3",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "chain",
+          "items": [
+           3,
+           8,
+           3,
+           5
+          ],
+          "pointers": [
+           [
+            "Head",
+            0
+           ]
+          ],
+          "label": "السلسلة"
+         },
+         {
+          "kind": "chain",
+          "items": [
+           3,
+           8,
+           3,
+           5
+          ],
+          "pointers": [
+           [
+            "Head",
+            0
+           ],
+           [
+            "Found",
+            2
+           ]
+          ],
+          "hi": [
+           2
+          ],
+          "label": "ما تعيده العملية: المؤشّر \u2066Found\u2069"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: سلسلة خلايا: 3 ← 8 ← 3 ← 5 ← null (السلسلة)؛ سلسلة خلايا: 3 ← 8 ← 3 ← 5 ← null (ما تعيده العملية: المؤشّر \u2066Found\u2069)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string After(Node<int> Pos)\n{\n    if (Pos == null)\n        return \"null\";\n    int Count = 0;\n    while (Pos.HasNext())\n    {\n        Count++;\n        Pos = Pos.GetNext();\n    }\n    return \"\" + Count;\n}\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> Head = new Node<int>(3, new Node<int>(8, new Node<int>(3, new Node<int>(5))));\n        Node<int> P = GetLastOf(Head, 3);\n        Console.WriteLine(After(P));\n        // المتوقّع:\n        //   1\n    }\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(After(GetLastOf(Head, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   null\n    }\n    {   // [4,5] والعدد 3\n        Node<int> Head = new Node<int>(4, new Node<int>(5));\n        Console.Write(After(GetLastOf(Head, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   null\n    }\n    {   // [3,3,3] والعدد 3\n        Node<int> Head = new Node<int>(3, new Node<int>(3, new Node<int>(3)));\n        Console.Write(After(GetLastOf(Head, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: آخر ظهور لقيمة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "Found",
+           "dir": "ltr"
+          },
+          {
+           "text": " يبدأ بـ "
+          },
+          {
+           "text": "null",
+           "dir": "ltr"
+          },
+          {
+           "text": ": لم نجد شيئًا بعد."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "كلما وجدنا القيمة نجعل "
+          },
+          {
+           "text": "Found",
+           "dir": "ltr"
+          },
+          {
+           "text": " يشير إلى الخلية الحالية، ولا نتوقّف."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "بعد الحلقة يشير "
+          },
+          {
+           "text": "Found",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلى آخر ظهور، أو يبقى "
+          },
+          {
+           "text": "null",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static Node<int> GetLastOf(Node<int> Head, int Num)\n{\n    Node<int> Found = null;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            Found = Pos;\n        Pos = Pos.GetNext();\n    }\n    return Found;\n}",
+        "trace": {
+         "code": "public static Node<int> GetLastOf(Node<int> Head, int Num)\n{\n    Node<int> Found = null;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            Found = Pos;\n        Pos = Pos.GetNext();\n    }\n    return Found;\n}",
+         "program": "public static Node<int> GetLastOf(Node<int> Head, int Num)\n{\n    Node<int> Found = null;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            Found = Pos;\n        Pos = Pos.GetNext();\n    }\n    return Found;\n}\n\npublic static string After(Node<int> Pos)\n{\n    if (Pos == null)\n        return \"null\";\n    int Count = 0;\n    while (Pos.HasNext())\n    {\n        Count++;\n        Pos = Pos.GetNext();\n    }\n    return \"\" + Count;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(3, new Node<int>(8, new Node<int>(3, new Node<int>(5))));\n    Node<int> P = GetLastOf(Head, 3);\n    Console.WriteLine(After(P));\n}",
+         "given": "السلسلة `Head = [3,8,3,5]`، والاستدعاء `GetLastOf(Head, 3)`. ثم يُطبع عدد الخلايا التي بعد الخلية المعادة.",
+         "out": "1\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`GetLastOf\` مع \`Head\` = الخلية التي قيمتها \`3\`، \`Num = 3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"GetLastOf","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"8","next":2},{"id":4,"k":"node","v":"3","next":3}]},
+{"l":3,"n":"\`Found\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"GetLastOf","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"3"}],["Found",{"t":"null"}]]}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"GetLastOf","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"3"}],["Found",{"t":"null"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() == Num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Found\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"GetLastOf","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"3"}],["Found",{"t":"ref","id":4}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"GetLastOf","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"3"}],["Found",{"t":"ref","id":4}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() == Num\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"GetLastOf","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"3"}],["Found",{"t":"ref","id":4}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() == Num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Found\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"GetLastOf","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"3"}],["Found",{"t":"ref","id":2}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"GetLastOf","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"3"}],["Found",{"t":"ref","id":2}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() == Num\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"GetLastOf","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"3"}],["Found",{"t":"ref","id":2}],["Pos",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":11,"n":"العملية \`GetLastOf\` تُعيد الخلية التي قيمتها \`3\`.","o":0},
+{"l":0,"n":"نطبع: \`1\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}],["P",{"t":"ref","id":2}]]}]}
+]`)
+        },
+        "hints": [
+         "حين تجد القيمة لأول مرة، هل تعرف أنّها الأخيرة؟",
+         "احفظ مؤشّرًا إلى آخر خلية مناسبة رأيتها حتى الآن، وتابع التمشيط."
+        ],
+        "efficiency": "`O(n)` دائمًا: قد تكون الخلية الأخيرة هي المطلوبة، فلا نستطيع أن نتوقّف قبل النهاية.",
+        "tests": [
+         {
+          "given": "سلسلة فارغة",
+          "result": "`null`"
+         },
+         {
+          "given": "`[4,5]` والعدد 3",
+          "result": "`null`"
+         },
+         {
+          "given": "`[3,3,3]` والعدد 3",
+          "result": "الخلية الأخيرة"
+         },
+         {
+          "given": "`[3,1,2]` والعدد 3",
+          "result": "الخلية الأولى"
+         }
+        ],
+        "mistakes": [
+         "نكتب `return Pos;` داخل الحلقة، فنحصل على **أول** ظهور.",
+         "نعيد القيمة `Num` بدل المؤشّر إلى الخلية."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: Found يبدأ بـ null: لم نجد شيئًا بعد. كلما وجدنا القيمة نجعل Found يشير إلى الخلية الحالية، ولا نتوقّف. بعد الحلقة يشير Found إلى آخر ظهور، أو يبقى null."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — زوجي وفردي بالتناوب",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "سلسلة "
+        },
+        {
+         "text": "متناوبة",
+         "style": "strong"
+        },
+        {
+         "text": " هي سلسلة لا يتجاور فيها عددان زوجيان ولا عددان فرديان. اكتب العملية "
+        },
+        {
+         "text": "IsAlternating",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تفحص ذلك. السلسلة الفارغة، والسلسلة التي فيها خلية واحدة، متناوبتان."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool IsAlternating(Node<int> Head)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "\u2066Head\u2069: رأس سلسلة، وقد تكون فارغة. مثال: \u2066[4,7,2,9]\u2069"
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 أو \u2066false\u2069. في المثال: \u2066true\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> Head = new Node<int>(4, new Node<int>(7, new Node<int>(9)));\n        Console.WriteLine(IsAlternating(Head));\n        // المتوقّع:\n        //   False\n    }\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(IsAlternating(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [5]\n        Node<int> Head = new Node<int>(5);\n        Console.Write(IsAlternating(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [2,2]\n        Node<int> Head = new Node<int>(2, new Node<int>(2));\n        Console.Write(IsAlternating(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b11",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: زوجي وفردي بالتناوب",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نقارن كل خلية بالتي بعدها، فشرط الحلقة "
+          },
+          {
+           "text": "Pos != null && Pos.HasNext()",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نفحص لكل من الخليتين: هل قيمتها زوجية؟"
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كان الجوابان متساويين فالخليتان من النوع نفسه، ونعيد "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "إذا انتهت الحلقة نعيد "
+          },
+          {
+           "text": "true",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool IsAlternating(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        bool Even1 = Pos.GetValue() % 2 == 0;\n        bool Even2 = Pos.GetNext().GetValue() % 2 == 0;\n        if (Even1 == Even2)\n            return false;\n        Pos = Pos.GetNext();\n    }\n    return true;\n}",
+        "trace": {
+         "code": "public static bool IsAlternating(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        bool Even1 = Pos.GetValue() % 2 == 0;\n        bool Even2 = Pos.GetNext().GetValue() % 2 == 0;\n        if (Even1 == Even2)\n            return false;\n        Pos = Pos.GetNext();\n    }\n    return true;\n}",
+         "program": "public static bool IsAlternating(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        bool Even1 = Pos.GetValue() % 2 == 0;\n        bool Even2 = Pos.GetNext().GetValue() % 2 == 0;\n        if (Even1 == Even2)\n            return false;\n        Pos = Pos.GetNext();\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(4, new Node<int>(7, new Node<int>(9)));\n    Console.WriteLine(IsAlternating(Head));\n}",
+         "given": "السلسلة `Head = [4,7,9]`: الخليتان الأخيرتان فرديتان.",
+         "out": "False\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsAlternating\` مع \`Head\` = الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"IsAlternating","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"7","next":1},{"id":3,"k":"node","v":"4","next":2}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"IsAlternating","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`Even1 = true\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"IsAlternating","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["Even1",{"t":"v","s":"true"}]]}]},
+{"l":7,"n":"\`Even2 = false\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"IsAlternating","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["Even1",{"t":"v","s":"true"}],["Even2",{"t":"v","s":"false"}]]}]},
+{"l":8,"n":"الشرط \`Even1 == Even2\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"IsAlternating","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["Even1",{"t":"v","s":"true"}],["Even2",{"t":"v","s":"false"}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"IsAlternating","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":6,"n":"\`Even1 = false\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"IsAlternating","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["Even1",{"t":"v","s":"false"}]]}]},
+{"l":7,"n":"\`Even2 = false\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"IsAlternating","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["Even1",{"t":"v","s":"false"}],["Even2",{"t":"v","s":"false"}]]}]},
+{"l":8,"n":"الشرط \`Even1 == Even2\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"العملية \`IsAlternating\` تُعيد \`false\`.","o":0},
+{"l":0,"n":"نطبع: \`False\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`)
+        },
+        "hints": [
+         "كم خلية يجب أن تقرأ في كل دورة؟",
+         "ما شرط الحلقة حين تقرأ الخلية التالية أيضًا؟",
+         "احفظ لكل خلية من الخليتين جوابًا: هل هي زوجية؟ متى يكون الجوابان مخالفين للتناوب؟"
+        ],
+        "efficiency": "في أسوأ حالة `O(n)`: السلسلة متناوبة فنفحص `n - 1` زوجًا. في كل زوج عدد ثابت من الأوامر.",
+        "tests": [
+         {
+          "given": "سلسلة فارغة",
+          "result": "`true`"
+         },
+         {
+          "given": "`[5]`",
+          "result": "`true`"
+         },
+         {
+          "given": "`[2,2]`",
+          "result": "`false`"
+         },
+         {
+          "given": "`[-3,4,-1]`",
+          "result": "`true`"
+         }
+        ],
+        "mistakes": [
+         "نفحص الفردي بالشرط `x % 2 == 1`. للعدد `-3` الباقي هو `-1`، فيفشل الفحص. الشرط الآمن: `x % 2 != 0`.",
+         "نفحص فقط أنّ الأولى زوجية والثانية فردية، فنرفض سلسلة تبدأ بعدد فردي."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نقارن كل خلية بالتي بعدها، فشرط الحلقة Pos != null && Pos.HasNext(). نفحص لكل من الخليتين: هل قيمتها زوجية؟ إذا كان الجوابان متساويين فالخليتان من النوع نفسه، ونعيد false. إذا انتهت الحلقة نعيد true."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b12",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — عدّ القيم الأكبر من عدد، بالتراجعية",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b13",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية "
+        },
+        {
+         "text": "تراجعية",
+         "style": "strong"
+        },
+        {
+         "text": " "
+        },
+        {
+         "text": "CountGreater",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعيد عدد الخلايا التي قيمتها أكبر من "
+        },
+        {
+         "text": "Num",
+         "dir": "ltr"
+        },
+        {
+         "text": ". لا تستعمل حلقة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b14",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int CountGreater(Node<int> Head, int Num)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b15",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "رأس سلسلة، وعدد \u2066Num\u2069. مثال: \u2066[5,1,8]\u2069 والعدد 4"
+        ],
+        [
+         "المطلوب",
+         "عدد صحيح. في المثال: \u20662\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> Head = new Node<int>(5, new Node<int>(1, new Node<int>(8)));\n        Console.WriteLine(CountGreater(Head, 4));\n        // المتوقّع:\n        //   2\n    }\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(CountGreater(Head, 4));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [4,4] والعدد 4\n        Node<int> Head = new Node<int>(4, new Node<int>(4));\n        Console.Write(CountGreater(Head, 4));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [-1,-7] والعدد -5\n        Node<int> Head = new Node<int>(-1, new Node<int>(-7));\n        Console.Write(CountGreater(Head, -5));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b16",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: عدّ القيم الأكبر من عدد، بالتراجعية",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "شرط التوقّف: السلسلة فارغة، فالجواب 0."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نستدعي العملية على بقية السلسلة ونحفظ جوابها في "
+          },
+          {
+           "text": "Rest",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كانت قيمة الخلية الحالية أكبر من "
+          },
+          {
+           "text": "Num",
+           "dir": "ltr"
+          },
+          {
+           "text": " نعيد "
+          },
+          {
+           "text": "1 + Rest",
+           "dir": "ltr"
+          },
+          {
+           "text": "، وإلا نعيد "
+          },
+          {
+           "text": "Rest",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int CountGreater(Node<int> Head, int Num)\n{\n    if (Head == null)\n        return 0;\n    int Rest = CountGreater(Head.GetNext(), Num);\n    if (Head.GetValue() > Num)\n        return 1 + Rest;\n    return Rest;\n}",
+        "trace": {
+         "code": "public static int CountGreater(Node<int> Head, int Num)\n{\n    if (Head == null)\n        return 0;\n    int Rest = CountGreater(Head.GetNext(), Num);\n    if (Head.GetValue() > Num)\n        return 1 + Rest;\n    return Rest;\n}",
+         "program": "public static int CountGreater(Node<int> Head, int Num)\n{\n    if (Head == null)\n        return 0;\n    int Rest = CountGreater(Head.GetNext(), Num);\n    if (Head.GetValue() > Num)\n        return 1 + Rest;\n    return Rest;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(5, new Node<int>(1, new Node<int>(8)));\n    Console.WriteLine(CountGreater(Head, 4));\n}",
+         "given": "السلسلة `Head = [5,1,8]`، والاستدعاء `CountGreater(Head, 4)`.",
+         "out": "2\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            8,
+            "0"
+           ],
+           [
+            11,
+            "1"
+           ],
+           [
+            14,
+            "1"
+           ],
+           [
+            17,
+            "2"
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CountGreater\` مع \`Head\` = الخلية التي قيمتها \`5\`، \`Num = 4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"node","v":"8","next":null},{"id":2,"k":"node","v":"1","next":1},{"id":3,"k":"node","v":"5","next":2}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountGreater\` مع \`Head\` = الخلية التي قيمتها \`1\`، \`Num = 4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"4"}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":2}],["Num",{"t":"v","s":"4"}]]}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountGreater\` مع \`Head\` = الخلية التي قيمتها \`8\`، \`Num = 4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"4"}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":2}],["Num",{"t":"v","s":"4"}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":1}],["Num",{"t":"v","s":"4"}]]}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountGreater\` مع \`Head\` = \`null\`، \`Num = 4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"4"}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":2}],["Num",{"t":"v","s":"4"}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":1}],["Num",{"t":"v","s":"4"}]]},{"name":"CountGreater","vars":[["Head",{"t":"null"}],["Num",{"t":"v","s":"4"}]]}]},
+{"l":3,"n":"الشرط \`Head == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`CountGreater\` تُعيد \`0\`.","o":0},
+{"l":5,"n":"\`Rest = 0\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"4"}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":2}],["Num",{"t":"v","s":"4"}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":1}],["Num",{"t":"v","s":"4"}],["Rest",{"t":"v","s":"0"}]]}]},
+{"l":6,"n":"الشرط \`Head.GetValue() > Num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"العملية \`CountGreater\` تُعيد \`1\`.","o":0},
+{"l":5,"n":"\`Rest = 1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"4"}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":2}],["Num",{"t":"v","s":"4"}],["Rest",{"t":"v","s":"1"}]]}]},
+{"l":6,"n":"الشرط \`Head.GetValue() > Num\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"العملية \`CountGreater\` تُعيد \`1\`.","o":0},
+{"l":5,"n":"\`Rest = 1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CountGreater","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"4"}],["Rest",{"t":"v","s":"1"}]]}]},
+{"l":6,"n":"الشرط \`Head.GetValue() > Num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"العملية \`CountGreater\` تُعيد \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`2\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`)
+        },
+        "hints": [
+         "ما الجواب للسلسلة الفارغة؟",
+         "افترض أنّك تعرف الجواب لبقية السلسلة. ماذا تضيف الخلية الأولى؟"
+        ],
+        "efficiency": "`O(n)`: استدعاء واحد لكل خلية، واستدعاء أخير للسلسلة الفارغة. الذاكرة الإضافية أيضًا `O(n)`، لأن الاستدعاءات تنتظر بعضها.",
+        "tests": [
+         {
+          "given": "سلسلة فارغة",
+          "result": "`0`"
+         },
+         {
+          "given": "`[4,4]` والعدد 4",
+          "result": "`0`"
+         },
+         {
+          "given": "`[-1,-7]` والعدد `-5`",
+          "result": "`1`"
+         }
+        ],
+        "mistakes": [
+         "نكتب الاستدعاء التراجعي ولا نستعمل القيمة التي يعيدها، فيضيع عدد الخلايا الباقية.",
+         "نعيد 1 حالًا عند أول قيمة مناسبة بلا أن نضيف جواب البقية."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: شرط التوقّف: السلسلة فارغة، فالجواب 0. نستدعي العملية على بقية السلسلة ونحفظ جوابها في Rest. إذا كانت قيمة الخلية الحالية أكبر من Num نعيد 1 + Rest، وإلا نعيد Rest."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b17",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — تتبّع: ماذا تطبع \u2066Echo\u2069؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b18",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void Echo(Node<int> Pos)\n{\n    if (Pos == null)\n        return;\n    Console.Write(Pos.GetValue() + \" \");\n    Echo(Pos.GetNext());\n    if (Pos.GetValue() % 2 == 0)\n        Console.Write(Pos.GetValue() + \" \");\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b19",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "ماذا تطبع \u2066Echo(Head)\u2069 للسلسلة \u2066Head = [4,7,2]\u2069؟ اكتب الأعداد وبينها فراغ.",
+        "answer": "4 7 2 2 4",
+        "feedback": {
+         "explanation": "في النزول تُطبع كل القيم: 4 ثم 7 ثم 2. في العودة تُطبع القيم الزوجية فقط، والأخيرة أولًا: 2 ثم 4.",
+         "hints": [
+          "ما الذي يُطبع قبل الاستدعاء التراجعي، وما الذي يُطبع بعده؟",
+          "أي خلية تصل أولًا إلى السطر الذي بعد الاستدعاء؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b20",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: ماذا تطبع \u2066Echo\u2069؟",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "كل استدعاء يطبع قيمته ثم يستدعي العملية على بقية السلسلة: "
+          },
+          {
+           "text": "4 7 2",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "عند "
+          },
+          {
+           "text": "null",
+           "dir": "ltr"
+          },
+          {
+           "text": " تبدأ العودة. الاستدعاء الأخير يكمل أولًا: القيمة 2 زوجية فتُطبع."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "القيمة 7 فردية فلا تُطبع مرة ثانية، ثم تُطبع 4."
+          }
+         ]
+        }
+       ],
+       "result": [
+        {
+         "text": "4 7 2 2 4",
+         "dir": "ltr"
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "trace": {
+         "code": "public static void Echo(Node<int> Pos)\n{\n    if (Pos == null)\n        return;\n    Console.Write(Pos.GetValue() + \" \");\n    Echo(Pos.GetNext());\n    if (Pos.GetValue() % 2 == 0)\n        Console.Write(Pos.GetValue() + \" \");\n}",
+         "program": "public static void Echo(Node<int> Pos)\n{\n    if (Pos == null)\n        return;\n    Console.Write(Pos.GetValue() + \" \");\n    Echo(Pos.GetNext());\n    if (Pos.GetValue() % 2 == 0)\n        Console.Write(Pos.GetValue() + \" \");\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(4, new Node<int>(7, new Node<int>(2)));\n    Echo(Head);\n}",
+         "given": "السلسلة `Head = [4,7,2]`، والاستدعاء `Echo(Head)`.",
+         "out": "4 7 2 2 4 ",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": []
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Echo\` مع \`Pos\` = الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"7","next":1},{"id":3,"k":"node","v":"4","next":2}]},
+{"l":3,"n":"الشرط \`Pos == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"نطبع: \`4 \` (بلا سطر جديد).","o":2},
+{"l":1,"n":"تبدأ العملية \`Echo\` مع \`Pos\` = الخلية التي قيمتها \`7\`.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":3}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`Pos == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":2},
+{"l":5,"n":"نطبع: \`7 \` (بلا سطر جديد).","o":4},
+{"l":1,"n":"تبدأ العملية \`Echo\` مع \`Pos\` = الخلية التي قيمتها \`2\`.","o":4,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":3}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":2}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط \`Pos == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":4},
+{"l":5,"n":"نطبع: \`2 \` (بلا سطر جديد).","o":6},
+{"l":1,"n":"تبدأ العملية \`Echo\` مع \`Pos\` = \`null\`.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":3}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":2}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":1}]]},{"name":"Echo","vars":[["Pos",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`Pos == null\` صحيح: ننفّذ ما بعد \`if\`.","o":6},
+{"l":4,"n":"نخرج من العملية \`Echo\`.","o":6},
+{"l":6,"n":"","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":3}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":2}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":1}]]}]},
+{"l":7,"n":"الشرط \`Pos.GetValue() % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":6},
+{"l":8,"n":"نطبع: \`2 \` (بلا سطر جديد).","o":8},
+{"l":9,"n":"تنتهي العملية \`Echo\` ونعود إلى من استدعاها.","o":8},
+{"l":6,"n":"","o":8,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":3}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":2}]]}]},
+{"l":7,"n":"الشرط \`Pos.GetValue() % 2 == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":8},
+{"l":9,"n":"تنتهي العملية \`Echo\` ونعود إلى من استدعاها.","o":8},
+{"l":6,"n":"","o":8,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Echo","vars":[["Pos",{"t":"ref","id":3}]]}]},
+{"l":7,"n":"الشرط \`Pos.GetValue() % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":8},
+{"l":8,"n":"نطبع: \`4 \` (بلا سطر جديد).","o":10},
+{"l":9,"n":"تنتهي العملية \`Echo\` ونعود إلى من استدعاها.","o":10},
+{"l":0,"n":"انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`)
+        }
+       },
+       "fallback": {
+        "text": "حل السؤال: كل استدعاء يطبع قيمته ثم يستدعي العملية على بقية السلسلة: 4 7 2. عند null تبدأ العودة. الاستدعاء الأخير يكمل أولًا: القيمة 2 زوجية فتُطبع. القيمة 7 فردية فلا تُطبع مرة ثانية، ثم تُطبع 4."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m03-l95-p93",
+     "title": "بنك التمارين: متوسط — إدخال وحذف بشرط",
+     "order": 3,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 105,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الثالث «سلاسل الخلايا المترابطة»"
+     },
+     "learningObjective": "أن تغيّر سلسلة أثناء تمشيطها دون أن تتخطّى خلية أو تدور بلا نهاية.",
+     "keywords": [
+      "بنك التمارين",
+      "إدخال بشرط",
+      "حذف بشرط"
+     ],
+     "blocks": [
+      {
+       "id": "m03-l95-p93-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — إدخال العدد المقابل بعد كل عدد سالب",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "AddOpposite",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تُدخل بعد كل خلية قيمتها سالبة خلية جديدة فيها العدد المقابل. مثلًا بعد "
+        },
+        {
+         "text": "-2",
+         "dir": "ltr"
+        },
+        {
+         "text": " تُدخل 2."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void AddOpposite(Node<int> Head)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "\u2066Head\u2069: رأس سلسلة، وقد تكون فارغة. مثال: \u2066[3,-2,-5]\u2069"
+        ],
+        [
+         "المطلوب",
+         "لا تعيد شيئًا. السلسلة نفسها تصير \u2066[3,-2,2,-5,5]\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. تُضاف إليها خلايا، والخلايا القديمة تبقى بالترتيب نفسه."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "chain",
+          "items": [
+           3,
+           -2,
+           -5
+          ],
+          "pointers": [
+           [
+            "Head",
+            0
+           ]
+          ],
+          "label": "قبل"
+         },
+         {
+          "kind": "chain",
+          "items": [
+           3,
+           -2,
+           2,
+           -5,
+           5
+          ],
+          "pointers": [
+           [
+            "Head",
+            0
+           ]
+          ],
+          "hi": [
+           2,
+           4
+          ],
+          "label": "بعد: خليتان جديدتان"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: سلسلة خلايا: 3 ← -2 ← -5 ← null (قبل)؛ سلسلة خلايا: 3 ← -2 ← 2 ← -5 ← 5 ← null (بعد: خليتان جديدتان)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> Head = new Node<int>(3, new Node<int>(-2, new Node<int>(-5)));\n        AddOpposite(Head);\n        Console.WriteLine(Show(Head));\n        // المتوقّع:\n        //   [3,-2,2,-5,5]\n    }\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        AddOpposite(Head);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // [-4]\n        Node<int> Head = new Node<int>(-4);\n        AddOpposite(Head);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [-4,4]\n    }\n    {   // [1,0]\n        Node<int> Head = new Node<int>(1, new Node<int>(0));\n        AddOpposite(Head);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [1,0]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: إدخال العدد المقابل بعد كل عدد سالب",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الإدخال يكون دائمًا "
+          },
+          {
+           "text": "بعد",
+           "style": "strong"
+          },
+          {
+           "text": " خلية، فالرأس لا يتغيّر والعملية "
+          },
+          {
+           "text": "void",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "عند قيمة سالبة ننشئ خلية قيمتها المقابل، وتشير إلى ما بعد "
+          },
+          {
+           "text": "Pos",
+           "dir": "ltr"
+          },
+          {
+           "text": ". ثم نربط "
+          },
+          {
+           "text": "Pos",
+           "dir": "ltr"
+          },
+          {
+           "text": " بها."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "ننقل "
+          },
+          {
+           "text": "Pos",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلى الخلية الجديدة، ثم نتقدّم كالمعتاد إلى الخلية الأصلية التالية."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void AddOpposite(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() < 0)\n        {\n            Node<int> NewNode = new Node<int>(-Pos.GetValue(), Pos.GetNext());\n            Pos.SetNext(NewNode);\n            Pos = NewNode;\n        }\n        Pos = Pos.GetNext();\n    }\n}",
+        "trace": {
+         "code": "public static void AddOpposite(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() < 0)\n        {\n            Node<int> NewNode = new Node<int>(-Pos.GetValue(), Pos.GetNext());\n            Pos.SetNext(NewNode);\n            Pos = NewNode;\n        }\n        Pos = Pos.GetNext();\n    }\n}",
+         "program": "public static void AddOpposite(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() < 0)\n        {\n            Node<int> NewNode = new Node<int>(-Pos.GetValue(), Pos.GetNext());\n            Pos.SetNext(NewNode);\n            Pos = NewNode;\n        }\n        Pos = Pos.GetNext();\n    }\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(3, new Node<int>(-2, new Node<int>(-5)));\n    AddOpposite(Head);\n    Console.WriteLine(Show(Head));\n}",
+         "given": "السلسلة `Head = [3,-2,-5]`، والاستدعاء `AddOpposite(Head)`.",
+         "out": "[3,-2,2,-5,5]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`AddOpposite\` مع \`Head\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddOpposite","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"-5","next":null},{"id":2,"k":"node","v":"-2","next":1},{"id":3,"k":"node","v":"3","next":2}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddOpposite","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() < 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":12,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`-2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddOpposite","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() < 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"ننشئ خلية جديدة قيمتها \`2\`، تشير إلى الخلية التي قيمتها \`-5\`. \`NewNode\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddOpposite","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["NewNode",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"-5","next":null},{"id":2,"k":"node","v":"-2","next":1},{"id":3,"k":"node","v":"3","next":2},{"id":4,"k":"node","v":"2","next":1}]},
+{"l":9,"n":"الخلية \`Pos\` (قيمتها \`-2\`) تشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"h":[{"id":1,"k":"node","v":"-5","next":null},{"id":2,"k":"node","v":"-2","next":4},{"id":3,"k":"node","v":"3","next":2},{"id":4,"k":"node","v":"2","next":1}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddOpposite","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":4}],["NewNode",{"t":"ref","id":4}]]}]},
+{"l":12,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`-5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddOpposite","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() < 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"ننشئ خلية جديدة قيمتها \`5\`، وبعدها \`null\`. \`NewNode\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddOpposite","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":1}],["NewNode",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"-5","next":null},{"id":2,"k":"node","v":"-2","next":4},{"id":3,"k":"node","v":"3","next":2},{"id":4,"k":"node","v":"2","next":1},{"id":5,"k":"node","v":"5","next":null}]},
+{"l":9,"n":"الخلية \`Pos\` (قيمتها \`-5\`) تشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"h":[{"id":1,"k":"node","v":"-5","next":5},{"id":2,"k":"node","v":"-2","next":4},{"id":3,"k":"node","v":"3","next":2},{"id":4,"k":"node","v":"2","next":1},{"id":5,"k":"node","v":"5","next":null}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddOpposite","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":5}],["NewNode",{"t":"ref","id":5}]]}]},
+{"l":12,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddOpposite","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"null"}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":14,"n":"تنتهي العملية \`AddOpposite\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[3,-2,2,-5,5]\`. انتهى التنفيذ.","o":14,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`)
+        },
+        "hints": [
+         "هل يمكن أن يتغيّر الرأس؟ ماذا يعني ذلك لنمط العملية؟",
+         "الخلية الجديدة تُربط بما بعد `Pos` أولًا، ثم يُربط `Pos` بها.",
+         "بعد الإدخال، من أين تتابع: من الخلية الجديدة أم من التي بعدها؟"
+        ],
+        "efficiency": "`O(n)`: نمرّ مرة واحدة على كل خلية أصلية، وكل إدخال `O(1)` لأن المؤشّر إلى الخلية السابقة معنا.",
+        "tests": [
+         {
+          "given": "سلسلة فارغة",
+          "result": "سلسلة فارغة"
+         },
+         {
+          "given": "`[-4]`",
+          "result": "`[-4,4]`"
+         },
+         {
+          "given": "`[1,0]`",
+          "result": "`[1,0]`"
+         },
+         {
+          "given": "السالب في الخلية الأخيرة: `[6,-1]`",
+          "result": "`[6,-1,1]`"
+         }
+        ],
+        "mistakes": [
+         "نُدخل المقابل **قبل** العدد السالب، وهذا يحتاج إلى الخلية السابقة.",
+         "نربط `Pos` بالخلية الجديدة أولًا فتضيع بقية السلسلة."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الإدخال يكون دائمًا بعد خلية، فالرأس لا يتغيّر والعملية void. عند قيمة سالبة ننشئ خلية قيمتها المقابل، وتشير إلى ما بعد Pos. ثم نربط Pos بها. ننقل Pos إلى الخلية الجديدة، ثم نتقدّم كالمعتاد إلى الخلية الأصلية التالية."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — حذف التكرار من سلسلة مرتّبة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "السلسلة مرتّبة تصاعديًا، وقد تتكرّر فيها قيم. اكتب العملية "
+        },
+        {
+         "text": "RemoveRepeats",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تُبقي خلية واحدة من كل قيمة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void RemoveRepeats(Node<int> Head)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "\u2066Head\u2069: رأس سلسلة مرتّبة تصاعديًا، وقد تكون فارغة. مثال: \u2066[2,2,2,5,9,9]\u2069"
+        ],
+        [
+         "المطلوب",
+         "لا تعيد شيئًا. السلسلة نفسها تصير \u2066[2,5,9]\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. تُحذف منها خلايا."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "chain",
+          "items": [
+           2,
+           2,
+           2,
+           5,
+           9,
+           9
+          ],
+          "pointers": [
+           [
+            "Head",
+            0
+           ]
+          ],
+          "hi": [
+           1,
+           2,
+           5
+          ],
+          "label": "قبل"
+         },
+         {
+          "kind": "chain",
+          "items": [
+           2,
+           5,
+           9
+          ],
+          "pointers": [
+           [
+            "Head",
+            0
+           ]
+          ],
+          "label": "بعد: من كل قيمة خلية واحدة"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: سلسلة خلايا: 2 ← 2 ← 2 ← 5 ← 9 ← 9 ← null (قبل)؛ سلسلة خلايا: 2 ← 5 ← 9 ← null (بعد: من كل قيمة خلية واحدة)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> Head = new Node<int>(2, new Node<int>(2, new Node<int>(2, new Node<int>(5))));\n        RemoveRepeats(Head);\n        Console.WriteLine(Show(Head));\n        // المتوقّع:\n        //   [2,5]\n    }\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        RemoveRepeats(Head);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // [7]\n        Node<int> Head = new Node<int>(7);\n        RemoveRepeats(Head);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [7]\n    }\n    {   // كل القيم متساوية: [4,4,4]\n        Node<int> Head = new Node<int>(4, new Node<int>(4, new Node<int>(4)));\n        RemoveRepeats(Head);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [4]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: حذف التكرار من سلسلة مرتّبة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "القيم المتساوية متجاورة، فيكفي أن نقارن كل خلية بالتي بعدها."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "إذا كانتا متساويتين نتخطّى التالية، ونبقى في مكاننا: قد يكون هناك تكرار آخر."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كانتا مختلفتين نتقدّم."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void RemoveRepeats(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        if (Pos.GetValue() == Pos.GetNext().GetValue())\n            Pos.SetNext(Pos.GetNext().GetNext());\n        else\n            Pos = Pos.GetNext();\n    }\n}",
+        "trace": {
+         "code": "public static void RemoveRepeats(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        if (Pos.GetValue() == Pos.GetNext().GetValue())\n            Pos.SetNext(Pos.GetNext().GetNext());\n        else\n            Pos = Pos.GetNext();\n    }\n}",
+         "program": "public static void RemoveRepeats(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        if (Pos.GetValue() == Pos.GetNext().GetValue())\n            Pos.SetNext(Pos.GetNext().GetNext());\n        else\n            Pos = Pos.GetNext();\n    }\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(2, new Node<int>(2, new Node<int>(5))));\n    RemoveRepeats(Head);\n    Console.WriteLine(Show(Head));\n}",
+         "given": "السلسلة `Head = [2,2,2,5]`، والاستدعاء `RemoveRepeats(Head)`.",
+         "out": "[2,5]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`RemoveRepeats\` مع \`Head\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"RemoveRepeats","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"2","next":3}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"RemoveRepeats","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() == Pos.GetNext().GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"الخلية \`Pos\` (قيمتها \`2\`) تشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":4,"k":"node","v":"2","next":2}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() == Pos.GetNext().GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"الخلية \`Pos\` (قيمتها \`2\`) تشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"h":[{"id":1,"k":"node","v":"5","next":null},{"id":4,"k":"node","v":"2","next":1}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() == Pos.GetNext().GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"RemoveRepeats","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":11,"n":"تنتهي العملية \`RemoveRepeats\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[2,5]\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
+]`)
+        },
+        "hints": [
+         "في سلسلة مرتّبة، أين توجد القيم المتساوية؟",
+         "إذا أبقيت الخلية الأولى من كل قيمة، هل يتغيّر الرأس؟",
+         "بعد أن تحذف خلية، هل فحصت الخلية التي صارت بعد `Pos`؟"
+        ],
+        "efficiency": "`O(n)`: في كل دورة إمّا نحذف خلية وإمّا نتقدّم خلية، فعدد الدورات `n - 1`.",
+        "tests": [
+         {
+          "given": "سلسلة فارغة",
+          "result": "سلسلة فارغة"
+         },
+         {
+          "given": "`[7]`",
+          "result": "`[7]`"
+         },
+         {
+          "given": "كل القيم متساوية: `[4,4,4]`",
+          "result": "`[4]`"
+         },
+         {
+          "given": "بلا تكرار: `[1,3,8]`",
+          "result": "`[1,3,8]`"
+         }
+        ],
+        "mistakes": [
+         "نتقدّم بعد كل حذف، فتصير `[2,2,2,5]` السلسلة `[2,2,5]`.",
+         "نستعمل هذه العملية لسلسلة غير مرتّبة. للسلسلة `[1,2,1]` لا تحذف شيئًا، لأن القيمتين المتساويتين غير متجاورتين."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: القيم المتساوية متجاورة، فيكفي أن نقارن كل خلية بالتي بعدها. إذا كانتا متساويتين نتخطّى التالية، ونبقى في مكاننا: قد يكون هناك تكرار آخر. إذا كانتا مختلفتين نتقدّم."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m03-l95-p94",
+     "title": "بنك التمارين: متقدّم",
+     "order": 4,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 105,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الثالث «سلاسل الخلايا المترابطة»"
+     },
+     "learningObjective": "أن تبني سلسلة جديدة بترتيب مطلوب، وأن تعكس جزءًا من سلسلة.",
+     "keywords": [
+      "بنك التمارين",
+      "الحفاظ على الأصل",
+      "عكس جزء"
+     ],
+     "blocks": [
+      {
+       "id": "m03-l95-p94-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — الزوجية أولًا، والأصل محفوظ",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "EvensFirst",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعيد سلسلة "
+        },
+        {
+         "text": "جديدة",
+         "style": "strong"
+        },
+        {
+         "text": ": فيها أولًا كل القيم الزوجية، ثم كل القيم الفردية. في كل مجموعة يبقى الترتيب كما في الأصل. المطلوب درجة نجاعة "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static Node<int> EvensFirst(Node<int> Head)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "\u2066Head\u2069: رأس سلسلة، وقد تكون فارغة. مثال: \u2066[5,8,3,2]\u2069"
+        ],
+        [
+         "المطلوب",
+         "رأس السلسلة الجديدة. في المثال: \u2066[8,2,5,3]\u2069. للسلسلة الفارغة: \u2066null\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. لذلك نبني خلية جديدة لكل قيمة، ولا نغيّر أي مؤشّر في الأصل."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: الأصل والنتيجة",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "chain",
+          "items": [
+           5,
+           8,
+           3,
+           2
+          ],
+          "pointers": [
+           [
+            "Head",
+            0
+           ]
+          ],
+          "label": "الأصل: لا يتغيّر"
+         },
+         {
+          "kind": "chain",
+          "items": [
+           8,
+           2,
+           5,
+           3
+          ],
+          "label": "السلسلة الجديدة"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: سلسلة خلايا: 5 ← 8 ← 3 ← 2 ← null (الأصل: لا يتغيّر)؛ سلسلة خلايا: 8 ← 2 ← 5 ← 3 ← null (السلسلة الجديدة)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> Head = new Node<int>(5, new Node<int>(8, new Node<int>(3, new Node<int>(2))));\n        Node<int> R = EvensFirst(Head);\n        Console.WriteLine(Show(R));\n        Console.WriteLine(Show(Head));\n        // المتوقّع:\n        //   [8,2,5,3]\n        //   [5,8,3,2]\n    }\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Node<int> R = EvensFirst(Head);\n        Console.Write(Show(R));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // [7]\n        Node<int> Head = new Node<int>(7);\n        Node<int> R = EvensFirst(Head);\n        Console.Write(Show(R));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [7]\n    }\n    {   // [4,6]\n        Node<int> Head = new Node<int>(4, new Node<int>(6));\n        Node<int> R = EvensFirst(Head);\n        Console.Write(Show(R));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [4,6]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: الزوجية أولًا، والأصل محفوظ",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "خلية مساعدة "
+          },
+          {
+           "text": "Start",
+           "dir": "ltr"
+          },
+          {
+           "text": " لا تدخل في النتيجة، و "
+          },
+          {
+           "text": "Last",
+           "dir": "ltr"
+          },
+          {
+           "text": " هو آخر خلية في السلسلة الجديدة."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "التمشيط الأول يضيف بعد "
+          },
+          {
+           "text": "Last",
+           "dir": "ltr"
+          },
+          {
+           "text": " نسخة من كل قيمة زوجية."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "التمشيط الثاني، من الرأس من جديد، يضيف نسخة من كل قيمة فردية."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "النتيجة تبدأ بعد الخلية المساعدة: "
+          },
+          {
+           "text": "Start.GetNext()",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static Node<int> EvensFirst(Node<int> Head)\n{\n    Node<int> Start = new Node<int>(0);\n    Node<int> Last = Start;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 == 0)\n        {\n            Last.SetNext(new Node<int>(Pos.GetValue()));\n            Last = Last.GetNext();\n        }\n        Pos = Pos.GetNext();\n    }\n    Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 != 0)\n        {\n            Last.SetNext(new Node<int>(Pos.GetValue()));\n            Last = Last.GetNext();\n        }\n        Pos = Pos.GetNext();\n    }\n    return Start.GetNext();\n}",
+        "trace": {
+         "code": "public static Node<int> EvensFirst(Node<int> Head)\n{\n    Node<int> Start = new Node<int>(0);\n    Node<int> Last = Start;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 == 0)\n        {\n            Last.SetNext(new Node<int>(Pos.GetValue()));\n            Last = Last.GetNext();\n        }\n        Pos = Pos.GetNext();\n    }\n    Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 != 0)\n        {\n            Last.SetNext(new Node<int>(Pos.GetValue()));\n            Last = Last.GetNext();\n        }\n        Pos = Pos.GetNext();\n    }\n    return Start.GetNext();\n}",
+         "program": "public static Node<int> EvensFirst(Node<int> Head)\n{\n    Node<int> Start = new Node<int>(0);\n    Node<int> Last = Start;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 == 0)\n        {\n            Last.SetNext(new Node<int>(Pos.GetValue()));\n            Last = Last.GetNext();\n        }\n        Pos = Pos.GetNext();\n    }\n    Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 != 0)\n        {\n            Last.SetNext(new Node<int>(Pos.GetValue()));\n            Last = Last.GetNext();\n        }\n        Pos = Pos.GetNext();\n    }\n    return Start.GetNext();\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(5, new Node<int>(8, new Node<int>(3, new Node<int>(2))));\n    Node<int> R = EvensFirst(Head);\n    Console.WriteLine(Show(R));\n    Console.WriteLine(Show(Head));\n}",
+         "given": "السلسلة `Head = [5,8,3,2]`. بعد الاستدعاء تُطبع النتيجة ثم السلسلة الأصلية.",
+         "out": "[8,2,5,3]\n[5,8,3,2]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`EvensFirst\` مع \`Head\` = الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"8","next":2},{"id":4,"k":"node","v":"5","next":3}]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`0\`. \`Start\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"8","next":2},{"id":4,"k":"node","v":"5","next":3},{"id":5,"k":"node","v":"0","next":null}]},
+{"l":4,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`0\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":5}]]}]},
+{"l":5,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`Pos.GetValue() % 2 == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":13,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`Pos.GetValue() % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":10,"n":"ننشئ خلية جديدة قيمتها \`8\`. الخلية \`Last\` (قيمتها \`0\`) تشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"8","next":2},{"id":4,"k":"node","v":"5","next":3},{"id":5,"k":"node","v":"0","next":6},{"id":6,"k":"node","v":"8","next":null}]},
+{"l":11,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":6}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":13,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":6}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`Pos.GetValue() % 2 == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":13,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":6}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`Pos.GetValue() % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":10,"n":"ننشئ خلية جديدة قيمتها \`2\`. الخلية \`Last\` (قيمتها \`8\`) تشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"8","next":2},{"id":4,"k":"node","v":"5","next":3},{"id":5,"k":"node","v":"0","next":6},{"id":6,"k":"node","v":"8","next":7},{"id":7,"k":"node","v":"2","next":null}]},
+{"l":11,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":7}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":13,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":7}],["Pos",{"t":"null"}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":15,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":7}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":16,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":18,"n":"الشرط \`Pos.GetValue() % 2 != 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":20,"n":"ننشئ خلية جديدة قيمتها \`5\`. الخلية \`Last\` (قيمتها \`2\`) تشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"8","next":2},{"id":4,"k":"node","v":"5","next":3},{"id":5,"k":"node","v":"0","next":6},{"id":6,"k":"node","v":"8","next":7},{"id":7,"k":"node","v":"2","next":8},{"id":8,"k":"node","v":"5","next":null}]},
+{"l":21,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":8}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":23,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":8}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":16,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":18,"n":"الشرط \`Pos.GetValue() % 2 != 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":23,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":8}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":16,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":18,"n":"الشرط \`Pos.GetValue() % 2 != 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":20,"n":"ننشئ خلية جديدة قيمتها \`3\`. الخلية \`Last\` (قيمتها \`5\`) تشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"8","next":2},{"id":4,"k":"node","v":"5","next":3},{"id":5,"k":"node","v":"0","next":6},{"id":6,"k":"node","v":"8","next":7},{"id":7,"k":"node","v":"2","next":8},{"id":8,"k":"node","v":"5","next":9},{"id":9,"k":"node","v":"3","next":null}]},
+{"l":21,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":9}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":23,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":9}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":16,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":18,"n":"الشرط \`Pos.GetValue() % 2 != 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":23,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"EvensFirst","vars":[["Head",{"t":"ref","id":4}],["Start",{"t":"ref","id":5}],["Last",{"t":"ref","id":9}],["Pos",{"t":"null"}]]}]},
+{"l":16,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":25,"n":"العملية \`EvensFirst\` تُعيد الخلية التي قيمتها \`8\`.","o":0},
+{"l":0,"n":"نطبع: \`[8,2,5,3]\`. نطبع: \`[5,8,3,2]\`. انتهى التنفيذ.","o":20,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}],["R",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"8","next":2},{"id":4,"k":"node","v":"5","next":3},{"id":6,"k":"node","v":"8","next":7},{"id":7,"k":"node","v":"2","next":8},{"id":8,"k":"node","v":"5","next":9},{"id":9,"k":"node","v":"3","next":null}]}
+]`)
+        },
+        "hints": [
+         "هل يجب أن تفعل كل شيء في تمشيط واحد كي تكون النجاعة `O(n)`؟",
+         "احفظ مؤشّرًا إلى آخر خلية في السلسلة الجديدة، كي لا تبحث عن النهاية في كل مرة.",
+         "خلية مساعدة في البداية توفّر عليك فحص «هل هذه أول خلية؟»."
+        ],
+        "efficiency": "`O(n)`: تمشيطان متتاليان، أي نحو `2n` خطوة. تمشيطان متتاليان ليسا حلقتين متداخلتين.",
+        "tests": [
+         {
+          "given": "سلسلة فارغة",
+          "result": "`null`"
+         },
+         {
+          "given": "`[7]`",
+          "result": "`[7]`"
+         },
+         {
+          "given": "`[4,6]`",
+          "result": "`[4,6]`"
+         },
+         {
+          "given": "`[1,2,1]`",
+          "result": "`[2,1,1]`"
+         }
+        ],
+        "mistakes": [
+         "نضيف في النهاية بتمشيط من الرأس في كل مرة. النتيجة صحيحة، لكن النجاعة تصير `O(n²)`.",
+         "ننسى أن نعيد `Pos` إلى `Head` قبل الحلقة الثانية، فلا تعمل أبدًا.",
+         "ننقل خلايا الأصل نفسها بدل أن ننسخ القيم، فتتغيّر السلسلة الأصلية."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: خلية مساعدة Start لا تدخل في النتيجة، و Last هو آخر خلية في السلسلة الجديدة. التمشيط الأول يضيف بعد Last نسخة من كل قيمة زوجية. التمشيط الثاني، من الرأس من جديد، يضيف نسخة من كل قيمة فردية. النتيجة تبدأ بعد الخلية المساعدة: Start.GetNext()."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — عكس أول \u2066k\u2069 خلايا",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "ReverseFirst",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعكس أول "
+        },
+        {
+         "text": "k",
+         "dir": "ltr"
+        },
+        {
+         "text": " خلايا في السلسلة، وتترك البقية كما هي. لا تنشئ خلايا جديدة. إذا كان "
+        },
+        {
+         "text": "k",
+         "dir": "ltr"
+        },
+        {
+         "text": " أكبر من طول السلسلة تُعكس كلها."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static Node<int> ReverseFirst(Node<int> Head, int k)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "رأس سلسلة، وعدد صحيح \u2066k\u2069. مثال: \u2066[1,2,3,4,5]\u2069 و \u2066k = 3\u2069"
+        ],
+        [
+         "المطلوب",
+         "رأس السلسلة بعد التغيير. في المثال: \u2066[3,2,1,4,5]\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. تتغيّر المؤشّرات بين الخلايا نفسها."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "chain",
+          "items": [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          "pointers": [
+           [
+            "Head",
+            0
+           ]
+          ],
+          "hi": [
+           0,
+           1,
+           2
+          ],
+          "label": "قبل"
+         },
+         {
+          "kind": "chain",
+          "items": [
+           3,
+           2,
+           1,
+           4,
+           5
+          ],
+          "pointers": [
+           [
+            "Done",
+            0
+           ],
+           [
+            "Head",
+            2
+           ]
+          ],
+          "hi": [
+           0,
+           1,
+           2
+          ],
+          "label": "بعد: \u2066Head\u2069 القديم صار آخر الجزء المعكوس"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: سلسلة خلايا: 1 ← 2 ← 3 ← 4 ← 5 ← null (قبل)؛ سلسلة خلايا: 3 ← 2 ← 1 ← 4 ← 5 ← null (بعد: \u2066Head\u2069 القديم صار آخر الجزء المعكوس)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> Head = new Node<int>(1, new Node<int>(2, new Node<int>(3, new Node<int>(4))));\n        Head = ReverseFirst(Head, 2);\n        Console.WriteLine(Show(Head));\n        // المتوقّع:\n        //   [2,1,3,4]\n    }\n    {   // سلسلة فارغة، k = 2\n        Node<int> Head = null;\n        Head = ReverseFirst(Head, 2);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // [6,9]، k = 1\n        Node<int> Head = new Node<int>(6, new Node<int>(9));\n        Head = ReverseFirst(Head, 1);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [6,9]\n    }\n    {   // k أكبر من الطول: [6,9]، k = 5\n        Node<int> Head = new Node<int>(6, new Node<int>(9));\n        Head = ReverseFirst(Head, 5);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [9,6]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: عكس أول \u2066k\u2069 خلايا",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "إذا كانت السلسلة فارغة أو "
+          },
+          {
+           "text": "k",
+           "dir": "ltr"
+          },
+          {
+           "text": " ليس موجبًا، لا شيء نعكسه."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نعكس كما في "
+          },
+          {
+           "text": "Reverse",
+           "dir": "ltr"
+          },
+          {
+           "text": "، لكن الحلقة تتوقّف بعد "
+          },
+          {
+           "text": "k",
+           "dir": "ltr"
+          },
+          {
+           "text": " خلايا أو عند نهاية السلسلة."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "الآن "
+          },
+          {
+           "text": "Done",
+           "dir": "ltr"
+          },
+          {
+           "text": " رأس الجزء المعكوس، و "
+          },
+          {
+           "text": "Pos",
+           "dir": "ltr"
+          },
+          {
+           "text": " أول خلية لم تُعكس، و "
+          },
+          {
+           "text": "Head",
+           "dir": "ltr"
+          },
+          {
+           "text": " آخر خلية في الجزء المعكوس."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "نربط الجزأين: "
+          },
+          {
+           "text": "Head.SetNext(Pos)",
+           "dir": "ltr"
+          },
+          {
+           "text": "، ونعيد "
+          },
+          {
+           "text": "Done",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static Node<int> ReverseFirst(Node<int> Head, int k)\n{\n    if (Head == null || k <= 0)\n        return Head;\n    Node<int> Done = null;\n    Node<int> Pos = Head;\n    int i = 0;\n    while (Pos != null && i < k)\n    {\n        Node<int> Next = Pos.GetNext();\n        Pos.SetNext(Done);\n        Done = Pos;\n        Pos = Next;\n        i++;\n    }\n    Head.SetNext(Pos);\n    return Done;\n}",
+        "trace": {
+         "code": "public static Node<int> ReverseFirst(Node<int> Head, int k)\n{\n    if (Head == null || k <= 0)\n        return Head;\n    Node<int> Done = null;\n    Node<int> Pos = Head;\n    int i = 0;\n    while (Pos != null && i < k)\n    {\n        Node<int> Next = Pos.GetNext();\n        Pos.SetNext(Done);\n        Done = Pos;\n        Pos = Next;\n        i++;\n    }\n    Head.SetNext(Pos);\n    return Done;\n}",
+         "program": "public static Node<int> ReverseFirst(Node<int> Head, int k)\n{\n    if (Head == null || k <= 0)\n        return Head;\n    Node<int> Done = null;\n    Node<int> Pos = Head;\n    int i = 0;\n    while (Pos != null && i < k)\n    {\n        Node<int> Next = Pos.GetNext();\n        Pos.SetNext(Done);\n        Done = Pos;\n        Pos = Next;\n        i++;\n    }\n    Head.SetNext(Pos);\n    return Done;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(1, new Node<int>(2, new Node<int>(3, new Node<int>(4))));\n    Head = ReverseFirst(Head, 2);\n    Console.WriteLine(Show(Head));\n}",
+         "given": "السلسلة `Head = [1,2,3,4]`، والاستدعاء `Head = ReverseFirst(Head, 2);`.",
+         "out": "[2,1,3,4]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`ReverseFirst\` مع \`Head\` = الخلية التي قيمتها \`1\`، \`k = 2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}]]}],"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"1","next":3}]},
+{"l":3,"n":"الشرط \`Head == null || k <= 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`Done\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"null"}]]}]},
+{"l":6,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"null"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":7,"n":"\`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"null"}],["Pos",{"t":"ref","id":4}],["i",{"t":"v","s":"0"}]]}]},
+{"l":8,"n":"الشرط \`Pos != null && i < k\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":10,"n":"\`Next\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"null"}],["Pos",{"t":"ref","id":4}],["i",{"t":"v","s":"0"}],["Next",{"t":"ref","id":3}]]}]},
+{"l":11,"n":"الخلية \`Pos\` (قيمتها \`1\`) تشير الآن إلى \`null\`.","o":0,"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"1","next":null}]},
+{"l":12,"n":"\`Done\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"ref","id":4}],["Pos",{"t":"ref","id":4}],["i",{"t":"v","s":"0"}],["Next",{"t":"ref","id":3}]]}]},
+{"l":13,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"ref","id":4}],["Pos",{"t":"ref","id":3}],["i",{"t":"v","s":"0"}],["Next",{"t":"ref","id":3}]]}]},
+{"l":14,"n":"قيمة \`i\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"ref","id":4}],["Pos",{"t":"ref","id":3}],["i",{"t":"v","s":"1"}],["Next",{"t":"ref","id":3}]]}]},
+{"l":8,"n":"الشرط \`Pos != null && i < k\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"ref","id":4}],["Pos",{"t":"ref","id":3}],["i",{"t":"v","s":"1"}]]}]},
+{"l":10,"n":"\`Next\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"ref","id":4}],["Pos",{"t":"ref","id":3}],["i",{"t":"v","s":"1"}],["Next",{"t":"ref","id":2}]]}]},
+{"l":11,"n":"الخلية \`Pos\` (قيمتها \`2\`) تشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"2","next":4},{"id":4,"k":"node","v":"1","next":null}]},
+{"l":12,"n":"\`Done\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["i",{"t":"v","s":"1"}],["Next",{"t":"ref","id":2}]]}]},
+{"l":13,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["i",{"t":"v","s":"1"}],["Next",{"t":"ref","id":2}]]}]},
+{"l":14,"n":"قيمة \`i\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["i",{"t":"v","s":"2"}],["Next",{"t":"ref","id":2}]]}]},
+{"l":8,"n":"الشرط \`Pos != null && i < k\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"ReverseFirst","vars":[["Head",{"t":"ref","id":4}],["k",{"t":"v","s":"2"}],["Done",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["i",{"t":"v","s":"2"}]]}]},
+{"l":16,"n":"الخلية \`Head\` (قيمتها \`1\`) تشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"2","next":4},{"id":4,"k":"node","v":"1","next":2}]},
+{"l":17,"n":"العملية \`ReverseFirst\` تُعيد الخلية التي قيمتها \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`[2,1,3,4]\`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`)
+        },
+        "hints": [
+         "كيف تعكس سلسلة كاملة بثلاثة متغيّرات؟ ما الذي يتغيّر في شرط الحلقة؟",
+         "بعد الحلقة عندك جزءان منفصلان. من يشير إلى بداية كل جزء؟",
+         "الخلية التي كانت أولى صارت آخر الجزء المعكوس. بأي خلية يجب أن تُربط؟"
+        ],
+        "efficiency": "`O(k)`، وفي أسوأ حالة (`k` يساوي طول السلسلة أو أكبر) `O(n)`: كل خلية من أول `k` خلايا تتغيّر مرة واحدة، والبقية لا نمرّ عليها.",
+        "tests": [
+         {
+          "given": "سلسلة فارغة، `k = 2`",
+          "result": "`null`"
+         },
+         {
+          "given": "`[6,9]`، `k = 1`",
+          "result": "`[6,9]`"
+         },
+         {
+          "given": "`k` أكبر من الطول: `[6,9]`، `k = 5`",
+          "result": "`[9,6]`"
+         },
+         {
+          "given": "`[6,9]`، `k = 0`",
+          "result": "`[6,9]`"
+         }
+        ],
+        "mistakes": [
+         "ننسى الربط الأخير، فتنتهي السلسلة بعد `k` خلايا وتضيع البقية.",
+         "نعيد `Head`، وهو لم يعد الخلية الأولى."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: إذا كانت السلسلة فارغة أو k ليس موجبًا، لا شيء نعكسه. نعكس كما في Reverse، لكن الحلقة تتوقّف بعد k خلايا أو عند نهاية السلسلة. الآن Done رأس الجزء المعكوس، و Pos أول خلية لم تُعكس، و Head آخر خلية في الجزء المعكوس. نربط الجزأين: Head.SetNext(Pos)، ونعيد Done."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m03-l95-p95",
+     "title": "بنك التمارين: مستوى البجروت",
+     "order": 5,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 105,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الثالث «سلاسل الخلايا المترابطة»"
+     },
+     "learningObjective": "أن تحلّ سؤالين مركّبين: كتابة، حالات خاصة، ثم حساب النجاعة وتحسينها.",
+     "keywords": [
+      "بنك التمارين",
+      "مستوى البجروت",
+      "نجاعة"
+     ],
+     "blocks": [
+      {
+       "id": "m03-l95-p95-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "هذان سؤالان "
+        },
+        {
+         "text": "أصليّان",
+         "style": "strong"
+        },
+        {
+         "text": " كُتبا لهذه الدورة بأسلوب الامتحان. ليسا من امتحان رسمي."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — أطول فترة بلا تغيير",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "جهاز يقيس درجة الحرارة كل ساعة ويضيف القياس إلى سلسلة. "
+        },
+        {
+         "text": "فترة ثابتة",
+         "style": "strong"
+        },
+        {
+         "text": " هي قياسات متتالية متساوية. اكتب العملية "
+        },
+        {
+         "text": "LongestRun",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعيد طول أطول فترة ثابتة، وحدّد درجة نجاعتها."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int LongestRun(Node<int> Head)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b05",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "\u2066Head\u2069: رأس سلسلة القياسات، وقد تكون فارغة. مثال: \u2066[21,22,22,22,20,20]\u2069"
+        ],
+        [
+         "المطلوب",
+         "طول أطول فترة ثابتة. في المثال: \u20663\u2069. للسلسلة الفارغة: \u20660\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b06",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "chain",
+          "items": [
+           21,
+           22,
+           22,
+           22,
+           20,
+           20
+          ],
+          "pointers": [
+           [
+            "Head",
+            0
+           ]
+          ],
+          "hi": [
+           1,
+           2,
+           3
+          ],
+          "label": "أطول فترة ثابتة: ثلاث خلايا قيمتها 22"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: سلسلة خلايا: 21 ← 22 ← 22 ← 22 ← 20 ← 20 ← null (أطول فترة ثابتة: ثلاث خلايا قيمتها 22)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> Head = new Node<int>(22, new Node<int>(22, new Node<int>(20, new Node<int>(20, new Node<int>(20)))));\n        Console.WriteLine(LongestRun(Head));\n        // المتوقّع:\n        //   3\n    }\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(LongestRun(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [18]\n        Node<int> Head = new Node<int>(18);\n        Console.Write(LongestRun(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n    {   // [5,5,5]\n        Node<int> Head = new Node<int>(5, new Node<int>(5, new Node<int>(5)));\n        Console.Write(LongestRun(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b07",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أطول فترة بلا تغيير",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "السلسلة الفارغة حالة خاصة: نعيد 0."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "Count",
+           "dir": "ltr"
+          },
+          {
+           "text": " طول الفترة الحالية و "
+          },
+          {
+           "text": "Max",
+           "dir": "ltr"
+          },
+          {
+           "text": " أكبر طول. كلاهما يبدأ بـ 1، لأن الخلية الأولى وحدها فترة طولها 1."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نقارن كل خلية بالتي بعدها: إذا تساوتا يزيد "
+          },
+          {
+           "text": "Count",
+           "dir": "ltr"
+          },
+          {
+           "text": " بواحد، وإلا تبدأ فترة جديدة و "
+          },
+          {
+           "text": "Count",
+           "dir": "ltr"
+          },
+          {
+           "text": " يساوي 1."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "بعد كل مقارنة نحدّث "
+          },
+          {
+           "text": "Max",
+           "dir": "ltr"
+          },
+          {
+           "text": "، فلا ننسى فترة تنتهي عند آخر السلسلة."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int LongestRun(Node<int> Head)\n{\n    if (Head == null)\n        return 0;\n    int Count = 1, Max = 1;\n    Node<int> Pos = Head;\n    while (Pos.HasNext())\n    {\n        if (Pos.GetNext().GetValue() == Pos.GetValue())\n            Count++;\n        else\n            Count = 1;\n        if (Count > Max)\n            Max = Count;\n        Pos = Pos.GetNext();\n    }\n    return Max;\n}",
+        "trace": {
+         "code": "public static int LongestRun(Node<int> Head)\n{\n    if (Head == null)\n        return 0;\n    int Count = 1, Max = 1;\n    Node<int> Pos = Head;\n    while (Pos.HasNext())\n    {\n        if (Pos.GetNext().GetValue() == Pos.GetValue())\n            Count++;\n        else\n            Count = 1;\n        if (Count > Max)\n            Max = Count;\n        Pos = Pos.GetNext();\n    }\n    return Max;\n}",
+         "program": "public static int LongestRun(Node<int> Head)\n{\n    if (Head == null)\n        return 0;\n    int Count = 1, Max = 1;\n    Node<int> Pos = Head;\n    while (Pos.HasNext())\n    {\n        if (Pos.GetNext().GetValue() == Pos.GetValue())\n            Count++;\n        else\n            Count = 1;\n        if (Count > Max)\n            Max = Count;\n        Pos = Pos.GetNext();\n    }\n    return Max;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(22, new Node<int>(22, new Node<int>(20, new Node<int>(20, new Node<int>(20)))));\n    Console.WriteLine(LongestRun(Head));\n}",
+         "given": "السلسلة `Head = [22,22,20,20,20]`. الفترة الأطول هنا في النهاية.",
+         "out": "3\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`LongestRun\` مع \`Head\` = الخلية التي قيمتها \`22\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"20","next":null},{"id":2,"k":"node","v":"20","next":1},{"id":3,"k":"node","v":"20","next":2},{"id":4,"k":"node","v":"22","next":3},{"id":5,"k":"node","v":"22","next":4}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`Count = 1\`. \`Max = 1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}],["Count",{"t":"v","s":"1"}],["Max",{"t":"v","s":"1"}]]}]},
+{"l":6,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`22\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}],["Count",{"t":"v","s":"1"}],["Max",{"t":"v","s":"1"}],["Pos",{"t":"ref","id":5}]]}]},
+{"l":7,"n":"الشرط \`Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"الشرط \`Pos.GetNext().GetValue() == Pos.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":10,"n":"قيمة \`Count\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}],["Count",{"t":"v","s":"2"}],["Max",{"t":"v","s":"1"}],["Pos",{"t":"ref","id":5}]]}]},
+{"l":13,"n":"الشرط \`Count > Max\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":14,"n":"\`Max = 2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}],["Count",{"t":"v","s":"2"}],["Max",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":5}]]}]},
+{"l":15,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`22\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}],["Count",{"t":"v","s":"2"}],["Max",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":7,"n":"الشرط \`Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"الشرط \`Pos.GetNext().GetValue() == Pos.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":12,"n":"\`Count = 1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}],["Count",{"t":"v","s":"1"}],["Max",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":13,"n":"الشرط \`Count > Max\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":15,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`20\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}],["Count",{"t":"v","s":"1"}],["Max",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":7,"n":"الشرط \`Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"الشرط \`Pos.GetNext().GetValue() == Pos.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":10,"n":"قيمة \`Count\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}],["Count",{"t":"v","s":"2"}],["Max",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":13,"n":"الشرط \`Count > Max\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":15,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`20\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}],["Count",{"t":"v","s":"2"}],["Max",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":7,"n":"الشرط \`Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"الشرط \`Pos.GetNext().GetValue() == Pos.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":10,"n":"قيمة \`Count\` تزيد بواحد وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}],["Count",{"t":"v","s":"3"}],["Max",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":13,"n":"الشرط \`Count > Max\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":14,"n":"\`Max = 3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}],["Count",{"t":"v","s":"3"}],["Max",{"t":"v","s":"3"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":15,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`20\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"LongestRun","vars":[["Head",{"t":"ref","id":5}],["Count",{"t":"v","s":"3"}],["Max",{"t":"v","s":"3"}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":7,"n":"الشرط \`Pos.HasNext()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":17,"n":"العملية \`LongestRun\` تُعيد \`3\`.","o":0},
+{"l":0,"n":"نطبع: \`3\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]}]}
+]`)
+        },
+        "hints": [
+         "ما طول أقصر فترة ثابتة في سلسلة غير فارغة؟",
+         "احتفظ بعددين: طول الفترة الحالية، وأكبر طول رأيته.",
+         "ماذا يصير طول الفترة الحالية حين تختلف قيمتان متجاورتان؟ هل يصير 0 أم 1؟"
+        ],
+        "efficiency": "`O(n)`: تمشيط واحد، و `n - 1` مقارنة بين خليتين متجاورتين.",
+        "tests": [
+         {
+          "given": "سلسلة فارغة",
+          "result": "`0`"
+         },
+         {
+          "given": "`[18]`",
+          "result": "`1`"
+         },
+         {
+          "given": "`[5,5,5]`",
+          "result": "`3`"
+         },
+         {
+          "given": "`[1,2,1]`",
+          "result": "`1`"
+         },
+         {
+          "given": "الفترة في النهاية: `[3,4,4]`",
+          "result": "`2`"
+         }
+        ],
+        "mistakes": [
+         "نحدّث `Max` فقط حين تنتهي فترة، فتضيع الفترة التي في آخر السلسلة.",
+         "نعيد `Count` إلى 0 بدل 1 عند التغيير.",
+         "نعدّ كل الخلايا التي قيمتها 22، حتى غير المتتالية."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: السلسلة الفارغة حالة خاصة: نعيد 0. Count طول الفترة الحالية و Max أكبر طول. كلاهما يبدأ بـ 1، لأن الخلية الأولى وحدها فترة طولها 1. نقارن كل خلية بالتي بعدها: إذا تساوتا يزيد Count بواحد، وإلا تبدأ فترة جديدة و Count يساوي 1. بعد كل مقارنة نحدّث Max، فلا ننسى فترة تنتهي عند آخر السلسلة."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b08",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — خلية التوازن",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b09",
+       "type": "text",
+       "spans": [
+        {
+         "text": "خلية التوازن",
+         "style": "strong"
+        },
+        {
+         "text": " هي خلية مجموع القيم التي قبلها يساوي مجموع القيم التي بعدها. إذا لم توجد خلايا في إحدى الجهتين فمجموع هذه الجهة 0. (أ) اكتب عملية مساعدة "
+        },
+        {
+         "text": "GetSum",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعيد مجموع القيم من خلية معطاة حتى نهاية السلسلة. (ب) اكتب العملية "
+        },
+        {
+         "text": "GetBalance",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعيد مؤشّرًا إلى أول خلية توازن، أو "
+        },
+        {
+         "text": "null",
+         "dir": "ltr"
+        },
+        {
+         "text": " إذا لم توجد. (ج) حدّد درجة نجاعة "
+        },
+        {
+         "text": "GetBalance",
+         "dir": "ltr"
+        },
+        {
+         "text": "، وحاول أن تصل إلى "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b10",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int GetSum(Node<int> Pos)\n{\n    // (أ)\n}\npublic static Node<int> GetBalance(Node<int> Head)\n{\n    // (ب)\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b11",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "\u2066Head\u2069: رأس سلسلة، وقد تكون فارغة. مثال: \u2066[2,3,9,1,4]\u2069"
+        ],
+        [
+         "المطلوب",
+         "مؤشّر إلى خلية. في المثال: الخلية 9، لأن \u20662 + 3 = 1 + 4\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b12",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "chain",
+          "items": [
+           2,
+           3,
+           9,
+           1,
+           4
+          ],
+          "pointers": [
+           [
+            "Head",
+            0
+           ],
+           [
+            "Pos",
+            2
+           ]
+          ],
+          "hi": [
+           2
+          ],
+          "label": "قبل الخلية 9 المجموع 5، وبعدها المجموع 5"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: سلسلة خلايا: 2 ← 3 ← 9 ← 1 ← 4 ← null (قبل الخلية 9 المجموع 5، وبعدها المجموع 5)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> Head = new Node<int>(2, new Node<int>(3, new Node<int>(9, new Node<int>(1, new Node<int>(4)))));\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.WriteLine(\"null\");\n        else\n            Console.WriteLine(P.GetValue());\n        // المتوقّع:\n        //   9\n    }\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.Write(\"null\");\n        else\n            Console.Write(P.GetValue());\n        Console.WriteLine();\n        // المتوقّع:\n        //   null\n    }\n    {   // [7]: المجموعان 0\n        Node<int> Head = new Node<int>(7);\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.Write(\"null\");\n        else\n            Console.Write(P.GetValue());\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // [1,2]\n        Node<int> Head = new Node<int>(1, new Node<int>(2));\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.Write(\"null\");\n        else\n            Console.Write(P.GetValue());\n        Console.WriteLine();\n        // المتوقّع:\n        //   null\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b13",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: خلية التوازن",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "(أ) "
+          },
+          {
+           "text": "GetSum",
+           "dir": "ltr"
+          },
+          {
+           "text": " تمشيط عادي يبدأ من المؤشّر الذي تلقّته."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "(ب) نحسب المجموع الكلي "
+          },
+          {
+           "text": "Total",
+           "dir": "ltr"
+          },
+          {
+           "text": " مرة واحدة. المتغيّر "
+          },
+          {
+           "text": "Before",
+           "dir": "ltr"
+          },
+          {
+           "text": " يبدأ بـ 0."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "المجموع بعد الخلية هو "
+          },
+          {
+           "text": "Total",
+           "dir": "ltr"
+          },
+          {
+           "text": " ناقص "
+          },
+          {
+           "text": "Before",
+           "dir": "ltr"
+          },
+          {
+           "text": " ناقص قيمة الخلية."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "إذا تساوى المجموعان نعيد "
+          },
+          {
+           "text": "Pos",
+           "dir": "ltr"
+          },
+          {
+           "text": ". وإلا نضيف قيمة الخلية إلى "
+          },
+          {
+           "text": "Before",
+           "dir": "ltr"
+          },
+          {
+           "text": " ونتقدّم."
+          }
+         ]
+        },
+        {
+         "id": "s5",
+         "text": [
+          {
+           "text": "(ج) تمشيط للمجموع الكلي، ثم تمشيط للبحث: "
+          },
+          {
+           "text": "O(n)",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int GetSum(Node<int> Pos)\n{\n    int Sum = 0;\n    while (Pos != null)\n    {\n        Sum += Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return Sum;\n}\npublic static Node<int> GetBalance(Node<int> Head)\n{\n    int Total = GetSum(Head);\n    int Before = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        int After = Total - Before - Pos.GetValue();\n        if (Before == After)\n            return Pos;\n        Before += Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return null;\n}",
+        "trace": {
+         "code": "public static int GetSum(Node<int> Pos)\n{\n    int Sum = 0;\n    while (Pos != null)\n    {\n        Sum += Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return Sum;\n}\npublic static Node<int> GetBalance(Node<int> Head)\n{\n    int Total = GetSum(Head);\n    int Before = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        int After = Total - Before - Pos.GetValue();\n        if (Before == After)\n            return Pos;\n        Before += Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return null;\n}",
+         "program": "public static int GetSum(Node<int> Pos)\n{\n    int Sum = 0;\n    while (Pos != null)\n    {\n        Sum += Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return Sum;\n}\npublic static Node<int> GetBalance(Node<int> Head)\n{\n    int Total = GetSum(Head);\n    int Before = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        int After = Total - Before - Pos.GetValue();\n        if (Before == After)\n            return Pos;\n        Before += Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return null;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(3, new Node<int>(9, new Node<int>(1, new Node<int>(4)))));\n    Node<int> P = GetBalance(Head);\n    if (P == null)\n        Console.WriteLine(\"null\");\n    else\n        Console.WriteLine(P.GetValue());\n}",
+         "given": "السلسلة `Head = [2,3,9,1,4]`، والاستدعاء `GetBalance(Head)`. العملية `GetSum` تُنفَّذ بلا خطوات خاصة بها.",
+         "out": "9\n",
+         "steps": JSON.parse(`[
+{"l":11,"n":"تبدأ العملية \`GetBalance\` مع \`Head\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"1","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"3","next":3},{"id":5,"k":"node","v":"2","next":4}]},
+{"l":13,"n":"\`Total = 19\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}],["Total",{"t":"v","s":"19"}]]}]},
+{"l":14,"n":"\`Before = 0\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}],["Total",{"t":"v","s":"19"}],["Before",{"t":"v","s":"0"}]]}]},
+{"l":15,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}],["Total",{"t":"v","s":"19"}],["Before",{"t":"v","s":"0"}],["Pos",{"t":"ref","id":5}]]}]},
+{"l":16,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":18,"n":"\`After = 17\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}],["Total",{"t":"v","s":"19"}],["Before",{"t":"v","s":"0"}],["Pos",{"t":"ref","id":5}],["After",{"t":"v","s":"17"}]]}]},
+{"l":19,"n":"الشرط \`Before == After\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":21,"n":"قيمة \`Before\` كانت \`0\` وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}],["Total",{"t":"v","s":"19"}],["Before",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":5}],["After",{"t":"v","s":"17"}]]}]},
+{"l":22,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}],["Total",{"t":"v","s":"19"}],["Before",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":4}],["After",{"t":"v","s":"17"}]]}]},
+{"l":16,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}],["Total",{"t":"v","s":"19"}],["Before",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":18,"n":"\`After = 14\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}],["Total",{"t":"v","s":"19"}],["Before",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":4}],["After",{"t":"v","s":"14"}]]}]},
+{"l":19,"n":"الشرط \`Before == After\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":21,"n":"قيمة \`Before\` كانت \`2\` وتصبح \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}],["Total",{"t":"v","s":"19"}],["Before",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":4}],["After",{"t":"v","s":"14"}]]}]},
+{"l":22,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}],["Total",{"t":"v","s":"19"}],["Before",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":3}],["After",{"t":"v","s":"14"}]]}]},
+{"l":16,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}],["Total",{"t":"v","s":"19"}],["Before",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":18,"n":"\`After = 5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"GetBalance","vars":[["Head",{"t":"ref","id":5}],["Total",{"t":"v","s":"19"}],["Before",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":3}],["After",{"t":"v","s":"5"}]]}]},
+{"l":19,"n":"الشرط \`Before == After\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":20,"n":"العملية \`GetBalance\` تُعيد الخلية التي قيمتها \`9\`.","o":0},
+{"l":0,"n":"نطبع: \`9\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":3}]]}]}
+]`)
+        },
+        "hints": [
+         "كيف يتغيّر «المجموع قبل» حين نتقدّم خلية واحدة؟ هل يجب أن نحسبه من البداية؟",
+         "إذا عرفت مجموع السلسلة كلها والمجموع قبل الخلية وقيمة الخلية، ماذا بقي؟",
+         "احسب المجموع الكلي مرة واحدة قبل الحلقة."
+        ],
+        "efficiency": "`O(n)`: تمشيطان متتاليان. داخل حلقة البحث عدد ثابت من الأوامر، بلا تمشيط جديد.",
+        "tests": [
+         {
+          "given": "سلسلة فارغة",
+          "result": "`null`"
+         },
+         {
+          "given": "`[7]`: المجموعان 0",
+          "result": "الخلية 7"
+         },
+         {
+          "given": "`[1,2]`",
+          "result": "`null`"
+         },
+         {
+          "given": "`[3,-3,5]`: خلية التوازن هي الأخيرة",
+          "result": "الخلية 5"
+         }
+        ],
+        "mistakes": [
+         "نجمع قيمة الخلية نفسها مع إحدى الجهتين.",
+         "نعيد قيمة الخلية (`int`) بدل المؤشّر إليها، فلا نستطيع أن نعبّر عن «لا توجد».",
+         "نحدّث `Before` قبل الفحص."
+        ],
+        "alternative": {
+         "why": "الحل الأبسط يستدعي `GetSum(Pos.GetNext())` في كل دورة. الجواب صحيح، لكن داخل الحلقة تمشيطًا آخر: `n - 1` ثم `n - 2` وهكذا، أي `O(n²)`. في الامتحان اكتب هذا الحل إذا لم تجد الأسرع، واذكر نجاعته الصحيحة.",
+         "code": "public static int GetSum(Node<int> Pos)\n{\n    int Sum = 0;\n    while (Pos != null)\n    {\n        Sum += Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return Sum;\n}\npublic static Node<int> GetBalance(Node<int> Head)\n{\n    int Before = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Before == GetSum(Pos.GetNext()))\n            return Pos;\n        Before += Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return null;\n}"
+        }
+       },
+       "fallback": {
+        "text": "حل السؤال: (أ) GetSum تمشيط عادي يبدأ من المؤشّر الذي تلقّته. (ب) نحسب المجموع الكلي Total مرة واحدة. المتغيّر Before يبدأ بـ 0. المجموع بعد الخلية هو Total ناقص Before ناقص قيمة الخلية. إذا تساوى المجموعان نعيد Pos. وإلا نضيف قيمة الخلية إلى Before ونتقدّم. (ج) تمشيط للمجموع الكلي، ثم تمشيط للبحث: O(n)."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "899271d-m03-l07",
    "title": "أسئلة وتمارين",
-   "order": 10,
+   "order": 11,
    "pages": [
     {
      "id": "899271d-m03-l07-p01",
@@ -8611,13 +12058,13 @@ const m03: ContentModule = {
         "prompt": "كيف تبدو السلسلة \u2066Head = [4,5,10,1]\u2069 بعد الاستدعاء \u2066Change(Head)\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[8,15,20,3]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[2,15,5,3]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[8,15,20,3]\u2069"
          },
          {
           "id": "o3",
@@ -8802,13 +12249,13 @@ const m03: ContentModule = {
         "prompt": "ماذا تعيد \u2066Build(Head)\u2069 للسلسلة \u2066Head = [13,15,17]\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[13,15,17]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[17,15,13]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[13,15,17]\u2069"
          },
          {
           "id": "o3",
@@ -8834,13 +12281,13 @@ const m03: ContentModule = {
         "prompt": "وكيف تبدو السلسلة الأصلية \u2066Head\u2069 بعد الاستدعاء؟",
         "options": [
          {
+          "id": "o2",
+          "text": "\u2066[17,15,13]\u2069"
+         },
+         {
           "id": "o1",
           "text": "\u2066[13,15,17]\u2069: لم تتغيّر",
           "correct": true
-         },
-         {
-          "id": "o2",
-          "text": "\u2066[17,15,13]\u2069"
          },
          {
           "id": "o3",
@@ -9410,17 +12857,17 @@ const m03: ContentModule = {
         "prompt": "البند 2: ماذا تكون نتيجة الاستدعاء \u2066What2(Chain)\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "تعيد \u2066true\u2069 ولا تطبع شيئًا",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "تعيد \u2066false\u2069 وتطبع \u2066Node:130\u2069"
          },
          {
           "id": "o3",
           "text": "تعيد \u2066false\u2069 وتطبع \u2066Node:2\u2069"
+         },
+         {
+          "id": "o1",
+          "text": "تعيد \u2066true\u2069 ولا تطبع شيئًا",
+          "correct": true
          },
          {
           "id": "o4",
@@ -9446,13 +12893,13 @@ const m03: ContentModule = {
           "text": "\u2066[100,50,20,5]\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066[9,4,2,1]\u2069"
-         },
-         {
           "id": "o3",
           "text": "\u2066[5,3,2,1]\u2069",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[9,4,2,1]\u2069"
          },
          {
           "id": "o4",
@@ -12345,13 +15792,13 @@ const m03: ContentModule = {
           "text": "\u2066[3,5,1,7]\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u2066[3,5,6,6,1,4,7]\u2069"
+         },
+         {
           "id": "o2",
           "text": "\u2066[3,5,6,6,1,7]\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[3,5,6,6,1,4,7]\u2069"
          },
          {
           "id": "o4",
@@ -12651,13 +16098,13 @@ const m03: ContentModule = {
         "prompt": "ما قيمة المؤشّر \u2066Next\u2069 في الخلية الأخيرة من السلسلة؟",
         "options": [
          {
-          "id": "o1",
-          "text": "0"
-         },
-         {
           "id": "o2",
           "text": "\u2066null\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "0"
          },
          {
           "id": "o3",
@@ -12801,13 +16248,13 @@ const m03: ContentModule = {
         "prompt": "معطاة السلسلة \u2066Head = [1,2,3]\u2069. كيف تبدو بعد تنفيذ الأمرين أعلاه؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[1,7,2,3]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[1,7,3]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[1,7,2,3]\u2069"
          },
          {
           "id": "o3",
@@ -13014,13 +16461,13 @@ const m03: ContentModule = {
           "text": "لأنّ قيمتها تُنسخ إلى الخلية المحذوفة"
          },
          {
+          "id": "o3",
+          "text": "لأنّها تُحذف هي أيضًا"
+         },
+         {
           "id": "o2",
           "text": "لأنّ مؤشّرها \u2066Next\u2069 هو الذي يجب أن يتخطّى الخلية المحذوفة",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "لأنّها تُحذف هي أيضًا"
          },
          {
           "id": "o4",
@@ -13046,17 +16493,17 @@ const m03: ContentModule = {
           "text": "أن تكون قيمة الخلية 0"
          },
          {
-          "id": "o2",
-          "text": "أن تكون السلسلة فارغة: \u2066Head == null\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "أن يكون طول السلسلة زوجيًا"
          },
          {
           "id": "o4",
           "text": "أن نصل إلى الخلية الأولى"
+         },
+         {
+          "id": "o2",
+          "text": "أن تكون السلسلة فارغة: \u2066Head == null\u2069",
+          "correct": true
          }
         ],
         "feedback": {

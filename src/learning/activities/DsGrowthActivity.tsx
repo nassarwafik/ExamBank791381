@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { codeLine } from "./codeLine";
 import type { LearningActivityProps } from "./engine";
 import { digits, niceTop, ratio, readGrowth, type Growth } from "./dsGrowth";
 import { Marked } from "./DsDraw";
@@ -97,7 +98,7 @@ function Curves({ cfg, onPick }: { cfg: Growth; onPick: (n: number) => void }) {
           <section key={k} aria-label={s.name}>
             <h4 className="learning-trace-heading"><Marked text={s.name} /></h4>
             <ol className="learning-trace-code" dir="ltr" tabIndex={0} aria-label={"كود " + s.name}>
-              {s.lines.map((l, j) => <li key={j} className="learning-trace-line"><span className="learning-trace-lineno" aria-hidden="true">{j + 1}</span><code className="learning-trace-linecode">{l || " "}</code></li>)}
+              {s.lines.map((l, j) => <li key={j} className="learning-trace-line"><span className="learning-trace-lineno" aria-hidden="true">{j + 1}</span><code className="learning-trace-linecode">{codeLine(l)}</code></li>)}
             </ol>
           </section>
         ))}

@@ -76,6 +76,9 @@
   min-height: 44px;
 }
 
+/* DS5: the shared small button is 34 px where the pointer is a mouse; on a touch tablet these stay a full target */
+@media (pointer: coarse) { .learning-activity .learning-activity-ctl { min-height: 44px; } }
+
 .learning-activity-expand {
   min-height: 44px;
   flex: 0 0 auto;
@@ -704,6 +707,8 @@
 .learning-trace-code:focus-visible{ outline:2px solid var(--eb-code-type); outline-offset:2px; }
 .learning-trace-line.is-current .learning-trace-lineno{ color:var(--eb-code-fg); }
 .learning-trace-linecode{ font:inherit; color:inherit; background:none; }
+.learning-trace-indent{ font-size:0; }   /* the margin draws it; a copied line keeps it */
+.learning-trace-code.is-whole .learning-trace-linecode{ flex:1 1 auto; min-width:0; white-space:pre-wrap; overflow-wrap:break-word; }   /* DS6: the line being explained is read whole, never cut at the panel's edge */
 /* CE10b (C# studio, several files): the listing goes file by file — each file's name above its lines (not a line of the program). */
 .learning-trace-filehead{ margin-block-start:var(--eb-space-2); padding:var(--eb-space-1) var(--eb-space-3); border-block-end:1px solid var(--eb-code-gutter); color:var(--eb-code-type); font-weight:var(--eb-fw-bold); }
 .learning-trace-filehead:first-child{ margin-block-start:0; }
@@ -866,6 +871,7 @@
    44 px target; a drawing scrolls inside its own box, never the page; the only motion is a short colour transition. */
 .learning-ds{ min-width:0; }
 .learning-ds-canvas{ max-width:100%; overflow-x:auto; direction:ltr; }
+.learning-ds-more{ margin:var(--eb-space-1) 0 0; font-size:var(--eb-fs-14); color:var(--eb-muted); text-align:center; }
 .learning-ds-svg{ display:block; max-width:100%; height:auto; }
 .learning-ds-box{ fill:none; stroke:var(--eb-border-strong); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; transition:stroke 160ms ease; }
 .learning-ds-box.is-changed{ stroke:var(--eb-primary); }
@@ -874,11 +880,11 @@
 .learning-ds-cell.is-head{ fill:var(--eb-primary-100); stroke:var(--eb-primary); stroke-width:2.5; }
 .learning-ds-split{ stroke:var(--eb-border-strong); stroke-width:1.5; }
 .learning-ds-value{ fill:var(--eb-text); font-size:14px; font-weight:600; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
-.learning-ds-name{ fill:var(--eb-primary-strong); font-size:13px; font-weight:700; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.learning-ds-name{ fill:var(--eb-primary-strong); font-size:14px; font-weight:700; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
 .learning-ds-name.is-dim{ fill:var(--eb-muted); font-weight:400; }
-.learning-ds-tag, .learning-ds-muted{ fill:var(--eb-muted); font-size:12px; }
+.learning-ds-tag, .learning-ds-muted{ fill:var(--eb-muted); font-size:14px; }   /* DS5: 14px everywhere: 11px at the smallest scale (DsDraw.tsx) */
 .learning-ds-null{ fill:var(--eb-muted); font-size:14px; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
-.learning-ds-order{ fill:var(--eb-success-tx); font-size:12px; font-weight:700; }
+.learning-ds-order{ fill:var(--eb-success-tx); font-size:14px; font-weight:700; }
 .learning-ds-dot{ fill:var(--eb-text); }
 .learning-ds-link{ fill:none; stroke:var(--eb-text); stroke-width:1.6; }
 .learning-ds-pointer{ fill:none; stroke:var(--eb-primary); stroke-width:1.8; }
@@ -887,6 +893,8 @@
 .learning-ds-pointer.learning-ds-head{ fill:var(--eb-primary); }
 .learning-ds-pick{ cursor:pointer; }
 .learning-ds-code{ display:inline-block; max-width:100%; padding:0 4px; border-radius:var(--eb-r-sm); background:var(--eb-surface-2); font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size:.95em; unicode-bidi:isolate; overflow-wrap:anywhere; }   /* a code run stays on one line when it fits */
+.learning-ds-codeend{ white-space:nowrap; }
+.learning-ds-codeend > .learning-ds-code{ white-space:normal; }
 .learning-ds-given{ margin:0; padding:var(--eb-space-2) var(--eb-space-3); border:1px dashed var(--eb-border-strong); border-radius:var(--eb-r-sm); line-height:var(--eb-lh-body); }
 .learning-ds-error{ border-inline-start-color:var(--eb-danger-tx); background:var(--eb-danger-bg); color:var(--eb-danger-tx); }
 .learning-ds-structures{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; padding:var(--eb-space-2); border:1px solid var(--eb-line-2); border-radius:var(--eb-r); background:var(--eb-surface); }
@@ -946,14 +954,14 @@
 .ds-growth-controls select{ min-height:44px; }
 .ds-growth-slide{ flex:1 1 16rem; }
 .ds-growth-order{ color:var(--eb-text-secondary); font-family:var(--eb-font-mono, ui-monospace, monospace); }
-.ds-growth-svg{ min-width:420px; margin-inline:auto; }
+.ds-growth-svg{ min-width:442px; margin-inline:auto; }
 .ds-growth-line{ fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
 .ds-growth-line.is-s0{ stroke:var(--s0); } .ds-growth-line.is-s1{ stroke:var(--s1); } .ds-growth-line.is-s2{ stroke:var(--s2); } .ds-growth-line.is-s3{ stroke:var(--s3); }
 .ds-growth-dot{ stroke:var(--eb-surface); stroke-width:2; paint-order:stroke; }
 .ds-growth-dot.is-s0{ fill:var(--s0); } .ds-growth-dot.is-s1{ fill:var(--s1); } .ds-growth-dot.is-s2{ fill:var(--s2); } .ds-growth-dot.is-s3{ fill:var(--s3); }
 .ds-growth-grid{ stroke:var(--eb-line); stroke-width:1; }
 .ds-growth-now{ stroke:var(--eb-text-secondary); stroke-width:1.5; stroke-dasharray:6 4; }
-.ds-growth-tick, .ds-growth-axis{ fill:var(--eb-text-secondary); font-size:12px; font-variant-numeric:tabular-nums; }
+.ds-growth-tick, .ds-growth-axis{ fill:var(--eb-text-secondary); font-size:14px; font-variant-numeric:tabular-nums; }
 .ds-growth-axis{ font-size:14px; font-weight:700; }
 .ds-growth-read{ margin:0; padding-inline-start:var(--eb-space-4); line-height:var(--eb-lh-body); }
 .ds-growth-more summary{ min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:var(--eb-fw-semibold); color:var(--eb-primary-strong); }
@@ -965,4 +973,5 @@
 .learning-ds-hints{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--eb-space-2); flex-basis:100%; }
 .learning-ds-tests{ inline-size:100%; border-collapse:collapse; font-size:var(--eb-fs-14); }
 .learning-ds-tests th, .learning-ds-tests td{ padding:var(--eb-space-2); border:1px solid var(--eb-line-2); text-align:start; vertical-align:top; }
+.learning-ds-tests .learning-ds-code{ overflow-wrap:break-word; }   /* DS5: «False» is never cut in two; the table's column makes room */
 .learning-ds-tests th{ background:var(--eb-surface-2); }

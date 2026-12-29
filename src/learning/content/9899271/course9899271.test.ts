@@ -7,7 +7,7 @@
 //   • the committed files are exactly what scripts/build-bagrut-course.mjs produces from the authored exams (no hand edit);
 //   • the manifest is the one derived from the bodies; the whole course passes the content validator;
 //   • the owner's rules: the exam is «book» (sourced to the exam PDF page); every check is the teacher's, in REVEAL mode with its worked
-//     solution; a multiple-choice question has exactly one right option; every question page can be answered AND ends with a worked
+//     solution; a multiple-choice question has exactly one right option; every question page can be answered AND holds a worked
 //     C# program (a whole program, with `Main`) that the student opens in the C# editor, written against the book's own classes (it
 //     never declares Node / Queue / Stack / BinNode itself, so it runs as the book's editor runs it);
 //   • what the browser is given: no option flag, answer, accepted spelling or solution of a check in a served body (the worked programs
@@ -21,6 +21,7 @@ import { loadBundledModuleContent } from "../bundledModules";
 import { deriveManifest, LEARNING_CONTENT_SCHEMA_VERSION, type ContentBlock, type ContentModule, type LearningCourseContent } from "../types";
 import { validateLearningCourseContent } from "../validation";
 import { findLearningCourse } from "../../catalog";
+import { readDsSolution } from "../../activities/ds";
 import { buildPageIndex } from "../../progress/buildPageIndex";
 import { COURSE_STUDENT_TOOLS } from "../../../studentTools/courseTools";
 // @ts-expect-error — the server registry is an untyped CommonJS module; it is imported here on purpose to cross-check it.
@@ -43,6 +44,7 @@ const pagesOf = (mods: ContentModule[]) => mods.flatMap(m => m.lessons.flatMap(l
 type Practice = Extract<ContentBlock, { type: "practice" }>;
 type Code = Extract<ContentBlock, { type: "code" }>;
 const practicesOf = (mods: ContentModule[]) => pagesOf(mods).flatMap(p => p.blocks).filter((b): b is Practice => b.type === "practice");
+type GuidedBlock = Extract<ContentBlock, { type: "guided" }>;
 const isProgram = (b: ContentBlock): b is Code => b.type === "code" && b.origin === "teacher-enrichment";
 // the exams in display order: module, title, batch, the last question number of its chapter 1 (its questions are 1..n)
 const EXAMS: [string, string, string, number][] = [
@@ -100,7 +102,7 @@ describe("9899271 — the bodies", () => {
   });
   it("the exam is the book (its words, tables, listings, drawings); the checks, notes, headings, worked programs and added tables are the teacher's", async () => {
     const mods = await loadAll();
-    const BOOK = ["text", "table", "code", "diagram"], TEACHER = ["practice", "callout", "heading", "code", "table"];
+    const BOOK = ["text", "table", "code", "diagram"], TEACHER = ["practice", "callout", "heading", "code", "table", "text", "list", "guided", "interactive-diagram", "simulation"];   // DS4: the layer around each question
     for (const p of pagesOf(mods)) {
       expect(p.source.sourceId, p.id).toBe(CID);
       expect(p.source.pdfPageStart, p.id).toBeGreaterThan(0);
@@ -127,18 +129,32 @@ describe("9899271 — the bodies", () => {
     }
     expect(assumptions).toBe(ASSUMPTIONS);
   });
-  it("every question page can be answered at once, and ends with a whole worked program to try in the C# editor", async () => {
+  it("DS4: every question page has its card, is answered at once, and keeps its whole worked program in the closed «الحل» window, after the checks", async () => {
     for (const p of pagesOf(await loadAll())) {
       if (!p.title.startsWith("السؤال")) continue;
-      expect(p.blocks.some(b => b.type === "practice"), p.id + " " + p.title).toBe(true);
-      const programs = p.blocks.filter(isProgram);
-      expect(programs.length, p.id).toBeGreaterThan(0);
-      for (const c of programs) {
-        expect(c.code, c.id).toMatch(/static void Main\(\)/);
-        // the book's classes come from the editor (course-library.js): a program never declares them, or it would replace them
-        expect(c.code, c.id).not.toMatch(/\bclass\s+(Node|Queue|Stack|BinNode)\b/);
-      }
-      expect(isProgram(p.blocks[p.blocks.length - 1]), p.id + ": the worked program closes the page").toBe(true);
+      const at = (f: (b: ContentBlock) => boolean) => p.blocks.findIndex(f);
+      const isWindow = (b: ContentBlock) => b.type === "guided" && b.guidedType === "ds-solution";
+      expect(p.blocks[0].type === "table" && p.blocks[0].headers[0], p.id).toBe("بطاقة السؤال");
+      const checks = p.blocks.flatMap((b, i) => (b.type === "practice" && b.id.includes("-b") ? [i] : []));
+      expect(checks.length, p.id + " " + p.title).toBeGreaterThan(0);
+      const window = at(b => isWindow(b) && readDsSolution((b as GuidedBlock).config)?.runs === true);
+      expect(window, p.id + ": the worked program is in a window after the checks").toBeGreaterThan(checks.at(-1)!);
+      const w = readDsSolution((p.blocks[window] as GuidedBlock).config)!;
+      expect(p.blocks[window].id, "the window has the id the program had").toMatch(/-b\d\d$/);
+      expect(w.code).toMatch(/static void Main\(\)/);
+      // the book's classes come from the editor (course-library.js): a program never declares them, or it would replace them
+      expect(w.code, p.id).not.toMatch(/\bclass\s+(Node|Queue|Stack|BinNode)\b/);
+      expect(w.hints!.length, p.id).toBeGreaterThanOrEqual(2);
+      expect(w.tests!.length, p.id).toBeGreaterThanOrEqual(2);
+      expect(w.mistakes!.length, p.id).toBeGreaterThanOrEqual(2);
+      expect(w.efficiency, p.id).toMatch(/O\(/);
+      // nothing of the solution stands open on the page: the book's only open code is what an original question gives (a header, a listing to trace)
+      for (const b of p.blocks) if (isProgram(b)) { expect(b.id).toMatch(/-[hk]\d\d$/); if (!b.code.includes("// ← اكتب هنا العملية المطلوبة")) expect(b.code, b.id).not.toMatch(/static void Main/); }   // DS6: the ready Main that checks the learner's own answer
+      expect(p.blocks.some(b => b.type === "callout" && ["فكرة الحل", "جرّبوا بأنفسكم"].includes(b.title ?? "")), p.id).toBe(false);
+      // an original question of the same kind, said to be the book's, with a window of its own
+      const similar = at(b => b.type === "callout" && b.title === "ليس سؤال بجروت");
+      expect(similar, p.id).toBeGreaterThan(window);
+      expect(p.blocks.slice(similar).some(isWindow), p.id).toBe(true);
     }
   });
   it("every mock exam says on its first page that it is not an official Bagrut exam, and that it was translated from Hebrew", async () => {

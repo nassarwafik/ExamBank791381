@@ -737,7 +737,7 @@ function readDsFigure(config) {
     return { panels };
 }
 const SOLUTION_LINES = 160;
-const SOLUTION_KEYS = new Set(["code", "checklist", "trace", "hints", "after", "tests", "efficiency", "mistakes", "alternative"]);
+const SOLUTION_KEYS = new Set(["code", "runs", "checklist", "trace", "hints", "after", "tests", "efficiency", "mistakes", "alternative"]);
 function readDsSolution(config) {
     const c = rec(config ?? {});
     if (Object.keys(c).some(k => !SOLUTION_KEYS.has(k)))
@@ -745,6 +745,8 @@ function readDsSolution(config) {
     const code = (v) => isStr(v) && !!v.trim() && v.split("\n").length <= SOLUTION_LINES;
     const texts = (v, max) => Array.isArray(v) && v.length > 0 && v.length <= max && v.every(t => isStr(t) && t.length > 0 && t.length <= 600);
     if (c.code !== undefined && !code(c.code))
+        return null;
+    if (c.runs !== undefined && (c.runs !== true || !isStr(c.code) || !/\bstatic\s+void\s+Main\s*\(/.test(c.code)))
         return null;
     const checklist = c.checklist ?? [];
     if (!Array.isArray(checklist) || checklist.length > 12 || !checklist.every(t => isStr(t) && t.length > 0 && t.length <= 400))
@@ -792,5 +794,5 @@ function readDsSolution(config) {
             return null;
         more.alternative = { why: a.why, ...(isStr(a.code) ? { code: a.code } : {}) };
     }
-    return { ...(isStr(c.code) ? { code: c.code } : {}), checklist: checklist, ...(trace ? { trace } : {}), ...more };
+    return { ...(isStr(c.code) ? { code: c.code } : {}), ...(c.runs === true ? { runs: true } : {}), checklist: checklist, ...(trace ? { trace } : {}), ...more };
 }

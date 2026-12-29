@@ -117,14 +117,21 @@ const m03: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " إذا كانت خاطئة، ومعها الإجابة الصحيحة والشرح. في آخر كل سؤال "
+                  "text": " إذا كانت خاطئة، ومعها الإجابة الصحيحة والشرح. بعد أسئلة الفحص اكتب حلّك بنفسك. إذا احتجت إلى مساعدة اضغط «أعطني تلميحًا». ثم اضغط «الحل»: فيه الشرح و"
                 },
                 {
-                  "text": "برنامج حلّ كامل",
+                  "text": "برنامج كامل",
                   "style": "strong"
                 },
                 {
-                  "text": ": اضغط «افتح في محرر C#» لتشغيله وتجربته وتغييره. حاول أن تكتب حلّك بنفسك قبل أن تقرأ البرنامج. الحلول "
+                  "text": "، ويمكنك أن تفتحه في محرّر C# وتغييره. في آخر الصفحة "
+                },
+                {
+                  "text": "سؤال مشابه",
+                  "style": "strong"
+                },
+                {
+                  "text": " من إعداد الكتاب، وهو ليس سؤال بجروت. الحلول "
                 },
                 {
                   "text": "حل مقترح",
@@ -357,6 +364,37 @@ const m03: ContentModule = {
             "sourceNote": "علم الحاسوب، نموذج 899271، الفصل الأوّل: مبنى المعطيات — بجروت موعد بديل صيف 2026"
           },
           "blocks": [
+            {
+              "id": "m03-l02-p01-h01",
+              "type": "table",
+              "headers": [
+                "بطاقة السؤال",
+                ""
+              ],
+              "rows": [
+                [
+                  "المصدر",
+                  "بجروت موعد بديل صيف 2026، السؤال 1"
+                ],
+                [
+                  "الموضوع",
+                  "أرقام عدد، وبناء سلسلة من كائنات"
+                ],
+                [
+                  "المهارات",
+                  "تفكيك عدد إلى أرقامه، عدّ مرات الظهور، بناء سلسلة حلقات مرتّبة، تركيب عدد من أرقامه"
+                ],
+                [
+                  "المستوى (تقدير الكتاب)",
+                  "متوسط"
+                ],
+                [
+                  "راجع قبل الحل",
+                  "في كتاب «مبنى المعطيات»: الوحدة 1، صفحة «البحث والفحص في المنازل»؛ الوحدة 3، صفحة «عمليات تبني سلسلة: ⁦ToNode⁩»؛ الوحدة 3، صفحة «الفئة العامة ⁦Node<T>⁩»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m03-l02-p01-b01",
               "type": "text",
@@ -689,6 +727,64 @@ const m03: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m03-l02-p01-h02",
+              "type": "heading",
+              "level": 3,
+              "text": "قبل أن تكتب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-h03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "خذ العدد "
+                },
+                {
+                  "text": "3389920",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " من السؤال. اكتب كم مرة يظهر كل رقم من 0 حتى 9، ثم قارن بالسلسلة التي في الرسم. أيّ أرقام لم تدخل السلسلة؟"
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-h04",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "السلسلة في مثال السؤال: الرقم، وبعده عدد المرات",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "chain",
+                    "items": [
+                      "9, 2",
+                      "8, 1",
+                      "3, 2",
+                      "2, 1",
+                      "0, 1"
+                    ],
+                    "pointers": [
+                      [
+                        "head",
+                        0
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: سلسلة خلايا: 9, 2 ← 8, 1 ← 3, 2 ← 2, 1 ← 0, 1 ← null."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m03-l02-p01-b12",
               "type": "practice",
               "reveal": true,
@@ -772,20 +868,20 @@ const m03: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. في نهاية القائمة"
+                    "text": "أ. في نهاية القائمة، لأنّنا نمرّ على الأرقام بالترتيب"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. في بداية القائمة: الرقم الأكبر يُضاف أخيرًا فيكون أوّلًا",
+                    "text": "ب. في بداية القائمة، قبل كل الحلقات الموجودة",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "ج. بعد الحلقة الأولى"
+                    "text": "ج. بعد الحلقة الأولى، لأنّ الأولى هي رأس القائمة"
                   },
                   {
                     "id": "o4",
-                    "text": "د. لا يهمّ المكان"
+                    "text": "د. في أيّ مكان، ثم نستعمل ⁦count⁩ لكي نرتّب القائمة"
                   }
                 ],
                 "feedback": {
@@ -859,94 +955,550 @@ const m03: ContentModule = {
               "id": "m03-l02-p01-b18",
               "type": "heading",
               "level": 3,
-              "text": "الحل المقترح: برنامج كامل",
+              "text": "اكتب حلّك، ثم افتح الحل",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m03-l02-p01-b19",
+              "id": "m03-l02-p01-b20",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال 1",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نكتب عملية مساعدة "
+                    },
+                    {
+                      "text": "CountDigit",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": نقرأ الرقم الأخير بواسطة "
+                    },
+                    {
+                      "text": "% 10",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ونحذفه بواسطة "
+                    },
+                    {
+                      "text": "/ 10",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ونعدّ كم مرة يساوي "
+                    },
+                    {
+                      "text": "d",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "أ.",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " نمرّ على الأرقام "
+                    },
+                    {
+                      "text": "d",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " من 0 حتى 9، ونستدعي "
+                    },
+                    {
+                      "text": "CountDigit",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لكل رقم."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "إذا ظهر الرقم، ننشئ حلقة جديدة ونضيفها في بداية السلسلة. الرقم الأكبر يدخل أخيرًا، فيقف في البداية."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "ب.",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " نبني السلسلة بواسطة "
+                    },
+                    {
+                      "text": "BuildList",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ونمرّ عليها من البداية."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "نكتب كل رقم "
+                    },
+                    {
+                      "text": "count",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مرات في نهاية العدد: "
+                    },
+                    {
+                      "text": "result = result * 10 + digit",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public class DigitCount\n{\n    private int digit;\n    private int count;\n    public DigitCount(int digit, int count) { this.digit = digit; this.count = count; }\n    public int GetDigit() { return digit; }\n    public int GetCount() { return count; }\n    public void SetDigit(int digit) { this.digit = digit; }\n    public void SetCount(int count) { this.count = count; }\n    public override string ToString() { return \"(\" + digit + \", \" + count + \")\"; }\n}\n\npublic class Program\n{\n    // كم مرّة يظهر الرقم d في العدد num؟\n    public static int CountDigit(int num, int d)\n    {\n        int c = 0;\n        while (num > 0)\n        {\n            if (num % 10 == d)\n                c++;\n            num /= 10;\n        }\n        return c;\n    }\n\n    // أ: قائمة الأرقام التي في num، من الرقم الأكبر إلى الأصغر\n    public static Node<DigitCount> BuildList(int num)\n    {\n        Node<DigitCount> first = null;\n        for (int d = 0; d <= 9; d++)\n        {\n            int c = CountDigit(num, d);\n            if (c > 0)\n                first = new Node<DigitCount>(new DigitCount(d, c), first);   // في البداية: الأكبر يكون أوّلًا\n        }\n        return first;\n    }\n\n    // ب: أكبر عدد من أرقام num\n    public static int BuildMaxNum(int num)\n    {\n        int result = 0;\n        Node<DigitCount> p = BuildList(num);\n        while (p != null)\n        {\n            for (int i = 0; i < p.GetValue().GetCount(); i++)\n                result = result * 10 + p.GetValue().GetDigit();\n            p = p.GetNext();\n        }\n        return result;\n    }\n\n    static string Show(Node<DigitCount> lst)\n    {\n        string s = \"\";\n        while (lst != null)\n        {\n            s += lst.GetValue() + \" → \";\n            lst = lst.GetNext();\n        }\n        return s + \"null\";\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(\"BuildList(3389920): \" + Show(BuildList(3389920)));\n        Console.WriteLine(\"BuildList(9389302): \" + Show(BuildList(9389302)));\n        Console.WriteLine(\"BuildList(5050):    \" + Show(BuildList(5050)));\n        Console.WriteLine(\"BuildList(120211):  \" + Show(BuildList(120211)));\n        Console.WriteLine(\"BuildMaxNum(3389920) = \" + BuildMaxNum(3389920));\n        Console.WriteLine(\"BuildMaxNum(9389302) = \" + BuildMaxNum(9389302));\n        Console.WriteLine(\"BuildMaxNum(120211)  = \" + BuildMaxNum(120211));\n        Console.WriteLine(\"BuildMaxNum(1000)    = \" + BuildMaxNum(1000));\n    }\n}",
+                "trace": {
+                  "code": "public static Node<DigitCount> BuildList(int num)\n{\n    Node<DigitCount> first = null;\n    for (int d = 0; d <= 9; d++)\n    {\n        int c = CountDigit(num, d);\n        if (c > 0)\n            first = new Node<DigitCount>(new DigitCount(d, c), first);\n    }\n    return first;\n}\n\npublic static int BuildMaxNum(int num)\n{\n    int result = 0;\n    Node<DigitCount> p = BuildList(num);\n    while (p != null)\n    {\n        for (int i = 0; i < p.GetValue().GetCount(); i++)\n            result = result * 10 + p.GetValue().GetDigit();\n        p = p.GetNext();\n    }\n    return result;\n}",
+                  "program": "public class Program\n{\n    public static Node<DigitCount> BuildList(int num)\n    {\n        Node<DigitCount> first = null;\n        for (int d = 0; d <= 9; d++)\n        {\n            int c = CountDigit(num, d);\n            if (c > 0)\n                first = new Node<DigitCount>(new DigitCount(d, c), first);\n        }\n        return first;\n    }\n\n    public static int BuildMaxNum(int num)\n    {\n        int result = 0;\n        Node<DigitCount> p = BuildList(num);\n        while (p != null)\n        {\n            for (int i = 0; i < p.GetValue().GetCount(); i++)\n                result = result * 10 + p.GetValue().GetDigit();\n            p = p.GetNext();\n        }\n        return result;\n    }\n\n    public class DigitCount\n    {\n        private int digit;\n        private int count;\n        public DigitCount(int digit, int count) { this.digit = digit; this.count = count; }\n        public int GetDigit() { return digit; }\n        public int GetCount() { return count; }\n        public override string ToString() { return \"(\" + digit + \",\" + count + \")\"; }\n    }\n    public static int CountDigit(int num, int d)\n    {\n        int c = 0;\n        while (num > 0)\n        {\n            if (num % 10 == d)\n                c++;\n            num /= 10;\n        }\n        return c;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(BuildMaxNum(303));\n    }\n}",
+                  "given": "الاستدعاء `BuildMaxNum(303)`. العملية المساعدة `CountDigit` تعمل بلا خطوات.",
+                  "out": "330\n",
+                  "steps": JSON.parse(`[
+{"l":13,"n":"تبدأ العملية \`BuildMaxNum\` مع \`num = 303\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}]]}],"h":[]},
+{"l":15,"n":"\`result = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]}]},
+{"l":1,"n":"تبدأ العملية \`BuildList\` مع \`num = 303\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}]]}]},
+{"l":3,"n":"\`first\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"null"}]]}]},
+{"l":4,"n":"\`d = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"null"}],["d",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"الشرط \`d <= 9\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`c = 1\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"null"}],["d",{"t":"v","s":"0"}],["c",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"الشرط \`c > 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"ننشئ خلية جديدة قيمتها \`(0,1)\`، وبعدها \`null\`. \`first\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":2}],["d",{"t":"v","s":"0"}],["c",{"t":"v","s":"1"}]]}],"h":[{"id":2,"k":"node","v":"(0,1)","next":null}]},
+{"l":4,"n":"قيمة \`d\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":2}],["d",{"t":"v","s":"1"}]]}]},
+{"l":4,"n":"الشرط \`d <= 9\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`c = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":2}],["d",{"t":"v","s":"1"}],["c",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"الشرط \`c > 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"قيمة \`d\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":2}],["d",{"t":"v","s":"2"}]]}]},
+{"l":4,"n":"الشرط \`d <= 9\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`c = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":2}],["d",{"t":"v","s":"2"}],["c",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"الشرط \`c > 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"قيمة \`d\` تزيد بواحد وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":2}],["d",{"t":"v","s":"3"}]]}]},
+{"l":4,"n":"الشرط \`d <= 9\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`c = 2\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":2}],["d",{"t":"v","s":"3"}],["c",{"t":"v","s":"2"}]]}]},
+{"l":7,"n":"الشرط \`c > 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"ننشئ خلية جديدة قيمتها \`(3,2)\`، تشير إلى الخلية التي قيمتها \`(0,1)\`. \`first\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"3"}],["c",{"t":"v","s":"2"}]]}],"h":[{"id":2,"k":"node","v":"(0,1)","next":null},{"id":4,"k":"node","v":"(3,2)","next":2}]},
+{"l":4,"n":"قيمة \`d\` تزيد بواحد وتصبح \`4\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"4"}]]}]},
+{"l":4,"n":"الشرط \`d <= 9\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`c = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"4"}],["c",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"الشرط \`c > 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"قيمة \`d\` تزيد بواحد وتصبح \`5\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"5"}]]}]},
+{"l":4,"n":"الشرط \`d <= 9\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`c = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"5"}],["c",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"الشرط \`c > 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"قيمة \`d\` تزيد بواحد وتصبح \`6\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"6"}]]}]},
+{"l":4,"n":"الشرط \`d <= 9\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`c = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"6"}],["c",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"الشرط \`c > 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"قيمة \`d\` تزيد بواحد وتصبح \`7\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"7"}]]}]},
+{"l":4,"n":"الشرط \`d <= 9\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`c = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"7"}],["c",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"الشرط \`c > 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"قيمة \`d\` تزيد بواحد وتصبح \`8\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"8"}]]}]},
+{"l":4,"n":"الشرط \`d <= 9\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`c = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"8"}],["c",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"الشرط \`c > 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"قيمة \`d\` تزيد بواحد وتصبح \`9\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"9"}]]}]},
+{"l":4,"n":"الشرط \`d <= 9\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`c = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"9"}],["c",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"الشرط \`c > 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"قيمة \`d\` تزيد بواحد وتصبح \`10\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}],["d",{"t":"v","s":"10"}]]}]},
+{"l":4,"n":"الشرط \`d <= 9\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":10,"n":"العملية \`BuildList\` تُعيد الخلية التي قيمتها \`(3,2)\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}]]},{"name":"BuildList","vars":[["num",{"t":"v","s":"303"}],["first",{"t":"ref","id":4}]]}]},
+{"l":16,"n":"\`p\` يشير الآن إلى الخلية التي قيمتها \`(3,2)\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}],["p",{"t":"ref","id":4}]]}]},
+{"l":17,"n":"الشرط \`p != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":19,"n":"\`i = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"0"}],["p",{"t":"ref","id":4}],["i",{"t":"v","s":"0"}]]}]},
+{"l":19,"n":"الشرط \`i < p.GetValue().GetCount()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":20,"n":"\`result = 3\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"3"}],["p",{"t":"ref","id":4}],["i",{"t":"v","s":"0"}]]}]},
+{"l":19,"n":"قيمة \`i\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"3"}],["p",{"t":"ref","id":4}],["i",{"t":"v","s":"1"}]]}]},
+{"l":19,"n":"الشرط \`i < p.GetValue().GetCount()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":20,"n":"\`result = 33\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"33"}],["p",{"t":"ref","id":4}],["i",{"t":"v","s":"1"}]]}]},
+{"l":19,"n":"قيمة \`i\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"33"}],["p",{"t":"ref","id":4}],["i",{"t":"v","s":"2"}]]}]},
+{"l":19,"n":"الشرط \`i < p.GetValue().GetCount()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":21,"n":"\`p\` يشير الآن إلى الخلية التي قيمتها \`(0,1)\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"33"}],["p",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"node","v":"(0,1)","next":null}]},
+{"l":17,"n":"الشرط \`p != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":19,"n":"\`i = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"33"}],["p",{"t":"ref","id":2}],["i",{"t":"v","s":"0"}]]}]},
+{"l":19,"n":"الشرط \`i < p.GetValue().GetCount()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":20,"n":"\`result = 330\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"330"}],["p",{"t":"ref","id":2}],["i",{"t":"v","s":"0"}]]}]},
+{"l":19,"n":"قيمة \`i\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"330"}],["p",{"t":"ref","id":2}],["i",{"t":"v","s":"1"}]]}]},
+{"l":19,"n":"الشرط \`i < p.GetValue().GetCount()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":21,"n":"\`p\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"BuildMaxNum","vars":[["num",{"t":"v","s":"303"}],["result",{"t":"v","s":"330"}],["p",{"t":"null"}]]}],"h":[]},
+{"l":17,"n":"الشرط \`p != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":23,"n":"العملية \`BuildMaxNum\` تُعيد \`330\`.","o":0},
+{"l":0,"n":"نطبع: \`330\`. انتهى التنفيذ.","o":4,"f":[{"name":"Main","vars":[]}]}
+]`)
+                },
+                "hints": [
+                  "كم رقمًا مختلفًا يمكن أن يوجد في عدد؟ هل أسهل أن تمرّ على أرقام العدد، أم على كل الأرقام الممكنة؟",
+                  "اكتب عملية مساعدة تعدّ كم مرة يظهر رقم واحد في العدد. تذكّر كيف نقرأ الرقم الأخير وكيف نحذفه.",
+                  "في البند ب عندك السلسلة المرتّبة. فكّر ماذا يحدث للعدد `22` عندما تريد أن تكتب بعده الرقم 1، وكم مرة تكرّر ذلك لكل حلقة."
+                ],
+                "after": [
+                  {
+                    "kind": "chain",
+                    "label": "السلسلة بعد ⁦BuildList(303)⁩",
+                    "items": [
+                      "3, 2",
+                      "0, 1"
+                    ],
+                    "pointers": [
+                      [
+                        "first",
+                        0
+                      ]
+                    ]
+                  }
+                ],
+                "efficiency": "نسمّي عدد أرقام `num` بالحرف `k`. نجاعة `CountDigit` هي `O(k)`: خطوة واحدة لكل رقم في العدد. تستدعيها `BuildList` عشر مرات دائمًا، و 10 عدد ثابت: `O(k)`. في `BuildMaxNum` نبني السلسلة ونكتب `k` أرقام: `O(k)`. عدد الأرقام ينمو مثل لوغاريتم العدد، لذلك يمكن أن نكتب أيضًا `O(log num)`.",
+                "tests": [
+                  {
+                    "given": "رقم واحد: `BuildMaxNum(7)`",
+                    "result": "`7`"
+                  },
+                  {
+                    "given": "رقم واحد يتكرّر: `BuildList(4444)`",
+                    "result": "`(4,4) → null`"
+                  },
+                  {
+                    "given": "صفر في الوسط: `BuildMaxNum(109)`",
+                    "result": "`910`"
+                  },
+                  {
+                    "given": "العدد هو الأكبر من البداية: `BuildMaxNum(9510)`",
+                    "result": "`9510`"
+                  },
+                  {
+                    "given": "تسعة أرقام مختلفة: `BuildMaxNum(123456789)`",
+                    "result": "`987654321`"
+                  }
+                ],
+                "mistakes": [
+                  "إنشاء حلقة لكل ظهور للرقم: الرقم 3 يظهر في السلسلة مرتين بدل حلقة واحدة فيها `count = 2`.",
+                  "إضافة أرقام لم تظهر في العدد، مع `count = 0`: السؤال يطلب فقط الأرقام الموجودة.",
+                  "تنفيذ `num = num / 10` قبل قراءة `num % 10`: الرقم الأخير يضيع ولا يُعدّ.",
+                  "في `BuildMaxNum` كتابة كل رقم مرة واحدة وإهمال `count`: للعدد 303 يخرج 30 بدل 330."
+                ],
+                "alternative": {
+                  "why": "السؤال لا يمنع المصفوفة. نحفظ في مصفوفة من عشر خلايا كم مرة يظهر كل رقم، فنقرأ العدد مرة واحدة بدل عشر مرات. بعد ذلك نكتب الأرقام من 9 إلى 0. هذه طريقة للبند ب بلا سلسلة.",
+                  "code": "public static int BuildMaxNumArray(int num)\n{\n    int[] counts = new int[10];\n    while (num > 0)\n    {\n        counts[num % 10]++;\n        num /= 10;\n    }\n    int result = 0;\n    for (int d = 9; d >= 0; d--)\n    {\n        for (int i = 0; i < counts[d]; i++)\n            result = result * 10 + d;\n    }\n    return result;\n}"
+                },
+                "runs": true
+              },
+              "fallback": {
+                "text": "حل السؤال: نكتب عملية مساعدة CountDigit: نقرأ الرقم الأخير بواسطة % 10، ونحذفه بواسطة / 10، ونعدّ كم مرة يساوي d. أ. نمرّ على الأرقام d من 0 حتى 9، ونستدعي CountDigit لكل رقم. إذا ظهر الرقم، ننشئ حلقة جديدة ونضيفها في بداية السلسلة. الرقم الأكبر يدخل أخيرًا، فيقف في البداية. ب. نبني السلسلة بواسطة BuildList، ونمرّ عليها من البداية. نكتب كل رقم count مرات في نهاية العدد: result = result * 10 + digit."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-h05",
+              "type": "heading",
+              "level": 2,
+              "text": "سؤال مشابه من إعداد الكتاب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-h06",
               "type": "callout",
-              "kind": "tip",
-              "title": "فكرة الحل",
+              "kind": "warning",
+              "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "أ.",
-                  "style": "strong"
-                },
-                {
-                  "text": " لكل رقم "
-                },
-                {
-                  "text": "d",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " من 0 حتى 9 نعدّ كم مرّة يظهر في "
-                },
-                {
-                  "text": "num",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " (نأخذ الرقم الأخير بـ "
-                },
-                {
-                  "text": "% 10",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " ونحذفه بـ "
-                },
-                {
-                  "text": "/ 10",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "). إذا ظهر الرقم، نضيف حلقة جديدة "
-                },
-                {
-                  "text": "في بداية",
-                  "style": "strong"
-                },
-                {
-                  "text": " القائمة؛ لأنّنا نمرّ من 0 إلى 9، تكون القائمة في النهاية تنازليّة. "
-                },
-                {
-                  "text": "ب.",
-                  "style": "strong"
-                },
-                {
-                  "text": " نبني القائمة بـ "
-                },
-                {
-                  "text": "BuildList",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ونمرّ عليها من البداية: كل رقم نكتبه "
-                },
-                {
-                  "text": "count",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " مرّات في نهاية العدد: "
-                },
-                {
-                  "text": "result = result * 10 + digit",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m03-l02-p01-b20",
+              "id": "m03-l02-p01-h07",
+              "type": "heading",
+              "level": 3,
+              "text": "مستوى البجروت — ضغط سلسلة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-h08",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لكي نوفّر مكانًا، نحفظ كل مجموعة قيم متساوية ومتجاورة في حلقة واحدة. الفئة "
+                },
+                {
+                  "text": "Run",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " معطاة: "
+                },
+                {
+                  "text": "value",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " هي القيمة، و "
+                },
+                {
+                  "text": "length",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " هو عدد المرات المتجاورة. اكتب عملية تتلقّى سلسلة أعداد وتُعيد سلسلة جديدة من نمط "
+                },
+                {
+                  "text": "Run",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " بالترتيب نفسه. قيمة تظهر من جديد بعد قيمة أخرى تأخذ حلقة جديدة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-h09",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public class DigitCount\n{\n    private int digit;\n    private int count;\n    public DigitCount(int digit, int count) { this.digit = digit; this.count = count; }\n    public int GetDigit() { return digit; }\n    public int GetCount() { return count; }\n    public void SetDigit(int digit) { this.digit = digit; }\n    public void SetCount(int count) { this.count = count; }\n    public override string ToString() { return \"(\" + digit + \", \" + count + \")\"; }\n}\n\npublic class Program\n{\n    // كم مرّة يظهر الرقم d في العدد num؟\n    public static int CountDigit(int num, int d)\n    {\n        int c = 0;\n        while (num > 0)\n        {\n            if (num % 10 == d)\n                c++;\n            num /= 10;\n        }\n        return c;\n    }\n\n    // أ: قائمة الأرقام التي في num، من الرقم الأكبر إلى الأصغر\n    public static Node<DigitCount> BuildList(int num)\n    {\n        Node<DigitCount> first = null;\n        for (int d = 0; d <= 9; d++)\n        {\n            int c = CountDigit(num, d);\n            if (c > 0)\n                first = new Node<DigitCount>(new DigitCount(d, c), first);   // في البداية: الأكبر يكون أوّلًا\n        }\n        return first;\n    }\n\n    // ب: أكبر عدد من أرقام num\n    public static int BuildMaxNum(int num)\n    {\n        int result = 0;\n        Node<DigitCount> p = BuildList(num);\n        while (p != null)\n        {\n            for (int i = 0; i < p.GetValue().GetCount(); i++)\n                result = result * 10 + p.GetValue().GetDigit();\n            p = p.GetNext();\n        }\n        return result;\n    }\n\n    static string Show(Node<DigitCount> lst)\n    {\n        string s = \"\";\n        while (lst != null)\n        {\n            s += lst.GetValue() + \" → \";\n            lst = lst.GetNext();\n        }\n        return s + \"null\";\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(\"BuildList(3389920): \" + Show(BuildList(3389920)));\n        Console.WriteLine(\"BuildList(9389302): \" + Show(BuildList(9389302)));\n        Console.WriteLine(\"BuildList(5050):    \" + Show(BuildList(5050)));\n        Console.WriteLine(\"BuildList(120211):  \" + Show(BuildList(120211)));\n        Console.WriteLine(\"BuildMaxNum(3389920) = \" + BuildMaxNum(3389920));\n        Console.WriteLine(\"BuildMaxNum(9389302) = \" + BuildMaxNum(9389302));\n        Console.WriteLine(\"BuildMaxNum(120211)  = \" + BuildMaxNum(120211));\n        Console.WriteLine(\"BuildMaxNum(1000)    = \" + BuildMaxNum(1000));\n    }\n}",
+              "code": "public static Node<Run> Compress(Node<int> lst)",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-h10",
+              "type": "table",
+              "headers": [
+                "",
+                "التفصيل"
+              ],
+              "rows": [
+                [
+                  "المعطى",
+                  "سلسلة أعداد صحيحة ⁦lst⁩، وقد تكون فارغة."
+                ],
+                [
+                  "المطلوب",
+                  "سلسلة من نمط ⁦Run⁩، أو ⁦null⁩ إذا كانت ⁦lst⁩ فارغة."
+                ],
+                [
+                  "هل يجب أن يبقى المبنى الأصلي؟",
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-h11",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "المثال: قبل وبعد",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "chain",
+                    "label": "⁦lst⁩",
+                    "items": [
+                      7,
+                      7,
+                      7,
+                      2,
+                      2,
+                      7
+                    ]
+                  },
+                  {
+                    "kind": "chain",
+                    "label": "الجواب: القيمة، وبعدها الطول",
+                    "items": [
+                      "7, 3",
+                      "2, 2",
+                      "7, 1"
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: سلسلة خلايا: 7 ← 7 ← 7 ← 2 ← 2 ← 7 ← null (⁦lst⁩)؛ سلسلة خلايا: 7, 3 ← 2, 2 ← 7, 1 ← null (الجواب: القيمة، وبعدها الطول)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    static string ShowRuns(Node<Run> lst)\n    {\n        string s = \"\";\n        while (lst != null)\n        {\n            s += lst.GetValue() + \" → \";\n            lst = lst.GetNext();\n        }\n        return s + \"null\";\n    }\n\n    public class Run\n    {\n        private int value;\n        private int length;\n        public Run(int value, int length) { this.value = value; this.length = length; }\n        public int GetValue() { return value; }\n        public int GetLength() { return length; }\n        public override string ToString() { return \"(\" + value + \",\" + length + \")\"; }\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Node<int> lst = new Node<int>(7, new Node<int>(7, new Node<int>(7, new Node<int>(2, new Node<int>(2, new Node<int>(7))))));\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   (7,3) → (2,2) → (7,1) → null\n        }\n        {   // كل القيم متساوية: 4, 4, 4\n            Node<int> lst = new Node<int>(4, new Node<int>(4, new Node<int>(4)));\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   (4,3) → null\n        }\n        {   // كل القيم مختلفة: 1, 2\n            Node<int> lst = new Node<int>(1, new Node<int>(2));\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   (1,1) → (2,1) → null\n        }\n        {   // سلسلة فارغة\n            Node<int> lst = null;\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   null\n        }\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-h12",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل: ضغط سلسلة",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نقف على أول حلقة في مجموعة، ونحفظ قيمتها في "
+                    },
+                    {
+                      "text": "value",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "نتقدّم ما دامت القيمة تساوي "
+                    },
+                    {
+                      "text": "value",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ونعدّ في "
+                    },
+                    {
+                      "text": "length",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "ننشئ كائن "
+                    },
+                    {
+                      "text": "Run",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ونضيفه في نهاية السلسلة الجديدة بواسطة "
+                    },
+                    {
+                      "text": "last",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "الآن "
+                    },
+                    {
+                      "text": "p",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " يقف على أول حلقة في المجموعة التالية، أو هو "
+                    },
+                    {
+                      "text": "null",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public class Run\n{\n    private int value;\n    private int length;\n    public Run(int value, int length) { this.value = value; this.length = length; }\n    public int GetValue() { return value; }\n    public int GetLength() { return length; }\n    public override string ToString() { return \"(\" + value + \",\" + length + \")\"; }\n}\n\npublic static Node<Run> Compress(Node<int> lst)\n{\n    Node<Run> first = null, last = null;\n    Node<int> p = lst;\n    while (p != null)\n    {\n        int value = p.GetValue(), length = 0;\n        while (p != null && p.GetValue() == value)\n        {\n            length++;\n            p = p.GetNext();\n        }\n        Node<Run> node = new Node<Run>(new Run(value, length));\n        if (first == null)\n            first = node;\n        else\n            last.SetNext(node);\n        last = node;\n    }\n    return first;\n}",
+                "hints": [
+                  "متى تنتهي مجموعة؟ انظر إلى الحلقة الحالية وإلى التي بعدها.",
+                  "من الحلقة الأولى في المجموعة تقدّم ما دامت القيمة نفسها، وعُدّ. ثم أنشئ حلقة واحدة.",
+                  "أين تضيف الحلقة الجديدة لكي يبقى الترتيب نفسه؟"
+                ],
+                "efficiency": "`O(n)`، و `n` هو طول السلسلة: المؤشّر `p` يمرّ على كل حلقة مرة واحدة، مع أن في البرنامج حلقتي تكرار متداخلتين.",
+                "tests": [
+                  {
+                    "given": "كل القيم متساوية: `4, 4, 4`",
+                    "result": "`(4,3) → null`"
+                  },
+                  {
+                    "given": "كل القيم مختلفة: `1, 2`",
+                    "result": "`(1,1) → (2,1) → null`"
+                  },
+                  {
+                    "given": "سلسلة فارغة",
+                    "result": "`null`"
+                  }
+                ],
+                "mistakes": [
+                  "عدّ كل ظهور للقيمة في السلسلة كلها: المطلوب فقط القيم المتجاورة.",
+                  "فحص `p.GetValue()` قبل `p != null`: البرنامج يتوقّف بخطأ في المجموعة الأخيرة."
+                ]
+              },
+              "fallback": {
+                "text": "حل السؤال: نقف على أول حلقة في مجموعة، ونحفظ قيمتها في value. نتقدّم ما دامت القيمة تساوي value، ونعدّ في length. ننشئ كائن Run، ونضيفه في نهاية السلسلة الجديدة بواسطة last. الآن p يقف على أول حلقة في المجموعة التالية، أو هو null."
+              },
               "origin": "teacher-enrichment"
             }
           ]
@@ -962,6 +1514,37 @@ const m03: ContentModule = {
             "sourceNote": "علم الحاسوب، نموذج 899271، الفصل الأوّل: مبنى المعطيات — بجروت موعد بديل صيف 2026"
           },
           "blocks": [
+            {
+              "id": "m03-l02-p02-h01",
+              "type": "table",
+              "headers": [
+                "بطاقة السؤال",
+                ""
+              ],
+              "rows": [
+                [
+                  "المصدر",
+                  "بجروت موعد بديل صيف 2026، السؤال 2"
+                ],
+                [
+                  "الموضوع",
+                  "دور من كائنات، وتعبئتها في كائنات أخرى"
+                ],
+                [
+                  "المهارات",
+                  "كتابة عملية داخل فئة لها مصفوفة، نقل كائنات من دور إلى كائن آخر، بناء دور من نتائج عملية مساعدة، الاستعمال الصحيح لعملية معطاة"
+                ],
+                [
+                  "المستوى (تقدير الكتاب)",
+                  "متقدّم"
+                ],
+                [
+                  "راجع قبل الحل",
+                  "في كتاب «مبنى المعطيات»: الوحدة 5، صفحة «دور في السوبرماركت: صندوق الدفع السريع»؛ الوحدة 5، صفحة «واجهة الفئة ⁦Queue<T>⁩»؛ الوحدة 5، صفحة «أسئلة كتابة محلولة»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m03-l02-p02-b01",
               "type": "text",
@@ -1421,6 +2004,55 @@ const m03: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m03-l02-p02-h02",
+              "type": "heading",
+              "level": 3,
+              "text": "قبل أن تكتب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-h03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ارسم الدور وعلبة فارغة فيها ثلاثة أماكن. انقل المكعّبات بيدك واحدًا واحدًا. عند كل مكعّب لا يدخل، توقّف واكتب السبب، وانظر أين يقف هذا المكعّب الآن."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-h04",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "الدور في مثال السؤال: الكِبَر ثم النوع",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "queue",
+                    "label": "⁦q⁩",
+                    "items": [
+                      "1 a",
+                      "2 a",
+                      "2 b",
+                      "1 a",
+                      "1 a",
+                      "1 a",
+                      "3 b",
+                      "3 a"
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: دور من الرأس إلى النهاية: 1 a، 2 a، 2 b، 1 a، 1 a، 1 a، 3 b، 3 a (⁦q⁩)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m03-l02-p02-b15",
               "type": "practice",
               "reveal": true,
@@ -1440,28 +2072,28 @@ const m03: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "متى تُعيد ⁦IsPerfect()⁩ القيمة ⁦true⁩؟",
+                "prompt": "في علبة يوجد المكعّبان ⁦(1, 'a')⁩ و ⁦(1, 'a')⁩. أيّ مكعّب ثالث تقبله ⁦Add⁩، لكن العلبة المملوءة لا تكون مثاليّة؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. عندما تكون العلبة مملوءة (⁦count == 3⁩)"
+                    "text": "أ. ⁦(1, 'a')⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. عندما تكون كل المكعّبات في العلبة من نفس النوع"
+                    "text": "ب. ⁦(2, 'b')⁩"
                   },
                   {
                     "id": "o3",
-                    "text": "ج. عندما يكون ⁦count == 3⁩، وكل المكعّبات الثلاثة من نفس النوع وأيضًا من نفس الكِبَر",
+                    "text": "ج. ⁦(1, 'b')⁩",
                     "correct": true
                   },
                   {
                     "id": "o4",
-                    "text": "د. عندما يكون في العلبة مكعّبان متطابقان على الأقلّ"
+                    "text": "د. ⁦(3, 'c')⁩"
                   }
                 ],
                 "feedback": {
-                  "explanation": "علبة مملوءة ليست بالضرورة مثاليّة: Add تسمح بثلاثة مكعّبات من نفس النوع وكِبَرها مختلف، أو من نفس الكِبَر وأنواعها مختلفة.\nلذلك نفحص ثلاثة أمور: ⁦count == 3⁩، النوع متساوٍ في المكعّبات الثلاثة، والكِبَر متساوٍ فيها.\nفي المثال: العلبة الأولى ⁦(1, 'a'), (2, 'a')⁩ ليست مثاليّة، والعلبة الثالثة (ثلاثة ⁦(1, 'a')⁩) مثاليّة."
+                  "explanation": "المكعّب ⁦(1, 'b')⁩: الكِبَر 1 متساوٍ في المكعّبات الثلاثة، فتقبله Add. لكن الأنواع a، a، b ليست متساوية، فالعلبة ليست مثاليّة.\n⁦(1, 'a')⁩ تقبله Add، والعلبة تصير مثاليّة. المكعّبان ⁦(2, 'b')⁩ و ⁦(3, 'c')⁩ مختلفان في النوع وفي الكِبَر معًا، فلا تقبلهما Add.\nلذلك لا يكفي في ⁦IsPerfect⁩ أن نفحص ⁦count == 3⁩: نفحص أيضًا أنّ النوع متساوٍ في الثلاثة، وأنّ الكِبَر متساوٍ فيها."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1485,15 +2117,15 @@ const m03: ContentModule = {
                   },
                   {
                     "id": "o3",
-                    "text": "ج. ننسخ الدَّوْر كلّه إلى مصفوفة"
+                    "text": "ج. نُخرج المكعّب بـ ⁦q.Remove()⁩ ونحفظه في متغيّر، وإذا لم يدخل إلى العلبة يبقى في المتغيّر"
                   },
                   {
                     "id": "o4",
-                    "text": "د. لا حاجة: الدَّوْر يبقى كما هو دائمًا"
+                    "text": "د. نُخرج كل المكعّبات من ⁦q⁩ ونجرّب ⁦Add⁩ لكل واحد، والدَّوْر يرجع كما كان عند نهاية العمليّة"
                   }
                 ],
                 "feedback": {
-                  "explanation": "إذا أخرجنا المكعّب ثم أدخلناه إلى نهاية الدَّوْر، يتغيّر ترتيب الدَّوْر — وهذا ممنوع (الترتيب الأصليّ يُحفَظ).\nHead تسمح لنا بأن نرى رأس الدَّوْر بدون أن نُخرجه. Add لا تغيّر العلبة إذا أعادت false، فلا ضرر في المحاولة.\nهكذا: ⁦while (!q.IsEmpty() && b.Add(q.Head())) q.Remove();⁩"
+                  "explanation": "إذا أخرجنا المكعّب ثم أدخلناه إلى نهاية الدَّوْر، يتغيّر ترتيب الدَّوْر — وهذا ممنوع (الترتيب الأصليّ يُحفَظ).\nمكعّب يبقى في متغيّر داخل العمليّة يضيع عند نهايتها، ودَوْر أخرجنا حدوده لا يرجع وحده كما كان.\nHead تسمح لنا بأن نرى رأس الدَّوْر بدون أن نُخرجه. Add لا تغيّر العلبة إذا أعادت false، فلا ضرر في المحاولة.\nما دامت ⁦Add⁩ تُعيد true نُخرج الرأس ونجرّب الرأس التالي."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1518,10 +2150,10 @@ const m03: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "بالنسبة لنفس الدَّوْر (من الرأس) ⁦(2, 'a'), (2, 'b'), (2, 'c'), (2, 'a'), (1, 'a'), (3, 'b')⁩، تطبع ⁦PackAll⁩ الكلمة ⁦perfect⁩.",
+                "prompt": "في الدَّوْر (من الرأس) ⁦(1, 'a'), (1, 'b'), (1, 'b'), (1, 'b')⁩ توجد ثلاثة مكعّبات متطابقة متتالية، لذلك تطبع ⁦PackAll⁩ الكلمة ⁦perfect⁩.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "العلبة الوحيدة المملوءة هي الأولى، وفيها ثلاثة مكعّبات من نفس الكِبَر لكن من أنواع مختلفة (a، b، c)، فهي ليست مثاليّة.\nالعلبتان الأخريان فيهما أقلّ من 3 مكعّبات. إذن تطبع العمليّة ⁦not perfect⁩."
+                  "explanation": "العلبة الأولى تأخذ من الرأس طالما الإدخال ممكن: ⁦(1, 'a'), (1, 'b'), (1, 'b')⁩. الكِبَر متساوٍ والأنواع مختلفة، فهي مملوءة لكنّها ليست مثاليّة.\nفي العلبة الثانية يبقى مكعّب واحد: ⁦(1, 'b')⁩. إذن تطبع العمليّة ⁦not perfect⁩.\nالعمليّة تعبّئ حسب ترتيب الدَّوْر، ولا تبحث عن أفضل طريقة للتعبئة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1605,87 +2237,477 @@ const m03: ContentModule = {
               "id": "m03-l02-p02-b21",
               "type": "heading",
               "level": 3,
-              "text": "الحل المقترح: برنامج كامل",
+              "text": "اكتب حلّك، ثم افتح الحل",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m03-l02-p02-b22",
+              "id": "m03-l02-p02-b23",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال 2",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "أ.",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " العلبة مثالية إذا كان "
+                    },
+                    {
+                      "text": "count == 3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، والمكعّبان الثاني والثالث من نوع المكعّب الأول ومن كِبَره."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "ب (1).",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " ننشئ علبة جديدة. ما دام الدور ليس فارغًا و "
+                    },
+                    {
+                      "text": "Add(q.Head())",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تُعيد "
+                    },
+                    {
+                      "text": "true",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، نُخرج المكعّب من الدور."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "أول مكعّب لا يدخل يبقى في رأس الدور، لأننا لم نُخرجه."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "ب (2).",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " ما دام الدور ليس فارغًا، نبني علبة بواسطة "
+                    },
+                    {
+                      "text": "PackBox",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وندخلها إلى دور العُلَب."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "إذا كانت العلبة مثالية نحفظ ذلك في المتغيّر "
+                    },
+                    {
+                      "text": "perfect",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". نطبع مرة واحدة بعد نهاية الحلقة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "علبة جديدة تقبل دائمًا أول مكعّب، لذلك يقصر الدور في كل مرة وتنتهي الحلقة. في النهاية يكون "
+                    },
+                    {
+                      "text": "q",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " فارغًا، والسؤال لا يمنع ذلك في هذا البند."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public class Cube\n{\n    private int size;\n    private char type;\n    public Cube(int size, char type) { this.size = size; this.type = type; }\n    public int GetSize() { return size; }\n    public new char GetType() { return type; }     // new: تُخفي GetType الموروثة من object\n    public override string ToString() { return \"(\" + size + \",\" + type + \")\"; }\n}\n\npublic class Box\n{\n    private Cube[] cubes;\n    private int count;\n\n    public Box()\n    {\n        cubes = new Cube[3];\n        count = 0;\n    }\n\n    // معطاة في الامتحان: نطبّقها حسب وصفها لكي يعمل البرنامج\n    public bool Add(Cube c)\n    {\n        if (count == 3)\n            return false;\n        bool sameType = true, sameSize = true;\n        for (int i = 0; i < count; i++)\n        {\n            if (cubes[i].GetType() != c.GetType()) sameType = false;\n            if (cubes[i].GetSize() != c.GetSize()) sameSize = false;\n        }\n        if (!sameType && !sameSize)\n            return false;\n        cubes[count] = c;\n        count++;\n        return true;\n    }\n\n    // أ: ثلاثة مكعّبات من نفس النوع ومن نفس الكِبَر\n    public bool IsPerfect()\n    {\n        if (count < 3)\n            return false;\n        for (int i = 1; i < 3; i++)\n        {\n            if (cubes[i].GetType() != cubes[0].GetType() || cubes[i].GetSize() != cubes[0].GetSize())\n                return false;\n        }\n        return true;\n    }\n\n    public int GetCount() { return count; }\n\n    public override string ToString()\n    {\n        string s = \"{\";\n        for (int i = 0; i < 3; i++)\n        {\n            if (cubes[i] == null)\n                s += \"null\";\n            else\n                s += cubes[i].ToString();\n            if (i < 2)\n                s += \" \";\n        }\n        return s + \" count=\" + count + \"}\";\n    }\n}\n\npublic class Program\n{\n    // ب(1): علبة واحدة من رأس الدَّوْر، والمكعّبات الباقية تبقى بترتيبها\n    public static Box PackBox(Queue<Cube> q)\n    {\n        Box b = new Box();\n        while (!q.IsEmpty() && b.Add(q.Head()))   // نُخرج المكعّب فقط إذا دخل إلى العلبة\n            q.Remove();\n        return b;\n    }\n\n    // ب(2): كل المكعّبات في عُلَب، وطباعة perfect / not perfect\n    public static Queue<Box> PackAll(Queue<Cube> q)\n    {\n        Queue<Box> boxes = new Queue<Box>();\n        bool perfect = false;\n        while (!q.IsEmpty())\n        {\n            Box b = PackBox(q);\n            if (b.IsPerfect())\n                perfect = true;\n            boxes.Insert(b);\n        }\n        if (perfect)\n            Console.WriteLine(\"perfect\");\n        else\n            Console.WriteLine(\"not perfect\");\n        return boxes;\n    }\n\n    static Queue<Cube> Make(int[] sizes, string types)\n    {\n        Queue<Cube> q = new Queue<Cube>();\n        for (int i = 0; i < sizes.Length; i++)\n            q.Insert(new Cube(sizes[i], types[i]));\n        return q;\n    }\n\n    static void Main()\n    {\n        int[] sizes = { 1, 2, 2, 1, 1, 1, 3, 3 };\n        string types = \"aabaaaba\";\n\n        Queue<Cube> q = Make(sizes, types);\n        Box b = PackBox(q);\n        Console.WriteLine(\"PackBox: \" + b + \"  IsPerfect = \" + b.IsPerfect());\n        Console.WriteLine(\"الدَّوْر بعد PackBox: \" + q);\n\n        Queue<Box> boxes = PackAll(Make(sizes, types));\n        Console.WriteLine(boxes);\n\n        Queue<Box> other = PackAll(Make(new int[] { 2, 2, 2, 2, 1, 3 }, \"abcaab\"));\n        Console.WriteLine(other);\n    }\n}",
+                "trace": {
+                  "code": "// ب(1): علبة واحدة من رأس الدَّوْر، والمكعّبات الباقية تبقى بترتيبها\npublic static Box PackBox(Queue<Cube> q)\n{\n    Box b = new Box();\n    while (!q.IsEmpty() && b.Add(q.Head()))   // نُخرج المكعّب فقط إذا دخل إلى العلبة\n        q.Remove();\n    return b;\n}\n\n// ب(2): كل المكعّبات في عُلَب، وطباعة perfect / not perfect\npublic static Queue<Box> PackAll(Queue<Cube> q)\n{\n    Queue<Box> boxes = new Queue<Box>();\n    bool perfect = false;\n    while (!q.IsEmpty())\n    {\n        Box b = PackBox(q);\n        if (b.IsPerfect())\n            perfect = true;\n        boxes.Insert(b);\n    }\n    if (perfect)\n        Console.WriteLine(\"perfect\");\n    else\n        Console.WriteLine(\"not perfect\");\n    return boxes;\n}",
+                  "program": "public class Program\n{\n    // ب(1): علبة واحدة من رأس الدَّوْر، والمكعّبات الباقية تبقى بترتيبها\n    public static Box PackBox(Queue<Cube> q)\n    {\n        Box b = new Box();\n        while (!q.IsEmpty() && b.Add(q.Head()))   // نُخرج المكعّب فقط إذا دخل إلى العلبة\n            q.Remove();\n        return b;\n    }\n\n    // ب(2): كل المكعّبات في عُلَب، وطباعة perfect / not perfect\n    public static Queue<Box> PackAll(Queue<Cube> q)\n    {\n        Queue<Box> boxes = new Queue<Box>();\n        bool perfect = false;\n        while (!q.IsEmpty())\n        {\n            Box b = PackBox(q);\n            if (b.IsPerfect())\n                perfect = true;\n            boxes.Insert(b);\n        }\n        if (perfect)\n            Console.WriteLine(\"perfect\");\n        else\n            Console.WriteLine(\"not perfect\");\n        return boxes;\n    }\n\n    public class Cube\n    {\n        private int size;\n        private char type;\n        public Cube(int size, char type) { this.size = size; this.type = type; }\n        public int GetSize() { return size; }\n        public char GetKind() { return type; }     // new: تُخفي GetType الموروثة من object\n        public override string ToString() { return \"(\" + size + \",\" + type + \")\"; }\n    }\n\n    public class Box\n    {\n        private Cube[] cubes;\n        private int count;\n\n        public Box()\n        {\n            cubes = new Cube[3];\n            count = 0;\n        }\n\n        // معطاة في الامتحان: نطبّقها حسب وصفها لكي يعمل البرنامج\n        public bool Add(Cube c)\n        {\n            if (count == 3)\n                return false;\n            bool sameType = true, sameSize = true;\n            for (int i = 0; i < count; i++)\n            {\n                if (cubes[i].GetKind() != c.GetKind()) sameType = false;\n                if (cubes[i].GetSize() != c.GetSize()) sameSize = false;\n            }\n            if (!sameType && !sameSize)\n                return false;\n            cubes[count] = c;\n            count++;\n            return true;\n        }\n\n        // أ: ثلاثة مكعّبات من نفس النوع ومن نفس الكِبَر\n        public bool IsPerfect()\n        {\n            if (count < 3)\n                return false;\n            for (int i = 1; i < 3; i++)\n            {\n                if (cubes[i].GetKind() != cubes[0].GetKind() || cubes[i].GetSize() != cubes[0].GetSize())\n                    return false;\n            }\n            return true;\n        }\n\n        public int GetCount() { return count; }\n\n        public override string ToString()\n        {\n            string s = \"{\";\n            for (int i = 0; i < 3; i++)\n            {\n                if (cubes[i] == null)\n                    s += \"null\";\n                else\n                    s += cubes[i].ToString();\n                if (i < 2)\n                    s += \" \";\n            }\n            return s + \" count=\" + count + \"}\";\n        }\n    }\n\n    static void Main()\n    {\n        Queue<Cube> q = new Queue<Cube>();\n        q.Insert(new Cube(1, 'a'));\n        q.Insert(new Cube(2, 'a'));\n        q.Insert(new Cube(2, 'b'));\n        Queue<Box> boxes = PackAll(q);\n        Console.WriteLine(boxes);\n    }\n}",
+                  "given": "ثلاثة مكعّبات من الرأس: `(1,a)` ثم `(2,a)` ثم `(2,b)`. عمليات الفئة `Box` تعمل بلا خطوات.",
+                  "out": "not perfect\n[{(1,a) (2,a) null count=2},{(2,b) null null count=1}]\n",
+                  "steps": JSON.parse(`[
+{"l":11,"n":"تبدأ العملية \`PackAll\` مع \`q\` = الدور \`[(1,a),(2,a),(2,b)]\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"PackAll","vars":[["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":["(1,a)","(2,a)","(2,b)"]}]},
+{"l":13,"n":"ننشئ دورًا فارغًا باسم \`boxes\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"PackAll","vars":[["q",{"t":"ref","id":1}],["boxes",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"queue","items":["(1,a)","(2,a)","(2,b)"]},{"id":5,"k":"queue","items":[]}]},
+{"l":14,"n":"\`perfect = false\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"PackAll","vars":[["q",{"t":"ref","id":1}],["boxes",{"t":"ref","id":5}],["perfect",{"t":"v","s":"false"}]]}]},
+{"l":15,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":2,"n":"تبدأ العملية \`PackBox\` مع \`q\` = الدور \`[(1,a),(2,a),(2,b)]\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"PackAll","vars":[["q",{"t":"ref","id":1}],["boxes",{"t":"ref","id":5}],["perfect",{"t":"v","s":"false"}]]},{"name":"PackBox","vars":[["q",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"ننشئ كائنًا من \`Box\` و\`b\` يشير إليه.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"PackAll","vars":[["q",{"t":"ref","id":1}],["boxes",{"t":"ref","id":5}],["perfect",{"t":"v","s":"false"}]]},{"name":"PackBox","vars":[["q",{"t":"ref","id":1}],["b",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"queue","items":["(1,a)","(2,a)","(2,b)"]},{"id":5,"k":"queue","items":[]},{"id":6,"k":"obj","type":"Box","fields":[["cubes",{"t":"arr","items":["null","null","null"]}],["count",{"t":"v","s":"0"}]]}]},
+{"l":5,"n":"الشرط \`!q.IsEmpty() && b.Add(q.Head())\` صحيح: ننفّذ جسم الحلقة.","o":0,"h":[{"id":1,"k":"queue","items":["(1,a)","(2,a)","(2,b)"]},{"id":5,"k":"queue","items":[]},{"id":6,"k":"obj","type":"Box","fields":[["cubes",{"t":"arr","items":["(1,a)","null","null"]}],["count",{"t":"v","s":"1"}]]}]},
+{"l":6,"n":"نُخرج \`(1,a)\` من رأس الدور \`q\`.","o":0,"h":[{"id":1,"k":"queue","items":["(2,a)","(2,b)"]},{"id":5,"k":"queue","items":[]},{"id":6,"k":"obj","type":"Box","fields":[["cubes",{"t":"arr","items":["(1,a)","null","null"]}],["count",{"t":"v","s":"1"}]]}]},
+{"l":5,"n":"الشرط \`!q.IsEmpty() && b.Add(q.Head())\` صحيح: ننفّذ جسم الحلقة.","o":0,"h":[{"id":1,"k":"queue","items":["(2,a)","(2,b)"]},{"id":5,"k":"queue","items":[]},{"id":6,"k":"obj","type":"Box","fields":[["cubes",{"t":"arr","items":["(1,a)","(2,a)","null"]}],["count",{"t":"v","s":"2"}]]}]},
+{"l":6,"n":"نُخرج \`(2,a)\` من رأس الدور \`q\`.","o":0,"h":[{"id":1,"k":"queue","items":["(2,b)"]},{"id":5,"k":"queue","items":[]},{"id":6,"k":"obj","type":"Box","fields":[["cubes",{"t":"arr","items":["(1,a)","(2,a)","null"]}],["count",{"t":"v","s":"2"}]]}]},
+{"l":5,"n":"الشرط \`!q.IsEmpty() && b.Add(q.Head())\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":7,"n":"العملية \`PackBox\` تُعيد \`{(1,a) (2,a) null count=2}\`.","o":0},
+{"l":17,"n":"\`b\` يشير الآن إلى \`{(1,a) (2,a) null count=2}\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"PackAll","vars":[["q",{"t":"ref","id":1}],["boxes",{"t":"ref","id":5}],["perfect",{"t":"v","s":"false"}],["b",{"t":"ref","id":6}]]}]},
+{"l":18,"n":"الشرط \`b.IsPerfect()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":20,"n":"نُدخل \`{(1,a) (2,a) null count=2}\` إلى نهاية الدور \`boxes\`.","o":0,"h":[{"id":1,"k":"queue","items":["(2,b)"]},{"id":5,"k":"queue","items":["{(1,a) (2,a) null count=2}"]},{"id":6,"k":"obj","type":"Box","fields":[["cubes",{"t":"arr","items":["(1,a)","(2,a)","null"]}],["count",{"t":"v","s":"2"}]]}]},
+{"l":15,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"PackAll","vars":[["q",{"t":"ref","id":1}],["boxes",{"t":"ref","id":5}],["perfect",{"t":"v","s":"false"}]]}],"h":[{"id":1,"k":"queue","items":["(2,b)"]},{"id":5,"k":"queue","items":["{(1,a) (2,a) null count=2}"]}]},
+{"l":2,"n":"تبدأ العملية \`PackBox\` مع \`q\` = الدور \`[(2,b)]\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"PackAll","vars":[["q",{"t":"ref","id":1}],["boxes",{"t":"ref","id":5}],["perfect",{"t":"v","s":"false"}]]},{"name":"PackBox","vars":[["q",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"ننشئ كائنًا من \`Box\` و\`b\` يشير إليه.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"PackAll","vars":[["q",{"t":"ref","id":1}],["boxes",{"t":"ref","id":5}],["perfect",{"t":"v","s":"false"}]]},{"name":"PackBox","vars":[["q",{"t":"ref","id":1}],["b",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"queue","items":["(2,b)"]},{"id":5,"k":"queue","items":["{(1,a) (2,a) null count=2}"]},{"id":8,"k":"obj","type":"Box","fields":[["cubes",{"t":"arr","items":["null","null","null"]}],["count",{"t":"v","s":"0"}]]}]},
+{"l":5,"n":"الشرط \`!q.IsEmpty() && b.Add(q.Head())\` صحيح: ننفّذ جسم الحلقة.","o":0,"h":[{"id":1,"k":"queue","items":["(2,b)"]},{"id":5,"k":"queue","items":["{(1,a) (2,a) null count=2}"]},{"id":8,"k":"obj","type":"Box","fields":[["cubes",{"t":"arr","items":["(2,b)","null","null"]}],["count",{"t":"v","s":"1"}]]}]},
+{"l":6,"n":"نُخرج \`(2,b)\` من رأس الدور \`q\`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":5,"k":"queue","items":["{(1,a) (2,a) null count=2}"]},{"id":8,"k":"obj","type":"Box","fields":[["cubes",{"t":"arr","items":["(2,b)","null","null"]}],["count",{"t":"v","s":"1"}]]}]},
+{"l":5,"n":"الشرط \`!q.IsEmpty() && b.Add(q.Head())\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":7,"n":"العملية \`PackBox\` تُعيد \`{(2,b) null null count=1}\`.","o":0},
+{"l":17,"n":"\`b\` يشير الآن إلى \`{(2,b) null null count=1}\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"PackAll","vars":[["q",{"t":"ref","id":1}],["boxes",{"t":"ref","id":5}],["perfect",{"t":"v","s":"false"}],["b",{"t":"ref","id":8}]]}]},
+{"l":18,"n":"الشرط \`b.IsPerfect()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":20,"n":"نُدخل \`{(2,b) null null count=1}\` إلى نهاية الدور \`boxes\`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":5,"k":"queue","items":["{(1,a) (2,a) null count=2}","{(2,b) null null count=1}"]},{"id":8,"k":"obj","type":"Box","fields":[["cubes",{"t":"arr","items":["(2,b)","null","null"]}],["count",{"t":"v","s":"1"}]]}]},
+{"l":15,"n":"الشرط \`!q.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"PackAll","vars":[["q",{"t":"ref","id":1}],["boxes",{"t":"ref","id":5}],["perfect",{"t":"v","s":"false"}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":5,"k":"queue","items":["{(1,a) (2,a) null count=2}","{(2,b) null null count=1}"]}]},
+{"l":22,"n":"الشرط \`perfect\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":25,"n":"نطبع: \`not perfect\`.","o":12},
+{"l":26,"n":"العملية \`PackAll\` تُعيد الدور \`[{(1,a) (2,a) null count=2},{(2,b) null null count=1}]\`.","o":12},
+{"l":0,"n":"نطبع: \`[{(1,a) (2,a) null count=2},{(2,b) null null count=1}]\`. انتهى التنفيذ.","o":67,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}],["boxes",{"t":"ref","id":5}]]}]}
+]`)
+                },
+                "hints": [
+                  "ماذا تُخبرك `Add` بالقيمة التي تُعيدها؟ وهل تتغيّر العلبة عندما تُعيد `false`؟",
+                  "رتّب عملين: محاولة الإدخال إلى العلبة، والإخراج من الدور. أيّ ترتيب يترك المكعّب المرفوض في مكانه؟",
+                  "في `PackAll` لا تكتب من جديد ما تفعله `PackBox`. فكّر: ما شرط التكرار، ومتى تفحص العلبة، ومتى فقط يجوز أن تطبع؟"
+                ],
+                "after": [
+                  {
+                    "kind": "queue",
+                    "label": "⁦q⁩ بعد ⁦PackBox⁩ واحدة: خرج مكعّبان فقط",
+                    "items": [
+                      "2 b",
+                      "1 a",
+                      "1 a",
+                      "1 a",
+                      "3 b",
+                      "3 a"
+                    ]
+                  }
+                ],
+                "efficiency": "في العلبة ثلاثة أماكن فقط، لذلك `Add` و `IsPerfect` هما `O(1)`، و `PackBox` أيضًا `O(1)`: أربع محاولات على الأكثر. `n` هو عدد المكعّبات: في `PackAll` كل مكعّب يخرج مرة واحدة، فالنجاعة `O(n)`.",
+                "tests": [
+                  {
+                    "given": "دور فارغ: `PackAll`",
+                    "result": "`not perfect ↵ []`"
+                  },
+                  {
+                    "given": "`PackBox` لدور فارغ: علبة فارغة",
+                    "result": "`{null null null count=0}`"
+                  },
+                  {
+                    "given": "أربعة مكعّبات متطابقة: الرابع يبقى في الدور بعد `PackBox`",
+                    "result": "`True ↵ [(5,c)]`"
+                  },
+                  {
+                    "given": "العلبة المثالية هي الأولى، وبعدها علبة عادية",
+                    "result": "`perfect ↵ [{(5,c) (5,c) (5,c) count=3},{(1,a) null null count=1}]`"
+                  },
+                  {
+                    "given": "مكعّبان متطابقان فقط: `IsPerfect`",
+                    "result": "`False`"
+                  }
+                ],
+                "mistakes": [
+                  "كتابة `b.Add(q.Remove())` في الشرط: المكعّب المرفوض خرج من الدور وضاع.",
+                  "إعادة المكعّب المرفوض بواسطة `Insert`: يدخل في نهاية الدور، فيتغيّر الترتيب.",
+                  "في `IsPerfect` المرور على الخلايا الثلاث قبل فحص `count`: في خلية فارغة يوجد `null`، والبرنامج يتوقّف بخطأ.",
+                  "كتابة `perfect = b.IsPerfect()` لكل علبة: علبة عادية في النهاية تمحو النتيجة. نغيّر المتغيّر فقط إلى `true`.",
+                  "الطباعة داخل الحلقة: السؤال يطلب طباعة واحدة بعد إدخال كل المكعّبات."
+                ],
+                "alternative": {
+                  "why": "نكتب `PackAll` بلا `PackBox`. نحفظ علبة مفتوحة ونُخرج كل مكعّب مرة واحدة. إذا رفضته العلبة المفتوحة، نغلقها ونفتح علبة جديدة تقبله بالتأكيد. لا يضيع المكعّب، لأنه محفوظ في المتغيّر `c`.",
+                  "code": "public static Queue<Box> PackAllOneLoop(Queue<Cube> q)\n{\n    Queue<Box> boxes = new Queue<Box>();\n    bool perfect = false;\n    Box open = null;\n    while (!q.IsEmpty())\n    {\n        Cube c = q.Remove();\n        if (open == null || !open.Add(c))\n        {\n            open = new Box();\n            open.Add(c);\n            boxes.Insert(open);\n        }\n        if (open.IsPerfect())\n            perfect = true;\n    }\n    if (perfect)\n        Console.WriteLine(\"perfect\");\n    else\n        Console.WriteLine(\"not perfect\");\n    return boxes;\n}"
+                },
+                "runs": true
+              },
+              "fallback": {
+                "text": "حل السؤال: أ. العلبة مثالية إذا كان count == 3، والمكعّبان الثاني والثالث من نوع المكعّب الأول ومن كِبَره. ب (1). ننشئ علبة جديدة. ما دام الدور ليس فارغًا و Add(q.Head()) تُعيد true، نُخرج المكعّب من الدور. أول مكعّب لا يدخل يبقى في رأس الدور، لأننا لم نُخرجه. ب (2). ما دام الدور ليس فارغًا، نبني علبة بواسطة PackBox وندخلها إلى دور العُلَب. إذا كانت العلبة مثالية نحفظ ذلك في المتغيّر perfect. نطبع مرة واحدة بعد نهاية الحلقة. علبة جديدة تقبل دائمًا أول مكعّب، لذلك يقصر الدور في كل مرة وتنتهي الحلقة. في النهاية يكون q فارغًا، والسؤال لا يمنع ذلك في هذا البند."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-h05",
+              "type": "heading",
+              "level": 2,
+              "text": "سؤال مشابه من إعداد الكتاب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-h06",
               "type": "callout",
-              "kind": "tip",
-              "title": "فكرة الحل",
+              "kind": "warning",
+              "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "أ.",
-                  "style": "strong"
-                },
-                {
-                  "text": " العلبة مثاليّة إذا كان "
-                },
-                {
-                  "text": "count == 3",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " والمكعّبان الثاني والثالث من نوع المكعّب الأوّل ومن كِبَره. "
-                },
-                {
-                  "text": "ب(1).",
-                  "style": "strong"
-                },
-                {
-                  "text": " علبة جديدة؛ طالما الدَّوْر ليس فارغًا و "
-                },
-                {
-                  "text": "Add(q.Head())",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " نجحت، نُخرج المكعّب من الدَّوْر. أوّل مكعّب لا يدخل يبقى في رأس الدَّوْر. "
-                },
-                {
-                  "text": "ب(2).",
-                  "style": "strong"
-                },
-                {
-                  "text": " طالما الدَّوْر ليس فارغًا: نبني علبة بـ "
-                },
-                {
-                  "text": "PackBox",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، نُدخلها إلى دَوْر العُلَب، ونذكر هل كانت مثاليّة. علبة جديدة تقبل دائمًا المكعّب الأوّل، لذلك ينتهي الدَّوْر. بعد العمليّة يكون الدَّوْر "
-                },
-                {
-                  "text": "q",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " فارغًا، والسؤال لا يطلب الحفاظ عليه في هذا البند. في النهاية نطبع "
-                },
-                {
-                  "text": "perfect",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " أو "
-                },
-                {
-                  "text": "not perfect",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m03-l02-p02-b23",
+              "id": "m03-l02-p02-h07",
+              "type": "heading",
+              "level": 3,
+              "text": "مستوى البجروت — سيارات في عبّارة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-h08",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "سيارات تنتظر في دور لكي تعبر النهر على عبّارة (سفينة تنقل سيارات). كل عدد في الدور هو طول سيارة. الفئة "
+                },
+                {
+                  "text": "Ferry",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " معطاة، وطول سطح العبّارة 10. العملية "
+                },
+                {
+                  "text": "Load(int length)",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تُدخل السيارة وتُعيد "
+                },
+                {
+                  "text": "true",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " إذا بقي لها مكان، وإلا تُعيد "
+                },
+                {
+                  "text": "false",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " بلا تغيير. اكتب عملية تنقل كل السيارات بحسب ترتيبها. عندما لا تدخل السيارة التالية، تسافر العبّارة ونبدأ عبّارة جديدة. سيارة أطول من 10 لا تدخل أبدًا: نُخرجها من الدور ولا ننقلها. في النهاية اطبع كم سيارة لم تُنقل."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-h09",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public class Cube\n{\n    private int size;\n    private char type;\n    public Cube(int size, char type) { this.size = size; this.type = type; }\n    public int GetSize() { return size; }\n    public new char GetType() { return type; }     // new: تُخفي GetType الموروثة من object\n    public override string ToString() { return \"(\" + size + \",\" + type + \")\"; }\n}\n\npublic class Box\n{\n    private Cube[] cubes;\n    private int count;\n\n    public Box()\n    {\n        cubes = new Cube[3];\n        count = 0;\n    }\n\n    // معطاة في الامتحان: نطبّقها حسب وصفها لكي يعمل البرنامج\n    public bool Add(Cube c)\n    {\n        if (count == 3)\n            return false;\n        bool sameType = true, sameSize = true;\n        for (int i = 0; i < count; i++)\n        {\n            if (cubes[i].GetType() != c.GetType()) sameType = false;\n            if (cubes[i].GetSize() != c.GetSize()) sameSize = false;\n        }\n        if (!sameType && !sameSize)\n            return false;\n        cubes[count] = c;\n        count++;\n        return true;\n    }\n\n    // أ: ثلاثة مكعّبات من نفس النوع ومن نفس الكِبَر\n    public bool IsPerfect()\n    {\n        if (count < 3)\n            return false;\n        for (int i = 1; i < 3; i++)\n        {\n            if (cubes[i].GetType() != cubes[0].GetType() || cubes[i].GetSize() != cubes[0].GetSize())\n                return false;\n        }\n        return true;\n    }\n\n    public int GetCount() { return count; }\n\n    public override string ToString()\n    {\n        string s = \"{\";\n        for (int i = 0; i < 3; i++)\n            s += (cubes[i] == null ? \"null\" : cubes[i].ToString()) + (i < 2 ? \" \" : \"\");\n        return s + \" count=\" + count + \"}\";\n    }\n}\n\npublic class Program\n{\n    // ب(1): علبة واحدة من رأس الدَّوْر، والمكعّبات الباقية تبقى بترتيبها\n    public static Box PackBox(Queue<Cube> q)\n    {\n        Box b = new Box();\n        while (!q.IsEmpty() && b.Add(q.Head()))   // نُخرج المكعّب فقط إذا دخل إلى العلبة\n            q.Remove();\n        return b;\n    }\n\n    // ب(2): كل المكعّبات في عُلَب، وطباعة perfect / not perfect\n    public static Queue<Box> PackAll(Queue<Cube> q)\n    {\n        Queue<Box> boxes = new Queue<Box>();\n        bool perfect = false;\n        while (!q.IsEmpty())\n        {\n            Box b = PackBox(q);\n            if (b.IsPerfect())\n                perfect = true;\n            boxes.Insert(b);\n        }\n        if (perfect)\n            Console.WriteLine(\"perfect\");\n        else\n            Console.WriteLine(\"not perfect\");\n        return boxes;\n    }\n\n    static Queue<Cube> Make(int[] sizes, string types)\n    {\n        Queue<Cube> q = new Queue<Cube>();\n        for (int i = 0; i < sizes.Length; i++)\n            q.Insert(new Cube(sizes[i], types[i]));\n        return q;\n    }\n\n    static void Main()\n    {\n        int[] sizes = { 1, 2, 2, 1, 1, 1, 3, 3 };\n        string types = \"aabaaaba\";\n\n        Queue<Cube> q = Make(sizes, types);\n        Box b = PackBox(q);\n        Console.WriteLine(\"PackBox: \" + b + \"  IsPerfect = \" + b.IsPerfect());\n        Console.WriteLine(\"الدَّوْر بعد PackBox: \" + q);\n\n        Queue<Box> boxes = PackAll(Make(sizes, types));\n        Console.WriteLine(boxes);\n\n        Queue<Box> other = PackAll(Make(new int[] { 2, 2, 2, 2, 1, 3 }, \"abcaab\"));\n        Console.WriteLine(other);\n    }\n}",
+              "code": "public static Queue<Ferry> CrossAll(Queue<int> q)",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-h10",
+              "type": "table",
+              "headers": [
+                "",
+                "التفصيل"
+              ],
+              "rows": [
+                [
+                  "المعطى",
+                  "دور أطوال موجبة ⁦q⁩، وقد يكون فارغًا."
+                ],
+                [
+                  "المطلوب",
+                  "دور العبّارات بترتيب سفرها، بلا عبّارة فارغة. وتطبع العملية عدد السيارات التي لم تُنقل."
+                ],
+                [
+                  "هل يجب أن يبقى المبنى الأصلي؟",
+                  "لا، يجوز أن يتغيّر. في النهاية يكون ⁦q⁩ فارغًا."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-h11",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "المثال: قبل وبعد",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "queue",
+                    "label": "⁦q⁩",
+                    "items": [
+                      4,
+                      5,
+                      3,
+                      12,
+                      6,
+                      2
+                    ]
+                  },
+                  {
+                    "kind": "queue",
+                    "label": "العبّارات: الأطوال المحمّلة",
+                    "items": [
+                      "4+5",
+                      "3+6",
+                      "2"
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: دور من الرأس إلى النهاية: 4، 5، 3، 12، 6، 2 (⁦q⁩)؛ دور من الرأس إلى النهاية: 4+5، 3+6، 2 (العبّارات: الأطوال المحمّلة)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    public class Ferry\n    {\n        private int used;\n        private string cars;\n        public Ferry() { used = 0; cars = \"\"; }\n        public bool Load(int length)\n        {\n            if (used + length > 10)\n                return false;\n            used += length;\n            if (cars != \"\")\n                cars += \"+\";\n            cars += length;\n            return true;\n        }\n        public override string ToString() { return cars; }\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Queue<int> q = new Queue<int>();\n            q.Insert(4);\n            q.Insert(5);\n            q.Insert(3);\n            q.Insert(12);\n            q.Insert(6);\n            q.Insert(2);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   1\n            //   [4+5,3+6,2]\n        }\n        {   // كل السيارات أطول من 10: [11,15]\n            Queue<int> q = new Queue<int>();\n            q.Insert(11);\n            q.Insert(15);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   2\n            //   []\n        }\n        {   // عبّارة تمتلئ بالضبط: [6,4,1]\n            Queue<int> q = new Queue<int>();\n            q.Insert(6);\n            q.Insert(4);\n            q.Insert(1);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   0\n            //   [6+4,1]\n        }\n        {   // سيارة طولها 10 بالضبط\n            Queue<int> q = new Queue<int>();\n            q.Insert(10);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   0\n            //   [10]\n        }\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-h12",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل: سيارات في عبّارة",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نُخرج سيارة من الدور."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "إذا كان طولها أكبر من 10 نزيد العدّاد "
+                    },
+                    {
+                      "text": "tooLong",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " وننتقل إلى التالية."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "نحاول إدخالها إلى العبّارة المفتوحة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "إذا لم توجد عبّارة أو لم يبقَ مكان، ننشئ عبّارة جديدة، ونُدخل إليها السيارة، ونضيف العبّارة إلى الجواب."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "بعد الحلقة نطبع "
+                    },
+                    {
+                      "text": "tooLong",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مرة واحدة، ثم نُعيد الجواب."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public class Ferry\n{\n    private int used;\n    private string cars;\n    public Ferry() { used = 0; cars = \"\"; }\n    public bool Load(int length)\n    {\n        if (used + length > 10)\n            return false;\n        used += length;\n        if (cars != \"\")\n            cars += \"+\";\n        cars += length;\n        return true;\n    }\n    public override string ToString() { return cars; }\n}\n\npublic static Queue<Ferry> CrossAll(Queue<int> q)\n{\n    Queue<Ferry> result = new Queue<Ferry>();\n    Ferry open = null;\n    int tooLong = 0;\n    while (!q.IsEmpty())\n    {\n        int length = q.Remove();\n        if (length > 10)\n            tooLong++;\n        else if (open == null || !open.Load(length))\n        {\n            open = new Ferry();\n            open.Load(length);\n            result.Insert(open);\n        }\n    }\n    Console.WriteLine(tooLong);\n    return result;\n}",
+                "hints": [
+                  "ماذا يحدث لبرنامجك إذا وقفت سيارة طولها 12 في رأس الدور ولم تُخرجها؟",
+                  "عند كل سيارة هناك ثلاث حالات. اكتبها قبل أن تكتب البرنامج.",
+                  "متى تُدخل العبّارة إلى دور الجواب لكي لا تدخل عبّارة فارغة؟"
+                ],
+                "efficiency": "`O(n)`، و `n` هو عدد السيارات: كل سيارة تخرج مرة واحدة، و `Load` هي `O(1)`.",
+                "tests": [
+                  {
+                    "given": "كل السيارات أطول من 10: `[11,15]`",
+                    "result": "`2 ↵ []`"
+                  },
+                  {
+                    "given": "عبّارة تمتلئ بالضبط: `[6,4,1]`",
+                    "result": "`0 ↵ [6+4,1]`"
+                  },
+                  {
+                    "given": "سيارة طولها 10 بالضبط",
+                    "result": "`0 ↵ [10]`"
+                  },
+                  {
+                    "given": "دور فارغ",
+                    "result": "`0 ↵ []`"
+                  }
+                ],
+                "mistakes": [
+                  "إبقاء السيارة الطويلة في رأس الدور: لا عبّارة تقبلها، فلا تنتهي الحلقة أبدًا.",
+                  "إنشاء العبّارة الأولى قبل الحلقة وإدخالها دائمًا إلى الجواب: لدور فارغ تخرج عبّارة فارغة."
+                ]
+              },
+              "fallback": {
+                "text": "حل السؤال: نُخرج سيارة من الدور. إذا كان طولها أكبر من 10 نزيد العدّاد tooLong وننتقل إلى التالية. نحاول إدخالها إلى العبّارة المفتوحة. إذا لم توجد عبّارة أو لم يبقَ مكان، ننشئ عبّارة جديدة، ونُدخل إليها السيارة، ونضيف العبّارة إلى الجواب. بعد الحلقة نطبع tooLong مرة واحدة، ثم نُعيد الجواب."
+              },
               "origin": "teacher-enrichment"
             }
           ]
@@ -1701,6 +2723,37 @@ const m03: ContentModule = {
             "sourceNote": "علم الحاسوب، نموذج 899271، الفصل الأوّل: مبنى المعطيات — بجروت موعد بديل صيف 2026"
           },
           "blocks": [
+            {
+              "id": "m03-l02-p03-h01",
+              "type": "table",
+              "headers": [
+                "بطاقة السؤال",
+                ""
+              ],
+              "rows": [
+                [
+                  "المصدر",
+                  "بجروت موعد بديل صيف 2026، السؤال 3"
+                ],
+                [
+                  "الموضوع",
+                  "تتبّع عمليات تراجعية تُعيد قيمة من الأبناء إلى الأب"
+                ],
+                [
+                  "المهارات",
+                  "حساب القيم من الأوراق إلى الجذر، تتبّع متغيّرات كل استدعاء، التعامل مع ابن ناقص، إيجاد الأكبر على كل الحلقات"
+                ],
+                [
+                  "المستوى (تقدير الكتاب)",
+                  "متقدّم"
+                ],
+                [
+                  "راجع قبل الحل",
+                  "في كتاب «مبنى المعطيات»: الوحدة 6، صفحة «المبنى التراجعي: مجموع القيم وعدد الخلايا»؛ الوحدة 6، صفحة «أسئلة تتبّع محلولة»؛ الوحدة 1، صفحة «القيمة تُحسب في طريق العودة: ⁦Power⁩»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m03-l02-p03-b01",
               "type": "text",
@@ -1814,6 +2867,81 @@ const m03: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m03-l02-p03-h02",
+              "type": "heading",
+              "level": 3,
+              "text": "قبل أن تتتبّع",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p03-h03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "انسخ الشجرة، واترك بجانب كل حلقة مكانًا لثلاث قيم: "
+                },
+                {
+                  "text": "ans1",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "ans2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " والقيمة المُعادة. املأ الأماكن من الأسفل إلى الأعلى. انتبه للحلقة 10: لها ابن واحد فقط."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p03-h04",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "شجرة السؤال",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "tree",
+                    "tree": [
+                      -10,
+                      [
+                        7,
+                        6,
+                        [
+                          -3,
+                          -5,
+                          20
+                        ]
+                      ],
+                      [
+                        10,
+                        null,
+                        12
+                      ]
+                    ],
+                    "pointers": [
+                      [
+                        "root",
+                        ""
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: شجرة ثنائية."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m03-l02-p03-b07",
               "type": "practice",
               "reveal": true,
@@ -1851,15 +2979,15 @@ const m03: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. تُعيد مجموع كل قيم الشجرة"
+                    "text": "أ. تُعيد مجموع قيم الجذر مع القيمة الأكبر التي توجد تحته في الشجرة (وشجرة فارغة تُعيد 0)"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. تُعيد القيمة الأكبر في الشجرة"
+                    "text": "ب. تُعيد مجموع قيم كل الحلقات في الشجرة الجزئيّة الأكبر من بين ابنَي الجذر، مع قيمة الجذر"
                   },
                   {
                     "id": "o3",
-                    "text": "ج. تُعيد عدد الأوراق في الشجرة"
+                    "text": "ج. تُعيد مجموع قيم أطول مسار ينزل من الجذر حتى ورقة، أي المسار الذي فيه أكثر حلقات"
                   },
                   {
                     "id": "o4",
@@ -1868,7 +2996,7 @@ const m03: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "الورقة تُعيد قيمتها (مسار فيه حلقة واحدة). حلقة أخرى تأخذ الأكبر من نتيجتَي ابنيها وتضيف إليه قيمتها، أي تختار المسار الأكبر إلى الأسفل.\nفي المثال: المسارات من الجذر إلى الأوراق مجاميعها: ⁦-10 + 7 + 6 = 3⁩، ⁦-10 + 7 - 3 - 5 = -11⁩، ⁦-10 + 7 - 3 + 20 = 14⁩، ⁦-10 + 10 + 12 = 12⁩. الأكبر 14.\nدقّة: لحلقة لها ابن واحد فقط، الابن الناقص يُعيد 0؛ فإذا كان مجموع المسار في الابن الموجود سالبًا، يتوقّف «المسار» عند هذه الحلقة (انظروا السؤال التالي)."
+                  "explanation": "الورقة تُعيد قيمتها (مسار فيه حلقة واحدة). حلقة أخرى تأخذ الأكبر من نتيجتَي ابنيها وتضيف إليه قيمتها، أي تختار المسار الأكبر إلى الأسفل.\nفي المثال: المسارات من الجذر إلى الأوراق مجاميعها: ⁦-10 + 7 + 6 = 3⁩، ⁦-10 + 7 - 3 - 5 = -11⁩، ⁦-10 + 7 - 3 + 20 = 14⁩، ⁦-10 + 10 + 12 = 12⁩. الأكبر 14.\nالاختيار حسب المجموع وليس حسب طول المسار. وانتبهوا لحلقة لها ابن واحد فقط: هي موضوع السؤال التالي."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1879,10 +3007,10 @@ const m03: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "لشجرة جذرها 5 وفيها ابن أيسر واحد فقط قيمته ⁦-3⁩ (ورقة)، تُعيد ⁦Something⁩ القيمة 2 (مجموع المسار الوحيد من الجذر إلى ورقة).",
+                "prompt": "في شجرة: الجذر 5، ابنه الوحيد (الأيسر) قيمته ⁦-8⁩، وابن ⁦-8⁩ الوحيد (الأيسر) ورقة قيمتها 6. تُعيد ⁦Something⁩ القيمة 3، وهي مجموع المسار الوحيد من الجذر إلى ورقة.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "⁦ans1 = Something(-3) = -3⁩، و ⁦ans2 = Something(null) = 0⁩. الشرط ⁦ans1 > ans2⁩ غير صحيح، فتُعاد ⁦0 + 5 = 5⁩.\nأي أنّ الابن الناقص يُحسب كمسار مجموعه 0. لذلك الوصف «أكبر مجموع لمسار من الجذر إلى ورقة» دقيق فقط عندما لا يوجد ابن ناقص (0) يغلب مسارًا مجموعه سالب."
+                  "explanation": "الورقة 6 تُعيد 6. الحلقة ⁦-8⁩: ⁦ans1 = 6⁩ و ⁦ans2 = Something(null) = 0⁩، فتُعاد ⁦6 + (-8) = -2⁩.\nالجذر: ⁦ans1 = -2⁩ و ⁦ans2 = 0⁩. الشرط ⁦ans1 > ans2⁩ غير صحيح، فتُعاد ⁦0 + 5 = 5⁩، وليس 3.\nالابن الناقص يُحسب كمسار مجموعه 0، وهنا هو أكبر من المسار الموجود."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1971,20 +3099,20 @@ const m03: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. لأنّ ⁦-101⁩ هو مجموع كل القيم في الشجرة"
+                    "text": "أ. لأنّ ⁦-101⁩ علامة خطأ: عندما تظهر في أحد الأبناء، تتوقّف ⁦Sod⁩ ولا تكمل المرور على باقي الشجرة"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. لأنّ كل القيم في الشجرة بين ⁦-100⁩ و 100، فكل شجرة غير فارغة فيها ورقة تُعطي قيمة أكبر من ⁦-101⁩؛ إذن ⁦-101⁩ لا يؤثّر على الأكبر",
+                    "text": "ب. لأنّه أصغر من كل قيمة ممكنة في الشجرة، فلا تختاره ⁦Math.Max⁩ عندما توجد حلقة واحدة على الأقلّ",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "ج. لأنّ التراجعيّة لا تتوقّف إلّا إذا أُعيد عدد سالب"
+                    "text": "ج. لأنّ التراجعيّة لا تتوقّف إلّا إذا أُعيد عدد سالب، والعدد 0 يجعل الاستدعاءات تستمرّ بلا نهاية"
                   },
                   {
                     "id": "o4",
-                    "text": "د. لأنّ Something تُعيد ⁦-101⁩ لورقة"
+                    "text": "د. لأنّ ⁦Something⁩ تُعيد أيضًا ⁦-101⁩ لشجرة فارغة، فتكون نتيجتا العمليّتين متساويتين دائمًا"
                   }
                 ],
                 "feedback": {
@@ -2023,48 +3151,1062 @@ const m03: ContentModule = {
               "id": "m03-l02-p03-b17",
               "type": "heading",
               "level": 3,
-              "text": "الحل المقترح: برنامج كامل",
+              "text": "اكتب حلّك، ثم افتح الحل",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m03-l02-p03-b18",
+              "id": "m03-l02-p03-b19",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال 3",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "في "
+                    },
+                    {
+                      "text": "Something",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " الورقة تُعيد قيمتها، والشجرة الفارغة تُعيد 0."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "كل حلقة أخرى تتلقّى نتيجتين من ابنيها، تأخذ الأكبر، وتضيف إليه قيمتها."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "في المثال: الحلقة "
+                    },
+                    {
+                      "text": "-3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تُعيد 17، ثم الحلقة 7 تُعيد 24، والحلقة 10 تُعيد 22، والجذر يُعيد "
+                    },
+                    {
+                      "text": "24 - 10 = 14",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "بكلمات: "
+                    },
+                    {
+                      "text": "Something",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تحسب أكبر مجموع لمسار ينزل من الحلقة، والابن الناقص يُحسب 0."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "Sod",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تحسب "
+                    },
+                    {
+                      "text": "Something",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لكل حلقة في الشجرة، وتُعيد أكبر نتيجة. المسار الأكبر قد يبدأ من أيّ حلقة، وليس فقط من الجذر."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "في المثال النتيجة الأكبر هي 24، من الحلقة 7."
+                    }
+                  ]
+                },
+                {
+                  "id": "s7",
+                  "text": [
+                    {
+                      "text": "جرّب أيضًا «تشغيل مرئي» في المحرّر لترى الاستدعاءات التراجعية."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static int Something(BinNode<int> root)\n{\n    if (root == null)\n        return 0;\n    if (root.GetLeft() == null && root.GetRight() == null)\n        return root.GetValue();                     // ورقة\n    int ans1 = Something(root.GetLeft());\n    int ans2 = Something(root.GetRight());\n    if (ans1 > ans2)\n        return ans1 + root.GetValue();\n    return ans2 + root.GetValue();\n}\n\npublic static int Sod(BinNode<int> root)\n{\n    if (root == null)\n        return -101;                                // أصغر من كل قيمة في المجال -100 حتّى 100\n    int x = Something(root);\n    int left = Sod(root.GetLeft());\n    int right = Sod(root.GetRight());\n    return Math.Max(x, Math.Max(left, right));\n}\n\n// طباعة Something لكل حلقة (الحلقة، ثم الشجرة اليسرى، ثم اليمنى)\nstatic void ShowAll(BinNode<int> t)\n{\n    if (t == null)\n        return;\n    Console.WriteLine(\"Something(\" + t.GetValue() + \") = \" + Something(t));\n    ShowAll(t.GetLeft());\n    ShowAll(t.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> m3 = new BinNode<int>(new BinNode<int>(-5), -3, new BinNode<int>(20));\n    BinNode<int> n7 = new BinNode<int>(new BinNode<int>(6), 7, m3);\n    BinNode<int> n10 = new BinNode<int>(null, 10, new BinNode<int>(12));\n    BinNode<int> root = new BinNode<int>(n7, -10, n10);\n\n    ShowAll(root);\n    Console.WriteLine(\"Sod(root) = \" + Sod(root));\n\n    BinNode<int> small = new BinNode<int>(new BinNode<int>(-3), 5, null);\n    Console.WriteLine(\"Something(5 مع ابن أيسر -3) = \" + Something(small));\n}",
+                "trace": {
+                  "code": "public static int Something(BinNode<int> root)\n{\n    if (root == null)\n        return 0;\n    if (root.GetLeft() == null && root.GetRight() == null)\n        return root.GetValue();\n    int ans1 = Something(root.GetLeft());\n    int ans2 = Something(root.GetRight());\n    if (ans1 > ans2)\n        return ans1 + root.GetValue();\n    return ans2 + root.GetValue();\n}",
+                  "program": "public static int Something(BinNode<int> root)\n{\n    if (root == null)\n        return 0;\n    if (root.GetLeft() == null && root.GetRight() == null)\n        return root.GetValue();\n    int ans1 = Something(root.GetLeft());\n    int ans2 = Something(root.GetRight());\n    if (ans1 > ans2)\n        return ans1 + root.GetValue();\n    return ans2 + root.GetValue();\n}\n\nstatic void Main()\n{\n    BinNode<int> root = new BinNode<int>(new BinNode<int>(new BinNode<int>(6), 7, new BinNode<int>(new BinNode<int>(-5), -3, new BinNode<int>(20))), -10, new BinNode<int>(null, 10, new BinNode<int>(12)));\n    Console.WriteLine(Something(root));\n}",
+                  "given": "شجرة الامتحان، والاستدعاء `Something(root)`.",
+                  "out": "14\n",
+                  "flow": {
+                    "calls": [
+                      [
+                        1,
+                        2
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      [
+                        1,
+                        2,
+                        3,
+                        5
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        5,
+                        6
+                      ],
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        5
+                      ],
+                      [
+                        1,
+                        2,
+                        3,
+                        5,
+                        7
+                      ],
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        5
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2
+                      ],
+                      [
+                        1,
+                        2,
+                        8
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        8,
+                        9
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        8
+                      ],
+                      [
+                        1,
+                        2,
+                        8,
+                        10
+                      ],
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        8
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2
+                      ],
+                      null,
+                      null,
+                      [
+                        1
+                      ]
+                    ],
+                    "returns": [
+                      [
+                        9,
+                        "6"
+                      ],
+                      [
+                        17,
+                        "-5"
+                      ],
+                      [
+                        22,
+                        "20"
+                      ],
+                      [
+                        25,
+                        "17"
+                      ],
+                      [
+                        28,
+                        "24"
+                      ],
+                      [
+                        35,
+                        "0"
+                      ],
+                      [
+                        40,
+                        "12"
+                      ],
+                      [
+                        43,
+                        "22"
+                      ],
+                      [
+                        46,
+                        "14"
+                      ]
+                    ]
+                  },
+                  "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Something\` مع \`root\` = الخلية التي قيمتها \`-10\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"bin","v":"6","l":null,"r":null},{"id":2,"k":"bin","v":"-5","l":null,"r":null},{"id":3,"k":"bin","v":"20","l":null,"r":null},{"id":4,"k":"bin","v":"-3","l":2,"r":3},{"id":5,"k":"bin","v":"7","l":1,"r":4},{"id":6,"k":"bin","v":"12","l":null,"r":null},{"id":7,"k":"bin","v":"10","l":null,"r":6},{"id":8,"k":"bin","v":"-10","l":5,"r":7}]},
+{"l":3,"n":"الشرط \`root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`root.GetLeft() == null && root.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Something\` مع \`root\` = الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`root.GetLeft() == null && root.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Something\` مع \`root\` = الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":5}]]},{"name":"Something","vars":[["root",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط \`root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`root.GetLeft() == null && root.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`Something\` تُعيد \`6\`.","o":0},
+{"l":7,"n":"\`ans1 = 6\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":5}],["ans1",{"t":"v","s":"6"}]]}]},
+{"l":1,"n":"تبدأ العملية \`Something\` مع \`root\` = الخلية التي قيمتها \`-3\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":5}],["ans1",{"t":"v","s":"6"}]]},{"name":"Something","vars":[["root",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`root.GetLeft() == null && root.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Something\` مع \`root\` = الخلية التي قيمتها \`-5\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":5}],["ans1",{"t":"v","s":"6"}]]},{"name":"Something","vars":[["root",{"t":"ref","id":4}]]},{"name":"Something","vars":[["root",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`root.GetLeft() == null && root.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`Something\` تُعيد \`-5\`.","o":0},
+{"l":7,"n":"\`ans1 = -5\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":5}],["ans1",{"t":"v","s":"6"}]]},{"name":"Something","vars":[["root",{"t":"ref","id":4}],["ans1",{"t":"v","s":"-5"}]]}]},
+{"l":1,"n":"تبدأ العملية \`Something\` مع \`root\` = الخلية التي قيمتها \`20\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":5}],["ans1",{"t":"v","s":"6"}]]},{"name":"Something","vars":[["root",{"t":"ref","id":4}],["ans1",{"t":"v","s":"-5"}]]},{"name":"Something","vars":[["root",{"t":"ref","id":3}]]}]},
+{"l":3,"n":"الشرط \`root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`root.GetLeft() == null && root.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`Something\` تُعيد \`20\`.","o":0},
+{"l":8,"n":"\`ans2 = 20\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":5}],["ans1",{"t":"v","s":"6"}]]},{"name":"Something","vars":[["root",{"t":"ref","id":4}],["ans1",{"t":"v","s":"-5"}],["ans2",{"t":"v","s":"20"}]]}]},
+{"l":9,"n":"الشرط \`ans1 > ans2\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":11,"n":"العملية \`Something\` تُعيد \`17\`.","o":0},
+{"l":8,"n":"\`ans2 = 17\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":5}],["ans1",{"t":"v","s":"6"}],["ans2",{"t":"v","s":"17"}]]}]},
+{"l":9,"n":"الشرط \`ans1 > ans2\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":11,"n":"العملية \`Something\` تُعيد \`24\`.","o":0},
+{"l":7,"n":"\`ans1 = 24\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}],["ans1",{"t":"v","s":"24"}]]}]},
+{"l":1,"n":"تبدأ العملية \`Something\` مع \`root\` = الخلية التي قيمتها \`10\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}],["ans1",{"t":"v","s":"24"}]]},{"name":"Something","vars":[["root",{"t":"ref","id":7}]]}]},
+{"l":3,"n":"الشرط \`root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`root.GetLeft() == null && root.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Something\` مع \`root\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}],["ans1",{"t":"v","s":"24"}]]},{"name":"Something","vars":[["root",{"t":"ref","id":7}]]},{"name":"Something","vars":[["root",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`root == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Something\` تُعيد \`0\`.","o":0},
+{"l":7,"n":"\`ans1 = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}],["ans1",{"t":"v","s":"24"}]]},{"name":"Something","vars":[["root",{"t":"ref","id":7}],["ans1",{"t":"v","s":"0"}]]}]},
+{"l":1,"n":"تبدأ العملية \`Something\` مع \`root\` = الخلية التي قيمتها \`12\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}],["ans1",{"t":"v","s":"24"}]]},{"name":"Something","vars":[["root",{"t":"ref","id":7}],["ans1",{"t":"v","s":"0"}]]},{"name":"Something","vars":[["root",{"t":"ref","id":6}]]}]},
+{"l":3,"n":"الشرط \`root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`root.GetLeft() == null && root.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`Something\` تُعيد \`12\`.","o":0},
+{"l":8,"n":"\`ans2 = 12\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}],["ans1",{"t":"v","s":"24"}]]},{"name":"Something","vars":[["root",{"t":"ref","id":7}],["ans1",{"t":"v","s":"0"}],["ans2",{"t":"v","s":"12"}]]}]},
+{"l":9,"n":"الشرط \`ans1 > ans2\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":11,"n":"العملية \`Something\` تُعيد \`22\`.","o":0},
+{"l":8,"n":"\`ans2 = 22\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]},{"name":"Something","vars":[["root",{"t":"ref","id":8}],["ans1",{"t":"v","s":"24"}],["ans2",{"t":"v","s":"22"}]]}]},
+{"l":9,"n":"الشرط \`ans1 > ans2\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":10,"n":"العملية \`Something\` تُعيد \`14\`.","o":0},
+{"l":0,"n":"نطبع: \`14\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":8}]]}]}
+]`)
+                },
+                "hints": [
+                  "أيّ حلقات تُعيد قيمتها فورًا بلا استدعاءات أخرى؟ ابدأ منها.",
+                  "عند كل حلقة تعود قيمتان من الأسفل. كم منهما تدخل في النتيجة، وكيف تُختار؟",
+                  "في `Sod` لا تتتبّع `Something` من جديد: النتائج مكتوبة بجانب الحلقات. بقي أن تفهم ماذا تفعل `Math.Max` بهذه النتائج."
+                ],
+                "after": [
+                  {
+                    "kind": "tree",
+                    "label": "الشجرة لا تتغيّر. مظلّل: المسار الذي مجموعه 14",
+                    "tree": [
+                      -10,
+                      [
+                        7,
+                        6,
+                        [
+                          -3,
+                          -5,
+                          20
+                        ]
+                      ],
+                      [
+                        10,
+                        null,
+                        12
+                      ]
+                    ],
+                    "hi": [
+                      "",
+                      "L",
+                      "LR",
+                      "LRR"
+                    ],
+                    "pointers": [
+                      [
+                        "root",
+                        ""
+                      ]
+                    ]
+                  }
+                ],
+                "efficiency": "`n` هو عدد الحلقات، و `h` هو ارتفاع الشجرة. `Something` تزور كل حلقة مرة واحدة: `O(n)`. تستدعي `Sod` العملية `Something` عند كل حلقة، وكل حلقة تُزار مرة لنفسها ومرة لكل حلقة فوقها، أي حتى `h + 1` مرات: `O(n · h)`. في شجرة تشبه السلسلة هذا `O(n²)`.",
+                "tests": [
+                  {
+                    "given": "شجرة فارغة: `Something` ثم `Sod`",
+                    "result": "`0 ↵ -101`"
+                  },
+                  {
+                    "given": "كل القيم سالبة: جذر `-4` وابناه `-2` و `-9`",
+                    "result": "`-6 ↵ -2`"
+                  },
+                  {
+                    "given": "النتيجتان متساويتان: جذر 1 وابناه 5 و 5",
+                    "result": "`6`"
+                  },
+                  {
+                    "given": "ابن واحد قيمته سالبة: جذر 4 وابنه الأيمن `-6`",
+                    "result": "`4`"
+                  },
+                  {
+                    "given": "ورقة واحدة قيمتها `-100`: `Sod`",
+                    "result": "`-100`"
+                  }
+                ],
+                "mistakes": [
+                  "جمع نتيجتي الابنين معًا: العملية تأخذ واحدة منهما فقط، الأكبر.",
+                  "إهمال الابن الناقص: الاستدعاء على `null` يُعيد 0، وهذا الصفر يدخل في المقارنة.",
+                  "حساب `Sod` كأنها تبدأ من الجذر فقط: هي تقارن نتيجة كل حلقات الشجرة.",
+                  "خلط بين القيمة المُعادة وقيمة الحلقة: الأب يستعمل ما أعاده الابن، وليس القيمة المكتوبة في الابن."
+                ],
+                "alternative": {
+                  "why": "نحسب نتيجة `Sod` بمرور واحد، أي `O(n)`. العملية `Down` تُعيد ما تُعيده `Something`، وفي الطريق تحفظ أكبر نتيجة في الخلية الأولى من المصفوفة `best`. كل الاستدعاءات ترى المصفوفة نفسها.",
+                  "code": "public static int Down(BinNode<int> root, int[] best)\n{\n    if (root == null)\n        return 0;\n    int result = root.GetValue();\n    if (root.GetLeft() != null || root.GetRight() != null)\n        result += Math.Max(Down(root.GetLeft(), best), Down(root.GetRight(), best));\n    if (result > best[0])\n        best[0] = result;\n    return result;\n}\n\npublic static int SodOnePass(BinNode<int> root)\n{\n    int[] best = new int[1];\n    best[0] = -101;\n    Down(root, best);\n    return best[0];\n}"
+                },
+                "runs": true
+              },
+              "fallback": {
+                "text": "حل السؤال: في Something الورقة تُعيد قيمتها، والشجرة الفارغة تُعيد 0. كل حلقة أخرى تتلقّى نتيجتين من ابنيها، تأخذ الأكبر، وتضيف إليه قيمتها. في المثال: الحلقة -3 تُعيد 17، ثم الحلقة 7 تُعيد 24، والحلقة 10 تُعيد 22، والجذر يُعيد 24 - 10 = 14. بكلمات: Something تحسب أكبر مجموع لمسار ينزل من الحلقة، والابن الناقص يُحسب 0. Sod تحسب Something لكل حلقة في الشجرة، وتُعيد أكبر نتيجة. المسار الأكبر قد يبدأ من أيّ حلقة، وليس فقط من الجذر. في المثال النتيجة الأكبر هي 24، من الحلقة 7. جرّب أيضًا «تشغيل مرئي» في المحرّر لترى الاستدعاءات التراجعية."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p03-h05",
+              "type": "heading",
+              "level": 2,
+              "text": "سؤال مشابه من إعداد الكتاب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p03-h06",
               "type": "callout",
-              "kind": "tip",
-              "title": "جرّبوا بأنفسكم",
+              "kind": "warning",
+              "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "البرنامج التالي يبني الشجرة التي في الامتحان، ويطبع "
-                },
-                {
-                  "text": "Something",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " لكل حلقة (من الأعلى إلى الأسفل)، ثم "
-                },
-                {
-                  "text": "Sod(root)",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم مثال الشجرة 5 مع الابن "
-                },
-                {
-                  "text": "-3",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". في المحرّر جرّبوا «تشغيل مرئي» لتروا الاستدعاءات التراجعيّة."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m03-l02-p03-b19",
+              "id": "m03-l02-p03-h07",
+              "type": "heading",
+              "level": 3,
+              "text": "مستوى البجروت — تتبّع العملية ⁦Mystery⁩",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p03-h08",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "أمامك عملية تراجعية تتلقّى شجرة أعداد موجبة وعددًا "
+                },
+                {
+                  "text": "m",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". "
+                },
+                {
+                  "text": "أ.",
+                  "style": "strong"
+                },
+                {
+                  "text": " ماذا يُعيد الاستدعاء "
+                },
+                {
+                  "text": "Mystery(root, 0)",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " على الشجرة التي في الرسم؟ اكتب بجانب كل حلقة قيمة "
+                },
+                {
+                  "text": "m",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " التي وصلت إليها. "
+                },
+                {
+                  "text": "ب.",
+                  "style": "strong"
+                },
+                {
+                  "text": " اشرح ماذا تُعيد العملية عندما نستدعيها مع "
+                },
+                {
+                  "text": "m = 0",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". "
+                },
+                {
+                  "text": "ج.",
+                  "style": "strong"
+                },
+                {
+                  "text": " ما درجة نجاعتها؟"
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p03-h09",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public static int Something(BinNode<int> root)\n{\n    if (root == null)\n        return 0;\n    if (root.GetLeft() == null && root.GetRight() == null)\n        return root.GetValue();                     // ورقة\n    int ans1 = Something(root.GetLeft());\n    int ans2 = Something(root.GetRight());\n    if (ans1 > ans2)\n        return ans1 + root.GetValue();\n    return ans2 + root.GetValue();\n}\n\npublic static int Sod(BinNode<int> root)\n{\n    if (root == null)\n        return -101;                                // أصغر من كل قيمة في المجال -100 حتّى 100\n    int x = Something(root);\n    int left = Sod(root.GetLeft());\n    int right = Sod(root.GetRight());\n    return Math.Max(x, Math.Max(left, right));\n}\n\n// طباعة Something لكل حلقة (الحلقة، ثم الشجرة اليسرى، ثم اليمنى)\nstatic void ShowAll(BinNode<int> t)\n{\n    if (t == null)\n        return;\n    Console.WriteLine(\"Something(\" + t.GetValue() + \") = \" + Something(t));\n    ShowAll(t.GetLeft());\n    ShowAll(t.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> m3 = new BinNode<int>(new BinNode<int>(-5), -3, new BinNode<int>(20));\n    BinNode<int> n7 = new BinNode<int>(new BinNode<int>(6), 7, m3);\n    BinNode<int> n10 = new BinNode<int>(null, 10, new BinNode<int>(12));\n    BinNode<int> root = new BinNode<int>(n7, -10, n10);\n\n    ShowAll(root);\n    Console.WriteLine(\"Sod(root) = \" + Sod(root));\n\n    BinNode<int> small = new BinNode<int>(new BinNode<int>(-3), 5, null);\n    Console.WriteLine(\"Something(5 مع ابن أيسر -3) = \" + Something(small));\n}",
+              "code": "public static int Mystery(BinNode<int> t, int m)\n{\n    if (t == null)\n        return 0;\n    if (t.GetValue() > m)\n        return 1 + Mystery(t.GetLeft(), t.GetValue())\n                 + Mystery(t.GetRight(), t.GetValue());\n    return Mystery(t.GetLeft(), m) + Mystery(t.GetRight(), m);\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p03-h10",
+              "type": "table",
+              "headers": [
+                "",
+                "التفصيل"
+              ],
+              "rows": [
+                [
+                  "المعطى",
+                  "جذر شجرة أعداد موجبة، وعدد صحيح ⁦m⁩."
+                ],
+                [
+                  "المطلوب",
+                  "العدد المُعاد، وشرح عمل العملية، ودرجة النجاعة."
+                ],
+                [
+                  "هل يجب أن يبقى المبنى الأصلي؟",
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p03-h11",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "الشجرة",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "tree",
+                    "label": "⁦root⁩",
+                    "tree": [
+                      5,
+                      [
+                        3,
+                        [
+                          9,
+                          null,
+                          2
+                        ],
+                        4
+                      ],
+                      [
+                        8,
+                        6,
+                        [
+                          8,
+                          null,
+                          10
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: شجرة ثنائية (⁦root⁩)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p03-h12",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل: تتبّع العملية ⁦Mystery⁩",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "الجذر 5 أكبر من 0، فيُحسب. ينزل "
+                    },
+                    {
+                      "text": "m = 5",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " إلى الابنين."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "الحلقة 3 ليست أكبر من 5، فينزل "
+                    },
+                    {
+                      "text": "m = 5",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " كما هو. الحلقة 9 أكبر من 5 وتُحسب. الحلقتان 2 و 4 لا تُحسبان."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "الحلقة 8 التي تحت الجذر أكبر من 5 وتُحسب، وينزل "
+                    },
+                    {
+                      "text": "m = 8",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". الحلقة 6 لا تُحسب."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "الحلقة 8 الثانية تساوي 8، فلا تُحسب. الحلقة 10 أكبر من 8 وتُحسب."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "العملية تعدّ الحلقات التي قيمتها أكبر من كل القيم التي فوقها في الطريق من الجذر."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "الاستدعاء يُعيد 4: الحلقات 5 و 9 و 8 و 10."
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static int Mystery(BinNode<int> t, int m)\n{\n    if (t == null)\n        return 0;\n    if (t.GetValue() > m)\n        return 1 + Mystery(t.GetLeft(), t.GetValue())\n                 + Mystery(t.GetRight(), t.GetValue());\n    return Mystery(t.GetLeft(), m) + Mystery(t.GetRight(), m);\n}",
+                "trace": {
+                  "code": "public static int Mystery(BinNode<int> t, int m)\n{\n    if (t == null)\n        return 0;\n    if (t.GetValue() > m)\n        return 1 + Mystery(t.GetLeft(), t.GetValue())\n                 + Mystery(t.GetRight(), t.GetValue());\n    return Mystery(t.GetLeft(), m) + Mystery(t.GetRight(), m);\n}",
+                  "program": "public static int Mystery(BinNode<int> t, int m)\n{\n    if (t == null)\n        return 0;\n    if (t.GetValue() > m)\n        return 1 + Mystery(t.GetLeft(), t.GetValue())\n                 + Mystery(t.GetRight(), t.GetValue());\n    return Mystery(t.GetLeft(), m) + Mystery(t.GetRight(), m);\n}\n\nstatic void Main()\n{\n    BinNode<int> root = new BinNode<int>(new BinNode<int>(new BinNode<int>(null, 9, new BinNode<int>(2)), 3, new BinNode<int>(4)), 5, new BinNode<int>(new BinNode<int>(6), 8, new BinNode<int>(null, 8, new BinNode<int>(10))));\n    Console.WriteLine(Mystery(root, 0));\n}",
+                  "given": "الشجرة التي في الرسم، و `m = 0`.",
+                  "out": "4\n",
+                  "flow": {
+                    "calls": [
+                      [
+                        1,
+                        2
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4,
+                        6
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4,
+                        6,
+                        7
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4,
+                        6,
+                        8
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4,
+                        6
+                      ],
+                      [
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      [
+                        1,
+                        2,
+                        3,
+                        9
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        9,
+                        10
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        9,
+                        11
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        9
+                      ],
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      [
+                        1,
+                        2,
+                        12
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        12,
+                        13
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        12,
+                        13,
+                        14
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        12,
+                        13,
+                        15
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        12,
+                        13
+                      ],
+                      [
+                        1,
+                        2,
+                        12,
+                        16
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        12,
+                        16,
+                        17
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        12,
+                        16,
+                        18
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        12,
+                        16,
+                        18,
+                        19
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        12,
+                        16,
+                        18,
+                        20
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        12,
+                        16,
+                        18
+                      ],
+                      [
+                        1,
+                        2,
+                        12,
+                        16
+                      ],
+                      [
+                        1,
+                        2,
+                        12
+                      ],
+                      [
+                        1,
+                        2
+                      ],
+                      [
+                        1
+                      ]
+                    ],
+                    "returns": [
+                      [
+                        11,
+                        "0"
+                      ],
+                      [
+                        17,
+                        "0"
+                      ],
+                      [
+                        20,
+                        "0"
+                      ],
+                      [
+                        21,
+                        "0"
+                      ],
+                      [
+                        22,
+                        "1"
+                      ],
+                      [
+                        28,
+                        "0"
+                      ],
+                      [
+                        31,
+                        "0"
+                      ],
+                      [
+                        32,
+                        "0"
+                      ],
+                      [
+                        33,
+                        "1"
+                      ],
+                      [
+                        42,
+                        "0"
+                      ],
+                      [
+                        45,
+                        "0"
+                      ],
+                      [
+                        46,
+                        "0"
+                      ],
+                      [
+                        52,
+                        "0"
+                      ],
+                      [
+                        58,
+                        "0"
+                      ],
+                      [
+                        61,
+                        "0"
+                      ],
+                      [
+                        62,
+                        "1"
+                      ],
+                      [
+                        63,
+                        "1"
+                      ],
+                      [
+                        64,
+                        "2"
+                      ],
+                      [
+                        65,
+                        "4"
+                      ]
+                    ]
+                  },
+                  "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = الخلية التي قيمتها \`5\`، \`m = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"9","l":null,"r":1},{"id":3,"k":"bin","v":"4","l":null,"r":null},{"id":4,"k":"bin","v":"3","l":2,"r":3},{"id":5,"k":"bin","v":"6","l":null,"r":null},{"id":6,"k":"bin","v":"10","l":null,"r":null},{"id":7,"k":"bin","v":"8","l":null,"r":6},{"id":8,"k":"bin","v":"8","l":5,"r":7},{"id":9,"k":"bin","v":"5","l":4,"r":8}]},
+{"l":3,"n":"الشرط \`t == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`t.GetValue() > m\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = الخلية التي قيمتها \`3\`، \`m = 5\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":4}],["m",{"t":"v","s":"5"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`t.GetValue() > m\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = الخلية التي قيمتها \`9\`، \`m = 5\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":4}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":2}],["m",{"t":"v","s":"5"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`t.GetValue() > m\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = \`null\`، \`m = 9\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":4}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":2}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"null"}],["m",{"t":"v","s":"9"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = الخلية التي قيمتها \`2\`، \`m = 9\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":4}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":2}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":1}],["m",{"t":"v","s":"9"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`t.GetValue() > m\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = \`null\`، \`m = 9\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":4}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":2}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":1}],["m",{"t":"v","s":"9"}]]},{"name":"Mystery","vars":[["t",{"t":"null"}],["m",{"t":"v","s":"9"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = \`null\`، \`m = 9\`.","o":0},
+{"l":3,"n":"الشرط \`t == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0},
+{"l":8,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":4}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":2}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":1}],["m",{"t":"v","s":"9"}]]}]},
+{"l":6,"n":"العملية \`Mystery\` تُعيد \`1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":4}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":2}],["m",{"t":"v","s":"5"}]]}]},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = الخلية التي قيمتها \`4\`، \`m = 5\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":4}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":3}],["m",{"t":"v","s":"5"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`t.GetValue() > m\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = \`null\`، \`m = 5\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":4}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":3}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"null"}],["m",{"t":"v","s":"5"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = \`null\`، \`m = 5\`.","o":0},
+{"l":3,"n":"الشرط \`t == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0},
+{"l":8,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":4}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":3}],["m",{"t":"v","s":"5"}]]}]},
+{"l":8,"n":"العملية \`Mystery\` تُعيد \`1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":4}],["m",{"t":"v","s":"5"}]]}]},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = الخلية التي قيمتها \`8\`، \`m = 5\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":8}],["m",{"t":"v","s":"5"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`t.GetValue() > m\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = الخلية التي قيمتها \`6\`، \`m = 8\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":8}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":5}],["m",{"t":"v","s":"8"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`t.GetValue() > m\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = \`null\`، \`m = 8\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":8}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":5}],["m",{"t":"v","s":"8"}]]},{"name":"Mystery","vars":[["t",{"t":"null"}],["m",{"t":"v","s":"8"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = \`null\`، \`m = 8\`.","o":0},
+{"l":3,"n":"الشرط \`t == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0},
+{"l":8,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":8}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":5}],["m",{"t":"v","s":"8"}]]}]},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = الخلية التي قيمتها \`8\`، \`m = 8\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":8}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":7}],["m",{"t":"v","s":"8"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`t.GetValue() > m\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = \`null\`، \`m = 8\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":8}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":7}],["m",{"t":"v","s":"8"}]]},{"name":"Mystery","vars":[["t",{"t":"null"}],["m",{"t":"v","s":"8"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = الخلية التي قيمتها \`10\`، \`m = 8\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":8}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":7}],["m",{"t":"v","s":"8"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":6}],["m",{"t":"v","s":"8"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`t.GetValue() > m\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = \`null\`، \`m = 10\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":8}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":7}],["m",{"t":"v","s":"8"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":6}],["m",{"t":"v","s":"8"}]]},{"name":"Mystery","vars":[["t",{"t":"null"}],["m",{"t":"v","s":"10"}]]}]},
+{"l":3,"n":"الشرط \`t == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Mystery\` مع \`t\` = \`null\`، \`m = 10\`.","o":0},
+{"l":3,"n":"الشرط \`t == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Mystery\` تُعيد \`0\`.","o":0},
+{"l":6,"n":"العملية \`Mystery\` تُعيد \`1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":8}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":7}],["m",{"t":"v","s":"8"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":6}],["m",{"t":"v","s":"8"}]]}]},
+{"l":8,"n":"العملية \`Mystery\` تُعيد \`1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":8}],["m",{"t":"v","s":"5"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":7}],["m",{"t":"v","s":"8"}]]}]},
+{"l":6,"n":"العملية \`Mystery\` تُعيد \`2\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":8}],["m",{"t":"v","s":"5"}]]}]},
+{"l":6,"n":"العملية \`Mystery\` تُعيد \`4\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]},{"name":"Mystery","vars":[["t",{"t":"ref","id":9}],["m",{"t":"v","s":"0"}]]}]},
+{"l":0,"n":"نطبع: \`4\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":9}]]}]}
+]`)
+                },
+                "hints": [
+                  "هنا المعلومة تنزل من الأب إلى الابن في المتغيّر `m`. متى تتغيّر قيمته؟",
+                  "عند كل حلقة اسأل: ما أكبر قيمة رأيناها في الطريق من الجذر إليها؟",
+                  "الشرط هو `>`. ماذا يحدث لحلقة تساوي حلقة فوقها؟"
+                ],
+                "efficiency": "`O(n)`: استدعاء واحد لكل حلقة، وفي كل استدعاء مقارنة واحدة.",
+                "tests": [
+                  {
+                    "given": "كل القيم متساوية: جذر 6 وابناه 6 و 6",
+                    "result": "`1`"
+                  },
+                  {
+                    "given": "القيم تكبر في كل طريق: `1`، وتحته `2` و `3`",
+                    "result": "`3`"
+                  },
+                  {
+                    "given": "شجرة فارغة",
+                    "result": "`0`"
+                  }
+                ],
+                "mistakes": [
+                  "مقارنة الحلقة بأبيها فقط: الحلقة 4 تحت 3 أكبر من أبيها، لكنها ليست أكبر من الجذر 5.",
+                  "تغيير `m` في الفرع الأيسر واستعماله في الأيمن: كل استدعاء له نسخة خاصة به."
+                ]
+              },
+              "fallback": {
+                "text": "حل السؤال: الجذر 5 أكبر من 0، فيُحسب. ينزل m = 5 إلى الابنين. الحلقة 3 ليست أكبر من 5، فينزل m = 5 كما هو. الحلقة 9 أكبر من 5 وتُحسب. الحلقتان 2 و 4 لا تُحسبان. الحلقة 8 التي تحت الجذر أكبر من 5 وتُحسب، وينزل m = 8. الحلقة 6 لا تُحسب. الحلقة 8 الثانية تساوي 8، فلا تُحسب. الحلقة 10 أكبر من 8 وتُحسب. العملية تعدّ الحلقات التي قيمتها أكبر من كل القيم التي فوقها في الطريق من الجذر."
+              },
               "origin": "teacher-enrichment"
             }
           ]

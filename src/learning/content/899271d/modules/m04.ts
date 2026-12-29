@@ -1183,13 +1183,13 @@ const m04: ContentModule = {
           "text": "لأنّ الراصّة تعيد قيمها تلقائيًا"
          },
          {
+          "id": "o3",
+          "text": "لأنّ \u2066Pop\u2069 لا تُخرج القيمة"
+         },
+         {
           "id": "o2",
           "text": "لأنّ الحلقة تعمل على النسخة \u2066Temp\u2069 وليس على الراصّة الأصلية",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "لأنّ \u2066Pop\u2069 لا تُخرج القيمة"
          },
          {
           "id": "o4",
@@ -1779,17 +1779,17 @@ const m04: ContentModule = {
         "prompt": "طالب بدّل ترتيب السطرين في \u2066Push\u2069: كتب أولًا \u2066Head = Temp;\u2069 ثم \u2066Temp.SetNext(Head);\u2069. ماذا يحدث؟",
         "options": [
          {
+          "id": "o3",
+          "text": "الخلية الجديدة تشير إلى نفسها، وتضيع كل القيم القديمة",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "لا فرق، لأنّ السطرين يُنفَّذان على كل حال"
          },
          {
           "id": "o2",
           "text": "الراصّة تصير مقلوبة"
-         },
-         {
-          "id": "o3",
-          "text": "الخلية الجديدة تشير إلى نفسها، وتضيع كل القيم القديمة",
-          "correct": true
          },
          {
           "id": "o4",
@@ -2195,13 +2195,13 @@ const m04: ContentModule = {
         "prompt": "لماذا لا يكفي أن نعدّ الأقواس المفتوحة والمغلقة ونقارن العددين؟",
         "options": [
          {
-          "id": "o1",
-          "text": "لأنّ العدّ بطيء"
-         },
-         {
           "id": "o2",
           "text": "لأنّ الترتيب مهم: \u2066[(])\u2069 فيه عددان متساويان لكنّه غير مُتّزن",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "لأنّ العدّ بطيء"
          },
          {
           "id": "o3",
@@ -3434,14 +3434,21 @@ const m04: ContentModule = {
          "dir": "ltr"
         },
         {
-         "text": ". لاحظ أيضًا: في اللحظة التي تفرغ فيها الراصّة يكون في الذاكرة "
+         "text": ". لاحظ أيضًا: الاستدعاء الذي يجد الراصّة فارغة هو الاستدعاء رقم "
         },
         {
          "text": "n + 1",
          "dir": "ltr"
         },
         {
-         "text": " استدعاءات مفتوحة."
+         "text": "، وتحته في الذاكرة "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " استدعاءات تنتظر."
         }
        ],
        "origin": "teacher-enrichment"
@@ -3470,7 +3477,7 @@ const m04: ContentModule = {
       "نسخ",
       "مرجع",
       "CopyStack",
-      "وسيط"
+      "بارامتر"
      ],
      "blocks": [
       {
@@ -3755,7 +3762,7 @@ const m04: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "Stack<int> temp = new Stack<int>();\nwhile (!st.IsEmpty())\n{\n    int x = st.Pop();\n    // هنا نفحص x أو نجمعه\n    temp.Push(x);\n}\nwhile (!temp.IsEmpty())\n    st.Push(temp.Pop());\n// هنا فقط نكتب return",
+       "code": "Stack<int> temp = new Stack<int>();\nwhile (!st.IsEmpty())\n{\n    int x = st.Pop();\n    // هنا الفحص أو الجمع\n    temp.Push(x);\n}\nwhile (!temp.IsEmpty())\n    st.Push(temp.Pop());\n// هنا فقط نكتب return",
        "origin": "teacher-enrichment"
       },
       {
@@ -4185,13 +4192,13 @@ const m04: ContentModule = {
           "text": "لأنّ \u2066Pop\u2069 تعيد قيمة أخرى"
          },
          {
-          "id": "o2",
-          "text": "لأنّ \u2066Top\u2069 أسرع"
-         },
-         {
           "id": "o3",
           "text": "لأنّ \u2066Pop\u2069 تُضيع قيمة القاع",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "لأنّ \u2066Top\u2069 أسرع"
          },
          {
           "id": "o4",
@@ -4419,13 +4426,13 @@ const m04: ContentModule = {
           "text": "\u2066O(n)\u2069"
          },
          {
-          "id": "o3",
-          "text": "\u2066O(2n)\u2069"
-         },
-         {
           "id": "o4",
           "text": "\u2066O(n²)\u2069",
           "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "\u2066O(2n)\u2069"
          }
         ],
         "feedback": {
@@ -4839,7 +4846,7 @@ const m04: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// خطأ\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nreturn temp;\n\n// صحيح: نقلة ثانية تعيد القيم إلى st وتبني النسخة\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nwhile (!temp.IsEmpty())\n{\n    st.Push(temp.Top());\n    copy.Push(temp.Pop());\n}\nreturn copy;",
+       "code": "// خطأ\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nreturn temp;\n\n// صحيح: نقلة ثانية تعيد القيم إلى الأصل وتبني النسخة\nStack<int> copy = new Stack<int>();\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nwhile (!temp.IsEmpty())\n{\n    st.Push(temp.Top());\n    copy.Push(temp.Pop());\n}\nreturn copy;",
        "origin": "teacher-enrichment"
       },
       {
@@ -4945,13 +4952,13 @@ const m04: ContentModule = {
           "text": "فقط حين تكون الراصّة فارغة"
          },
          {
-          "id": "o2",
-          "text": "فقط حين لا توجد قيمتان متساويتان"
-         },
-         {
           "id": "o3",
           "text": "لكل راصّة غير فارغة",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "فقط حين لا توجد قيمتان متساويتان"
          },
          {
           "id": "o4",
@@ -5010,9 +5017,3012 @@ const m04: ContentModule = {
    ]
   },
   {
+   "id": "899271d-m04-l95",
+   "title": "بنك التمارين",
+   "order": 7,
+   "pages": [
+    {
+     "id": "899271d-m04-l95-p91",
+     "title": "تمارين للمبتدئ",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 179,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الرابع «الراصّة»"
+     },
+     "learningObjective": "أن تكتب مرورًا بسيطًا على راصّة وتعيدها كما كانت.",
+     "keywords": [
+      "متوسّط",
+      "أصغر قيمة",
+      "قلب الراصّة"
+     ],
+     "blocks": [
+      {
+       "id": "m04-l95-p91-d90",
+       "type": "callout",
+       "kind": "warning",
+       "title": "بأي شيء تبدأ؟",
+       "spans": [
+        {
+         "text": "التمارين هنا للكتابة من الصفر. إذا لم تكن واثقًا بعد، فابدأ بدرس «أسئلة وتمارين» الذي يأتي بعد البنك: فيه أسئلة تتبّع محلولة. ثم ارجع إلى هنا، وتقدّم من المستوى الأسهل إلى مستوى البجروت."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — متوسّط القيم",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "Average",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تتلقّى راصّة أعداد صحيحة وتعيد متوسّط قيمها."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static double Average(Stack<int> st)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "راصّة \u2066st\u2069 فيها عدد واحد على الأقل. مثال: \u2066[4,7,1]\u2069"
+        ],
+        [
+         "المطلوب",
+         "المتوسّط، عدد من نوع \u2066double\u2069. في المثال: 4"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(1);\n        st.Push(7);\n        st.Push(4);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   4\n        //   [4,7,1]\n    }\n    {   // قيمة واحدة: [6]\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   6\n        //   [6]\n    }\n    {   // متوسّط فيه كسر: [5,2]\n        Stack<int> st = new Stack<int>();\n        st.Push(2);\n        st.Push(5);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   3.5\n        //   [5,2]\n    }\n    {   // أعداد سالبة: [-3,-5]\n        Stack<int> st = new Stack<int>();\n        st.Push(-5);\n        st.Push(-3);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   -4\n        //   [-3,-5]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b05",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: متوسّط القيم",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نعرّف مجموعًا من نوع "
+          },
+          {
+           "text": "double",
+           "dir": "ltr"
+          },
+          {
+           "text": " وعدّادًا."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نُخرج كل قيمة مرة واحدة، نضيفها إلى المجموع، نزيد العدّاد، وننقلها إلى "
+          },
+          {
+           "text": "temp",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نعيد القيم إلى "
+          },
+          {
+           "text": "st",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "نعيد المجموع مقسومًا على العدد."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static double Average(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    double sum = 0;\n    int count = 0;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        sum += x;\n        count++;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return sum / count;\n}",
+        "hints": [
+         "أي قيمتين تحتاج لتحسب المتوسّط؟",
+         "تحسب المجموع والعدد في المرور نفسه، لا في مرورين.",
+         "انقل كل قيمة إلى `temp` بعد أن تضيفها إلى المجموع، ثم أعد القيم قبل القسمة."
+        ],
+        "efficiency": "`O(n)`: كل قيمة تخرج مرتين، مرة من `st` ومرة من `temp`.",
+        "tests": [
+         {
+          "given": "قيمة واحدة: `[6]`",
+          "result": "`6`، والراصّة بعدها `[6]`"
+         },
+         {
+          "given": "متوسّط فيه كسر: `[5,2]`",
+          "result": "`3.5`، والراصّة بعدها `[5,2]`"
+         },
+         {
+          "given": "أعداد سالبة: `[-3,-5]`",
+          "result": "`-4`، والراصّة بعدها `[-3,-5]`"
+         }
+        ],
+        "mistakes": [
+         "المجموع من نوع `int`: القسمة تصير قسمة أعداد صحيحة، و `7 / 2` تعطي 3.",
+         "كتابة `return` قبل حلقة الإرجاع: الراصّة تبقى فارغة."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نعرّف مجموعًا من نوع double وعدّادًا. نُخرج كل قيمة مرة واحدة، نضيفها إلى المجموع، نزيد العدّاد، وننقلها إلى temp. نعيد القيم إلى st. نعيد المجموع مقسومًا على العدد."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b06",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — أصغر قيمة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b07",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "MinValue",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعيد أصغر قيمة في راصّة أعداد صحيحة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b08",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int MinValue(Stack<int> st)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b09",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "راصّة \u2066st\u2069 غير فارغة. مثال: \u2066[6,2,9]\u2069"
+        ],
+        [
+         "المطلوب",
+         "أصغر قيمة. في المثال: 2"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(9);\n        st.Push(2);\n        st.Push(6);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   2\n        //   [6,2,9]\n    }\n    {   // قيمة واحدة: [8]\n        Stack<int> st = new Stack<int>();\n        st.Push(8);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   8\n        //   [8]\n    }\n    {   // الأصغر في القاع: [5,4,-1]\n        Stack<int> st = new Stack<int>();\n        st.Push(-1);\n        st.Push(4);\n        st.Push(5);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   -1\n        //   [5,4,-1]\n    }\n    {   // كل القيم متساوية: [3,3]\n        Stack<int> st = new Stack<int>();\n        st.Push(3);\n        st.Push(3);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   3\n        //   [3,3]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b10",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أصغر قيمة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نبدأ من القيمة التي في الرأس بمساعدة "
+          },
+          {
+           "text": "Top",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نمرّ على كل القيم. كلما وجدنا قيمة أصغر نحفظها في "
+          },
+          {
+           "text": "min",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نعيد القيم إلى "
+          },
+          {
+           "text": "st",
+           "dir": "ltr"
+          },
+          {
+           "text": "، ثم نعيد "
+          },
+          {
+           "text": "min",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int MinValue(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    int min = st.Top();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x < min)\n            min = x;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return min;\n}",
+        "trace": {
+         "code": "public static int MinValue(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    int min = st.Top();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x < min)\n            min = x;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return min;\n}",
+         "program": "public static int MinValue(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    int min = st.Top();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x < min)\n            min = x;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return min;\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(9);\n    st.Push(2);\n    st.Push(6);\n    Console.WriteLine(MinValue(st));\n    Console.WriteLine(st);\n}",
+         "given": "الراصّة `st = [6,2,9]`، والاستدعاء `MinValue(st)`.",
+         "out": "2\n[6,2,9]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`MinValue\` مع \`st\` = الراصّة \`[6,2,9]\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"MinValue","vars":[["st",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":["6","2","9"]}]},
+{"l":3,"n":"ننشئ راصّة فارغة باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"MinValue","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"stack","items":["6","2","9"]},{"id":2,"k":"stack","items":[]}]},
+{"l":4,"n":"رأس الراصّة \`st\` هو \`6\` (لا يخرج). \`min = 6\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"MinValue","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["min",{"t":"v","s":"6"}]]}]},
+{"l":5,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُخرج \`6\` من رأس الراصّة \`st\`. \`x = 6\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"MinValue","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["min",{"t":"v","s":"6"}],["x",{"t":"v","s":"6"}]]}],"h":[{"id":1,"k":"stack","items":["2","9"]},{"id":2,"k":"stack","items":[]}]},
+{"l":8,"n":"الشرط \`x < min\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"نُدخل \`6\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["2","9"]},{"id":2,"k":"stack","items":["6"]}]},
+{"l":5,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"MinValue","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["min",{"t":"v","s":"6"}]]}]},
+{"l":7,"n":"نُخرج \`2\` من رأس الراصّة \`st\`. \`x = 2\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"MinValue","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["min",{"t":"v","s":"6"}],["x",{"t":"v","s":"2"}]]}],"h":[{"id":1,"k":"stack","items":["9"]},{"id":2,"k":"stack","items":["6"]}]},
+{"l":8,"n":"الشرط \`x < min\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`min = 2\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"MinValue","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["min",{"t":"v","s":"2"}],["x",{"t":"v","s":"2"}]]}]},
+{"l":10,"n":"نُدخل \`2\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["9"]},{"id":2,"k":"stack","items":["2","6"]}]},
+{"l":5,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"MinValue","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["min",{"t":"v","s":"2"}]]}]},
+{"l":7,"n":"نُخرج \`9\` من رأس الراصّة \`st\`. \`x = 9\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"MinValue","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["min",{"t":"v","s":"2"}],["x",{"t":"v","s":"9"}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["2","6"]}]},
+{"l":8,"n":"الشرط \`x < min\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"نُدخل \`9\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["9","2","6"]}]},
+{"l":5,"n":"الشرط \`!st.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"MinValue","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["min",{"t":"v","s":"2"}]]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`9\` من رأس الراصّة \`temp\`. نُدخل \`9\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["9"]},{"id":2,"k":"stack","items":["2","6"]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`2\` من رأس الراصّة \`temp\`. نُدخل \`2\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["2","9"]},{"id":2,"k":"stack","items":["6"]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`6\` من رأس الراصّة \`temp\`. نُدخل \`6\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["6","2","9"]},{"id":2,"k":"stack","items":[]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":14,"n":"العملية \`MinValue\` تُعيد \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`2\`. نطبع: \`[6,2,9]\`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":["6","2","9"]}]}
+]`)
+        },
+        "hints": [
+         "ما القيمة التي تبدأ بها `min`؟ هل يناسب 0 كل راصّة؟",
+         "ابدأ من قيمة موجودة فعلًا في الراصّة، دون أن تُخرجها.",
+         "قارن كل قيمة خارجة مع `min`، وانقلها دائمًا إلى `temp`، سواء تغيّر `min` أم لا."
+        ],
+        "efficiency": "`O(n)`: يجب أن نرى كل القيم، لأنّ الأصغر قد تكون في القاع.",
+        "tests": [
+         {
+          "given": "قيمة واحدة: `[8]`",
+          "result": "`8`، والراصّة بعدها `[8]`"
+         },
+         {
+          "given": "الأصغر في القاع: `[5,4,-1]`",
+          "result": "`-1`، والراصّة بعدها `[5,4,-1]`"
+         },
+         {
+          "given": "كل القيم متساوية: `[3,3]`",
+          "result": "`3`، والراصّة بعدها `[3,3]`"
+         }
+        ],
+        "mistakes": [
+         "البدء من `min = 0`: للراصّة `[6,2,9]` تعيد العملية 0، وهو ليس في الراصّة.",
+         "كتابة `temp.Push(x)` داخل `if`: القيم الأخرى تضيع."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نبدأ من القيمة التي في الرأس بمساعدة Top. نمرّ على كل القيم. كلما وجدنا قيمة أصغر نحفظها في min. نعيد القيم إلى st، ثم نعيد min."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b11",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — قلب الراصّة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b12",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "Reverse",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تقلب ترتيب القيم "
+        },
+        {
+         "text": "في الراصّة نفسها",
+         "style": "strong"
+        },
+        {
+         "text": ". يجوز استعمال راصّات مساعدة فقط."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b13",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void Reverse(Stack<int> st)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b14",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "راصّة \u2066st\u2069، وقد تكون فارغة."
+        ],
+        [
+         "المطلوب",
+         "لا تعيد العملية شيئًا. الراصّة \u2066st\u2069 تصير مقلوبة."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. هذا هو المطلوب: تغييرها."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b15",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "stack",
+          "items": [
+           1,
+           2,
+           3
+          ],
+          "label": "قبل"
+         },
+         {
+          "kind": "stack",
+          "items": [
+           3,
+           2,
+           1
+          ],
+          "label": "بعد"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: راصّة من الرأس إلى القاع: 1، 2، 3 (قبل)؛ راصّة من الرأس إلى القاع: 3، 2، 1 (بعد)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(3);\n        st.Push(2);\n        st.Push(1);\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [3,2,1]\n    }\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   []\n    }\n    {   // قيمة واحدة: [5]\n        Stack<int> st = new Stack<int>();\n        st.Push(5);\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [5]\n    }\n    {   // قيم متكرّرة: [2,2,7]\n        Stack<int> st = new Stack<int>();\n        st.Push(7);\n        st.Push(2);\n        st.Push(2);\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [7,2,2]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-b16",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: قلب الراصّة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "ننقل "
+          },
+          {
+           "text": "st",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلى "
+          },
+          {
+           "text": "a",
+           "dir": "ltr"
+          },
+          {
+           "text": ": في "
+          },
+          {
+           "text": "a",
+           "dir": "ltr"
+          },
+          {
+           "text": " القيم مقلوبة."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "ننقل "
+          },
+          {
+           "text": "a",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلى "
+          },
+          {
+           "text": "b",
+           "dir": "ltr"
+          },
+          {
+           "text": ": في "
+          },
+          {
+           "text": "b",
+           "dir": "ltr"
+          },
+          {
+           "text": " الترتيب الأصلي."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "ننقل "
+          },
+          {
+           "text": "b",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلى "
+          },
+          {
+           "text": "st",
+           "dir": "ltr"
+          },
+          {
+           "text": ": في "
+          },
+          {
+           "text": "st",
+           "dir": "ltr"
+          },
+          {
+           "text": " القيم مقلوبة. عدد النقلات فردي، فالنتيجة مقلوبة."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void Reverse(Stack<int> st)\n{\n    Stack<int> a = new Stack<int>();\n    Stack<int> b = new Stack<int>();\n    while (!st.IsEmpty())\n        a.Push(st.Pop());\n    while (!a.IsEmpty())\n        b.Push(a.Pop());\n    while (!b.IsEmpty())\n        st.Push(b.Pop());\n}",
+        "trace": {
+         "code": "public static void Reverse(Stack<int> st)\n{\n    Stack<int> a = new Stack<int>();\n    Stack<int> b = new Stack<int>();\n    while (!st.IsEmpty())\n        a.Push(st.Pop());\n    while (!a.IsEmpty())\n        b.Push(a.Pop());\n    while (!b.IsEmpty())\n        st.Push(b.Pop());\n}",
+         "program": "public static void Reverse(Stack<int> st)\n{\n    Stack<int> a = new Stack<int>();\n    Stack<int> b = new Stack<int>();\n    while (!st.IsEmpty())\n        a.Push(st.Pop());\n    while (!a.IsEmpty())\n        b.Push(a.Pop());\n    while (!b.IsEmpty())\n        st.Push(b.Pop());\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(3);\n    st.Push(2);\n    st.Push(1);\n    Reverse(st);\n    Console.WriteLine(st);\n}",
+         "given": "الراصّة `st = [1,2,3]`، والاستدعاء `Reverse(st)`.",
+         "out": "[3,2,1]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Reverse\` مع \`st\` = الراصّة \`[1,2,3]\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["st",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":["1","2","3"]}]},
+{"l":3,"n":"ننشئ راصّة فارغة باسم \`a\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["st",{"t":"ref","id":1}],["a",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"stack","items":["1","2","3"]},{"id":2,"k":"stack","items":[]}]},
+{"l":4,"n":"ننشئ راصّة فارغة باسم \`b\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["st",{"t":"ref","id":1}],["a",{"t":"ref","id":2}],["b",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"stack","items":["1","2","3"]},{"id":2,"k":"stack","items":[]},{"id":3,"k":"stack","items":[]}]},
+{"l":5,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"نُخرج \`1\` من رأس الراصّة \`st\`. نُدخل \`1\` إلى رأس الراصّة \`a\`.","o":0,"h":[{"id":1,"k":"stack","items":["2","3"]},{"id":2,"k":"stack","items":["1"]},{"id":3,"k":"stack","items":[]}]},
+{"l":5,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"نُخرج \`2\` من رأس الراصّة \`st\`. نُدخل \`2\` إلى رأس الراصّة \`a\`.","o":0,"h":[{"id":1,"k":"stack","items":["3"]},{"id":2,"k":"stack","items":["2","1"]},{"id":3,"k":"stack","items":[]}]},
+{"l":5,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"نُخرج \`3\` من رأس الراصّة \`st\`. نُدخل \`3\` إلى رأس الراصّة \`a\`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["3","2","1"]},{"id":3,"k":"stack","items":[]}]},
+{"l":5,"n":"الشرط \`!st.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":7,"n":"الشرط \`!a.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"نُخرج \`3\` من رأس الراصّة \`a\`. نُدخل \`3\` إلى رأس الراصّة \`b\`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["2","1"]},{"id":3,"k":"stack","items":["3"]}]},
+{"l":7,"n":"الشرط \`!a.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"نُخرج \`2\` من رأس الراصّة \`a\`. نُدخل \`2\` إلى رأس الراصّة \`b\`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["1"]},{"id":3,"k":"stack","items":["2","3"]}]},
+{"l":7,"n":"الشرط \`!a.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"نُخرج \`1\` من رأس الراصّة \`a\`. نُدخل \`1\` إلى رأس الراصّة \`b\`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":[]},{"id":3,"k":"stack","items":["1","2","3"]}]},
+{"l":7,"n":"الشرط \`!a.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":9,"n":"الشرط \`!b.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":10,"n":"نُخرج \`1\` من رأس الراصّة \`b\`. نُدخل \`1\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["1"]},{"id":2,"k":"stack","items":[]},{"id":3,"k":"stack","items":["2","3"]}]},
+{"l":9,"n":"الشرط \`!b.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":10,"n":"نُخرج \`2\` من رأس الراصّة \`b\`. نُدخل \`2\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["2","1"]},{"id":2,"k":"stack","items":[]},{"id":3,"k":"stack","items":["3"]}]},
+{"l":9,"n":"الشرط \`!b.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":10,"n":"نُخرج \`3\` من رأس الراصّة \`b\`. نُدخل \`3\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["3","2","1"]},{"id":2,"k":"stack","items":[]},{"id":3,"k":"stack","items":[]}]},
+{"l":9,"n":"الشرط \`!b.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":11,"n":"تنتهي العملية \`Reverse\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[3,2,1]\`. انتهى التنفيذ.","o":8,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":["3","2","1"]}]}
+]`)
+        },
+        "hints": [
+         "ماذا يحدث للترتيب عند كل نقلة؟",
+         "نقلتان تعيدان الترتيب الأصلي. كم نقلة تحتاج؟",
+         "ثلاث نقلات، وآخرها إلى `st`. ارسم المسار: من أي راصّة إلى أي راصّة؟"
+        ],
+        "efficiency": "`O(n)`: ثلاث نقلات متتالية، أي `3n` عمليات إخراج.",
+        "tests": [
+         {
+          "given": "راصّة فارغة",
+          "result": "`[]`"
+         },
+         {
+          "given": "قيمة واحدة: `[5]`",
+          "result": "`[5]`"
+         },
+         {
+          "given": "قيم متكرّرة: `[2,2,7]`",
+          "result": "`[7,2,2]`"
+         }
+        ],
+        "mistakes": [
+         "راصّة مساعدة واحدة ونقلتان: الراصّة ترجع كما كانت.",
+         "كتابة `st = a` في النهاية: يتغيّر المتغيّر المحلّي فقط، وراصّة المستدعي تبقى فارغة."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: ننقل st إلى a: في a القيم مقلوبة. ننقل a إلى b: في b الترتيب الأصلي. ننقل b إلى st: في st القيم مقلوبة. عدد النقلات فردي، فالنتيجة مقلوبة."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m04-l95-p92",
+     "title": "تمارين متوسطة",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 179,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الرابع «الراصّة»"
+     },
+     "learningObjective": "أن تحذف من راصّة وتُدخل إليها بشرط، وأن تعمل على راصّتين معًا.",
+     "keywords": [
+      "حذف بشرط",
+      "إدخال في القاع",
+      "مقارنة راصّتين"
+     ],
+     "blocks": [
+      {
+       "id": "m04-l95-p92-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — حذف القيم الصغيرة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "RemoveBelow",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تحذف من الراصّة كل قيمة "
+        },
+        {
+         "text": "أصغر",
+         "style": "strong"
+        },
+        {
+         "text": " من "
+        },
+        {
+         "text": "limit",
+         "dir": "ltr"
+        },
+        {
+         "text": ". القيم الباقية تحافظ على ترتيبها."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void RemoveBelow(Stack<int> st, int limit)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "راصّة \u2066st\u2069 وعدد \u2066limit\u2069. مثال: \u2066limit = 5\u2069"
+        ],
+        [
+         "المطلوب",
+         "الراصّة \u2066st\u2069 بلا القيم التي أصغر من \u2066limit\u2069."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. لكن ترتيب القيم الباقية لا يتغيّر."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "stack",
+          "items": [
+           7,
+           2,
+           5,
+           4,
+           9
+          ],
+          "label": "قبل"
+         },
+         {
+          "kind": "stack",
+          "items": [
+           7,
+           5,
+           9
+          ],
+          "label": "بعد \u2066RemoveBelow(st, 5)\u2069"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: راصّة من الرأس إلى القاع: 7، 2، 5، 4، 9 (قبل)؛ راصّة من الرأس إلى القاع: 7، 5، 9 (بعد \u2066RemoveBelow(st, 5)\u2069)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(4);\n        st.Push(5);\n        st.Push(2);\n        st.Push(7);\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [7,5]\n    }\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   []\n    }\n    {   // تُحذف كلها: [1,2]، limit = 5\n        Stack<int> st = new Stack<int>();\n        st.Push(2);\n        st.Push(1);\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   []\n    }\n    {   // لا يُحذف شيء: [5,6]، limit = 5\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(5);\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [5,6]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: حذف القيم الصغيرة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نُخرج كل القيم."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "ننقل إلى "
+          },
+          {
+           "text": "temp",
+           "dir": "ltr"
+          },
+          {
+           "text": " القيم التي تساوي "
+          },
+          {
+           "text": "limit",
+           "dir": "ltr"
+          },
+          {
+           "text": " أو أكبر منه فقط."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نعيد ما في "
+          },
+          {
+           "text": "temp",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلى "
+          },
+          {
+           "text": "st",
+           "dir": "ltr"
+          },
+          {
+           "text": ". نقلتان، فالترتيب محفوظ."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void RemoveBelow(Stack<int> st, int limit)\n{\n    Stack<int> temp = new Stack<int>();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x >= limit)\n            temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n}",
+        "trace": {
+         "code": "public static void RemoveBelow(Stack<int> st, int limit)\n{\n    Stack<int> temp = new Stack<int>();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x >= limit)\n            temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n}",
+         "program": "public static void RemoveBelow(Stack<int> st, int limit)\n{\n    Stack<int> temp = new Stack<int>();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x >= limit)\n            temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(4);\n    st.Push(5);\n    st.Push(2);\n    st.Push(7);\n    RemoveBelow(st, 5);\n    Console.WriteLine(st);\n}",
+         "given": "الراصّة `st = [7,2,5,4]`، والاستدعاء `RemoveBelow(st, 5)`.",
+         "out": "[7,5]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`RemoveBelow\` مع \`st\` = الراصّة \`[7,2,5,4]\`، \`limit = 5\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"RemoveBelow","vars":[["st",{"t":"ref","id":1}],["limit",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"stack","items":["7","2","5","4"]}]},
+{"l":3,"n":"ننشئ راصّة فارغة باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"RemoveBelow","vars":[["st",{"t":"ref","id":1}],["limit",{"t":"v","s":"5"}],["temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"stack","items":["7","2","5","4"]},{"id":2,"k":"stack","items":[]}]},
+{"l":4,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"نُخرج \`7\` من رأس الراصّة \`st\`. \`x = 7\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"RemoveBelow","vars":[["st",{"t":"ref","id":1}],["limit",{"t":"v","s":"5"}],["temp",{"t":"ref","id":2}],["x",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"stack","items":["2","5","4"]},{"id":2,"k":"stack","items":[]}]},
+{"l":7,"n":"الشرط \`x >= limit\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"نُدخل \`7\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["2","5","4"]},{"id":2,"k":"stack","items":["7"]}]},
+{"l":4,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"RemoveBelow","vars":[["st",{"t":"ref","id":1}],["limit",{"t":"v","s":"5"}],["temp",{"t":"ref","id":2}]]}]},
+{"l":6,"n":"نُخرج \`2\` من رأس الراصّة \`st\`. \`x = 2\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"RemoveBelow","vars":[["st",{"t":"ref","id":1}],["limit",{"t":"v","s":"5"}],["temp",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]}],"h":[{"id":1,"k":"stack","items":["5","4"]},{"id":2,"k":"stack","items":["7"]}]},
+{"l":7,"n":"الشرط \`x >= limit\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"RemoveBelow","vars":[["st",{"t":"ref","id":1}],["limit",{"t":"v","s":"5"}],["temp",{"t":"ref","id":2}]]}]},
+{"l":6,"n":"نُخرج \`5\` من رأس الراصّة \`st\`. \`x = 5\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"RemoveBelow","vars":[["st",{"t":"ref","id":1}],["limit",{"t":"v","s":"5"}],["temp",{"t":"ref","id":2}],["x",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"stack","items":["4"]},{"id":2,"k":"stack","items":["7"]}]},
+{"l":7,"n":"الشرط \`x >= limit\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"نُدخل \`5\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["4"]},{"id":2,"k":"stack","items":["5","7"]}]},
+{"l":4,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"RemoveBelow","vars":[["st",{"t":"ref","id":1}],["limit",{"t":"v","s":"5"}],["temp",{"t":"ref","id":2}]]}]},
+{"l":6,"n":"نُخرج \`4\` من رأس الراصّة \`st\`. \`x = 4\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"RemoveBelow","vars":[["st",{"t":"ref","id":1}],["limit",{"t":"v","s":"5"}],["temp",{"t":"ref","id":2}],["x",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["5","7"]}]},
+{"l":7,"n":"الشرط \`x >= limit\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`!st.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"RemoveBelow","vars":[["st",{"t":"ref","id":1}],["limit",{"t":"v","s":"5"}],["temp",{"t":"ref","id":2}]]}]},
+{"l":10,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":11,"n":"نُخرج \`5\` من رأس الراصّة \`temp\`. نُدخل \`5\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["5"]},{"id":2,"k":"stack","items":["7"]}]},
+{"l":10,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":11,"n":"نُخرج \`7\` من رأس الراصّة \`temp\`. نُدخل \`7\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["7","5"]},{"id":2,"k":"stack","items":[]}]},
+{"l":10,"n":"الشرط \`!temp.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":12,"n":"تنتهي العملية \`RemoveBelow\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[7,5]\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":["7","5"]}]}
+]`)
+        },
+        "hints": [
+         "كيف تحذف قيمة ليست في الرأس؟",
+         "أخرج كل القيم. أي قيم تنقلها إلى `temp`؟",
+         "قيمة لا تُنقل إلى `temp` لن ترجع. اكتب شرط **النقل**، لا شرط الحذف."
+        ],
+        "efficiency": "`O(n)`: كل قيمة تخرج من `st` مرة واحدة، ومن `temp` مرة واحدة على الأكثر.",
+        "tests": [
+         {
+          "given": "راصّة فارغة",
+          "result": "`[]`"
+         },
+         {
+          "given": "تُحذف كلها: `[1,2]`، `limit = 5`",
+          "result": "`[]`"
+         },
+         {
+          "given": "لا يُحذف شيء: `[5,6]`، `limit = 5`",
+          "result": "`[5,6]`"
+         }
+        ],
+        "mistakes": [
+         "كتابة `x > limit`: القيمة التي تساوي `limit` تُحذف أيضًا.",
+         "التوقّف عند أول قيمة كبيرة: قيم صغيرة تحتها تبقى."
+        ],
+        "alternative": {
+         "why": "بالتراجعية لا نحتاج إلى راصّة مساعدة: كل استدعاء يحفظ قيمة واحدة، ويعيدها فقط إذا حقّقت الشرط.",
+         "code": "public static void RemoveBelow(Stack<int> st, int limit)\n{\n    if (st.IsEmpty())\n        return;\n    int x = st.Pop();\n    RemoveBelow(st, limit);\n    if (x >= limit)\n        st.Push(x);\n}"
+        }
+       },
+       "fallback": {
+        "text": "حل السؤال: نُخرج كل القيم. ننقل إلى temp القيم التي تساوي limit أو أكبر منه فقط. نعيد ما في temp إلى st. نقلتان، فالترتيب محفوظ."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — إدخال إلى القاع",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "InsertAtBottom",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تُدخل القيمة "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": " إلى "
+        },
+        {
+         "text": "قاع",
+         "style": "strong"
+        },
+        {
+         "text": " الراصّة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void InsertAtBottom(Stack<int> st, int x)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "راصّة \u2066st\u2069 وعدد \u2066x\u2069. قد تكون الراصّة فارغة."
+        ],
+        [
+         "المطلوب",
+         "الراصّة \u2066st\u2069 وفي قاعها \u2066x\u2069."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. لكن القيم القديمة تبقى بترتيبها فوق \u2066x\u2069."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "stack",
+          "items": [
+           8,
+           3
+          ],
+          "label": "قبل"
+         },
+         {
+          "kind": "stack",
+          "items": [
+           8,
+           3,
+           6
+          ],
+          "label": "بعد \u2066InsertAtBottom(st, 6)\u2069"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: راصّة من الرأس إلى القاع: 8، 3 (قبل)؛ راصّة من الرأس إلى القاع: 8، 3، 6 (بعد \u2066InsertAtBottom(st, 6)\u2069)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(3);\n        st.Push(8);\n        InsertAtBottom(st, 6);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [8,3,6]\n    }\n    {   // راصّة فارغة، x = 6\n        Stack<int> st = new Stack<int>();\n        InsertAtBottom(st, 6);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [6]\n    }\n    {   // قيمة واحدة: [4]، x = 4\n        Stack<int> st = new Stack<int>();\n        st.Push(4);\n        InsertAtBottom(st, 4);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [4,4]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: إدخال إلى القاع",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "ننقل كل القيم إلى "
+          },
+          {
+           "text": "temp",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نُدخل "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلى "
+          },
+          {
+           "text": "st",
+           "dir": "ltr"
+          },
+          {
+           "text": " وهي فارغة."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نعيد القيم من "
+          },
+          {
+           "text": "temp",
+           "dir": "ltr"
+          },
+          {
+           "text": "، فتصير فوق "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " بترتيبها الأصلي."
+          }
+         ]
+        }
+       ],
+       "explanation": "طريقة أخرى صحيحة: ندخل \u2066x\u2069 إلى \u2066temp\u2069 بعد النقل. هي أول من يعود إلى \u2066st\u2069، فتصل إلى القاع.",
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void InsertAtBottom(Stack<int> st, int x)\n{\n    Stack<int> temp = new Stack<int>();\n    while (!st.IsEmpty())\n        temp.Push(st.Pop());\n    st.Push(x);\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n}",
+        "hints": [
+         "`Push` تُدخل إلى الرأس. متى يكون الرأس هو القاع أيضًا؟",
+         "القيمة التي تدخل راصّة فارغة تصير في القاع.",
+         "أفرغ `st` إلى `temp`، وأدخل `x`. ماذا بقي؟"
+        ],
+        "efficiency": "`O(n)`: ننقل كل القيم مرتين. للمقارنة: `Push` إلى الرأس `O(1)`.",
+        "tests": [
+         {
+          "given": "راصّة فارغة، `x = 6`",
+          "result": "`[6]`"
+         },
+         {
+          "given": "قيمة واحدة: `[4]`، `x = 4`",
+          "result": "`[4,4]`"
+         }
+        ],
+        "mistakes": [
+         "إدخال `x` بعد إرجاع القيم: تصير في الرأس.",
+         "إدخال `x` إلى `st` قبل النقل: تنتقل مع القيم وتعود معها إلى الرأس."
+        ],
+        "alternative": {
+         "why": "بالتراجعية: إن كانت الراصّة فارغة نُدخل `x`، وإلا نُخرج الرأس، نحلّ المسألة للباقي، ثم نعيد الرأس.",
+         "code": "public static void InsertAtBottom(Stack<int> st, int x)\n{\n    if (st.IsEmpty())\n    {\n        st.Push(x);\n        return;\n    }\n    int y = st.Pop();\n    InsertAtBottom(st, x);\n    st.Push(y);\n}"
+        }
+       },
+       "fallback": {
+        "text": "حل السؤال: ننقل كل القيم إلى temp. نُدخل x إلى st وهي فارغة. نعيد القيم من temp، فتصير فوق x بترتيبها الأصلي."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b13",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — هل الراصّتان متساويتان؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b14",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "AreEqual",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعيد "
+        },
+        {
+         "text": "true",
+         "dir": "ltr"
+        },
+        {
+         "text": " إذا كانت في الراصّتين القيم نفسها، بالترتيب نفسه وبالطول نفسه."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool AreEqual(Stack<int> s1, Stack<int> s2)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b16",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "راصّتان منفصلتان \u2066s1\u2069 و \u2066s2\u2069 (ليستا اسمين للراصّة نفسها)."
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 أو \u2066false\u2069. في المثال: \u2066false\u2069، لأنّ القيمة التي في القاع مختلفة."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. الراصّتان معًا."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b17",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "stack",
+          "items": [
+           5,
+           2,
+           7
+          ],
+          "label": "\u2066s1\u2069"
+         },
+         {
+          "kind": "stack",
+          "items": [
+           5,
+           2,
+           1
+          ],
+          "label": "\u2066s2\u2069"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: راصّة من الرأس إلى القاع: 5، 2، 7 (\u2066s1\u2069)؛ راصّة من الرأس إلى القاع: 5، 2، 1 (\u2066s2\u2069)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(7);\n        s1.Push(2);\n        s1.Push(5);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(1);\n        s2.Push(2);\n        s2.Push(5);\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   False\n        //   [5,2,7]\n        //   [5,2,1]\n    }\n    {   // راصّتان فارغتان\n        Stack<int> s1 = new Stack<int>();\n        Stack<int> s2 = new Stack<int>();\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   True\n        //   []\n        //   []\n    }\n    {   // واحدة أطول: [1,2] و [1]\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(2);\n        s1.Push(1);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(1);\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   False\n        //   [1,2]\n        //   [1]\n    }\n    {   // متساويتان: [3,3] و [3,3]\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(3);\n        s1.Push(3);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(3);\n        s2.Push(3);\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   True\n        //   [3,3]\n        //   [3,3]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-b18",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: هل الراصّتان متساويتان؟",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "ما دامت الراصّتان غير فارغتين، نُخرج قيمة من كل منهما ونقارن."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "إن اختلفتا يصير "
+          },
+          {
+           "text": "same",
+           "dir": "ltr"
+          },
+          {
+           "text": " هو "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": ". نكمل الحلقة ولا نخرج منها."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "بعد الحلقة: إن بقي شيء في إحداهما فالطولان مختلفان."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "نعيد القيم إلى الراصّتين، كل واحدة من مساعدتها، ثم نعيد "
+          },
+          {
+           "text": "same",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool AreEqual(Stack<int> s1, Stack<int> s2)\n{\n    Stack<int> t1 = new Stack<int>();\n    Stack<int> t2 = new Stack<int>();\n    bool same = true;\n    while (!s1.IsEmpty() && !s2.IsEmpty())\n    {\n        int a = s1.Pop();\n        int b = s2.Pop();\n        if (a != b)\n            same = false;\n        t1.Push(a);\n        t2.Push(b);\n    }\n    if (!s1.IsEmpty() || !s2.IsEmpty())\n        same = false;\n    while (!t1.IsEmpty())\n        s1.Push(t1.Pop());\n    while (!t2.IsEmpty())\n        s2.Push(t2.Pop());\n    return same;\n}",
+        "hints": [
+         "هل يكفي أن تكتب `s1 == s2`؟ ماذا يقارن هذا الشرط؟",
+         "أخرج قيمة من كل راصّة في الدورة نفسها. ماذا تعني حلقة انتهت وواحدة من الراصّتين غير فارغة؟",
+         "كل راصّة تحتاج إلى راصّة مساعدة خاصة بها، والجواب يُحفظ في متغيّر حتى نهاية الإرجاع."
+        ],
+        "efficiency": "`O(n)`، حيث `n` طول الراصّة الأقصر: الحلقة تتوقّف حين تفرغ إحداهما، والإرجاع يعيد ما أُخرج فقط.",
+        "tests": [
+         {
+          "given": "راصّتان فارغتان",
+          "result": "`True`، وبعد العملية: `[]` و `[]`"
+         },
+         {
+          "given": "واحدة أطول: `[1,2]` و `[1]`",
+          "result": "`False`، وبعد العملية: `[1,2]` و `[1]`"
+         },
+         {
+          "given": "متساويتان: `[3,3]` و `[3,3]`",
+          "result": "`True`، وبعد العملية: `[3,3]` و `[3,3]`"
+         }
+        ],
+        "mistakes": [
+         "الشرط `s1 == s2` يفحص هل الاسمان للراصّة نفسها، ولا يقارن القيم.",
+         "الحلقة `while (!s1.IsEmpty())` وحدها: إن كانت `s2` أقصر يتوقّف البرنامج بخطأ.",
+         "نسيان الفحص بعد الحلقة: `[1,2]` و `[1]` تظهران متساويتين."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: ما دامت الراصّتان غير فارغتين، نُخرج قيمة من كل منهما ونقارن. إن اختلفتا يصير same هو false. نكمل الحلقة ولا نخرج منها. بعد الحلقة: إن بقي شيء في إحداهما فالطولان مختلفان. نعيد القيم إلى الراصّتين، كل واحدة من مساعدتها، ثم نعيد same."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m04-l95-p93",
+     "title": "تمارين متقدّمة",
+     "order": 3,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 179,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الرابع «الراصّة»"
+     },
+     "learningObjective": "أن تقارن قيمًا متجاورة، وأن تُدخل بشرط، وأن تكتب عملية تراجعية تحافظ على الراصّة.",
+     "keywords": [
+      "تناوب",
+      "إدخال مرتّب",
+      "تراجعية"
+     ],
+     "blocks": [
+      {
+       "id": "m04-l95-p93-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — زوجي وفردي بالتناوب",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "الراصّة "
+        },
+        {
+         "text": "متناوبة",
+         "style": "strong"
+        },
+        {
+         "text": " إذا كان بين كل قيمتين متجاورتين واحدة زوجية وواحدة فردية. اكتب العملية "
+        },
+        {
+         "text": "IsAlternating",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تفحص ذلك."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool IsAlternating(Stack<int> st)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "راصّة \u2066st\u2069. مثال: \u2066[4,7,2,9]\u2069"
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 إذا كانت متناوبة. في المثال: \u2066true\u2069. راصّة فارغة أو فيها قيمة واحدة: \u2066true\u2069."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(5);\n        st.Push(7);\n        st.Push(4);\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   False\n        //   [4,7,5]\n    }\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   True\n        //   []\n    }\n    {   // قيمة واحدة: [6]\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   True\n        //   [6]\n    }\n    {   // قيم سالبة: [-3,2,-1]\n        Stack<int> st = new Stack<int>();\n        st.Push(-1);\n        st.Push(2);\n        st.Push(-3);\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   True\n        //   [-3,2,-1]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b05",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: زوجي وفردي بالتناوب",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نُخرج "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " ونقارنها بالرأس الجديد، بعد أن نفحص أنّ الراصّة لم تفرغ."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "إن كان الفرق زوجيًا فالقيمتان من النوع نفسه، ويصير "
+          },
+          {
+           "text": "ok",
+           "dir": "ltr"
+          },
+          {
+           "text": " هو "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "ننقل "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلى "
+          },
+          {
+           "text": "temp",
+           "dir": "ltr"
+          },
+          {
+           "text": " في كل الأحوال."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "نعيد القيم، ثم نعيد "
+          },
+          {
+           "text": "ok",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool IsAlternating(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    bool ok = true;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (!st.IsEmpty() && (x - st.Top()) % 2 == 0)\n            ok = false;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return ok;\n}",
+        "trace": {
+         "code": "public static bool IsAlternating(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    bool ok = true;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (!st.IsEmpty() && (x - st.Top()) % 2 == 0)\n            ok = false;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return ok;\n}",
+         "program": "public static bool IsAlternating(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    bool ok = true;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (!st.IsEmpty() && (x - st.Top()) % 2 == 0)\n            ok = false;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return ok;\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(5);\n    st.Push(7);\n    st.Push(4);\n    Console.WriteLine(IsAlternating(st));\n    Console.WriteLine(st);\n}",
+         "given": "الراصّة `st = [4,7,5]`، والاستدعاء `IsAlternating(st)`.",
+         "out": "False\n[4,7,5]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsAlternating\` مع \`st\` = الراصّة \`[4,7,5]\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"IsAlternating","vars":[["st",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":["4","7","5"]}]},
+{"l":3,"n":"ننشئ راصّة فارغة باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"IsAlternating","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"stack","items":["4","7","5"]},{"id":2,"k":"stack","items":[]}]},
+{"l":4,"n":"\`ok = true\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"IsAlternating","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["ok",{"t":"v","s":"true"}]]}]},
+{"l":5,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُخرج \`4\` من رأس الراصّة \`st\`. \`x = 4\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"IsAlternating","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["ok",{"t":"v","s":"true"}],["x",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"stack","items":["7","5"]},{"id":2,"k":"stack","items":[]}]},
+{"l":8,"n":"رأس الراصّة \`st\` هو \`7\` (لا يخرج). الشرط \`!st.IsEmpty() && (x - st.Top()) % 2 == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"نُدخل \`4\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["7","5"]},{"id":2,"k":"stack","items":["4"]}]},
+{"l":5,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"IsAlternating","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["ok",{"t":"v","s":"true"}]]}]},
+{"l":7,"n":"نُخرج \`7\` من رأس الراصّة \`st\`. \`x = 7\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"IsAlternating","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["ok",{"t":"v","s":"true"}],["x",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"stack","items":["5"]},{"id":2,"k":"stack","items":["4"]}]},
+{"l":8,"n":"رأس الراصّة \`st\` هو \`5\` (لا يخرج). الشرط \`!st.IsEmpty() && (x - st.Top()) % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`ok = false\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"IsAlternating","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["ok",{"t":"v","s":"false"}],["x",{"t":"v","s":"7"}]]}]},
+{"l":10,"n":"نُدخل \`7\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["5"]},{"id":2,"k":"stack","items":["7","4"]}]},
+{"l":5,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"IsAlternating","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["ok",{"t":"v","s":"false"}]]}]},
+{"l":7,"n":"نُخرج \`5\` من رأس الراصّة \`st\`. \`x = 5\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"IsAlternating","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["ok",{"t":"v","s":"false"}],["x",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["7","4"]}]},
+{"l":8,"n":"الشرط \`!st.IsEmpty() && (x - st.Top()) % 2 == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"نُدخل \`5\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["5","7","4"]}]},
+{"l":5,"n":"الشرط \`!st.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"IsAlternating","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["ok",{"t":"v","s":"false"}]]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`5\` من رأس الراصّة \`temp\`. نُدخل \`5\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["5"]},{"id":2,"k":"stack","items":["7","4"]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`7\` من رأس الراصّة \`temp\`. نُدخل \`7\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["7","5"]},{"id":2,"k":"stack","items":["4"]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`4\` من رأس الراصّة \`temp\`. نُدخل \`4\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["4","7","5"]},{"id":2,"k":"stack","items":[]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":14,"n":"العملية \`IsAlternating\` تُعيد \`false\`.","o":0},
+{"l":0,"n":"نطبع: \`False\`. نطبع: \`[4,7,5]\`. انتهى التنفيذ.","o":14,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":["4","7","5"]}]}
+]`)
+        },
+        "hints": [
+         "كيف ترى قيمتين متجاورتين معًا؟",
+         "بعد أن تُخرج `x`، القيمة التي كانت تحتها هي `st.Top()`. متى لا توجد قيمة كهذه؟",
+         "الفرق بين قيمتين من النوع نفسه زوجي دائمًا، حتى للأعداد السالبة."
+        ],
+        "efficiency": "`O(n)`: مرور واحد وإرجاع واحد، وفي كل دورة مقارنة واحدة.",
+        "tests": [
+         {
+          "given": "راصّة فارغة",
+          "result": "`True`، والراصّة بعدها `[]`"
+         },
+         {
+          "given": "قيمة واحدة: `[6]`",
+          "result": "`True`، والراصّة بعدها `[6]`"
+         },
+         {
+          "given": "قيم سالبة: `[-3,2,-1]`",
+          "result": "`True`، والراصّة بعدها `[-3,2,-1]`"
+         },
+         {
+          "given": "الخلل في القاع: `[1,2,4]`",
+          "result": "`False`، والراصّة بعدها `[1,2,4]`"
+         }
+        ],
+        "mistakes": [
+         "الشرط `x % 2 == 1` لفحص الفردي: للعدد `-3` الباقي هو `-1`، فيفشل الفحص.",
+         "استدعاء `st.Top()` بعد إخراج القيمة الأخيرة: البرنامج يتوقّف بخطأ.",
+         "كتابة `return false;` داخل الحلقة: القيم التي في `temp` تضيع."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نُخرج x ونقارنها بالرأس الجديد، بعد أن نفحص أنّ الراصّة لم تفرغ. إن كان الفرق زوجيًا فالقيمتان من النوع نفسه، ويصير ok هو false. ننقل x إلى temp في كل الأحوال. نعيد القيم، ثم نعيد ok."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b06",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — إدخال إلى راصّة مرتّبة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b07",
+       "type": "text",
+       "spans": [
+        {
+         "text": "الراصّة مرتّبة: الأصغر في الرأس والأكبر في القاع. اكتب العملية "
+        },
+        {
+         "text": "InsertSorted",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تُدخل "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": " في مكانها، فتبقى الراصّة مرتّبة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b08",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void InsertSorted(Stack<int> st, int x)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b09",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "راصّة \u2066st\u2069 مرتّبة تصاعديًا من الرأس (قد تكون فارغة)، وعدد \u2066x\u2069."
+        ],
+        [
+         "المطلوب",
+         "الراصّة \u2066st\u2069 مرتّبة وفيها \u2066x\u2069."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. تُضاف قيمة واحدة في مكانها."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b10",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "stack",
+          "items": [
+           2,
+           5,
+           9
+          ],
+          "label": "قبل"
+         },
+         {
+          "kind": "stack",
+          "items": [
+           2,
+           5,
+           7,
+           9
+          ],
+          "label": "بعد \u2066InsertSorted(st, 7)\u2069"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: راصّة من الرأس إلى القاع: 2، 5، 9 (قبل)؛ راصّة من الرأس إلى القاع: 2، 5، 7، 9 (بعد \u2066InsertSorted(st, 7)\u2069)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(9);\n        st.Push(5);\n        st.Push(2);\n        InsertSorted(st, 7);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [2,5,7,9]\n    }\n    {   // راصّة فارغة، x = 4\n        Stack<int> st = new Stack<int>();\n        InsertSorted(st, 4);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [4]\n    }\n    {   // الأصغر: [3,6]، x = 1\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(3);\n        InsertSorted(st, 1);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [1,3,6]\n    }\n    {   // الأكبر: [3,6]، x = 8\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(3);\n        InsertSorted(st, 8);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [3,6,8]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b11",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: إدخال إلى راصّة مرتّبة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "ما دامت الراصّة غير فارغة والرأس أصغر من "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": "، ننقل الرأس إلى "
+          },
+          {
+           "text": "temp",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نُدخل "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": ": كل ما تحتها أكبر منها أو يساويها."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نعيد القيم الصغيرة من "
+          },
+          {
+           "text": "temp",
+           "dir": "ltr"
+          },
+          {
+           "text": " فوقها."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void InsertSorted(Stack<int> st, int x)\n{\n    Stack<int> temp = new Stack<int>();\n    while (!st.IsEmpty() && st.Top() < x)\n        temp.Push(st.Pop());\n    st.Push(x);\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n}",
+        "trace": {
+         "code": "public static void InsertSorted(Stack<int> st, int x)\n{\n    Stack<int> temp = new Stack<int>();\n    while (!st.IsEmpty() && st.Top() < x)\n        temp.Push(st.Pop());\n    st.Push(x);\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n}",
+         "program": "public static void InsertSorted(Stack<int> st, int x)\n{\n    Stack<int> temp = new Stack<int>();\n    while (!st.IsEmpty() && st.Top() < x)\n        temp.Push(st.Pop());\n    st.Push(x);\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(9);\n    st.Push(5);\n    st.Push(2);\n    InsertSorted(st, 7);\n    Console.WriteLine(st);\n}",
+         "given": "الراصّة `st = [2,5,9]`، والاستدعاء `InsertSorted(st, 7)`.",
+         "out": "[2,5,7,9]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`InsertSorted\` مع \`st\` = الراصّة \`[2,5,9]\`، \`x = 7\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"InsertSorted","vars":[["st",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"stack","items":["2","5","9"]}]},
+{"l":3,"n":"ننشئ راصّة فارغة باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"InsertSorted","vars":[["st",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}],["temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"stack","items":["2","5","9"]},{"id":2,"k":"stack","items":[]}]},
+{"l":4,"n":"رأس الراصّة \`st\` هو \`2\` (لا يخرج). الشرط \`!st.IsEmpty() && st.Top() < x\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":5,"n":"نُخرج \`2\` من رأس الراصّة \`st\`. نُدخل \`2\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["5","9"]},{"id":2,"k":"stack","items":["2"]}]},
+{"l":4,"n":"رأس الراصّة \`st\` هو \`5\` (لا يخرج). الشرط \`!st.IsEmpty() && st.Top() < x\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":5,"n":"نُخرج \`5\` من رأس الراصّة \`st\`. نُدخل \`5\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["9"]},{"id":2,"k":"stack","items":["5","2"]}]},
+{"l":4,"n":"رأس الراصّة \`st\` هو \`9\` (لا يخرج). الشرط \`!st.IsEmpty() && st.Top() < x\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":6,"n":"نُدخل \`7\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["7","9"]},{"id":2,"k":"stack","items":["5","2"]}]},
+{"l":7,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"نُخرج \`5\` من رأس الراصّة \`temp\`. نُدخل \`5\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["5","7","9"]},{"id":2,"k":"stack","items":["2"]}]},
+{"l":7,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"نُخرج \`2\` من رأس الراصّة \`temp\`. نُدخل \`2\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["2","5","7","9"]},{"id":2,"k":"stack","items":[]}]},
+{"l":7,"n":"الشرط \`!temp.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":9,"n":"تنتهي العملية \`InsertSorted\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[2,5,7,9]\`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":["2","5","7","9"]}]}
+]`)
+        },
+        "hints": [
+         "أي قيم يجب أن تكون فوق `x`؟",
+         "انقل إلى `temp` القيم الأصغر من `x` فقط، وتوقّف.",
+         "بعد التوقّف مكان `x` هو الرأس الحالي. لا تنسَ أنّ الحلقة قد تتوقّف لأنّ الراصّة فرغت."
+        ],
+        "efficiency": "`O(n)` في أسوأ حالة، حين تكون `x` هي الأكبر وتخرج كل القيم. أفضل حالة `O(1)`: `x` أصغر من الرأس أو تساويه.",
+        "tests": [
+         {
+          "given": "راصّة فارغة، `x = 4`",
+          "result": "`[4]`"
+         },
+         {
+          "given": "الأصغر: `[3,6]`، `x = 1`",
+          "result": "`[1,3,6]`"
+         },
+         {
+          "given": "الأكبر: `[3,6]`، `x = 8`",
+          "result": "`[3,6,8]`"
+         },
+         {
+          "given": "قيمة موجودة: `[3,6]`، `x = 6`",
+          "result": "`[3,6,6]`"
+         }
+        ],
+        "mistakes": [
+         "كتابة `st.Top() < x && !st.IsEmpty()`: الترتيب معكوس، و `Top` تُستدعى على راصّة فارغة.",
+         "إفراغ الراصّة كلها إلى `temp` ثم إدخال `x` فورًا: تصير `x` في القاع، حتى لو لم تكن الأكبر."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: ما دامت الراصّة غير فارغة والرأس أصغر من x، ننقل الرأس إلى temp. نُدخل x: كل ما تحتها أكبر منها أو يساويها. نعيد القيم الصغيرة من temp فوقها."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b12",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — عدّ بالتراجعية",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b13",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية "
+        },
+        {
+         "text": "تراجعية",
+         "style": "strong"
+        },
+        {
+         "text": " "
+        },
+        {
+         "text": "CountBigger",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعيد كم قيمة في الراصّة أكبر من "
+        },
+        {
+         "text": "num",
+         "dir": "ltr"
+        },
+        {
+         "text": ". لا تستعمل حلقة ولا راصّة مساعدة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b14",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int CountBigger(Stack<int> st, int num)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b15",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "راصّة \u2066st\u2069 وعدد \u2066num\u2069. مثال: \u2066[8,3,6]\u2069 و \u2066num = 5\u2069"
+        ],
+        [
+         "المطلوب",
+         "عدد القيم الأكبر من \u2066num\u2069. في المثال: 2"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(3);\n        st.Push(8);\n        Console.WriteLine(CountBigger(st, 5));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   2\n        //   [8,3,6]\n    }\n    {   // راصّة فارغة، num = 5\n        Stack<int> st = new Stack<int>();\n        Console.WriteLine(CountBigger(st, 5));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   0\n        //   []\n    }\n    {   // كلها تساوي num: [5,5]\n        Stack<int> st = new Stack<int>();\n        st.Push(5);\n        st.Push(5);\n        Console.WriteLine(CountBigger(st, 5));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   0\n        //   [5,5]\n    }\n    {   // قيم سالبة: [-1,-8]، num = -3\n        Stack<int> st = new Stack<int>();\n        st.Push(-8);\n        st.Push(-1);\n        Console.WriteLine(CountBigger(st, -3));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   1\n        //   [-1,-8]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-b16",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: عدّ بالتراجعية",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "شرط التوقّف: راصّة فارغة تعيد 0."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نُخرج الرأس إلى "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " ونستدعي العملية لبقية الراصّة."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "بعد أن يرجع الاستدعاء نعيد "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلى الراصّة."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "إن كانت "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " أكبر من "
+          },
+          {
+           "text": "num",
+           "dir": "ltr"
+          },
+          {
+           "text": " نزيد العدد بواحد."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int CountBigger(Stack<int> st, int num)\n{\n    if (st.IsEmpty())\n        return 0;\n    int x = st.Pop();\n    int count = CountBigger(st, num);\n    st.Push(x);\n    if (x > num)\n        count++;\n    return count;\n}",
+        "trace": {
+         "code": "public static int CountBigger(Stack<int> st, int num)\n{\n    if (st.IsEmpty())\n        return 0;\n    int x = st.Pop();\n    int count = CountBigger(st, num);\n    st.Push(x);\n    if (x > num)\n        count++;\n    return count;\n}",
+         "program": "public static int CountBigger(Stack<int> st, int num)\n{\n    if (st.IsEmpty())\n        return 0;\n    int x = st.Pop();\n    int count = CountBigger(st, num);\n    st.Push(x);\n    if (x > num)\n        count++;\n    return count;\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(6);\n    st.Push(3);\n    st.Push(8);\n    Console.WriteLine(CountBigger(st, 5));\n    Console.WriteLine(st);\n}",
+         "given": "الراصّة `st = [8,3,6]`، والاستدعاء `CountBigger(st, 5)`.",
+         "out": "2\n[8,3,6]\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            11,
+            "0"
+           ],
+           [
+            16,
+            "1"
+           ],
+           [
+            20,
+            "1"
+           ],
+           [
+            25,
+            "2"
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CountBigger\` مع \`st\` = الراصّة \`[8,3,6]\`، \`num = 5\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"stack","items":["8","3","6"]}]},
+{"l":3,"n":"الشرط \`st.IsEmpty()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"نُخرج \`8\` من رأس الراصّة \`st\`. \`x = 8\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"8"}]]}],"h":[{"id":1,"k":"stack","items":["3","6"]}]},
+{"l":1,"n":"تبدأ العملية \`CountBigger\` مع \`st\` = الراصّة \`[3,6]\`، \`num = 5\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"8"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}]]}]},
+{"l":3,"n":"الشرط \`st.IsEmpty()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"نُخرج \`3\` من رأس الراصّة \`st\`. \`x = 3\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"8"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"stack","items":["6"]}]},
+{"l":1,"n":"تبدأ العملية \`CountBigger\` مع \`st\` = الراصّة \`[6]\`، \`num = 5\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"8"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"3"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}]]}]},
+{"l":3,"n":"الشرط \`st.IsEmpty()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"نُخرج \`6\` من رأس الراصّة \`st\`. \`x = 6\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"8"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"3"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"6"}]]}],"h":[{"id":1,"k":"stack","items":[]}]},
+{"l":1,"n":"تبدأ العملية \`CountBigger\` مع \`st\` = الراصّة \`[]\`، \`num = 5\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"8"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"3"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"6"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}]]}]},
+{"l":3,"n":"الشرط \`st.IsEmpty()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`CountBigger\` تُعيد \`0\`.","o":0},
+{"l":6,"n":"\`count = 0\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"8"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"3"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"6"}],["count",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"نُدخل \`6\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["6"]}]},
+{"l":8,"n":"الشرط \`x > num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"قيمة \`count\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"8"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"3"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"6"}],["count",{"t":"v","s":"1"}]]}]},
+{"l":10,"n":"العملية \`CountBigger\` تُعيد \`1\`.","o":0},
+{"l":6,"n":"\`count = 1\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"8"}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"3"}],["count",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"نُدخل \`3\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["3","6"]}]},
+{"l":8,"n":"الشرط \`x > num\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"العملية \`CountBigger\` تُعيد \`1\`.","o":0},
+{"l":6,"n":"\`count = 1\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"8"}],["count",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"نُدخل \`8\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["8","3","6"]}]},
+{"l":8,"n":"الشرط \`x > num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"قيمة \`count\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"CountBigger","vars":[["st",{"t":"ref","id":1}],["num",{"t":"v","s":"5"}],["x",{"t":"v","s":"8"}],["count",{"t":"v","s":"2"}]]}]},
+{"l":10,"n":"العملية \`CountBigger\` تُعيد \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`2\`. نطبع: \`[8,3,6]\`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]}]}
+]`)
+        },
+        "hints": [
+         "ما الجواب لراصّة فارغة؟",
+         "أخرج الرأس إلى متغيّر محلّي. من يحسب الجواب لبقية الراصّة؟",
+         "أين تكتب `st.Push(x)`: قبل الاستدعاء التراجعي أم بعده؟ جرّب على ورقة ما يحدث لو كتبته قبله."
+        ],
+        "efficiency": "`O(n)`: استدعاء واحد لكل قيمة، وفي كل استدعاء عدد ثابت من الأوامر.",
+        "tests": [
+         {
+          "given": "راصّة فارغة، `num = 5`",
+          "result": "`0`، والراصّة بعدها `[]`"
+         },
+         {
+          "given": "كلها تساوي `num`: `[5,5]`",
+          "result": "`0`، والراصّة بعدها `[5,5]`"
+         },
+         {
+          "given": "قيم سالبة: `[-1,-8]`، `num = -3`",
+          "result": "`1`، والراصّة بعدها `[-1,-8]`"
+         }
+        ],
+        "mistakes": [
+         "إرجاع `x` إلى الراصّة قبل الاستدعاء: الراصّة لا تصغر، والاستدعاءات لا تنتهي.",
+         "كتابة `return 1 + CountBigger(st, num);` قبل `st.Push(x)`: القيمة لا ترجع أبدًا."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: شرط التوقّف: راصّة فارغة تعيد 0. نُخرج الرأس إلى x ونستدعي العملية لبقية الراصّة. بعد أن يرجع الاستدعاء نعيد x إلى الراصّة. إن كانت x أكبر من num نزيد العدد بواحد."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m04-l95-p94",
+     "title": "تمارين بمستوى البجروت",
+     "order": 4,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 179,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الرابع «الراصّة»"
+     },
+     "learningObjective": "أن تحلّ أسئلة مركّبة: فهم وصف، كتابة، وتعليل النجاعة.",
+     "keywords": [
+      "مستوى البجروت",
+      "متتالية متساوية",
+      "كائنات",
+      "ماذا تنفّذ"
+     ],
+     "blocks": [
+      {
+       "id": "m04-l95-p94-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "أسئلة «مستوى البجروت» كتبناها بأسلوب أسئلة الامتحان. هي "
+        },
+        {
+         "text": "ليست",
+         "style": "strong"
+        },
+        {
+         "text": " أسئلة رسمية."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — أطول تتابع متساوٍ",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "تتابع متساوٍ",
+         "style": "strong"
+        },
+        {
+         "text": " هو قيم متجاورة ومتساوية في الراصّة. اكتب العملية "
+        },
+        {
+         "text": "LongestRun",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعيد طول أطول تتابع متساوٍ، ثم حدّد نجاعتها وعلّل."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int LongestRun(Stack<int> st)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b05",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "راصّة \u2066st\u2069. مثال: \u2066[4,4,7,7,7,4]\u2069"
+        ],
+        [
+         "المطلوب",
+         "طول أطول تتابع متساوٍ. في المثال: 3 (القيمة 7). راصّة فارغة: 0."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(7);\n        st.Push(7);\n        st.Push(4);\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   2\n        //   [4,7,7]\n    }\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   0\n        //   []\n    }\n    {   // قيمة واحدة: [9]\n        Stack<int> st = new Stack<int>();\n        st.Push(9);\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   1\n        //   [9]\n    }\n    {   // كلها متساوية: [2,2,2]\n        Stack<int> st = new Stack<int>();\n        st.Push(2);\n        st.Push(2);\n        st.Push(2);\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   3\n        //   [2,2,2]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أطول تتابع متساوٍ",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "راصّة فارغة: نعيد 0 فورًا، ولم نُخرج شيئًا."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نُخرج القيم واحدة واحدة. قيمة تساوي السابقة تزيد "
+          },
+          {
+           "text": "run",
+           "dir": "ltr"
+          },
+          {
+           "text": "، وقيمة مختلفة تعيده إلى 1."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "بعد كل قيمة نحدّث "
+          },
+          {
+           "text": "best",
+           "dir": "ltr"
+          },
+          {
+           "text": "، فلا ننسى تتابعًا ينتهي في القاع."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "نعيد القيم إلى الراصّة ونعيد "
+          },
+          {
+           "text": "best",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int LongestRun(Stack<int> st)\n{\n    if (st.IsEmpty())\n        return 0;\n    Stack<int> temp = new Stack<int>();\n    int prev = st.Top();\n    int run = 0, best = 0;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x == prev)\n            run++;\n        else\n            run = 1;\n        if (run > best)\n            best = run;\n        prev = x;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return best;\n}",
+        "trace": {
+         "code": "public static int LongestRun(Stack<int> st)\n{\n    if (st.IsEmpty())\n        return 0;\n    Stack<int> temp = new Stack<int>();\n    int prev = st.Top();\n    int run = 0, best = 0;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x == prev)\n            run++;\n        else\n            run = 1;\n        if (run > best)\n            best = run;\n        prev = x;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return best;\n}",
+         "program": "public static int LongestRun(Stack<int> st)\n{\n    if (st.IsEmpty())\n        return 0;\n    Stack<int> temp = new Stack<int>();\n    int prev = st.Top();\n    int run = 0, best = 0;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x == prev)\n            run++;\n        else\n            run = 1;\n        if (run > best)\n            best = run;\n        prev = x;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return best;\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(7);\n    st.Push(7);\n    st.Push(4);\n    Console.WriteLine(LongestRun(st));\n    Console.WriteLine(st);\n}",
+         "given": "الراصّة `st = [4,7,7]`، والاستدعاء `LongestRun(st)`.",
+         "out": "2\n[4,7,7]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`LongestRun\` مع \`st\` = الراصّة \`[4,7,7]\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":["4","7","7"]}]},
+{"l":3,"n":"الشرط \`st.IsEmpty()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"ننشئ راصّة فارغة باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"stack","items":["4","7","7"]},{"id":2,"k":"stack","items":[]}]},
+{"l":6,"n":"رأس الراصّة \`st\` هو \`4\` (لا يخرج). \`prev = 4\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"4"}]]}]},
+{"l":7,"n":"\`run = 0\`. \`best = 0\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"4"}],["run",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]}]},
+{"l":8,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":10,"n":"نُخرج \`4\` من رأس الراصّة \`st\`. \`x = 4\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"4"}],["run",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}],["x",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"stack","items":["7","7"]},{"id":2,"k":"stack","items":[]}]},
+{"l":11,"n":"الشرط \`x == prev\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"قيمة \`run\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"4"}],["run",{"t":"v","s":"1"}],["best",{"t":"v","s":"0"}],["x",{"t":"v","s":"4"}]]}]},
+{"l":15,"n":"الشرط \`run > best\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":16,"n":"\`best = 1\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"4"}],["run",{"t":"v","s":"1"}],["best",{"t":"v","s":"1"}],["x",{"t":"v","s":"4"}]]}]},
+{"l":17,"n":"\`prev = 4\`.","o":0},
+{"l":18,"n":"نُدخل \`4\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["7","7"]},{"id":2,"k":"stack","items":["4"]}]},
+{"l":8,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"4"}],["run",{"t":"v","s":"1"}],["best",{"t":"v","s":"1"}]]}]},
+{"l":10,"n":"نُخرج \`7\` من رأس الراصّة \`st\`. \`x = 7\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"4"}],["run",{"t":"v","s":"1"}],["best",{"t":"v","s":"1"}],["x",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"stack","items":["7"]},{"id":2,"k":"stack","items":["4"]}]},
+{"l":11,"n":"الشرط \`x == prev\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":14,"n":"\`run = 1\`.","o":0},
+{"l":15,"n":"الشرط \`run > best\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":17,"n":"\`prev = 7\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"7"}],["run",{"t":"v","s":"1"}],["best",{"t":"v","s":"1"}],["x",{"t":"v","s":"7"}]]}]},
+{"l":18,"n":"نُدخل \`7\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["7"]},{"id":2,"k":"stack","items":["7","4"]}]},
+{"l":8,"n":"الشرط \`!st.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"7"}],["run",{"t":"v","s":"1"}],["best",{"t":"v","s":"1"}]]}]},
+{"l":10,"n":"نُخرج \`7\` من رأس الراصّة \`st\`. \`x = 7\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"7"}],["run",{"t":"v","s":"1"}],["best",{"t":"v","s":"1"}],["x",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["7","4"]}]},
+{"l":11,"n":"الشرط \`x == prev\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"قيمة \`run\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"7"}],["run",{"t":"v","s":"2"}],["best",{"t":"v","s":"1"}],["x",{"t":"v","s":"7"}]]}]},
+{"l":15,"n":"الشرط \`run > best\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":16,"n":"\`best = 2\`.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"7"}],["run",{"t":"v","s":"2"}],["best",{"t":"v","s":"2"}],["x",{"t":"v","s":"7"}]]}]},
+{"l":17,"n":"\`prev = 7\`.","o":0},
+{"l":18,"n":"نُدخل \`7\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["7","7","4"]}]},
+{"l":8,"n":"الشرط \`!st.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]},{"name":"LongestRun","vars":[["st",{"t":"ref","id":1}],["temp",{"t":"ref","id":2}],["prev",{"t":"v","s":"7"}],["run",{"t":"v","s":"2"}],["best",{"t":"v","s":"2"}]]}]},
+{"l":20,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":21,"n":"نُخرج \`7\` من رأس الراصّة \`temp\`. نُدخل \`7\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["7"]},{"id":2,"k":"stack","items":["7","4"]}]},
+{"l":20,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":21,"n":"نُخرج \`7\` من رأس الراصّة \`temp\`. نُدخل \`7\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["7","7"]},{"id":2,"k":"stack","items":["4"]}]},
+{"l":20,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":21,"n":"نُخرج \`4\` من رأس الراصّة \`temp\`. نُدخل \`4\` إلى رأس الراصّة \`st\`.","o":0,"h":[{"id":1,"k":"stack","items":["4","7","7"]},{"id":2,"k":"stack","items":[]}]},
+{"l":20,"n":"الشرط \`!temp.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":22,"n":"العملية \`LongestRun\` تُعيد \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`2\`. نطبع: \`[4,7,7]\`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["st",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":["4","7","7"]}]}
+]`)
+        },
+        "hints": [
+         "أي معلومات تحتاج إلى حفظها أثناء المرور؟",
+         "ثلاثة متغيّرات: القيمة السابقة، طول التتابع الحالي، وأفضل طول حتى الآن.",
+         "حين تتغيّر القيمة يبدأ تتابع جديد طوله 1، لا 0."
+        ],
+        "efficiency": "`O(n)`: مرور واحد للفحص ومرور واحد للإرجاع. لا نعدّ كل تتابع من جديد.",
+        "tests": [
+         {
+          "given": "راصّة فارغة",
+          "result": "`0`، والراصّة بعدها `[]`"
+         },
+         {
+          "given": "قيمة واحدة: `[9]`",
+          "result": "`1`، والراصّة بعدها `[9]`"
+         },
+         {
+          "given": "كلها متساوية: `[2,2,2]`",
+          "result": "`3`، والراصّة بعدها `[2,2,2]`"
+         },
+         {
+          "given": "الأطول في القاع: `[4,7,7]`",
+          "result": "`2`، والراصّة بعدها `[4,7,7]`"
+         }
+        ],
+        "mistakes": [
+         "تحديث `best` فقط حين تتغيّر القيمة: التتابع الذي في القاع لا يُحسب.",
+         "عدّ كل ظهور للقيمة في الراصّة: في `[4,4,7,7,7,4]` القيمة 4 تظهر ثلاث مرات، لكنها ليست كلها متجاورة."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: راصّة فارغة: نعيد 0 فورًا، ولم نُخرج شيئًا. نُخرج القيم واحدة واحدة. قيمة تساوي السابقة تزيد run، وقيمة مختلفة تعيده إلى 1. بعد كل قيمة نحدّث best، فلا ننسى تتابعًا ينتهي في القاع. نعيد القيم إلى الراصّة ونعيد best."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — صندوق من وسط الكومة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "في مخزن توضع الصناديق في كومة، ولكل صندوق رمز ووزن. لإخراج صندوق يجب أن نرفع كل ما فوقه، ثم نعيد ما رفعناه بالترتيب نفسه. اكتب العملية "
+        },
+        {
+         "text": "TakeOut",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تُخرج الصندوق الذي رمزه "
+        },
+        {
+         "text": "code",
+         "dir": "ltr"
+        },
+        {
+         "text": "، وتعيد كم صندوقًا رفعنا من فوقه."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public class Box\n{\n    private string code;\n    private int weight;\n    public Box(string code, int weight)\n    {\n        this.code = code;\n        this.weight = weight;\n    }\n    public string GetCode() { return code; }\n    public int GetWeight() { return weight; }\n}\n\npublic static int TakeOut(Stack<Box> st, string code)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "راصّة \u2066st\u2069 من الكائنات \u2066Box\u2069، ورموزها مختلفة، ونص \u2066code\u2069."
+        ],
+        [
+         "المطلوب",
+         "عدد الصناديق التي رُفعت. إن لم يوجد الرمز: \u2066-1\u2069، والكومة لا تتغيّر. في المثال: 2"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. يخرج صندوق واحد، والباقي بترتيبه."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "stack",
+          "items": [
+           "A",
+           "B",
+           "C",
+           "D"
+          ],
+          "label": "رموز الصناديق قبل"
+         },
+         {
+          "kind": "stack",
+          "items": [
+           "A",
+           "B",
+           "D"
+          ],
+          "label": "بعد \u2066TakeOut(st, \"C\")\u2069"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: راصّة من الرأس إلى القاع: A، B، C، D (رموز الصناديق قبل)؛ راصّة من الرأس إلى القاع: A، B، D (بعد \u2066TakeOut(st, \"C\")\u2069)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    public class Box\n    {\n        private string code;\n        private int weight;\n        public Box(string code, int weight)\n        {\n            this.code = code;\n            this.weight = weight;\n        }\n        public string GetCode() { return code; }\n        public int GetWeight() { return weight; }\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Stack<Box> st = new Stack<Box>();\n            st.Push(new Box(\"D\", 10));\n            st.Push(new Box(\"C\", 10));\n            st.Push(new Box(\"B\", 10));\n            st.Push(new Box(\"A\", 10));\n            Console.WriteLine(TakeOut(st, \"C\"));\n            while (!st.IsEmpty())\n                Console.Write(st.Pop().GetCode() + \" \");\n            Console.WriteLine();\n            // المتوقّع:\n            //   2\n            //   A B D\n        }\n        {   // الصندوق في الرأس: A من [A,B]\n            Stack<Box> st = new Stack<Box>();\n            st.Push(new Box(\"B\", 10));\n            st.Push(new Box(\"A\", 10));\n            Console.WriteLine(TakeOut(st, \"A\"));\n            while (!st.IsEmpty())\n                Console.Write(st.Pop().GetCode() + \" \");\n            Console.WriteLine();\n            // المتوقّع:\n            //   0\n            //   B\n        }\n        {   // رمز غير موجود: X، والكومة [A,B]\n            Stack<Box> st = new Stack<Box>();\n            st.Push(new Box(\"B\", 10));\n            st.Push(new Box(\"A\", 10));\n            Console.WriteLine(TakeOut(st, \"X\"));\n            while (!st.IsEmpty())\n                Console.Write(st.Pop().GetCode() + \" \");\n            Console.WriteLine();\n            // المتوقّع:\n            //   -1\n            //   A B\n        }\n        {   // كومة فارغة\n            Stack<Box> st = new Stack<Box>();\n\n            Console.WriteLine(TakeOut(st, \"A\"));\n            while (!st.IsEmpty())\n                Console.Write(st.Pop().GetCode() + \" \");\n            Console.WriteLine();\n            // المتوقّع:\n            //   -1\n        }\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: صندوق من وسط الكومة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "result",
+           "dir": "ltr"
+          },
+          {
+           "text": " يبدأ من "
+          },
+          {
+           "text": "-1",
+           "dir": "ltr"
+          },
+          {
+           "text": "، وهو جواب «لم نجد»."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نُخرج صندوقًا. إن كان هو المطلوب نحفظ في "
+          },
+          {
+           "text": "result",
+           "dir": "ltr"
+          },
+          {
+           "text": " عدد ما رفعناه قبله، ولا ننقله إلى "
+          },
+          {
+           "text": "temp",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إن لم يكن هو، ننقله إلى "
+          },
+          {
+           "text": "temp",
+           "dir": "ltr"
+          },
+          {
+           "text": " ونزيد العدّاد."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "في كل الأحوال نعيد ما في "
+          },
+          {
+           "text": "temp",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلى "
+          },
+          {
+           "text": "st",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int TakeOut(Stack<Box> st, string code)\n{\n    Stack<Box> temp = new Stack<Box>();\n    int lifted = 0;\n    int result = -1;\n    while (!st.IsEmpty() && result == -1)\n    {\n        Box b = st.Pop();\n        if (b.GetCode() == code)\n            result = lifted;\n        else\n        {\n            temp.Push(b);\n            lifted++;\n        }\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return result;\n}",
+        "hints": [
+         "أين تضع الصناديق التي رفعتها؟",
+         "الحلقة تتوقّف لسببين: فرغت الكومة، أو وجدنا الصندوق.",
+         "ابدأ بجواب `-1`. متى يتغيّر؟ وهل يدخل الصندوق المطلوب إلى `temp`؟"
+        ],
+        "efficiency": "`O(n)` في أسوأ حالة: الصندوق في القاع أو غير موجود، فنرفع كل الصناديق ونعيدها. أفضل حالة `O(1)`: الصندوق في الرأس.",
+        "tests": [
+         {
+          "given": "الصندوق في الرأس: `A` من `[A,B]`",
+          "result": "`0`، وتبقى `[B]`"
+         },
+         {
+          "given": "رمز غير موجود: `X`، والكومة `[A,B]`",
+          "result": "`-1`، وتبقى `[A,B]`"
+         },
+         {
+          "given": "كومة فارغة",
+          "result": "`-1`"
+         }
+        ],
+        "mistakes": [
+         "نقل الصندوق المطلوب أيضًا إلى `temp`: يعود إلى الكومة.",
+         "كتابة `return lifted;` عند إيجاد الصندوق: الصناديق التي رُفعت لا ترجع.",
+         "مقارنة كائن بنص: `b == code` لا يصحّ. نقارن `b.GetCode()`."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: result يبدأ من -1، وهو جواب «لم نجد». نُخرج صندوقًا. إن كان هو المطلوب نحفظ في result عدد ما رفعناه قبله، ولا ننقله إلى temp. إن لم يكن هو، ننقله إلى temp ونزيد العدّاد. في كل الأحوال نعيد ما في temp إلى st."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b13",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — ماذا تنفّذ العملية؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b14",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int Secret(Stack<int> s)\n{\n    Stack<int> h = new Stack<int>();\n    int count = 0;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        while (!h.IsEmpty() && h.Top() <= x)\n        {\n            h.Pop();\n            count--;\n        }\n        h.Push(x);\n        count++;\n    }\n    return count;\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b15",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "ما القيمة التي تعيدها \u2066Secret(s)\u2069 للراصّة \u2066s = [4,9,2,6,1]\u2069؟",
+        "answer": "3",
+        "feedback": {
+         "explanation": "4 تدخل \u2066h\u2069، ثم 9 تُخرجها. 2 تدخل، ثم 6 تُخرجها. 1 تدخل فوق 6. يبقى في \u2066h\u2069: \u2066[1,6,9]\u2069، والعدد 3.",
+         "hints": [
+          "ارسم \u2066h\u2069 بعد كل دورة من الحلقة الخارجية.",
+          "حين تصل 9، ماذا يحدث للقيمة 4؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b16",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "ماذا تعدّ العملية \u2066Secret\u2069؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "القيم التي هي أكبر من كل القيم التي تحتها في \u2066s\u2069",
+          "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "القيم التي هي أكبر من القيمة التي تحتها مباشرة"
+         },
+         {
+          "id": "o3",
+          "text": "القيم المختلفة في \u2066s\u2069"
+         },
+         {
+          "id": "o4",
+          "text": "طول أطول سلسلة مرتّبة في \u2066s\u2069"
+         }
+        ],
+        "feedback": {
+         "explanation": "قيمة تبقى في \u2066h\u2069 فقط إذا لم تأتِ بعدها، أي تحتها، قيمة أكبر منها أو تساويها. للراصّة \u2066[3,1,5,2,6]\u2069 تعيد العملية 1 (القيمة 6 فقط). الخيار الثاني يعدّ 3 و5 أيضًا، والثالث يعطي 5، والرابع يعطي 2.",
+         "hints": [
+          "جرّب \u2066[3,1,5,2,6]\u2069، واحسب بكل خيار."
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b17",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "ما درجة نجاعة \u2066Secret\u2069 لراصّة فيها \u2066n\u2069 قيم؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "\u2066O(n²)\u2069، لأنّ فيها حلقة داخل حلقة"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066O(n)\u2069، لأنّ كل قيمة تدخل \u2066h\u2069 مرة وتخرج منها مرة على الأكثر",
+          "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "\u2066O(1)\u2069، لأنّ عمليات الراصّة كلها \u2066O(1)\u2069"
+         },
+         {
+          "id": "o4",
+          "text": "\u2066O(log n)\u2069، لأنّ \u2066h\u2069 تصغر في كل دورة"
+         }
+        ],
+        "feedback": {
+         "explanation": "الحلقة الداخلية قد تعمل كثيرًا في دورة واحدة، لكنّ مجموع كل إخراجاتها لا يزيد على \u2066n\u2069. حلقة داخل حلقة ليست دائمًا \u2066O(n²)\u2069: نعدّ المجموع.",
+         "hints": [
+          "كم مرة يمكن أن تخرج القيمة 4 من \u2066h\u2069؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-b18",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: ماذا تنفّذ \u2066Secret\u2069؟",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الحلقة الخارجية تأخذ قيم "
+          },
+          {
+           "text": "s",
+           "dir": "ltr"
+          },
+          {
+           "text": " من الرأس إلى القاع."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "الحلقة الداخلية تُخرج من "
+          },
+          {
+           "text": "h",
+           "dir": "ltr"
+          },
+          {
+           "text": " كل قيمة لا تزيد على "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": ": تحتها في "
+          },
+          {
+           "text": "s",
+           "dir": "ltr"
+          },
+          {
+           "text": " قيمة أكبر منها أو تساويها."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "في النهاية تبقى في "
+          },
+          {
+           "text": "h",
+           "dir": "ltr"
+          },
+          {
+           "text": " القيم التي لا توجد تحتها قيمة أكبر أو مساوية، و "
+          },
+          {
+           "text": "count",
+           "dir": "ltr"
+          },
+          {
+           "text": " هو عددها."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "العملية تُفرغ "
+          },
+          {
+           "text": "s",
+           "dir": "ltr"
+          },
+          {
+           "text": ". إن أردنا الحفاظ عليها نستدعي العملية على نسخة."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int Secret(Stack<int> s)\n{\n    Stack<int> h = new Stack<int>();\n    int count = 0;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        while (!h.IsEmpty() && h.Top() <= x)\n        {\n            h.Pop();\n            count--;\n        }\n        h.Push(x);\n        count++;\n    }\n    return count;\n}",
+        "trace": {
+         "code": "public static int Secret(Stack<int> s)\n{\n    Stack<int> h = new Stack<int>();\n    int count = 0;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        while (!h.IsEmpty() && h.Top() <= x)\n        {\n            h.Pop();\n            count--;\n        }\n        h.Push(x);\n        count++;\n    }\n    return count;\n}",
+         "program": "public static int Secret(Stack<int> s)\n{\n    Stack<int> h = new Stack<int>();\n    int count = 0;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        while (!h.IsEmpty() && h.Top() <= x)\n        {\n            h.Pop();\n            count--;\n        }\n        h.Push(x);\n        count++;\n    }\n    return count;\n}\n\nstatic void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(1);\n    s.Push(6);\n    s.Push(2);\n    s.Push(9);\n    s.Push(4);\n    Console.Write(Secret(s));\n}",
+         "given": "الراصّة `s = [4,9,2,6,1]`، والاستدعاء `Secret(s)`.",
+         "out": "3",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Secret\` مع \`s\` = الراصّة \`[4,9,2,6,1]\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":["4","9","2","6","1"]}]},
+{"l":3,"n":"ننشئ راصّة فارغة باسم \`h\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"stack","items":["4","9","2","6","1"]},{"id":2,"k":"stack","items":[]}]},
+{"l":4,"n":"\`count = 0\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"0"}]]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُخرج \`4\` من رأس الراصّة \`s\`. \`x = 4\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"0"}],["x",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"stack","items":["9","2","6","1"]},{"id":2,"k":"stack","items":[]}]},
+{"l":8,"n":"الشرط \`!h.IsEmpty() && h.Top() <= x\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":13,"n":"نُدخل \`4\` إلى رأس الراصّة \`h\`.","o":0,"h":[{"id":1,"k":"stack","items":["9","2","6","1"]},{"id":2,"k":"stack","items":["4"]}]},
+{"l":14,"n":"قيمة \`count\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"4"}]]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"نُخرج \`9\` من رأس الراصّة \`s\`. \`x = 9\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"9"}]]}],"h":[{"id":1,"k":"stack","items":["2","6","1"]},{"id":2,"k":"stack","items":["4"]}]},
+{"l":8,"n":"رأس الراصّة \`h\` هو \`4\` (لا يخرج). الشرط \`!h.IsEmpty() && h.Top() <= x\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":10,"n":"نُخرج \`4\` من رأس الراصّة \`h\`.","o":0,"h":[{"id":1,"k":"stack","items":["2","6","1"]},{"id":2,"k":"stack","items":[]}]},
+{"l":11,"n":"قيمة \`count\` تنقص بواحد وتصبح \`0\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"0"}],["x",{"t":"v","s":"9"}]]}]},
+{"l":8,"n":"الشرط \`!h.IsEmpty() && h.Top() <= x\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":13,"n":"نُدخل \`9\` إلى رأس الراصّة \`h\`.","o":0,"h":[{"id":1,"k":"stack","items":["2","6","1"]},{"id":2,"k":"stack","items":["9"]}]},
+{"l":14,"n":"قيمة \`count\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"9"}]]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"نُخرج \`2\` من رأس الراصّة \`s\`. \`x = 2\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"2"}]]}],"h":[{"id":1,"k":"stack","items":["6","1"]},{"id":2,"k":"stack","items":["9"]}]},
+{"l":8,"n":"رأس الراصّة \`h\` هو \`9\` (لا يخرج). الشرط \`!h.IsEmpty() && h.Top() <= x\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":13,"n":"نُدخل \`2\` إلى رأس الراصّة \`h\`.","o":0,"h":[{"id":1,"k":"stack","items":["6","1"]},{"id":2,"k":"stack","items":["2","9"]}]},
+{"l":14,"n":"قيمة \`count\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"2"}],["x",{"t":"v","s":"2"}]]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"2"}]]}]},
+{"l":7,"n":"نُخرج \`6\` من رأس الراصّة \`s\`. \`x = 6\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"2"}],["x",{"t":"v","s":"6"}]]}],"h":[{"id":1,"k":"stack","items":["1"]},{"id":2,"k":"stack","items":["2","9"]}]},
+{"l":8,"n":"رأس الراصّة \`h\` هو \`2\` (لا يخرج). الشرط \`!h.IsEmpty() && h.Top() <= x\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":10,"n":"نُخرج \`2\` من رأس الراصّة \`h\`.","o":0,"h":[{"id":1,"k":"stack","items":["1"]},{"id":2,"k":"stack","items":["9"]}]},
+{"l":11,"n":"قيمة \`count\` تنقص بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"6"}]]}]},
+{"l":8,"n":"رأس الراصّة \`h\` هو \`9\` (لا يخرج). الشرط \`!h.IsEmpty() && h.Top() <= x\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":13,"n":"نُدخل \`6\` إلى رأس الراصّة \`h\`.","o":0,"h":[{"id":1,"k":"stack","items":["1"]},{"id":2,"k":"stack","items":["6","9"]}]},
+{"l":14,"n":"قيمة \`count\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"2"}],["x",{"t":"v","s":"6"}]]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"2"}]]}]},
+{"l":7,"n":"نُخرج \`1\` من رأس الراصّة \`s\`. \`x = 1\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"2"}],["x",{"t":"v","s":"1"}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["6","9"]}]},
+{"l":8,"n":"رأس الراصّة \`h\` هو \`6\` (لا يخرج). الشرط \`!h.IsEmpty() && h.Top() <= x\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":13,"n":"نُدخل \`1\` إلى رأس الراصّة \`h\`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["1","6","9"]}]},
+{"l":14,"n":"قيمة \`count\` تزيد بواحد وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"3"}],["x",{"t":"v","s":"1"}]]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]},{"name":"Secret","vars":[["s",{"t":"ref","id":1}],["h",{"t":"ref","id":2}],["count",{"t":"v","s":"3"}]]}]},
+{"l":16,"n":"العملية \`Secret\` تُعيد \`3\`.","o":0},
+{"l":0,"n":"نطبع: \`3\` (بلا سطر جديد). انتهى التنفيذ.","o":1,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":[]}]}
+]`)
+        },
+        "efficiency": "`O(n)`: `n` إدخالات إلى `h`، وعلى الأكثر `n` إخراجات منها.",
+        "tests": [
+         {
+          "given": "راصّة فارغة",
+          "result": "`0`"
+         },
+         {
+          "given": "كلها متساوية: `[5,5,5]`",
+          "result": "`1`"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الحلقة الخارجية تأخذ قيم s من الرأس إلى القاع. الحلقة الداخلية تُخرج من h كل قيمة لا تزيد على x: تحتها في s قيمة أكبر منها أو تساويها. في النهاية تبقى في h القيم التي لا توجد تحتها قيمة أكبر أو مساوية، و count هو عددها. العملية تُفرغ s. إن أردنا الحفاظ عليها نستدعي العملية على نسخة."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "899271d-m04-l05",
    "title": "أسئلة وتمارين",
-   "order": 7,
+   "order": 8,
    "pages": [
     {
      "id": "899271d-m04-l05-p01",
@@ -5913,17 +8923,17 @@ const m04: ContentModule = {
         "prompt": "كيف ستبدو الراصّة \u2066st\u2069 بعد انتهاء الاستدعاء؟",
         "options": [
          {
+          "id": "o3",
+          "text": "\u2066[7,2,9]\u2069",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "\u2066[9,2,7]\u2069"
          },
          {
           "id": "o2",
           "text": "\u2066[4,4,4]\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[7,2,9]\u2069",
-          "correct": true
          },
          {
           "id": "o4",
@@ -6141,17 +9151,17 @@ const m04: ContentModule = {
         "prompt": "لأي من النصوص التالية تعيد العملية \u2066Strawberry\u2069 القيمة \u2066true\u2069؟",
         "options": [
          {
+          "id": "o3",
+          "text": "\u2066\"([]())\"\u2069",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "\u2066\"([)]\"\u2069"
          },
          {
           "id": "o2",
           "text": "\u2066\"(()[\"\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "\u2066\"([]())\"\u2069",
-          "correct": true
          },
          {
           "id": "o4",
@@ -6177,13 +9187,13 @@ const m04: ContentModule = {
           "text": "تفحص إن كان عدد الأقواس المفتوحة يساوي عدد الأقواس المغلقة"
          },
          {
+          "id": "o3",
+          "text": "تعيد \u2066true\u2069 إذا بدأ النص بقوس مفتوح"
+         },
+         {
           "id": "o2",
           "text": "تفحص إن كانت الأقواس في النص مُتّزنة ومتداخلة بشكل صحيح",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "تعيد \u2066true\u2069 إذا بدأ النص بقوس مفتوح"
          },
          {
           "id": "o4",
@@ -6578,17 +9588,17 @@ const m04: ContentModule = {
           "text": "ترتّب حدود الراصّة تصاعديًا بحيث يكون الأصغر في الرأس"
          },
          {
+          "id": "o4",
+          "text": "تنقل أكبر قيمة إلى رأس الراصّة وتحذف تكراراتها الأخرى",
+          "correct": true
+         },
+         {
           "id": "o2",
           "text": "تنقل أكبر قيمة إلى رأس الراصّة دون تغيير عدد الحدود"
          },
          {
           "id": "o3",
           "text": "تعكس ترتيب حدود الراصّة ثم تضيف أكبر قيمة إلى الرأس"
-         },
-         {
-          "id": "o4",
-          "text": "تنقل أكبر قيمة إلى رأس الراصّة وتحذف تكراراتها الأخرى",
-          "correct": true
          }
         ],
         "feedback": {
@@ -6844,13 +9854,13 @@ const m04: ContentModule = {
         "prompt": "كيف ستبدو الراصّة التي تعيدها \u2066Watermelon(st)\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[1,2,3,4]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[4,3,2,1]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[1,2,3,4]\u2069"
          },
          {
           "id": "o3",
@@ -9832,6 +12842,11 @@ const m04: ContentModule = {
         "prompt": "أي عملية في الفئة \u2066Stack<T>\u2069 نجاعتها ليست \u2066O(1)\u2069؟",
         "options": [
          {
+          "id": "o4",
+          "text": "ToString",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "Push"
          },
@@ -9842,11 +12857,6 @@ const m04: ContentModule = {
          {
           "id": "o3",
           "text": "IsEmpty"
-         },
-         {
-          "id": "o4",
-          "text": "ToString",
-          "correct": true
          }
         ],
         "feedback": {
@@ -9864,17 +12874,17 @@ const m04: ContentModule = {
         "prompt": "ماذا يحدث عند استدعاء \u2066Pop\u2069 على راصّة فارغة؟",
         "options": [
          {
+          "id": "o3",
+          "text": "خطأ في التشغيل: العملية تشترط ألا تكون الراصّة فارغة",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "تُعاد القيمة 0"
          },
          {
           "id": "o2",
           "text": "تُعاد \u2066null\u2069 دائمًا"
-         },
-         {
-          "id": "o3",
-          "text": "خطأ في التشغيل: العملية تشترط ألا تكون الراصّة فارغة",
-          "correct": true
          },
          {
           "id": "o4",
@@ -9998,13 +13008,13 @@ const m04: ContentModule = {
         "prompt": "في ألغوريثم ديكسترا لحساب تعبير حسابي، متى يبدأ الحساب؟",
         "options": [
          {
-          "id": "o1",
-          "text": "عند قراءة قوس مفتوح"
-         },
-         {
           "id": "o2",
           "text": "عند قراءة قوس مغلق",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "عند قراءة قوس مفتوح"
          },
          {
           "id": "o3",

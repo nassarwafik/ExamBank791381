@@ -177,6 +177,8 @@ function blockText(b) {
     case "unit-opener": return lines([b.unitLabel, b.title].filter(Boolean).join(": "), b.subtitle, b.goal);
     case "visual": return lines(b.title, b.alt, b.caption);
     case "diagram": return lines(b.alt, b.caption);
+    // DS4 — the fallback of a recorded trace is its number of steps and its output: it explains nothing, its title and description do.
+    case "simulation": return lines(b.title, b.description, b.simulationType === "ds-trace" ? "" : b.fallback?.text);
     default: return lines(b.title, b.description, b.fallback?.text);
   }
 }
@@ -262,6 +264,25 @@ function pageSolutionBlocks(page) {
 }
 
 /**
+ * DS3 — a WRITTEN EXERCISE (docs/enterprise-ds3-exercise-bank.md): the blocks between a heading and a solution window that offers staged
+ * hints. The heading (the exercise's name) is indexed, so the assistant can point to its place; the statement, its given / wanted
+ * table, its signature and its drawing are not: they explain nothing and are no source to answer from, as the questions of a practice
+ * block (SKIPPED_BLOCKS), and an exercise bank would fill the index with them. Structural, the same for every course.
+ * DS4 — nor is the CARD of an exam question (a table headed «بطاقة السؤال»: source, skills, level, pages to review): it is about the
+ * question, and the page's own title and keywords already name it.
+ */
+const isHintedWindow = b => b?.type === "guided" && SOLUTION_WINDOWS.has(b.guidedType) && Array.isArray(b.config?.hints) && b.config.hints.length > 0;
+function writtenExercises(blocks) {
+  const out = new Set();
+  blocks.forEach((w, at) => {
+    if (w?.type === "table" && Array.isArray(w.headers) && labelWords(plain(w.headers[0])) === "بطاقه السؤال") out.add(at);
+    if (!isHintedWindow(w)) return;
+    for (let i = at - 1; i >= 0 && blocks[i]?.type !== "heading" && blocks[i]?.type !== "guided" && !isExercise(blocks[i]); i--) out.add(i);
+  });
+  return out;
+}
+
+/**
  * The passages of one page: its blocks in reading order, grouped into passages of about TARGET characters (never more than MAX; a run
  * of notes right after a code, table, diagram or visual block stays in its passage, EXPLAINED_BLOCKS). A
  * passage's id is "<courseId>/<pageId>/<first block id>" (a cut block's later pieces add "~2", "~3"…), stable while the book is.
@@ -277,8 +298,9 @@ function pagePassages(page, tally) {
     buf = []; first = null; explained = false;
   };
   const blocks = Array.isArray(page.blocks) ? page.blocks : [];
-  const solution = pageSolutionBlocks(page);
+  const solution = pageSolutionBlocks(page), written = writtenExercises(blocks);
   for (const [i, b] of blocks.entries()) {
+    if (written.has(i)) continue;
     const reason = solution.get(i);
     if (reason && tally && blockText(b)) tally[reason] = (tally[reason] || 0) + 1;
     // A block that keeps its question and loses its solution: the text before «✅ الحل:», a solved question's statement.

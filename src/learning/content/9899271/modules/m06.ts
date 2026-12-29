@@ -89,70 +89,21 @@ const m06: ContentModule = {
               "title": "كيف تتدرّب هنا؟",
               "spans": [
                 {
-                  "text": "في هذا الكتاب أسئلة "
-                },
-                {
-                  "text": "الفصل الأوّل",
-                  "style": "strong"
-                },
-                {
-                  "text": " فقط (مبنى المعطيات)، كل سؤال في صفحة، والحلول بلغة "
-                },
-                {
-                  "text": "C#",
-                  "style": "strong"
-                },
-                {
-                  "text": ". أجب عن أسئلة الفحص، فتظهر إجابتك "
-                },
-                {
-                  "text": "بالأخضر",
-                  "style": "strong"
-                },
-                {
-                  "text": " إذا كانت صحيحة أو "
-                },
-                {
-                  "text": "بالأحمر",
-                  "style": "strong"
-                },
-                {
-                  "text": " إذا كانت خاطئة، ومعها الإجابة الصحيحة والشرح. في آخر كل سؤال "
-                },
-                {
-                  "text": "برنامج حلّ كامل",
-                  "style": "strong"
-                },
-                {
-                  "text": ": اضغط «افتح في محرر C#» لتشغيله وتجربته وتغييره. حاول أن تكتب حلّك بنفسك قبل أن تقرأ البرنامج. الحلول "
-                },
-                {
-                  "text": "حل مقترح",
-                  "style": "strong"
-                },
-                {
-                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى. "
+                  "text": "أجب عن أسئلة الفحص، ثم اكتب حلّك بنفسك، ثم افتح «الحل». إذا احتجت إلى مساعدة اضغط «أعطني تلميحًا». "
                 },
                 {
                   "text": "كلمات مختلفة لنفس الشيء:",
                   "style": "strong"
                 },
                 {
-                  "text": " «الحلقة» أو «العقدة» في الامتحانات هي "
+                  "text": " «الحلقة» أو «العقدة» في الامتحان هي "
                 },
                 {
                   "text": "الخلية",
                   "style": "strong"
                 },
                 {
-                  "text": " في كتاب مبنى المعطيات، و«تعقيد زمن التشغيل» هو "
-                },
-                {
-                  "text": "درجة النجاعة",
-                  "style": "strong"
-                },
-                {
-                  "text": "."
+                  "text": " في كتاب مبنى المعطيات."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -164,175 +115,35 @@ const m06: ContentModule = {
               "title": "فئات الكتاب في المحرّر",
               "spans": [
                 {
-                  "text": "محرّر C# في هذا الكتاب يعرف فئات «مبنى المعطيات» كما في الكتاب، بدون أن تكتبها: "
+                  "text": "محرّر C# يعرف "
                 },
                 {
                   "text": "Node<T>",
                   "dir": "ltr"
                 },
                 {
-                  "text": " (الحلقة: "
-                },
-                {
-                  "text": "GetValue",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "GetNext",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "SetNext",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "HasNext",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ")، "
+                  "text": "، و"
                 },
                 {
                   "text": "Queue<T>",
                   "dir": "ltr"
                 },
                 {
-                  "text": " (الدَّوْر: "
-                },
-                {
-                  "text": "Insert",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "Remove",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "Head",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "IsEmpty",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ")، "
+                  "text": "، و"
                 },
                 {
                   "text": "Stack<T>",
                   "dir": "ltr"
                 },
                 {
-                  "text": " (الراصّة: "
-                },
-                {
-                  "text": "Push",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "Pop",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "Top",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "IsEmpty",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ")، و "
+                  "text": "، و"
                 },
                 {
                   "text": "BinNode<T>",
                   "dir": "ltr"
                 },
                 {
-                  "text": " (الشجرة الثنائيّة: "
-                },
-                {
-                  "text": "GetValue",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "GetLeft",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "GetRight",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "SetLeft",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "SetRight",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "HasLeft",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، "
-                },
-                {
-                  "text": "HasRight",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "). طباعة دَوْر أو راصّة تعرض قيمها من الرأس: "
-                },
-                {
-                  "text": "[5,11,6]",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "."
+                  "text": ". لا تكتب هذه الفئات بنفسك. أسماء عملياتها في الصفحة الأولى من أول امتحان في الكتاب."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -357,6 +168,37 @@ const m06: ContentModule = {
             "sourceNote": "علم الحاسوب، نموذج 899271، الفصل الأوّل: مبنى المعطيات — امتحان تجريبي 3"
           },
           "blocks": [
+            {
+              "id": "m06-l02-p01-h01",
+              "type": "table",
+              "headers": [
+                "بطاقة السؤال",
+                ""
+              ],
+              "rows": [
+                [
+                  "المصدر",
+                  "امتحان تجريبي 3، السؤال 1 (تجريبي، ليس بجروت رسميًّا)"
+                ],
+                [
+                  "الموضوع",
+                  "الدور: عدّ ظهور كل قيمة"
+                ],
+                [
+                  "المهارات",
+                  "المرور على دور، المقارنة بين القيم، عدّ حسب شرط"
+                ],
+                [
+                  "المستوى (تقدير الكتاب)",
+                  "متوسط"
+                ],
+                [
+                  "راجع قبل الحل",
+                  "في كتاب «مبنى المعطيات»: الوحدة 5، صفحة «مجموع القيم والبحث عن قيمة»؛ الوحدة 5، صفحة «من يفقد القيم ومن يحافظ عليها؟»؛ الوحدة 2، صفحة «قوالب سريعة لتحديد درجة النجاعة»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m06-l02-p01-b01",
               "type": "text",
@@ -522,15 +364,64 @@ const m06: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m06-l02-p01-h02",
+              "type": "heading",
+              "level": 3,
+              "text": "قبل أن تكتب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-h03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "اكتب جدولًا صغيرًا للمثال: في كل سطر رمز مختلف، وبجانبه كم مرة يظهر. ثم اسأل: كيف أحصل على هذا العدد عندما أرى رأس الدَّوْر فقط؟"
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-h04",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "الدَّوْر الذي في السؤال: الرمز 7 في الرأس",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "queue",
+                    "label": "⁦q⁩",
+                    "items": [
+                      7,
+                      2,
+                      7,
+                      5,
+                      9,
+                      2,
+                      7,
+                      4
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: دور من الرأس إلى النهاية: 7، 2، 7، 5، 9، 2، 7، 4 (⁦q⁩)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m06-l02-p01-b07",
               "type": "practice",
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "⁦CountSingles⁩ تُعيد عدد الرموز المختلفة في الدَّوْر، أي 5 لدَوْر المثال.",
+                "prompt": "للدَّوْر ⁦5, 1, 5, 1, 5⁩ تُعيد ⁦CountSingles⁩ العدد 2.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "في دَوْر المثال 5 رموز مختلفة: 7، 2، 5، 9، 4. لكنّ المطلوب هو المنتجات التي بيعت مرّة واحدة بالضبط.\n7 بيع 3 مرّات و 2 بيع مرّتين، فهما ليسا منفردين. إذن الجواب 3، لا 5."
+                  "explanation": "في الدَّوْر رمزان مختلفان: 5 و 1. لكنّ 5 بيع 3 مرّات و 1 بيع مرّتين.\nلا يوجد رمز يظهر مرّة واحدة بالضبط، إذن تُعيد 0. العدد 2 هو عدد الرموز المختلفة، وهذا ليس المطلوب."
                 }
               },
               "origin": "teacher-enrichment"
@@ -559,20 +450,20 @@ const m06: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. نقارن كل رمز بالرمز الذي بعده فقط: إذا اختلفا فهو منفرد"
+                    "text": "أ. نُخرج رمزًا ⁦x⁩، ونقارنه بالرمز الذي بعده فقط. إذا اختلفا، نعدّ ⁦x⁩ منفردًا"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. نُخرج من الدَّوْر رمزًا ⁦x⁩، ونمرّ على كل الدَّوْر الباقي: كل ظهور آخر لـ ⁦x⁩ نحذفه (لا نُعيده) ونعدّه، والباقي نُعيده. إذا لم نجد أيّ ظهور آخر، فـ ⁦x⁩ منفرد. نكرّر حتى يفرغ الدَّوْر",
+                    "text": "ب. نُخرج رمزًا ⁦x⁩، ونحذف كل ظهوراته من الباقي. إذا لم نجد ظهورًا آخر، نعدّ ⁦x⁩ منفردًا",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "ج. نُخرج رمزًا ⁦x⁩، ونعدّ ظهوراته في الباقي، ونُعيد كل الرموز (ومنها ظهورات ⁦x⁩) إلى الدَّوْر"
+                    "text": "ج. نُخرج رمزًا ⁦x⁩، ونعدّ ظهوراته في الباقي ونُعيد كل الرموز. إذا كان العدد 0، نعدّ ⁦x⁩ منفردًا"
                   },
                   {
                     "id": "o4",
-                    "text": "د. نعدّ عناصر الدَّوْر، ونطرح 1 عن كل رمز يظهر أكثر من مرّة"
+                    "text": "د. نعدّ عناصر الدَّوْر، ثم نطرح 1 عن كل رمز يظهر في الدَّوْر أكثر من مرّة واحدة"
                   }
                 ],
                 "feedback": {
@@ -617,69 +508,418 @@ const m06: ContentModule = {
               "id": "m06-l02-p01-b11",
               "type": "heading",
               "level": 3,
-              "text": "الحل المقترح: برنامج كامل",
+              "text": "اكتب حلّك، ثم افتح الحل",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m06-l02-p01-b12",
+              "id": "m06-l02-p01-b13",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال 1",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نُخرج الرمز الأول "
+                    },
+                    {
+                      "text": "x",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ونبدأ العدّاد "
+                    },
+                    {
+                      "text": "same",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " من 0."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "نُخرج كل رمز "
+                    },
+                    {
+                      "text": "y",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " من الباقي. إذا كان "
+                    },
+                    {
+                      "text": "y == x",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نزيد "
+                    },
+                    {
+                      "text": "same",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ولا نحفظه. وإلا ندخله إلى الدَّوْر المساعد."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "نُعيد رموز الدَّوْر المساعد إلى "
+                    },
+                    {
+                      "text": "q",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". لم يبقَ فيه أي ظهور للرمز "
+                    },
+                    {
+                      "text": "x",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "إذا بقي "
+                    },
+                    {
+                      "text": "same",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " صفرًا، فالرمز "
+                    },
+                    {
+                      "text": "x",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " منفرد، ونزيد عدد المنتجات المنفردة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "نكرّر حتى يفرغ "
+                    },
+                    {
+                      "text": "q",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". كل رمز يصل إلى الرأس مرة واحدة فقط."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "// CountSingles: عدد الرموز التي تظهر في الدَّوْر مرّة واحدة بالضبط (الدَّوْر يفرغ في النهاية)\npublic static int CountSingles(Queue<int> q)\n{\n    int singles = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        int same = 0;                       // ظهورات أخرى لـ x\n        Queue<int> temp = new Queue<int>();\n        while (!q.IsEmpty())\n        {\n            int y = q.Remove();\n            if (y == x)\n                same++;                     // نحذفها: لا نُعيدها\n            else\n                temp.Insert(y);\n        }\n        while (!temp.IsEmpty())\n            q.Insert(temp.Remove());\n        if (same == 0)\n            singles++;\n    }\n    return singles;\n}\n\nstatic Queue<int> Make(int[] values)\n{\n    Queue<int> q = new Queue<int>();\n    for (int i = 0; i < values.Length; i++)\n        q.Insert(values[i]);\n    return q;\n}\n\nstatic void Main()\n{\n    Queue<int> q = Make(new int[] { 7, 2, 7, 5, 9, 2, 7, 4 });\n    Console.WriteLine(\"q = \" + q);\n    Console.WriteLine(\"CountSingles(q) = \" + CountSingles(q));\n    Console.WriteLine(\"CountSingles([3,3,8,1,8]) = \" + CountSingles(Make(new int[] { 3, 3, 8, 1, 8 })));\n}",
+                "trace": {
+                  "code": "public static int CountSingles(Queue<int> q)\n{\n    int singles = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        int same = 0;                       // ظهورات أخرى لـ x\n        Queue<int> temp = new Queue<int>();\n        while (!q.IsEmpty())\n        {\n            int y = q.Remove();\n            if (y == x)\n                same++;                     // نحذفها: لا نُعيدها\n            else\n                temp.Insert(y);\n        }\n        while (!temp.IsEmpty())\n            q.Insert(temp.Remove());\n        if (same == 0)\n            singles++;\n    }\n    return singles;\n}",
+                  "program": "public static int CountSingles(Queue<int> q)\n{\n    int singles = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        int same = 0;                       // ظهورات أخرى لـ x\n        Queue<int> temp = new Queue<int>();\n        while (!q.IsEmpty())\n        {\n            int y = q.Remove();\n            if (y == x)\n                same++;                     // نحذفها: لا نُعيدها\n            else\n                temp.Insert(y);\n        }\n        while (!temp.IsEmpty())\n            q.Insert(temp.Remove());\n        if (same == 0)\n            singles++;\n    }\n    return singles;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(7);\n    q.Insert(2);\n    q.Insert(7);\n    Console.WriteLine(CountSingles(q));\n}",
+                  "given": "الدَّوْر `q = [7,2,7]`.",
+                  "out": "1\n",
+                  "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CountSingles\` مع \`q\` = الدور \`[7,2,7]\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":["7","2","7"]}]},
+{"l":3,"n":"\`singles = 0\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"نُخرج \`7\` من رأس الدور \`q\`. \`x = 7\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}],["x",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"queue","items":["2","7"]}]},
+{"l":7,"n":"\`same = 0\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}],["x",{"t":"v","s":"7"}],["same",{"t":"v","s":"0"}]]}]},
+{"l":8,"n":"ننشئ دورًا فارغًا باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}],["x",{"t":"v","s":"7"}],["same",{"t":"v","s":"0"}],["temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"queue","items":["2","7"]},{"id":2,"k":"queue","items":[]}]},
+{"l":9,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":11,"n":"نُخرج \`2\` من رأس الدور \`q\`. \`y = 2\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}],["x",{"t":"v","s":"7"}],["same",{"t":"v","s":"0"}],["temp",{"t":"ref","id":2}],["y",{"t":"v","s":"2"}]]}],"h":[{"id":1,"k":"queue","items":["7"]},{"id":2,"k":"queue","items":[]}]},
+{"l":12,"n":"الشرط \`y == x\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":15,"n":"نُدخل \`2\` إلى نهاية الدور \`temp\`.","o":0,"h":[{"id":1,"k":"queue","items":["7"]},{"id":2,"k":"queue","items":["2"]}]},
+{"l":9,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}],["x",{"t":"v","s":"7"}],["same",{"t":"v","s":"0"}],["temp",{"t":"ref","id":2}]]}]},
+{"l":11,"n":"نُخرج \`7\` من رأس الدور \`q\`. \`y = 7\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}],["x",{"t":"v","s":"7"}],["same",{"t":"v","s":"0"}],["temp",{"t":"ref","id":2}],["y",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":["2"]}]},
+{"l":12,"n":"الشرط \`y == x\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":13,"n":"قيمة \`same\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}],["x",{"t":"v","s":"7"}],["same",{"t":"v","s":"1"}],["temp",{"t":"ref","id":2}],["y",{"t":"v","s":"7"}]]}]},
+{"l":9,"n":"الشرط \`!q.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}],["x",{"t":"v","s":"7"}],["same",{"t":"v","s":"1"}],["temp",{"t":"ref","id":2}]]}]},
+{"l":17,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":18,"n":"نُخرج \`2\` من رأس الدور \`temp\`. نُدخل \`2\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"queue","items":["2"]},{"id":2,"k":"queue","items":[]}]},
+{"l":17,"n":"الشرط \`!temp.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":19,"n":"الشرط \`same == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}]]}],"h":[{"id":1,"k":"queue","items":["2"]}]},
+{"l":6,"n":"نُخرج \`2\` من رأس الدور \`q\`. \`x = 2\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}],["x",{"t":"v","s":"2"}]]}],"h":[{"id":1,"k":"queue","items":[]}]},
+{"l":7,"n":"\`same = 0\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}],["x",{"t":"v","s":"2"}],["same",{"t":"v","s":"0"}]]}]},
+{"l":8,"n":"ننشئ دورًا فارغًا باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"0"}],["x",{"t":"v","s":"2"}],["same",{"t":"v","s":"0"}],["temp",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":3,"k":"queue","items":[]}]},
+{"l":9,"n":"الشرط \`!q.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":17,"n":"الشرط \`!temp.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":19,"n":"الشرط \`same == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":20,"n":"قيمة \`singles\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"1"}],["x",{"t":"v","s":"2"}],["same",{"t":"v","s":"0"}],["temp",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"الشرط \`!q.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"CountSingles","vars":[["q",{"t":"ref","id":1}],["singles",{"t":"v","s":"1"}]]}],"h":[{"id":1,"k":"queue","items":[]}]},
+{"l":22,"n":"العملية \`CountSingles\` تُعيد \`1\`.","o":0},
+{"l":0,"n":"نطبع: \`1\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]}]}
+]`)
+                },
+                "hints": [
+                  "خذ رمزًا واحدًا. متى تعرف أنه منفرد: عندما تراه، أم بعد أن ترى كل ما بعده؟",
+                  "لا تحتاج إلى عدد الظهورات بالضبط. يكفي أن تعرف: هل يوجد ظهور آخر أم لا؟",
+                  "جرّب الحل على `[7,2,7]` بيدك، حتى آخر عنصر. انتبه إلى ما يحدث للرمز 7 الأخير عندما يصل إلى الرأس."
+                ],
+                "after": [
+                  {
+                    "kind": "queue",
+                    "label": "⁦q⁩ بعد ⁦CountSingles⁩: فارغ",
+                    "items": []
+                  }
+                ],
+                "efficiency": "نسمّي عدد العناصر `n`. أسوأ حالة: كل الرموز مختلفة، فنمرّ على `n − 1` عناصر، ثم `n − 2`، وهكذا. المجموع `n(n − 1)/2`، إذن `O(n²)`. إذا كانت كل الرموز متساوية يفرغ الدَّوْر بعد مرور واحد.",
+                "tests": [
+                  {
+                    "given": "دَوْر السؤال",
+                    "result": "`3`"
+                  },
+                  {
+                    "given": "كل الرموز متساوية: `[6,6,6]`",
+                    "result": "`0`"
+                  },
+                  {
+                    "given": "كل الرموز مختلفة: `[1,2,3,4]`",
+                    "result": "`4`"
+                  },
+                  {
+                    "given": "عنصران متساويان: `[9,9]`",
+                    "result": "`0`"
+                  },
+                  {
+                    "given": "المنفرد في النهاية: `[5,5,8]`",
+                    "result": "`1`"
+                  }
+                ],
+                "mistakes": [
+                  "إعادة الظهورات الأخرى إلى الدَّوْر: في `[7,2,7]` يصل 7 الأخير إلى الرأس وحده، فيُعدّ منفردًا بالخطأ.",
+                  "مقارنة كل رمز بجاره فقط: الظهور الثاني قد يكون بعيدًا.",
+                  "زيادة `singles` داخل المرور عند أول رمز مختلف: لا نعرف أن الرمز منفرد قبل نهاية المرور.",
+                  "نسيان إعادة `same` إلى 0 لكل رمز جديد: بعد أول رمز متكرّر لن يُعدّ أي رمز آخر."
+                ],
+                "alternative": {
+                  "why": "لا نحذف شيئًا. نعدّ العناصر، ثم لكل رمز نعدّ ظهوراته في الدَّوْر كله، وهو منفرد إذا كان العدد 1 بالضبط. الدَّوْر يبقى كما كان، لكن العمل دائمًا `n × n`، حتى عندما تتكرّر الرموز كثيرًا.",
+                  "code": "public static int CountSinglesKeep(Queue<int> q)\n{\n    Queue<int> all = new Queue<int>();\n    int n = 0, singles = 0;\n    while (!q.IsEmpty())\n    {\n        all.Insert(q.Remove());\n        n++;\n    }\n    for (int i = 0; i < n; i++)\n    {\n        int x = all.Remove();\n        all.Insert(x);\n        q.Insert(x);\n        int times = 0;\n        for (int j = 0; j < n; j++)\n        {\n            int y = all.Remove();\n            if (y == x)\n                times++;\n            all.Insert(y);\n        }\n        if (times == 1)\n            singles++;\n    }\n    return singles;\n}"
+                },
+                "runs": true
+              },
+              "fallback": {
+                "text": "حل السؤال: نُخرج الرمز الأول x، ونبدأ العدّاد same من 0. نُخرج كل رمز y من الباقي. إذا كان y == x نزيد same ولا نحفظه. وإلا ندخله إلى الدَّوْر المساعد. نُعيد رموز الدَّوْر المساعد إلى q. لم يبقَ فيه أي ظهور للرمز x. إذا بقي same صفرًا، فالرمز x منفرد، ونزيد عدد المنتجات المنفردة. نكرّر حتى يفرغ q. كل رمز يصل إلى الرأس مرة واحدة فقط."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-h05",
+              "type": "heading",
+              "level": 2,
+              "text": "سؤال مشابه من إعداد الكتاب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-h06",
               "type": "callout",
-              "kind": "tip",
-              "title": "فكرة الحل",
+              "kind": "warning",
+              "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "نُخرج من "
-                },
-                {
-                  "text": "q",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " الرمز الأوّل "
-                },
-                {
-                  "text": "x",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم نمرّ على كل العناصر الباقية: كل عنصر يساوي "
-                },
-                {
-                  "text": "x",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " نعدّه ولا نُعيده، وكل عنصر آخر ننقله إلى دَوْر مساعد. نُعيد الدَّوْر المساعد إلى "
-                },
-                {
-                  "text": "q",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". إذا لم نجد أيّ ظهور آخر لـ "
-                },
-                {
-                  "text": "x",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، نزيد عدد المنتجات المنفردة. نكرّر حتى يفرغ "
-                },
-                {
-                  "text": "q",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m06-l02-p01-b13",
+              "id": "m06-l02-p01-h07",
+              "type": "heading",
+              "level": 3,
+              "text": "مستوى البجروت — نتيجة التصويت",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-h08",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في انتخابات لجنة الطلاب كل صوت هو رقم مرشّح. الأصوات محفوظة في الدَّوْر "
+                },
+                {
+                  "text": "q",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " حسب ترتيب التصويت. اكتب عملية تُعيد رقم المرشّح الذي حصل على أكبر عدد أصوات. إذا تساوى مرشّحون، تُعيد العملية المرشّح الذي ظهر أولًا في الدَّوْر. لا تستعمل مصفوفة أو قائمة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-h09",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// CountSingles: عدد الرموز التي تظهر في الدَّوْر مرّة واحدة بالضبط (الدَّوْر يفرغ في النهاية)\npublic static int CountSingles(Queue<int> q)\n{\n    int singles = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        int same = 0;                       // ظهورات أخرى لـ x\n        Queue<int> temp = new Queue<int>();\n        while (!q.IsEmpty())\n        {\n            int y = q.Remove();\n            if (y == x)\n                same++;                     // نحذفها: لا نُعيدها\n            else\n                temp.Insert(y);\n        }\n        while (!temp.IsEmpty())\n            q.Insert(temp.Remove());\n        if (same == 0)\n            singles++;\n    }\n    return singles;\n}\n\nstatic Queue<int> Make(int[] values)\n{\n    Queue<int> q = new Queue<int>();\n    foreach (int v in values)\n        q.Insert(v);\n    return q;\n}\n\nstatic void Main()\n{\n    Queue<int> q = Make(new int[] { 7, 2, 7, 5, 9, 2, 7, 4 });\n    Console.WriteLine(\"q = \" + q);\n    Console.WriteLine(\"CountSingles(q) = \" + CountSingles(q));\n    Console.WriteLine(\"CountSingles([3,3,8,1,8]) = \" + CountSingles(Make(new int[] { 3, 3, 8, 1, 8 })));\n}",
+              "code": "public static int Winner(Queue<int> q)",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-h10",
+              "type": "table",
+              "headers": [
+                "",
+                "التفصيل"
+              ],
+              "rows": [
+                [
+                  "المعطى",
+                  "دَوْر أرقام مرشّحين ⁦q⁩ فيه صوت واحد على الأقل."
+                ],
+                [
+                  "المطلوب",
+                  "رقم المرشّح الفائز."
+                ],
+                [
+                  "هل يجب أن يبقى المبنى الأصلي؟",
+                  "لا، يجوز أن يتغيّر."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-h11",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "المثال",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "queue",
+                    "label": "المثال: 4 و 8 تساويا، و 4 ظهر أولًا",
+                    "items": [
+                      4,
+                      8,
+                      1,
+                      8,
+                      4
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: دور من الرأس إلى النهاية: 4، 8، 1، 8، 4 (المثال: 4 و 8 تساويا، و 4 ظهر أولًا)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(8);\n        q.Insert(1);\n        q.Insert(8);\n        q.Insert(4);\n        Console.WriteLine(Winner(q));\n        // المتوقّع:\n        //   4\n    }\n    {   // صوت واحد: [6]\n        Queue<int> q = new Queue<int>();\n        q.Insert(6);\n        Console.WriteLine(Winner(q));\n        // المتوقّع:\n        //   6\n    }\n    {   // الفائز ليس الأول: [3,5,5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(3);\n        q.Insert(5);\n        q.Insert(5);\n        Console.WriteLine(Winner(q));\n        // المتوقّع:\n        //   5\n    }\n    {   // كل مرشّح حصل على صوت واحد: [9,2,7]\n        Queue<int> q = new Queue<int>();\n        q.Insert(9);\n        q.Insert(2);\n        q.Insert(7);\n        Console.WriteLine(Winner(q));\n        // المتوقّع:\n        //   9\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-h12",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل: نتيجة التصويت",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نُخرج الصوت الأول "
+                    },
+                    {
+                      "text": "x",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ونبدأ العدّ من 1: هذا الصوت نفسه."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "نمرّ على الباقي: صوت لنفس المرشّح نعدّه ولا نُعيده، وصوت آخر يعود إلى الدَّوْر."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "إذا كان العدد أكبر من أفضل عدد نحدّث الفائز. عند التساوي لا نستبدل، فيبقى من ظهر أولًا."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static int Winner(Queue<int> q)\n{\n    int winner = 0, best = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove(), count = 1;\n        Queue<int> rest = new Queue<int>();\n        while (!q.IsEmpty())\n        {\n            int y = q.Remove();\n            if (y == x)\n                count++;\n            else\n                rest.Insert(y);\n        }\n        while (!rest.IsEmpty())\n            q.Insert(rest.Remove());\n        if (count > best)\n        {\n            best = count;\n            winner = x;\n        }\n    }\n    return winner;\n}",
+                "hints": [
+                  "كم مرة يجب أن تعدّ أصوات المرشّح نفسه؟",
+                  "عندما تنتهي من مرشّح، قارن عدده مع أفضل عدد. متى تستبدل، ومتى تترك الأول؟"
+                ],
+                "efficiency": "`O(n²)` في أسوأ حالة، حيث `n` عدد الأصوات: كل صوت لمرشّح مختلف.",
+                "tests": [
+                  {
+                    "given": "صوت واحد: `[6]`",
+                    "result": "`6`"
+                  },
+                  {
+                    "given": "الفائز ليس الأول: `[3,5,5]`",
+                    "result": "`5`"
+                  },
+                  {
+                    "given": "كل مرشّح حصل على صوت واحد: `[9,2,7]`",
+                    "result": "`9`"
+                  }
+                ],
+                "mistakes": [
+                  "استعمال `>=` في المقارنة: عند التساوي يفوز المرشّح الذي ظهر متأخرًا.",
+                  "بدء `count` من 0: الصوت الذي أخرجناه لا يُحسب."
+                ]
+              },
+              "fallback": {
+                "text": "حل السؤال: نُخرج الصوت الأول x، ونبدأ العدّ من 1: هذا الصوت نفسه. نمرّ على الباقي: صوت لنفس المرشّح نعدّه ولا نُعيده، وصوت آخر يعود إلى الدَّوْر. إذا كان العدد أكبر من أفضل عدد نحدّث الفائز. عند التساوي لا نستبدل، فيبقى من ظهر أولًا."
+              },
               "origin": "teacher-enrichment"
             }
           ]
@@ -695,6 +935,37 @@ const m06: ContentModule = {
             "sourceNote": "علم الحاسوب، نموذج 899271، الفصل الأوّل: مبنى المعطيات — امتحان تجريبي 3"
           },
           "blocks": [
+            {
+              "id": "m06-l02-p02-h01",
+              "type": "table",
+              "headers": [
+                "بطاقة السؤال",
+                ""
+              ],
+              "rows": [
+                [
+                  "المصدر",
+                  "امتحان تجريبي 3، السؤال 2 (تجريبي، ليس بجروت رسميًّا)"
+                ],
+                [
+                  "الموضوع",
+                  "سلسلة حلقات: تتبّع عمليتين تراجعيتين، واحدة تستدعي الأخرى"
+                ],
+                [
+                  "المهارات",
+                  "تتبّع تراجعية، فهم شرط التوقف، شرح عمل العملية بالكلمات، حساب النجاعة"
+                ],
+                [
+                  "المستوى (تقدير الكتاب)",
+                  "متقدّم"
+                ],
+                [
+                  "راجع قبل الحل",
+                  "في كتاب «مبنى المعطيات»: الوحدة 3، صفحة «المبنى التراجعي لسلسلة الخلايا»؛ الوحدة 1، صفحة «أنواع العمليات التراجعية»؛ الوحدة 2، صفحة «قوالب سريعة لتحديد درجة النجاعة»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m06-l02-p02-b01",
               "type": "text",
@@ -787,6 +1058,61 @@ const m06: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m06-l02-p02-h02",
+              "type": "heading",
+              "level": 3,
+              "text": "قبل أن تتتبّع",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-h03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ارسم السلسلة. في التتبّع اكتب لكل استدعاء شيئين: على أي حلقة هو، وماذا أعاد. املأ «ماذا أعاد» في طريق العودة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-h04",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "السلسلة التي في السؤال",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "chain",
+                    "label": "⁦lst⁩",
+                    "items": [
+                      3,
+                      8,
+                      5,
+                      3,
+                      6,
+                      8,
+                      6,
+                      5
+                    ],
+                    "pointers": [
+                      [
+                        "lst",
+                        0
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: سلسلة خلايا: 3 ← 8 ← 5 ← 3 ← 6 ← 8 ← 6 ← 5 ← null (⁦lst⁩)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m06-l02-p02-b06",
               "type": "practice",
               "reveal": true,
@@ -820,24 +1146,24 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(أ 2) ماذا تفعل العمليّة ⁦What(lst, x)⁩؟",
+                "prompt": "(أ 2) ماذا تفعل العمليّة ⁦What(lst, x)⁩ عندما يظهر ⁦x⁩ في السلسلة؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. تُعيد عدد الحلقات التي قيمتها ⁦x⁩"
+                    "text": "أ. تُعيد عدد الحلقات التي قيمتها ⁦x⁩ في السلسلة"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. تُعيد مكان آخر حلقة قيمتها ⁦x⁩"
+                    "text": "ب. تُعيد مكان آخر حلقة قيمتها ⁦x⁩ (الأماكن تبدأ من 1)"
                   },
                   {
                     "id": "o3",
-                    "text": "ج. تُعيد مكان أوّل حلقة قيمتها ⁦x⁩ في السلسلة (الحلقة الأولى في المكان 1)، و 0 إذا لم يظهر ⁦x⁩",
+                    "text": "ج. تُعيد مكان أوّل حلقة قيمتها ⁦x⁩ (الأماكن تبدأ من 1)",
                     "correct": true
                   },
                   {
                     "id": "o4",
-                    "text": "د. تُعيد 1 إذا ظهر ⁦x⁩ و 0 خلاف ذلك"
+                    "text": "د. تُعيد عدد الحلقات التي قبل أوّل حلقة قيمتها ⁦x⁩"
                   }
                 ],
                 "feedback": {
@@ -976,24 +1302,24 @@ const m06: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. تُعيد أصغر بُعد بين حلقتين لهما نفس القيمة (فرق مكانيهما)، أو 0 إذا كانت كل القيم مختلفة",
+                    "text": "أ. تُعيد أصغر بُعد بين حلقتين لهما نفس القيمة، أو 0 إذا كانت كل القيم مختلفة",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "ب. تُعيد أكبر بُعد بين حلقتين لهما نفس القيمة"
+                    "text": "ب. تُعيد أكبر بُعد بين حلقتين لهما نفس القيمة، أو 0 إذا كانت كل القيم مختلفة"
                   },
                   {
                     "id": "o3",
-                    "text": "ج. تُعيد عدد القيم التي تظهر أكثر من مرّة"
+                    "text": "ج. تُعيد عدد القيم التي تظهر في أكثر من حلقة، أو 0 إذا كانت كل القيم مختلفة"
                   },
                   {
                     "id": "o4",
-                    "text": "د. تُعيد مكان أوّل قيمة تتكرّر"
+                    "text": "د. تُعيد مكان أوّل حلقة تتكرّر قيمتها بعدها، أو 0 إذا كانت كل القيم مختلفة"
                   }
                 ],
                 "feedback": {
-                  "explanation": "d هو البُعد بين الحلقة والظهور التالي لقيمتها. r هو الجواب لبقيّة السلسلة.\nالشرط يختار d إذا كان d ليس 0 و (r هو 0 أو d أصغر من r): أي أصغر بُعد ليس 0.\nإذا لم تتكرّر أيّ قيمة، كل d هو 0 فتُعيد 0. ويكفي الظهور التالي: البُعد إلى ظهور أبعد أكبر منه دائمًا."
+                  "explanation": "البُعد بين حلقتين هو الفرق بين مكانيهما. d هو البُعد بين الحلقة والظهور التالي لقيمتها. r هو الجواب لبقيّة السلسلة.\nالشرط يختار d إذا كان d ليس 0 و (r هو 0 أو d أصغر من r): أي أصغر بُعد ليس 0.\nإذا لم تتكرّر أيّ قيمة، كل d هو 0 فتُعيد 0. ويكفي الظهور التالي: البُعد إلى ظهور أبعد أكبر منه دائمًا."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1034,62 +1360,750 @@ const m06: ContentModule = {
               "id": "m06-l02-p02-b16",
               "type": "heading",
               "level": 3,
-              "text": "الحل المقترح: برنامج كامل",
+              "text": "اكتب حلّك، ثم افتح الحل",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m06-l02-p02-b17",
-              "type": "callout",
-              "kind": "tip",
-              "title": "جرّبوا بأنفسكم",
-              "spans": [
+              "id": "m06-l02-p02-b18",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال 2",
+              "steps": [
                 {
-                  "text": "البرنامج التالي يبني سلسلة الامتحان، ويشغّل "
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "What(lst, 6)",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": ننزل على الحلقات 3، 8، 5، 3، ونصل إلى 6 التي تُعيد 1. في العودة كل حلقة تزيد 1: 2 ثم 3 ثم 4 ثم 5."
+                    }
+                  ]
                 },
                 {
-                  "text": "What(lst, 6)",
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "إذا لم تظهر القيمة، نصل إلى "
+                    },
+                    {
+                      "text": "null",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " التي تُعيد 0. كل حلقة ترى 0 وتُعيد 0، فلا يصبح الجواب عددًا آخر."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "الشرح: "
+                    },
+                    {
+                      "text": "What",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تُعيد مكان أول ظهور للقيمة "
+                    },
+                    {
+                      "text": "x",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، و 0 إذا لم تظهر."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "في "
+                    },
+                    {
+                      "text": "Guess",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " العدد "
+                    },
+                    {
+                      "text": "d",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " هو البُعد من الحلقة إلى الظهور التالي لقيمتها. للحلقات بالترتيب: 3، 4، 5، 0، 2، 0، 0، 0."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "نملأ "
+                    },
+                    {
+                      "text": "r",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " من النهاية: الحلقات الثلاث الأخيرة تُعيد 0، والحلقة الخامسة تُعيد 2. كل حلقة قبلها عندها "
+                    },
+                    {
+                      "text": "d",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " صفر أو أكبر من 2، فتُعيد 2."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "الشرح: "
+                    },
+                    {
+                      "text": "Guess",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تُعيد أصغر بُعد بين حلقتين متساويتين في القيمة، و 0 إذا كانت كل القيم مختلفة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s7",
+                  "text": [
+                    {
+                      "text": "جرّب بنفسك في المحرّر: البرنامج التالي يطبع "
+                    },
+                    {
+                      "text": "d",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لكل حلقة. «تشغيل مرئي» يعرض الاستدعاءات واحدًا واحدًا."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static int What(Node<int> lst, int x)\n{\n    if (lst == null)\n        return 0;                    // x لم يظهر\n    if (lst.GetValue() == x)\n        return 1;                    // أوّل ظهور: المكان 1 من هنا\n    int r = What(lst.GetNext(), x);\n    if (r == 0)\n        return 0;\n    return r + 1;\n}\n\npublic static int Guess(Node<int> lst)\n{\n    if (lst == null)\n        return 0;\n    int d = What(lst.GetNext(), lst.GetValue());   // بُعد الظهور التالي لنفس القيمة\n    int r = Guess(lst.GetNext());\n    if (d != 0 && (r == 0 || d < r))\n        return d;\n    return r;\n}\n\n// بناء سلسلة حلقات من قيم بالترتيب، وعرضها\nstatic Node<int> Build(int[] values)\n{\n    Node<int> first = null;\n    for (int i = values.Length - 1; i >= 0; i--)\n        first = new Node<int>(values[i], first);\n    return first;\n}\n\nstatic string Show(Node<int> lst)\n{\n    string s = \"\";\n    while (lst != null)\n    {\n        s += lst.GetValue() + \" → \";\n        lst = lst.GetNext();\n    }\n    return s + \"null\";\n}\n\nstatic void Main()\n{\n    Node<int> lst = Build(new int[] { 3, 8, 5, 3, 6, 8, 6, 5 });\n    Console.WriteLine(\"lst: \" + Show(lst));\n    Console.WriteLine(\"What(lst, 6) = \" + What(lst, 6));\n    Console.WriteLine(\"What(lst, 4) = \" + What(lst, 4));\n    for (Node<int> p = lst; p != null; p = p.GetNext())\n        Console.Write(What(p.GetNext(), p.GetValue()) + \" \");\n    Console.WriteLine();\n    Console.WriteLine(\"Guess(lst) = \" + Guess(lst));\n}",
+                "trace": {
+                  "code": "public static int What(Node<int> lst, int x)\n{\n    if (lst == null)\n        return 0;                    // x لم يظهر\n    if (lst.GetValue() == x)\n        return 1;                    // أوّل ظهور: المكان 1 من هنا\n    int r = What(lst.GetNext(), x);\n    if (r == 0)\n        return 0;\n    return r + 1;\n}\n\npublic static int Guess(Node<int> lst)\n{\n    if (lst == null)\n        return 0;\n    int d = What(lst.GetNext(), lst.GetValue());   // بُعد الظهور التالي لنفس القيمة\n    int r = Guess(lst.GetNext());\n    if (d != 0 && (r == 0 || d < r))\n        return d;\n    return r;\n}",
+                  "program": "public static int What(Node<int> lst, int x)\n{\n    if (lst == null)\n        return 0;                    // x لم يظهر\n    if (lst.GetValue() == x)\n        return 1;                    // أوّل ظهور: المكان 1 من هنا\n    int r = What(lst.GetNext(), x);\n    if (r == 0)\n        return 0;\n    return r + 1;\n}\n\npublic static int Guess(Node<int> lst)\n{\n    if (lst == null)\n        return 0;\n    int d = What(lst.GetNext(), lst.GetValue());   // بُعد الظهور التالي لنفس القيمة\n    int r = Guess(lst.GetNext());\n    if (d != 0 && (r == 0 || d < r))\n        return d;\n    return r;\n}\n\nstatic void Main()\n{\n    Node<int> lst = new Node<int>(3, new Node<int>(8, new Node<int>(3)));\n    Console.WriteLine(Guess(lst));\n}",
+                  "given": "السلسلة `lst → 3 → 8 → 3 → null`.",
+                  "out": "2\n",
+                  "flow": {
+                    "calls": [
+                      [
+                        1,
+                        2
+                      ],
+                      null,
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2
+                      ],
+                      [
+                        1,
+                        2,
+                        5
+                      ],
+                      null,
+                      [
+                        1,
+                        2,
+                        5,
+                        6
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        5,
+                        6,
+                        7
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        5,
+                        6
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        5
+                      ],
+                      [
+                        1,
+                        2,
+                        5,
+                        8
+                      ],
+                      null,
+                      [
+                        1,
+                        2,
+                        5,
+                        8,
+                        9
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        5,
+                        8
+                      ],
+                      [
+                        1,
+                        2,
+                        5,
+                        8,
+                        10
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        5,
+                        8
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        5
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2
+                      ],
+                      null,
+                      null,
+                      [
+                        1
+                      ]
+                    ],
+                    "returns": [
+                      [
+                        8,
+                        "1"
+                      ],
+                      [
+                        11,
+                        "2"
+                      ],
+                      [
+                        20,
+                        "0"
+                      ],
+                      [
+                        23,
+                        "0"
+                      ],
+                      [
+                        29,
+                        "0"
+                      ],
+                      [
+                        33,
+                        "0"
+                      ],
+                      [
+                        36,
+                        "0"
+                      ],
+                      [
+                        39,
+                        "0"
+                      ],
+                      [
+                        42,
+                        "2"
+                      ]
+                    ]
+                  },
+                  "steps": JSON.parse(`[
+{"l":13,"n":"تبدأ العملية \`Guess\` مع \`lst\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"3","next":2}]},
+{"l":15,"n":"الشرط \`lst == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`What\` مع \`lst\` = الخلية التي قيمتها \`8\`، \`x = 3\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}]]},{"name":"What","vars":[["lst",{"t":"ref","id":2}],["x",{"t":"v","s":"3"}]]}]},
+{"l":3,"n":"الشرط \`lst == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`lst.GetValue() == x\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`What\` مع \`lst\` = الخلية التي قيمتها \`3\`، \`x = 3\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}]]},{"name":"What","vars":[["lst",{"t":"ref","id":2}],["x",{"t":"v","s":"3"}]]},{"name":"What","vars":[["lst",{"t":"ref","id":1}],["x",{"t":"v","s":"3"}]]}]},
+{"l":3,"n":"الشرط \`lst == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`lst.GetValue() == x\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`What\` تُعيد \`1\`.","o":0},
+{"l":7,"n":"\`r = 1\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}]]},{"name":"What","vars":[["lst",{"t":"ref","id":2}],["x",{"t":"v","s":"3"}],["r",{"t":"v","s":"1"}]]}]},
+{"l":8,"n":"الشرط \`r == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"العملية \`What\` تُعيد \`2\`.","o":0},
+{"l":17,"n":"\`d = 2\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}]]}]},
+{"l":13,"n":"تبدأ العملية \`Guess\` مع \`lst\` = الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":2}]]}]},
+{"l":15,"n":"الشرط \`lst == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`What\` مع \`lst\` = الخلية التي قيمتها \`3\`، \`x = 8\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":2}]]},{"name":"What","vars":[["lst",{"t":"ref","id":1}],["x",{"t":"v","s":"8"}]]}]},
+{"l":3,"n":"الشرط \`lst == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`lst.GetValue() == x\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`What\` مع \`lst\` = \`null\`، \`x = 8\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":2}]]},{"name":"What","vars":[["lst",{"t":"ref","id":1}],["x",{"t":"v","s":"8"}]]},{"name":"What","vars":[["lst",{"t":"null"}],["x",{"t":"v","s":"8"}]]}]},
+{"l":3,"n":"الشرط \`lst == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`What\` تُعيد \`0\`.","o":0},
+{"l":7,"n":"\`r = 0\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":2}]]},{"name":"What","vars":[["lst",{"t":"ref","id":1}],["x",{"t":"v","s":"8"}],["r",{"t":"v","s":"0"}]]}]},
+{"l":8,"n":"الشرط \`r == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"العملية \`What\` تُعيد \`0\`.","o":0},
+{"l":17,"n":"\`d = 0\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":2}],["d",{"t":"v","s":"0"}]]}]},
+{"l":13,"n":"تبدأ العملية \`Guess\` مع \`lst\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":2}],["d",{"t":"v","s":"0"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":1}]]}]},
+{"l":15,"n":"الشرط \`lst == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`What\` مع \`lst\` = \`null\`، \`x = 3\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":2}],["d",{"t":"v","s":"0"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":1}]]},{"name":"What","vars":[["lst",{"t":"null"}],["x",{"t":"v","s":"3"}]]}]},
+{"l":3,"n":"الشرط \`lst == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`What\` تُعيد \`0\`.","o":0},
+{"l":17,"n":"\`d = 0\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":2}],["d",{"t":"v","s":"0"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":1}],["d",{"t":"v","s":"0"}]]}]},
+{"l":13,"n":"تبدأ العملية \`Guess\` مع \`lst\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":2}],["d",{"t":"v","s":"0"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":1}],["d",{"t":"v","s":"0"}]]},{"name":"Guess","vars":[["lst",{"t":"null"}]]}]},
+{"l":15,"n":"الشرط \`lst == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":16,"n":"العملية \`Guess\` تُعيد \`0\`.","o":0},
+{"l":18,"n":"\`r = 0\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":2}],["d",{"t":"v","s":"0"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":1}],["d",{"t":"v","s":"0"}],["r",{"t":"v","s":"0"}]]}]},
+{"l":19,"n":"الشرط \`d != 0 && (r == 0 || d < r)\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":21,"n":"العملية \`Guess\` تُعيد \`0\`.","o":0},
+{"l":18,"n":"\`r = 0\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":2}],["d",{"t":"v","s":"0"}],["r",{"t":"v","s":"0"}]]}]},
+{"l":19,"n":"الشرط \`d != 0 && (r == 0 || d < r)\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":21,"n":"العملية \`Guess\` تُعيد \`0\`.","o":0},
+{"l":18,"n":"\`r = 0\`.","o":0,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]},{"name":"Guess","vars":[["lst",{"t":"ref","id":3}],["d",{"t":"v","s":"2"}],["r",{"t":"v","s":"0"}]]}]},
+{"l":19,"n":"الشرط \`d != 0 && (r == 0 || d < r)\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":20,"n":"العملية \`Guess\` تُعيد \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`2\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["lst",{"t":"ref","id":3}]]}]}
+]`)
+                },
+                "hints": [
+                  "في `What` يوجد شرطا توقف. ماذا يعني كل واحد منهما؟ وأيهما يوقف التراجعية في `What(lst, 6)`؟",
+                  "ماذا تفعل الحلقة بالقيمة `r` التي وصلتها؟ افصل بين حالتين: `r` تساوي 0، و `r` لا تساوي 0.",
+                  "في `Guess` ارسم جدولًا فيه ثلاثة أعمدة: `d` و `r` وما أعادته العملية. عمود `d` تملأه بأي ترتيب، أما `r` فتملأه من آخر السلسلة إلى أولها."
+                ],
+                "after": [
+                  {
+                    "kind": "chain",
+                    "label": "⁦lst⁩ بعد ⁦Guess⁩: لم تتغيّر",
+                    "items": [
+                      3,
+                      8,
+                      5,
+                      3,
+                      6,
+                      8,
+                      6,
+                      5
+                    ],
+                    "pointers": [
+                      [
+                        "lst",
+                        0
+                      ]
+                    ]
+                  }
+                ],
+                "efficiency": "نسمّي عدد الحلقات `n`. أسوأ حالة للعملية `What`: القيمة غير موجودة، فنمرّ على كل الحلقات: `O(n)`. تستدعي `Guess` العملية `What` لكل حلقة. إذا كانت كل القيم مختلفة نحصل على `(n − 1) + (n − 2) + … + 0`، إذن `O(n²)`.",
+                "tests": [
+                  {
+                    "given": "سلسلة السؤال: `What(lst, 6)` ثم `Guess(lst)`",
+                    "result": "`5 ↵ 2`"
+                  },
+                  {
+                    "given": "سلسلة فارغة (`null`)",
+                    "result": "`0`"
+                  },
+                  {
+                    "given": "كل القيم مختلفة: `1 → 2 → 3`",
+                    "result": "`0`"
+                  },
+                  {
+                    "given": "قيمتان متساويتان متجاورتان: `4 → 7 → 7`",
+                    "result": "`1`"
+                  },
+                  {
+                    "given": "القيمة في الحلقة الأولى: `What(lst, 3)`",
+                    "result": "`1`"
+                  }
+                ],
+                "mistakes": [
+                  "إضافة 1 أيضًا عندما `r` يساوي 0: عندها تُعيد `What` عددًا لقيمة غير موجودة.",
+                  "متابعة `What` بعد أول ظهور: `return 1` ينهي الاستدعاء، والظهور الثاني لا يؤثّر.",
+                  "ملء `r` من البداية إلى النهاية: `r` هو جواب بقية السلسلة، فنعرفه فقط في طريق العودة.",
+                  "اعتبار 0 أصغر بُعد: الشرط `d != 0` يستثنيه، لأن 0 يعني أن القيمة لم تظهر بعد هذه الحلقة."
+                ],
+                "alternative": {
+                  "why": "العملية نفسها بأمر `while` بدل التراجعية. نقف على كل حلقة، ونعدّ الخطوات حتى الظهور التالي لقيمتها، ونحفظ أصغر عدد. النجاعة هي نفسها: `O(n²)` في أسوأ حالة.",
+                  "code": "public static int GuessLoops(Node<int> lst)\n{\n    int min = 0;\n    while (lst != null)\n    {\n        int d = 1;\n        Node<int> pos = lst.GetNext();\n        while (pos != null && pos.GetValue() != lst.GetValue())\n        {\n            d++;\n            pos = pos.GetNext();\n        }\n        if (pos != null && (min == 0 || d < min))\n            min = d;\n        lst = lst.GetNext();\n    }\n    return min;\n}"
+                },
+                "runs": true
+              },
+              "fallback": {
+                "text": "حل السؤال: What(lst, 6): ننزل على الحلقات 3، 8، 5، 3، ونصل إلى 6 التي تُعيد 1. في العودة كل حلقة تزيد 1: 2 ثم 3 ثم 4 ثم 5. إذا لم تظهر القيمة، نصل إلى null التي تُعيد 0. كل حلقة ترى 0 وتُعيد 0، فلا يصبح الجواب عددًا آخر. الشرح: What تُعيد مكان أول ظهور للقيمة x، و 0 إذا لم تظهر. في Guess العدد d هو البُعد من الحلقة إلى الظهور التالي لقيمتها. للحلقات بالترتيب: 3، 4، 5، 0، 2، 0، 0، 0. نملأ r من النهاية: الحلقات الثلاث الأخيرة تُعيد 0، والحلقة الخامسة تُعيد 2. كل حلقة قبلها عندها d صفر أو أكبر من 2، فتُعيد 2. الشرح: Guess تُعيد أصغر بُعد بين حلقتين متساويتين في القيمة، و 0 إذا كانت كل القيم مختلفة. جرّب بنفسك في المحرّر: البرنامج التالي يطبع d لكل حلقة. «تشغيل مرئي» يعرض الاستدعاءات واحدًا واحدًا."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-h05",
+              "type": "heading",
+              "level": 2,
+              "text": "سؤال مشابه من إعداد الكتاب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-h06",
+              "type": "callout",
+              "kind": "warning",
+              "title": "ليس سؤال بجروت",
+              "spans": [
+                {
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-h07",
+              "type": "heading",
+              "level": 3,
+              "text": "مستوى البجروت — لعبة القفز على الحجارة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-h08",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "كل حلقة هي حجر عليه عدد. من يقف على حجر عليه العدد "
+                },
+                {
+                  "text": "k",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " يقفز "
+                },
+                {
+                  "text": "k",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " أحجار إلى الأمام. أمامك العمليتان "
+                },
+                {
+                  "text": "Peek",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "What(lst, 4)",
+                  "text": "Mystery",
                   "dir": "ltr"
                 },
                 {
-                  "text": "، ويطبع لكل حلقة البُعد "
+                  "text": ". (1) ماذا يطبع السطر "
                 },
                 {
-                  "text": "d",
+                  "text": "Console.WriteLine(Mystery(lst))",
                   "dir": "ltr"
                 },
                 {
-                  "text": " الذي تحسبه "
+                  "text": " للسلسلة التي في الرسم؟ اعرض التتبّع. (2) اشرح في جملة واحدة ماذا تُعيد "
                 },
                 {
-                  "text": "Guess",
+                  "text": "Mystery",
                   "dir": "ltr"
                 },
                 {
-                  "text": "، ثم ما تُعيده "
+                  "text": ". (3) اكتب عملية "
                 },
                 {
-                  "text": "Guess(lst)",
+                  "text": "JumpSum",
                   "dir": "ltr"
                 },
                 {
-                  "text": ". في المحرّر جرّبوا «تشغيل مرئي» لتروا الاستدعاءات التراجعيّة."
+                  "text": " بلا تراجعية، تُعيد دائمًا نفس ما تُعيده "
+                },
+                {
+                  "text": "Mystery",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m06-l02-p02-b18",
+              "id": "m06-l02-p02-h09",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public static int What(Node<int> lst, int x)\n{\n    if (lst == null)\n        return 0;                    // x لم يظهر\n    if (lst.GetValue() == x)\n        return 1;                    // أوّل ظهور: المكان 1 من هنا\n    int r = What(lst.GetNext(), x);\n    if (r == 0)\n        return 0;\n    return r + 1;\n}\n\npublic static int Guess(Node<int> lst)\n{\n    if (lst == null)\n        return 0;\n    int d = What(lst.GetNext(), lst.GetValue());   // بُعد الظهور التالي لنفس القيمة\n    int r = Guess(lst.GetNext());\n    if (d != 0 && (r == 0 || d < r))\n        return d;\n    return r;\n}\n\n// بناء سلسلة حلقات من قيم بالترتيب، وعرضها\nstatic Node<int> Build(int[] values)\n{\n    Node<int> first = null;\n    for (int i = values.Length - 1; i >= 0; i--)\n        first = new Node<int>(values[i], first);\n    return first;\n}\n\nstatic string Show(Node<int> lst)\n{\n    string s = \"\";\n    while (lst != null)\n    {\n        s += lst.GetValue() + \" → \";\n        lst = lst.GetNext();\n    }\n    return s + \"null\";\n}\n\nstatic void Main()\n{\n    Node<int> lst = Build(new int[] { 3, 8, 5, 3, 6, 8, 6, 5 });\n    Console.WriteLine(\"lst: \" + Show(lst));\n    Console.WriteLine(\"What(lst, 6) = \" + What(lst, 6));\n    Console.WriteLine(\"What(lst, 4) = \" + What(lst, 4));\n    for (Node<int> p = lst; p != null; p = p.GetNext())\n        Console.Write(What(p.GetNext(), p.GetValue()) + \" \");\n    Console.WriteLine();\n    Console.WriteLine(\"Guess(lst) = \" + Guess(lst));\n}",
+              "code": "public static int Peek(Node<int> lst, int k)\n{\n    if (lst == null)\n        return 0;\n    if (k == 0)\n        return lst.GetValue();\n    return Peek(lst.GetNext(), k - 1);\n}\n\npublic static int Mystery(Node<int> lst)\n{\n    if (lst == null)\n        return 0;\n    return Peek(lst, lst.GetValue()) + Mystery(lst.GetNext());\n}\n\npublic static int JumpSum(Node<int> lst)",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-h10",
+              "type": "table",
+              "headers": [
+                "",
+                "التفصيل"
+              ],
+              "rows": [
+                [
+                  "المعطى",
+                  "سلسلة ⁦lst⁩ من أعداد أكبر من 0 أو تساوي 0، وقد تكون فارغة."
+                ],
+                [
+                  "المطلوب",
+                  "العدد الذي تُعيده ⁦Mystery(lst)⁩."
+                ],
+                [
+                  "هل يجب أن يبقى المبنى الأصلي؟",
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-h11",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "المثال",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "chain",
+                    "label": "المثال",
+                    "items": [
+                      2,
+                      3,
+                      1,
+                      5,
+                      4
+                    ],
+                    "pointers": [
+                      [
+                        "lst",
+                        0
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: سلسلة خلايا: 2 ← 3 ← 1 ← 5 ← 4 ← null (المثال)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static int Peek(Node<int> lst, int k)\n{\n    if (lst == null)\n        return 0;\n    if (k == 0)\n        return lst.GetValue();\n    return Peek(lst.GetNext(), k - 1);\n}\n\npublic static int Mystery(Node<int> lst)\n{\n    if (lst == null)\n        return 0;\n    return Peek(lst, lst.GetValue()) + Mystery(lst.GetNext());\n}\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> lst = new Node<int>(2, new Node<int>(3, new Node<int>(1, new Node<int>(5, new Node<int>(4)))));\n        Console.WriteLine(Mystery(lst));\n        Console.WriteLine(JumpSum(lst));\n        // المتوقّع:\n        //   10\n        //   10\n    }\n    {   // سلسلة فارغة\n        Node<int> lst = null;\n        Console.WriteLine(Mystery(lst));\n        Console.WriteLine(JumpSum(lst));\n        // المتوقّع:\n        //   0\n        //   0\n    }\n    {   // كل الأعداد 0: لا نتحرّك\n        Node<int> lst = new Node<int>(0, new Node<int>(0, new Node<int>(0)));\n        Console.WriteLine(Mystery(lst));\n        Console.WriteLine(JumpSum(lst));\n        // المتوقّع:\n        //   0\n        //   0\n    }\n    {   // كل الأعداد 1: 1 → 1 → 1\n        Node<int> lst = new Node<int>(1, new Node<int>(1, new Node<int>(1)));\n        Console.WriteLine(Mystery(lst));\n        Console.WriteLine(JumpSum(lst));\n        // المتوقّع:\n        //   2\n        //   2\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-h12",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل: لعبة القفز على الحجارة",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "Peek(lst, k)",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تتقدّم "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " حلقات وتُعيد القيمة هناك. إذا انتهت السلسلة قبل ذلك تُعيد 0."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "من 2 نصل إلى 1. من 3 نصل إلى 4. من 1 نصل إلى 5. من 5 ومن 4 نخرج من السلسلة، فنجمع 0. المجموع "
+                    },
+                    {
+                      "text": "1 + 4 + 5 = 10",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "الشرح: "
+                    },
+                    {
+                      "text": "Mystery",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تُعيد مجموع الأعداد التي على الأحجار التي نصل إليها، عندما نقفز مرة واحدة من كل حجر."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "بلا تراجعية: لكل حلقة "
+                    },
+                    {
+                      "text": "p",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نحرّك مؤشّرًا "
+                    },
+                    {
+                      "text": "r",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عددًا من الخطوات يساوي قيمة "
+                    },
+                    {
+                      "text": "p",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، أو حتى "
+                    },
+                    {
+                      "text": "null",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". إذا بقي "
+                    },
+                    {
+                      "text": "r",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " داخل السلسلة نجمع قيمته."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "يُطبع 10."
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static int JumpSum(Node<int> lst)\n{\n    int sum = 0;\n    for (Node<int> p = lst; p != null; p = p.GetNext())\n    {\n        Node<int> r = p;\n        int k = p.GetValue();\n        while (r != null && k > 0)\n        {\n            r = r.GetNext();\n            k--;\n        }\n        if (r != null)\n            sum += r.GetValue();\n    }\n    return sum;\n}",
+                "hints": [
+                  "ماذا تُعيد `Peek(lst, 0)`؟ وماذا تُعيد `Peek(lst, 1)`؟",
+                  "لكل حجر اكتب: إلى أي حجر نصل، وما العدد الذي عليه؟ إذا خرجنا من السلسلة، ماذا نجمع؟"
+                ],
+                "efficiency": "`O(n²)` في أسوأ حالة، حيث `n` عدد الحلقات: أعداد كبيرة على الأحجار، فنمرّ من كل حلقة حتى نهاية السلسلة.",
+                "tests": [
+                  {
+                    "given": "سلسلة فارغة",
+                    "result": "`0 ↵ 0`"
+                  },
+                  {
+                    "given": "كل الأعداد 0: لا نتحرّك",
+                    "result": "`0 ↵ 0`"
+                  },
+                  {
+                    "given": "كل الأعداد 1: `1 → 1 → 1`",
+                    "result": "`2 ↵ 2`"
+                  },
+                  {
+                    "given": "كل القفزات تخرج من السلسلة: `9 → 9`",
+                    "result": "`0 ↵ 0`"
+                  }
+                ],
+                "mistakes": [
+                  "بدء العدّ من الحلقة التالية: في `Peek` العدد `k = 0` يعني الحلقة نفسها.",
+                  "نسيان فحص `r != null`: القفز خارج السلسلة يوقف البرنامج بخطأ."
+                ]
+              },
+              "fallback": {
+                "text": "حل السؤال: Peek(lst, k) تتقدّم k حلقات وتُعيد القيمة هناك. إذا انتهت السلسلة قبل ذلك تُعيد 0. من 2 نصل إلى 1. من 3 نصل إلى 4. من 1 نصل إلى 5. من 5 ومن 4 نخرج من السلسلة، فنجمع 0. المجموع 1 + 4 + 5 = 10. الشرح: Mystery تُعيد مجموع الأعداد التي على الأحجار التي نصل إليها، عندما نقفز مرة واحدة من كل حجر. بلا تراجعية: لكل حلقة p نحرّك مؤشّرًا r عددًا من الخطوات يساوي قيمة p، أو حتى null. إذا بقي r داخل السلسلة نجمع قيمته."
+              },
               "origin": "teacher-enrichment"
             }
           ]
@@ -1105,6 +2119,37 @@ const m06: ContentModule = {
             "sourceNote": "علم الحاسوب، نموذج 899271، الفصل الأوّل: مبنى المعطيات — امتحان تجريبي 3"
           },
           "blocks": [
+            {
+              "id": "m06-l02-p03-h01",
+              "type": "table",
+              "headers": [
+                "بطاقة السؤال",
+                ""
+              ],
+              "rows": [
+                [
+                  "المصدر",
+                  "امتحان تجريبي 3، السؤال 3 (تجريبي، ليس بجروت رسميًّا)"
+                ],
+                [
+                  "الموضوع",
+                  "شجرة ثنائية: معلومة تنزل مع التراجعية ونتيجة تصعد"
+                ],
+                [
+                  "المهارات",
+                  "عملية مساعدة مع معامل إضافي، أكبر قيمة على كل المسارات، بناء شجرة حسب شروط، معاملة خاصة للجذر"
+                ],
+                [
+                  "المستوى (تقدير الكتاب)",
+                  "متقدّم"
+                ],
+                [
+                  "راجع قبل الحل",
+                  "في كتاب «مبنى المعطيات»: الوحدة 6، صفحة «المبنى التراجعي: مجموع القيم وعدد الخلايا»؛ الوحدة 6، صفحة «ارتفاع الشجرة»؛ الوحدة 6، صفحة «الشجرة الثنائية ومصطلحاتها»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m06-l02-p03-b01",
               "type": "text",
@@ -1334,6 +2379,64 @@ const m06: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m06-l02-p03-h02",
+              "type": "heading",
+              "level": 3,
+              "text": "قبل أن تكتب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p03-h03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "مرّر إصبعك على المسار الملوّن، وقل عند كل ضلع: يمين أو يسار. متى تقول «انعطاف»؟ ماذا يجب أن تتذكّر من الضلع السابق؟"
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p03-h04",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "شجرة المثال: المسار الذي أبرزه الامتحان",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "tree",
+                    "label": "أرقام العقد كما في السؤال",
+                    "tree": [
+                      1,
+                      2,
+                      [
+                        3,
+                        [
+                          4,
+                          6,
+                          7
+                        ],
+                        5
+                      ]
+                    ],
+                    "hi": [
+                      "",
+                      "R",
+                      "RL",
+                      "RLR"
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: شجرة ثنائية (أرقام العقد كما في السؤال)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m06-l02-p03-b08",
               "type": "practice",
               "reveal": true,
@@ -1353,10 +2456,10 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "ما أصغر ⁦K⁩ تكون شجرة المثال لأجله «شجرة تعرّج ⁦K⁩»؟",
-                "answer": "2",
+                "prompt": "في شجرة أخرى 6 عقد، ولكل عقدة ابن واحد على الأكثر. ننزل من الجذر هكذا: يمين، يسار، يسار، يمين، يسار. ما أصغر ⁦K⁩ تكون هذه الشجرة لأجله «شجرة تعرّج ⁦K⁩»؟",
+                "answer": "3",
                 "feedback": {
-                  "explanation": "المسارات من الجذر إلى الأوراق: ⁦1 → 2⁩ (0 انعطافات)، ⁦1 → 3 → 5⁩ (يمين، يمين: 0)، ⁦1 → 3 → 4 → 6⁩ (1)، ⁦1 → 3 → 4 → 7⁩ (يمين، يسار، يمين: 2).\nأكبر عدد انعطافات في مسار هو 2، فهي «شجرة تعرّج 2» وليست «شجرة تعرّج 1». إذن ⁦K = 2⁩."
+                  "explanation": "في الشجرة مسار واحد من الجذر إلى الورقة. نقارن كل ضلعين متجاورين:\nيمين ثم يسار: انعطاف. يسار ثم يسار: ليس انعطافًا. يسار ثم يمين: انعطاف. يمين ثم يسار: انعطاف.\nالمجموع 3 انعطافات. إذن هي «شجرة تعرّج 3»، وليست «شجرة تعرّج 2»."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1381,7 +2484,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "كل شجرة لكل عقدة فيها ابن واحد على الأكثر، وكل الأبناء فيها أبناء يمنى، هي «شجرة تعرّج 0».",
+                "prompt": "شجرة كل عقدة فيها إمّا ورقة وإمّا لها ابن أيمن فقط هي «شجرة تعرّج 0».",
                 "answer": true,
                 "feedback": {
                   "explanation": "في شجرة كهذه مسار واحد من الجذر إلى الورقة، وكل أضلاعه تتّجه يمينًا. لا يوجد فيه أيّ تغيير اتّجاه، أي 0 انعطافات.\nإذن هي «شجرة تعرّج 0» (ولذلك أيضًا «شجرة تعرّج K» لكل K)."
@@ -1395,7 +2498,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(ب) ما تعقيد ⁦IsZigzagK⁩ التي تمرّ على الشجرة مرّة واحدة بعمليّة مساعدة تراجعيّة (شجرة فيها ⁦n⁩ عقد)؟",
+                "prompt": "(ب) كتبنا ⁦IsZigzagK⁩ بعمليّة مساعدة تراجعيّة: كل استدعاء يفحص عقدة، ثم تستدعي العمليّة نفسها لكل ابن موجود. ما التعقيد لشجرة فيها ⁦n⁩ عقد؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1425,164 +2528,563 @@ const m06: ContentModule = {
               "id": "m06-l02-p03-b13",
               "type": "heading",
               "level": 3,
-              "text": "الحل المقترح: برنامج كامل",
+              "text": "اكتب حلّك، ثم افتح الحل",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m06-l02-p03-b14",
+              "id": "m06-l02-p03-b16",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال 3",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "في البند أ نحتاج إلى 9 عقد في 4 مستويات. شجرة ممكنة تظهر في الرسم بعد التشغيل، وهناك أشجار صحيحة أخرى."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "نفحص مساراتها: يسار يسار يسار (0 انعطافات)، يسار يمين يمين (1)، يمين يسار (1)، يمين يمين (0)."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "في البند ب نكتب عملية مساعدة "
+                    },
+                    {
+                      "text": "MaxTurns(t, dir)",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". المعامل "
+                    },
+                    {
+                      "text": "dir",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " هو اتجاه الضلع إلى "
+                    },
+                    {
+                      "text": "t",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": يسار هو 1، ويمين هو 2، والجذر 0."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "ورقة تُعيد 0. لا توجد أضلاع بعدها."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "لكل ابن موجود نستدعي العملية ونضيف 1 إذا تغيّر الاتجاه. نحفظ الأكبر في "
+                    },
+                    {
+                      "text": "best",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "IsZigzagK",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تبدأ من الجذر مع الاتجاه 0، وتفحص أن النتيجة لا تزيد عن "
+                    },
+                    {
+                      "text": "K",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "// أكبر عدد انعطافات في مسار من t إلى ورقة؛ dir: اتّجاه الضلع إلى t (0 للجذر، 1 يسار، 2 يمين)\npublic static int MaxTurns(BinNode<int> t, int dir)\n{\n    int best = 0;                                   // ورقة: لا أضلاع بعدها\n    if (t.HasLeft())\n    {\n        int m = MaxTurns(t.GetLeft(), 1);\n        if (dir == 2) m++;                          // يمين ثم يسار: انعطاف\n        if (m > best) best = m;\n    }\n    if (t.HasRight())\n    {\n        int m = MaxTurns(t.GetRight(), 2);\n        if (dir == 1) m++;                          // يسار ثم يمين: انعطاف\n        if (m > best) best = m;\n    }\n    return best;\n}\n\n// ب: هل كل مسار من الجذر إلى ورقة فيه K انعطافات على الأكثر؟\npublic static bool IsZigzagK(BinNode<int> root, int K)\n{\n    return MaxTurns(root, 0) <= K;\n}\n\nstatic int Count(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Count(t.GetLeft()) + Count(t.GetRight());\n}\n\nstatic int Levels(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Math.Max(Levels(t.GetLeft()), Levels(t.GetRight()));\n}\n\nstatic void Main()\n{\n    // شجرة المثال (العقد مرقّمة 1–7)\n    BinNode<int> n4 = new BinNode<int>(new BinNode<int>(6), 4, new BinNode<int>(7));\n    BinNode<int> n3 = new BinNode<int>(n4, 3, new BinNode<int>(5));\n    BinNode<int> ex = new BinNode<int>(new BinNode<int>(2), 1, n3);\n    Console.WriteLine(\"المثال: MaxTurns = \" + MaxTurns(ex, 0));\n    Console.WriteLine(\"IsZigzagK(ex, 1) = \" + IsZigzagK(ex, 1));\n    Console.WriteLine(\"IsZigzagK(ex, 2) = \" + IsZigzagK(ex, 2));\n    Console.WriteLine(\"IsZigzagK(ex, 3) = \" + IsZigzagK(ex, 3));\n\n    // أ: شجرة تعرّج 1 فيها 9 عقد و 4 مستويات\n    BinNode<int> a2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(8), 4, null), 2,\n                                       new BinNode<int>(null, 5, new BinNode<int>(9)));\n    BinNode<int> a3 = new BinNode<int>(new BinNode<int>(6), 3, new BinNode<int>(7));\n    BinNode<int> a = new BinNode<int>(a2, 1, a3);\n    Console.WriteLine(\"أ: عقد = \" + Count(a) + \"، مستويات = \" + Levels(a));\n    Console.WriteLine(\"IsZigzagK(a, 1) = \" + IsZigzagK(a, 1));\n    Console.WriteLine(\"IsZigzagK(a, 0) = \" + IsZigzagK(a, 0));\n}",
+                "trace": {
+                  "code": "public static int MaxTurns(BinNode<int> t, int dir)\n{\n    int best = 0;                                   // ورقة: لا أضلاع بعدها\n    if (t.HasLeft())\n    {\n        int m = MaxTurns(t.GetLeft(), 1);\n        if (dir == 2) m++;                          // يمين ثم يسار: انعطاف\n        if (m > best) best = m;\n    }\n    if (t.HasRight())\n    {\n        int m = MaxTurns(t.GetRight(), 2);\n        if (dir == 1) m++;                          // يسار ثم يمين: انعطاف\n        if (m > best) best = m;\n    }\n    return best;\n}\n\npublic static bool IsZigzagK(BinNode<int> root, int K)\n{\n    return MaxTurns(root, 0) <= K;\n}",
+                  "program": "public static int MaxTurns(BinNode<int> t, int dir)\n{\n    int best = 0;                                   // ورقة: لا أضلاع بعدها\n    if (t.HasLeft())\n    {\n        int m = MaxTurns(t.GetLeft(), 1);\n        if (dir == 2) m++;                          // يمين ثم يسار: انعطاف\n        if (m > best) best = m;\n    }\n    if (t.HasRight())\n    {\n        int m = MaxTurns(t.GetRight(), 2);\n        if (dir == 1) m++;                          // يسار ثم يمين: انعطاف\n        if (m > best) best = m;\n    }\n    return best;\n}\n\npublic static bool IsZigzagK(BinNode<int> root, int K)\n{\n    return MaxTurns(root, 0) <= K;\n}\n\nstatic void Main()\n{\n    BinNode<int> root = new BinNode<int>(null, 1, new BinNode<int>(new BinNode<int>(3), 2, new BinNode<int>(4)));\n    Console.WriteLine(IsZigzagK(root, 0));\n}",
+                  "given": "للجذر 1 ابن أيمن فقط قيمته 2، وله ابنان: 3 و 4. القيمة `K = 0`.",
+                  "out": "False\n",
+                  "flow": {
+                    "calls": [
+                      [
+                        1,
+                        2
+                      ],
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5
+                      ],
+                      null,
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      null,
+                      null,
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4,
+                        6
+                      ],
+                      null,
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      null,
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2
+                      ],
+                      [
+                        1
+                      ]
+                    ],
+                    "returns": [
+                      [
+                        12,
+                        "0"
+                      ],
+                      [
+                        23,
+                        "0"
+                      ],
+                      [
+                        27,
+                        "1"
+                      ],
+                      [
+                        32,
+                        "1"
+                      ],
+                      [
+                        33,
+                        "false"
+                      ]
+                    ]
+                  },
+                  "steps": JSON.parse(`[
+{"l":19,"n":"تبدأ العملية \`IsZigzagK\` مع \`root\` = الخلية التي قيمتها \`1\`، \`K = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"2","l":1,"r":2},{"id":4,"k":"bin","v":"1","l":null,"r":3}]},
+{"l":1,"n":"تبدأ العملية \`MaxTurns\` مع \`t\` = الخلية التي قيمتها \`1\`، \`dir = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"\`best = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"الشرط \`t.HasLeft()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"الشرط \`t.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`MaxTurns\` مع \`t\` = الخلية التي قيمتها \`2\`، \`dir = 2\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":3}],["dir",{"t":"v","s":"2"}]]}]},
+{"l":3,"n":"\`best = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":3}],["dir",{"t":"v","s":"2"}],["best",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"الشرط \`t.HasLeft()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`MaxTurns\` مع \`t\` = الخلية التي قيمتها \`3\`، \`dir = 1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":3}],["dir",{"t":"v","s":"2"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":1}],["dir",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"\`best = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":3}],["dir",{"t":"v","s":"2"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":1}],["dir",{"t":"v","s":"1"}],["best",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"الشرط \`t.HasLeft()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"الشرط \`t.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":16,"n":"العملية \`MaxTurns\` تُعيد \`0\`.","o":0},
+{"l":6,"n":"\`m = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":3}],["dir",{"t":"v","s":"2"}],["best",{"t":"v","s":"0"}],["m",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"الشرط \`dir == 2\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"قيمة \`m\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":3}],["dir",{"t":"v","s":"2"}],["best",{"t":"v","s":"0"}],["m",{"t":"v","s":"1"}]]}]},
+{"l":8,"n":"الشرط \`m > best\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`best = 1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":3}],["dir",{"t":"v","s":"2"}],["best",{"t":"v","s":"1"}],["m",{"t":"v","s":"1"}]]}]},
+{"l":10,"n":"الشرط \`t.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":3}],["dir",{"t":"v","s":"2"}],["best",{"t":"v","s":"1"}]]}]},
+{"l":1,"n":"تبدأ العملية \`MaxTurns\` مع \`t\` = الخلية التي قيمتها \`4\`، \`dir = 2\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":3}],["dir",{"t":"v","s":"2"}],["best",{"t":"v","s":"1"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":2}],["dir",{"t":"v","s":"2"}]]}]},
+{"l":3,"n":"\`best = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":3}],["dir",{"t":"v","s":"2"}],["best",{"t":"v","s":"1"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":2}],["dir",{"t":"v","s":"2"}],["best",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"الشرط \`t.HasLeft()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"الشرط \`t.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":16,"n":"العملية \`MaxTurns\` تُعيد \`0\`.","o":0},
+{"l":12,"n":"\`m = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":3}],["dir",{"t":"v","s":"2"}],["best",{"t":"v","s":"1"}],["m",{"t":"v","s":"0"}]]}]},
+{"l":13,"n":"الشرط \`dir == 1\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":14,"n":"الشرط \`m > best\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":16,"n":"العملية \`MaxTurns\` تُعيد \`1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":3}],["dir",{"t":"v","s":"2"}],["best",{"t":"v","s":"1"}]]}]},
+{"l":12,"n":"\`m = 1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"0"}],["m",{"t":"v","s":"1"}]]}]},
+{"l":13,"n":"الشرط \`dir == 1\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":14,"n":"الشرط \`m > best\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":14,"n":"\`best = 1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"1"}],["m",{"t":"v","s":"1"}]]}]},
+{"l":16,"n":"العملية \`MaxTurns\` تُعيد \`1\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]},{"name":"MaxTurns","vars":[["t",{"t":"ref","id":4}],["dir",{"t":"v","s":"0"}],["best",{"t":"v","s":"1"}]]}]},
+{"l":21,"n":"العملية \`IsZigzagK\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]},{"name":"IsZigzagK","vars":[["root",{"t":"ref","id":4}],["K",{"t":"v","s":"0"}]]}]},
+{"l":0,"n":"نطبع: \`False\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":4}]]}]}
+]`)
+                },
+                "hints": [
+                  "عندما تقف على عقدة وتريد النزول إلى ابنها، ما المعلومة الناقصة كي تعرف إن كان هذا انعطافًا؟",
+                  "العملية المطلوبة تتلقّى الشجرة و `K` فقط. اكتب عملية مساعدة تتلقّى أيضًا الاتجاه الذي وصلنا منه. أي قيمة تعطيها للجذر؟",
+                  "اطلب من كل ابن أكبر عدد انعطافات تحته، وأضف 1 إذا كان النزول إليه انعطافًا. خذ الأكبر من الاثنين."
+                ],
+                "after": [
+                  {
+                    "kind": "tree",
+                    "label": "البند أ: 9 عقد، 4 مستويات",
+                    "tree": [
+                      1,
+                      [
+                        2,
+                        [
+                          4,
+                          8,
+                          null
+                        ],
+                        [
+                          5,
+                          null,
+                          9
+                        ]
+                      ],
+                      [
+                        3,
+                        6,
+                        7
+                      ]
+                    ]
+                  }
+                ],
+                "efficiency": "نسمّي عدد العقد `n`. نزور كل عقدة مرة واحدة، وفي كل زيارة عمل ثابت: `O(n)`. عدد الاستدعاءات المفتوحة معًا لا يزيد عن عدد مستويات الشجرة.",
+                "tests": [
+                  {
+                    "given": "شجرة السؤال مع `K = 1` ثم `K = 2`",
+                    "result": "`False ↵ True`"
+                  },
+                  {
+                    "given": "شجرة البند أ مع `K = 1`",
+                    "result": "`True ↵ 9 4`"
+                  },
+                  {
+                    "given": "عقدة واحدة مع `K = 0`",
+                    "result": "`True`"
+                  },
+                  {
+                    "given": "جذر مع ابنين، `K = 0`: لا يوجد انعطاف عند الجذر",
+                    "result": "`True`"
+                  },
+                  {
+                    "given": "مسار واحد: يسار، يمين، يسار، مع `K = 2` ثم `K = 1`",
+                    "result": "`True ↵ False`"
+                  }
+                ],
+                "mistakes": [
+                  "إعطاء الجذر اتجاهًا يسارًا أو يمينًا: الضلع الأول يُعدّ انعطافًا بالخطأ. الجذر يحتاج إلى قيمة ثالثة.",
+                  "جمع انعطافات الابنين بدل أخذ الأكبر: المسار ينزل إلى ابن واحد فقط في كل مرة.",
+                  "فحص `== K` بدل `<= K`: الشجرة قد يكون فيها أقل من `K` انعطافات.",
+                  "رسم شجرة في البند أ فيها 5 مستويات أو أكثر: السؤال يطلب 4 مستويات على الأكثر. المستويات تُعدّ مع الجذر."
+                ],
+                "alternative": {
+                  "why": "ننزل مع عدد الانعطافات الذي بقي لنا. كل انعطاف يُنقص 1. إذا صار العدد سالبًا نُعيد `false` فورًا، ولا نفحص بقية الشجرة. المعامل `left` هو عدد الانعطافات الذي بقي، و `dir` هو الاتجاه كما في الحل الأول. نبدأ من الجذر مع 0 و `K`.",
+                  "code": "public static bool IsZigzagByCheck(BinNode<int> root, int K)\n{\n    return Check(root, 0, K);\n}\n\npublic static bool Check(BinNode<int> t, int dir, int left)\n{\n    if (t == null)\n        return true;\n    if (left < 0)\n        return false;\n    int goLeft = left, goRight = left;\n    if (dir == 2)\n        goLeft--;\n    if (dir == 1)\n        goRight--;\n    return Check(t.GetLeft(), 1, goLeft) && Check(t.GetRight(), 2, goRight);\n}"
+                },
+                "runs": true
+              },
+              "fallback": {
+                "text": "حل السؤال: في البند أ نحتاج إلى 9 عقد في 4 مستويات. شجرة ممكنة تظهر في الرسم بعد التشغيل، وهناك أشجار صحيحة أخرى. نفحص مساراتها: يسار يسار يسار (0 انعطافات)، يسار يمين يمين (1)، يمين يسار (1)، يمين يمين (0). في البند ب نكتب عملية مساعدة MaxTurns(t, dir). المعامل dir هو اتجاه الضلع إلى t: يسار هو 1، ويمين هو 2، والجذر 0. ورقة تُعيد 0. لا توجد أضلاع بعدها. لكل ابن موجود نستدعي العملية ونضيف 1 إذا تغيّر الاتجاه. نحفظ الأكبر في best. IsZigzagK تبدأ من الجذر مع الاتجاه 0، وتفحص أن النتيجة لا تزيد عن K."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p03-h05",
+              "type": "heading",
+              "level": 2,
+              "text": "سؤال مشابه من إعداد الكتاب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p03-h06",
               "type": "callout",
-              "kind": "tip",
-              "title": "فكرة الحل",
+              "kind": "warning",
+              "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "أ.",
-                  "style": "strong"
-                },
-                {
-                  "text": " مثال لـ «شجرة تعرّج 1» فيها 9 عقد و 4 مستويات في الجدول التالي. مساراتها: "
-                },
-                {
-                  "text": "1 → 2 → 4 → 8",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " (يسار، يسار، يسار: 0 انعطافات)، "
-                },
-                {
-                  "text": "1 → 2 → 5 → 9",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " (يسار، يمين، يمين: 1)، "
-                },
-                {
-                  "text": "1 → 3 → 6",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " (يمين، يسار: 1)، "
-                },
-                {
-                  "text": "1 → 3 → 7",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " (يمين، يمين: 0). هناك أشجار صحيحة أخرى. "
-                },
-                {
-                  "text": "ب.",
-                  "style": "strong"
-                },
-                {
-                  "text": " عمليّة مساعدة تراجعيّة "
-                },
-                {
-                  "text": "MaxTurns(t, dir)",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " تُعيد أكبر عدد انعطافات في مسار من "
-                },
-                {
-                  "text": "t",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " إلى ورقة، حيث "
-                },
-                {
-                  "text": "dir",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " هو اتّجاه الضلع الذي وصلنا به إلى "
-                },
-                {
-                  "text": "t",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " (0 للجذر، 1 يسار، 2 يمين): النزول إلى الابن الأيسر يضيف انعطافًا إذا كان "
-                },
-                {
-                  "text": "dir",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " يمينًا، والنزول إلى الأيمن يضيف انعطافًا إذا كان "
-                },
-                {
-                  "text": "dir",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " يسارًا. الشجرة «شجرة تعرّج "
-                },
-                {
-                  "text": "K",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "» إذا كان "
-                },
-                {
-                  "text": "MaxTurns(root, 0) ≤ K",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m06-l02-p03-b15",
+              "id": "m06-l02-p03-h07",
+              "type": "heading",
+              "level": 3,
+              "text": "مستوى البجروت — لوحة الكرات",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p03-h08",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لعبة لوحة الكرات هي شجرة ثنائية. الكرة تبدأ من الجذر وتنزل حتى ورقة. ورقة «رابحة» هي ورقة نصل إليها بعدد خطوات إلى اليمين أكبر من عدد الخطوات إلى اليسار. اكتب عملية تُعيد عدد الأوراق الرابحة. يمكن أن تكتب عملية مساعدة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p03-h09",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "public static int RightExits(BinNode<int> t)",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p03-h10",
               "type": "table",
               "headers": [
-                "العقدة",
-                "الابن الأيسر",
-                "الابن الأيمن"
+                "",
+                "التفصيل"
               ],
               "rows": [
                 [
-                  "1 (الجذر)",
-                  "2",
-                  "3"
+                  "المعطى",
+                  "شجرة ثنائية ⁦t⁩ غير فارغة."
                 ],
                 [
-                  "2",
-                  "4",
-                  "5"
+                  "المطلوب",
+                  "عدد الأوراق الرابحة."
                 ],
                 [
-                  "3",
-                  "6",
-                  "7"
-                ],
-                [
-                  "4",
-                  "8",
-                  "لا يوجد"
-                ],
-                [
-                  "5",
-                  "لا يوجد",
-                  "9"
-                ],
-                [
-                  "6، 7، 8، 9",
-                  "أوراق",
-                  "أوراق"
+                  "هل يجب أن يبقى المبنى الأصلي؟",
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m06-l02-p03-b16",
+              "id": "m06-l02-p03-h11",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "المثال",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "tree",
+                    "label": "المثال: ورقتان رابحتان، 6 و 7",
+                    "tree": [
+                      1,
+                      [
+                        2,
+                        4,
+                        [
+                          5,
+                          null,
+                          6
+                        ]
+                      ],
+                      [
+                        3,
+                        null,
+                        7
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: شجرة ثنائية (المثال: ورقتان رابحتان، 6 و 7)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p03-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p03-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// أكبر عدد انعطافات في مسار من t إلى ورقة؛ dir: اتّجاه الضلع إلى t (0 للجذر، 1 يسار، 2 يمين)\npublic static int MaxTurns(BinNode<int> t, int dir)\n{\n    int best = 0;                                   // ورقة: لا أضلاع بعدها\n    if (t.HasLeft())\n    {\n        int m = MaxTurns(t.GetLeft(), 1) + (dir == 2 ? 1 : 0);   // يمين ثم يسار: انعطاف\n        if (m > best) best = m;\n    }\n    if (t.HasRight())\n    {\n        int m = MaxTurns(t.GetRight(), 2) + (dir == 1 ? 1 : 0);  // يسار ثم يمين: انعطاف\n        if (m > best) best = m;\n    }\n    return best;\n}\n\n// ب: هل كل مسار من الجذر إلى ورقة فيه K انعطافات على الأكثر؟\npublic static bool IsZigzagK(BinNode<int> root, int K)\n{\n    return MaxTurns(root, 0) <= K;\n}\n\nstatic int Count(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Count(t.GetLeft()) + Count(t.GetRight());\n}\n\nstatic int Levels(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Math.Max(Levels(t.GetLeft()), Levels(t.GetRight()));\n}\n\nstatic void Main()\n{\n    // شجرة المثال (العقد مرقّمة 1–7)\n    BinNode<int> n4 = new BinNode<int>(new BinNode<int>(6), 4, new BinNode<int>(7));\n    BinNode<int> n3 = new BinNode<int>(n4, 3, new BinNode<int>(5));\n    BinNode<int> ex = new BinNode<int>(new BinNode<int>(2), 1, n3);\n    Console.WriteLine(\"المثال: MaxTurns = \" + MaxTurns(ex, 0));\n    Console.WriteLine(\"IsZigzagK(ex, 1) = \" + IsZigzagK(ex, 1));\n    Console.WriteLine(\"IsZigzagK(ex, 2) = \" + IsZigzagK(ex, 2));\n    Console.WriteLine(\"IsZigzagK(ex, 3) = \" + IsZigzagK(ex, 3));\n\n    // أ: شجرة تعرّج 1 فيها 9 عقد و 4 مستويات\n    BinNode<int> a2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(8), 4, null), 2,\n                                       new BinNode<int>(null, 5, new BinNode<int>(9)));\n    BinNode<int> a3 = new BinNode<int>(new BinNode<int>(6), 3, new BinNode<int>(7));\n    BinNode<int> a = new BinNode<int>(a2, 1, a3);\n    Console.WriteLine(\"أ: عقد = \" + Count(a) + \"، مستويات = \" + Levels(a));\n    Console.WriteLine(\"IsZigzagK(a, 1) = \" + IsZigzagK(a, 1));\n    Console.WriteLine(\"IsZigzagK(a, 0) = \" + IsZigzagK(a, 0));\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(new BinNode<int>(4), 2, new BinNode<int>(null, 5, new BinNode<int>(6))), 1, new BinNode<int>(null, 3, new BinNode<int>(7)));\n        Console.WriteLine(RightExits(t));\n        // المتوقّع:\n        //   2\n    }\n    {   // عقدة واحدة: 0 خطوات إلى كل جهة\n        BinNode<int> t = new BinNode<int>(1);\n        Console.WriteLine(RightExits(t));\n        // المتوقّع:\n        //   0\n    }\n    {   // جذر مع ابن أيمن فقط\n        BinNode<int> t = new BinNode<int>(null, 1, new BinNode<int>(2));\n        Console.WriteLine(RightExits(t));\n        // المتوقّع:\n        //   1\n    }\n    {   // خطوة يمين وخطوة يسار: الفرق 0\n        BinNode<int> t = new BinNode<int>(null, 1, new BinNode<int>(new BinNode<int>(3), 2, null));\n        Console.WriteLine(RightExits(t));\n        // المتوقّع:\n        //   0\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p03-h12",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل: لوحة الكرات",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "العملية المساعدة تتلقّى العقدة والفرق "
+                    },
+                    {
+                      "text": "diff",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": خطوات اليمين ناقص خطوات اليسار."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "إذا كانت العقدة "
+                    },
+                    {
+                      "text": "null",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نُعيد 0."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "إذا كانت ورقة نُعيد 1 عندما "
+                    },
+                    {
+                      "text": "diff > 0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، وإلا 0."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "ننزل إلى اليسار مع "
+                    },
+                    {
+                      "text": "diff - 1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، وإلى اليمين مع "
+                    },
+                    {
+                      "text": "diff + 1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ونجمع. الجذر يبدأ مع 0."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static int RightExits(BinNode<int> t)\n{\n    return Exits(t, 0);\n}\n\npublic static int Exits(BinNode<int> t, int diff)\n{\n    if (t == null)\n        return 0;\n    if (!t.HasLeft() && !t.HasRight())\n    {\n        if (diff > 0)\n            return 1;\n        return 0;\n    }\n    return Exits(t.GetLeft(), diff - 1) + Exits(t.GetRight(), diff + 1);\n}",
+                "hints": [
+                  "ماذا يجب أن تعرف الورقة عن الطريق الذي وصلنا به إليها؟",
+                  "يكفي عدد واحد: نزيد 1 مع كل خطوة إلى اليمين، ونُنقص 1 مع كل خطوة إلى اليسار."
+                ],
+                "efficiency": "`O(n)` حيث `n` عدد العقد: نزور كل عقدة مرة واحدة.",
+                "tests": [
+                  {
+                    "given": "عقدة واحدة: 0 خطوات إلى كل جهة",
+                    "result": "`0`"
+                  },
+                  {
+                    "given": "جذر مع ابن أيمن فقط",
+                    "result": "`1`"
+                  },
+                  {
+                    "given": "خطوة يمين وخطوة يسار: الفرق 0",
+                    "result": "`0`"
+                  }
+                ],
+                "mistakes": [
+                  "العدّ عند `null` بدل الورقة: لكل ورقة ابنان `null`، فقد تُحسب نفس الورقة مرتين.",
+                  "كتابة `diff >= 0`: ورقة بعدد خطوات متساوٍ ليست رابحة."
+                ]
+              },
+              "fallback": {
+                "text": "حل السؤال: العملية المساعدة تتلقّى العقدة والفرق diff: خطوات اليمين ناقص خطوات اليسار. إذا كانت العقدة null نُعيد 0. إذا كانت ورقة نُعيد 1 عندما diff > 0، وإلا 0. ننزل إلى اليسار مع diff - 1، وإلى اليمين مع diff + 1، ونجمع. الجذر يبدأ مع 0."
+              },
               "origin": "teacher-enrichment"
             }
           ]

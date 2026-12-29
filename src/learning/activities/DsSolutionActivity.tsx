@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import Dialog from "../../ui/Dialog";
+import { codeLine } from "./codeLine";
 import type { LearningActivityProps } from "./engine";
 import { readDsSolution } from "./ds";
 import { Marked, Spans } from "./DsDraw";
@@ -27,6 +28,7 @@ export default function DsSolutionActivity({ block, emit, pageId }: LearningActi
 
   const open = () => { setCount(count + 1); setOpened(count + 1); emit({ type: "interaction", activityId: block.id, name: "solution-open" }); };
   const hints = cfg.hints ?? [];
+  const toEditor = () => { setOpened(0); emit({ type: "interaction", activityId: block.id, name: "open-editor" }); };
   return (
     <div className="learning-ds learning-ds-solution">
       <p className="learning-ds-solution-hint">حاول أولًا، ثم قارن حلّك.</p>
@@ -54,6 +56,7 @@ export default function DsSolutionActivity({ block, emit, pageId }: LearningActi
             <section aria-label="كود الحل">
               <h4 className="learning-trace-heading">كود الحل</h4>
               <Listing code={cfg.code} label="كود الحل" />
+              {cfg.runs && <TraceToEditor source={cfg.code} place={placeOf(pageId, block.id)} note="نسخة من البرنامج كاملًا: شغّله وغيّر معطياته." onOpen={toEditor} />}
             </section>
           )}
           {cfg.after && (
@@ -100,7 +103,7 @@ export default function DsSolutionActivity({ block, emit, pageId }: LearningActi
               <h4 className="learning-trace-heading">تتبّع الحل خطوة بخطوة</h4>
               {/* CS-B2: the solution's whole program opens in the tool bar's C# editor; this window closes, so the editor is in reach */}
               <DsTracePlayer cfg={cfg.trace} epoch={opened}
-                after={trace => <TraceToEditor source={trace.program} stdin={trace.stdin} place={placeOf(pageId, block.id)} onOpen={() => { setOpened(0); emit({ type: "interaction", activityId: block.id, name: "open-editor" }); }} />} />
+                after={trace => <TraceToEditor source={trace.program} stdin={trace.stdin} place={cfg.runs ? undefined : placeOf(pageId, block.id)} onOpen={toEditor} />} />
             </section>
           )}
           {block.explanation && <p className="learning-ds-solution-note">{block.explanation}</p>}
@@ -115,7 +118,7 @@ function Listing({ code, label }: { code: string; label: string }) {
   return (
     <ol className="learning-trace-code" dir="ltr" tabIndex={0} aria-label={label}>
       {code.split("\n").map((l, i) => (
-        <li key={i} className="learning-trace-line"><span className="learning-trace-lineno" aria-hidden="true">{i + 1}</span><code className="learning-trace-linecode">{l || " "}</code></li>
+        <li key={i} className="learning-trace-line"><span className="learning-trace-lineno" aria-hidden="true">{i + 1}</span><code className="learning-trace-linecode">{codeLine(l)}</code></li>
       ))}
     </ol>
   );

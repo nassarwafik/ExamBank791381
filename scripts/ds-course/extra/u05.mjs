@@ -322,7 +322,7 @@ export default [
           while (!q.IsEmpty())
           {
               int x = q.Remove();
-              // هنا نفحص x أو نجمعه
+              // هنا الفحص أو الجمع
               temp.Insert(x);
           }
           while (!temp.IsEmpty())
