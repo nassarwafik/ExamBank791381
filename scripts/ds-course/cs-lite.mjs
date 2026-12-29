@@ -347,7 +347,8 @@ export function run(src, opts = {}) {
   members.forEach(m => reg(m));
 
   let out = "", nextId = 1, events = [], stepsLeft = 200000;
-  const frames = [];       // { name, scopes: [Map name → slot], self }
+  const frames = [];       // { name, scopes: [Map name → slot], self, call } — `call` (DS2) numbers every call of the run, from 1
+  let calls = 0;
   const steps = [];
   const newId = () => nextId++;
 
@@ -419,7 +420,7 @@ export function run(src, opts = {}) {
       for (const sc of f.scopes) for (const [n, slot] of sc) { const v = slot.ref ? slot.ref.get() : slot.value; if (slot.unset) continue; vars.push([n, snapVal(v)]); visit(v); if (v instanceof CsArray) v.items.forEach(visit); }
       return { name: f.name, vars };
     });
-    return { frames: fr, objs: [...objs.values()].sort((a, b) => a.id - b.id) };
+    return { frames: fr, calls: frames.map(f => f.call), objs: [...objs.values()].sort((a, b) => a.id - b.id) };
   }
   let pending = null;   // what the hidden driver did after the last step the learner saw (it becomes the closing step)
   function rec(line, note) {
@@ -577,7 +578,7 @@ export function run(src, opts = {}) {
     if (m.k === "method" && silent.has(m.name) && !muted) return quiet(() => invoke(m, argv, self, callLine));
     if (frames.length > 60) throw new CsRuntimeError("StackOverflow: التراجعية لا تتوقّف", callLine);
     const isEntry = frames.length === 0;
-    const f = { name: m.k === "ctor" ? m.cls : m.name === "__Run" ? "Main" : m.name, scopes: [new Map()], self };
+    const f = { name: m.k === "ctor" ? m.cls : m.name === "__Run" ? "Main" : m.name, scopes: [new Map()], self, call: ++calls };
     frames.push(f);
     if (!isEntry) m.params.forEach((prm, i) => { if (prm.ref) f.scopes[0].set(prm.name, { type: prm.type, ref: argv[i] }); else f.scopes[0].set(prm.name, { type: prm.type, value: coerce(prm.type, argv[i]) }); });
     const shownArgs = isEntry ? [] : m.params.map((prm, i) => (prm.ref ? "`" + prm.name + " = " + lit(argv[i].get()) + "`" : isRef(argv[i]) || argv[i] === null ? "`" + prm.name + "` = " + describe(argv[i]) : "`" + prm.name + " = " + lit(coerce(prm.type, argv[i])) + "`"));
@@ -853,6 +854,7 @@ export function run(src, opts = {}) {
       case "return": {
         const v = s.e ? ev(s.e) : undefined;
         rec(s.line, s.e ? "العملية `" + frame().name + "` تُعيد " + (isRef(v) || v === null ? describe(v) : "`" + lit(v) + "`") + "." : "نخرج من العملية `" + frame().name + "`.");
+        if (s.e && !muted && s.line <= shown) steps.at(-1).ret = isRef(v) ? (v instanceof LNode || v instanceof LBin ? "الخلية " : "") + str(v) : lit(v);   // DS2: what this call returned
         throw new Signal("return", v);
       }
       case "break": rec(s.line, "`break`: نخرج من الحلقة."); throw new Signal("break");
@@ -873,7 +875,7 @@ export function run(src, opts = {}) {
     if (e instanceof Signal) throw new CsError("break / continue outside a loop");
     if (!(e instanceof CsRuntimeError) || !opts.allowError) throw e;
     error = e.message.replace(/^line \d+: /, "");
-    if (e.line <= shown) steps.push({ line: e.line, note: "خطأ في التشغيل: " + error + ". البرنامج يتوقّف هنا.", frames: steps.at(-1)?.frames ?? [], objs: steps.at(-1)?.objs ?? [], out, error: true });
+    if (e.line <= shown) steps.push({ line: e.line, note: "خطأ في التشغيل: " + error + ". البرنامج يتوقّف هنا.", frames: steps.at(-1)?.frames ?? [], calls: steps.at(-1)?.calls ?? [], objs: steps.at(-1)?.objs ?? [], out, error: true });
   }
   return { steps, out, error };
 }

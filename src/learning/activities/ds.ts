@@ -43,7 +43,13 @@ export type DsStep = { line: number; note: string; frames: DsFrame[]; objs: DsOb
 export type DsWatch = { method: string; text: string; ok: boolean; reason: string | null };
 /** `program` (CS-B2): the whole program for the C# editor — the shown code with the hidden helpers and the driver as Main, written and
  *  proven by the authoring tool (scripts/ds-course/dsl.mjs editorSource). Absent: the trace has nothing to open in the editor. */
-export type DsTrace = { lines: string[]; program?: string; given?: string; stdin?: string; steps: DsStep[]; pointers?: string[][]; digits?: [string, number][]; calls?: DsCallSite[]; watch?: DsWatch[] };
+export type DsTrace = { lines: string[]; program?: string; given?: string; stdin?: string; steps: DsStep[]; pointers?: string[][]; digits?: [string, number][]; calls?: DsCallSite[]; watch?: DsWatch[]; flow?: DsFlow; input?: string; cases?: DsCase[] };
+/** DS2 — the same program on another input: its own recorded run. */
+export type DsCase = { label: string; trace: DsTrace };
+/** DS2 (docs/enterprise-ds2-visualizers.md) — a course trace of a recursive program: which call each frame of each step is (`calls[i][d]`
+ *  numbers the call of `steps[i].frames[d]`; a call keeps its number for the whole run) and what the running call returned at a step
+ *  (`returns[i]`). Kept beside the steps, never in them: the frames of a course trace read exactly as before. */
+export type DsFlow = { calls: number[][]; returns: (string | undefined)[] };
 
 /** CE7 / CE8a (docs/enterprise-csharp-editor-review-ce.md §17, §18): the index of a pointer as the recorder writes it, without spaces —
  *  a name «i», «j+1» (CE7), or a wider expression «i+j», «n-i-1», «(lo+hi)/2», «a.Length-1» (CE8a): names, whole numbers 0..9999 (no
@@ -203,6 +209,24 @@ function readObjs(raw: unknown, rich: boolean): DsObj[] | null {
   return out;
 }
 
+/** DS2 — `flow`: one entry per step (null = as the step before), each naming one call per frame; the returns by their step. */
+function readFlow(raw: unknown, steps: DsStep[]): DsFlow | null {
+  const c = rec(raw);
+  if (!Array.isArray(c.calls) || c.calls.length !== steps.length || !Array.isArray(c.returns)) return null;
+  const calls: number[][] = [];
+  for (let i = 0; i < steps.length; i++) {
+    const own = c.calls[i] === null ? calls[i - 1] : c.calls[i];
+    if (!Array.isArray(own) || own.length !== steps[i].frames.length || !own.every(n => isInt(n) && n >= 1)) return null;
+    calls.push(own as number[]);
+  }
+  const returns: (string | undefined)[] = steps.map(() => undefined);
+  for (const r of c.returns) {
+    if (!Array.isArray(r) || r.length !== 2 || !isInt(r[0]) || r[0] < 0 || r[0] >= steps.length || !short(r[1])) return null;
+    returns[r[0]] = r[1];
+  }
+  return { calls, returns };
+}
+
 /**
  * Reads a `ds-trace` config: `{ code, given?, stdin?, out, steps: [{ l, n, f?, h?, o, e?, p? }] }` (`p`: the lab's Viz.Pause — never in a
  * course trace; only the teacher's player stops on it). A step's frames (`f`) and
@@ -279,8 +303,21 @@ export function readDsTrace(config: unknown, limits: { steps: number; lines: num
       watch.push({ method: o.method, text: o.text, ok: o.ok, reason: isStr(o.reason) ? o.reason : null });
     }
   }
+  let flow: DsFlow | undefined;
+  if (c.flow !== undefined) { const f = readFlow(c.flow, steps); if (!f) return null; flow = f; }
+  let cases: DsCase[] | undefined;
+  if (c.cases !== undefined) {
+    if (!Array.isArray(c.cases) || !c.cases.length || c.cases.length > 5 || !short(c.input)) return null;
+    cases = [];
+    for (const r of c.cases) {
+      const k = rec(r);
+      const trace = short(k.label) && k.cases === undefined ? readDsTrace({ ...k, code: c.code }, limits, rich) : null;
+      if (!trace) return null;
+      cases.push({ label: k.label as string, trace });
+    }
+  }
   const program = readProgram(c.program);
-  return { lines, ...(program ? { program } : {}), ...(short(c.given) || (isStr(c.given) && c.given.length <= 300) ? { given: c.given as string } : {}), ...(isStr(c.stdin) ? { stdin: c.stdin } : {}), steps,
+  return { lines, ...(cases ? { input: c.input as string, cases } : {}), ...(flow ? { flow } : {}), ...(program ? { program } : {}), ...(short(c.given) || (isStr(c.given) && c.given.length <= 300) ? { given: c.given as string } : {}), ...(isStr(c.stdin) ? { stdin: c.stdin } : {}), steps,
     ...(pointers && pointers.length ? { pointers } : {}), ...(digits && digits.length ? { digits } : {}), ...(calls && calls.length ? { calls } : {}), ...(watch ? { watch } : {}) };
 }
 
@@ -623,15 +660,38 @@ export function readDsFigure(config: unknown): DsFigure | null {
 
 // ── the solution window (guided / ds-solution / v1) ──────────────────────────────────────────────────────────────────
 /** What the «الحل» window shows beside the block's own steps and result: the solution's code, what a correct solution must
- *  contain, and the trace of the solution. All optional; every text may hold `code` runs. */
-export type DsSolution = { code?: string; checklist: string[]; trace?: DsTrace };
+ *  contain, and the trace of the solution. DS2 adds: `hints` (before the button, one at a time), the structures `after` the run, the
+ *  `tests` (an input and what the solution gave for it), the `efficiency` and its reason, common `mistakes`, and an `alternative`.
+ *  All optional; every text may hold `code` runs. */
+export type DsSolution = { code?: string; checklist: string[]; trace?: DsTrace; hints?: string[]; after?: DsPanel[]; tests?: { given: string; result: string }[]; efficiency?: string; mistakes?: string[]; alternative?: { why: string; code?: string } };
+/** A whole program of an exam question is longer than a traced one. */
+const SOLUTION_LINES = 160;
+const SOLUTION_KEYS = new Set(["code", "checklist", "trace", "hints", "after", "tests", "efficiency", "mistakes", "alternative"]);
 export function readDsSolution(config: unknown): DsSolution | null {
   const c = rec(config ?? {});
-  if (Object.keys(c).some(k => k !== "code" && k !== "checklist" && k !== "trace")) return null;
-  if (c.code !== undefined && (!isStr(c.code) || !c.code.trim() || c.code.split("\n").length > DS_LIMITS.lines)) return null;
+  if (Object.keys(c).some(k => !SOLUTION_KEYS.has(k))) return null;
+  const code = (v: unknown) => isStr(v) && !!v.trim() && v.split("\n").length <= SOLUTION_LINES;
+  const texts = (v: unknown, max: number): v is string[] => Array.isArray(v) && v.length > 0 && v.length <= max && v.every(t => isStr(t) && t.length > 0 && t.length <= 600);
+  if (c.code !== undefined && !code(c.code)) return null;
   const checklist = c.checklist ?? [];
   if (!Array.isArray(checklist) || checklist.length > 12 || !checklist.every(t => isStr(t) && t.length > 0 && t.length <= 400)) return null;
   let trace: DsTrace | undefined;
   if (c.trace !== undefined) { const t = readDsTrace(c.trace); if (!t) return null; trace = t; }
-  return { ...(isStr(c.code) ? { code: c.code } : {}), checklist: checklist as string[], ...(trace ? { trace } : {}) };
+  const more: Partial<DsSolution> = {};
+  if (c.hints !== undefined) { if (!texts(c.hints, 5)) return null; more.hints = c.hints; }
+  if (c.mistakes !== undefined) { if (!texts(c.mistakes, 8)) return null; more.mistakes = c.mistakes; }
+  if (c.efficiency !== undefined) { if (!texts([c.efficiency], 1)) return null; more.efficiency = c.efficiency as string; }
+  if (c.after !== undefined) { const f = readDsFigure({ panels: c.after }); if (!f) return null; more.after = f.panels; }
+  if (c.tests !== undefined) {
+    if (!Array.isArray(c.tests) || !c.tests.length || c.tests.length > 10) return null;
+    const tests = c.tests.map(t => rec(t));
+    if (!tests.every(t => texts([t.given, t.result], 2))) return null;
+    more.tests = tests.map(t => ({ given: t.given as string, result: t.result as string }));
+  }
+  if (c.alternative !== undefined) {
+    const a = rec(c.alternative);
+    if (!texts([a.why], 1) || (a.code !== undefined && !code(a.code))) return null;
+    more.alternative = { why: a.why as string, ...(isStr(a.code) ? { code: a.code } : {}) };
+  }
+  return { ...(isStr(c.code) ? { code: c.code } : {}), checklist: checklist as string[], ...(trace ? { trace } : {}), ...more };
 }

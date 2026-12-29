@@ -281,7 +281,7 @@ export function ChainDrawing({ cells, end = "null", join, onPick, picked, tag, g
   );
 }
 
-export type TreeCell = { key: number; v: string; x: number; depth: number; parent: number | null; labels?: DrawLabel[]; hi?: boolean; order?: number; fresh?: boolean };
+export type TreeCell = { /** DS2: on the path to the current cell / reached before by the walk */ walk?: "path" | "seen"; key: number; v: string; x: number; depth: number; parent: number | null; labels?: DrawLabel[]; hi?: boolean; order?: number; fresh?: boolean };
 /** A binary tree: in-order columns, one row per level; `order` writes a small visiting number beside the cell. */
 export function TreeDrawing({ cells, onPick, picked, levels, tag }: { cells: TreeCell[]; onPick?: (key: number) => void; picked?: number | null; levels?: boolean; tag?: string }) {
   const { R, DY, top, rows, w, h, at } = treeLayout(cells.map(c => c.v), cells, levels);
@@ -306,7 +306,9 @@ export function TreeDrawing({ cells, onPick, picked, levels, tag }: { cells: Tre
         const { cx, cy } = at(c);
         return (
           <g key={c.key} className={[onPick ? "learning-ds-pick" : "", c.fresh ? "is-enter is-pop" : ""].filter(Boolean).join(" ") || undefined} onClick={onPick ? () => onPick(c.key) : undefined} data-tween={tag ? tag + ":n" + c.key : undefined}>
-            <circle className={"learning-ds-cell is-round" + (c.hi || picked === c.key ? " is-head" : "")} cx={cx} cy={cy} r={R} />
+            {c.walk === "path" && <circle className="learning-ds-ring" cx={cx} cy={cy} r={R + 4} />}
+            <circle className={"learning-ds-cell is-round" + (c.hi || picked === c.key ? " is-head" : "") + (c.walk ? " is-" + c.walk : "")} cx={cx} cy={cy} r={R} />
+            {c.walk && c.order === undefined && <text className="learning-ds-order" x={cx + R + 3} y={cy - R + 4} aria-hidden="true">✓</text>}
             <text className="learning-ds-value" x={cx} y={cy + 5} textAnchor="middle">{c.v}</text>
             {c.order !== undefined && <text className="learning-ds-order" x={cx + R + 2} y={cy - R + 6}>{c.order}</text>}
             {(c.labels ?? []).map((l, k) => <text key={l.name} className={"learning-ds-name" + (l.top === false ? " is-dim" : "")} x={cx} y={cy + R + 15 + k * 14} textAnchor="middle">{l.name}</text>)}

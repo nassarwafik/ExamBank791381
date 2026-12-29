@@ -6,6 +6,7 @@
 //     button does — so the editor offers «أعمدة الجدول لطلاب صفّي…» to the teacher and «استعد ما اختاره المعلّم» to a student;
 //   • the page id comes from the book's reader through the activity host; an exam's activity host passes none, so no place is handed;
 //   • every place a simulator of the two books hands is one the SERVER accepts, and the server accepts no simulator that hands none.
+import INV from "../../../scripts/ds-course/inventory.json";
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, within, act } from "@testing-library/react";
 import { readFileSync, readdirSync } from "node:fs";
@@ -187,10 +188,10 @@ describe("CS-B4 — what the page hands and what the server accepts are the same
   const BY_MODULE = KINDS.flatMap(([name, Comp, blocks, window]) => modulesOf(blocks).map(moduleId =>
     [name, moduleId, Comp, blocks.filter(p => p.moduleId === moduleId), window, blocks === CS_TRACES ? CS : DS] as const));
 
-  it("the two books: 22 + 152 + 68 + 15 simulators, every one of them in exactly one of the tests below", () => {
-    expect([CS_TRACES.length, DS_TRACES.length, DS_TRACED_SOLUTIONS.length, DS_LABS.length]).toEqual([22, 152, 68, 15]);
+  it("the two books: every simulator, every one of them in exactly one of the tests below", () => {
+    expect([CS_TRACES.length, DS_TRACES.length, DS_TRACED_SOLUTIONS.length, DS_LABS.length]).toEqual([22, INV.traces, INV.tracedSolutions, INV.labs]);
     const covered = BY_MODULE.flatMap(([, , , blocks]) => blocks.map(p => p.key));
-    expect(covered.length).toBe(22 + 152 + 68 + 15);
+    expect(covered.length).toBe(22 + INV.traces + INV.tracedSolutions + INV.labs);
     expect(new Set(covered)).toEqual(new Set([...CS_TRACES, ...DS_TRACES, ...DS_TRACED_SOLUTIONS, ...DS_LABS].map(p => p.key)));
   });
 

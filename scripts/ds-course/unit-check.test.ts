@@ -8,6 +8,7 @@ import { buildCourse } from "../build-ds-course.mjs";
 import { COURSE, UNITS } from "./index.mjs";
 import { LEARNING_CONTENT_SCHEMA_VERSION, type ContentModule, type LearningCourseContent } from "../../src/learning/content/types";
 import { validateLearningCourseContent } from "../../src/learning/content/validation";
+import { readGrowth } from "../../src/learning/activities/dsGrowth";
 import { readDsFigure, readDsLab, readDsSolution, readDsTrace } from "../../src/learning/activities/ds";
 
 type Unit = { n: number; title: string };
@@ -24,6 +25,7 @@ describe("each unit of «مبنى المعطيات» alone", () => {
         const b = r.block;
         if (r.enrichmentPage) expect(b.origin, b.id + ": a page without `src` is an added page — every block on it must be enrichment (use the X* helpers)").toBe("teacher-enrichment");
         if (b.simulationType === "ds-trace") expect(readDsTrace(b.config), b.id + " trace").not.toBeNull();
+        if (b.simulationType === "ds-growth") expect(readGrowth(b.config), b.id + " growth").not.toBeNull();
         if (b.simulationType === "ds-lab") expect(readDsLab(b.config), b.id + " lab").not.toBeNull();
         if (b.interactionType === "ds-figure") expect(readDsFigure(b.config), b.id + " figure").not.toBeNull();
         if (b.guidedType === "ds-solution") expect(readDsSolution(b.config), b.id + " solution").not.toBeNull();
