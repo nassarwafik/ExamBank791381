@@ -159,7 +159,7 @@ const m25: ContentModule = {
               title: "مهمّة: VLAN 10 على عشرة منافذ و Trunk على f0/24",
               description: "أنت في وضع الإعداد العام لسويتش. المطلوب حالة نهائية: VLAN 10 معرّفة، المنافذ f0/1 إلى f0/10 في وضع Access ومربوطة بها، والمنفذ f0/24 في وضع Trunk. الترتيب لك؛ المحاكي يحكم على النتيجة. محاكاة تعليمية مبسّطة.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المهمّة: vlan 10 ثم interface range f0/1-10 ثم switchport mode access ثم switchport access vlan 10 ثم exit ثم interface f0/24 ثم switchport mode trunk." },
+              fallback: { text: "المهمّة: vlan 10 ثم exit ثم interface range f0/1-10 ثم switchport mode access ثم switchport access vlan 10 ثم exit ثم interface f0/24 ثم switchport mode trunk." },
               config: EX({
                 kind: "task",
                 device: "switch",

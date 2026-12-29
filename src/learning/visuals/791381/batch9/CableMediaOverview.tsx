@@ -18,8 +18,8 @@ const MEDIA: [string, string, string][] = [
   ["Coaxial", "10 Mbps", "قصير"],
 ];
 const WIRING: [string, string][] = [
-  ["Straight", "بين نوعين مختلفين: حاسوب مع سويتش"],
-  ["Cross", "بين نوع واحد: سويتش مع سويتش"],
+  ["Straight", "بين المجموعتين: حاسوب مع سويتش"],
+  ["Cross", "داخل المجموعة: سويتش مع سويتش"],
   ["Roll-over", "لمنفذ الكونسول عند الإعداد"],
 ];
 const head = (y: number, label: string) => <End x={352} y={y}>{label}</End>;
