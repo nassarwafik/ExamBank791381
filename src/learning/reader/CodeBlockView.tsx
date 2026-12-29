@@ -1,6 +1,7 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
 import type { CodeBlock } from "../content/types";
 import type { CodeRunTarget } from "./CSharpCodePanel";
+import { commandsOnly } from "./cliCommands";
 
 // The Reader's `code` block. The established languages (cli / text / config) keep their exact code markup (<pre><code dir=ltr>); since
 // BGB-A11Y (docs/enterprise-bagrut-exam-books.md §11) the wrapper that scrolls a listing wider than a phone is focusable and a named
@@ -15,7 +16,10 @@ const LISTING_NAME: Record<string, string> = { cli: "أوامر", config: "إع�
 
 /** `pageId` (V27a): the page the block is on — with the block's id, the example's place for «افتح في محرر C#». */
 export default function CodeBlockView({ block, run, pageId }: { block: CodeBlock; run?: Omit<CodeRunTarget, "blockId">; pageId?: string }) {
-  if (block.language !== "csharp") return <Listing language={block.language} code={block.code} />;
+  if (block.language !== "csharp") return <>
+    <Listing language={block.language} code={block.code} />
+    {block.language === "cli" && block.origin === "teacher-enrichment" && <CopyCommands code={block.code} />}
+  </>;
   return <Suspense fallback={<PlainCSharpCode code={block.code} />}><CSharpCodePanel code={block.code} run={run ? { ...run, blockId: block.id } : undefined} place={pageId ? { pageId, blockId: block.id } : undefined} /></Suspense>;
 }
 
@@ -49,5 +53,21 @@ function Listing({ language, code }: { language: string; code: string }) {
     <div ref={ref} className="learning-reader-codewrap" {...reach}>
       <pre className="learning-reader-code"><code dir="ltr" className={"lang-" + language}>{code}</code></pre>
     </div>
+  );
+}
+
+/** SNET3 — «نسخ الأوامر» under an ADDED CLI listing: the commands alone (cliCommands.ts), announced politely. A listing of the book keeps its look. */
+function CopyCommands({ code }: { code: string }) {
+  const [status, setStatus] = useState("");
+  const copy = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(commandsOnly(code)); ok = true; } catch { ok = false; }
+    setStatus(ok ? "نُسخت الأوامر." : "تعذّر النسخ. حدّد الأوامر وانسخها.");
+  };
+  return (
+    <p className="learning-reader-cli-copy">
+      <button type="button" onClick={copy}>نسخ الأوامر</button>
+      <span role="status">{status}</span>
+    </p>
   );
 }
