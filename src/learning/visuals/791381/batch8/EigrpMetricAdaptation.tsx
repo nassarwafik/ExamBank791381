@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Cell, Frame, Line, Mid, Tip } from "../../kit";
+import { Cell, Frame, Wire, Mid, Tip } from "../../kit";
 
 /**
  * «EIGRP» (Book 791381, PDF 218) — the concept page only: an advanced Distance Vector protocol from Cisco that
@@ -29,15 +29,15 @@ export default function EigrpMetricAdaptation(svg: LearningVisualProps) {
         {card(4, 102, 92, "Bandwidth", "eb-visual-seg is-v6")}
         <Mid x={106} y={118} s={17}>+</Mid>
         {card(116, 102, 66, "Delay", "eb-visual-seg is-v6")}
-        <Line x1={182} y1={118} x2={212} y2={118} />
+        <Wire x1={182} y1={118} x2={212} y2={118} />
         <Tip x={222} y={118} />
         {card(224, 102, 132, "اختيار المسار", "eb-visual-router", true)}
       </g>
 
-      <Line c="divider" x1={4} y1={150} x2={356} y2={150} />
+      <Wire c="divider" x1={4} y1={150} x2={356} y2={150} />
       <g data-adapt="1">
         {card(4, 164, 132, "تغيّر في الشبكة", "eb-visual-seg is-v4")}
-        <Line x1={136} y1={180} x2={212} y2={180} />
+        <Wire x1={136} y1={180} x2={212} y2={180} />
         <Tip x={222} y={180} />
         <Mid x={176} y={169}>سريع</Mid>
         {card(224, 164, 132, "اختيار مسار جديد", "eb-visual-router", true)}

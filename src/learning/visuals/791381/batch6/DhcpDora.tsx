@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Frame, Group, Line, Mid, Show, Title } from "../../kit";
+import { Base, Box, Frame, Group, Wire, Mid, Show, Title } from "../../kit";
 
 /**
  * «مراحل عمل DHCP» (Book 791381, PDF 170; PDF 259) — the DORA exchange: Discover and Request go from the device to the server,
@@ -19,8 +19,8 @@ export default function DhcpDora({ reducedMotion, ...svg }: LearningVisualProps)
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 252">
       <Title>DORA: Discover · Offer · Request · ACK</Title>
-      <Line c="divider" x1={A} y1={62} x2={A} y2={244} />
-      <Line c="divider" x1={B} y1={62} x2={B} y2={244} />
+      <Wire c="divider" x1={A} y1={62} x2={A} y2={244} />
+      <Wire c="divider" x1={B} y1={62} x2={B} y2={244} />
       <Box c="node is-target" x={8} y={32} w={92} h={30} r={6} />
       <Mid x={A} y={47}>الجهاز</Mid>
       <Box c="server" x={280} y={32} w={92} h={30} r={6} />

@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Cell, Frame, Line, Mid, Stroke } from "../../kit";
+import { Cell, Frame, Wire, Mid, Stroke } from "../../kit";
 
 /**
  * «Access Point — نقطة الوصول» (Book 791381, PDF 165) — the page's figure: a wired Switch, one cable to the AP, and
@@ -12,7 +12,7 @@ export default function AccessPointBridge(svg: LearningVisualProps) {
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
       <Mid x={308} y={11}>الأجهزة</Mid>
       <g data-leg="wired">
-        <Line x1={86} y1={84} x2={142} y2={84} style={{ strokeWidth: 5 }} />
+        <Wire x1={86} y1={84} x2={142} y2={84} style={{ strokeWidth: 5 }} />
         <Mid c="caption-svg" x={114} y={68}>كابل</Mid>
       </g>
       <Cell c="switch-box" x={6} y={64} w={80} h={40} r={7} t="node-label is-inverse" s={14}>Switch</Cell>
@@ -23,7 +23,7 @@ export default function AccessPointBridge(svg: LearningVisualProps) {
       <g data-leg="wireless">
         {DEVICES.map(([label, y]) => (
           <g key={label}>
-            <Line x1={208} y1={84} x2={272} y2={y} strokeDasharray="5 5" />
+            <Wire x1={208} y1={84} x2={272} y2={y} strokeDasharray="5 5" />
             <Cell c="node is-target" x={272} y={y - 15} w={72} h={30} r={6}>{label}</Cell>
           </g>
         ))}

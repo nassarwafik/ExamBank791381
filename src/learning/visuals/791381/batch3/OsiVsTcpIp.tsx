@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Frame, Line, Mid } from "../../kit";
+import { Base, Box, Frame, Wire, Mid } from "../../kit";
 
 /**
  * «مقارنة سريعة: OSI و TCP/IP» (Book 791381, PDF 83) — the mapping the book stresses: OSI has 7 layers, TCP/IP has 4,
@@ -31,7 +31,7 @@ export default function OsiVsTcpIp({ reducedMotion, ...svg }: LearningVisualProp
         const y = rowY(m.from), hgt = rowY(m.to) + RH - y, grouped = m.to > m.from;
         return (
           <g key={m.en}>
-            {OSI.slice(m.from, m.to + 1).map((l, k) => <Line key={l.n} x1={TX + CW} y1={y + hgt / 2} x2={OX} y2={rowY(m.from + k) + RH / 2} />)}
+            {OSI.slice(m.from, m.to + 1).map((l, k) => <Wire key={l.n} x1={TX + CW} y1={y + hgt / 2} x2={OX} y2={rowY(m.from + k) + RH / 2} />)}
             <Box c="seg is-v4" x={TX} y={y} w={CW} h={hgt} r={6} strokeWidth={grouped ? 2.5 : 1.5}>
               {grouped && !reducedMotion && <animate attributeName="stroke-width" dur="2.6s" repeatCount="indefinite" values="2;5;2" />}
             </Box>

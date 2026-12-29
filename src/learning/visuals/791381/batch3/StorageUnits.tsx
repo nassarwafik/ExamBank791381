@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Frame, Group, Line, Msg } from "../../kit";
+import { Base, Box, Frame, Group, Wire, Msg } from "../../kit";
 
 /**
  * «وحدات التخزين» (Book 791381, PDF 72) — the storage ladder from smallest to largest with the book's exact ratios:
@@ -21,7 +21,7 @@ export default function StorageUnits({ reducedMotion, ...svg }: LearningVisualPr
   const stops = STEPS.map((_, i) => `${cx(i)} ${BASE - h(i) - 10}`);
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 256">
-      <Line c="axis" x1={2} y1={BASE} x2={378} y2={BASE} />
+      <Wire c="axis" x1={2} y1={BASE} x2={378} y2={BASE} />
       {STEPS.map((s, i) => (
         <g key={s.u}>
           <Box c="band is-a" x={X0 + i * P} y={BASE - h(i)} w={BW} h={h(i)} r={4} />
@@ -31,7 +31,7 @@ export default function StorageUnits({ reducedMotion, ...svg }: LearningVisualPr
           <Base c="caption-svg" x={cx(i)} y={BASE + 67} s={13}>{s.note[1]}</Base>
         </g>
       ))}
-      <Line c="link" x1={4} y1={BASE + 29} x2={376} y2={BASE + 29} />
+      <Wire c="link" x1={4} y1={BASE + 29} x2={376} y2={BASE + 29} />
       {/* climbing marker */}
       {!reducedMotion ? (
         <Group c="packet">

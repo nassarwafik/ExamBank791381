@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Cell, Frame, Group, Line, Mid, Msg, Show, Tip } from "../../kit";
+import { Box, Cell, Frame, Group, Wire, Mid, Msg, Show, Tip } from "../../kit";
 
 /**
  * «مصافحة TCP الثلاثية» (Book 791381, PDF 260) — SYN from the client, SYN-ACK from the server, ACK from the client,
@@ -16,8 +16,8 @@ const STEPS: [string, number, boolean, string][] = [
 export default function TcpThreeWayHandshake({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 232">
-      <Line c="divider" x1={CLIENT} y1={34} x2={CLIENT} y2={198} style={{ stroke: "var(--eb-muted)" }} />
-      <Line c="divider" x1={SERVER} y1={34} x2={SERVER} y2={198} style={{ stroke: "var(--eb-muted)" }} />
+      <Wire c="divider" x1={CLIENT} y1={34} x2={CLIENT} y2={198} style={{ stroke: "var(--eb-muted)" }} />
+      <Wire c="divider" x1={SERVER} y1={34} x2={SERVER} y2={198} style={{ stroke: "var(--eb-muted)" }} />
       <Box c="node is-target" x={4} y={4} w={76} h={32} r={7} />
       <Mid x={CLIENT} y={20} s={14}>العميل</Mid>
       <Box c="server" x={280} y={4} w={76} h={32} r={7} />
@@ -26,7 +26,7 @@ export default function TcpThreeWayHandshake({ reducedMotion, ...svg }: Learning
       {STEPS.map(([label, y, out, concept], i) => (
         <g key={label} data-step={label}>
           <Mid c="token" x={180} y={y - 15} s={14}>{`${i + 1} · ${label}`}</Mid>
-          <Line x1={out ? CLIENT + 4 : CLIENT + 14} y1={y} x2={out ? SERVER - 14 : SERVER - 4} y2={y} />
+          <Wire x1={out ? CLIENT + 4 : CLIENT + 14} y1={y} x2={out ? SERVER - 14 : SERVER - 4} y2={y} />
           <Tip x={out ? SERVER - 3 : CLIENT + 3} y={y} deg={out ? 0 : 180} />
           <Mid c="caption-svg" x={180} y={y + 16}>{concept}</Mid>
         </g>

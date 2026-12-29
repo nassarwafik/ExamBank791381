@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Cell, Frame, Line, Start, Title, Txt } from "../../kit";
+import { Base, Cell, Frame, Wire, Start, Title, Txt } from "../../kit";
 
 /**
  * «Native / Tagged / Untagged VLAN» (Book 791381, PDF 135–137) — the page's three cases: TAGGED frames (VLAN 10, 20) cross the
@@ -18,7 +18,7 @@ export default function TaggedUntaggedNative({ reducedMotion, ...svg }: Learning
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 214">
       <Title>‏ثلاث حالات: Tagged و Native و Untagged</Title>
       <Base x={190} y={44}>‏Trunk بين السويتشين</Base>
-      <Line data-trunk="1" x1={X1 - 14} y1={Y} x2={X2 + 14} y2={Y} style={{ strokeWidth: 4 }} />
+      <Wire data-trunk="1" x1={X1 - 14} y1={Y} x2={X2 + 14} y2={Y} style={{ strokeWidth: 4 }} />
       {FRAMES.map((f, i) => (
         <g key={f.id} data-frame={f.id} transform={reducedMotion ? `translate(${118 + i * 72} ${Y})` : undefined}>
           <Base x={0} y={-18} s={12}>{f.vlan}</Base>
@@ -34,7 +34,7 @@ export default function TaggedUntaggedNative({ reducedMotion, ...svg }: Learning
       <Txt c="token" x={76} y={112}>F0/24</Txt>
       {/* the access device — untagged */}
       <g data-access="1">
-        <Line x1={41} y1={Y + 28} x2={41} y2={160} />
+        <Wire x1={41} y1={Y + 28} x2={41} y2={160} />
         <Start c="token" x={48} y={138}>F0/1</Start>
         <Cell c="node" x={12} y={160} w={58} h={30} r={5}>PC</Cell>
       </g>

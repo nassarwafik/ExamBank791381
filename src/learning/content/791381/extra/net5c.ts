@@ -11,26 +11,26 @@ const A: Level = "أساسي", M: Level = "متوسط", H: Level = "متقدم",
 /** Two hints, the word for a right answer, the likely misconception of a wrong one, and the reason. */
 type Words = [hint1: string, hint2: string, right: string, wrong: string, why: string];
 const fb = (w: Words) => ({ hints: [s(w[0]), s(w[1])], correctFeedback: s(w[2]), incorrectFeedback: s(w[3]), explanation: s(w[4]) });
-const prompt = (level: Level, text: string) => level + ": " + s(text);
+const stem = (level: Level, text: string) => level + ": " + s(text);
 const mc = (id: string, level: Level, text: string, options: string[], right: number, w: Words): ContentBlock =>
-  ({ id, type: "practice", ...O, studyEligible: false, question: { kind: "multipleChoice", prompt: prompt(level, text), options: options.map((t, i) => ({ id: id + "-" + "abcd"[i], text: s(t), ...(i === right ? { correct: true } : {}) })), feedback: fb(w) } });
+  ({ id, type: "practice", ...O, studyEligible: false, question: { kind: "multipleChoice", prompt: stem(level, text), options: options.map((t, i) => ({ id: id + "-" + "abcd"[i], text: s(t), ...(i === right ? { correct: true } : {}) })), feedback: fb(w) } });
 const tf = (id: string, level: Level, text: string, answer: boolean, w: Words): ContentBlock =>
-  ({ id, type: "practice", ...O, studyEligible: false, question: { kind: "trueFalse", prompt: prompt(level, text), answer, feedback: fb(w) } });
+  ({ id, type: "practice", ...O, studyEligible: false, question: { kind: "trueFalse", prompt: stem(level, text), answer, feedback: fb(w) } });
 const si = (id: string, level: Level, text: string, answer: string, accept: string[], w: Words): ContentBlock =>
-  ({ id, type: "practice", ...O, studyEligible: false, question: { kind: "shortInput", prompt: prompt(level, text), answer, accept, feedback: fb(w) } });
+  ({ id, type: "practice", ...O, studyEligible: false, question: { kind: "shortInput", prompt: stem(level, text), answer, accept, feedback: fb(w) } });
 /** `items` as the learner sees them; `order` counts them from 0 in the right order. */
 const ord = (id: string, level: Level, text: string, items: string[], order: number[], w: Words): ContentBlock =>
-  ({ id, type: "practice", ...O, studyEligible: false, question: { kind: "ordering", prompt: prompt(level, text), items: items.map((t, i) => ({ id: id + "-i" + (i + 1), text: s(t) })), order: order.map(i => id + "-i" + (i + 1)), feedback: fb(w) } });
+  ({ id, type: "practice", ...O, studyEligible: false, question: { kind: "ordering", prompt: stem(level, text), items: items.map((t, i) => ({ id: id + "-i" + (i + 1), text: s(t) })), order: order.map(i => id + "-i" + (i + 1)), feedback: fb(w) } });
 /** `pairs[i]` is the place of the right-hand text of left item i. */
 const match = (id: string, level: Level, text: string, left: string[], right: string[], pairs: number[], w: Words): ContentBlock =>
-  ({ id, type: "practice", ...O, studyEligible: false, question: { kind: "matching", prompt: prompt(level, text), left: left.map((t, i) => ({ id: id + "-l" + (i + 1), text: s(t) })), right: right.map((t, i) => ({ id: id + "-r" + (i + 1), text: s(t) })), pairs: Object.fromEntries(pairs.map((p, i) => [id + "-l" + (i + 1), id + "-r" + (p + 1)])), feedback: fb(w) } });
+  ({ id, type: "practice", ...O, studyEligible: false, question: { kind: "matching", prompt: stem(level, text), left: left.map((t, i) => ({ id: id + "-l" + (i + 1), text: s(t) })), right: right.map((t, i) => ({ id: id + "-r" + (i + 1), text: s(t) })), pairs: Object.fromEntries(pairs.map((p, i) => [id + "-l" + (i + 1), id + "-r" + (p + 1)])), feedback: fb(w) } });
 
 type Obj = Record<string, unknown>;
 type Step = [instruction: string, expect: Obj, hint1: string, hint2: string, success?: string];
 type Goal = [label: string, condition: Obj];
 interface Cli { kind: "guided" | "challenge" | "task"; device: "switch" | "router"; hostname: string; startMode?: string; preset?: Obj; intro: string; steps?: Step[]; goals?: Goal[]; hints?: [string, string]; completion: string }
 const cli = (id: string, level: Level, title: string, c: Cli): ContentBlock => ({
-  id, type: "simulation", ...O, studyEligible: false, simulationType: "cli-terminal", version: 1, title: prompt(level, title),
+  id, type: "simulation", ...O, studyEligible: false, simulationType: "cli-terminal", version: 1, title: stem(level, title),
   description: "أنت أمام سطر أوامر الجهاز: اكتب الأوامر بنفسك. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
   capabilities: { fullscreen: true, reset: true, interactive: true },
   fallback: { text: "المحاكي غير متاح الآن. اكتب أوامر المهمة في دفترك ثم قارنها بأوامر هذه الصفحة." },

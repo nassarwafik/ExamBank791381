@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Cell, Frame, Line, Msg, Title } from "../../kit";
+import { Base, Cell, Frame, Wire, Msg, Title } from "../../kit";
 
 /**
  * «مصطلحات مهمة في VLAN» (Book 791381, PDF 126) — an ACCESS port belongs to ONE VLAN and serves an end device; a TRUNK carries
@@ -18,11 +18,11 @@ export default function VlanAccessTrunkTerms({ reducedMotion, ...svg }: Learning
       <Title>‏Access مقابل Trunk</Title>
       <Base x={190} y={46}>‏Trunk: كابل واحد</Base>
       <Base x={190} y={64} s={12}>VLAN 10 + VLAN 20</Base>
-      <Line data-trunk="1" x1={124} y1={Y} x2={256} y2={Y} style={{ strokeWidth: 5 }} />
+      <Wire data-trunk="1" x1={124} y1={Y} x2={256} y2={Y} style={{ strokeWidth: 5 }} />
       {/* access links — each one carries a single VLAN */}
       {VLANS.map(v => (
         <g key={v.id} data-access={v.id}>
-          {v.xs.map((x, i) => <Line key={x} x1={i ? 284 : 96} y1={Y} x2={x} y2={PC} strokeDasharray={v.id === 20 ? "6 3" : undefined} style={{ stroke: v.stroke }} />)}
+          {v.xs.map((x, i) => <Wire key={x} x1={i ? 284 : 96} y1={Y} x2={x} y2={PC} strokeDasharray={v.id === 20 ? "6 3" : undefined} style={{ stroke: v.stroke }} />)}
           {v.xs.map(x => (
             <g key={x}>
               <Cell c={"node" + (v.id === 10 ? " is-target" : "")} x={x - 37} y={PC - 14} w={74} h={28} r={5} style={{ stroke: v.stroke }}>VLAN {v.id}</Cell>

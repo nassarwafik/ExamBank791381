@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Cell, End, Frame, Line, Mid, Start } from "../../kit";
+import { Box, Cell, End, Frame, Wire, Mid, Start } from "../../kit";
 
 /**
  * «أنواع المسارات والمسار الثابت» (Book 791381, PDF 251) — the three route types, then the book's exact command ip
@@ -37,7 +37,7 @@ export default function RouteTypesSummary(svg: LearningVisualProps) {
         {PARTS.map(([label, v, x, w]) => (
           <g key={v} data-part={label}>
             <Cell c={"seg" + (x > 4 ? " is-v4" : "")} x={x} y={106} w={w} h={26} r={5} t="token" s={11.5}>{v}</Cell>
-            <Line x1={x + w / 2} y1={132} x2={x + w / 2} y2={140} />
+            <Wire x1={x + w / 2} y1={132} x2={x + w / 2} y2={140} />
             <Mid x={x + w / 2} y={149} s={12}>{label}</Mid>
           </g>
         ))}

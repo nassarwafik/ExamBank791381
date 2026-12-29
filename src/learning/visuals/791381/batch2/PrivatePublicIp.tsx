@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Group, Line, Link, Mid, Msg } from "../../kit";
+import { Base, Box, Cell, Frame, Group, Wire, Link, Mid, Msg } from "../../kit";
 
 /**
  * «عنوان خاص وعنوان عام» (Book 791381, PDF 30) — private addresses (192.168.1.x) live inside the local network only. The
@@ -19,7 +19,7 @@ export default function PrivatePublicIp({ reducedMotion, ...svg }: LearningVisua
       {/* the internet, with the public server inside it */}
       <Box c="seg is-v6" x={280} y={38} w={96} h={140} r={22} />
       <Base x={328} y={62} s={15}>الإنترنت</Base>
-      {HOSTS.map((h, i) => <Line key={i} c="link" x1={122} y1={h.y} x2={RX} y2={Y} />)}
+      {HOSTS.map((h, i) => <Wire key={i} c="link" x1={122} y1={h.y} x2={RX} y2={Y} />)}
       <Link d={`M ${RX} ${Y} H 289 m -9 -5 l 9 5 l -9 5`} />
       {!reducedMotion ? (
         <Group c="packet"><Msg h={16} />
