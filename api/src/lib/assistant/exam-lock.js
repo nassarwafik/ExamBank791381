@@ -385,5 +385,7 @@ async function decideAssistantExamLock(input, deps) {
 module.exports = {
   LOCK_CODE, LOCK_REASONS, DEFINITE_REASONS, UNKNOWN_STATE_REASONS, UNLOCKED_REASON, CLOCK_MARGIN_MS, DEFAULT_TIMEOUT_MS, MAX_EXTENSION_CANDIDATES,
   MIN_TRUSTED_NOW_MS, MAX_TRUSTED_NOW_MS, EXAM_TYPE_LABELS,
-  decideAssistantExamLock, assignmentVerdict, isExamType, formVerdict, extensionCandidate, extensionVerdict
+  decideAssistantExamLock, assignmentVerdict, isExamType, formVerdict, extensionCandidate, extensionVerdict,
+  // H7-3b-2: the similarity check reads the student's classes by the same rules (it throws LockReason; the caller maps it)
+  studentClasses, openClasses
 };

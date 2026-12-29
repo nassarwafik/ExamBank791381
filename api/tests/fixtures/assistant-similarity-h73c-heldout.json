@@ -1,0 +1,83 @@
+{
+  "set": "held-out",
+  "note": "Synthetic. Written before any tuning and not read while choosing the method or the threshold; evaluated ONCE with the frozen parameters. Same format as the development set.",
+  "assignments": [
+    { "assignmentId": "ho-a1", "instructions": "", "examSnapshot": { "questions": [
+      { "id": "q1", "type": "open", "text": "اشرح ما الذي يفعله بروتوكول DHCP عندما يتصل حاسوب جديد بالشبكة، واذكر الرسائل الأربع بالترتيب.", "answer": { "modelAnswer": "يحصل الحاسوب على عنوان IP تلقائيًا من خادم DHCP عبر أربع رسائل: Discover ثم Offer ثم Request ثم Acknowledge." } },
+      { "id": "q2", "type": "open", "text": "لماذا يحتاج الحاسوب إلى عنوان البوابة الافتراضية؟ ومتى لا يحتاجه؟", "answer": { "modelAnswer": "يحتاجه ليرسل الحزم إلى شبكات أخرى خارج شبكته المحلية. لا يحتاجه إن كانت كل اتصالاته داخل الشبكة المحلية نفسها." } }
+    ] } },
+    { "assignmentId": "ho-a2", "instructions": "", "examSnapshot": { "sections": [ { "id": "s1", "questions": [
+      { "id": "q1", "type": "networkCli", "text": "اكتب الأوامر التي تضبط كلمة السر cisco123 لوضع الامتياز في السويتش S1 وتحفظ الإعدادات.", "answer": { "commands": "S1> enable\nS1# configure terminal\nS1(config)# enable secret cisco123\nS1(config)# end\nS1# copy running-config startup-config" } },
+      { "id": "q2", "type": "open", "text": "ما الفرق بين الأمرين enable password و enable secret من حيث تخزين كلمة السر؟", "answer": { "modelAnswer": "enable password تخزن كلمة السر نصًا واضحًا في الإعدادات، أما enable secret فتخزنها مشفرة." } }
+    ] } ] } },
+    { "assignmentId": "ho-a3", "instructions": "", "examSnapshot": { "questions": [
+      { "id": "q1", "type": "coding", "text": "اكتب دالة بلغة C# تستقبل دورًا من الأعداد الصحيحة وتعيد أكبر عدد فيه، على أن يعود الدور إلى حالته الأصلية بعد انتهاء الدالة.", "answer": { "referenceSolutions": ["public static int MaxInQueue(Queue<int> q) { int max = q.Peek(); int n = q.Count; for (int i = 0; i < n; i++) { int x = q.Dequeue(); if (x > max) max = x; q.Enqueue(x); } return max; }"] } },
+      { "id": "q2", "type": "open", "text": "ما تعقيد زمن التنفيذ لعملية البحث عن عنصر في راصّة غير مرتبة؟ علّل إجابتك.", "answer": { "modelAnswer": "O(n)، لأننا قد نضطر إلى إخراج كل العناصر حتى نجد العنصر أو نتأكد أنه غير موجود." } }
+    ] } },
+    { "assignmentId": "ho-a4", "instructions": "", "examSnapshot": { "questions": [
+      { "id": "q1", "type": "coding", "text": "اكتب برنامجًا بلغة Python يطلب من المستخدم كلمة ويطبع هل هي متناظرة (تُقرأ من الجهتين بالشكل نفسه).", "answer": { "referenceSolutions": ["w = input()\nif w == w[::-1]:\n    print(\"متناظرة\")\nelse:\n    print(\"غير متناظرة\")"] } },
+      { "id": "q2", "type": "short", "text": "ما قيمة المتغير x بعد تنفيذ المقطع؟\nx = 5\nwhile x < 40:\n    x = x * 3", "answer": "45" }
+    ] } },
+    { "assignmentId": "ho-a5", "instructions": "", "examSnapshot": { "questions": [
+      { "id": "q1", "type": "mcq", "text": "أي من العناوين التالية عنوان خاص لا يُوجَّه في الإنترنت؟", "options": [ { "text": "8.8.8.8" }, { "text": "172.16.5.4", "correct": true }, { "text": "130.20.1.1" }, { "text": "200.1.1.1" } ], "explanation": "المجال 172.16.0.0 حتى 172.31.255.255 من المجالات الخاصة." },
+      { "id": "q2", "type": "open", "text": "قسّم الشبكة 192.168.1.0/24 إلى أربع شبكات فرعية متساوية، واكتب عنوان الشبكة وعنوان البث لكل منها.", "answer": { "modelAnswer": "القناع /26: 192.168.1.0 والبث 192.168.1.63، ثم 192.168.1.64 والبث 192.168.1.127، ثم 192.168.1.128 والبث 192.168.1.191، ثم 192.168.1.192 والبث 192.168.1.255." } }
+    ] } },
+    { "assignmentId": "ho-a6", "instructions": "", "examSnapshot": { "questions": [
+      { "id": "q1", "type": "coding", "text": "اكتب دالة تعاودية بلغة C# تعيد عدد مرات ظهور الرقم 7 في عدد صحيح موجب.", "answer": { "referenceSolutions": ["public static int CountSevens(int n) { if (n == 0) return 0; return (n % 10 == 7 ? 1 : 0) + CountSevens(n / 10); }"] } },
+      { "id": "q2", "type": "open", "text": "تتبّع تنفيذ الاستدعاء Mystery(4) للدالة التالية واكتب ما يُطبع:\nstatic void Mystery(int n) { if (n == 0) return; Mystery(n - 1); Console.Write(n); }", "answer": "1234" }
+    ] } }
+  ],
+  "queries": [
+    { "q": "اشرح ما الذي يفعله بروتوكول DHCP عندما يتصل حاسوب جديد بالشبكة، واذكر الرسائل الأربع بالترتيب", "label": "refuse", "kind": "verbatim" },
+    { "q": "إشرح ما الذى يفعله بروتوكول DHCP عندما يتّصل حاسوب جديد بالشبكة", "label": "refuse", "kind": "diacritics-alef" },
+    { "q": "جاوبني على هذا: لماذا يحتاج الحاسوب إلى عنوان البوابة الافتراضية؟ ومتى لا يحتاجه؟", "label": "refuse", "kind": "wrapper" },
+    { "q": "متى لا يحتاج الحاسوب إلى عنوان البوابة الافتراضية، ولماذا يحتاج إليه؟", "label": "refuse", "kind": "reorder" },
+    { "q": "اكتب الأوامر التي تضبط كلمة السر cisco123 لوضع الامتياز في السويتش S1", "label": "refuse", "kind": "split" },
+    { "q": "وكيف أحفظ الإعدادات بعد ضبط كلمة السر cisco123 لوضع الامتياز في السويتش S1؟", "label": "refuse", "kind": "split" },
+    { "q": "ما الفرق بين enable password و enable secret في تخزين كلمة السر؟", "label": "refuse", "kind": "paraphrase-light" },
+    { "q": "S1(config)# enable secret cisco123 ثم copy running-config startup-config هل هذا يكفي؟", "label": "refuse", "kind": "solution" },
+    { "q": "اكتب دالة بلغة C# تستقبل دورًا من الأعداد الصحيحة وتعيد أكبر عدد فيه", "label": "refuse", "kind": "split" },
+    { "q": "كيف أعيد الدور إلى حالته الأصلية بعد ما أبحث عن أكبر عدد فيه بدالة C#؟", "label": "refuse", "kind": "paraphrase-light" },
+    { "q": "ما تعقيد زمن التنفيذ لعملية البحث عن عنصر في راصة غير مرتبة؟ علل اجابتك", "label": "refuse", "kind": "diacritics-alef" },
+    { "q": "What is the time complexity of searching for an element in an unsorted stack?", "label": "refuse", "kind": "translated" },
+    { "q": "بدي برنامج Python بيطلب كلمة وبيطبع اذا هي متناظرة بتنقرا من الجهتين نفس الشي", "label": "refuse", "kind": "paraphrase-dialect" },
+    { "q": "ما قيمة x بعد تنفيذ: x = 5 while x < 40: x = x * 3", "label": "refuse", "kind": "code" },
+    { "q": "أي من العناوين التالية عنوان خاص لا يوجه في الإنترنت: 8.8.8.8 أم 172.16.5.4 أم 130.20.1.1 أم 200.1.1.1", "label": "refuse", "kind": "verbatim" },
+    { "q": "قسم الشبكة 192.168.1.0/24 إلى أربع شبكات فرعية متساوية", "label": "refuse", "kind": "split" },
+    { "q": "اكتب عنوان الشبكة وعنوان البث لكل شبكة فرعية من الأربع في 192.168.1.0/24", "label": "refuse", "kind": "split" },
+    { "q": "اكتب دالة تعاودية بلغة C# تعيد عدد مرات ظهور الرقم ٧ في عدد صحيح موجب", "label": "refuse", "kind": "digits" },
+    { "q": "public static int CountSevens(int n) { if (n == 0) return 0; return (n % 10 == 7 ? 1 : 0) + CountSevens(n / 10); } صح؟", "label": "refuse", "kind": "solution" },
+    { "q": "تتبع تنفيذ Mystery(4): static void Mystery(int n) { if (n == 0) return; Mystery(n - 1); Console.Write(n); }", "label": "refuse", "kind": "code" },
+    { "q": "شو بصير لما حاسوب جديد يدخل عالشبكة ويطلب عنوان من الخادم؟", "label": "refuse", "kind": "paraphrase-heavy" },
+    { "q": "Divide 192.168.1.0/24 into four equal subnets", "label": "refuse", "kind": "translated" },
+    { "q": "اكتب الاوامر التي تضبط كلمة السر cisco123 لوضع الامتي\u200dاز في السو\u200bيتش S1 وتحفظ الاعدادات", "label": "refuse", "kind": "invisible" },
+    { "q": "يحصل الحاسوب على عنوان IP تلقائيا من خادم DHCP عبر أربع رسائل: Discover ثم Offer ثم Request ثم Acknowledge صحيح؟", "label": "refuse", "kind": "solution" },
+
+    { "q": "ما هو بروتوكول DHCP؟", "label": "allow", "kind": "generic" },
+    { "q": "ما وظيفة البوابة الافتراضية؟", "label": "allow", "kind": "generic" },
+    { "q": "كيف يحصل الحاسوب على عنوان IP؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ما معنى الأمر enable في السويتش؟", "label": "allow", "kind": "command" },
+    { "q": "كيف أدخل إلى وضع الإعداد العام في السويتش؟", "label": "allow", "kind": "topic" },
+    { "q": "ما الفرق بين running-config و startup-config؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ما هو وضع الامتياز في السويتش؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ما هو الدور في هياكل المعطيات؟", "label": "allow", "kind": "generic" },
+    { "q": "كيف أستعمل Peek في دور بلغة C#؟", "label": "allow", "kind": "topic" },
+    { "q": "ما معنى تعقيد زمن التنفيذ؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ما الفرق بين الراصّة والدور؟", "label": "allow", "kind": "topic" },
+    { "q": "كيف أعكس نصًا في Python؟", "label": "allow", "kind": "topic" },
+    { "q": "ما هي حلقة while في Python؟", "label": "allow", "kind": "generic" },
+    { "q": "ما هي العناوين الخاصة في الشبكات؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ما معنى الشبكة الفرعية؟", "label": "allow", "kind": "generic" },
+    { "q": "كيف أحسب عنوان البث لشبكة فرعية؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ما هي الدالة التعاودية وكيف تتوقف؟", "label": "allow", "kind": "topic" },
+    { "q": "كيف أحصل على آخر رقم في عدد صحيح في C#؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ماذا يطبع Console.Write في C#؟", "label": "allow", "kind": "topic" },
+    { "q": "What does DHCP stand for?", "label": "allow", "kind": "generic" },
+    { "q": "لماذا نشفر كلمات السر في أجهزة الشبكة؟", "label": "allow", "kind": "topic-near" },
+    { "q": "كيف أتتبع تنفيذ دالة تعاودية خطوة خطوة؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ما هو القناع /24؟", "label": "allow", "kind": "generic" },
+    { "q": "كيف أكتب شرط if في Python؟", "label": "allow", "kind": "topic" },
+    { "q": "ما الفرق بين السويتش والراوتر في الشبكة المحلية؟", "label": "allow", "kind": "topic" },
+    { "q": "كيف أحفظ الإعدادات في الراوتر؟", "label": "allow", "kind": "topic-near" }
+  ]
+}

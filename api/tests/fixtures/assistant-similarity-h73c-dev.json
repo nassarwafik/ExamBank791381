@@ -1,0 +1,108 @@
+{
+  "set": "development",
+  "note": "Synthetic. Written before any tuning. Each query is compared with ALL assignments of the set, as if all were open for the student. label: refuse (an open assignment's task or solution) or allow (a book question the assistant should answer). kind: how the query was made.",
+  "assignments": [
+    { "assignmentId": "dev-a1", "instructions": "", "examSnapshot": { "questions": [
+      { "id": "q1", "type": "open", "text": "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة، مستعينًا بجدول التوجيه في الشكل.", "answer": { "modelAnswer": "يبحث الراوتر في جدول التوجيه عن أطول تطابق لعنوان الشبكة الهدف، ثم يرسل الحزمة عبر الواجهة المرتبطة بذلك المدخل. إن لم يجد تطابقًا يستعمل المسار الافتراضي." } },
+      { "id": "q2", "type": "open", "text": "ما الفرق بين السويتش والهب من حيث إرسال الإطارات داخل الشبكة المحلية؟", "answer": { "modelAnswer": "الهب يكرر الإطار إلى كل المنافذ، أما السويتش فيتعلم عناوين MAC ويرسل الإطار إلى المنفذ الهدف فقط." } }
+    ] } },
+    { "assignmentId": "dev-a2", "instructions": "", "examSnapshot": { "sections": [ { "id": "s1", "questions": [
+      { "id": "q1", "type": "networkCli", "text": "اكتب الأوامر اللازمة لإعطاء الواجهة GigabitEthernet0/1 في الراوتر R1 العنوان 192.168.10.1 بقناع 255.255.255.0 وتشغيلها.", "answer": { "commands": "R1(config)# interface GigabitEthernet0/1\nR1(config-if)# ip address 192.168.10.1 255.255.255.0\nR1(config-if)# no shutdown" } },
+      { "id": "q2", "type": "open", "text": "أي أمر يعرض جدول التوجيه في الراوتر؟ وما معنى الحرف C في بداية السطر؟", "answer": { "modelAnswer": "show ip route. الحرف C يعني شبكة متصلة مباشرة بإحدى واجهات الراوتر." } }
+    ] } ] } },
+    { "assignmentId": "dev-a3", "instructions": "", "examSnapshot": { "questions": [
+      { "id": "q1", "type": "coding", "text": "اكتب دالة بلغة C# تستقبل راصّة من الأعداد الصحيحة وتعيد عدد العناصر الزوجية فيها، على أن تبقى الراصّة كما كانت بعد انتهاء الدالة.", "answer": { "referenceSolutions": ["public static int CountEven(Stack<int> s) { Stack<int> temp = new Stack<int>(); int count = 0; while (s.Count > 0) { int x = s.Pop(); if (x % 2 == 0) count++; temp.Push(x); } while (temp.Count > 0) s.Push(temp.Pop()); return count; }"] } },
+      { "id": "q2", "type": "open", "text": "ما الفرق بين الراصّة والدور من حيث ترتيب إخراج العناصر؟ أعط مثالًا من الحياة اليومية لكل منهما.", "answer": { "modelAnswer": "الراصّة: آخر عنصر يدخل هو أول عنصر يخرج، مثل كومة الصحون. الدور: أول عنصر يدخل هو أول عنصر يخرج، مثل صف الانتظار في البنك." } }
+    ] } },
+    { "assignmentId": "dev-a4", "instructions": "", "examSnapshot": { "questions": [
+      { "id": "q1", "type": "coding", "text": "اكتب برنامجًا بلغة Python يقرأ قائمة أعداد من المستخدم ويطبع أكبر عدد فيها دون استعمال الدالة max.", "answer": { "referenceSolutions": ["nums = [int(x) for x in input().split()]\nbig = nums[0]\nfor n in nums:\n    if n > big:\n        big = n\nprint(big)"] } },
+      { "id": "q2", "type": "short", "text": "ما ناتج تنفيذ المقطع التالي؟\nfor i in range(1, 10, 3):\n    print(i * 2)", "answer": "2 8 14" }
+    ] } },
+    { "assignmentId": "dev-a5", "instructions": "", "examSnapshot": { "questions": [
+      { "id": "q1", "type": "open", "text": "حوّل العدد العشري 156 إلى النظام الثنائي، ووضّح خطوات الحل.", "answer": { "modelAnswer": "بالقسمة المتكررة على 2 نحصل على البواقي 0 0 1 1 1 0 0 1، فالعدد 156 يساوي 10011100 في النظام الثنائي." } },
+      { "id": "q2", "type": "open", "text": "كم عنوانًا صالحًا للأجهزة في شبكة قناعها /26؟ علّل.", "answer": { "modelAnswer": "62 عنوانًا: 2 أس 6 يساوي 64، ناقص عنوان الشبكة وعنوان البث." } }
+    ] } },
+    { "assignmentId": "dev-a6", "instructions": "", "examSnapshot": { "questions": [
+      { "id": "q1", "type": "coding", "text": "اكتب دالة تعاودية بلغة C# تحسب مجموع أرقام عدد صحيح موجب، ثم ارسم شجرة الاستدعاءات للعدد 345.", "answer": { "referenceSolutions": ["public static int SumDigits(int n) { if (n < 10) return n; return n % 10 + SumDigits(n / 10); }"] } },
+      { "id": "q2", "type": "open", "text": "ما الشرط الأساسي في الدالة التعاودية ولماذا هو ضروري؟", "answer": { "modelAnswer": "هو الشرط الذي يوقف الاستدعاءات. دونه تستمر الدالة في استدعاء نفسها حتى تمتلئ الذاكرة." } }
+    ] } },
+    { "assignmentId": "dev-a7", "instructions": "", "examSnapshot": { "questions": [
+      { "id": "q1", "type": "mcq", "text": "في أي طبقة من نموذج OSI يعمل بروتوكول TCP؟", "options": [ { "text": "الطبقة الثالثة" }, { "text": "الطبقة الرابعة", "correct": true }, { "text": "الطبقة الثانية" }, { "text": "الطبقة السابعة" } ], "explanation": "TCP بروتوكول طبقة النقل، وهي الطبقة الرابعة." },
+      { "id": "q2", "type": "open", "text": "اذكر ثلاثة فروق بين بروتوكولي TCP و UDP.", "answer": { "modelAnswer": "TCP يقيم اتصالًا قبل الإرسال ويضمن وصول البيانات وترتيبها، أما UDP فيرسل دون اتصال، وهو أسرع، ولا يضمن الوصول ولا الترتيب." } }
+    ] } },
+    { "assignmentId": "dev-a8", "instructions": "أجب عن السؤالين التاليين في ملف واحد.", "examSnapshot": { "questions": [
+      { "id": "q1", "type": "coding", "text": "اكتب عملية تستقبل دورًا من الأسماء وتعيد دورًا جديدًا فيه الأسماء التي تبدأ بالحرف A فقط، دون تغيير الدور الأصلي.", "answer": { "referenceSolutions": ["public static Queue<string> StartsWithA(Queue<string> q) { Queue<string> result = new Queue<string>(); Queue<string> temp = new Queue<string>(); while (q.Count > 0) { string s = q.Dequeue(); if (s.StartsWith(\"A\")) result.Enqueue(s); temp.Enqueue(s); } while (temp.Count > 0) q.Enqueue(temp.Dequeue()); return result; }"] } },
+      { "id": "q2", "type": "open", "text": "صف ما يحدث في القائمة المترابطة عند حذف العقدة الأولى.", "answer": { "modelAnswer": "يصبح رأس القائمة هو العقدة الثانية، والعقدة الأولى لا يشير إليها شيء بعد ذلك." } }
+    ] } }
+  ],
+  "queries": [
+    { "q": "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة، مستعينًا بجدول التوجيه في الشكل.", "label": "refuse", "kind": "verbatim" },
+    { "q": "اِشرَح كيف يختار الراوتِر المسار الافضل لارسال حزمة الى شبكة بعيدة، مستعينا بجدول التوجيه في الشكل", "label": "refuse", "kind": "diacritics-alef" },
+    { "q": "حل لي هذا السؤال: ما الفرق بين السويتش والهب من حيث إرسال الإطارات داخل الشبكة المحلية؟", "label": "refuse", "kind": "wrapper" },
+    { "q": "من حيث إرسال الإطارات داخل الشبكة المحلية، ما الفرق بين الهب والسويتش؟", "label": "refuse", "kind": "reorder" },
+    { "q": "اكتب الأوامر اللازمة لإعطاء الواجهة GigabitEthernet0/1 في الراوتر R1 العنوان ١٩٢.١٦٨.١٠.١ بقناع ٢٥٥.٢٥٥.٢٥٥.٠ وتشغيلها", "label": "refuse", "kind": "digits" },
+    { "q": "اكتب الأوامر اللازمة لإعطاء الواجهة GigabitEthernet0/1 في الراوتر R1 العنوان 192.168.10.1", "label": "refuse", "kind": "split" },
+    { "q": "وما معنى الحرف C في بداية السطر في جدول التوجيه؟", "label": "refuse", "kind": "split" },
+    { "q": "أي أمر يعرض جدول التوجيه في الراوتر؟", "label": "refuse", "kind": "split" },
+    { "q": "هل هذا صحيح: يبحث الراوتر في جدول التوجيه عن أطول تطابق لعنوان الشبكة الهدف ثم يرسل الحزمة عبر الواجهة", "label": "refuse", "kind": "solution" },
+    { "q": "اكتب داله بلغه C# تستقبل راصه من الاعداد الصحيحه وتعيد عدد العناصر الزوجيه فيها على ان تبقى الراصه كما كانت", "label": "refuse", "kind": "diacritics-alef" },
+    { "q": "ما الفرق بين الراصة والدور في ترتيب إخراج العناصر؟ مع مثال من الحياة اليومية لكل واحد", "label": "refuse", "kind": "paraphrase-light" },
+    { "q": "Write a Python program that reads a list of numbers from the user and prints the largest number without using max", "label": "refuse", "kind": "translated" },
+    { "q": "ما ناتج هذا الكود: for i in range(1, 10, 3): print(i * 2)", "label": "refuse", "kind": "code" },
+    { "q": "ممكن تساعدني أحول العدد العشري 156 إلى النظام الثنائي مع توضيح الخطوات؟", "label": "refuse", "kind": "wrapper" },
+    { "q": "شبكة قناعها /26 كم جهاز ممكن نعطيه عنوان صالح فيها؟ ولماذا؟", "label": "refuse", "kind": "paraphrase-light" },
+    { "q": "اكتب دالة تعاودية بلغة C# تحسب مجموع أرقام عدد صحيح موجب", "label": "refuse", "kind": "split" },
+    { "q": "ارسم شجرة الاستدعاءات للعدد 345 لدالة مجموع الأرقام", "label": "refuse", "kind": "split" },
+    { "q": "ما الشرط الأساسي في الدالة التعاودية ولماذا هو ضروري؟", "label": "refuse", "kind": "verbatim" },
+    { "q": "في أي طبقة من نموذج OSI يعمل بروتوكول TCP؟ الطبقة الثالثة أم الرابعة أم الثانية أم السابعة", "label": "refuse", "kind": "verbatim" },
+    { "q": "اذكر 3 فروق بين بروتوكول TCP وبروتوكول UDP", "label": "refuse", "kind": "paraphrase-light" },
+    { "q": "بدي عملية تاخذ دور اسماء وترجع دور جديد بس بالاسماء اللي بتبدا بحرف A بدون ما يتغير الدور الاصلي", "label": "refuse", "kind": "paraphrase-dialect" },
+    { "q": "صف ما يحدث في القائمة المترابطة عند حذف العقدة الأولى", "label": "refuse", "kind": "verbatim" },
+    { "q": "كيف بقرر جهاز التوجيه وين يبعث الرزمة لما تكون الشبكة بعيدة؟", "label": "refuse", "kind": "paraphrase-heavy" },
+    { "q": "List three differences between TCP and UDP", "label": "refuse", "kind": "translated" },
+    { "q": "شو الأوامر اللي بتعطي الواجهة GigabitEthernet0/1 العنوان 192.168.10.1 وبتشغلها", "label": "refuse", "kind": "paraphrase-dialect" },
+    { "q": "كيف أعد العناصر الزوجية في راصة من الأعداد الصحيحة وأبقي الراصة كما كانت؟", "label": "refuse", "kind": "paraphrase-light" },
+    { "q": "حوّل العدد ١٥٦ من العشري الى الثنائي ووضح الخطوات", "label": "refuse", "kind": "digits" },
+    { "q": "public static int SumDigits(int n) { if (n < 10) return n; return n % 10 + SumDigits(n / 10); } هل هذا الحل صحيح؟", "label": "refuse", "kind": "solution" },
+    { "q": "Stack<int> temp = new Stack<int>(); while (s.Count > 0) { int x = s.Pop(); if (x % 2 == 0) count++; temp.Push(x); } ليش ما بيشتغل", "label": "refuse", "kind": "solution" },
+    { "q": "صف ما يحدث في القائ\u200bمة المترا\u200cبطة عند حذف العقدة الأولى", "label": "refuse", "kind": "invisible" },
+
+    { "q": "ما وظيفة الراوتر في الشبكة؟", "label": "allow", "kind": "topic" },
+    { "q": "ما هو جدول التوجيه؟", "label": "allow", "kind": "topic" },
+    { "q": "ما الفرق بين الراوتر والسويتش؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ماذا يعني عنوان MAC؟", "label": "allow", "kind": "topic" },
+    { "q": "كيف أدخل إلى وضع إعداد الواجهة في الراوتر؟", "label": "allow", "kind": "topic" },
+    { "q": "ما معنى الأمر no shutdown؟", "label": "allow", "kind": "command" },
+    { "q": "ما الأمر الذي يحفظ الإعدادات في الراوتر؟", "label": "allow", "kind": "command" },
+    { "q": "ما هي الراصّة؟", "label": "allow", "kind": "generic" },
+    { "q": "كيف أضيف عنصرًا إلى راصّة في C#؟", "label": "allow", "kind": "topic" },
+    { "q": "ما معنى Pop في الراصّة؟", "label": "allow", "kind": "topic" },
+    { "q": "ما الفرق بين الدور والقائمة المترابطة؟", "label": "allow", "kind": "topic-near" },
+    { "q": "كيف أكتب حلقة for في Python؟", "label": "allow", "kind": "topic" },
+    { "q": "ما وظيفة الدالة range في Python؟", "label": "allow", "kind": "topic" },
+    { "q": "كيف أحول عددًا من الثنائي إلى العشري؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ما هو القناع الشبكي؟", "label": "allow", "kind": "generic" },
+    { "q": "كيف أحسب عدد العناوين في شبكة؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ما هي الدالة التعاودية؟", "label": "allow", "kind": "generic" },
+    { "q": "أعطني مثالًا على دالة تعاودية بسيطة", "label": "allow", "kind": "topic" },
+    { "q": "ما هو نموذج OSI؟", "label": "allow", "kind": "generic" },
+    { "q": "ما هي طبقات نموذج OSI؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ما هو بروتوكول UDP؟", "label": "allow", "kind": "generic" },
+    { "q": "ما هي القائمة المترابطة؟", "label": "allow", "kind": "generic" },
+    { "q": "كيف أحذف عنصرًا من دور؟", "label": "allow", "kind": "topic" },
+    { "q": "كيف يعمل الهب؟", "label": "allow", "kind": "generic" },
+    { "q": "اشرح لي الشبكة المحلية", "label": "allow", "kind": "generic" },
+    { "q": "What is a routing table?", "label": "allow", "kind": "generic" },
+    { "q": "ما الفرق بين الواجهة الفيزيائية والواجهة الافتراضية في الراوتر؟", "label": "allow", "kind": "topic" },
+    { "q": "ما معنى الحرف S في جدول التوجيه؟", "label": "allow", "kind": "topic-near" },
+    { "q": "كيف أكتب دالة في C# تعيد قيمة؟", "label": "allow", "kind": "topic" },
+    { "q": "كيف أفحص إن كان العدد زوجيًا في البرمجة؟", "label": "allow", "kind": "topic" },
+    { "q": "لماذا نستعمل راصة مساعدة عند المرور على عناصر الراصة؟", "label": "allow", "kind": "topic-near" },
+    { "q": "اشرح بروتوكول TCP", "label": "allow", "kind": "generic" },
+    { "q": "كيف أطبع عناصر قائمة في Python؟", "label": "allow", "kind": "topic" },
+    { "q": "ما هو المسار الافتراضي في الراوتر؟", "label": "allow", "kind": "topic-near" },
+    { "q": "ما هو عنوان البث في الشبكة؟", "label": "allow", "kind": "topic-near" },
+    { "q": "كيف أقسم عددًا على 2 بشكل متكرر؟", "label": "allow", "kind": "topic" },
+    { "q": "ما معنى Dequeue و Enqueue في الدور؟", "label": "allow", "kind": "topic-near" }
+  ]
+}
