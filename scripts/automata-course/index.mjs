@@ -15,6 +15,7 @@ import { withFrame } from "./structure.mjs";
 import { withFigures } from "./figures.mjs";
 import { withLevels } from "./levels.mjs";
 import { withExperience } from "./experience.mjs";
+import { withSynonyms } from "./synonyms.mjs";
 
 export const COURSE = {
   id: "899271",
@@ -32,5 +33,6 @@ export const COURSE = {
 
 /** The units as authored, each with its opening and closing page (EDU-02, structure.mjs) a check on every teaching page (EDU-07, checks.mjs)
  *  the figures beside the ideas they show (EDU-04, figures.mjs), a page of levels before the exercises (EDU-08, levels.mjs), and the guide
- *  to the book with its boxes named by what they say (EDU-15, experience.mjs). */
-export const UNITS = withExperience(withLevels(withFigures(withChecks(withFrame([u01, u02, u03, u04, u05, u06, u07, u08, u09, u10, u11])))));
+ *  to the book with its boxes named by what they say (EDU-15, experience.mjs), and after it the table of the terms the exam writes otherwise
+ *  (EDU-17, synonyms.mjs). */
+export const UNITS = withSynonyms(withExperience(withLevels(withFigures(withChecks(withFrame([u01, u02, u03, u04, u05, u06, u07, u08, u09, u10, u11]))))));

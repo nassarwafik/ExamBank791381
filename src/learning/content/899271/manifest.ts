@@ -58,7 +58,53 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "pdfPageEnd": 8,
                 "sourceNote": "اللقاء 1 · الشرائح 5–8"
-              }
+              },
+              "keywords": [
+                "موديلات حسابية"
+              ]
+            },
+            {
+              "id": "899271-m01-l01-p04",
+              "title": "مصطلحات الكتاب ومصطلحات الامتحان",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 5,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 1 · الشريحة 5"
+              },
+              "keywords": [
+                "مصطلحات",
+                "مرادفات",
+                "مكدّس",
+                "راصّة",
+                "منتظمة",
+                "نظاميّة",
+                "يقبل",
+                "يتلقّى",
+                "حالة قبول",
+                "حالة متلقّية",
+                "تسلسل",
+                "ربط",
+                "عكس",
+                "مقلوبة",
+                "النجمة",
+                "انغلاق كلين",
+                "أوتومات حتمي",
+                "نهائي محدود",
+                "تورنغ",
+                "تيورينج",
+                "رمز",
+                "إشارة",
+                "أحادي",
+                "أوناري",
+                "اللغة الخالية",
+                "اللغة الفارغة",
+                "مثال مضاد",
+                "مثال مناقض",
+                "النماذج الحسابية",
+                "موديلات حسابية"
+              ]
             }
           ]
         },
@@ -168,7 +214,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m01-l04-p01",
-              "title": "المهمة 1: كلمة فوق \u2066Σ = {0,1,2}\u2069",
+              "title": "المهمة 1: كلمة فوق \u2066Σ\u00a0=\u00a0{0,1,2}\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -314,7 +360,8 @@ const manifest: LearningCourseManifest = {
               "keywords": [
                 "نموذج حسابي",
                 "حالة",
-                "مدخل"
+                "مدخل",
+                "موديلات حسابية"
               ]
             },
             {
@@ -372,7 +419,8 @@ const manifest: LearningCourseManifest = {
               "keywords": [
                 "حالة قبول",
                 "مسار",
-                "حالة المصيدة"
+                "حالة المصيدة",
+                "حالة متلقّية"
               ]
             }
           ]
@@ -396,7 +444,9 @@ const manifest: LearningCourseManifest = {
               "keywords": [
                 "لغة منتظمة",
                 "أوتومات منتهٍ حتمي كامل",
-                "δ"
+                "δ",
+                "نظاميّة",
+                "نهائي محدود"
               ]
             },
             {
@@ -545,7 +595,8 @@ const manifest: LearningCourseManifest = {
               },
               "keywords": [
                 "خطوات البناء",
-                "دور الحالة"
+                "دور الحالة",
+                "نهائي محدود"
               ]
             }
           ]
@@ -737,7 +788,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 30,
                 "pdfPageEnd": 37,
                 "sourceNote": "اللقاء 2 · الشرائح 30–37"
-              }
+              },
+              "keywords": [
+                "اللغة الفارغة"
+              ]
             }
           ]
         },
@@ -1163,7 +1217,8 @@ const manifest: LearningCourseManifest = {
               "keywords": [
                 "أوتومات غير حتمي",
                 "مسار",
-                "قبول"
+                "قبول",
+                "حالة متلقّية"
               ]
             },
             {
@@ -1242,7 +1297,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 26,
                 "pdfPageEnd": 29,
                 "sourceNote": "اللقاء 3 · الشرائح 26–29"
-              }
+              },
+              "keywords": [
+                "نهائي محدود"
+              ]
             },
             {
               "id": "899271-m05-l03-p03",
@@ -1301,7 +1359,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271",
                 "pdfPageStart": 80,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
-              }
+              },
+              "keywords": [
+                "نهائي محدود"
+              ]
             },
             {
               "id": "899271-m05-l06-p02",
@@ -1404,7 +1465,8 @@ const manifest: LearningCourseManifest = {
               },
               "keywords": [
                 "لغة منتظمة",
-                "لغة منتهية"
+                "لغة منتهية",
+                "نظاميّة"
               ]
             }
           ]
@@ -1426,12 +1488,13 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "اللقاء 3 · الشرائح 37–40"
               },
               "keywords": [
-                "لغة غير منتظمة"
+                "لغة غير منتظمة",
+                "نظاميّة"
               ]
             },
             {
               "id": "899271-m06-l02-p02",
-              "title": "البرهان: \u2066L = {aⁿbⁿ | n ≥ 1}\u2069 غير منتظمة",
+              "title": "البرهان: \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069 غير منتظمة",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1441,7 +1504,8 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "اللقاء 3 · الشرائح 41–46"
               },
               "keywords": [
-                "البرهان بالتناقض"
+                "البرهان بالتناقض",
+                "نظاميّة"
               ]
             },
             {
@@ -1491,7 +1555,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m06-l02-p07",
-              "title": "برهان مستقل: \u2066aⁿbᵐ\u2069، \u2066n > m\u2069",
+              "title": "برهان مستقل: \u2066aⁿbᵐ\u2069، \u2066n\u00a0>\u00a0m\u2069",
               "order": 7,
               "source": {
                 "kind": "book",
@@ -1502,7 +1566,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m06-l02-p08",
-              "title": "برهان مستقل: \u2066w c wᴿ\u2069",
+              "title": "برهان مستقل: \u2066w\u00a0c\u00a0wᴿ\u2069",
               "order": 8,
               "source": {
                 "kind": "book",
@@ -1513,7 +1577,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m06-l02-p09",
-              "title": "للتحدي: \u2066aᵏ\u2069 حيث \u2066k = n²\u2069",
+              "title": "للتحدي: \u2066aᵏ\u2069 حيث \u2066k\u00a0=\u00a0n²\u2069",
               "order": 9,
               "source": {
                 "kind": "book",
@@ -1531,7 +1595,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m06-l04-p01",
-              "title": "نحلّ معًا: \u2066#a(w) < #b(w)\u2069",
+              "title": "نحلّ معًا: \u2066#a(w)\u00a0<\u00a0#b(w)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1549,7 +1613,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271",
                 "pdfPageStart": 3,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
-              }
+              },
+              "keywords": [
+                "نظاميّة"
+              ]
             }
           ]
         },
@@ -1642,7 +1709,9 @@ const manifest: LearningCourseManifest = {
               "keywords": [
                 "متمّمة",
                 "تسلسل",
-                "عكس"
+                "عكس",
+                "ربط",
+                "مقلوبة"
               ]
             },
             {
@@ -1716,7 +1785,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "pdfPageEnd": 6,
                 "sourceNote": "اللقاء 4 · الشرائح 4–6"
-              }
+              },
+              "keywords": [
+                "ربط"
+              ]
             },
             {
               "id": "899271-m07-l02-p05",
@@ -1730,7 +1802,8 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "اللقاء 4 · الشرائح 7–17"
               },
               "keywords": [
-                "أوتومات العكس"
+                "أوتومات العكس",
+                "مقلوبة"
               ]
             },
             {
@@ -1781,7 +1854,8 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
               },
               "keywords": [
-                "مثال مضاد"
+                "مثال مضاد",
+                "مثال مناقض"
               ]
             },
             {
@@ -1808,7 +1882,9 @@ const manifest: LearningCourseManifest = {
               "keywords": [
                 "نجمة",
                 "تعبير منتظم",
-                "Kleene star"
+                "Kleene star",
+                "نظاميّة",
+                "انغلاق كلين"
               ]
             }
           ]
@@ -1819,20 +1895,60 @@ const manifest: LearningCourseManifest = {
           "order": 3,
           "pages": [
             {
-              "id": "899271-m07-l04-p01",
-              "title": "نحلّ معًا: نبني أوتومات عكس",
+              "id": "899271-m07-l04-p03",
+              "title": "نحلّ معًا: نحسب التسلسل والقوة والعكس",
               "order": 1,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
                 "pdfPageStart": 60,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
-              }
+              },
+              "keywords": [
+                "تسلسل",
+                "ربط",
+                "قوة",
+                "عكس",
+                "مقلوب",
+                "لغة منتهية"
+              ]
+            },
+            {
+              "id": "899271-m07-l04-p04",
+              "title": "نحلّ معًا: هل الكلمة في \u2066R(L)\u00a0·\u00a0L\u2069؟ أين نقسم؟",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 60,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+              },
+              "keywords": [
+                "تسلسل",
+                "ربط",
+                "عكس",
+                "مقلوب",
+                "أين نقسم"
+              ]
+            },
+            {
+              "id": "899271-m07-l04-p01",
+              "title": "نحلّ معًا: نبني أوتومات عكس",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271",
+                "pdfPageStart": 60,
+                "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+              },
+              "keywords": [
+                "مقلوبة"
+              ]
             },
             {
               "id": "899271-m07-l04-p02",
               "title": "نحلّ معًا: الطرح بالتقاطع والمتمّمة",
-              "order": 2,
+              "order": 4,
               "source": {
                 "kind": "book",
                 "sourceId": "899271",
@@ -1931,7 +2047,8 @@ const manifest: LearningCourseManifest = {
               "keywords": [
                 "مكدّس",
                 "LIFO",
-                "لغة خالية من السياق"
+                "لغة خالية من السياق",
+                "راصّة"
               ]
             },
             {
@@ -1949,7 +2066,8 @@ const manifest: LearningCourseManifest = {
                 "أبجدية المكدّس",
                 "ادفع",
                 "اسحب",
-                "بلا تغيير"
+                "بلا تغيير",
+                "راصّة"
               ]
             }
           ]
@@ -1981,7 +2099,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 2,
                 "pdfPageEnd": 17,
                 "sourceNote": "محاكاة أوتومات المكدّس · الشرائح 2–17"
-              }
+              },
+              "keywords": [
+                "راصّة"
+              ]
             },
             {
               "id": "899271-m08-l02-p03",
@@ -2047,7 +2168,8 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "اللقاء 4 · الشرائح 69–77"
               },
               "keywords": [
-                "أوتومات مكدّس غير حتمي"
+                "أوتومات مكدّس غير حتمي",
+                "راصّة"
               ]
             },
             {
@@ -2059,7 +2181,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271",
                 "pdfPageStart": 35,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
-              }
+              },
+              "keywords": [
+                "يتلقّى"
+              ]
             },
             {
               "id": "899271-m08-l03-p05",
@@ -2099,7 +2224,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271",
                 "pdfPageStart": 35,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 4 · الشريحة 35"
-              }
+              },
+              "keywords": [
+                "راصّة"
+              ]
             }
           ]
         },
@@ -2196,7 +2324,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m09-l01-p02",
-              "title": "\u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k < n + m\u2069",
+              "title": "\u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k\u00a0<\u00a0n\u00a0+\u00a0m\u2069",
               "order": 3,
               "source": {
                 "kind": "book",
@@ -2215,7 +2343,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271",
                 "pdfPageStart": 16,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 16"
-              }
+              },
+              "keywords": [
+                "راصّة"
+              ]
             },
             {
               "id": "899271-m09-l01-p04",
@@ -2237,7 +2368,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271",
                 "pdfPageStart": 16,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 16"
-              }
+              },
+              "keywords": [
+                "إشارة"
+              ]
             }
           ]
         },
@@ -2296,7 +2430,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 43,
                 "pdfPageEnd": 46,
                 "sourceNote": "اللقاء 5 · الشرائح 43–46"
-              }
+              },
+              "keywords": [
+                "مقلوبة"
+              ]
             }
           ]
         },
@@ -2407,7 +2544,8 @@ const manifest: LearningCourseManifest = {
               "keywords": [
                 "آلة تورنغ",
                 "شريط",
-                "رأس القراءة والكتابة"
+                "رأس القراءة والكتابة",
+                "تيورينج"
               ]
             },
             {
@@ -2438,7 +2576,8 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "اللقاء 5 · الشريحة 57"
               },
               "keywords": [
-                "التوقف"
+                "التوقف",
+                "تيورينج"
               ]
             }
           ]
@@ -2482,7 +2621,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 65,
                 "pdfPageEnd": 67,
                 "sourceNote": "اللقاء 5 · الشرائح 65–67"
-              }
+              },
+              "keywords": [
+                "راصّة"
+              ]
             },
             {
               "id": "899271-m10-l02-p04",
@@ -2504,7 +2646,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m10-l03-p01",
-              "title": "مثال: \u2066f(x) = x + 2\u2069",
+              "title": "مثال: \u2066f(x)\u00a0=\u00a0x\u00a0+\u00a02\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -2515,12 +2657,13 @@ const manifest: LearningCourseManifest = {
               },
               "keywords": [
                 "حساب دالة",
-                "التمثيل الأحادي"
+                "التمثيل الأحادي",
+                "أوناري"
               ]
             },
             {
               "id": "899271-m10-l03-p02",
-              "title": "مثال: \u2066X + Y\u2069",
+              "title": "مثال: \u2066X\u00a0+\u00a0Y\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -2543,7 +2686,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m10-l03-p04",
-              "title": "\u2066f(x) = x + 2\u2069: ماذا تفعل كل حالة؟",
+              "title": "\u2066f(x)\u00a0=\u00a0x\u00a0+\u00a02\u2069: ماذا تفعل كل حالة؟",
               "order": 4,
               "source": {
                 "kind": "book",
@@ -2554,7 +2697,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m10-l03-p05",
-              "title": "مثال محلول: الطرح \u2066x − y\u2069",
+              "title": "مثال محلول: الطرح \u2066x\u00a0−\u00a0y\u2069",
               "order": 5,
               "source": {
                 "kind": "book",
@@ -2591,7 +2734,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 83,
                 "pdfPageEnd": 93,
                 "sourceNote": "اللقاء 5 · الشرائح 83–93"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             }
           ]
         },
@@ -2602,7 +2748,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271-m10-l07-p01",
-              "title": "نحلّ معًا: المتناظرات \u2066w = R(w)\u2069",
+              "title": "نحلّ معًا: المتناظرات \u2066w\u00a0=\u00a0R(w)\u2069",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -2690,7 +2836,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271",
                 "pdfPageStart": 47,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             },
             {
               "id": "899271-m10-l06-p04",
@@ -2701,7 +2850,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271",
                 "pdfPageStart": 47,
                 "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 47"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             },
             {
               "id": "899271-m10-l06-p05",
@@ -2780,7 +2932,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "pdfPageEnd": 15,
                 "sourceNote": "اللقاء 6 · الشرائح 11–15"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             },
             {
               "id": "899271-m11-l01-p03",
@@ -2834,7 +2989,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 35,
                 "pdfPageEnd": 38,
                 "sourceNote": "اللقاء 6 · الشرائح 35–38"
-              }
+              },
+              "keywords": [
+                "راصّة"
+              ]
             }
           ]
         },
