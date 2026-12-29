@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, End, Fade, Frame, Group, Line, Mid, Msg, Show, Start, Stroke, Title } from "../../kit";
+import { Base, Box, Cell, End, Fade, Frame, Group, Wire, Mid, Msg, Show, Start, Stroke, Title } from "../../kit";
 
 /**
  * «مبنى رسالة Broadcast» (Book 791381, PDF 74) — a Broadcast is "for everyone" because its DESTINATION MAC is
@@ -45,8 +45,8 @@ export default function BroadcastMessageStructure({ reducedMotion, ...svg }: Lea
       <Box c="zone" x={12} y={118} w={254} h={138} r={12} />
       <Base c="zone-label" x={100} y={136} s={12.5}>‏Broadcast Domain واحد</Base>
       <Stroke d="M 142 198 L 142 244 L 330 244 L 330 206" style={{ stroke: "var(--eb-muted)", strokeWidth: 2 }} />
-      <Line x1={80} y1={184} x2={114} y2={184} />
-      {RECV.map(y => <Line key={y} x1={142} y1={184} x2={204} y2={y} />)}
+      <Wire x1={80} y1={184} x2={114} y2={184} />
+      {RECV.map(y => <Wire key={y} x1={142} y1={184} x2={204} y2={y} />)}
       {RECV.map((y, i) => reducedMotion ? (
         <Box key={y} data-recv="1" c="packet-static" x={184} y={184 + (y - 184) * 0.76 - 5} w={10} h={10} r={2} />
       ) : (
@@ -64,7 +64,7 @@ export default function BroadcastMessageStructure({ reducedMotion, ...svg }: Lea
         </g>
       ))}
       {/* the router is the border: the broadcast stops here */}
-      <Line data-boundary="1" c="divider" x1={280} y1={118} x2={280} y2={256} style={{ stroke: "var(--eb-danger-tx)", strokeWidth: 2 }} />
+      <Wire data-boundary="1" c="divider" x1={280} y1={118} x2={280} y2={256} style={{ stroke: "var(--eb-danger-tx)", strokeWidth: 2 }} />
       <Stroke d="M 274 238 l 12 12 m 0 -12 l -12 12" style={{ stroke: "var(--eb-danger-tx)", strokeWidth: 3 }} />
       <Cell c="router" x={298} y={178} w={64} h={28} r={6} t="node-label is-inverse">راوتر</Cell>
       <Base x={330} y={166} s={12} f="danger-tx">يستقبلها ولا يمرّرها</Base>

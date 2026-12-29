@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Cell, Frame, Line, Mid, Title } from "../../kit";
+import { Base, Cell, Frame, Wire, Mid, Title } from "../../kit";
 
 /**
  * «سيناريو Port Security» (Book 791381, PDF 181) — the switch port keeps the allowed MAC: PC0 and PC1 work, a stranger is refused
@@ -22,7 +22,7 @@ export default function PortSecurityScenario(svg: LearningVisualProps) {
         );
       })}
       <g data-deny="1">
-        <Line c="link" x1={164} y1={156} x2={236} y2={156} strokeDasharray="5 4" style={{ stroke: NO, strokeWidth: 2.5 }} />
+        <Wire c="link" x1={164} y1={156} x2={236} y2={156} strokeDasharray="5 4" style={{ stroke: NO, strokeWidth: 2.5 }} />
         <path d="M 239 149 l 14 14 m 0 -14 l -14 14" style={{ stroke: NO, strokeWidth: 3.5 }} />
         <Cell c="node" x={78} y={140} w={86} h={32} r={5} strokeDasharray="5 3" style={{ stroke: NO, strokeWidth: 2 }}>جهاز غريب</Cell>
         <Mid x={40} y={156} style={{ fill: NO }}>✕ يُرفض</Mid>

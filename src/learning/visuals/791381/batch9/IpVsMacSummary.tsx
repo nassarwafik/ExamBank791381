@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Frame, Line, Mid } from "../../kit";
+import { Box, Frame, Wire, Mid } from "../../kit";
 
 /**
  * «IP مقابل MAC — مستوى الملخّص» (Book 791381, PDF 231) — IP is a LOGICAL address (32 bit, four parts) that changes
@@ -26,7 +26,7 @@ export default function IpVsMacSummary(svg: LearningVisualProps) {
             ))}
             <Mid c="token" x={c} y={102} s={15}>{s.bits}</Mid>
             <Mid c="caption-svg" x={c} y={122}>{s.split}</Mid>
-            <Line c="link" x1={x + 14} y1={138} x2={x + 158} y2={138} />
+            <Wire c="link" x1={x + 14} y1={138} x2={x + 158} y2={138} />
             {s.rows.map((r, j) => <Mid key={r} x={c} y={156 + j * 24}>{r}</Mid>)}
           </g>
         );

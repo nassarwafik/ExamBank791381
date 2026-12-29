@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Group, Line, Mid, Msg, Title, Txt } from "../../kit";
+import { Base, Box, Cell, Frame, Group, Wire, Mid, Msg, Title, Txt } from "../../kit";
 
 /**
  * «فكرة SVI و Gateway» (Book 791381, PDF 134) — the Default Gateway (the page's example value 192.168.1.254) is the door a
@@ -17,7 +17,7 @@ export default function SviGateway({ reducedMotion, ...svg }: LearningVisualProp
         <Base c="zone-label" x={68} y={50} s={13}>VLAN</Base>
         <Base c="token" x={68} y={66} s={11.5}>192.168.1.0/24</Base>
       </g>
-      {DEVS.map(y => <Line key={y} x1={98} y1={y} x2={200} y2={113} />)}
+      {DEVS.map(y => <Wire key={y} x1={98} y1={y} x2={200} y2={113} />)}
       <path d="M 280 113 H 306 m 0 -6 v 12 l 10 -6 z" style={{ fill: "var(--eb-primary)", stroke: "var(--eb-primary)", strokeWidth: 2.5 }} />
       {/* the packet passes UNDER the gateway box — through the door — and out to the other networks */}
       {reducedMotion ? <Box c="packet-static" x={287} y={108} w={10} h={10} r={2} /> : (

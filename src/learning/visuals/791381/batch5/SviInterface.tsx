@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Fade, Frame, Line, Start, Title, Txt } from "../../kit";
+import { Base, Box, Cell, Fade, Frame, Wire, Start, Title, Txt } from "../../kit";
 
 /**
  * «الواجهة SVI» (Book 791381, PDF 133) — an SVI is a LOGICAL interface inside the switch for a VLAN, built by the page's exact
@@ -22,7 +22,7 @@ export default function SviInterface({ reducedMotion, ...svg }: LearningVisualPr
       <Base x={156} y={54}>Switch</Base>
       {PORTS.map(p => (
         <g key={p.name}>
-          <Line data-physical="1" x1={82} y1={p.y} x2={120} y2={p.y} />
+          <Wire data-physical="1" x1={82} y1={p.y} x2={120} y2={p.y} />
           <Cell c="node is-target" x={20} y={p.y - 14} w={62} h={28} r={5}>جهاز</Cell>
           <Box c="switch-box" x={116} y={p.y - 9} w={18} h={18} r={3} />
           <Start c="token" x={138} y={p.y} s={11.5}>{p.name}</Start>

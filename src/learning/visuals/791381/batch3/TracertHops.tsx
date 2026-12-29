@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Group, Line, Mid, Msg } from "../../kit";
+import { Base, Box, Cell, Frame, Group, Wire, Mid, Msg } from "../../kit";
 
 /**
  * «أمر tracert» (Book 791381, PDF 95) — tracert reveals the PATH to a destination hop by hop: it lists each router
@@ -20,7 +20,7 @@ export default function TracertHops({ reducedMotion, ...svg }: LearningVisualPro
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 156">
       <Base c="row-label" x={190} y={22} s={17}>tracert</Base>
-      <Line x1={40} y1={Y} x2={340} y2={Y} />
+      <Wire x1={40} y1={Y} x2={340} y2={Y} />
       {/* packet advances hop by hop along the cable; while it waits in a router it is under it */}
       {!reducedMotion ? (
         <Group c="packet">

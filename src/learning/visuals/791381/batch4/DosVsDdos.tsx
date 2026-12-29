@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Arrow, Base, Box, Cell, Frame, Group, Line, Msg } from "../../kit";
+import { Arrow, Base, Box, Cell, Frame, Group, Wire, Msg } from "../../kit";
 
 /**
  * «DoS / DDoS» (Book 791381, PDF 109) — DoS floods a server with many requests from ONE source; DDoS floods the same
@@ -40,7 +40,7 @@ export default function DosVsDdos({ reducedMotion, ...svg }: LearningVisualProps
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
       {panel(4, "DoS", [Y], 3, "مصدر واحد يُغرق الخادم", "بطلبات كثيرة")}
-      <Line c="divider" x1={190} y1={8} x2={190} y2={214} />
+      <Wire c="divider" x1={190} y1={8} x2={190} y2={214} />
       {panel(196, "DDoS", [48, Y, 152], 2, "أجهزة كثيرة تُغرقه معًا", "في الوقت نفسه")}
     </Frame>
   );

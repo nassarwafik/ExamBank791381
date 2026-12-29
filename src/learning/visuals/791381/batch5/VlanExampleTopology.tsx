@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Fade, Frame, Line, Mid, Title } from "../../kit";
+import { Base, Box, Cell, Fade, Frame, Wire, Mid, Title } from "../../kit";
 
 /**
  * «جدول مثال VLAN» / «توزيع الأجهزة على VLAN» (Book 791381, PDF 128–129) — the page's OWN devices and addresses:
@@ -32,7 +32,7 @@ export default function VlanExampleTopology({ reducedMotion, ...svg }: LearningV
         const left = d.vlan === 10, x = left ? 12 : 254, port = left ? 152 : 191, color = ZONES[left ? 0 : 1].color;
         return (
           <g key={d.name} data-dev={d.name}>
-            <Line x1={left ? 126 : 254} y1={d.y} x2={left ? 152 : 228} y2={d.y} style={{ stroke: color }} />
+            <Wire x1={left ? 126 : 254} y1={d.y} x2={left ? 152 : 228} y2={d.y} style={{ stroke: color }} />
             <Box c={"node" + (left ? " is-target" : "")} x={x} y={d.y - 22} w={114} h={44} r={6} style={{ stroke: color }} />
             <Mid x={x + 57} y={d.y - 8}>{d.name}</Mid>
             <Mid c="token" x={x + 57} y={d.y + 10} s={12.5}>{d.ip}</Mid>

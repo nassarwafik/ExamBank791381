@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Line, Msg, Title } from "../../kit";
+import { Base, Box, Cell, Frame, Wire, Msg, Title } from "../../kit";
 
 /**
  * «ما هي VLAN؟» / «فكرة VLAN» (Book 791381, PDF 125, 127) — one physical switch divided LOGICALLY: VLAN 10 = الإدارة, VLAN 20 =
@@ -16,12 +16,12 @@ export default function VlanSegmentation({ reducedMotion, ...svg }: LearningVisu
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 234">
       <Title>‏سويتش واحد مقسّم منطقيًا إلى شبكتين</Title>
-      <Line c="divider" x1={190} y1={38} x2={190} y2={198} style={{ stroke: "var(--eb-muted)" }} />
+      <Wire c="divider" x1={190} y1={38} x2={190} y2={198} style={{ stroke: "var(--eb-muted)" }} />
       {GROUPS.map(g => (
         <g key={g.vlan} data-vlan={g.vlan}>
           <Box c="zone" x={g.zone} y={34} w={122} h={168} r={12} style={{ stroke: g.color }} />
           <Base c="zone-label" x={g.x} y={54} s={12.5} style={{ fill: g.color }}>VLAN {g.vlan} · {g.name}</Base>
-          {YS.map(y => <Line key={y} x1={g.port} y1={128} x2={g.x} y2={y} style={{ stroke: g.color }} />)}
+          {YS.map(y => <Wire key={y} x1={g.port} y1={128} x2={g.x} y2={y} style={{ stroke: g.color }} />)}
         </g>
       ))}
       {/* traffic stays inside each VLAN, although both use the same switch */}

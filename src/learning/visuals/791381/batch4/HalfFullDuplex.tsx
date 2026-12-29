@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Cell, Frame, Group, Line, Link, Msg, Show, Txt } from "../../kit";
+import { Box, Cell, Frame, Group, Wire, Link, Msg, Show, Txt } from "../../kit";
 
 /**
  * «Half Duplex / Full Duplex» (Book 791381, PDF 103) — Half Duplex can carry traffic BOTH ways but only ONE direction
@@ -33,7 +33,7 @@ export default function HalfFullDuplex({ reducedMotion, ...svg }: LearningVisual
         <Box c="packet-static" x={140} y={53} w={18} h={14} r={3} />
       )}
       {row(0, "Half Duplex", "اتجاه واحد في كل مرة")}
-      <Line c="divider" x1={4} y1={100} x2={376} y2={100} />
+      <Wire c="divider" x1={4} y1={100} x2={376} y2={100} />
       {/* ── FULL DUPLEX — two lanes, both directions at once ── */}
       <Link d="M 64 155 H 314 m -10 -6 l 10 6 l -10 6" />
       <Link d="M 316 179 H 66 m 10 -6 l -10 6 l 10 6" />
