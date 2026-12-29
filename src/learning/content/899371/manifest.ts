@@ -73,6 +73,18 @@ const manifest: LearningCourseManifest = {
                 "printedPage": 4,
                 "sourceNote": "¶30"
               }
+            },
+            {
+              "id": "899371-m01-l00-p02",
+              "title": "قبل أن تبدأ الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 4,
+                "printedPage": 4,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
             }
           ]
         },
@@ -163,6 +175,42 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "printedPage": 4,
                 "sourceNote": "إثراء: نحلّ معًا — مثال موازٍ لملخص الفصل (ليس من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m01-l01-p08",
+              "title": "مثال بسيط ومثال متوسّط",
+              "order": 8,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 4,
+                "printedPage": 4,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m01-l01-p09",
+              "title": "مثال متقدّم",
+              "order": 9,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 4,
+                "printedPage": 4,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m01-l01-p10",
+              "title": "مثال بمستوى البجروت",
+              "order": 10,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 4,
+                "printedPage": 4,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -295,6 +343,92 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899371-m01-l05",
+          "title": "تدريبات متدرّجة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899371-m01-l05-p01",
+              "title": "المستوى 1: مبتدئ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 4,
+                "printedPage": 4,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m01-l05-p02",
+              "title": "المستوى 2: متوسّط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 4,
+                "printedPage": 4,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m01-l05-p03",
+              "title": "المستوى 3: متقدّم",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 4,
+                "printedPage": 4,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m01-l05-p04",
+              "title": "المستوى 4: بمستوى البجروت",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 4,
+                "printedPage": 4,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371-m01-l06",
+          "title": "مراجعة الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899371-m01-l06-p01",
+              "title": "أخطاء شائعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 4,
+                "printedPage": 4,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m01-l06-p02",
+              "title": "خلاصة الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 4,
+                "printedPage": 4,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
         }
       ]
     },
@@ -318,6 +452,18 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "printedPage": 9,
                 "sourceNote": "¶129"
+              }
+            },
+            {
+              "id": "899371-m02-l00-p02",
+              "title": "قبل أن تبدأ الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 9,
+                "printedPage": 9,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -409,6 +555,42 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "printedPage": 9,
                 "sourceNote": "إثراء: نحلّ معًا — مثال موازٍ لملخص الفصل (ليس من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m02-l01-p08",
+              "title": "مثال بسيط ومثال متوسّط",
+              "order": 8,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 9,
+                "printedPage": 9,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m02-l01-p09",
+              "title": "مثال متقدّم",
+              "order": 9,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 9,
+                "printedPage": 9,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m02-l01-p10",
+              "title": "مثال بمستوى البجروت",
+              "order": 10,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 9,
+                "printedPage": 9,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -721,6 +903,92 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899371-m02-l05",
+          "title": "تدريبات متدرّجة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899371-m02-l05-p01",
+              "title": "المستوى 1: مبتدئ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 9,
+                "printedPage": 9,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m02-l05-p02",
+              "title": "المستوى 2: متوسّط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 9,
+                "printedPage": 9,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m02-l05-p03",
+              "title": "المستوى 3: متقدّم",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 9,
+                "printedPage": 9,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m02-l05-p04",
+              "title": "المستوى 4: بمستوى البجروت",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 9,
+                "printedPage": 9,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371-m02-l06",
+          "title": "مراجعة الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899371-m02-l06-p01",
+              "title": "أخطاء شائعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 9,
+                "printedPage": 9,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m02-l06-p02",
+              "title": "خلاصة الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 9,
+                "printedPage": 9,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
         }
       ]
     },
@@ -744,6 +1012,18 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 18,
                 "printedPage": 18,
                 "sourceNote": "¶357"
+              }
+            },
+            {
+              "id": "899371-m03-l00-p02",
+              "title": "قبل أن تبدأ الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 18,
+                "printedPage": 18,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -835,6 +1115,42 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 18,
                 "printedPage": 18,
                 "sourceNote": "إثراء: نحلّ معًا — مثال موازٍ لملخص الفصل (ليس من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m03-l01-p08",
+              "title": "مثال بسيط ومثال متوسّط",
+              "order": 8,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 18,
+                "printedPage": 18,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m03-l01-p09",
+              "title": "مثال متقدّم",
+              "order": 9,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 18,
+                "printedPage": 18,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m03-l01-p10",
+              "title": "مثال بمستوى البجروت",
+              "order": 10,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 18,
+                "printedPage": 18,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -1051,6 +1367,92 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899371-m03-l05",
+          "title": "تدريبات متدرّجة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899371-m03-l05-p01",
+              "title": "المستوى 1: مبتدئ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 18,
+                "printedPage": 18,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m03-l05-p02",
+              "title": "المستوى 2: متوسّط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 18,
+                "printedPage": 18,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m03-l05-p03",
+              "title": "المستوى 3: متقدّم",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 18,
+                "printedPage": 18,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m03-l05-p04",
+              "title": "المستوى 4: بمستوى البجروت",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 18,
+                "printedPage": 18,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371-m03-l06",
+          "title": "مراجعة الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899371-m03-l06-p01",
+              "title": "أخطاء شائعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 18,
+                "printedPage": 18,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m03-l06-p02",
+              "title": "خلاصة الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 18,
+                "printedPage": 18,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
         }
       ]
     },
@@ -1074,6 +1476,18 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 26,
                 "printedPage": 26,
                 "sourceNote": "¶534"
+              }
+            },
+            {
+              "id": "899371-m04-l00-p02",
+              "title": "قبل أن تبدأ الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 26,
+                "printedPage": 26,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -1189,6 +1603,42 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 26,
                 "printedPage": 26,
                 "sourceNote": "إثراء: نحلّ معًا — مثال موازٍ لملخص الفصل (ليس من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m04-l01-p10",
+              "title": "مثال بسيط ومثال متوسّط",
+              "order": 10,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 26,
+                "printedPage": 26,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m04-l01-p11",
+              "title": "مثال متقدّم",
+              "order": 11,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 26,
+                "printedPage": 26,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m04-l01-p12",
+              "title": "مثال بمستوى البجروت",
+              "order": 12,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 26,
+                "printedPage": 26,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -1429,6 +1879,92 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899371-m04-l05",
+          "title": "تدريبات متدرّجة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899371-m04-l05-p01",
+              "title": "المستوى 1: مبتدئ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 26,
+                "printedPage": 26,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m04-l05-p02",
+              "title": "المستوى 2: متوسّط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 26,
+                "printedPage": 26,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m04-l05-p03",
+              "title": "المستوى 3: متقدّم",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 26,
+                "printedPage": 26,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m04-l05-p04",
+              "title": "المستوى 4: بمستوى البجروت",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 26,
+                "printedPage": 26,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371-m04-l06",
+          "title": "مراجعة الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899371-m04-l06-p01",
+              "title": "أخطاء شائعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 26,
+                "printedPage": 26,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m04-l06-p02",
+              "title": "خلاصة الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 26,
+                "printedPage": 26,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
         }
       ]
     },
@@ -1452,6 +1988,18 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 41,
                 "printedPage": 41,
                 "sourceNote": "¶831"
+              }
+            },
+            {
+              "id": "899371-m05-l00-p02",
+              "title": "قبل أن تبدأ الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 41,
+                "printedPage": 41,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -1543,6 +2091,42 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 41,
                 "printedPage": 41,
                 "sourceNote": "إثراء: نحلّ معًا — مثال موازٍ لملخص الفصل (ليس من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m05-l01-p08",
+              "title": "مثال بسيط ومثال متوسّط",
+              "order": 8,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 41,
+                "printedPage": 41,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m05-l01-p09",
+              "title": "مثال متقدّم",
+              "order": 9,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 41,
+                "printedPage": 41,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m05-l01-p10",
+              "title": "مثال بمستوى البجروت",
+              "order": 10,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 41,
+                "printedPage": 41,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -1735,6 +2319,92 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899371-m05-l05",
+          "title": "تدريبات متدرّجة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899371-m05-l05-p01",
+              "title": "المستوى 1: مبتدئ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 41,
+                "printedPage": 41,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m05-l05-p02",
+              "title": "المستوى 2: متوسّط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 41,
+                "printedPage": 41,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m05-l05-p03",
+              "title": "المستوى 3: متقدّم",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 41,
+                "printedPage": 41,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m05-l05-p04",
+              "title": "المستوى 4: بمستوى البجروت",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 41,
+                "printedPage": 41,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371-m05-l06",
+          "title": "مراجعة الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899371-m05-l06-p01",
+              "title": "أخطاء شائعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 41,
+                "printedPage": 41,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m05-l06-p02",
+              "title": "خلاصة الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 41,
+                "printedPage": 41,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
         }
       ]
     },
@@ -1758,6 +2428,18 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 52,
                 "printedPage": 52,
                 "sourceNote": "¶1080"
+              }
+            },
+            {
+              "id": "899371-m06-l00-p02",
+              "title": "قبل أن تبدأ الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 52,
+                "printedPage": 52,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -1861,6 +2543,42 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 52,
                 "printedPage": 52,
                 "sourceNote": "إثراء: نحلّ معًا — مثال موازٍ لملخص الفصل (ليس من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m06-l01-p09",
+              "title": "مثال بسيط ومثال متوسّط",
+              "order": 9,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 52,
+                "printedPage": 52,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m06-l01-p10",
+              "title": "مثال متقدّم",
+              "order": 10,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 52,
+                "printedPage": 52,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m06-l01-p11",
+              "title": "مثال بمستوى البجروت",
+              "order": 11,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 52,
+                "printedPage": 52,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -2017,6 +2735,92 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899371-m06-l05",
+          "title": "تدريبات متدرّجة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899371-m06-l05-p01",
+              "title": "المستوى 1: مبتدئ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 52,
+                "printedPage": 52,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m06-l05-p02",
+              "title": "المستوى 2: متوسّط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 52,
+                "printedPage": 52,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m06-l05-p03",
+              "title": "المستوى 3: متقدّم",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 52,
+                "printedPage": 52,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m06-l05-p04",
+              "title": "المستوى 4: بمستوى البجروت",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 52,
+                "printedPage": 52,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371-m06-l06",
+          "title": "مراجعة الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899371-m06-l06-p01",
+              "title": "أخطاء شائعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 52,
+                "printedPage": 52,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m06-l06-p02",
+              "title": "خلاصة الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 52,
+                "printedPage": 52,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
         }
       ]
     },
@@ -2040,6 +2844,18 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 63,
                 "printedPage": 63,
                 "sourceNote": "¶1317"
+              }
+            },
+            {
+              "id": "899371-m07-l00-p02",
+              "title": "قبل أن تبدأ الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 63,
+                "printedPage": 63,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -2167,6 +2983,42 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 63,
                 "printedPage": 63,
                 "sourceNote": "إثراء: نحلّ معًا — مثال موازٍ لملخص الفصل (ليس من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m07-l01-p11",
+              "title": "مثال بسيط ومثال متوسّط",
+              "order": 11,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 63,
+                "printedPage": 63,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m07-l01-p12",
+              "title": "مثال متقدّم",
+              "order": 12,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 63,
+                "printedPage": 63,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m07-l01-p13",
+              "title": "مثال بمستوى البجروت",
+              "order": 13,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 63,
+                "printedPage": 63,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -2395,6 +3247,92 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899371-m07-l05",
+          "title": "تدريبات متدرّجة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899371-m07-l05-p01",
+              "title": "المستوى 1: مبتدئ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 63,
+                "printedPage": 63,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m07-l05-p02",
+              "title": "المستوى 2: متوسّط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 63,
+                "printedPage": 63,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m07-l05-p03",
+              "title": "المستوى 3: متقدّم",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 63,
+                "printedPage": 63,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m07-l05-p04",
+              "title": "المستوى 4: بمستوى البجروت",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 63,
+                "printedPage": 63,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371-m07-l06",
+          "title": "مراجعة الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899371-m07-l06-p01",
+              "title": "أخطاء شائعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 63,
+                "printedPage": 63,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m07-l06-p02",
+              "title": "خلاصة الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 63,
+                "printedPage": 63,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
         }
       ]
     },
@@ -2418,6 +3356,18 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 84,
                 "printedPage": 84,
                 "sourceNote": "¶1846"
+              }
+            },
+            {
+              "id": "899371-m08-l00-p02",
+              "title": "قبل أن تبدأ الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 84,
+                "printedPage": 84,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -2533,6 +3483,42 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 84,
                 "printedPage": 84,
                 "sourceNote": "إثراء: نحلّ معًا — مثال موازٍ لملخص الفصل (ليس من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m08-l01-p10",
+              "title": "مثال بسيط ومثال متوسّط",
+              "order": 10,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 84,
+                "printedPage": 84,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m08-l01-p11",
+              "title": "مثال متقدّم",
+              "order": 11,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 84,
+                "printedPage": 84,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m08-l01-p12",
+              "title": "مثال بمستوى البجروت",
+              "order": 12,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 84,
+                "printedPage": 84,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -2689,6 +3675,92 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899371-m08-l05",
+          "title": "تدريبات متدرّجة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899371-m08-l05-p01",
+              "title": "المستوى 1: مبتدئ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 84,
+                "printedPage": 84,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m08-l05-p02",
+              "title": "المستوى 2: متوسّط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 84,
+                "printedPage": 84,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m08-l05-p03",
+              "title": "المستوى 3: متقدّم",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 84,
+                "printedPage": 84,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m08-l05-p04",
+              "title": "المستوى 4: بمستوى البجروت",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 84,
+                "printedPage": 84,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371-m08-l06",
+          "title": "مراجعة الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899371-m08-l06-p01",
+              "title": "أخطاء شائعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 84,
+                "printedPage": 84,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m08-l06-p02",
+              "title": "خلاصة الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 84,
+                "printedPage": 84,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
         }
       ]
     },
@@ -2712,6 +3784,18 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 95,
                 "printedPage": 95,
                 "sourceNote": "¶5"
+              }
+            },
+            {
+              "id": "899371-m09-l00-p02",
+              "title": "قبل أن تبدأ الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 95,
+                "printedPage": 95,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -2839,6 +3923,42 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 95,
                 "printedPage": 95,
                 "sourceNote": "إثراء: نحلّ معًا — مثال موازٍ لملخص الفصل (ليس من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m09-l01-p11",
+              "title": "مثال بسيط ومثال متوسّط",
+              "order": 11,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 95,
+                "printedPage": 95,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m09-l01-p12",
+              "title": "مثال متقدّم",
+              "order": 12,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 95,
+                "printedPage": 95,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m09-l01-p13",
+              "title": "مثال بمستوى البجروت",
+              "order": 13,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 95,
+                "printedPage": 95,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -3019,6 +4139,92 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899371-m09-l05",
+          "title": "تدريبات متدرّجة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899371-m09-l05-p01",
+              "title": "المستوى 1: مبتدئ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 95,
+                "printedPage": 95,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m09-l05-p02",
+              "title": "المستوى 2: متوسّط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 95,
+                "printedPage": 95,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m09-l05-p03",
+              "title": "المستوى 3: متقدّم",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 95,
+                "printedPage": 95,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m09-l05-p04",
+              "title": "المستوى 4: بمستوى البجروت",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 95,
+                "printedPage": 95,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371-m09-l06",
+          "title": "مراجعة الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899371-m09-l06-p01",
+              "title": "أخطاء شائعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 95,
+                "printedPage": 95,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m09-l06-p02",
+              "title": "خلاصة الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 95,
+                "printedPage": 95,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
         }
       ]
     },
@@ -3042,6 +4248,18 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 108,
                 "printedPage": 108,
                 "sourceNote": "¶2452"
+              }
+            },
+            {
+              "id": "899371-m10-l00-p02",
+              "title": "قبل أن تبدأ الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 108,
+                "printedPage": 108,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -3133,6 +4351,42 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 108,
                 "printedPage": 108,
                 "sourceNote": "إثراء: نحلّ معًا — مثال موازٍ لملخص الفصل (ليس من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m10-l01-p08",
+              "title": "مثال بسيط ومثال متوسّط",
+              "order": 8,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 108,
+                "printedPage": 108,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m10-l01-p09",
+              "title": "مثال متقدّم",
+              "order": 9,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 108,
+                "printedPage": 108,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m10-l01-p10",
+              "title": "مثال بمستوى البجروت",
+              "order": 10,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 108,
+                "printedPage": 108,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -3301,6 +4555,92 @@ const manifest: LearningCourseManifest = {
               }
             }
           ]
+        },
+        {
+          "id": "899371-m10-l05",
+          "title": "تدريبات متدرّجة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899371-m10-l05-p01",
+              "title": "المستوى 1: مبتدئ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 108,
+                "printedPage": 108,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m10-l05-p02",
+              "title": "المستوى 2: متوسّط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 108,
+                "printedPage": 108,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m10-l05-p03",
+              "title": "المستوى 3: متقدّم",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 108,
+                "printedPage": 108,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m10-l05-p04",
+              "title": "المستوى 4: بمستوى البجروت",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 108,
+                "printedPage": 108,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371-m10-l06",
+          "title": "مراجعة الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899371-m10-l06-p01",
+              "title": "أخطاء شائعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 108,
+                "printedPage": 108,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m10-l06-p02",
+              "title": "خلاصة الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 108,
+                "printedPage": 108,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
         }
       ]
     },
@@ -3324,6 +4664,18 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 126,
                 "printedPage": 126,
                 "sourceNote": "¶2724"
+              }
+            },
+            {
+              "id": "899371-m11-l00-p02",
+              "title": "قبل أن تبدأ الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 126,
+                "printedPage": 126,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -3427,6 +4779,42 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 126,
                 "printedPage": 126,
                 "sourceNote": "إثراء: نحلّ معًا — مثال موازٍ لملخص الفصل (ليس من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m11-l01-p09",
+              "title": "مثال بسيط ومثال متوسّط",
+              "order": 9,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 126,
+                "printedPage": 126,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m11-l01-p10",
+              "title": "مثال متقدّم",
+              "order": 10,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 126,
+                "printedPage": 126,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m11-l01-p11",
+              "title": "مثال بمستوى البجروت",
+              "order": 11,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 126,
+                "printedPage": 126,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]
@@ -3592,6 +4980,92 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 126,
                 "printedPage": 126,
                 "sourceNote": "إثراء: تدريبات ذاتية موازية لملخص الفصل (ليست من الكتاب)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371-m11-l05",
+          "title": "تدريبات متدرّجة",
+          "order": 5,
+          "pages": [
+            {
+              "id": "899371-m11-l05-p01",
+              "title": "المستوى 1: مبتدئ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 126,
+                "printedPage": 126,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m11-l05-p02",
+              "title": "المستوى 2: متوسّط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 126,
+                "printedPage": 126,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m11-l05-p03",
+              "title": "المستوى 3: متقدّم",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 126,
+                "printedPage": 126,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m11-l05-p04",
+              "title": "المستوى 4: بمستوى البجروت",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 126,
+                "printedPage": 126,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371-m11-l06",
+          "title": "مراجعة الوحدة",
+          "order": 6,
+          "pages": [
+            {
+              "id": "899371-m11-l06-p01",
+              "title": "أخطاء شائعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 126,
+                "printedPage": 126,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+              }
+            },
+            {
+              "id": "899371-m11-l06-p02",
+              "title": "خلاصة الوحدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371",
+                "pdfPageStart": 126,
+                "printedPage": 126,
+                "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
               }
             }
           ]

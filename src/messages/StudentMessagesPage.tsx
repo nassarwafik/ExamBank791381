@@ -104,9 +104,11 @@ function StudentMessagesView({ token, onBack, client: injected, onUnreadChange, 
   async function loadUnread() {
     const mine = unreadGen.current;
     try {
-      const u = await client.getUnread();
-      if (mine !== unreadGen.current || !alive.current) return;       // a mark response is fresher → keep it
-      applyUnread(u);
+      // The counts are applied in the response's own callback: never synchronously from the effect that asks for them.
+      await client.getUnread().then(u => {
+        if (mine !== unreadGen.current || !alive.current) return;     // a mark response is fresher → keep it
+        applyUnread(u);
+      });
     } catch { /* keep the last-good counts */ }
   }
   /** A mark response owns ITS stream's count; the other stream's count is kept when a newer mark for it started. */

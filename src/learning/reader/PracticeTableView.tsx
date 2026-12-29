@@ -3,7 +3,7 @@ import { IconCheck, IconClose } from "../../icons";
 import type { PracticeTableBlock, PracticeTableSelectCell } from "../content/types";
 import { practiceTableKey } from "../study/eligibility";
 import type { StudyAttemptResponse, StudyHost } from "../study/types";
-import { StudyOutcome } from "./PracticeBlockView";
+import { Hints, StudyOutcome } from "./PracticeBlockView";
 
 /**
  * The generic interactive worksheet renderer for a `practice-table` block. Same table skeleton as the static
@@ -26,7 +26,7 @@ import { StudyOutcome } from "./PracticeBlockView";
  */
 const cellChoice = (cell: string, value: string) => cell + "\u0000" + value;
 const stampOf = (choices: Record<string, string>) => JSON.stringify(Object.keys(choices).sort().map(k => [k, choices[k]]));
-type TableCheck = { stamp: string; kind: "pending" } | { stamp: string; kind: "done"; correct: boolean } | { stamp: string; kind: "error" };
+type TableCheck = { stamp: string; kind: "pending" } | { stamp: string; kind: "done"; correct: boolean; feedback?: StudyAttemptResponse["feedback"] } | { stamp: string; kind: "error" };
 export default function PracticeTableView({ block, pageId, study }: { block: PracticeTableBlock; pageId?: string; study?: StudyHost }) {
   const [choices, setChoices] = useState<Record<string, string>>({});
   const [outcome, setOutcome] = useState<StudyAttemptResponse | null>(null);
@@ -59,7 +59,7 @@ export default function PracticeTableView({ block, pageId, study }: { block: Pra
     const stamp = stampOf(next);
     latestStampRef.current = stamp;
     const known = repliesRef.current.get(stamp);
-    if (known) { setCheck({ stamp, kind: "done", correct: known.correct }); return; }
+    if (known) { setCheck({ stamp, kind: "done", correct: known.correct, feedback: known.feedback }); return; }
     setCheck({ stamp, kind: "pending" });
     if (askingRef.current.has(stamp)) return;
     askingRef.current.add(stamp);
@@ -68,7 +68,7 @@ export default function PracticeTableView({ block, pageId, study }: { block: Pra
         repliesRef.current.set(stamp, res);
         if (!mountedRef.current) return;
         setVerdicts(prev => { const n = { ...prev }; for (const [cell, ok] of Object.entries(res.cells ?? {})) if (typeof next[cell] === "string") n[cellChoice(cell, next[cell])] = ok === true; return n; });
-        if (latestStampRef.current === stamp) { setCheck({ stamp, kind: "done", correct: res.correct }); if (res.correct) setOutcome(res); }
+        if (latestStampRef.current === stamp) { setCheck({ stamp, kind: "done", correct: res.correct, feedback: res.feedback }); if (res.correct) setOutcome(res); }
       })
       .catch(() => { if (mountedRef.current && latestStampRef.current === stamp) setCheck({ stamp, kind: "error" }); })
       .finally(() => { askingRef.current.delete(stamp); });
@@ -88,6 +88,10 @@ export default function PracticeTableView({ block, pageId, study }: { block: Pra
       .catch(() => { /* quiet */ })
       .finally(() => { if (inFlightRef.current === stamp) inFlightRef.current = null; });
   }, [server, eligible, study, pageId, block.id, allRight, choices]);
+
+  // CS1 — what this table says after a wrong cell (hints) and once it is all right (the explanation)
+  const fb = server ? (check?.kind === "done" ? check.feedback : undefined) : block.feedback;
+  const anyWrong = Object.entries(choices).some(([k, v]) => (server ? verdicts[cellChoice(k, v)] === false : cells !== null && cells[k] !== v));
 
   // The row's accessible label is its first plain-text cell (the item being classified), else its ordinal.
   const rowLabel = (row: PracticeTableBlock["rows"][number], r: number) => {
@@ -140,6 +144,7 @@ export default function PracticeTableView({ block, pageId, study }: { block: Pra
           </tbody>
         </table>
       </div>
+      {(allRight || anyWrong) && fb && <div role="status">{allRight ? fb.explanation && <p className="learning-reader-practice-explain">الشرح: {fb.explanation}</p> : fb.hints && <Hints items={fb.hints} />}</div>}
       {allRight && outcome && <StudyOutcome outcome={outcome} />}
       {server && check?.kind === "error" && (
         <p className="learning-reader-practice-unreachable" role="status">
