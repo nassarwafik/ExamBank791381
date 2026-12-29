@@ -40,6 +40,50 @@ const m00: ContentModule = {
      ],
      "blocks": [
       {
+       "id": "m00-l01-p01-d01",
+       "type": "callout",
+       "kind": "tip",
+       "title": "قبل أن تبدأ",
+       "spans": [
+        {
+         "text": "في نهاية الوحدة تستطيع أن:",
+         "style": "strong"
+        },
+        {
+         "text": " تشرح بكلماتك ما مبنى المعطيات · تميّز بين مبنى محدَّد ومبنى مجرَّد · تختار مبنى يناسب مسألة بسيطة وتقول لماذا. "
+        },
+        {
+         "text": "تحتاج إلى:",
+         "style": "strong"
+        },
+        {
+         "text": " المصفوفات والعمليات ("
+        },
+        {
+         "text": "methods",
+         "dir": "ltr"
+        },
+        {
+         "text": ") والفئات ("
+        },
+        {
+         "text": "classes",
+         "dir": "ltr"
+        },
+        {
+         "text": ") في لغة "
+        },
+        {
+         "text": "C#",
+         "dir": "ltr"
+        },
+        {
+         "text": ". لست متأكّدًا؟ في صفحة «هل أنت جاهز؟» فحص قصير."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m00-l01-p01-b01",
        "type": "callout",
        "kind": "important",
@@ -763,9 +807,613 @@ const m00: ContentModule = {
      ]
     },
     {
+     "id": "899271d-m00-l01-p90",
+     "title": "المعطيات نفسها في مبنيين مختلفين",
+     "order": 4,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 5,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع المقدّمة"
+     },
+     "learningObjective": "أن ترى كيف يغيّر المبنى عدد الخطوات، وأن تختار مبنى بحسب العمليات المطلوبة.",
+     "keywords": [
+      "اختيار المبنى",
+      "مصفوفة",
+      "سلسلة خلايا",
+      "عدد الخطوات"
+     ],
+     "blocks": [
+      {
+       "id": "m00-l01-p90-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "صفّ في العيادة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p90-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "ثلاثة مرضى يجلسون على كراسٍ مرقّمة: 5 و 8 و 6. وصل مريض رقمه 7، ويجب أن يكون الأول. على الكراسي المرقّمة يقوم كل واحد وينتقل إلى الكرسي التالي. أمّا إن كان كل مريض يعرف فقط من يأتي بعده، فيكفي أن نقول للجديد: بعدك 5. النتيجة واحدة، وعدد الخطوات مختلف."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p90-b03",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "في مصفوفة: كل القيم تتحرّك",
+       "description": "راقب الخلايا: ننقل القيمة الأخيرة أولًا، ثم التي قبلها، حتى تفرغ الخلية 0.",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void InsertFirst(int[] A, int count, int x)\n{\n    for (int i = count; i > 0; i--)\n        A[i] = A[i - 1];\n    A[0] = x;\n}",
+        "program": "public static void InsertFirst(int[] A, int count, int x)\n{\n    for (int i = count; i > 0; i--)\n        A[i] = A[i - 1];\n    A[0] = x;\n}\n\npublic static string Show(int[] A)\n{\n    string s = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) s += \", \";\n        s += A[t];\n    }\n    return s + \"}\";\n}\n\nstatic void Main()\n{\n    int[] A = { 5, 8, 6, 0 };\n    InsertFirst(A, 3, 7);\n    Console.WriteLine(Show(A));\n}",
+        "given": "المصفوفة `A = {5, 8, 6, 0}`: فيها 3 قيم، والخلية الأخيرة فارغة (0). ندخل 7 في البداية.",
+        "out": "{7, 5, 8, 6}\n",
+        "steps": [
+{"l":1,"n":"تبدأ العملية `InsertFirst` مع `A = {5, 8, 6, 0}`، `count = 3`، `x = 7`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","8","6","0"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["5","8","6","0"]}],["count",{"t":"v","s":"3"}],["x",{"t":"v","s":"7"}]]}],"h":[]},
+{"l":3,"n":"`i = 3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","8","6","0"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["5","8","6","0"]}],["count",{"t":"v","s":"3"}],["x",{"t":"v","s":"7"}],["i",{"t":"v","s":"3"}]]}]},
+{"l":3,"n":"الشرط `i > 0` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":4,"n":"`A[i] = 6`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","8","6","6"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["5","8","6","6"]}],["count",{"t":"v","s":"3"}],["x",{"t":"v","s":"7"}],["i",{"t":"v","s":"3"}]]}]},
+{"l":3,"n":"قيمة `i` تنقص بواحد وتصبح `2`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","8","6","6"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["5","8","6","6"]}],["count",{"t":"v","s":"3"}],["x",{"t":"v","s":"7"}],["i",{"t":"v","s":"2"}]]}]},
+{"l":3,"n":"الشرط `i > 0` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":4,"n":"`A[i] = 8`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","8","8","6"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["5","8","8","6"]}],["count",{"t":"v","s":"3"}],["x",{"t":"v","s":"7"}],["i",{"t":"v","s":"2"}]]}]},
+{"l":3,"n":"قيمة `i` تنقص بواحد وتصبح `1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","8","8","6"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["5","8","8","6"]}],["count",{"t":"v","s":"3"}],["x",{"t":"v","s":"7"}],["i",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط `i > 0` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":4,"n":"`A[i] = 5`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","5","8","6"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["5","5","8","6"]}],["count",{"t":"v","s":"3"}],["x",{"t":"v","s":"7"}],["i",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"قيمة `i` تنقص بواحد وتصبح `0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","5","8","6"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["5","5","8","6"]}],["count",{"t":"v","s":"3"}],["x",{"t":"v","s":"7"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط `i > 0` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":5,"n":"`A[0] = 7`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["7","5","8","6"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["7","5","8","6"]}],["count",{"t":"v","s":"3"}],["x",{"t":"v","s":"7"}]]}]},
+{"l":6,"n":"تنتهي العملية `InsertFirst` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: `{7, 5, 8, 6}`. انتهى التنفيذ.","o":13,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["7","5","8","6"]}]]}]}
+],
+        "input": "3 قيم",
+        "cases": [
+         {
+          "label": "قيمة واحدة",
+          "program": "public static void InsertFirst(int[] A, int count, int x)\n{\n    for (int i = count; i > 0; i--)\n        A[i] = A[i - 1];\n    A[0] = x;\n}\n\npublic static string Show(int[] A)\n{\n    string s = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) s += \", \";\n        s += A[t];\n    }\n    return s + \"}\";\n}\n\nstatic void Main()\n{\n    int[] A = { 5, 0 };\n    InsertFirst(A, 1, 7);\n    Console.WriteLine(Show(A));\n}",
+          "given": "المصفوفة `A = {5, 0}`: فيها قيمة واحدة.",
+          "out": "{7, 5}\n",
+          "steps": [
+{"l":1,"n":"تبدأ العملية `InsertFirst` مع `A = {5, 0}`، `count = 1`، `x = 7`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","0"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["5","0"]}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"7"}]]}],"h":[]},
+{"l":3,"n":"`i = 1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","0"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["5","0"]}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"7"}],["i",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط `i > 0` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":4,"n":"`A[i] = 5`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","5"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["5","5"]}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"7"}],["i",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"قيمة `i` تنقص بواحد وتصبح `0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","5"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["5","5"]}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"7"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط `i > 0` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":5,"n":"`A[0] = 7`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["7","5"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["7","5"]}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"7"}]]}]},
+{"l":6,"n":"تنتهي العملية `InsertFirst` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: `{7, 5}`. انتهى التنفيذ.","o":7,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["7","5"]}]]}]}
+]
+         },
+         {
+          "label": "بلا قيم",
+          "program": "public static void InsertFirst(int[] A, int count, int x)\n{\n    for (int i = count; i > 0; i--)\n        A[i] = A[i - 1];\n    A[0] = x;\n}\n\npublic static string Show(int[] A)\n{\n    string s = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) s += \", \";\n        s += A[t];\n    }\n    return s + \"}\";\n}\n\nstatic void Main()\n{\n    int[] A = { 0, 0 };\n    InsertFirst(A, 0, 7);\n    Console.WriteLine(Show(A));\n}",
+          "given": "المصفوفة `A = {0, 0}` بلا قيم: لا شيء يتحرّك.",
+          "out": "{7, 0}\n",
+          "steps": [
+{"l":1,"n":"تبدأ العملية `InsertFirst` مع `A = {0, 0}`، `count = 0`، `x = 7`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["0","0"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["0","0"]}],["count",{"t":"v","s":"0"}],["x",{"t":"v","s":"7"}]]}],"h":[]},
+{"l":3,"n":"`i = 0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["0","0"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["0","0"]}],["count",{"t":"v","s":"0"}],["x",{"t":"v","s":"7"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط `i > 0` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":5,"n":"`A[0] = 7`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["7","0"]}]]},{"name":"InsertFirst","vars":[["A",{"t":"arr","items":["7","0"]}],["count",{"t":"v","s":"0"}],["x",{"t":"v","s":"7"}]]}]},
+{"l":6,"n":"تنتهي العملية `InsertFirst` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: `{7, 0}`. انتهى التنفيذ.","o":7,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["7","0"]}]]}]}
+]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (15 خطوة)؛ ناتج البرنامج: {7, 5, 8, 6}."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p90-b04",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "في سلسلة خلايا: خلية جديدة وسهم واحد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "chain",
+          "items": [
+           5,
+           8,
+           6
+          ],
+          "label": "قبل: كل خلية تعرف التي بعدها"
+         },
+         {
+          "kind": "chain",
+          "items": [
+           7,
+           5,
+           8,
+           6
+          ],
+          "hi": [
+           0
+          ],
+          "label": "بعد: الخلية 7 تشير إلى الخلية 5، والبقية لم تتحرّك"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: سلسلة خلايا: 5 ← 8 ← 6 ← null (قبل: كل خلية تعرف التي بعدها)؛ سلسلة خلايا: 7 ← 5 ← 8 ← 6 ← null (بعد: الخلية 7 تشير إلى الخلية 5، والبقية لم تتحرّك)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p90-b05",
+       "type": "table",
+       "headers": [
+        "المهمّة",
+        "في المصفوفة",
+        "في سلسلة الخلايا"
+       ],
+       "rows": [
+        [
+         "إدخال قيمة في البداية",
+         "ننقل كل القيم خلية واحدة",
+         "خلية جديدة وسهم واحد"
+        ],
+        [
+         "قراءة القيمة العاشرة",
+         "خطوة واحدة: \u2066A[9]\u2069",
+         "نمرّ على 9 خلايا قبلها"
+        ],
+        [
+         "الحجم",
+         "يُحدَّد عند البناء ولا يتغيّر",
+         "يكبر ويصغر أثناء العمل"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p90-b06",
+       "type": "callout",
+       "kind": "warning",
+       "title": "لا يوجد مبنى أفضل دائمًا",
+       "spans": [
+        {
+         "text": "في سطر من الجدول تربح المصفوفة، وفي سطر آخر تربح السلسلة. لذلك نسأل أولًا: ما العمليات التي سينفّذها البرنامج كثيرًا؟ ثم نختار المبنى الذي ينفّذها بخطوات أقل."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p90-b07",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "في مصفوفة 6 قيم وبعدها خلية فارغة. كم قيمة تنتقل من مكانها عندما ندخل قيمة جديدة في البداية؟",
+        "answer": "6",
+        "feedback": {
+         "explanation": "كل قيمة تنتقل خلية واحدة إلى الأمام: 6 قيم، 6 تنقّلات.",
+         "hints": [
+          "أي قيمة تستطيع أن تبقى في مكانها؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p90-b08",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "برنامج يحفظ درجة الحرارة لكل يوم من أيام السنة، ويسأل كثيرًا: كم كانت الحرارة في اليوم رقم \u2066k\u2069؟ أي مبنى يناسب؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "المصفوفة",
+          "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "سلسلة الخلايا"
+         },
+         {
+          "id": "o3",
+          "text": "الراصّة"
+         },
+         {
+          "id": "o4",
+          "text": "الدور"
+         }
+        ],
+        "feedback": {
+         "explanation": "عدد الأيام معروف، والمطلوب قراءة قيمة بحسب رقمها: خطوة واحدة في المصفوفة. في السلسلة نمرّ على كل ما قبلها، وفي الراصّة والدور نرى الرأس فقط."
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p90-b09",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "المستعمل يضيف أسماء إلى قائمة ويحذف منها كل الوقت، غالبًا من بدايتها، ولا نعرف كم اسمًا سيكون فيها. أي مبنى يناسب؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "المصفوفة: قراءة كل خلية فيها خطوة واحدة"
+         },
+         {
+          "id": "o2",
+          "text": "المصفوفة ثنائية الأبعاد: فيها مكان أكثر"
+         },
+         {
+          "id": "o3",
+          "text": "سلسلة الخلايا",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "لا فرق: القيم نفسها في كل مبنى"
+         }
+        ],
+        "feedback": {
+         "explanation": "الحجم غير معروف، والتغيير في البداية كثير: في السلسلة يتغيّر سهم واحد. القراءة السريعة في المصفوفة لا تفيد هنا، لأن كل إدخال في البداية ينقل كل القيم."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m00-l01-p91",
+     "title": "هل أنت جاهز؟ فحص قصير",
+     "order": 5,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 5,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع المقدّمة"
+     },
+     "learningObjective": "أن تفحص أنك تتذكّر المصفوفات والبارامترات والكائنات قبل الوحدة الأولى.",
+     "keywords": [
+      "متطلّبات سابقة",
+      "بارامتر",
+      "مرجع",
+      "كائن"
+     ],
+     "blocks": [
+      {
+       "id": "m00-l01-p91-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "أربعة أسئلة على ما تعلّمته قبل هذه المادة. أجب قبل أن تشغّل البرنامج. إن أخطأت، اقرأ الشرح وراجع الموضوع: ستحتاج إليه في كل الوحدات."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p91-b02",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "ماذا يطبع المقطع: \u2066int[] A = { 4, 9, 2 };\u2069 ثم \u2066Console.Write(A[A.Length - 1]);\u2069؟",
+        "answer": "2",
+        "feedback": {
+         "explanation": "أرقام الخلايا تبدأ من 0، فآخر خلية رقمها الطول ناقص 1، أي 2. القيمة فيها هي 2.",
+         "hints": [
+          "ما طول المصفوفة؟ وما رقم خليتها الأولى؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p91-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void Change(int x)\n{\n    x = 10;\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p91-b04",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "نفّذنا \u2066int n = 3;\u2069 ثم \u2066Change(n);\u2069 للعملية أعلاه. ما قيمة \u2066n\u2069 الآن؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "10"
+         },
+         {
+          "id": "o2",
+          "text": "3",
+          "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "0"
+         },
+         {
+          "id": "o4",
+          "text": "13"
+         }
+        ],
+        "feedback": {
+         "explanation": "البارامتر \u2066x\u2069 نسخة من القيمة. تغيير النسخة لا يغيّر \u2066n\u2069، فلا يصير 10. ولا يوجد في العملية جمع يعطي 13."
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p91-b05",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void Change(int[] A)\n{\n    A[0] = 10;\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p91-b06",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "نفّذنا \u2066int[] B = { 3, 5 };\u2069 ثم \u2066Change(B);\u2069 للعملية أعلاه. ما قيمة \u2066B[0]\u2069 الآن؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "3: العملية عملت على نسخة"
+         },
+         {
+          "id": "o2",
+          "text": "0"
+         },
+         {
+          "id": "o3",
+          "text": "5"
+         },
+         {
+          "id": "o4",
+          "text": "10",
+          "correct": true
+         }
+        ],
+        "feedback": {
+         "explanation": "لا تُنسخ خلايا المصفوفة: \u2066A\u2069 و \u2066B\u2069 اسمان للمصفوفة نفسها. لذلك يظهر التغيير خارج العملية أيضًا. ستلتقي بهذه الفكرة في كل مبنى."
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p91-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public class Student\n{\n    private int age;\n    public Student(int age) { this.age = age; }\n    public int GetAge() { return this.age; }\n    public void SetAge(int age) { this.age = age; }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p91-b08",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "نفّذنا \u2066Student a = new Student(15);\u2069 ثم \u2066Student b = a;\u2069 ثم \u2066b.SetAge(17);\u2069. ماذا يعيد \u2066a.GetAge()\u2069؟",
+        "answer": "17",
+        "feedback": {
+         "explanation": "الأمر \u2066b = a\u2069 لا يبني طالبًا جديدًا. يوجد كائن واحد وله اسمان.",
+         "hints": [
+          "كم مرة كُتبت الكلمة \u2066new\u2069؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m00-l01-p92",
+     "title": "ملخص الوحدة وأخطاء شائعة",
+     "order": 6,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 5,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع المقدّمة"
+     },
+     "learningObjective": "أن تجمع أفكار الوحدة في شاشة واحدة، وأن تتجنّب ثلاثة أخطاء في الفهم.",
+     "keywords": [
+      "ملخص",
+      "أخطاء شائعة",
+      "كيف أختار"
+     ],
+     "blocks": [
+      {
+       "id": "m00-l01-p92-b01",
+       "type": "list",
+       "variant": "plain",
+       "title": "ثلاثة مصطلحات",
+       "items": [
+        {
+         "id": "i1",
+         "term": "مبنى معطيات",
+         "text": [
+          {
+           "text": "طريقة لتنظيم المعطيات في الذاكرة، نختارها لتنفيذ عمليات معيّنة بخطوات قليلة."
+          }
+         ]
+        },
+        {
+         "id": "i2",
+         "term": "مبنى محدَّد",
+         "text": [
+          {
+           "text": "معروف كيف يُخزَّن: مصفوفة، سلسلة خلايا."
+          }
+         ]
+        },
+        {
+         "id": "i3",
+         "term": "مبنى مجرَّد",
+         "text": [
+          {
+           "text": "معروف ماذا يفعل: راصّة، دور. نستعمله بعملياته فقط."
+          }
+         ]
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p92-b02",
+       "type": "table",
+       "caption": "كيف أختار؟",
+       "headers": [
+        "ماذا يطلب السؤال؟",
+        "المبنى المناسب"
+       ],
+       "rows": [
+        [
+         "قراءة قيمة بحسب رقمها، والحجم معروف",
+         "مصفوفة"
+        ],
+        [
+         "إدخال وحذف كثير، والحجم غير معروف",
+         "سلسلة خلايا"
+        ],
+        [
+         "نعالج آخر ما وصل أولًا",
+         "راصّة"
+        ],
+        [
+         "نعالج أول ما وصل أولًا",
+         "دور"
+        ],
+        [
+         "لكل قيمة قيم تابعة لها، مثل أب وأبناء",
+         "شجرة"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p92-b03",
+       "type": "heading",
+       "level": 2,
+       "text": "أخطاء شائعة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p92-b04",
+       "type": "list",
+       "variant": "plain",
+       "items": [
+        {
+         "id": "i1",
+         "term": "«الراصّة هي مصفوفة»",
+         "text": [
+          {
+           "text": "المصفوفة طريقة واحدة لبناء راصّة. يمكن بناؤها أيضًا من سلسلة خلايا، ومن يستعملها لا يرى الفرق."
+          }
+         ]
+        },
+        {
+         "id": "i2",
+         "term": "«المبنى الجديد أفضل من القديم»",
+         "text": [
+          {
+           "text": "كل مبنى يربح في عمليات ويخسر في أخرى. لا نختار قبل أن نعرف العمليات."
+          }
+         ]
+        },
+        {
+         "id": "i3",
+         "term": "«الأمر \u2066b = a\u2069 ينسخ المبنى»",
+         "text": [
+          {
+           "text": "في المصفوفات والكائنات نحصل على اسم ثانٍ للمبنى نفسه. النسخ يحتاج إلى مبنى جديد وقيم ننقلها إليه."
+          }
+         ]
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m00-l01-p92-b05",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "classify",
+        "prompt": "أي مبنى يناسب كل مهمّة؟",
+        "groups": [
+         {
+          "id": "g1",
+          "text": "مصفوفة"
+         },
+         {
+          "id": "g2",
+          "text": "راصّة"
+         },
+         {
+          "id": "g3",
+          "text": "دور"
+         },
+         {
+          "id": "g4",
+          "text": "شجرة"
+         }
+        ],
+        "items": [
+         {
+          "id": "c1",
+          "text": "زرّ الرجوع في المتصفّح: نعود إلى آخر صفحة زرناها"
+         },
+         {
+          "id": "c2",
+          "text": "سيارات تنتظر أمام مغسلة"
+         },
+         {
+          "id": "c3",
+          "text": "أسماء أيام الأسبوع بحسب رقم اليوم"
+         },
+         {
+          "id": "c4",
+          "text": "عائلة: لكل شخص أولاده"
+         }
+        ],
+        "assign": {
+         "c1": "g2",
+         "c2": "g3",
+         "c3": "g1",
+         "c4": "g4"
+        },
+        "feedback": {
+         "explanation": "آخر صفحة أولًا: راصّة. أول سيارة وصلت أولًا: دور. رقم يدلّ على قيمة: مصفوفة. أب وأبناء: شجرة."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
      "id": "899271d-m00-l01-p04",
      "title": "تدريبات الوحدة",
-     "order": 4,
+     "order": 7,
      "source": {
       "kind": "book",
       "sourceId": "899271d",

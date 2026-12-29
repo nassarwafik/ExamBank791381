@@ -41,6 +41,36 @@ const m05: ContentModule = {
      ],
      "blocks": [
       {
+       "id": "m05-l01-p01-d01",
+       "type": "callout",
+       "kind": "remember",
+       "title": "قبل أن تبدأ",
+       "spans": [
+        {
+         "text": "في نهاية الوحدة ستعرف كيف:",
+         "style": "strong"
+        },
+        {
+         "text": " (1) تتتبّع برنامجًا فيه دور وترسمه بعد كل أمر؛ (2) تختار طريقة مرور تحافظ على الدور؛ (3) تشرح لماذا يحتاج الدور إلى مؤشّرين؛ (4) تقلب دورًا بمساعدة راصّة؛ (5) تقرّر متى يناسبك دور ومتى تناسبك راصّة. "
+        },
+        {
+         "text": "تحتاج من قبل:",
+         "style": "strong"
+        },
+        {
+         "text": " سلسلة الخلايا (الوحدة 3)، والراصّة ونسخها بالعملية "
+        },
+        {
+         "text": "CopyStack",
+         "dir": "ltr"
+        },
+        {
+         "text": " (الوحدة 4)، ودرجة النجاعة (الوحدة 2)."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m05-l01-p01-b01",
        "type": "heading",
        "level": 2,
@@ -2333,6 +2363,32 @@ const m05: ContentModule = {
         }
        },
        "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l04-p01-d01",
+       "type": "callout",
+       "kind": "tip",
+       "title": "متى تفيدنا \u2066Move\u2069؟",
+       "spans": [
+        {
+         "text": "الطالب لم يكتب أوامر خاطئة. هذه هي بالضبط الطريقة التي "
+        },
+        {
+         "text": "نحافظ",
+         "style": "strong"
+        },
+        {
+         "text": " بها على دور: ننقل القيم إلى دور مساعد، ثم نعيدها بترتيبها. لا تصلح "
+        },
+        {
+         "text": "Move",
+         "dir": "ltr"
+        },
+        {
+         "text": " لقلب الدور، لكنها تصلح للحفاظ عليه."
+        }
+       ],
+       "origin": "teacher-enrichment"
       }
      ]
     },
@@ -2906,6 +2962,410 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       }
      ]
+    },
+    {
+     "id": "899271d-m05-l04-p90",
+     "title": "القلب بالتراجعية: الدور ليس كالراصّة",
+     "order": 3,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 195,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الخامس «قائمة الانتظار – الدور»"
+     },
+     "learningObjective": "أن ترى كيف تقلب الراصّة ترتيب الدور، وأن تفهم لماذا تقلب العملية التراجعية الدور ولا تقلب الراصّة.",
+     "keywords": [
+      "قلب الدور",
+      "تراجعية",
+      "راصّة",
+      "Reverse"
+     ],
+     "blocks": [
+      {
+       "id": "m05-l04-p90-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "لماذا تقلب الراصّة ترتيب الدور؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l04-p90-b02",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "ثلاث صور من \u2066ReverseQueue\u2069",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "queue",
+          "items": [
+           1,
+           2,
+           3
+          ],
+          "label": "قبل: الدور، والرأس 1"
+         },
+         {
+          "kind": "stack",
+          "items": [
+           3,
+           2,
+           1
+          ],
+          "label": "في الوسط: كل القيم في الراصّة. آخر من دخل هو 3، فهو الرأس"
+         },
+         {
+          "kind": "queue",
+          "items": [
+           3,
+           2,
+           1
+          ],
+          "label": "بعد: 3 خرجت أولًا من الراصّة، فدخلت أولًا إلى الدور"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: دور من الرأس إلى النهاية: 1، 2، 3 (قبل: الدور، والرأس 1)؛ راصّة من الرأس إلى القاع: 3، 2، 1 (في الوسط: كل القيم في الراصّة. آخر من دخل هو 3، فهو الرأس)؛ دور من الرأس إلى النهاية: 3، 2، 1 (بعد: 3 خرجت أولًا من الراصّة، فدخلت أولًا إلى الدور)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l04-p90-b03",
+       "type": "heading",
+       "level": 2,
+       "text": "قلب بلا راصّة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l04-p90-b04",
+       "type": "text",
+       "spans": [
+        {
+         "text": "يمكن أن نقلب الدور بعملية تراجعية. كل استدعاء يحفظ قيمة واحدة في "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": "، والاستدعاءات نفسها تتراكم كراصّة: آخر استدعاء بدأ هو أول من ينتهي."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l04-p90-b05",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "\u2066Reverse\u2069 التراجعية",
+       "description": "أي قيمة تعود إلى الدور أولًا؟ توقّع قبل أن تضغط.",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void Reverse(Queue<int> q)\n{\n    if (q.IsEmpty())\n        return;\n    int x = q.Remove();\n    Reverse(q);\n    q.Insert(x);\n}",
+        "program": "public static void Reverse(Queue<int> q)\n{\n    if (q.IsEmpty())\n        return;\n    int x = q.Remove();\n    Reverse(q);\n    q.Insert(x);\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(7);\n    q.Insert(9);\n    q.Insert(4);\n    Reverse(q);\n    Console.WriteLine(q);\n}",
+        "given": "الدور `q = [7,9,4]`، والاستدعاء `Reverse(q)`.",
+        "out": "[4,9,7]\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": []
+        },
+        "steps": [
+{"l":1,"n":"تبدأ العملية `Reverse` مع `q` = الدور `[7,9,4]`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":["7","9","4"]}]},
+{"l":3,"n":"الشرط `q.IsEmpty()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":5,"n":"نُخرج `7` من رأس الدور `q`. `x = 7`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"queue","items":["9","4"]}]},
+{"l":1,"n":"تبدأ العملية `Reverse` مع `q` = الدور `[9,4]`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط `q.IsEmpty()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":5,"n":"نُخرج `9` من رأس الدور `q`. `x = 9`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"9"}]]}],"h":[{"id":1,"k":"queue","items":["4"]}]},
+{"l":1,"n":"تبدأ العملية `Reverse` مع `q` = الدور `[4]`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"9"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط `q.IsEmpty()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":5,"n":"نُخرج `4` من رأس الدور `q`. `x = 4`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"9"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"queue","items":[]}]},
+{"l":1,"n":"تبدأ العملية `Reverse` مع `q` = الدور `[]`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"9"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"4"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط `q.IsEmpty()` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"نخرج من العملية `Reverse`.","o":0},
+{"l":6,"n":"","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"9"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"4"}]]}]},
+{"l":7,"n":"نُدخل `4` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"queue","items":["4"]}]},
+{"l":8,"n":"تنتهي العملية `Reverse` ونعود إلى من استدعاها.","o":0},
+{"l":6,"n":"","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"9"}]]}]},
+{"l":7,"n":"نُدخل `9` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"queue","items":["4","9"]}]},
+{"l":8,"n":"تنتهي العملية `Reverse` ونعود إلى من استدعاها.","o":0},
+{"l":6,"n":"","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}]]}]},
+{"l":7,"n":"نُدخل `7` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"queue","items":["4","9","7"]}]},
+{"l":8,"n":"تنتهي العملية `Reverse` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: `[4,9,7]`. انتهى التنفيذ.","o":8,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]}]}
+],
+        "input": "`[7,9,4]`",
+        "cases": [
+         {
+          "label": "قيمة واحدة",
+          "program": "public static void Reverse(Queue<int> q)\n{\n    if (q.IsEmpty())\n        return;\n    int x = q.Remove();\n    Reverse(q);\n    q.Insert(x);\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(5);\n    Reverse(q);\n    Console.WriteLine(q);\n}",
+          "given": "الدور `q = [5]`.",
+          "out": "[5]\n",
+          "flow": {
+           "calls": [
+            [
+             1,
+             2
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            null,
+            null,
+            [
+             1
+            ]
+           ],
+           "returns": []
+          },
+          "steps": [
+{"l":1,"n":"تبدأ العملية `Reverse` مع `q` = الدور `[5]`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":["5"]}]},
+{"l":3,"n":"الشرط `q.IsEmpty()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":5,"n":"نُخرج `5` من رأس الدور `q`. `x = 5`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"queue","items":[]}]},
+{"l":1,"n":"تبدأ العملية `Reverse` مع `q` = الدور `[]`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"5"}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط `q.IsEmpty()` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"نخرج من العملية `Reverse`.","o":0},
+{"l":6,"n":"","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}],["x",{"t":"v","s":"5"}]]}]},
+{"l":7,"n":"نُدخل `5` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"queue","items":["5"]}]},
+{"l":8,"n":"تنتهي العملية `Reverse` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: `[5]`. انتهى التنفيذ.","o":4,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]}]}
+]
+         },
+         {
+          "label": "دور فارغ",
+          "program": "public static void Reverse(Queue<int> q)\n{\n    if (q.IsEmpty())\n        return;\n    int x = q.Remove();\n    Reverse(q);\n    q.Insert(x);\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    Reverse(q);\n    Console.WriteLine(q);\n}",
+          "given": "الدور `q` فارغ: شرط التوقّف يعمل فورًا.",
+          "out": "[]\n",
+          "steps": [
+{"l":1,"n":"تبدأ العملية `Reverse` مع `q` = الدور `[]`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":[]}]},
+{"l":3,"n":"الشرط `q.IsEmpty()` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"نخرج من العملية `Reverse`.","o":0},
+{"l":0,"n":"نطبع: `[]`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]}]}
+]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (22 خطوة)؛ ناتج البرنامج: [4,9,7]."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l04-p90-b06",
+       "type": "table",
+       "caption": "الأوامر نفسها، ونتيجة مختلفة",
+       "headers": [
+        "",
+        "راصّة: \u2066Pop\u2069 ثم استدعاء ثم \u2066Push\u2069",
+        "دور: \u2066Remove\u2069 ثم استدعاء ثم \u2066Insert\u2069"
+       ],
+       "rows": [
+        [
+         "أول قيمة ترجع",
+         "قيمة القاع",
+         "القيمة التي كانت في النهاية"
+        ],
+        [
+         "إلى أين ترجع القيمة؟",
+         "إلى الرأس، فوق ما رجع قبلها",
+         "إلى النهاية، خلف ما رجع قبلها"
+        ],
+        [
+         "النتيجة",
+         "المبنى كما كان",
+         "المبنى مقلوب"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l04-p90-b07",
+       "type": "text",
+       "spans": [
+        {
+         "text": "طالبة كتبت مجموع قيم الدور على نمط العملية التي عرفتها للراصّة:"
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l04-p90-b08",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int Sum(Queue<int> q)\n{\n    if (q.IsEmpty())\n        return 0;\n    int x = q.Remove();\n    int sum = x + Sum(q);\n    q.Insert(x);\n    return sum;\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l04-p90-b09",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "الدور \u2066q = [1,2,3]\u2069. ماذا تعيد \u2066Sum(q)\u2069، وكيف يصير الدور؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "تعيد 6، والدور \u2066[1,2,3]\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "تعيد 6، والدور \u2066[3,2,1]\u2069",
+          "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "تعيد 6، والدور \u2066[]\u2069"
+         },
+         {
+          "id": "o4",
+          "text": "تعيد 3، والدور \u2066[3,2,1]\u2069"
+         }
+        ],
+        "feedback": {
+         "explanation": "المجموع صحيح. كل قيمة ترجع، فالدور ليس فارغًا. لكن 3 ترجع أولًا ثم 2 ثم 1، وكل واحدة تدخل إلى النهاية. هذه العملية تحافظ على راصّة ولا تحافظ على دور.",
+         "hints": [
+          "أي استدعاء يصل أولًا إلى السطر \u2066q.Insert(x);\u2069؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l04-p90-b10",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "نقلنا السطر \u2066q.Insert(x);\u2069 في \u2066Reverse\u2069 إلى ما قبل الاستدعاء \u2066Reverse(q);\u2069. ماذا يحدث لدور غير فارغ؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "الدور يبقى كما كان"
+         },
+         {
+          "id": "o2",
+          "text": "الدور يصير مقلوبًا كما في السابق"
+         },
+         {
+          "id": "o3",
+          "text": "الدور يصير فارغًا"
+         },
+         {
+          "id": "o4",
+          "text": "الاستدعاءات لا تنتهي",
+          "correct": true
+         }
+        ],
+        "feedback": {
+         "explanation": "القيمة تعود قبل الاستدعاء، فطول الدور لا ينقص أبدًا ولا نصل إلى شرط التوقّف. كل استدعاء ينقل الرأس إلى النهاية فقط، ثم يستدعي العملية على دور بالطول نفسه.",
+         "hints": [
+          "ما طول الدور في الاستدعاء الأول؟ وفي الثاني؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l04-p90-b11",
+       "type": "callout",
+       "kind": "warning",
+       "title": "النجاعة",
+       "spans": [
+        {
+         "text": "الطريقتان "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": ". بالتراجعية كل قيمة تخرج مرة وتدخل مرة. مع الراصّة كل قيمة تخرج مرتين وتدخل مرتين، والدرجة لا تتغيّر. وكلتاهما تحتاج إلى مكان في الذاكرة لـ "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " قيم: في الراصّة، أو في الاستدعاءات المفتوحة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      }
+     ]
     }
    ]
   },
@@ -3188,6 +3648,31 @@ const m05: ContentModule = {
        "language": "csharp",
        "dir": "ltr",
        "code": "public static void Main()\n{\n    Queue<Customer> Q = new Queue<Customer>();\n    Q.Insert(new Customer(\"Sami\", 5));\n    Q.Insert(new Customer(\"Laila\", 2));\n    Q.Insert(new Customer(\"Ahmad\", 8));\n    Customer c = Q.Remove();\n    Console.WriteLine(c.GetName() + \" pays for \" + c.GetItems() + \" items\");\n    Console.WriteLine(Names(Q));\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l05-p01-d01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "هذا كود العملية المساعدة "
+        },
+        {
+         "text": "Names",
+         "dir": "ltr"
+        },
+        {
+         "text": ". لاحظ الحلقة الأخيرة: هي التي تعيد الزبائن إلى الدور."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l05-p01-d02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static string Names(Queue<Customer> Q)\n{\n    Queue<Customer> T = new Queue<Customer>();\n    string s = \"[\";\n    while (!Q.IsEmpty())\n    {\n        Customer c = Q.Remove();\n        s += c.GetName();\n        if (!Q.IsEmpty()) s += \",\";\n        T.Insert(c);\n    }\n    while (!T.IsEmpty())\n        Q.Insert(T.Remove());\n    return s + \"]\";\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -4098,11 +4583,11 @@ const m05: ContentModule = {
       "pdfPageStart": 195,
       "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الخامس «قائمة الانتظار – الدور»"
      },
-     "learningObjective": "أن تبني نسخة مستقلّة من دور وتحافظ على الأصل.",
+     "learningObjective": "أن تميّز بين اسم ثانٍ للدور نفسه وبين نسخة مستقلّة.",
      "keywords": [
       "نسخ الدور",
       "مرجع",
-      "Copy"
+      "CopyQueue"
      ],
      "blocks": [
       {
@@ -4124,7 +4609,7 @@ const m05: ContentModule = {
          "dir": "ltr"
         },
         {
-         "text": " يجعل الاسمين يشيران إلى الدور نفسه: إخراج قيمة عن طريق "
+         "text": " يعطي اسمًا ثانيًا للدور نفسه. من يُخرج قيمة عن طريق "
         },
         {
          "text": "Q2",
@@ -4138,7 +4623,14 @@ const m05: ContentModule = {
          "dir": "ltr"
         },
         {
-         "text": " أيضًا. لنسخة مستقلّة نحتاج دورين: واحد للنتيجة، وواحد مساعد نعيد منه القيم إلى الأصل."
+         "text": " أيضًا. لنسخة مستقلّة نكتب "
+        },
+        {
+         "text": "Q2 = CopyQueue(Q1)",
+         "dir": "ltr"
+        },
+        {
+         "text": "، كما تعلّمنا في «بناء دور وطوله ونسخه»."
         }
        ],
        "origin": "teacher-enrichment"
@@ -4148,60 +4640,30 @@ const m05: ContentModule = {
        "type": "simulation",
        "simulationType": "ds-trace",
        "version": 1,
-       "title": "\u2066Copy\u2069 تحافظ على الأصل",
-       "description": "كل قيمة تدخل دورين: \u2066Temp\u2069 لنعيدها إلى الأصل، و\u2066Result\u2069 للنسخة.",
+       "title": "\u2066Q2 = Q1\u2069: كم دورًا في الرسم؟",
+       "description": "أخرجنا قيمة عن طريق \u2066Q2\u2069. انظر إلى \u2066Q1\u2069 بعد هذا السطر.",
        "capabilities": {
         "fullscreen": true,
         "reset": true,
         "interactive": true
        },
        "config": {
-        "code": "public static Queue<int> Copy(Queue<int> q)\n{\n    Queue<int> Temp = new Queue<int>();\n    Queue<int> Result = new Queue<int>();\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        Temp.Insert(x);\n        Result.Insert(x);\n    }\n    while (!Temp.IsEmpty())\n        q.Insert(Temp.Remove());\n    return Result;\n}",
-        "program": "public static Queue<int> Copy(Queue<int> q)\n{\n    Queue<int> Temp = new Queue<int>();\n    Queue<int> Result = new Queue<int>();\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        Temp.Insert(x);\n        Result.Insert(x);\n    }\n    while (!Temp.IsEmpty())\n        q.Insert(Temp.Remove());\n    return Result;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(6);\n    q.Insert(1);\n    Queue<int> c = Copy(q);\n    c.Insert(9);\n    Console.WriteLine(q);\n    Console.WriteLine(c);\n}",
-        "given": "الدور `q = [6,1]`. بعد النسخ نُدخل 9 إلى النسخة فقط.",
-        "out": "[6,1]\n[6,1,9]\n",
+        "code": "public static void Main()\n{\n    Queue<int> Q1 = new Queue<int>();\n    Q1.Insert(6);\n    Q1.Insert(1);\n    Queue<int> Q2 = Q1;\n    Q2.Remove();\n    Console.WriteLine(Q1);\n}",
+        "program": "public static void Main()\n{\n    Queue<int> Q1 = new Queue<int>();\n    Q1.Insert(6);\n    Q1.Insert(1);\n    Queue<int> Q2 = Q1;\n    Q2.Remove();\n    Console.WriteLine(Q1);\n}",
+        "out": "[1]\n",
         "steps": [
-{"l":1,"n":"تبدأ العملية `Copy` مع `q` = الدور `[6,1]`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Copy","vars":[["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":["6","1"]}]},
-{"l":3,"n":"ننشئ دورًا فارغًا باسم `Temp`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Copy","vars":[["q",{"t":"ref","id":1}],["Temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"queue","items":["6","1"]},{"id":2,"k":"queue","items":[]}]},
-{"l":4,"n":"ننشئ دورًا فارغًا باسم `Result`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Copy","vars":[["q",{"t":"ref","id":1}],["Temp",{"t":"ref","id":2}],["Result",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"queue","items":["6","1"]},{"id":2,"k":"queue","items":[]},{"id":3,"k":"queue","items":[]}]},
-{"l":5,"n":"الشرط `!q.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"نُخرج `6` من رأس الدور `q`. `x = 6`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Copy","vars":[["q",{"t":"ref","id":1}],["Temp",{"t":"ref","id":2}],["Result",{"t":"ref","id":3}],["x",{"t":"v","s":"6"}]]}],"h":[{"id":1,"k":"queue","items":["1"]},{"id":2,"k":"queue","items":[]},{"id":3,"k":"queue","items":[]}]},
-{"l":8,"n":"نُدخل `6` إلى نهاية الدور `Temp`.","o":0,"h":[{"id":1,"k":"queue","items":["1"]},{"id":2,"k":"queue","items":["6"]},{"id":3,"k":"queue","items":[]}]},
-{"l":9,"n":"نُدخل `6` إلى نهاية الدور `Result`.","o":0,"h":[{"id":1,"k":"queue","items":["1"]},{"id":2,"k":"queue","items":["6"]},{"id":3,"k":"queue","items":["6"]}]},
-{"l":5,"n":"الشرط `!q.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Copy","vars":[["q",{"t":"ref","id":1}],["Temp",{"t":"ref","id":2}],["Result",{"t":"ref","id":3}]]}]},
-{"l":7,"n":"نُخرج `1` من رأس الدور `q`. `x = 1`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Copy","vars":[["q",{"t":"ref","id":1}],["Temp",{"t":"ref","id":2}],["Result",{"t":"ref","id":3}],["x",{"t":"v","s":"1"}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":["6"]},{"id":3,"k":"queue","items":["6"]}]},
-{"l":8,"n":"نُدخل `1` إلى نهاية الدور `Temp`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":["6","1"]},{"id":3,"k":"queue","items":["6"]}]},
-{"l":9,"n":"نُدخل `1` إلى نهاية الدور `Result`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":["6","1"]},{"id":3,"k":"queue","items":["6","1"]}]},
-{"l":5,"n":"الشرط `!q.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Copy","vars":[["q",{"t":"ref","id":1}],["Temp",{"t":"ref","id":2}],["Result",{"t":"ref","id":3}]]}]},
-{"l":11,"n":"الشرط `!Temp.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":12,"n":"نُخرج `6` من رأس الدور `Temp`. نُدخل `6` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"queue","items":["6"]},{"id":2,"k":"queue","items":["1"]},{"id":3,"k":"queue","items":["6","1"]}]},
-{"l":11,"n":"الشرط `!Temp.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":12,"n":"نُخرج `1` من رأس الدور `Temp`. نُدخل `1` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"queue","items":["6","1"]},{"id":2,"k":"queue","items":[]},{"id":3,"k":"queue","items":["6","1"]}]},
-{"l":11,"n":"الشرط `!Temp.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":13,"n":"العملية `Copy` تُعيد الدور `[6,1]`.","o":0},
-{"l":0,"n":"نُدخل `9` إلى نهاية الدور `c`. نطبع: `[6,1]`. نطبع: `[6,1,9]`. انتهى التنفيذ.","o":14,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}],["c",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"queue","items":["6","1"]},{"id":3,"k":"queue","items":["6","1","9"]}]}
-],
-        "input": "`[6,1]`",
-        "cases": [
-         {
-          "label": "دور فارغ",
-          "program": "public static Queue<int> Copy(Queue<int> q)\n{\n    Queue<int> Temp = new Queue<int>();\n    Queue<int> Result = new Queue<int>();\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        Temp.Insert(x);\n        Result.Insert(x);\n    }\n    while (!Temp.IsEmpty())\n        q.Insert(Temp.Remove());\n    return Result;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    Queue<int> c = Copy(q);\n    Console.WriteLine(c.IsEmpty());\n}",
-          "given": "الدور `q` فارغ: النسخة دور فارغ جديد.",
-          "out": "True\n",
-          "steps": [
-{"l":1,"n":"تبدأ العملية `Copy` مع `q` = الدور `[]`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Copy","vars":[["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":[]}]},
-{"l":3,"n":"ننشئ دورًا فارغًا باسم `Temp`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Copy","vars":[["q",{"t":"ref","id":1}],["Temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":[]}]},
-{"l":4,"n":"ننشئ دورًا فارغًا باسم `Result`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Copy","vars":[["q",{"t":"ref","id":1}],["Temp",{"t":"ref","id":2}],["Result",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":[]},{"id":3,"k":"queue","items":[]}]},
-{"l":5,"n":"الشرط `!q.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":11,"n":"الشرط `!Temp.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":13,"n":"العملية `Copy` تُعيد الدور `[]`.","o":0},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}],["c",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":3,"k":"queue","items":[]}]}
+{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"ننشئ دورًا فارغًا باسم `Q1`.","o":0,"f":[{"name":"Main","vars":[["Q1",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":[]}]},
+{"l":4,"n":"نُدخل `6` إلى نهاية الدور `Q1`.","o":0,"h":[{"id":1,"k":"queue","items":["6"]}]},
+{"l":5,"n":"نُدخل `1` إلى نهاية الدور `Q1`.","o":0,"h":[{"id":1,"k":"queue","items":["6","1"]}]},
+{"l":6,"n":"`Q2` يشير الآن إلى الدور `[6,1]`.","o":0,"f":[{"name":"Main","vars":[["Q1",{"t":"ref","id":1}],["Q2",{"t":"ref","id":1}]]}]},
+{"l":7,"n":"نُخرج `6` من رأس الدور `Q2`.","o":0,"h":[{"id":1,"k":"queue","items":["1"]}]},
+{"l":8,"n":"نطبع: `[1]`.","o":4},
+{"l":9,"n":"ينتهي البرنامج.","o":4}
 ]
-         }
-        ]
        },
        "fallback": {
-        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (19 خطوة)؛ ناتج البرنامج: [6,1] ↵ [6,1,9]."
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (8 خطوة)؛ ناتج البرنامج: [1]."
        },
        "origin": "teacher-enrichment"
       },
@@ -4211,28 +4673,971 @@ const m05: ContentModule = {
        "reveal": true,
        "question": {
         "kind": "multipleChoice",
-        "prompt": "نفّذنا \u2066Queue<int> Q2 = Q1;\u2069 ثم \u2066Q2.Remove();\u2069. ماذا حدث للدور الذي يشير إليه \u2066Q1\u2069؟",
+        "prompt": "نفّذنا على الدور \u2066Q1 = [3,8]\u2069: \u2066Queue<int> Q2 = Q1;\u2069 ثم \u2066Q2.Insert(5);\u2069 ثم \u2066Q1.Remove();\u2069. ماذا يطبع \u2066Console.WriteLine(Q2);\u2069؟",
         "options": [
          {
           "id": "o1",
-          "text": "لم يتغيّر"
+          "text": "\u2066[3,8,5]\u2069"
          },
          {
           "id": "o2",
-          "text": "خرجت منه القيمة التي في الرأس",
+          "text": "\u2066[8,5]\u2069",
           "correct": true
          },
          {
           "id": "o3",
-          "text": "صار فارغًا دائمًا"
+          "text": "\u2066[8]\u2069"
          },
          {
           "id": "o4",
-          "text": "صار \u2066null\u2069"
+          "text": "\u2066[3,8]\u2069"
          }
         ],
         "feedback": {
-         "explanation": "الاسمان يشيران إلى الدور نفسه، فلا يوجد إلا دور واحد."
+         "explanation": "الدور واحد، وله اسمان. دخلت 5 إلى نهايته وخرجت 3 من رأسه. \u2066[3,8,5]\u2069 ينسى الإخراج عن طريق \u2066Q1\u2069، و \u2066[8]\u2069 ينسى الإدخال عن طريق \u2066Q2\u2069، و \u2066[3,8]\u2069 ينسى الأمرين.",
+         "hints": [
+          "ارسم دورًا واحدًا، واكتب بجانبه الاسمين."
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m05-l90-p93",
+     "title": "دور مساعد: القالب والجواب المبكّر",
+     "order": 3,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 195,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الخامس «قائمة الانتظار – الدور»"
+     },
+     "learningObjective": "أن تكتب مرورًا يعيد الدور كما كان، وأن تعرف أين تضع \u2066return\u2069.",
+     "keywords": [
+      "قالب",
+      "دور مساعد",
+      "return",
+      "متغيّر منطقي"
+     ],
+     "blocks": [
+      {
+       "id": "m05-l90-p93-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "ثلاث لحظات",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l90-p93-b02",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "\u2066q\u2069 و \u2066temp\u2069 أثناء المرور على \u2066[2,4,6]\u2069",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "queue",
+          "items": [
+           2,
+           4,
+           6
+          ],
+          "label": "قبل: \u2066q\u2069، والرأس 2"
+         },
+         {
+          "kind": "queue",
+          "items": [
+           6
+          ],
+          "label": "في الوسط: \u2066q\u2069 بعد إخراج قيمتين"
+         },
+         {
+          "kind": "queue",
+          "items": [
+           2,
+           4
+          ],
+          "label": "في الوسط: \u2066temp\u2069"
+         },
+         {
+          "kind": "queue",
+          "items": [
+           2,
+           4,
+           6
+          ],
+          "label": "بعد: \u2066q\u2069 كما كان، و \u2066temp\u2069 فارغ"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: دور من الرأس إلى النهاية: 2، 4، 6 (قبل: \u2066q\u2069، والرأس 2)؛ دور من الرأس إلى النهاية: 6 (في الوسط: \u2066q\u2069 بعد إخراج قيمتين)؛ دور من الرأس إلى النهاية: 2، 4 (في الوسط: \u2066temp\u2069)؛ دور من الرأس إلى النهاية: 2، 4، 6 (بعد: \u2066q\u2069 كما كان، و \u2066temp\u2069 فارغ)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l90-p93-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "Queue<int> temp = new Queue<int>();\nwhile (!q.IsEmpty())\n{\n    int x = q.Remove();\n    // هنا نفحص x أو نجمعه\n    temp.Insert(x);\n}\nwhile (!temp.IsEmpty())\n    q.Insert(temp.Remove());\n// هنا فقط نكتب return",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l90-p93-b04",
+       "type": "table",
+       "caption": "إذا كان يجب الحفاظ على الدور",
+       "headers": [
+        "الطريقة",
+        "هل يجوز \u2066return\u2069 داخل الحلقة؟"
+       ],
+       "rows": [
+        [
+         "مرور على نسخة من \u2066CopyQueue\u2069",
+         "نعم: الأصل كامل طوال الوقت"
+        ],
+        [
+         "دور مساعد ثم إرجاع",
+         "لا: القيم موزّعة بين الدورين"
+        ],
+        [
+         "تدوير بعدد الطول",
+         "لا: الرأس لم يرجع بعد إلى مكانه"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l90-p93-b05",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "\u2066Contains\u2069 تحفظ الجواب وتكمل",
+       "description": "متى يصير \u2066found\u2069 هو \u2066true\u2069؟ ومتى تعود العملية؟",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool Contains(Queue<int> q, int num)\n{\n    Queue<int> temp = new Queue<int>();\n    bool found = false;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x == num)\n            found = true;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n    return found;\n}",
+        "program": "public static bool Contains(Queue<int> q, int num)\n{\n    Queue<int> temp = new Queue<int>();\n    bool found = false;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x == num)\n            found = true;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n    return found;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(5);\n    q.Insert(8);\n    q.Insert(3);\n    Console.WriteLine(Contains(q, 8));\n    Console.WriteLine(q);\n}",
+        "given": "الدور `q = [5,8,3]`، والاستدعاء `Contains(q, 8)`.",
+        "out": "True\n[5,8,3]\n",
+        "steps": [
+{"l":1,"n":"تبدأ العملية `Contains` مع `q` = الدور `[5,8,3]`، `num = 8`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}]]}],"h":[{"id":1,"k":"queue","items":["5","8","3"]}]},
+{"l":3,"n":"ننشئ دورًا فارغًا باسم `temp`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"queue","items":["5","8","3"]},{"id":2,"k":"queue","items":[]}]},
+{"l":4,"n":"`found = false`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"false"}]]}]},
+{"l":5,"n":"الشرط `!q.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُخرج `5` من رأس الدور `q`. `x = 5`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"false"}],["x",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"queue","items":["8","3"]},{"id":2,"k":"queue","items":[]}]},
+{"l":8,"n":"الشرط `x == num` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":10,"n":"نُدخل `5` إلى نهاية الدور `temp`.","o":0,"h":[{"id":1,"k":"queue","items":["8","3"]},{"id":2,"k":"queue","items":["5"]}]},
+{"l":5,"n":"الشرط `!q.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"false"}]]}]},
+{"l":7,"n":"نُخرج `8` من رأس الدور `q`. `x = 8`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"false"}],["x",{"t":"v","s":"8"}]]}],"h":[{"id":1,"k":"queue","items":["3"]},{"id":2,"k":"queue","items":["5"]}]},
+{"l":8,"n":"الشرط `x == num` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":9,"n":"`found = true`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"true"}],["x",{"t":"v","s":"8"}]]}]},
+{"l":10,"n":"نُدخل `8` إلى نهاية الدور `temp`.","o":0,"h":[{"id":1,"k":"queue","items":["3"]},{"id":2,"k":"queue","items":["5","8"]}]},
+{"l":5,"n":"الشرط `!q.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"true"}]]}]},
+{"l":7,"n":"نُخرج `3` من رأس الدور `q`. `x = 3`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"true"}],["x",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":["5","8"]}]},
+{"l":8,"n":"الشرط `x == num` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":10,"n":"نُدخل `3` إلى نهاية الدور `temp`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":["5","8","3"]}]},
+{"l":5,"n":"الشرط `!q.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"true"}]]}]},
+{"l":12,"n":"الشرط `!temp.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج `5` من رأس الدور `temp`. نُدخل `5` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"queue","items":["5"]},{"id":2,"k":"queue","items":["8","3"]}]},
+{"l":12,"n":"الشرط `!temp.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج `8` من رأس الدور `temp`. نُدخل `8` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"queue","items":["5","8"]},{"id":2,"k":"queue","items":["3"]}]},
+{"l":12,"n":"الشرط `!temp.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج `3` من رأس الدور `temp`. نُدخل `3` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"queue","items":["5","8","3"]},{"id":2,"k":"queue","items":[]}]},
+{"l":12,"n":"الشرط `!temp.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":14,"n":"العملية `Contains` تُعيد `true`.","o":0},
+{"l":0,"n":"نطبع: `True`. نطبع: `[5,8,3]`. انتهى التنفيذ.","o":13,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":["5","8","3"]}]}
+],
+        "input": "موجودة في الوسط",
+        "cases": [
+         {
+          "label": "غير موجودة",
+          "program": "public static bool Contains(Queue<int> q, int num)\n{\n    Queue<int> temp = new Queue<int>();\n    bool found = false;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x == num)\n            found = true;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n    return found;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(5);\n    q.Insert(3);\n    Console.WriteLine(Contains(q, 8));\n    Console.WriteLine(q);\n}",
+          "given": "الدور `q = [5,3]`، والاستدعاء `Contains(q, 8)`.",
+          "out": "False\n[5,3]\n",
+          "steps": [
+{"l":1,"n":"تبدأ العملية `Contains` مع `q` = الدور `[5,3]`، `num = 8`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}]]}],"h":[{"id":1,"k":"queue","items":["5","3"]}]},
+{"l":3,"n":"ننشئ دورًا فارغًا باسم `temp`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"queue","items":["5","3"]},{"id":2,"k":"queue","items":[]}]},
+{"l":4,"n":"`found = false`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"false"}]]}]},
+{"l":5,"n":"الشرط `!q.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُخرج `5` من رأس الدور `q`. `x = 5`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"false"}],["x",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"queue","items":["3"]},{"id":2,"k":"queue","items":[]}]},
+{"l":8,"n":"الشرط `x == num` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":10,"n":"نُدخل `5` إلى نهاية الدور `temp`.","o":0,"h":[{"id":1,"k":"queue","items":["3"]},{"id":2,"k":"queue","items":["5"]}]},
+{"l":5,"n":"الشرط `!q.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"false"}]]}]},
+{"l":7,"n":"نُخرج `3` من رأس الدور `q`. `x = 3`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"false"}],["x",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":["5"]}]},
+{"l":8,"n":"الشرط `x == num` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":10,"n":"نُدخل `3` إلى نهاية الدور `temp`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":["5","3"]}]},
+{"l":5,"n":"الشرط `!q.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"false"}]]}]},
+{"l":12,"n":"الشرط `!temp.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج `5` من رأس الدور `temp`. نُدخل `5` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"queue","items":["5"]},{"id":2,"k":"queue","items":["3"]}]},
+{"l":12,"n":"الشرط `!temp.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج `3` من رأس الدور `temp`. نُدخل `3` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"queue","items":["5","3"]},{"id":2,"k":"queue","items":[]}]},
+{"l":12,"n":"الشرط `!temp.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":14,"n":"العملية `Contains` تُعيد `false`.","o":0},
+{"l":0,"n":"نطبع: `False`. نطبع: `[5,3]`. انتهى التنفيذ.","o":12,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":["5","3"]}]}
+]
+         },
+         {
+          "label": "دور فارغ",
+          "program": "public static bool Contains(Queue<int> q, int num)\n{\n    Queue<int> temp = new Queue<int>();\n    bool found = false;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x == num)\n            found = true;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n    return found;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    Console.WriteLine(Contains(q, 8));\n    Console.WriteLine(q);\n}",
+          "given": "الدور `q` فارغ.",
+          "out": "False\n[]\n",
+          "steps": [
+{"l":1,"n":"تبدأ العملية `Contains` مع `q` = الدور `[]`، `num = 8`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}]]}],"h":[{"id":1,"k":"queue","items":[]}]},
+{"l":3,"n":"ننشئ دورًا فارغًا باسم `temp`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":[]}]},
+{"l":4,"n":"`found = false`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"Contains","vars":[["q",{"t":"ref","id":1}],["num",{"t":"v","s":"8"}],["temp",{"t":"ref","id":2}],["found",{"t":"v","s":"false"}]]}]},
+{"l":5,"n":"الشرط `!q.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":12,"n":"الشرط `!temp.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":14,"n":"العملية `Contains` تُعيد `false`.","o":0},
+{"l":0,"n":"نطبع: `False`. نطبع: `[]`. انتهى التنفيذ.","o":9,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":[]}]}
+]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (26 خطوة)؛ ناتج البرنامج: True ↵ [5,8,3]."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l90-p93-b06",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "حذفنا المتغيّر \u2066found\u2069 وكتبنا داخل الحلقة \u2066if (x == num) return true;\u2069. الدور \u2066q = [5,8,3,1]\u2069. ماذا يبقى في \u2066q\u2069 بعد \u2066Contains(q, 8)\u2069؟ اكتبه من الرأس بلا فراغات.",
+        "answer": "[3,1]",
+        "feedback": {
+         "explanation": "خرجت 5 و8، ثم انتهت العملية قبل حلقة الإرجاع. حتى القيمة 8 خرجت من الدور.",
+         "hints": [
+          "كم قيمة خرجت قبل \u2066return\u2069؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l90-p93-b07",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "ما الذي يجب أن نغيّره في \u2066Contains\u2069 حتى تعيد كم مرة تظهر \u2066num\u2069، ويبقى الدور كما كان؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "نكتب \u2066return count;\u2069 داخل الحلقة عند كل ظهور"
+         },
+         {
+          "id": "o2",
+          "text": "نحذف حلقة الإرجاع، لأنّ العدّاد يكفي"
+         },
+         {
+          "id": "o3",
+          "text": "\u2066found\u2069 يصير عدّادًا \u2066count\u2069، وكل ظهور يزيده بواحد",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "نُدخل إلى \u2066temp\u2069 فقط القيم التي تساوي \u2066num\u2069"
+         }
+        ],
+        "feedback": {
+         "explanation": "المرور نفسه يصلح، ويتغيّر فقط ما نحفظه. \u2066return\u2069 داخل الحلقة ينهي العملية عند أول ظهور ويترك قيمًا في \u2066temp\u2069. بلا حلقة الإرجاع يبقى الدور فارغًا. وإن أدخلنا إلى \u2066temp\u2069 قيم \u2066num\u2069 فقط تضيع القيم الأخرى."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m05-l90-p94",
+     "title": "نجاعة العمليات على الدور",
+     "order": 4,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 195,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الخامس «قائمة الانتظار – الدور»"
+     },
+     "learningObjective": "أن تحدّد نجاعة عملية على دور، وأن تنتبه إلى حلقة تدوير داخل حلقة.",
+     "keywords": [
+      "نجاعة",
+      "O(n)",
+      "O(n²)",
+      "تدوير"
+     ],
+     "blocks": [
+      {
+       "id": "m05-l90-p94-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "كم مرة تخرج كل قيمة؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l90-p94-b02",
+       "type": "table",
+       "caption": "دور فيه \u2066n\u2069 قيم",
+       "headers": [
+        "العملية",
+        "النجاعة",
+        "السبب"
+       ],
+       "rows": [
+        [
+         "\u2066Insert\u2069",
+         "\u2066O(1)\u2069",
+         "المؤشّر \u2066Last\u2069 يوصلنا إلى النهاية مباشرة."
+        ],
+        [
+         "\u2066Remove\u2069 و \u2066Head\u2069",
+         "\u2066O(1)\u2069",
+         "نعمل مع خلية الرأس فقط."
+        ],
+        [
+         "\u2066CopyQueue\u2069",
+         "\u2066O(n)\u2069",
+         "حلقتان متتاليتان، وكل قيمة تخرج مرتين."
+        ],
+        [
+         "\u2066ReverseQueue\u2069",
+         "\u2066O(n)\u2069",
+         "كل قيمة تدخل الراصّة مرة وتخرج منها مرة."
+        ],
+        [
+         "\u2066ExpressCashier\u2069",
+         "\u2066O(n)\u2069",
+         "مروران متتاليان على الزبائن."
+        ],
+        [
+         "حلقة تعمل \u2066n\u2069 مرات، وفي كل دورة تدوير كامل",
+         "\u2066O(n²)\u2069",
+         "\u2066n\u2069 دورات، وفي كل واحدة \u2066n\u2069 عمليات إخراج."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l90-p94-b03",
+       "type": "simulation",
+       "simulationType": "ds-growth",
+       "version": 1,
+       "title": "كم مرة نفّذنا \u2066Remove\u2069؟",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "what": "عدد عمليات الإخراج",
+        "ns": [
+         2,
+         4,
+         8,
+         16,
+         32
+        ],
+        "series": [
+         {
+          "name": "مرور واحد",
+          "order": "O(n)",
+          "code": "public static int OnePass(int n)\n{\n    Queue<int> q = new Queue<int>();\n    for (int i = 1; i <= n; i++)\n        q.Insert(i);\n    int removes = 0;\n    while (!q.IsEmpty())\n    {\n        q.Remove();\n        removes++;\n    }\n    return removes;\n}",
+          "counts": [
+           2,
+           4,
+           8,
+           16,
+           32
+          ]
+         },
+         {
+          "name": "تدوير مع k = 3",
+          "order": "O(n)",
+          "code": "public static int CountingGame(int n)\n{\n    Queue<int> q = new Queue<int>();\n    for (int i = 1; i <= n; i++)\n        q.Insert(i);\n    int removes = 0;\n    while (!q.IsEmpty())\n    {\n        q.Insert(q.Remove());\n        q.Insert(q.Remove());\n        q.Remove();\n        removes += 3;\n    }\n    return removes;\n}",
+          "counts": [
+           6,
+           12,
+           24,
+           48,
+           96
+          ]
+         },
+         {
+          "name": "مرور كامل لكل إزاحة",
+          "order": "O(n²)",
+          "code": "public static int AllTurns(int n)\n{\n    Queue<int> q = new Queue<int>();\n    for (int i = 1; i <= n; i++)\n        q.Insert(i);\n    int removes = 0;\n    for (int turn = 1; turn <= n; turn++)\n    {\n        for (int i = 1; i <= n; i++)\n        {\n            q.Insert(q.Remove());\n            removes++;\n        }\n        q.Insert(q.Remove());\n        removes++;\n    }\n    return removes;\n}",
+          "counts": [
+           6,
+           20,
+           72,
+           272,
+           1056
+          ]
+         }
+        ],
+        "note": "حين يكون `k` عددًا ثابتًا مثل 3، فالدرجة `O(n)`. إذا كان `k` كبيرًا مثل `n`، تصير `O(n²)`."
+       },
+       "fallback": {
+        "text": "عدد عمليات الإخراج عند n = 32: مرور واحد (O(n)) 32؛ تدوير مع k = 3 (O(n)) 96؛ مرور كامل لكل إزاحة (O(n²)) 1056."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l90-p94-b04",
+       "type": "callout",
+       "kind": "warning",
+       "title": "ماذا لو لم يكن في الفئة المؤشّر \u2066Last\u2069؟",
+       "spans": [
+        {
+         "text": "كل "
+        },
+        {
+         "text": "Insert",
+         "dir": "ltr"
+        },
+        {
+         "text": " كانت ستمرّ على السلسلة كلها حتى تصل إلى النهاية، أي "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": ". وبناء دور فيه "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " قيم كان سيصير "
+        },
+        {
+         "text": "O(n²)",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l90-p94-b05",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "عملية فيها حلقة تعمل \u2066n\u2069 مرات، وفي كل دورة تُخرج قيمة واحدة وتستدعي \u2066GetSize(q)\u2069. ما درجة نجاعتها؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "\u2066O(n)\u2069، لأنّ فيها حلقة واحدة فقط"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066O(1)\u2069، لأنّ \u2066Remove\u2069 هي \u2066O(1)\u2069"
+         },
+         {
+          "id": "o3",
+          "text": "\u2066O(n²)\u2069، لأنّ \u2066GetSize\u2069 نفسها تمرّ على الدور",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "\u2066O(log n)\u2069، لأنّ الدور يصغر في كل دورة"
+         }
+        ],
+        "feedback": {
+         "explanation": "الحلقة التي نراها واحدة، لكن داخل \u2066GetSize\u2069 توجد حلقات أخرى. الدور يصغر بقيمة واحدة في كل دورة، والمجموع \u2066n + (n-1) + … + 1\u2069 هو \u2066O(n²)\u2069.",
+         "hints": [
+          "ما نجاعة \u2066GetSize\u2069 وحدها؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l90-p94-b06",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "trueFalse",
+        "prompt": "نقل دور فيه \u2066n\u2069 قيم إلى دور مساعد ثم إرجاعها نجاعته \u2066O(n²)\u2069، لأنّ فيه حلقتين.",
+        "answer": false,
+        "feedback": {
+         "explanation": "الحلقتان متتاليتان: \u2066n + n = 2n\u2069، أي \u2066O(n)\u2069."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "899271d-m05-l94",
+   "title": "ملخص الوحدة وأخطاء شائعة",
+   "order": 7,
+   "pages": [
+    {
+     "id": "899271d-m05-l94-p91",
+     "title": "ملخص الوحدة",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 195,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الخامس «قائمة الانتظار – الدور»"
+     },
+     "learningObjective": "أن تراجع الدور وعملياته في صفحة واحدة.",
+     "keywords": [
+      "ملخص",
+      "دور",
+      "نجاعة",
+      "FIFO"
+     ],
+     "blocks": [
+      {
+       "id": "m05-l94-p91-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "الدور في سطور",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p91-b02",
+       "type": "list",
+       "variant": "ordered",
+       "items": [
+        {
+         "id": "i1",
+         "text": [
+          {
+           "text": "الدور:",
+           "style": "strong"
+          },
+          {
+           "text": " مبنى ندخل إلى نهايته ونُخرج من رأسه. أول من يدخل أول من يخرج ("
+          },
+          {
+           "text": "FIFO",
+           "dir": "ltr"
+          },
+          {
+           "text": ")."
+          }
+         ]
+        },
+        {
+         "id": "i2",
+         "text": [
+          {
+           "text": "من الداخل:",
+           "style": "strong"
+          },
+          {
+           "text": " سلسلة خلايا بمؤشّرين: "
+          },
+          {
+           "text": "First",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلى الرأس، و "
+          },
+          {
+           "text": "Last",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلى النهاية."
+          }
+         ]
+        },
+        {
+         "id": "i3",
+         "text": [
+          {
+           "text": "الشرط:",
+           "style": "strong"
+          },
+          {
+           "text": " لا نستدعي "
+          },
+          {
+           "text": "Remove",
+           "dir": "ltr"
+          },
+          {
+           "text": " أو "
+          },
+          {
+           "text": "Head",
+           "dir": "ltr"
+          },
+          {
+           "text": " إلا إذا كان الدور غير فارغ."
+          }
+         ]
+        },
+        {
+         "id": "i4",
+         "text": [
+          {
+           "text": "النقل:",
+           "style": "strong"
+          },
+          {
+           "text": " من دور إلى دور يحفظ الترتيب. المرور عبر راصّة يقلبه."
+          }
+         ]
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p91-b03",
+       "type": "table",
+       "headers": [
+        "العملية",
+        "ما تفعله",
+        "النجاعة"
+       ],
+       "rows": [
+        [
+         "\u2066Insert(x)\u2069",
+         "تُدخل \u2066x\u2069 إلى النهاية",
+         "\u2066O(1)\u2069"
+        ],
+        [
+         "\u2066Remove()\u2069",
+         "تُخرج قيمة الرأس وتعيدها",
+         "\u2066O(1)\u2069"
+        ],
+        [
+         "\u2066Head()\u2069",
+         "تعيد قيمة الرأس وتتركها",
+         "\u2066O(1)\u2069"
+        ],
+        [
+         "\u2066IsEmpty()\u2069",
+         "هل الدور فارغ؟",
+         "\u2066O(1)\u2069"
+        ],
+        [
+         "\u2066ToString()\u2069",
+         "نص فيه كل القيم من الرأس",
+         "\u2066O(n)\u2069"
+        ],
+        [
+         "\u2066CopyQueue(q)\u2069",
+         "عملية خارجية: تبني نسخة وتحافظ على الأصل",
+         "\u2066O(n)\u2069"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p91-b04",
+       "type": "table",
+       "headers": [
+        "كيف أعرف؟",
+        "ماذا أفعل"
+       ],
+       "rows": [
+        [
+         "العمل بحسب ترتيب الوصول (زبائن، طباعة)",
+         "أستعمل دورًا"
+        ],
+        [
+         "المطلوب ترتيب معكوس",
+         "أستعين براصّة"
+        ],
+        [
+         "كُتب في السؤال «يجب الحفاظ على الدور»",
+         "نسخة، أو دور مساعد ثم إرجاع، أو تدوير بعدد الطول"
+        ],
+        [
+         "قيمة خرجت ويجب أن تنتظر مرة أخرى",
+         "أعيدها إلى النهاية بـ \u2066Insert\u2069"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m05-l94-p92",
+     "title": "أخطاء شائعة",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 195,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الخامس «قائمة الانتظار – الدور»"
+     },
+     "learningObjective": "أن تكتشف الأخطاء المتكرّرة في برامج الدور وتصحّحها.",
+     "keywords": [
+      "أخطاء شائعة",
+      "أين الخطأ",
+      "حلقة لا تنتهي",
+      "تصحيح"
+     ],
+     "blocks": [
+      {
+       "id": "m05-l94-p92-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "خمسة أخطاء، ومعها التصحيح",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b02",
+       "type": "callout",
+       "kind": "warning",
+       "title": "1. ننظر إلى الرأس بعد أن فرغ الدور",
+       "spans": [
+        {
+         "text": "نقارن كل قيمة بالتي بعدها. بعد إخراج القيمة الأخيرة لا يوجد رأس، فتتوقّف "
+        },
+        {
+         "text": "Head",
+         "dir": "ltr"
+        },
+        {
+         "text": " بخطأ "
+        },
+        {
+         "text": "NullReferenceException",
+         "dir": "ltr"
+        },
+        {
+         "text": ". هذا يحدث لكل دور غير فارغ."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "int x = q.Remove();\n\n// خطأ\nif (x == q.Head())\n    count++;\n\n// صحيح\nif (!q.IsEmpty() && x == q.Head())\n    count++;",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b04",
+       "type": "callout",
+       "kind": "warning",
+       "title": "2. تدوير بلا نهاية",
+       "spans": [
+        {
+         "text": "كل قيمة تخرج وتعود فورًا، فالدور لا يفرغ أبدًا والحلقة لا تنتهي. في التدوير نكرّر بعدد "
+        },
+        {
+         "text": "الطول",
+         "style": "strong"
+        },
+        {
+         "text": "، ونحسب الطول قبل الحلقة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b05",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// خطأ\nwhile (!q.IsEmpty())\n    q.Insert(q.Remove());\n\n// صحيح\nint n = GetSize(q);\nfor (int i = 0; i < n; i++)\n    q.Insert(q.Remove());",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b06",
+       "type": "callout",
+       "kind": "warning",
+       "title": "3. راصّة مساعدة بدل دور مساعد",
+       "spans": [
+        {
+         "text": "نحسب المجموع ثم نعيد القيم. المجموع صحيح، لكن الدور "
+        },
+        {
+         "text": "[1,2,3]",
+         "dir": "ltr"
+        },
+        {
+         "text": " يصير "
+        },
+        {
+         "text": "[3,2,1]",
+         "dir": "ltr"
+        },
+        {
+         "text": "، لأنّ المرور عبر راصّة يقلب الترتيب."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// خطأ\nStack<int> temp = new Stack<int>();\n\n// صحيح\nQueue<int> temp = new Queue<int>();",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b08",
+       "type": "callout",
+       "kind": "warning",
+       "title": "4. الطول يتغيّر أثناء الحلقة",
+       "spans": [
+        {
+         "text": "نحذف الأعداد الفردية بالتدوير، والشرط يحسب الطول من جديد في كل دورة. للدور "
+        },
+        {
+         "text": "[1,3,5,7]",
+         "dir": "ltr"
+        },
+        {
+         "text": " يبقى "
+        },
+        {
+         "text": "[5,7]",
+         "dir": "ltr"
+        },
+        {
+         "text": ": تتوقّف الحلقة قبل أن نرى كل القيم."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// خطأ\nfor (int i = 0; i < GetSize(q); i++)\n\n// صحيح: نحسب الطول مرة واحدة\nint n = GetSize(q);\nfor (int i = 0; i < n; i++)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b10",
+       "type": "callout",
+       "kind": "warning",
+       "title": "5. ننسى ما بقي في الدور الثاني",
+       "spans": [
+        {
+         "text": "في الدمج تتوقّف الحلقة حين يفرغ "
+        },
+        {
+         "text": "أحد",
+         "style": "strong"
+        },
+        {
+         "text": " الدورين. دمج "
+        },
+        {
+         "text": "[1,2]",
+         "dir": "ltr"
+        },
+        {
+         "text": " مع "
+        },
+        {
+         "text": "[5,8,9]",
+         "dir": "ltr"
+        },
+        {
+         "text": " يعطي "
+        },
+        {
+         "text": "[1,2]",
+         "dir": "ltr"
+        },
+        {
+         "text": " فقط، والقيم 5 و8 و9 تُنسى."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b11",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// نضيف بعد الحلقة الأولى، وقبل return\nwhile (!q1.IsEmpty())\n    res.Insert(q1.Remove());\nwhile (!q2.IsEmpty())\n    res.Insert(q2.Remove());",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b12",
+       "type": "heading",
+       "level": 2,
+       "text": "أين الخطأ؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b13",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int MaxValue(Queue<int> q)\n{\n    int max = q.Head();\n    while (!q.IsEmpty())\n    {\n        if (q.Remove() > max)\n            max = q.Remove();\n    }\n    return max;\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b14",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "المطلوب أكبر قيمة. ماذا تعيد \u2066MaxValue\u2069 للدور \u2066q = [3,9,4,1]\u2069؟",
+        "answer": "4",
+        "feedback": {
+         "explanation": "تخرج 3 ولا تحقّق الشرط. تخرج 9 وتحقّقه، لكن الأمر التالي يُخرج 4 ويحفظها. التصحيح: \u2066int x = q.Remove();\u2069 مرة واحدة، ثم نستعمل \u2066x\u2069.",
+         "hints": [
+          "كم \u2066Remove\u2069 توجد في الدورة الواحدة؟",
+          "أي قيمة تُحفظ في \u2066max\u2069 بعد أن تحقّق 9 الشرط؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l94-p92-b15",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "ماذا يحدث في الاستدعاء \u2066MaxValue(q)\u2069 للدور \u2066q = [3,9]\u2069؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "تعيد 9"
+         },
+         {
+          "id": "o2",
+          "text": "تعيد 3"
+         },
+         {
+          "id": "o3",
+          "text": "يتوقّف البرنامج بخطأ",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "الحلقة لا تنتهي"
+         }
+        ],
+        "feedback": {
+         "explanation": "تخرج 3 ثم 9. القيمة 9 تحقّق الشرط، فتُستدعى \u2066Remove\u2069 مرة أخرى على دور فارغ. الحلقة فحصت الدور مرة واحدة، وداخلها إخراجان."
         }
        },
        "origin": "teacher-enrichment"
@@ -4244,7 +5649,7 @@ const m05: ContentModule = {
   {
    "id": "899271d-m05-l06",
    "title": "أسئلة وتمارين",
-   "order": 7,
+   "order": 8,
    "pages": [
     {
      "id": "899271d-m05-l06-p01",
@@ -4972,6 +6377,50 @@ const m05: ContentModule = {
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (26 خطوة)؛ ناتج البرنامج: [1,2,3,4,6,7,9]."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l06-p01-d01",
+       "type": "callout",
+       "kind": "warning",
+       "title": "ماذا يبقى في \u2066q1\u2069 و \u2066q2\u2069؟",
+       "spans": [
+        {
+         "text": "Watermelon",
+         "dir": "ltr"
+        },
+        {
+         "text": " تُفرغ الدورين المعطيين. إن طُلب الحفاظ عليهما، نعمل على نسختين من "
+        },
+        {
+         "text": "CopyQueue",
+         "dir": "ltr"
+        },
+        {
+         "text": ". النجاعة تبقى "
+        },
+        {
+         "text": "O(n + m)",
+         "dir": "ltr"
+        },
+        {
+         "text": "، حيث "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " و "
+        },
+        {
+         "text": "m",
+         "dir": "ltr"
+        },
+        {
+         "text": " طولا الدورين."
+        }
+       ],
        "origin": "teacher-enrichment"
       }
      ]
@@ -5711,6 +7160,29 @@ const m05: ContentModule = {
        "language": "csharp",
        "dir": "ltr",
        "code": "public static void Banana(Queue<int> q)\n{\n    Queue<int> temp = new Queue<int>();\n    int max = q.Head();\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x > max)\n            max = x;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())\n    {\n        int x = temp.Remove();\n        if (x != max)\n            q.Insert(x);\n    }\n    q.Insert(max);\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m05-l06-p02-d01",
+       "type": "callout",
+       "kind": "warning",
+       "title": "شرط مسبق",
+       "spans": [
+        {
+         "text": "Banana",
+         "dir": "ltr"
+        },
+        {
+         "text": " تبدأ بالأمر "
+        },
+        {
+         "text": "q.Head()",
+         "dir": "ltr"
+        },
+        {
+         "text": "، لذلك تشترط ألا يكون الدور فارغًا."
+        }
+       ],
        "origin": "teacher-enrichment"
       },
       {
