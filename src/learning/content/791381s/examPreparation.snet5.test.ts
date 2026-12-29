@@ -1,12 +1,13 @@
 // SNET5 (docs/enterprise-snet5-exam-preparation.md) — «الاستعداد للامتحان» (m42):
 //   • the minutes of a revision path are not a wish: each is at least what the page's own words and questions take, and the total is their sum;
 //   • every step opens a real page of the booklet;
-//   • a lesson and a Bagrut question are named only as they stand in the two other books.
+//   • a lesson and a Bagrut question named here exist in the two other books (examTopics.json holds their ids).
 import { describe, it, expect } from "vitest";
 import m42 from "./modules/m42";
 import manifest from "./manifest";
 import teaching from "../791381/manifest";
 import bagrut from "../791381b/manifest";
+import topicIds from "./examTopics.json";
 import { loadBundledModuleContent } from "../bundledModules";
 import type { ContentPage, ListBlock } from "../types";
 
@@ -60,20 +61,25 @@ describe("791381s m42 — exam preparation", () => {
     for (const s of steps) expect(pages.has(s.pageId!), s.pageId).toBe(true);
   });
 
-  it("the thirty topics name lessons of 791381 and questions of 791381b exactly as those books have them", () => {
-    const lessonTitles = new Set(teaching.modules.flatMap(m => m.lessons.flatMap(l => l.pages.map(p => p.title))));
-    const questions = new Set(bagrut.modules.flatMap(m => m.lessons.flatMap(l => l.pages.map(p => m.title + ": " + p.title))));
+  // The ids are strict. A title belongs to the other book, whose window may reword it, so only a shared word is asked of it; a question is shown by
+  // its exam and number alone, so its title (which may tell an answer) is never copied here.
+  it("the thirty topics name lessons of 791381 and questions of 791381b that exist", () => {
+    const lessons = new Map(teaching.modules.flatMap(m => m.lessons.flatMap(l => l.pages.map(p => [p.id, p.title] as const))));
+    const questions = new Map(bagrut.modules.flatMap(m => m.lessons.flatMap(l => l.pages.map(p => [p.id, m.title + ": " + p.title.split(" — ")[0]] as const))));
+    const wordsOf = (s: string) => new Set(s.split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 3));
     const topics = lists.flatMap(l => l.items).filter(i => /^u\d+$/.test(i.id));
     expect(topics.map(t => t.id)).toEqual(Array.from({ length: 30 }, (_, i) => "u" + (i + 1)));
-    let named = 0;
     for (const t of topics) {
-      const found = [...t.text.map(s => s.text).join("").matchAll(/«([^»]+)»/g)].map(m => m[1]);
-      expect(found.length, t.id).toBeGreaterThan(0);
-      for (const f of found) expect(lessonTitles.has(f), t.id + " " + f).toBe(true);
-      const asked = [...questions].filter(q => t.text.some(s => s.text.includes("[" + q + "]")));
-      expect(asked.length, t.id).toBe(t.text.map(s => s.text).join("").split("[بجروت").length - 1 + t.text.map(s => s.text).join("").split("[امتحان").length - 1);
-      named += asked.length;
+      const shown = t.text.map(s => s.text).join(""), ids = (topicIds as Record<string, { lessons: string[]; questions: string[] }>)[t.id];
+      const named = [...shown.matchAll(/«([^»]+)»/g)].map(m => m[1]);
+      expect(named.length, t.id).toBe(ids.lessons.length);
+      ids.lessons.forEach((id, i) => {
+        expect(lessons.has(id), t.id + " " + id).toBe(true);
+        expect([...wordsOf(named[i])].some(w => wordsOf(lessons.get(id)!).has(w)), t.id + ": " + named[i] + " / " + lessons.get(id)).toBe(true);
+      });
+      for (const id of ids.questions) { expect(questions.has(id), t.id + " " + id).toBe(true); expect(shown, id).toContain(questions.get(id)!); }
+      if (ids.questions.length === 0) expect(shown).toContain("لا يوجد سؤال مباشر");
     }
-    expect(named).toBeGreaterThanOrEqual(50);
+    expect(Object.values(topicIds).flatMap(t => t.questions).length).toBeGreaterThanOrEqual(50);
   });
 });

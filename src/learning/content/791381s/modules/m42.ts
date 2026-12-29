@@ -26,7 +26,7 @@ const content: ContentModule = {
                 { id: "i1", text: [{ text: "10 دقائق: قبل الدخول إلى الامتحان" }], pageId: "791381s-m42-l01-p02" },
                 { id: "i2", text: [{ text: "30 دقيقة: أهم المواضيع واختبار قصير" }], pageId: "791381s-m42-l01-p03" },
                 { id: "i3", text: [{ text: "ساعة واحدة: مراجعة مركّزة مع تمارين" }], pageId: "791381s-m42-l01-p04" },
-                { id: "i4", text: [{ text: "تسع جلسات: مراجعة كاملة لكل الوحدات" }], pageId: "791381s-m42-l02-p01" },
+                { id: "i4", text: [{ text: "تسع جلسات: مراجعة الوحدات 1–30 ثم تلخيص" }], pageId: "791381s-m42-l02-p01" },
               ],
             },
             {
@@ -44,7 +44,7 @@ const content: ContentModule = {
               id: "m42-l01-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "trueFalse", prompt: "قبل الامتحان بعشر دقائق أفضل شيء هو البدء بدرس جديد.", answer: false,
                 feedback: { explanation: "في الدقائق الأخيرة نثبّت ما نعرفه: جداول وأرقام. الدرس الجديد يحتاج هدوءًا ووقتًا." } },
-              reviewPageId: "791381s-m01-l01-p01",
+              reviewPageId: "791381s-m00-l01-p02",
             },
           ],
         },
@@ -88,14 +88,14 @@ const content: ContentModule = {
             },
             {
               id: "m42-l01-p03-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اختبر نفسك (6 دقائق)", items: [
-                { id: "i1", text: [{ text: "تحدٍّ 1: أساسيات" }], note: "6 دقائق", pageId: "791381s-m41-l07-p01" },
+                { id: "i1", text: [{ text: "تحدٍّ 3: التوجيه والأمان" }], note: "6 دقائق", pageId: "791381s-m41-l07-p03" },
               ],
             },
             {
               id: "m42-l01-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "أنهيت المسار وأخطأت في ثلاثة أسئلة. ما أفضل خطوة الآن؟", options: [{ id: "a", text: "أعيد المسار كله من البداية" }, { id: "b", text: "أحفظ الأجوبة الصحيحة" }, { id: "c", text: "أفتح «راجع في الكتاب» تحت كل سؤال أخطأت فيه", correct: true }, { id: "d", text: "أنتقل إلى مسار أطول" }],
                 feedback: { explanation: "الرابط تحت السؤال يفتح الدرس المناسب بالضبط، فتصلح الخطأ بأقل وقت." } },
-              reviewPageId: "791381s-m25-l01-p01",
+              reviewPageId: "791381s-m00-l01-p02",
             },
           ],
         },
@@ -125,12 +125,13 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m42-l01-p04-l4", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الراوتر والخدمات (14 دقيقة)", items: [
+              id: "m42-l01-p04-l4", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الراوتر والخدمات (16 دقيقة)", items: [
                 { id: "i1", text: [{ text: "مفاهيم التوجيه" }], note: "دقيقتان", pageId: "791381s-m39-l06-p02" },
                 { id: "i2", text: [{ text: "بروتوكول OSPF" }], note: "دقيقتان", pageId: "791381s-m39-l06-p03" },
                 { id: "i3", text: [{ text: "قوائم التحكم ACL" }], note: "3 دقائق", pageId: "791381s-m39-l06-p05" },
                 { id: "i4", text: [{ text: "بروتوكول DHCP" }], note: "دقيقتان", pageId: "791381s-m39-l05-p03" },
-                { id: "i5", text: [{ text: "أين الخطأ؟ الراوتر" }], note: "5 دقائق", pageId: "791381s-m41-l03-p02" },
+                { id: "i5", text: [{ text: "التحويل NAT و PAT" }], note: "دقيقتان", pageId: "791381s-m39-l07-p09" },
+                { id: "i6", text: [{ text: "أين الخطأ؟ الراوتر" }], note: "5 دقائق", pageId: "791381s-m41-l03-p02" },
               ],
             },
             {
@@ -142,7 +143,7 @@ const content: ContentModule = {
               id: "m42-l01-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "كم جهازًا يمكن أن يأخذ عنوانًا في شبكة \u2066/24\u2069؟", answer: "254",
                 feedback: { explanation: "256 عنوانًا، ناقص عنوان الشبكة وعنوان البث = 254." } },
-              reviewPageId: "791381s-m27-l01-p01",
+              reviewPageId: "791381s-m33-l01-p02",
             },
           ],
         },
@@ -273,16 +274,17 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m42-l02-p03-l3", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 9: تلخيص واختبار (47 دقيقة)", items: [
+              id: "m42-l02-p03-l3", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 9: تلخيص واختبار (52 دقيقة)", items: [
                 { id: "i1", text: [{ text: "تدريبات الوحدة 36: الخدمات والأوامر" }], note: "26 دقيقة", pageId: "791381s-m36-l02-p01" },
-                { id: "i2", text: [{ text: "تحدٍّ 1: أساسيات" }], note: "6 دقائق", pageId: "791381s-m41-l07-p01" },
-                { id: "i3", text: [{ text: "تحدٍّ 2: السويتش والخدمات" }], note: "6 دقائق", pageId: "791381s-m41-l07-p02" },
-                { id: "i4", text: [{ text: "تحدٍّ 3: التوجيه والأمان" }], note: "6 دقائق", pageId: "791381s-m41-l07-p03" },
-                { id: "i5", text: [{ text: "الأخطاء الشائعة: الأوامر" }], note: "3 دقائق", pageId: "791381s-m42-l04-p02" },
+                { id: "i2", text: [{ text: "حساب الشبكة خطوة بخطوة" }], note: "5 دقائق", pageId: "791381s-m42-l05-p02" },
+                { id: "i3", text: [{ text: "تحدٍّ 1: أساسيات" }], note: "6 دقائق", pageId: "791381s-m41-l07-p01" },
+                { id: "i4", text: [{ text: "تحدٍّ 2: السويتش والخدمات" }], note: "6 دقائق", pageId: "791381s-m41-l07-p02" },
+                { id: "i5", text: [{ text: "تحدٍّ 3: التوجيه والأمان" }], note: "6 دقائق", pageId: "791381s-m41-l07-p03" },
+                { id: "i6", text: [{ text: "الأخطاء الشائعة: الأوامر" }], note: "3 دقائق", pageId: "791381s-m42-l04-p02" },
               ],
             },
             {
-              id: "m42-l02-p03-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "بعد الجلسة 9 حلّ امتحان بجروت كاملًا في كتاب حلول الامتحانات، إذا كان مفتوحًا لصفّك، وفي الوقت الرسمي." }],
+              id: "m42-l02-p03-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "بعد الجلسة 9 حلّ امتحان بجروت كاملًا في كتاب حلول الامتحانات، إذا كان مفتوحًا لصفّك، وفي الوقت الرسمي. إذا بقي عندك وقت، حلّ أيضًا تدريبات الوحدات 31–35." }],
             },
             {
               id: "m42-l02-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -304,19 +306,22 @@ const content: ContentModule = {
               id: "m42-l03-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "هذا المسار طويل. اقسمه إلى جلستين: اليوم القراءة، وغدًا التدريب." }],
             },
             {
-              id: "m42-l03-p01-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اليوم الأول: اقرأ واكتب بيدك (34 دقيقة)", items: [
+              id: "m42-l03-p01-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اليوم الأول: اقرأ واكتب بيدك (42 دقيقة)", items: [
                 { id: "i1", text: [{ text: "أوضاع CLI" }], note: "3 دقائق", pageId: "791381s-m39-l08-p06" },
                 { id: "i2", text: [{ text: "الإعداد الأساسي" }], note: "دقيقتان", pageId: "791381s-m40-l02-p01" },
                 { id: "i3", text: [{ text: "حماية الجهاز" }], note: "3 دقائق", pageId: "791381s-m40-l02-p02" },
                 { id: "i4", text: [{ text: "الدخول الآمن SSH" }], note: "3 دقائق", pageId: "791381s-m40-l02-p03" },
-                { id: "i5", text: [{ text: "شبكات VLAN" }], note: "3 دقائق", pageId: "791381s-m40-l03-p01" },
-                { id: "i6", text: [{ text: "الـ Trunk" }], note: "3 دقائق", pageId: "791381s-m40-l03-p02" },
-                { id: "i7", text: [{ text: "Router on a Stick" }], note: "دقيقتان", pageId: "791381s-m40-l03-p04" },
-                { id: "i8", text: [{ text: "خدمة DHCP" }], note: "3 دقائق", pageId: "791381s-m40-l04-p01" },
-                { id: "i9", text: [{ text: "التوجيه الثابت" }], note: "دقيقتان", pageId: "791381s-m40-l05-p01" },
-                { id: "i10", text: [{ text: "بروتوكول OSPF" }], note: "دقيقتان", pageId: "791381s-m40-l05-p02" },
-                { id: "i11", text: [{ text: "قوائم التحكم ACL" }], note: "4 دقائق", pageId: "791381s-m40-l05-p04" },
-                { id: "i12", text: [{ text: "أوامر الفحص" }], note: "4 دقائق", pageId: "791381s-m40-l06-p01" },
+                { id: "i5", text: [{ text: "حماية المنافذ Port Security" }], note: "3 دقائق", pageId: "791381s-m40-l02-p04" },
+                { id: "i6", text: [{ text: "شبكات VLAN" }], note: "3 دقائق", pageId: "791381s-m40-l03-p01" },
+                { id: "i7", text: [{ text: "الـ Trunk" }], note: "3 دقائق", pageId: "791381s-m40-l03-p02" },
+                { id: "i8", text: [{ text: "Router on a Stick" }], note: "دقيقتان", pageId: "791381s-m40-l03-p04" },
+                { id: "i9", text: [{ text: "خدمة DHCP" }], note: "3 دقائق", pageId: "791381s-m40-l04-p01" },
+                { id: "i10", text: [{ text: "التحويل NAT و PAT" }], note: "3 دقائق", pageId: "791381s-m40-l04-p02" },
+                { id: "i11", text: [{ text: "التوجيه الثابت" }], note: "دقيقتان", pageId: "791381s-m40-l05-p01" },
+                { id: "i12", text: [{ text: "بروتوكول OSPF" }], note: "دقيقتان", pageId: "791381s-m40-l05-p02" },
+                { id: "i13", text: [{ text: "بروتوكول EIGRP" }], note: "دقيقتان", pageId: "791381s-m40-l05-p03" },
+                { id: "i14", text: [{ text: "قوائم التحكم ACL" }], note: "4 دقائق", pageId: "791381s-m40-l05-p04" },
+                { id: "i15", text: [{ text: "أوامر الفحص" }], note: "4 دقائق", pageId: "791381s-m40-l06-p01" },
               ],
             },
             {
@@ -475,7 +480,7 @@ const content: ContentModule = {
                 left: [{"id":"l1","text":"running-config"},{"id":"l2","text":"startup-config"},{"id":"l3","text":"AD"},{"id":"l4","text":"Metric"}],
                 right: [{"id":"r2","text":"الإعدادات المحفوظة"},{"id":"r1","text":"الإعدادات التي تعمل الآن"},{"id":"r4","text":"كلفة الطريق"},{"id":"r3","text":"مدى الثقة بمصدر الطريق"}],
                 pairs: {"l1":"r1","l2":"r2","l3":"r3","l4":"r4"},
-                feedback: { explanation: "عند اختيار طريق يقارن الراوتر AD أولًا، ثم Metric داخل نفس البروتوكول." } },
+                feedback: { explanation: "إذا عرف الراوتر أكثر من طريق لنفس الشبكة، يقارن AD أولًا، ثم Metric داخل نفس البروتوكول." } },
               reviewPageId: "791381s-m27-l01-p06",
             },
           ],
@@ -510,7 +515,7 @@ const content: ContentModule = {
             },
             {
               id: "m42-l05-p01-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "من ثنائي إلى Hex", items: [
-                { id: "i1", text: [{ text: "نقسم إلى أربع خانات: " }, { text: "1100", style: "code" }, { text: " و " }, { text: "1010", style: "code" }, { text: "." }] },
+                { id: "i1", text: [{ text: "نقسم العدد إلى قسمين، في كل قسم أربع خانات: " }, { text: "1100", style: "code" }, { text: " و " }, { text: "1010", style: "code" }, { text: "." }] },
                 { id: "i2", text: [{ text: "كل قسم بصناديق 8 4 2 1: 12 و 10." }] },
                 { id: "i3", text: [{ text: "12 = C و 10 = A. الجواب: " }, { text: "CA", style: "code" }, { text: "." }] },
               ],
@@ -590,18 +595,18 @@ const content: ContentModule = {
           id: "791381s-m42-l06-p01", title: "أساسيات وعناوين (الوحدات 1–8)", order: 1, revision: true, source: src(1, 28),
           blocks: [
             {
-              id: "m42-l06-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "لكل موضوع: اسم الدرس في كتاب «شبكات الاتصال»، وأسئلة حقيقية في كتاب حلول امتحانات البجروت. تجد الكتابين في مكتبتك إذا كانا مفتوحين لصفّك. والزرّ يفتح بطاقة الموضوع هنا." }],
+              id: "m42-l06-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "لكل موضوع: اسم الدرس في كتاب «شبكات الاتصال»، وأسئلة عنه من امتحانات بجروت حقيقية في كتاب حلول الامتحانات. تجد الكتابين في مكتبتك إذا كانا مفتوحين لصفّك. والزرّ يفتح بطاقة الموضوع هنا." }],
             },
             {
               id: "m42-l06-p01-l1", origin: "teacher-enrichment", type: "list", variant: "plain", title: "الموضوع، ودرسه، وأسئلته", items: [
-                { id: "u1", term: "1. أساسيات الشبكات", text: [{ text: "الدرس:", style: "strong" }, { text: " «ما هي الشبكة؟» و «أنواع الشبكات». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2025: السؤال 3 — أفضلية شبكة خادم-زبون] ثم [بجروت صيف 2026: السؤال 12 — معنى Peer في شبكة Peer-To-Peer]" }], pageId: "791381s-m39-l01-p01" },
-                { id: "u2", term: "2. الأعداد والتحويل", text: [{ text: "الدرس:", style: "strong" }, { text: " «تحويل من الثنائي للعشري» و «تحويل من العشري للثنائي». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2025: السؤال 1 — من ست عشري إلى عشري وثنائي] ثم [بجروت صيف 2024: السؤال 1 — من عشري إلى ثنائي]" }], pageId: "791381s-m39-l01-p02" },
-                { id: "u3", term: "3. عناوين IP", text: [{ text: "الدرس:", style: "strong" }, { text: " «متى يكون عنوان IP غير صالح؟» و «مجالات العناوين الخاصة». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2020: السؤال 2 ج — عنوان جهاز قانوني في LAN] ثم [بجروت صيف 2025: السؤال 4 — عنوان سليم لمنفذ الراوتر]" }], pageId: "791381s-m39-l01-p03" },
-                { id: "u4", term: "4. الفئات والقناع و CIDR", text: [{ text: "الدرس:", style: "strong" }, { text: " «فئات العناوين» و «ما هو CIDR؟». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2024: السؤال 16 — صنف العنوان 130.22.56.254] ثم [بجروت صيف 2024: السؤال 18 — معرّف الشبكة للعنوان 10.10.10.10/8]" }], pageId: "791381s-m39-l01-p04" },
-                { id: "u5", term: "5. أجهزة الشبكات", text: [{ text: "الدرس:", style: "strong" }, { text: " «لماذا استُبدل Hub بـ Switch؟» و «جهاز Switch». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2024: السؤال 26 د — متى يرسل المفتاح لكل المخارج] ثم [بجروت صيف 2025: السؤال 23 ج — رزمة لعنوان MAC غير معروف]" }], pageId: "791381s-m39-l02-p01" },
+                { id: "u1", term: "1. أساسيات الشبكات", text: [{ text: "الدرس:", style: "strong" }, { text: " «ما هي الشبكة؟» و «أنواع الشبكات». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2025: السؤال 3، ثم بجروت صيف 2026: السؤال 12." }], pageId: "791381s-m39-l01-p01" },
+                { id: "u2", term: "2. الأعداد والتحويل", text: [{ text: "الدرس:", style: "strong" }, { text: " «تحويل من الثنائي للعشري» و «تحويل من العشري للثنائي». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2025: السؤال 1، ثم بجروت صيف 2024: السؤال 1." }], pageId: "791381s-m39-l01-p02" },
+                { id: "u3", term: "3. عناوين IP", text: [{ text: "الدرس:", style: "strong" }, { text: " «متى يكون عنوان IP غير صالح؟» و «مجالات العناوين الخاصة». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2020: السؤال 2 ج، ثم بجروت صيف 2025: السؤال 4." }], pageId: "791381s-m39-l01-p03" },
+                { id: "u4", term: "4. الفئات والقناع و CIDR", text: [{ text: "الدرس:", style: "strong" }, { text: " «فئات العناوين» و «ما هو CIDR؟». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2024: السؤال 16، ثم بجروت صيف 2024: السؤال 18." }], pageId: "791381s-m39-l01-p04" },
+                { id: "u5", term: "5. أجهزة الشبكات", text: [{ text: "الدرس:", style: "strong" }, { text: " «لماذا استُبدل Hub بـ Switch؟» و «جهاز Switch». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2024: السؤال 26 د، ثم بجروت صيف 2025: السؤال 23 ج." }], pageId: "791381s-m39-l02-p01" },
                 { id: "u6", term: "6. أشكال التوصيل (Topologies)", text: [{ text: "الدرس:", style: "strong" }, { text: " «أنواع الشبكات البسيطة» و «الشبكات السلكية التقليدية». لا يوجد سؤال مباشر عن هذا الموضوع في كتاب حلول الامتحانات." }], pageId: "791381s-m39-l02-p02" },
-                { id: "u7", term: "7. الكوابل وعنوان MAC", text: [{ text: "الدرس:", style: "strong" }, { text: " «الكوابل المستعملة في الشبكات» و «أنواع أخرى من الكوابل». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2025: السؤال 15 — عدد بتّات عنوان MAC] ثم [بجروت صيف 2023: السؤال 5 — عنوان المُنتِج في عنوان MAC]" }], pageId: "791381s-m39-l02-p03" },
-                { id: "u8", term: "8. أنواع الرسائل ووحدات التخزين", text: [{ text: "الدرس:", style: "strong" }, { text: " «Unicast / Multicast / Broadcast» و «كيف نعرف عنوان Broadcast؟». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2024: السؤال 10 — طريقة البثّ إلى مجموعة]" }], pageId: "791381s-m39-l02-p04" },
+                { id: "u7", term: "7. الكوابل وعنوان MAC", text: [{ text: "الدرس:", style: "strong" }, { text: " «الكوابل المستعملة في الشبكات» و «عنوان MAC Address». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2025: السؤال 15، ثم بجروت صيف 2023: السؤال 5." }], pageId: "791381s-m39-l02-p03" },
+                { id: "u8", term: "8. أنواع الرسائل ووحدات التخزين", text: [{ text: "الدرس:", style: "strong" }, { text: " «Unicast / Multicast / Broadcast» و «كيف نعرف عنوان Broadcast؟». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2024: السؤال 10، ثم بجروت صيف 2025: السؤال 11." }], pageId: "791381s-m39-l02-p04" },
               ],
             },
             {
@@ -617,12 +622,12 @@ const content: ContentModule = {
           blocks: [
             {
               id: "m42-l06-p02-l1", origin: "teacher-enrichment", type: "list", variant: "plain", title: "الموضوع، ودرسه، وأسئلته", items: [
-                { id: "u9", term: "9. نموذج OSI ونموذج TCP/IP", text: [{ text: "الدرس:", style: "strong" }, { text: " «طبقات OSI السبع» و «مقارنة سريعة: OSI و TCP/IP». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2026: السؤال 1 — طبقة التوجيه في نموذج OSI] ثم [بجروت صيف 2025: السؤال 23 د — طبقة TCP وUDP في OSI]" }], pageId: "791381s-m39-l03-p01" },
-                { id: "u10", term: "10. البروتوكولات", text: [{ text: "الدرس:", style: "strong" }, { text: " «أهم البروتوكولات» و «البروتوكولات ونوع النقل». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2025: السؤال 14 — البروتوكول الملائم لكل عملية] ثم [بجروت صيف موعد خاص 2022: السؤال 18 — TCP أو UDP]" }], pageId: "791381s-m39-l03-p02" },
-                { id: "u11", term: "11. أوامر فحص الشبكة", text: [{ text: "الدرس:", style: "strong" }, { text: " «أمر ping» و «أمر ipconfig». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف موعد خاص 2022: السؤال 8 — الأمر الذي أعطى المخرج] ثم [بجروت صيف 2023: السؤال 27 — ipconfig/release وipconfig/renew]" }], pageId: "791381s-m39-l03-p03" },
-                { id: "u12", term: "12. المجالات والمفاهيم", text: [{ text: "الدرس:", style: "strong" }, { text: " «Collision Domain» و «Broadcast Domain في Switch و Router». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2024: السؤال 4 — عنوان APIPA] ثم [بجروت صيف 2023: السؤال 7 — مجال التصادم في المفتاح]" }], pageId: "791381s-m39-l03-p04" },
-                { id: "u13", term: "13. أمان الشبكات", text: [{ text: "الدرس:", style: "strong" }, { text: " «القرصنة والهجمات على الشبكة» و «Phishing / Spoofing». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2021: السؤال 7 ب — رسالة تشبه رسائل البنك] ثم [بجروت صيف 2019: السؤال 4 ب — رسالة WhatsApp مشبوهة]" }], pageId: "791381s-m39-l03-p05" },
-                { id: "u14", term: "14. التغليف والمصافحة الثلاثية", text: [{ text: "الدرس:", style: "strong" }, { text: " «تجزئة البيانات في OSI» و «Frame / Packet / Segment». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2023: السؤال 14 — ترتيب مراحل التغليف] ثم [بجروت صيف 2021 — موعد العاجزين: السؤال 3 و — العملية في الرسم: SYN وSYN-ACK وACK]" }], pageId: "791381s-m39-l03-p06" },
+                { id: "u9", term: "9. نموذج OSI ونموذج TCP/IP", text: [{ text: "الدرس:", style: "strong" }, { text: " «طبقات OSI السبع» و «مقارنة سريعة: OSI و TCP/IP». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2026: السؤال 1، ثم بجروت صيف 2025: السؤال 23 د." }], pageId: "791381s-m39-l03-p01" },
+                { id: "u10", term: "10. البروتوكولات", text: [{ text: "الدرس:", style: "strong" }, { text: " «أهم البروتوكولات» و «البروتوكولات ونوع النقل». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2025: السؤال 14، ثم بجروت صيف موعد خاص 2022: السؤال 18." }], pageId: "791381s-m39-l03-p02" },
+                { id: "u11", term: "11. أوامر فحص الشبكة", text: [{ text: "الدرس:", style: "strong" }, { text: " «أمر ping» و «أمر ipconfig». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف موعد خاص 2022: السؤال 8، ثم بجروت صيف 2023: السؤال 27." }], pageId: "791381s-m39-l03-p03" },
+                { id: "u12", term: "12. المجالات والمفاهيم", text: [{ text: "الدرس:", style: "strong" }, { text: " «Collision Domain» و «Broadcast Domain في Switch و Router». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2025: السؤال 19، ثم بجروت صيف 2023: السؤال 7." }], pageId: "791381s-m39-l03-p04" },
+                { id: "u13", term: "13. أمان الشبكات", text: [{ text: "الدرس:", style: "strong" }, { text: " «القرصنة والهجمات على الشبكة» و «Phishing / Spoofing». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2021: السؤال 7 ب، ثم بجروت صيف 2019: السؤال 4 ب." }], pageId: "791381s-m39-l03-p05" },
+                { id: "u14", term: "14. التغليف والمصافحة الثلاثية", text: [{ text: "الدرس:", style: "strong" }, { text: " «تجزئة البيانات في OSI» و «TCP 3-Way Handshake». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2023: السؤال 14، ثم بجروت صيف 2021 — موعد العاجزين: السؤال 3 و." }], pageId: "791381s-m39-l03-p06" },
               ],
             },
             {
@@ -638,11 +643,11 @@ const content: ContentModule = {
           blocks: [
             {
               id: "m42-l06-p03-l1", origin: "teacher-enrichment", type: "list", variant: "plain", title: "الموضوع، ودرسه، وأسئلته", items: [
-                { id: "u15", term: "15. برمجة السويتش من CLI", text: [{ text: "الدرس:", style: "strong" }, { text: " «الدخول إلى وضع البرمجة» و «منافذ السويتش». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2026: السؤال 16 — واجهة GUI وواجهة CLI] ثم [بجروت صيف 2024: السؤال 11 — تعريف عنوان IP لمنفذ الراوتر]" }], pageId: "791381s-m39-l04-p01" },
-                { id: "u16", term: "16. الشبكات الافتراضية VLAN", text: [{ text: "الدرس:", style: "strong" }, { text: " «مصطلحات مهمة في VLAN» و «ربط المنافذ مع VLAN». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2021 — موعد العاجزين: السؤال 6 هـ — ضمّ منفذ إلى VLAN10] ثم [بجروت صيف موعد خاص 2022: السؤال 16 — عدد الـ VLANs التي أقامها المدير]" }], pageId: "791381s-m39-l04-p02" },
-                { id: "u17", term: "17. الأنواع Native و Tagged و Untagged", text: [{ text: "الدرس:", style: "strong" }, { text: " «Native / Tagged / Untagged VLAN» و «إعداد Native VLAN». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2026: السؤال 3 — منفذ ينقل عدّة VLANs] ثم [بجروت صيف 2025: السؤال 23 أ — الـ trunk في المفتاح]" }], pageId: "791381s-m39-l04-p03" },
-                { id: "u18", term: "18. بروتوكول VTP", text: [{ text: "الدرس:", style: "strong" }, { text: " «ما هو VTP؟» و «إعداد VTP: Server و Client». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2019: السؤال 7 أ — تعريف المفتاح خادم VTP] ثم [بجروت صيف 2019: السؤال 2 هـ — البروتوكول VTP]" }], pageId: "791381s-m39-l04-p04" },
-                { id: "u19", term: "19. الـ Trunk و Router on a Stick", text: [{ text: "الدرس:", style: "strong" }, { text: " «ما هو Trunk؟» و «Router on a Stick». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2024: السؤال 26 ط ز — Router-on-a-Stick] ثم [بجروت صيف 2019: السؤال 7 ج — تعريف DOT1Q لـ VLAN12]" }], pageId: "791381s-m39-l04-p05" },
+                { id: "u15", term: "15. برمجة السويتش من CLI", text: [{ text: "الدرس:", style: "strong" }, { text: " «الدخول إلى وضع البرمجة» و «منافذ السويتش». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2026: السؤال 16، ثم بجروت صيف موعد خاص 2022: السؤال 1." }], pageId: "791381s-m39-l04-p01" },
+                { id: "u16", term: "16. الشبكات الافتراضية VLAN", text: [{ text: "الدرس:", style: "strong" }, { text: " «مصطلحات مهمة في VLAN» و «ربط المنافذ مع VLAN». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2021 — موعد العاجزين: السؤال 6 هـ، ثم بجروت صيف موعد خاص 2022: السؤال 16." }], pageId: "791381s-m39-l04-p02" },
+                { id: "u17", term: "17. الأنواع Native و Tagged و Untagged", text: [{ text: "الدرس:", style: "strong" }, { text: " «Native / Tagged / Untagged VLAN» و «إعداد Native VLAN». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2026: السؤال 3، ثم بجروت صيف 2025: السؤال 23 أ. لا يوجد سؤال مباشر عن Native VLAN؛ السؤالان عن Trunk الذي ينقل عدة شبكات VLAN." }], pageId: "791381s-m39-l04-p03" },
+                { id: "u18", term: "18. بروتوكول VTP", text: [{ text: "الدرس:", style: "strong" }, { text: " «ما هو VTP؟» و «إعداد VTP: Server و Client». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2019: السؤال 7 أ، ثم بجروت صيف 2019: السؤال 2 هـ." }], pageId: "791381s-m39-l04-p04" },
+                { id: "u19", term: "19. الـ Trunk و Router on a Stick", text: [{ text: "الدرس:", style: "strong" }, { text: " «ما هو Trunk؟» و «Router on a Stick». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2024: السؤال 26 ط ز، ثم بجروت صيف 2019: السؤال 7 ج." }], pageId: "791381s-m39-l04-p05" },
               ],
             },
             {
@@ -658,12 +663,12 @@ const content: ContentModule = {
           blocks: [
             {
               id: "m42-l06-p04-l1", origin: "teacher-enrichment", type: "list", variant: "plain", title: "الموضوع، ودرسه، وأسئلته", items: [
-                { id: "u20", term: "20. المنطقة DMZ والشبكات اللاسلكية", text: [{ text: "الدرس:", style: "strong" }, { text: " «DMZ — المنطقة العازلة» و «أنواع الشبكات اللاسلكية». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2020: السؤال 5 د — أفضل حماية لشبكة لا سلكيّة] ثم [بجروت صيف 2020: السؤال 5 هـ — إعدادات الشبكة اللاسلكيّة]" }], pageId: "791381s-m39-l05-p01" },
-                { id: "u21", term: "21. العنوان IPv6 والمنافذ", text: [{ text: "الدرس:", style: "strong" }, { text: " «IPv6 — عنوان الجيل الجديد» و «أمثلة اختصار IPv6». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2020: السؤال 4 د — أقصر شكل لعنوان IPv6] ثم [بجروت صيف 2020: السؤال 4 ج — عنوان IPv6 قانوني]" }], pageId: "791381s-m39-l05-p02" },
-                { id: "u22", term: "22. بروتوكول DHCP", text: [{ text: "الدرس:", style: "strong" }, { text: " «مراحل عمل DHCP» و «DHCP على الراوتر — الجزء الأول». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2026: السؤال 25 ز — تعريف DHCP في الراوتر R0] ثم [بجروت صيف 2019: السؤال 7 د — خادم DHCP لشبكة Teachers]" }], pageId: "791381s-m39-l05-p03" },
-                { id: "u23", term: "23. حماية المنافذ Port Security", text: [{ text: "الدرس:", style: "strong" }, { text: " «Port Security» و «Port Security — MAC ثابت». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2020: السؤال 7 أ — Port Security في المفتاح SW2] ثم [بجروت صيف 2021: السؤال 7 ج — FastEthernet0/1 is a dynamic port]" }], pageId: "791381s-m39-l05-p04" },
-                { id: "u24", term: "24. حماية أجهزة Cisco", text: [{ text: "الدرس:", style: "strong" }, { text: " «طرق الدخول إلى أجهزة Cisco» و «تشفير كلمات المرور». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2020: السؤال 7 د–هـ — كلمات المرور في المفتاح SW1] ثم [بجروت صيف 2024: السؤال 26 هـ — متى نُدخل كلمة المرور good]" }], pageId: "791381s-m39-l05-p05" },
-                { id: "u25", term: "25. مرجع أوامر Cisco باختصار", text: [{ text: "الدرس:", style: "strong" }, { text: " «الدخول والإعداد الأساسي» و «VLAN و Trunk». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2023: السؤال 23 — أوامر SHOW ومخرجاتها] ثم [امتحان تدريبي 2 — من مخزن الأسئلة: السؤال 14 — في أيّ وضع يُكتب الأمر]" }], pageId: "791381s-m39-l05-p06" },
+                { id: "u20", term: "20. المنطقة DMZ والشبكات اللاسلكية", text: [{ text: "الدرس:", style: "strong" }, { text: " «DMZ — المنطقة العازلة» و «أنواع الشبكات اللاسلكية». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2020: السؤال 5 د، ثم بجروت صيف 2020: السؤال 5 هـ." }], pageId: "791381s-m39-l05-p01" },
+                { id: "u21", term: "21. العنوان IPv6 والمنافذ", text: [{ text: "الدرس:", style: "strong" }, { text: " «IPv6 — عنوان الجيل الجديد» و «Ports — المنافذ المهمة». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2020: السؤال 4 د، ثم بجروت صيف 2019: السؤال 5 د." }], pageId: "791381s-m39-l05-p02" },
+                { id: "u22", term: "22. بروتوكول DHCP", text: [{ text: "الدرس:", style: "strong" }, { text: " «مراحل عمل DHCP» و «DHCP على الراوتر — الجزء الأول». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2026: السؤال 25 ز، ثم بجروت صيف 2019: السؤال 7 د." }], pageId: "791381s-m39-l05-p03" },
+                { id: "u23", term: "23. حماية المنافذ Port Security", text: [{ text: "الدرس:", style: "strong" }, { text: " «Port Security» و «Port Security — MAC ثابت». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2020: السؤال 7 أ، ثم بجروت صيف 2021: السؤال 7 ج." }], pageId: "791381s-m39-l05-p04" },
+                { id: "u24", term: "24. حماية أجهزة Cisco", text: [{ text: "الدرس:", style: "strong" }, { text: " «طرق الدخول إلى أجهزة Cisco» و «تشفير كلمات المرور». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2020: السؤال 7 د–هـ، ثم بجروت صيف 2024: السؤال 26 هـ." }], pageId: "791381s-m39-l05-p05" },
+                { id: "u25", term: "25. مرجع أوامر Cisco باختصار", text: [{ text: "الدرس:", style: "strong" }, { text: " «الدخول والإعداد الأساسي» و «VLAN و Trunk». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2023: السؤال 23، ثم بجروت صيف 2021 — موعد العاجزين: السؤال 6 و." }], pageId: "791381s-m39-l05-p06" },
               ],
             },
             {
@@ -679,11 +684,11 @@ const content: ContentModule = {
           blocks: [
             {
               id: "m42-l06-p05-l1", origin: "teacher-enrichment", type: "list", variant: "plain", title: "الموضوع، ودرسه، وأسئلته", items: [
-                { id: "u26", term: "26. الشبكة الواسعة WAN", text: [{ text: "الدرس:", style: "strong" }, { text: " «الشبكة الواسعة WAN» و «تقنيات WAN القديمة». لا يوجد سؤال مباشر عن هذا الموضوع في كتاب حلول الامتحانات." }], pageId: "791381s-m39-l06-p01" },
-                { id: "u27", term: "27. مفاهيم التوجيه Routing", text: [{ text: "الدرس:", style: "strong" }, { text: " «Static Route — التوجيه الثابت» و «Distance Vector / Link-State». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2021 — موعد العاجزين: السؤال 3 د — سطر من جدول التوجيه] ثم [بجروت صيف 2021: السؤال 6 ج — معنى الرقم 1 في \u2066[1/0]\u2069]" }], pageId: "791381s-m39-l06-p02" },
-                { id: "u28", term: "28. بروتوكول OSPF", text: [{ text: "الدرس:", style: "strong" }, { text: " «OSPF» و «مثال OSPF — تعريفات R1». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2023: السؤال 26 — تعريف OSPF في المنطقة 0] ثم [بجروت صيف 2021: السؤال 6 أ — البارامتر المختلف بين جارَين في OSPF]" }], pageId: "791381s-m39-l06-p03" },
-                { id: "u29", term: "29. بروتوكول EIGRP وجدول التوجيه", text: [{ text: "الدرس:", style: "strong" }, { text: " «EIGRP» و «مثال EIGRP — تعريفات R1». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف 2019: السؤال 6 ب — أيّ بروتوكول توجيه عُرِّف] ثم [بجروت صيف 2020: السؤال 6 — جدول التوجيه في الراوتر R1]" }], pageId: "791381s-m39-l06-p04" },
-                { id: "u30", term: "30. قوائم التحكم ACL", text: [{ text: "الدرس:", style: "strong" }, { text: " «Standard ACL» و «Standard ACL — أمثلة». " }, { text: "أسئلة:", style: "strong" }, { text: " [بجروت صيف موعد خاص 2022: السؤال 28 — قائمة ACL معيارية في R2] ثم [امتحان تدريبي 2 — من مخزن الأسئلة: السؤال 20 — قوائم الوصول ACL]" }], pageId: "791381s-m39-l06-p05" },
+                { id: "u26", term: "26. الشبكة الواسعة WAN", text: [{ text: "الدرس:", style: "strong" }, { text: " «الشبكة الواسعة WAN» و «HDLC و Metro Ethernet». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2021 — موعد العاجزين: السؤال 5 د، ثم بجروت صيف 2021 — موعد العاجزين: السؤال 5 هـ." }], pageId: "791381s-m39-l06-p01" },
+                { id: "u27", term: "27. مفاهيم التوجيه Routing", text: [{ text: "الدرس:", style: "strong" }, { text: " «Static Route — التوجيه الثابت» و «Administrative Distance و METRIC». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2021 — موعد العاجزين: السؤال 3 د، ثم بجروت صيف 2021: السؤال 6 ج." }], pageId: "791381s-m39-l06-p02" },
+                { id: "u28", term: "28. بروتوكول OSPF", text: [{ text: "الدرس:", style: "strong" }, { text: " «OSPF» و «مثال OSPF — تعريفات R1». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2023: السؤال 26، ثم بجروت صيف 2021: السؤال 6 أ." }], pageId: "791381s-m39-l06-p03" },
+                { id: "u29", term: "29. بروتوكول EIGRP وجدول التوجيه", text: [{ text: "الدرس:", style: "strong" }, { text: " «EIGRP» و «show ip route». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2019: السؤال 6 ب، ثم بجروت صيف 2020: السؤال 6." }], pageId: "791381s-m39-l06-p04" },
+                { id: "u30", term: "30. قوائم التحكم ACL", text: [{ text: "الدرس:", style: "strong" }, { text: " «Standard ACL» و «Standard ACL — أمثلة». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف موعد خاص 2022: السؤال 28، ثم بجروت صيف 2024: السؤال 26 ي د." }], pageId: "791381s-m39-l06-p05" },
               ],
             },
             {
@@ -708,12 +713,13 @@ const content: ContentModule = {
                 { id: "i2", text: [{ text: "أجد عنوان الشبكة وعنوان البث وعدد الأجهزة." }], pageId: "791381s-m42-l05-p02" },
                 { id: "i3", text: [{ text: "أسمّي طبقات OSI السبع بالترتيب." }], pageId: "791381s-m39-l08-p01" },
                 { id: "i4", text: [{ text: "أعرف منافذ البروتوكولات المشهورة." }], pageId: "791381s-m39-l08-p02" },
-                { id: "i5", text: [{ text: "أكتب أوامر VLAN و Trunk." }], pageId: "791381s-m40-l03-p02" },
-                { id: "i6", text: [{ text: "أكتب أوامر Router on a Stick." }], pageId: "791381s-m40-l03-p04" },
-                { id: "i7", text: [{ text: "أكتب أوامر OSPF مع Wildcard." }], pageId: "791381s-m40-l05-p02" },
-                { id: "i8", text: [{ text: "أقرأ جدول التوجيه وأختار الطريق." }], pageId: "791381s-m41-l04-p01" },
-                { id: "i9", text: [{ text: "أكتب ACL في المكان الصحيح." }], pageId: "791381s-m40-l05-p04" },
-                { id: "i10", text: [{ text: "أفسّر مخرج أوامر show." }], pageId: "791381s-m40-l06-p01" },
+                { id: "i5", text: [{ text: "أكتب أوامر VLAN." }], pageId: "791381s-m40-l03-p01" },
+                { id: "i6", text: [{ text: "أكتب أوامر Trunk." }], pageId: "791381s-m40-l03-p02" },
+                { id: "i7", text: [{ text: "أكتب أوامر Router on a Stick." }], pageId: "791381s-m40-l03-p04" },
+                { id: "i8", text: [{ text: "أكتب أوامر OSPF مع Wildcard." }], pageId: "791381s-m40-l05-p02" },
+                { id: "i9", text: [{ text: "أقرأ جدول التوجيه وأختار الطريق." }], pageId: "791381s-m41-l04-p01" },
+                { id: "i10", text: [{ text: "أكتب ACL في المكان الصحيح." }], pageId: "791381s-m40-l05-p04" },
+                { id: "i11", text: [{ text: "أفسّر مخرج أوامر show." }], pageId: "791381s-m40-l06-p01" },
               ],
             },
             {
@@ -723,7 +729,7 @@ const content: ContentModule = {
               id: "m42-l07-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "trueFalse", prompt: "قراءة الحل بعيني تكفي لأعرف أنني أستطيع كتابته في الامتحان.", answer: false,
                 feedback: { explanation: "القراءة تعطي شعورًا بالمعرفة فقط. اكتب الأوامر على ورقة ثم قارن." } },
-              reviewPageId: "791381s-m25-l01-p01",
+              reviewPageId: "791381s-m00-l01-p02",
             },
           ],
         },
@@ -732,9 +738,10 @@ const content: ContentModule = {
           blocks: [
             {
               id: "m42-l07-p02-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "قبل الحل", items: [
-                { id: "i1", text: [{ text: "اقرأ الأسئلة كلها بسرعة، واختر الأسئلة التي تعرفها جيدًا." }] },
-                { id: "i2", text: [{ text: "قسّم الوقت حسب النقاط: سؤال بنقاط أكثر يأخذ وقتًا أكثر." }] },
-                { id: "i3", text: [{ text: "ابدأ بالسؤال الأسهل عندك." }] },
+                { id: "i1", text: [{ text: "اقرأ تعليمات كل قسم: كم سؤالًا أو بندًا يجب أن تجيب؟" }] },
+                { id: "i2", text: [{ text: "اقرأ الأسئلة كلها بسرعة، واختر الأسئلة التي تعرفها جيدًا." }] },
+                { id: "i3", text: [{ text: "قسّم الوقت حسب النقاط: سؤال بنقاط أكثر يأخذ وقتًا أكثر." }] },
+                { id: "i4", text: [{ text: "ابدأ بالسؤال الأسهل عندك." }] },
               ],
             },
             {
