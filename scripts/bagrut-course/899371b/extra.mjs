@@ -9,22 +9,23 @@
 // Nothing here moves a published id: an added block takes an id of its own (`-hNN`, `-tNN`), the removed program was the last block of its page.
 import traceProofs from "./trace-proofs.mjs";
 import { plain, dedent, HEAD, NOTE, ASK, TABLE, Q } from "../dsl.mjs";
-import { TOPICS, LEVELS, pathOf, placeOf } from "./paths.mjs";
+import { TOPICS, LEVELS, REVIEW, pathOf, placeOf } from "./paths.mjs";
 
 const pad = n => String(n).padStart(2, "0");
 const own = b => ({ _own: "t", origin: "teacher-enrichment", ...b });
 const isAnswer = b => b?.type === "practice";
 const isProgram = b => b?.type === "code" && "_expect" in b;
-export const SOLUTION_TITLE = "الحل المقترح: برنامج كامل", ALT_TITLE = "حل آخر", CASES_TITLE = "جرّب برنامجك على هذه الحالات";
+export const SOLUTION_TITLE = "الحل المقترح: برنامج كامل", ALT_TITLE = "حل آخر", CASES_TITLE = "جرّب برنامجك على هذه الحالات", REVIEW_TITLE = "راجع الكود الذي كتبته";
 export const NOTICE = "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت **آخر سؤال فحص** في هذه الصفحة، بعد أن تجيبوا عنه.";
 
 /** A program inside an explanation: the Reader shows it as a C# panel (src/learning/reader/SolutionText.tsx). */
 const fence = code => "```csharp\n" + dedent(code) + "\n```";
 const FENCED = /```/;
 /** The text the learner gets with the last answer: the idea, the program, and another way when it is worth it. */
-function solutionText(idea, code, alt, cases) {
+function solutionText(idea, code, topic, alt, cases) {
   if (FENCED.test(code) || FENCED.test(alt?.code ?? "")) throw new Error("a worked program holds a fence");
-  return "\n\n### " + SOLUTION_TITLE + "\n" + idea + "\n" + fence(code) + (alt ? "\n### " + ALT_TITLE + "\n" + plain(alt.idea) + "\n" + fence(alt.code) : "") + (cases ? "\n### " + CASES_TITLE + "\n" + (cases.title ? plain(cases.title) + "\n" : "") + caseRows(cases).map(([call, gives, why]) => [call, gives, plain(why)].join("\t")).join("\n") : "");
+  return "\n\n### " + SOLUTION_TITLE + "\n" + idea + "\n" + fence(code) + (alt ? "\n### " + ALT_TITLE + "\n" + plain(alt.idea) + "\n" + fence(alt.code) : "") + (cases ? "\n### " + (cases.title?.startsWith(CASES_TITLE) ? plain(cases.title) : CASES_TITLE + (cases.title ? "\n" + plain(cases.title) : "")) + "\n" + caseRows(cases).map(([call, gives, why]) => [call, gives, plain(why)].join("\t")).join("\n") : "")
+    + "\n### " + REVIEW_TITLE + "\n" + REVIEW[topic].map((r, i) => (i + 1) + ". " + plain(r)).join("\n");
 }
 /** The three parts after the worked solution of one answer. */
 export const afterText = ({ book, trap, check }) =>
@@ -32,6 +33,8 @@ export const afterText = ({ book, trap, check }) =>
 const explain = (b, more) => ({ ...b, question: { ...b.question, feedback: { ...b.question.feedback, explanation: b.question.feedback.explanation + more } } });
 
 export function caseRows(cases) { return cases.rows.map(([call, gives, why]) => [call === "" ? "—" : call.replace(/\n/g, " ⏎ "), gives.replace(/\n/g, " ⏎ "), why]); }
+
+const splitAt = t => { const k = t.indexOf("\n\n### "); return k < 0 ? [t, ""] : [t.slice(0, k), t.slice(k)]; };
 
 function helpBlock(e) {
   const [, kind] = TOPICS[e.topic];
@@ -54,26 +57,38 @@ function questionPage(p, e, where, traceProof) {
   const blocks = p.blocks.slice(0, -3).map((b, i) => {
     const no = "b" + pad(i + 1), add = after[no];
     if (add) { delete after[no]; if (!isAnswer(b)) throw new Error(where + ": no answer to join: " + no); b = explain(b, afterText(add)); }
-    return i === last ? explain(b, solutionText(ideaOf(note), program.code, e.alt, e.cases)) : b;
+    return i === last ? explain(b, solutionText(ideaOf(note), program.code, e.topic, e.alt, e.cases)) : b;
   });
+  // `later`: an answer whose explanation holds the answer of a later question of the page keeps a short one; its whole explanation joins that later answer
+  for (const [no, { to, text }] of Object.entries(e.later ?? {})) {
+    const i = Number(no.slice(1)) - 1, j = Number(to.slice(1)) - 1, whole = blocks[i].question.feedback.explanation;
+    if (!isAnswer(blocks[j]) || j <= i) throw new Error(where + ": no later answer: " + to);
+    blocks[i] = { ...blocks[i], question: { ...blocks[i].question, feedback: { ...blocks[i].question.feedback, explanation: plain(text) } } };
+    const [said, solution] = splitAt(blocks[j].question.feedback.explanation);
+    blocks[j] = { ...blocks[j], question: { ...blocks[j].question, feedback: { ...blocks[j].question.feedback, explanation: said + "\n\nالتتبّع كاملًا:\n" + whole + solution } } };
+  }
   if (Object.keys(after).length) throw new Error(where + ": no such answer: " + Object.keys(after));
-  const trace = e.trace ? [own({ type: "practice-table", studyEligible: false, caption: plain(e.trace.title), headers: e.trace.headers, rows: e.trace.rows.map(r => r.map(c => (typeof c === "string" ? c : { kind: "select", options: c.options, key: c.key }))), columnDirs: e.trace.headers.map(() => "ltr") })] : [];
+  const trace = e.trace ? [own({ type: "practice-table", studyEligible: false, caption: plain(e.trace.title), headers: e.trace.headers.map(codeHead), rows: e.trace.rows.map(r => r.map(c => (typeof c === "string" ? c : { kind: "select", options: c.options, key: c.key }))), columnDirs: e.trace.headers.map(() => "ltr") })] : [];
   if (Boolean(e.trace) !== Boolean(traceProof)) throw new Error(where + ": a trace table needs its proof (trace-proofs.mjs), and only it");
   if (trace[0]) trace[0]._proof = { code: traceProof, expect: e.trace.rows.map(r => r.map(c => (typeof c === "string" ? c : c.key)).join("|")).join("\n") };
   blocks.splice(blocks.findIndex(isAnswer), 0, helpBlock(e), ...trace);
   return { ...p, blocks: [cardOf(e), ...blocks, HEAD(SOLUTION_TITLE), { ...NOTE("كيف ترى الحل؟", NOTICE), _worked: program, ...(e.alt ? { _alt: e.alt } : {}), ...(e.cases ? { _cases: e.cases } : {}) }] };
 }
+/** A table head that is code (no Arabic letter, a sign beside a name) keeps its left-to-right order in the right-to-left head: «GetName()», not «()GetName». */
+export const codeHead = h => (/[\u0600-\u06FF]/.test(h) || /^\w*$/.test(h) ? h : "\u2066" + h + "\u2069");
 const LTR = t => "\u2066" + t + "\u2069";
+/** The note was printed ABOVE the program; now it comes after the answer, so its call to write first (said by NOTICE) is left out. */
+const BEFORE_ANSWER = /\s*اكتبوا حلّكم أولًا في «محرّر [^»]*»[^]*$/;
 /** The published note as an explanation's text: its left-to-right runs keep their isolation. */
-const ideaOf = note => note.spans.map(s => (s.dir === "ltr" ? LTR(s.text) : s.text.replace(/C#/g, LTR("C#")))).join("").trim();
+const ideaOf = note => note.spans.map(s => (s.dir === "ltr" ? LTR(s.text) : s.text.replace(/C#/g, LTR("C#")))).join("").replace(BEFORE_ANSWER, "").trim();
 
 /** «تدريب على السؤال N»: an original question of the book. A question to write a program for gives its solution with its last answer. */
-function similarPage(p, s, where) {
+function similarPage(p, s, where, topic) {
   const n = /^السؤال (\d+)/.exec(p.title)?.[1];
   if (!s.title || !s.blocks?.some(isAnswer)) throw new Error(where + ": the similar question needs a title and an answer to check");
   if (!s.solution === !s.proof) throw new Error(where + ": the similar question has either a `solution` (shown after the answer) or a `proof` (its answer, printed)");
   const last = s.blocks.findLastIndex(isAnswer);
-  const blocks = s.blocks.map((b, i) => (isAnswer(b) ? { ...(i === last && s.solution ? explain(b, solutionText(plain(s.solution.idea), s.solution.code)) : b), studyEligible: false } : b));
+  const blocks = s.blocks.map((b, i) => (isAnswer(b) ? { ...(i === last && s.solution ? explain(b, solutionText(plain(s.solution.idea), s.solution.code, topic)) : b), studyEligible: false } : b));
   if (blocks.some(b => b.origin !== "teacher-enrichment")) throw new Error(where + ": a similar question prints nothing as the exam's");
   const proof = s.solution ?? s.proof;
   return Q("تدريب على السؤال " + n + " — " + s.title, p.pdf, [{ ...ASK("هذا سؤال من إعداد الكتاب، على نمط السؤال " + n + ". ليس من الامتحان."), _proof: { code: dedent(proof.code), expect: proof.expect, stdin: proof.stdin } }, ...blocks], { own: true });
@@ -90,7 +105,7 @@ export function withExtra(units, extra) {
       delete entries[id];
       const cut = p.title.indexOf(" — ");
       map.push([p.title.slice(0, cut), p.title.slice(cut + 3), TOPICS[e.topic][0], LEVELS[e.level], placeOf(TOPICS[e.topic][2])]);
-      similar.push(similarPage(p, e.similar, where));
+      similar.push(similarPage(p, e.similar, where, e.topic));
       return questionPage(p, e, where, traceProofs["m" + pad(u.n)]?.[id]);
     }) }));
     if (Object.keys(entries).length) throw new Error("additions of no question page: m" + pad(u.n) + " " + Object.keys(entries));
