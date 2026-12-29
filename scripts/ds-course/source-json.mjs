@@ -5,10 +5,10 @@ const LRI = "\u2066", PDI = "\u2069";
 const recorded = (key, v) => key === "steps" && Array.isArray(v) && v.length > 0 && v[0] !== null && typeof v[0] === "object" && "l" in v[0];
 const literal = text => text.replace(/[\\`]|\$\{/g, x => "\\" + x);
 
-/** JSON for a generated source file; the invisible isolates are written as escapes, so a reviewer sees them. */
-export function sourceJson(value, indent) {
+/** JSON for a generated source file; the invisible isolates are written as escapes, so a reviewer sees them (`isolates: false` leaves them to the caller). */
+export function sourceJson(value, indent, { isolates = true } = {}) {
   const steps = [];
   const text = JSON.stringify(value, (key, v) => (recorded(key, v) ? "__STEPS_" + (steps.push(v) - 1) + "__" : v), indent);
-  return text.replace(/"__STEPS_(\d+)__"/g, (_, i) => "JSON.parse(`[\n" + steps[Number(i)].map(s => literal(JSON.stringify(s))).join(",\n") + "\n]`)")
-    .replaceAll(LRI, "\\u2066").replaceAll(PDI, "\\u2069");
+  const out = text.replace(/"__STEPS_(\d+)__"/g, (_, i) => "JSON.parse(`[\n" + steps[Number(i)].map(s => literal(JSON.stringify(s))).join(",\n") + "\n]`)");
+  return isolates ? out.replaceAll(LRI, "\\u2066").replaceAll(PDI, "\\u2069") : out;
 }
