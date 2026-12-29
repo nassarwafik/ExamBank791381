@@ -21,6 +21,18 @@ const words = (id: string) => bare(JSON.stringify(teach.get(id)!.blocks));
 /** The words of the question itself, without its help. */
 const asks = (id: string) => bare(JSON.stringify(exam.find(p => p.id === "899271b-" + id)!.blocks.filter(b => b.guidedType !== "staged-help")));
 const LABELS = ["المفهوم", "يلزمك قبل السؤال", "مثال محلول", "جرّب المحاكي", "تدرّب على سؤال مشابه"];
+/** EDU-17 RF1 — does the set {word | condition} need counting? The powers of the word, and the clauses of its condition. */
+const POWER: Record<string, string> = { "ⁿ": "n", "ᵐ": "m", "ᵏ": "k", "ᶻ": "z", "ₖ": "k", "ⁱ": "i", "ʲ": "j" };
+function needsCounting(set: string): boolean {
+  const bar = set.indexOf("|");
+  if (bar < 0) return false;
+  const named = [...set.slice(1, bar)].map(c => POWER[c]).filter(Boolean);
+  if (new Set(named).size < named.length) return true;   // one power twice in the word
+  const powers = new Set(named), condition = set.slice(bar + 1, -1);
+  const bounded = new Set([...condition.matchAll(/\b([a-z])\s*[<≤]\s*\d/g)].map(m => m[1]));
+  return condition.split(/[,،•:]/).some(clause => !/%|mod/.test(clause) && /[=≥≤<>≠]/.test(clause)
+    && new Set((clause.match(/\b[a-z]\b/g) ?? []).filter(v => powers.has(v) && !bounded.has(v))).size >= 2);
+}
 
 describe("EDU-14 — from an exam question to the teaching book", () => {
   it("all 87 questions carry the five steps, in order, as the learner's page reads them", () => {
@@ -101,18 +113,24 @@ describe("EDU-14 — from an exam question to the teaching book", () => {
   });
   it("the simulator runs the kind of machine the question's language needs", () => {
     const sim = (id: string) => (teach.get(id)!.blocks.filter(b => b.type === "simulation") as { config?: { automaton?: { kind?: string } } }[]).map(b => b.config?.automaton?.kind);
-    // a language with a power named twice (aⁿbᵏaᵏc²ⁿ) needs counting: no finite automaton accepts it
-    const counting = (id: string) => (asks(id).match(/\{[^{}"]*[ⁿᵏᵐ][^{}"]*\}/g) ?? []).some(set => /([ⁿᵏᵐ])[^}]*\1/.test(set));
-    for (const id of Object.keys(help).filter(id => ["words", "wordscf"].includes(subject[id] ?? help[id][0]))) {
-      expect(subject[id] === "wordscf", id).toBe(counting(id));
-      expect(sim(rowOf(id)[3]), id).toContain(counting(id) ? "PDA" : "DFA");
-    }
+    // a language needs counting (no finite automaton accepts it) when its words name one power twice (aⁿbᵏaᵏc²ⁿ, w₁…wₖ dᵏ⁺¹), or when
+    // its condition ties two unbounded powers together (n + m ≥ k, m = n, m = n + k); a condition on a remainder (n%2 = k%2) or a
+    // power bounded by a number (m < 30) does not count (Review Fix 1: the rule read the superscripts only)
+    const counting = (id: string) => (asks(id).replace(/\\n/g, " ").match(/\{[^{}"]*[ⁿᵏᵐᶻₖ][^{}"]*\}/g) ?? []).some(needsCounting);
+    for (const [set, yes] of [["{ 0ᵏ 1ⁿ 0ᵐ | k, n, m > 0 ,  n + m ≥ k }", true], ["{ 0ᵏ 1ⁿ | n, k > 0 ,  n mod 2 = k mod 2 }", false],
+      ["{ aⁿ bᵐ cᵏ |  •  n%2 = 0 :  m = n ,  k%2 = 0 ,  n > 0 }", true], ["{ aⁿ b aᵐ | m < 30 ,  n ≥ m }", false],
+      ["{ aᶻ w₁ w₂ … wₖ dᵏ⁺¹ | z%2 = 1 ,  wᵢ ∈ L1 ,  k > 0 }", true], ["{ aⁿbᵐ | n, m ≥ 1 }", false], ["{ aⁿ bᵏ aᵏ c²ⁿ | n, k ≥ 1 }", true]] as const)
+      expect(needsCounting(set), set).toBe(yes);
+    const words = Object.keys(help).filter(id => ["words", "wordscf"].includes(subject[id] ?? help[id][0]));
+    expect(words.filter(id => (subject[id] === "wordscf") !== counting(id) || !sim(rowOf(id)[3]).includes(counting(id) ? "PDA" : "DFA"))
+      .map(id => id + (counting(id) ? " needs counting" : " is regular") + " → " + rowOf(id)[3])).toEqual([]);
+    expect(words.filter(counting).length).toBeGreaterThanOrEqual(9);
   });
   it("one page is the worked example of more than eight questions only for a reason written here", () => {
     const WHY: Record<string, string> = {
       "m01-l04-p02": "كل أسئلة الكلمات في لغة معطاة بشروط: نقرأ الشروط ونفحص الكلمة شرطًا شرطًا، وهذا ما تحلّه «المهمة 2» على ثلاث لغات",
       "m06-l04-p02": "كل أسئلة «نظاميّة أم لا»: صفحة واحدة تحلّ اللغتين، المنتظمة وغير المنتظمة، كي لا يدلّ اسم الصفحة على الجواب",
-      "m07-l04-p03": "التسلسل والقوة والعكس والنجمة على لغات منتهية، وفحص ادّعاء بلغات صغيرة: الصفحة تحلّ هذه كلها",
+      "m07-l04-p03": "التسلسل والقوة والعكس على لغات منتهية، وفحص ادّعاء بلغات صغيرة (مثال مناقض لـ R(L1·L2) = R(L1)·R(L2)). الصفحة لا تحلّ النجمة: سؤال النجمة يأخذ منها طريقة فحص الادّعاء فقط",
       "m08-l05-p01": "كل أسئلة «ابنوا أوتومات راصّة»: المثال يبني أوتومات مكدّس خطوة خطوة، وهذا ما تطلبه الأسئلة نفسها",
       "m10-l02-p01": "كل أسئلة تتبّع آلة تورنغ: المثال يتتبّع الآلة على الشريط خطوة خطوة، وهذا ما تطلبه الأسئلة نفسها",
     };

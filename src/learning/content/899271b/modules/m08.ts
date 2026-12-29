@@ -1653,7 +1653,7 @@ const m08: ContentModule = {
                 "path": [
                   {
                     "label": "المفهوم",
-                    "text": "شروط اللغة، وفحص كلمة شرطًا شرطًا"
+                    "text": "شروط اللغة، وفحص كلمة شرطًا شرطًا، في لغة تحتاج إلى عدّ"
                   },
                   {
                     "label": "يلزمك قبل السؤال",
@@ -1665,7 +1665,7 @@ const m08: ContentModule = {
                   },
                   {
                     "label": "جرّب المحاكي",
-                    "text": "الوحدة 2، صفحة «حالة القبول، المسار، حالة المصيدة»"
+                    "text": "الوحدة 9، صفحة «الاتحاد»"
                   },
                   {
                     "label": "تدرّب على سؤال مشابه",
@@ -1795,6 +1795,50 @@ const m08: ContentModule = {
           },
           "blocks": [
             {
+              "id": "m08-l03-p02-g01",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "remember",
+              "title": "تذكير بالمعطى",
+              "spans": [
+                {
+                  "text": "المعطى من بداية السؤال 8، كما في الامتحان:"
+                }
+              ]
+            },
+            {
+              "id": "m08-l03-p02-g02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "معطاة اللغة "
+                },
+                {
+                  "text": "L",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فوق الأبجديّة "
+                },
+                {
+                  "text": "{a,\u00a0b,\u00a0c}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ":"
+                }
+              ],
+              "origin": "book"
+            },
+            {
+              "id": "m08-l03-p02-g03",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "L = { aⁿ bᵐ cᵏ |  •  n%2 = 0 :  m = n + k ,  n, k > 0\n                  •  n%2 = 1 :  k = n + m ,  m ≥ 0 }",
+              "origin": "book"
+            },
+            {
               "id": "m08-l03-p02-b01",
               "type": "text",
               "spans": [
@@ -1865,7 +1909,7 @@ const m08: ContentModule = {
                 "path": [
                   {
                     "label": "المفهوم",
-                    "text": "شروط اللغة، وفحص كلمة شرطًا شرطًا"
+                    "text": "شروط اللغة، وفحص كلمة شرطًا شرطًا، في لغة تحتاج إلى عدّ"
                   },
                   {
                     "label": "يلزمك قبل السؤال",
@@ -1877,7 +1921,7 @@ const m08: ContentModule = {
                   },
                   {
                     "label": "جرّب المحاكي",
-                    "text": "الوحدة 2، صفحة «حالة القبول، المسار، حالة المصيدة»"
+                    "text": "الوحدة 9، صفحة «الاتحاد»"
                   },
                   {
                     "label": "تدرّب على سؤال مشابه",
@@ -1934,6 +1978,50 @@ const m08: ContentModule = {
             "مكدّس"
           ],
           "blocks": [
+            {
+              "id": "m08-l03-p03-g01",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "remember",
+              "title": "تذكير بالمعطى",
+              "spans": [
+                {
+                  "text": "المعطى من بداية السؤال 8، كما في الامتحان:"
+                }
+              ]
+            },
+            {
+              "id": "m08-l03-p03-g02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "معطاة اللغة "
+                },
+                {
+                  "text": "L",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فوق الأبجديّة "
+                },
+                {
+                  "text": "{a,\u00a0b,\u00a0c}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ":"
+                }
+              ],
+              "origin": "book"
+            },
+            {
+              "id": "m08-l03-p03-g03",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "L = { aⁿ bᵐ cᵏ |  •  n%2 = 0 :  m = n + k ,  n, k > 0\n                  •  n%2 = 1 :  k = n + m ,  m ≥ 0 }",
+              "origin": "book"
+            },
             {
               "id": "m08-l03-p03-b01",
               "type": "text",

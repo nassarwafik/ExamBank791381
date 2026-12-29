@@ -1459,7 +1459,7 @@ const m04: ContentModule = {
                 "path": [
                   {
                     "label": "المفهوم",
-                    "text": "شروط اللغة، وفحص كلمة شرطًا شرطًا"
+                    "text": "شروط اللغة، وفحص كلمة شرطًا شرطًا، في لغة تحتاج إلى عدّ"
                   },
                   {
                     "label": "يلزمك قبل السؤال",
@@ -1471,7 +1471,7 @@ const m04: ContentModule = {
                   },
                   {
                     "label": "جرّب المحاكي",
-                    "text": "الوحدة 2، صفحة «حالة القبول، المسار، حالة المصيدة»"
+                    "text": "الوحدة 9، صفحة «الاتحاد»"
                   },
                   {
                     "label": "تدرّب على سؤال مشابه",
@@ -1601,6 +1601,88 @@ const m04: ContentModule = {
           },
           "blocks": [
             {
+              "id": "m04-l03-p02-g01",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "remember",
+              "title": "تذكير بالمعطى",
+              "spans": [
+                {
+                  "text": "المعطى من بداية السؤال 8، كما في الامتحان:"
+                }
+              ]
+            },
+            {
+              "id": "m04-l03-p02-g02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "معطاة اللغة "
+                },
+                {
+                  "text": "L",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فوق الأبجديّة "
+                },
+                {
+                  "text": "{a,\u00a0b,\u00a0c}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ":"
+                }
+              ],
+              "origin": "book"
+            },
+            {
+              "id": "m04-l03-p02-g03",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "L = { aⁿ bᵐ cᵏ |  •  n%2 = 0 :  m = n ,  k%2 = 0 ,  n > 0\n                  •  n%2 = 1 :  k = n ,  m%2 = 0 }",
+              "origin": "book"
+            },
+            {
+              "id": "m04-l03-p02-g04",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "أي: إذا كان n زوجيًّا: "
+                },
+                {
+                  "text": "m\u00a0=\u00a0n",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، وk زوجيّ، وn أكبر من 0. وإذا كان n فرديًّا: "
+                },
+                {
+                  "text": "k\u00a0=\u00a0n",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، وm زوجيّ. في الحالتين "
+                },
+                {
+                  "text": "m\u00a0≥\u00a00",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و"
+                },
+                {
+                  "text": "k\u00a0≥\u00a00",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "book"
+            },
+            {
               "id": "m04-l03-p02-b01",
               "type": "text",
               "spans": [
@@ -1678,7 +1760,7 @@ const m04: ContentModule = {
                 "path": [
                   {
                     "label": "المفهوم",
-                    "text": "شروط اللغة، وفحص كلمة شرطًا شرطًا"
+                    "text": "شروط اللغة، وفحص كلمة شرطًا شرطًا، في لغة تحتاج إلى عدّ"
                   },
                   {
                     "label": "يلزمك قبل السؤال",
@@ -1690,7 +1772,7 @@ const m04: ContentModule = {
                   },
                   {
                     "label": "جرّب المحاكي",
-                    "text": "الوحدة 2، صفحة «حالة القبول، المسار، حالة المصيدة»"
+                    "text": "الوحدة 9، صفحة «الاتحاد»"
                   },
                   {
                     "label": "تدرّب على سؤال مشابه",
@@ -1753,6 +1835,88 @@ const m04: ContentModule = {
             "مكدّس"
           ],
           "blocks": [
+            {
+              "id": "m04-l03-p03-g01",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "remember",
+              "title": "تذكير بالمعطى",
+              "spans": [
+                {
+                  "text": "المعطى من بداية السؤال 8، كما في الامتحان:"
+                }
+              ]
+            },
+            {
+              "id": "m04-l03-p03-g02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "معطاة اللغة "
+                },
+                {
+                  "text": "L",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فوق الأبجديّة "
+                },
+                {
+                  "text": "{a,\u00a0b,\u00a0c}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ":"
+                }
+              ],
+              "origin": "book"
+            },
+            {
+              "id": "m04-l03-p03-g03",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "L = { aⁿ bᵐ cᵏ |  •  n%2 = 0 :  m = n ,  k%2 = 0 ,  n > 0\n                  •  n%2 = 1 :  k = n ,  m%2 = 0 }",
+              "origin": "book"
+            },
+            {
+              "id": "m04-l03-p03-g04",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "أي: إذا كان n زوجيًّا: "
+                },
+                {
+                  "text": "m\u00a0=\u00a0n",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، وk زوجيّ، وn أكبر من 0. وإذا كان n فرديًّا: "
+                },
+                {
+                  "text": "k\u00a0=\u00a0n",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، وm زوجيّ. في الحالتين "
+                },
+                {
+                  "text": "m\u00a0≥\u00a00",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و"
+                },
+                {
+                  "text": "k\u00a0≥\u00a00",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "book"
+            },
             {
               "id": "m04-l03-p03-b01",
               "type": "text",

@@ -148,7 +148,7 @@ describe("EDU-17 §5 — every question page shows its givens", () => {
   const lessons = lessonsOf("899271b").filter(l => l.title.includes("السؤال"));
   const visible = (p: Page) => p.blocks.filter(b => b.guidedType !== "staged-help");
   const flat = (x: unknown) => bare(JSON.stringify(x)).replace(/\\n/g, " ").replace(/[₀-₉]/g, d => String(d.charCodeAt(0) - 0x2080));
-  const defined = (blocks: Block[]) => new Set(flat(blocks.filter(b => b.origin === "book" || /-g\d\d$/.test(b.id))).match(/\bL\d+(?= ?=)/g) ?? []);
+  const defined = (blocks: Block[]) => new Set(flat(blocks.filter(b => b.origin === "book" || /-g\d\d$/.test(b.id))).match(/\bL\d*(?= *=)/g) ?? []);
   it("a page that names a language of its question defines it there, and a page on a drawn machine shows the machine", () => {
     const missing: string[] = [];
     for (const l of lessons) {
@@ -156,13 +156,29 @@ describe("EDU-17 §5 — every question page shows its givens", () => {
       for (const p of l.pages.slice(1)) {
         if (/^جرّب بنفسك/.test(bare(p.title))) continue;   // enrichment: the exam's machine runs there in the simulator
         const said = flat(visible(p)), mine = defined(p.blocks);
-        const gone = [...new Set(said.match(/\bL\d+\b/g) ?? [])].filter(x => first.has(x) && !mine.has(x));
+        const gone = [...new Set(said.match(/\bL\d*\b/g) ?? [])].filter(x => first.has(x) && !mine.has(x));
         if (gone.length) missing.push(p.id + " " + gone.join(","));
         if (drawn && /تتبّعوا|الآلة|الأوتومات/.test(said) && !p.blocks.some(b => b.type === "diagram" || b.interactionType === "machine-figure")) missing.push(p.id + " machine");
       }
     }
     expect(missing).toEqual([]);
-    expect(Object.keys(GIVENS)).toHaveLength(30);
+    expect(Object.keys(GIVENS)).toHaveLength(34);
+  });
+  it("a reminder copies the givens whole: no gap, no condition of a list left out, nothing announced by «:» or said again with «أي» left out (Review Fix 1)", () => {
+    const firstOf = new Map(lessons.flatMap(l => l.pages.map(p => [p.id, l.pages[0]] as const)));
+    for (const [id, nos] of Object.entries(GIVENS as Record<string, number[]>)) {
+      const first = firstOf.get("899271b-" + id)!;
+      const text = (n: number) => { const b = first.blocks.find(x => x.id.endsWith("-b" + String(n).padStart(2, "0"))); const t = b as { code?: string; spans?: { text: string }[] } | undefined;
+        return t ? bare(t.code ?? (t.spans ?? []).map(x => x.text).join("")).trim() : undefined; };
+      nos.forEach((n, k) => {
+        if (k) expect(n, id + " no gap").toBe(nos[k - 1] + 1);
+        if (/:$/.test(text(n) ?? "")) expect(nos, id + " b" + n + " announces the next block").toContain(n + 1);
+        if (/^أي[:،]/.test(text(n + 1) ?? "")) expect(nos, id + " b" + (n + 1) + " says b" + n + " in words").toContain(n + 1);
+        if (/^•/.test(text(n) ?? "")) for (const m of [n - 1, n + 1]) if (/^•/.test(text(m) ?? "")) expect(nos, id + " list b" + m).toContain(m);
+      });
+      const page = lessons.flatMap(l => l.pages).find(p => p.id === "899271b-" + id)!;
+      expect(page.blocks.filter(b => /-g\d\d$/.test(b.id)).length - 1, id + " one copy per given").toBe(nos.length);
+    }
   });
   it("the reminder opens the page, says where it comes from, and copies the exam letter for letter", () => {
     const all = new Map(lessons.flatMap(l => l.pages.map((p, i) => [p.id, { p, first: l.pages[0], i }] as const)));
@@ -211,6 +227,19 @@ describe("EDU-17 §3 — the worked examples on words, computed again apart", ()
       expect(said).toContain(w);
     }
     expect(said).toContain("ba | ab");
+  });
+  it("every row of both cut tables: the two verdicts are recomputed for its own cut (Review Fix 1)", () => {
+    const tables = page("m07-l04-p04").blocks.filter(b => b.type === "table" && /القسمة/.test(bare(JSON.stringify((b as { headers?: unknown }).headers)))) as unknown as { rows: string[][] }[];
+    expect(tables).toHaveLength(2);
+    const yes = (b: boolean) => (b ? "نعم" : "لا");
+    for (const { rows } of tables) {
+      const word = bare(rows[0][0]).replace(/[ε|\s]/g, "");
+      expect(rows.map(r => bare(r[0]))).toEqual([...Array(word.length + 1).keys()].map(i => (word.slice(0, i) || "ε") + " | " + (word.slice(i) || "ε")));
+      rows.forEach(([, first, second], i) => {
+        expect(first, word + " cut " + i).toBe(yes(/^b+a+$/.test(word.slice(0, i))));
+        expect(second, word + " cut " + i).toBe(yes(/^a+b+$/.test(word.slice(i))));
+      });
+    }
   });
   it("the checks of the two pages are right, and their keys stay in the API", () => {
     const keys = JSON.parse(readFileSync("api/src/data/learning-check/899271.json", "utf8")).pages;

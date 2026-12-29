@@ -1,6 +1,7 @@
 // EDU-17 (docs/enterprise-edu17-books-quick-fixes.md §5) — the givens on every question page. Sixteen pages (the audit's list) asked «(3) L₁ · L₆ =»
 // or «تتبّعوا عمل الآلة» with the languages or the drawing only on the first page of the question, so a learner on a phone went back and forth
-// for every item; the rule of quick-fixes.edu17.test.ts found fourteen more of the same kind (the last group below).
+// for every item; the rule of quick-fixes.edu17.test.ts found fourteen more of the same kind, and four more once it read a language named
+// «L» (the last two groups below).
 // Each of them now opens with «تذكير بالمعطى»: the exam's own blocks of that first page, COPIED from the source (never retyped, so the words
 // are the exam's, letter for letter), after a short line that says where they come from; a drawing is shown by its figure, the book's
 // drawing of the same machine (EDU-12), so the exam's image stays once in the book. The copies take ids of their own (`-gNN`,
@@ -25,6 +26,9 @@ export const GIVENS = {
   "m04-l04-p02": [1, 2], "m04-l04-p03": [1, 2], "m07-l02-p02": [1, 2], "m07-l02-p03": [1, 2],   // L1
   "m08-l02-p02": [2, 3], "m09-l02-p02": [2, 3],                                 // L1, L2, L3, of which L4–L6 are made
   "m08-l04-p04": [1, 2, 3, 4], "m09-l04-p04": [1, 2, 3, 4],                     // the machine, its drawing, its notation and its input
+  // Review Fix 1: the rule reads a language named «L» too (not only L1, L2 …)
+  "m04-l03-p02": [1, 2, 3], "m04-l03-p03": [1, 2, 3],                           // L and what its two cases mean
+  "m08-l03-p02": [1, 2], "m08-l03-p03": [1, 2],                                 // L
 };
 
 const pad = n => String(n).padStart(2, "0");
