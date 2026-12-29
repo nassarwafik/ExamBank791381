@@ -3,7 +3,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import CodeBlockView from "./CodeBlockView";
-import { commandsOnly } from "./cliCommands";
+import { commandsOnly, isCommandListing } from "./cliCommands";
 import m40 from "../content/791381s/modules/m40";
 import type { CodeBlock } from "../content/types";
 
@@ -45,6 +45,11 @@ describe("«نسخ الأوامر»", () => {
     render(<CodeBlockView block={block("R1# show ip route")} />);
     fireEvent.click(screen.getByRole("button", { name: "نسخ الأوامر" }));
     expect(await screen.findByText(/تعذّر النسخ/)).toBeTruthy();
+  });
+  it("the output of a command, or a listing with a word left out, is not offered as commands", () => {
+    expect(isCommandListing("R1# show ip route\nC 10.0.0.0/8 is directly connected")).toBe(false);
+    expect(isCommandListing("Switch(config)# ____ f0/1")).toBe(false);
+    expect(pages.every(p => p.blocks.every(b => b.type !== "code" || isCommandListing(b.code)))).toBe(true);
   });
   it("a listing of the book has no button", () => {
     render(<CodeBlockView block={block("R1# show ip route", "book")} />);

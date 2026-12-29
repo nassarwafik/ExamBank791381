@@ -11,3 +11,8 @@ export function commandsOnly(code: string): string {
     .filter(line => line !== "" && !line.startsWith("!"))
     .join("\n");
 }
+
+/** Whether a listing is commands to copy: every line has its prompt (not the output of a command) and none has a word left out for the learner. */
+export function isCommandListing(code: string): boolean {
+  return !code.includes("____") && code.split("\n").every(line => PROMPT.test(line.trim()));
+}
