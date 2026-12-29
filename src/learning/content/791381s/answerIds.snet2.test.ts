@@ -14,13 +14,13 @@ it("ids follow the shown order and the key is another order", async () => {
     const q = b.question;
     if (q.kind === "ordering") {
       expect(ascending(q.items.map(i => numberOf(i.id))), b.id).toBe(true);
-      expect(ascending(q.order.map(numberOf)), b.id).toBe(false);
+      expect(ascending(q.order!.map(numberOf)), b.id).toBe(false);
     } else if (q.kind === "matching") {
       expect(ascending(q.right.map(r => numberOf(r.id))), b.id).toBe(true);
-      expect(Object.entries(q.pairs).every(([left, right]) => numberOf(left) === numberOf(right)), b.id).toBe(false);
+      expect(Object.entries(q.pairs!).every(([left, right]) => numberOf(left) === numberOf(right)), b.id).toBe(false);
     } else if (q.kind === "classify") {
       expect(ascending(q.items.map(i => numberOf(i.id))), b.id).toBe(true);
-      const groups = q.items.map(i => q.assign[i.id]);
+      const groups = q.items.map(i => q.assign![i.id]);
       expect(groups.filter((g, i) => i > 0 && g !== groups[i - 1]).length, b.id).toBeGreaterThanOrEqual(q.groups.length);
     } else continue;
     checked++;
