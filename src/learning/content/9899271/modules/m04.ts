@@ -831,7 +831,7 @@ const m04: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -952,7 +952,7 @@ const m04: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // لا يوجد زوج مسموح: [70,90]، max = 100\n        Queue<int> q = new Queue<int>();\n        q.Insert(70);\n        q.Insert(90);\n        Console.WriteLine(BestLoad(q, 100));\n        // المتوقّع:\n        //   -1\n    }\n    {   // المجموع يساوي max: [40,60,55]\n        Queue<int> q = new Queue<int>();\n        q.Insert(40);\n        q.Insert(60);\n        q.Insert(55);\n        Console.WriteLine(BestLoad(q, 100));\n        // المتوقّع:\n        //   100\n    }\n    {   // طردان بالوزن نفسه: [30,30]، max = 60\n        Queue<int> q = new Queue<int>();\n        q.Insert(30);\n        q.Insert(30);\n        Console.WriteLine(BestLoad(q, 60));\n        // المتوقّع:\n        //   60\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Queue<int> q = new Queue<int>();\n        q.Insert(60);\n        q.Insert(50);\n        q.Insert(80);\n        q.Insert(35);\n        Console.WriteLine(BestLoad(q, 100));\n        // المتوقّع:\n        //   95\n    }\n    {   // لا يوجد زوج مسموح: [70,90]، max = 100\n        Queue<int> q = new Queue<int>();\n        q.Insert(70);\n        q.Insert(90);\n        Console.WriteLine(BestLoad(q, 100));\n        // المتوقّع:\n        //   -1\n    }\n    {   // المجموع يساوي max: [40,60,55]\n        Queue<int> q = new Queue<int>();\n        q.Insert(40);\n        q.Insert(60);\n        q.Insert(55);\n        Console.WriteLine(BestLoad(q, 100));\n        // المتوقّع:\n        //   100\n    }\n    {   // طردان بالوزن نفسه: [30,30]، max = 60\n        Queue<int> q = new Queue<int>();\n        q.Insert(30);\n        q.Insert(30);\n        Console.WriteLine(BestLoad(q, 60));\n        // المتوقّع:\n        //   60\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -1913,7 +1913,7 @@ const m04: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2062,7 +2062,7 @@ const m04: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static bool Top(Node<int> lst, int x)\n{\n    if (lst == null)\n        return true;\n    if (lst.GetValue() > x)\n        return false;\n    return Top(lst.GetNext(), x);\n}\n\npublic static int Secret(Node<int> lst)\n{\n    if (lst == null)\n        return 0;\n    int r = Secret(lst.GetNext());\n    if (Top(lst.GetNext(), lst.GetValue()))\n        return r + 1;\n    return r;\n}\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> lst = null;\n        Console.WriteLine(Secret(lst));\n        Console.WriteLine(NoRecursion(lst));\n        // المتوقّع:\n        //   0\n        //   0\n    }\n    {   // أطوال متساوية: 5 → 5 → 5\n        Node<int> lst = new Node<int>(5, new Node<int>(5, new Node<int>(5)));\n        Console.WriteLine(Secret(lst));\n        Console.WriteLine(NoRecursion(lst));\n        // المتوقّع:\n        //   3\n        //   3\n    }\n    {   // ترتيب تصاعدي: 1 → 2 → 3\n        Node<int> lst = new Node<int>(1, new Node<int>(2, new Node<int>(3)));\n        Console.WriteLine(Secret(lst));\n        Console.WriteLine(NoRecursion(lst));\n        // المتوقّع:\n        //   1\n        //   1\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static bool Top(Node<int> lst, int x)\n{\n    if (lst == null)\n        return true;\n    if (lst.GetValue() > x)\n        return false;\n    return Top(lst.GetNext(), x);\n}\n\npublic static int Secret(Node<int> lst)\n{\n    if (lst == null)\n        return 0;\n    int r = Secret(lst.GetNext());\n    if (Top(lst.GetNext(), lst.GetValue()))\n        return r + 1;\n    return r;\n}\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> lst = new Node<int>(6, new Node<int>(9, new Node<int>(4, new Node<int>(7, new Node<int>(2)))));\n        Console.WriteLine(Secret(lst));\n        Console.WriteLine(NoRecursion(lst));\n        // المتوقّع:\n        //   3\n        //   3\n    }\n    {   // سلسلة فارغة\n        Node<int> lst = null;\n        Console.WriteLine(Secret(lst));\n        Console.WriteLine(NoRecursion(lst));\n        // المتوقّع:\n        //   0\n        //   0\n    }\n    {   // أطوال متساوية: 5 → 5 → 5\n        Node<int> lst = new Node<int>(5, new Node<int>(5, new Node<int>(5)));\n        Console.WriteLine(Secret(lst));\n        Console.WriteLine(NoRecursion(lst));\n        // المتوقّع:\n        //   3\n        //   3\n    }\n    {   // ترتيب تصاعدي: 1 → 2 → 3\n        Node<int> lst = new Node<int>(1, new Node<int>(2, new Node<int>(3)));\n        Console.WriteLine(Secret(lst));\n        Console.WriteLine(NoRecursion(lst));\n        // المتوقّع:\n        //   1\n        //   1\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -3195,7 +3195,7 @@ const m04: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3328,7 +3328,7 @@ const m04: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // تكفي شاحنة واحدة: 4 صناديق، max = 4\n        BinNode<int> tr = new BinNode<int>(4);\n        Console.WriteLine(Trucks(tr, 4));\n        Console.WriteLine(tr.HasLeft());\n        // المتوقّع:\n        //   1\n        //   False\n    }\n    {   // صندوق واحد في كل شاحنة: 5 صناديق، max = 1\n        BinNode<int> tr = new BinNode<int>(5);\n        Console.WriteLine(Trucks(tr, 1));\n        // المتوقّع:\n        //   5\n    }\n    {   // 10 صناديق، max = 4: القسمة وحدها تعطي 3\n        BinNode<int> tr = new BinNode<int>(10);\n        Console.WriteLine(Trucks(tr, 4));\n        // المتوقّع:\n        //   4\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> tr = new BinNode<int>(13);\n        Console.WriteLine(Trucks(tr, 4));\n        Console.WriteLine(tr.GetLeft().GetValue() + \" \" + tr.GetRight().GetValue());\n        // المتوقّع:\n        //   4\n        //   6 7\n    }\n    {   // تكفي شاحنة واحدة: 4 صناديق، max = 4\n        BinNode<int> tr = new BinNode<int>(4);\n        Console.WriteLine(Trucks(tr, 4));\n        Console.WriteLine(tr.HasLeft());\n        // المتوقّع:\n        //   1\n        //   False\n    }\n    {   // صندوق واحد في كل شاحنة: 5 صناديق، max = 1\n        BinNode<int> tr = new BinNode<int>(5);\n        Console.WriteLine(Trucks(tr, 1));\n        // المتوقّع:\n        //   5\n    }\n    {   // 10 صناديق، max = 4: القسمة وحدها تعطي 3\n        BinNode<int> tr = new BinNode<int>(10);\n        Console.WriteLine(Trucks(tr, 4));\n        // المتوقّع:\n        //   4\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {

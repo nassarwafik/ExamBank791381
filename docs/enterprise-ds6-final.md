@@ -35,14 +35,14 @@ no teacher, no student and no real device has tested them (section 5).
 | Finding | Done |
 |---|---|
 | 9899271: a tree cut on a phone, with no sign | A drawing wider than its frame opens on its root and says «الرسم أعرض من الشاشة: اسحبه لترى باقيه» (`DsDraw.tsx`) |
-| 899271d: the right option is the second one in more than half the questions | `placeAnswer` in the generator: 59 / 65 / 74 / 54. An option keeps its own id, so no answer key changed. Numbers in order and options that speak of the others stay |
-| 899271d: nothing checks the program a learner WROTE | Before the solution, a complete program with a place for the operation, every helper and class it needs, and up to three edge cases with what each prints: all 82 exercises and 28 similar questions of 9899271. What is proven is the text as the learner gets it, with the operation written at its place and nothing hidden beside it. A question that only asks to trace gets none |
+| 899271d: the right option is the second one in more than half the questions | `placeAnswer` in the generator: 57 / 66 / 74 / 55. An option keeps its own id, so no answer key changed. Numbers in order and options that speak of the others stay |
+| 899271d: nothing checks the program a learner WROTE | Before the solution, a complete program with a place for the operation, every helper and class it needs, and the exercise's own example, then up to three edge cases, with what each prints: all 82 exercises and 28 similar questions of 9899271. What is proven is the text as the learner gets it, with the operation written at its place and nothing hidden beside it. A question that only asks to trace gets none |
 | 899271d: two rules for equal values in a search tree | One rule, said where the condition is first read: equal goes right; the in-order method says what it cannot see |
 | 899271d: a complete tree defined too strictly | The exact definition stands right after the book's sentence |
 | 899271d: a misprint of the book is corrected only after its code | The warning now stands before the code, on both pages. The book's text itself is kept, as the owner asked |
 | 899271d: a trace's long line is cut | The line wraps after a dot or a bracket, and the levels of a narrow panel share a third of its width, so a deeper line always starts further in |
 | 899271d: the graph's program uses a method taught a page later; `**` seen in two descriptions; «سلسلة» for a run of values; the odd line «يعود كما كان» | Reworded |
-| 9899271: `? :` in worked programs, «1-» in comments, a third level «صعب», a clumsy statement, a production note, no second way in three questions | Fixed; three alternatives added, run in C# |
+| 9899271: `? :` in worked programs, «1-» in comments (two were left, corrected after the review of this phase), a third level «صعب», a clumsy statement, a production note, no second way in three questions | Fixed; three alternatives added, run in C# |
 
 ### Not changed, on purpose
 - **The bank stands before «أسئلة وتمارين».** The reviewer asked for the opposite order. «تدريبات الوحدة» is the unit's last page by a
@@ -81,6 +81,22 @@ Not changed, on purpose:
 - «لا يجب الحفاظ على» and «وبنفس المقدار» in the transcribed exams stay as transcribed (section 5).
 - A multiple-choice key that no program output decides is held by the generated-data test only: the authored source is the one place that says which option is right. The reviewers derived these keys by hand.
 
+## 2c. The independent review of this phase
+
+Reviewed at `11962961`: one major point. The PR body holds the verdict on the final head.
+
+| Point | Done |
+|---|---|
+| 9899271 `m01-l02-p04-k02`: the question lets the chain stand in any order, the check program expected one, so a correct solution was called wrong | the values are printed from the smallest to the largest |
+| check programs held edge cases only, so an operation that does nothing could pass | the exercise's example comes first; the generator now refuses a check program that a fixed answer (`true`, `0`, `null` …) or a parameter given back passes. Without the example it refuses five exercises |
+| the wrap, the margin and the resize were tested only in their helper | tested where they are drawn |
+| a copied trace lost its indentation; a tab counted as one blank | the blanks stay in the text, without width; a tab counts as four |
+| the scroll note appeared for a few pixels | from 10 pixels over |
+| the similar questions were said to be "at the level" of the exam | «على نمط أسئلة البجروت» |
+
+A check program still does not catch every wrong solution: the page says to compare what was printed, not that the solution is proven.
+A label that mixes Arabic with braces and names can read in a shuffled order in the reader's code block, which all books share.
+
 ## 3. Checks
 
 | Check | Result |
@@ -89,7 +105,7 @@ Not changed, on purpose:
 | `node scripts/bagrut-course/9899271/check.mjs` | 427 statements, 395 programs, all agree |
 | `node scripts/prove-bagrut-csharp.mjs 9899271` | 32 worked programs, 0 failed |
 | `build-ds-course.mjs --check`, `build-bagrut-course.mjs 9899271 --check` | up to date |
-| Assistant index | 2,819 passages, 2,323,688 text bytes of 2,325,000, with `main` at `36ae4739`; the budget is not raised and other books' passages are the same |
+| Assistant index | 2,819 passages, 2,323,720 text bytes of 2,325,000, with `main` at `36ae4739`; the budget is not raised and other books' passages are the same |
 | Lint, types, build, full suite, browser | in the pull request, for its exact head |
 
 Fail-first: the tree test of `dsWide.ds6.test.tsx` and the place test of `final.ds6.test.ts` fail on DS5 (`435404da`).

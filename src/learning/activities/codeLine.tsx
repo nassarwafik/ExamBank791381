@@ -31,12 +31,15 @@ export function codeLine(line: string, soft = false): ReactNode {
   return <>{soft ? softBreaks(line.slice(0, from)) : line.slice(0, from)}<bdi dir={arabic ? "rtl" : undefined}>{signed(words)}</bdi></>;
 }
 
+/** The blanks a line starts with. A listing that draws them as a margin keeps them in the text (`.learning-trace-indent`, without width),
+ *  so a copied program keeps its indentation. */
+export const leading = (line: string) => line.slice(0, line.length - line.trimStart().length);
 /**
  * DS6: the indentation of every line of a listing whose lines wrap. In a wide panel it is the program's own; in a narrow one the levels
  * share a third of the width, so the code keeps its room and a deeper line still always starts further in.
  */
 export function lineIndents(lines: string[]): string[] {
-  const depth = lines.map(l => (l.trim() ? l.length - l.trimStart().length : 0));
+  const depth = lines.map(l => (l.trim() ? leading(l).replace(/\t/g, "    ").length : 0));
   const levels = [...new Set(depth)].filter(d => d > 0).sort((a, b) => a - b);
   return depth.map(d => (d ? `min(${d}ch, ${Math.round(((levels.indexOf(d) + 1) / levels.length) * Math.min(35, levels.length * 8) * 10) / 10}%)` : "0"));
 }

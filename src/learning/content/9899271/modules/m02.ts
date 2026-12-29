@@ -832,7 +832,7 @@ const m02: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -963,7 +963,7 @@ const m02: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic string Show(Node<int> lst)\n{\n    string s = \"\";\n    while (lst != null)\n    {\n        s += lst.GetValue() + \" → \";\n        lst = lst.GetNext();\n    }\n    return s + \"null\";\n}\n\nstatic void Main()\n{\n    {   // k = 1: كل مشترك مرة واحدة\n        Node<int> votes = new Node<int>(4, new Node<int>(9, new Node<int>(4, new Node<int>(6))));\n        Console.WriteLine(Show(Winners(votes, 1)));\n        // المتوقّع:\n        //   4 → 9 → 6 → null\n    }\n    {   // k أكبر من كل عدد أصوات\n        Node<int> votes = new Node<int>(4, new Node<int>(9, new Node<int>(4)));\n        Console.WriteLine(Show(Winners(votes, 3)));\n        // المتوقّع:\n        //   null\n    }\n    {   // سلسلة فارغة\n        Node<int> votes = null;\n        Console.WriteLine(Show(Winners(votes, 1)));\n        // المتوقّع:\n        //   null\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic string Show(Node<int> lst)\n{\n    string s = \"\";\n    while (lst != null)\n    {\n        s += lst.GetValue() + \" → \";\n        lst = lst.GetNext();\n    }\n    return s + \"null\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> votes = new Node<int>(4, new Node<int>(9, new Node<int>(4, new Node<int>(6, new Node<int>(9, new Node<int>(4))))));\n        Console.WriteLine(Show(Winners(votes, 2)));\n        // المتوقّع:\n        //   4 → 9 → null\n    }\n    {   // k = 1: كل مشترك مرة واحدة\n        Node<int> votes = new Node<int>(4, new Node<int>(9, new Node<int>(4, new Node<int>(6))));\n        Console.WriteLine(Show(Winners(votes, 1)));\n        // المتوقّع:\n        //   4 → 9 → 6 → null\n    }\n    {   // k أكبر من كل عدد أصوات\n        Node<int> votes = new Node<int>(4, new Node<int>(9, new Node<int>(4)));\n        Console.WriteLine(Show(Winners(votes, 3)));\n        // المتوقّع:\n        //   null\n    }\n    {   // سلسلة فارغة\n        Node<int> votes = null;\n        Console.WriteLine(Show(Winners(votes, 1)));\n        // المتوقّع:\n        //   null\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -2044,7 +2044,7 @@ const m02: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2170,7 +2170,7 @@ const m02: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // نصفان متعاكسان: [4,1,1,4]\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(1);\n        q.Insert(1);\n        q.Insert(4);\n        Console.WriteLine(SentTwice(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   False\n        //   [4,1,1,4]\n    }\n    {   // طول فردي: [5,5,5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(5);\n        q.Insert(5);\n        q.Insert(5);\n        Console.WriteLine(SentTwice(q));\n        // المتوقّع:\n        //   False\n    }\n    {   // حدّان متساويان: [8,8]\n        Queue<int> q = new Queue<int>();\n        q.Insert(8);\n        q.Insert(8);\n        Console.WriteLine(SentTwice(q));\n        // المتوقّع:\n        //   True\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(1);\n        q.Insert(7);\n        q.Insert(4);\n        q.Insert(1);\n        q.Insert(7);\n        Console.WriteLine(SentTwice(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   True\n        //   [4,1,7,4,1,7]\n    }\n    {   // نصفان متعاكسان: [4,1,1,4]\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(1);\n        q.Insert(1);\n        q.Insert(4);\n        Console.WriteLine(SentTwice(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   False\n        //   [4,1,1,4]\n    }\n    {   // طول فردي: [5,5,5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(5);\n        q.Insert(5);\n        q.Insert(5);\n        Console.WriteLine(SentTwice(q));\n        // المتوقّع:\n        //   False\n    }\n    {   // حدّان متساويان: [8,8]\n        Queue<int> q = new Queue<int>();\n        q.Insert(8);\n        q.Insert(8);\n        Console.WriteLine(SentTwice(q));\n        // المتوقّع:\n        //   True\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -3232,7 +3232,7 @@ const m02: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"

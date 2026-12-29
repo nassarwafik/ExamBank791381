@@ -1006,7 +1006,7 @@ const m09: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1157,7 +1157,7 @@ const m09: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    public class Booking\n    {\n        private int start;\n        private int end;\n        public Booking(int start, int end) { this.start = start; this.end = end; }\n        public int GetStart() { return start; }\n        public int GetEnd() { return end; }\n        public override string ToString() { return start + \"-\" + end; }\n    }\n\n    static void Main()\n    {\n        {   // دَوْر فارغ\n            Queue<Booking> q = new Queue<Booking>();\n            Console.WriteLine(AddBooking(q, new Booking(9, 11)));\n            Console.WriteLine(q);\n            // المتوقّع:\n            //   True\n            //   [9-11]\n        }\n        {   // التداخل مع الحجز الأخير فقط: 16-18\n            Queue<Booking> q = new Queue<Booking>();\n            q.Insert(new Booking(8, 10));\n            q.Insert(new Booking(12, 13));\n            q.Insert(new Booking(15, 17));\n            Console.WriteLine(AddBooking(q, new Booking(16, 18)));\n            Console.WriteLine(q);\n            // المتوقّع:\n            //   False\n            //   [8-10,12-13,15-17]\n        }\n        {   // الحجز الجديد هو الأخير: 17-19\n            Queue<Booking> q = new Queue<Booking>();\n            q.Insert(new Booking(8, 10));\n            q.Insert(new Booking(15, 17));\n            Console.WriteLine(AddBooking(q, new Booking(17, 19)));\n            Console.WriteLine(q);\n            // المتوقّع:\n            //   True\n            //   [8-10,15-17,17-19]\n        }\n    }\n}",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    public class Booking\n    {\n        private int start;\n        private int end;\n        public Booking(int start, int end) { this.start = start; this.end = end; }\n        public int GetStart() { return start; }\n        public int GetEnd() { return end; }\n        public override string ToString() { return start + \"-\" + end; }\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Queue<Booking> q = new Queue<Booking>();\n            q.Insert(new Booking(8, 10));\n            q.Insert(new Booking(12, 13));\n            q.Insert(new Booking(15, 17));\n            Console.WriteLine(AddBooking(q, new Booking(10, 12)));\n            Console.WriteLine(q);\n            // المتوقّع:\n            //   True\n            //   [8-10,10-12,12-13,15-17]\n        }\n        {   // دَوْر فارغ\n            Queue<Booking> q = new Queue<Booking>();\n            Console.WriteLine(AddBooking(q, new Booking(9, 11)));\n            Console.WriteLine(q);\n            // المتوقّع:\n            //   True\n            //   [9-11]\n        }\n        {   // التداخل مع الحجز الأخير فقط: 16-18\n            Queue<Booking> q = new Queue<Booking>();\n            q.Insert(new Booking(8, 10));\n            q.Insert(new Booking(12, 13));\n            q.Insert(new Booking(15, 17));\n            Console.WriteLine(AddBooking(q, new Booking(16, 18)));\n            Console.WriteLine(q);\n            // المتوقّع:\n            //   False\n            //   [8-10,12-13,15-17]\n        }\n        {   // الحجز الجديد هو الأخير: 17-19\n            Queue<Booking> q = new Queue<Booking>();\n            q.Insert(new Booking(8, 10));\n            q.Insert(new Booking(15, 17));\n            Console.WriteLine(AddBooking(q, new Booking(17, 19)));\n            Console.WriteLine(q);\n            // المتوقّع:\n            //   True\n            //   [8-10,15-17,17-19]\n        }\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -2268,7 +2268,7 @@ const m09: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2404,7 +2404,7 @@ const m09: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic void Print(Node<char> p)\n{\n    while (p != null)\n    {\n        Console.Write(p.GetValue());\n        p = p.GetNext();\n    }\n    Console.WriteLine();\n}\n\nstatic void Main()\n{\n    {   // حرف واحد: a، k = 1\n        Node<char> a = new Node<char>('a');\n        Console.WriteLine(FixText(a, 1));\n        Print(a);\n        // المتوقّع:\n        //   0\n        //   a\n    }\n    {   // كل الأحرف متساوية: zzzz، k = 1\n        Node<char> a = new Node<char>('z', new Node<char>('z', new Node<char>('z', new Node<char>('z'))));\n        Console.WriteLine(FixText(a, 1));\n        Print(a);\n        // المتوقّع:\n        //   3\n        //   z\n    }\n    {   // الحرف يعود في مكان آخر: aabaa، k = 2\n        Node<char> a = new Node<char>('a', new Node<char>('a', new Node<char>('b', new Node<char>('a', new Node<char>('a')))));\n        Console.WriteLine(FixText(a, 2));\n        Print(a);\n        // المتوقّع:\n        //   0\n        //   aabaa\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic void Print(Node<char> p)\n{\n    while (p != null)\n    {\n        Console.Write(p.GetValue());\n        p = p.GetNext();\n    }\n    Console.WriteLine();\n}\n\nstatic void Main()\n{\n    {   // مثال\n        Node<char> a = new Node<char>('c', new Node<char>('o', new Node<char>('o', new Node<char>('o', new Node<char>('l', new Node<char>('l', new Node<char>('l', new Node<char>('l', new Node<char>('o')))))))));\n        Console.WriteLine(FixText(a, 2));\n        Print(a);\n        // المتوقّع:\n        //   3\n        //   coollo\n    }\n    {   // حرف واحد: a، k = 1\n        Node<char> a = new Node<char>('a');\n        Console.WriteLine(FixText(a, 1));\n        Print(a);\n        // المتوقّع:\n        //   0\n        //   a\n    }\n    {   // كل الأحرف متساوية: zzzz، k = 1\n        Node<char> a = new Node<char>('z', new Node<char>('z', new Node<char>('z', new Node<char>('z'))));\n        Console.WriteLine(FixText(a, 1));\n        Print(a);\n        // المتوقّع:\n        //   3\n        //   z\n    }\n    {   // الحرف يعود في مكان آخر: aabaa، k = 2\n        Node<char> a = new Node<char>('a', new Node<char>('a', new Node<char>('b', new Node<char>('a', new Node<char>('a')))));\n        Console.WriteLine(FixText(a, 2));\n        Print(a);\n        // المتوقّع:\n        //   0\n        //   aabaa\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -3406,7 +3406,7 @@ const m09: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3533,7 +3533,7 @@ const m09: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // محطة واحدة سهلة: 4، k = 0\n        BinNode<int> t = new BinNode<int>(4);\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   True\n    }\n    {   // محطة واحدة صعبة: 9، k = 0\n        BinNode<int> t = new BinNode<int>(9);\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   False\n    }\n    {   // الجذر 1 وابن أيمن فقط قيمته 8، k = 0: الجهة الفارغة ليست مسارًا\n        BinNode<int> t = new BinNode<int>(null, 1, new BinNode<int>(8));\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   False\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(new BinNode<int>(9), 8, new BinNode<int>(3)), 2, new BinNode<int>(null, 7, new BinNode<int>(6)));\n        Console.WriteLine(HasEasyPath(t, 1));\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   True\n        //   False\n    }\n    {   // محطة واحدة سهلة: 4، k = 0\n        BinNode<int> t = new BinNode<int>(4);\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   True\n    }\n    {   // محطة واحدة صعبة: 9، k = 0\n        BinNode<int> t = new BinNode<int>(9);\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   False\n    }\n    {   // الجذر 1 وابن أيمن فقط قيمته 8، k = 0: الجهة الفارغة ليست مسارًا\n        BinNode<int> t = new BinNode<int>(null, 1, new BinNode<int>(8));\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   False\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {

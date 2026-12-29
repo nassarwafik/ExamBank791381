@@ -37,7 +37,7 @@ function Canvas({ w: inner, h, label, focus, texts = [], children }: { w: number
     if (!el) return;
     let wide = false;
     const look = () => {
-      const now = el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0;
+      const now = el.scrollWidth > el.clientWidth + 10 && el.clientWidth > 0;   // a few pixels hide nothing worth a note
       if (now && !wide && focus !== undefined) el.scrollLeft = ((focus + left) / w) * el.scrollWidth - el.clientWidth / 2;
       wide = now; setMore(now);
     };

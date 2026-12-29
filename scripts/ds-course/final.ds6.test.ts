@@ -45,7 +45,7 @@ describe("DS6 — the learner's own program", () => {
     const main = blocks.find(b => b.code?.includes(HERE))!;
     expect(main.code).toContain("Console.WriteLine(Twice(-4));\n        // المتوقّع:\n        //   -8");
     expect(main.code).not.toContain("return 2 * n");
-    expect(main._prove.out).toBe("0\n-8\n");
+    expect(main._prove.out).toBe("6\n0\n-8\n");   // the exercise's example first, then the edge cases
     expect(blocks.indexOf(main)).toBe(blocks.length - 2);
   });
   it("what is proven is what the learner gets: the operation written at its place, and nothing hidden beside it", () => {
@@ -59,6 +59,10 @@ describe("DS6 — the learner's own program", () => {
     expect(main._prove.prog.code.startsWith(before.trimEnd()) && main._prove.prog.code.endsWith(after)).toBe(true);
     expect(program({ code: main._prove.prog.code }).id).toBe((main._prove.prog as unknown as { id: string }).id);
   });
+  it("a check that a fixed answer passes is refused", () => {
+    const edge = { ...spec, prove: { run: "Console.WriteLine(Twice(0));", out: "0" }, tests: [spec.tests[0], { given: "صفر ثانية", run: "Console.WriteLine(Twice(0));", out: "0" }] };
+    expect(() => EXERCISE(edge)).toThrow(/accepts `Twice: return 0;`/);
+  });
   it("an operation the question prints is not asked for again", () => {
     expect((EXERCISE({ ...spec, signature: spec.code }) as Main[]).some(b => b.code?.includes(HERE))).toBe(false);
   });
@@ -67,6 +71,9 @@ describe("DS6 — the learner's own program", () => {
     const all = [...pages, ...bagrut.modules.flatMap(m => m.lessons.flatMap(l => l.pages))].flatMap(p => p.blocks).filter(b => b.code?.includes(HERE));
     expect(all.length).toBeGreaterThanOrEqual(82 + 28);
     expect(all.filter(b => !/-k\d\d$/.test(b.id)).map(b => b.id)).toEqual([]);
+    expect(all.filter(b => !b.code!.includes("{   // مثال\n")).map(b => b.id)).toEqual([]);
+    // the one exercise whose answer may stand in any order prints it sorted
+    expect(all.find(b => b.id.endsWith("m01-l02-p04-k02"))!.code).toContain("ترتيب السلسلة حرّ");
   });
   it("every exercise of the bank has one", () => {
     const bank = pages.filter(p => p.id.includes("-l95-")).flatMap(p => p.blocks);

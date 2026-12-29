@@ -201,7 +201,7 @@ export default {
                 return -1;                             // لا يوجد ظهور ثانٍ
             }
 
-            // ب: العدد الذي يبدأ ويُنهي الإطار الأثقل، أو 1-
+            // ب: العدد الذي يبدأ ويُنهي الإطار الأثقل، أو -1
             public static int Heaviest(Node<int> lst)
             {
                 int best = -1, bestWeight = -1;

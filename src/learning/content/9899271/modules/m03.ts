@@ -1235,7 +1235,7 @@ const m03: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1374,7 +1374,7 @@ const m03: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    static string ShowRuns(Node<Run> lst)\n    {\n        string s = \"\";\n        while (lst != null)\n        {\n            s += lst.GetValue() + \" → \";\n            lst = lst.GetNext();\n        }\n        return s + \"null\";\n    }\n\n    public class Run\n    {\n        private int value;\n        private int length;\n        public Run(int value, int length) { this.value = value; this.length = length; }\n        public int GetValue() { return value; }\n        public int GetLength() { return length; }\n        public override string ToString() { return \"(\" + value + \",\" + length + \")\"; }\n    }\n\n    static void Main()\n    {\n        {   // كل القيم متساوية: 4, 4, 4\n            Node<int> lst = new Node<int>(4, new Node<int>(4, new Node<int>(4)));\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   (4,3) → null\n        }\n        {   // كل القيم مختلفة: 1, 2\n            Node<int> lst = new Node<int>(1, new Node<int>(2));\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   (1,1) → (2,1) → null\n        }\n        {   // سلسلة فارغة\n            Node<int> lst = null;\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   null\n        }\n    }\n}",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    static string ShowRuns(Node<Run> lst)\n    {\n        string s = \"\";\n        while (lst != null)\n        {\n            s += lst.GetValue() + \" → \";\n            lst = lst.GetNext();\n        }\n        return s + \"null\";\n    }\n\n    public class Run\n    {\n        private int value;\n        private int length;\n        public Run(int value, int length) { this.value = value; this.length = length; }\n        public int GetValue() { return value; }\n        public int GetLength() { return length; }\n        public override string ToString() { return \"(\" + value + \",\" + length + \")\"; }\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Node<int> lst = new Node<int>(7, new Node<int>(7, new Node<int>(7, new Node<int>(2, new Node<int>(2, new Node<int>(7))))));\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   (7,3) → (2,2) → (7,1) → null\n        }\n        {   // كل القيم متساوية: 4, 4, 4\n            Node<int> lst = new Node<int>(4, new Node<int>(4, new Node<int>(4)));\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   (4,3) → null\n        }\n        {   // كل القيم مختلفة: 1, 2\n            Node<int> lst = new Node<int>(1, new Node<int>(2));\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   (1,1) → (2,1) → null\n        }\n        {   // سلسلة فارغة\n            Node<int> lst = null;\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   null\n        }\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -2467,7 +2467,7 @@ const m03: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2606,7 +2606,7 @@ const m03: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    public class Ferry\n    {\n        private int used;\n        private string cars;\n        public Ferry() { used = 0; cars = \"\"; }\n        public bool Load(int length)\n        {\n            if (used + length > 10)\n                return false;\n            used += length;\n            if (cars != \"\")\n                cars += \"+\";\n            cars += length;\n            return true;\n        }\n        public override string ToString() { return cars; }\n    }\n\n    static void Main()\n    {\n        {   // كل السيارات أطول من 10: [11,15]\n            Queue<int> q = new Queue<int>();\n            q.Insert(11);\n            q.Insert(15);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   2\n            //   []\n        }\n        {   // عبّارة تمتلئ بالضبط: [6,4,1]\n            Queue<int> q = new Queue<int>();\n            q.Insert(6);\n            q.Insert(4);\n            q.Insert(1);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   0\n            //   [6+4,1]\n        }\n        {   // سيارة طولها 10 بالضبط\n            Queue<int> q = new Queue<int>();\n            q.Insert(10);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   0\n            //   [10]\n        }\n    }\n}",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    public class Ferry\n    {\n        private int used;\n        private string cars;\n        public Ferry() { used = 0; cars = \"\"; }\n        public bool Load(int length)\n        {\n            if (used + length > 10)\n                return false;\n            used += length;\n            if (cars != \"\")\n                cars += \"+\";\n            cars += length;\n            return true;\n        }\n        public override string ToString() { return cars; }\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Queue<int> q = new Queue<int>();\n            q.Insert(4);\n            q.Insert(5);\n            q.Insert(3);\n            q.Insert(12);\n            q.Insert(6);\n            q.Insert(2);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   1\n            //   [4+5,3+6,2]\n        }\n        {   // كل السيارات أطول من 10: [11,15]\n            Queue<int> q = new Queue<int>();\n            q.Insert(11);\n            q.Insert(15);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   2\n            //   []\n        }\n        {   // عبّارة تمتلئ بالضبط: [6,4,1]\n            Queue<int> q = new Queue<int>();\n            q.Insert(6);\n            q.Insert(4);\n            q.Insert(1);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   0\n            //   [6+4,1]\n        }\n        {   // سيارة طولها 10 بالضبط\n            Queue<int> q = new Queue<int>();\n            q.Insert(10);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   0\n            //   [10]\n        }\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -3579,7 +3579,7 @@ const m03: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"

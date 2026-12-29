@@ -1054,7 +1054,7 @@ const m10: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1194,7 +1194,7 @@ const m10: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // scans فارغ: الكل غائب\n        Queue<int> scans = new Queue<int>();\n        Queue<int> list = new Queue<int>();\n        list.Insert(5);\n        list.Insert(6);\n        Console.WriteLine(Missing(scans, list));\n        // المتوقّع:\n        //   [5,6]\n    }\n    {   // لا يوجد غائب: scans فيه 6,5,6، و list فيه 5,6\n        Queue<int> scans = new Queue<int>();\n        scans.Insert(6);\n        scans.Insert(5);\n        scans.Insert(6);\n        Queue<int> list = new Queue<int>();\n        list.Insert(5);\n        list.Insert(6);\n        Console.WriteLine(Missing(scans, list));\n        // المتوقّع:\n        //   []\n    }\n    {   // مسجّل واحد وغائب: scans فارغ، و list فيه 9\n        Queue<int> scans = new Queue<int>();\n        Queue<int> list = new Queue<int>();\n        list.Insert(9);\n        Console.WriteLine(Missing(scans, list));\n        Console.WriteLine(list);\n        // المتوقّع:\n        //   [9]\n        //   [9]\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Queue<int> scans = new Queue<int>();\n        scans.Insert(14);\n        scans.Insert(11);\n        scans.Insert(14);\n        scans.Insert(17);\n        Queue<int> list = new Queue<int>();\n        list.Insert(11);\n        list.Insert(12);\n        list.Insert(14);\n        list.Insert(15);\n        list.Insert(17);\n        Console.WriteLine(Missing(scans, list));\n        Console.WriteLine(scans);\n        Console.WriteLine(list);\n        // المتوقّع:\n        //   [12,15]\n        //   [14,11,14,17]\n        //   [11,12,14,15,17]\n    }\n    {   // scans فارغ: الكل غائب\n        Queue<int> scans = new Queue<int>();\n        Queue<int> list = new Queue<int>();\n        list.Insert(5);\n        list.Insert(6);\n        Console.WriteLine(Missing(scans, list));\n        // المتوقّع:\n        //   [5,6]\n    }\n    {   // لا يوجد غائب: scans فيه 6,5,6، و list فيه 5,6\n        Queue<int> scans = new Queue<int>();\n        scans.Insert(6);\n        scans.Insert(5);\n        scans.Insert(6);\n        Queue<int> list = new Queue<int>();\n        list.Insert(5);\n        list.Insert(6);\n        Console.WriteLine(Missing(scans, list));\n        // المتوقّع:\n        //   []\n    }\n    {   // مسجّل واحد وغائب: scans فارغ، و list فيه 9\n        Queue<int> scans = new Queue<int>();\n        Queue<int> list = new Queue<int>();\n        list.Insert(9);\n        Console.WriteLine(Missing(scans, list));\n        Console.WriteLine(list);\n        // المتوقّع:\n        //   [9]\n        //   [9]\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -2219,7 +2219,7 @@ const m10: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2371,7 +2371,7 @@ const m10: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // نفس الألوان، والصفّ الثاني أطول: W بعدد 3، و W بعدد 4\n        Node<char> aChars = new Node<char>('W');\n        Node<int> aCounts = new Node<int>(3);\n        Node<char> bChars = new Node<char>('W');\n        Node<int> bCounts = new Node<int>(4);\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   False\n    }\n    {   // لون مختلف في النقطة الأخيرة: WB مع 2,1، و W مع 3\n        Node<char> aChars = new Node<char>('W', new Node<char>('B'));\n        Node<int> aCounts = new Node<int>(2, new Node<int>(1));\n        Node<char> bChars = new Node<char>('W');\n        Node<int> bCounts = new Node<int>(3);\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   False\n    }\n    {   // مقطع كبير مقسّم: B مع 1000، و BBB مع 400,500,100\n        Node<char> aChars = new Node<char>('B');\n        Node<int> aCounts = new Node<int>(1000);\n        Node<char> bChars = new Node<char>('B', new Node<char>('B', new Node<char>('B')));\n        Node<int> bCounts = new Node<int>(400, new Node<int>(500, new Node<int>(100)));\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   True\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Node<char> aChars = new Node<char>('W', new Node<char>('B'));\n        Node<int> aCounts = new Node<int>(3, new Node<int>(2));\n        Node<char> bChars = new Node<char>('W', new Node<char>('W', new Node<char>('B')));\n        Node<int> bCounts = new Node<int>(1, new Node<int>(2, new Node<int>(2)));\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   True\n    }\n    {   // نفس الألوان، والصفّ الثاني أطول: W بعدد 3، و W بعدد 4\n        Node<char> aChars = new Node<char>('W');\n        Node<int> aCounts = new Node<int>(3);\n        Node<char> bChars = new Node<char>('W');\n        Node<int> bCounts = new Node<int>(4);\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   False\n    }\n    {   // لون مختلف في النقطة الأخيرة: WB مع 2,1، و W مع 3\n        Node<char> aChars = new Node<char>('W', new Node<char>('B'));\n        Node<int> aCounts = new Node<int>(2, new Node<int>(1));\n        Node<char> bChars = new Node<char>('W');\n        Node<int> bCounts = new Node<int>(3);\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   False\n    }\n    {   // مقطع كبير مقسّم: B مع 1000، و BBB مع 400,500,100\n        Node<char> aChars = new Node<char>('B');\n        Node<int> aCounts = new Node<int>(1000);\n        Node<char> bChars = new Node<char>('B', new Node<char>('B', new Node<char>('B')));\n        Node<int> bCounts = new Node<int>(400, new Node<int>(500, new Node<int>(100)));\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   True\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -3445,7 +3445,7 @@ const m10: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3564,7 +3564,7 @@ const m10: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // عقدة واحدة: -6، مع points = 6: العدد 0 ليس خسارة\n        BinNode<int> t = new BinNode<int>(-6);\n        Console.WriteLine(SafeGames(t, 6));\n        // المتوقّع:\n        //   1\n    }\n    {   // عقدة واحدة: -6، مع points = 5\n        BinNode<int> t = new BinNode<int>(-6);\n        Console.WriteLine(SafeGames(t, 5));\n        // المتوقّع:\n        //   0\n    }\n    {   // الجذر -5 وتحته 9، مع points = 4: الربح بعد الخسارة لا يساعد\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(9), -5, null);\n        Console.WriteLine(SafeGames(t, 4));\n        // المتوقّع:\n        //   0\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(new BinNode<int>(0), -4, new BinNode<int>(-2)), 3, new BinNode<int>(new BinNode<int>(9), -6, null));\n        Console.WriteLine(SafeGames(t, 2));\n        // المتوقّع:\n        //   1\n    }\n    {   // عقدة واحدة: -6، مع points = 6: العدد 0 ليس خسارة\n        BinNode<int> t = new BinNode<int>(-6);\n        Console.WriteLine(SafeGames(t, 6));\n        // المتوقّع:\n        //   1\n    }\n    {   // عقدة واحدة: -6، مع points = 5\n        BinNode<int> t = new BinNode<int>(-6);\n        Console.WriteLine(SafeGames(t, 5));\n        // المتوقّع:\n        //   0\n    }\n    {   // الجذر -5 وتحته 9، مع points = 4: الربح بعد الخسارة لا يساعد\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(9), -5, null);\n        Console.WriteLine(SafeGames(t, 4));\n        // المتوقّع:\n        //   0\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {

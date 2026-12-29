@@ -9246,7 +9246,7 @@ const m01: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(CountEven(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // قيمة واحدة فردية {7}\n        int[] A = { 7 };\n        Console.Write(CountEven(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // {0, -4}: صفر وعدد سالب\n        int[] A = { 0, -4 };\n        Console.Write(CountEven(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 3, 8, 5, 2 };\n        Console.Write(CountEven(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2\n    }\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(CountEven(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // قيمة واحدة فردية {7}\n        int[] A = { 7 };\n        Console.Write(CountEven(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // {0, -4}: صفر وعدد سالب\n        int[] A = { 0, -4 };\n        Console.Write(CountEven(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -9566,7 +9566,7 @@ const m01: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // قيمة واحدة {5}\n        int[] A = { 5 };\n        Console.Write(MinFrom(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // كل القيم متساوية {3, 3, 3}\n        int[] A = { 3, 3, 3 };\n        Console.Write(MinFrom(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n    {   // الأصغر في النهاية {4, 1, -6}\n        int[] A = { 4, 1, -6 };\n        Console.Write(MinFrom(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -6\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 6, 2, 9, 4 };\n        Console.Write(MinFrom(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2\n    }\n    {   // قيمة واحدة {5}\n        int[] A = { 5 };\n        Console.Write(MinFrom(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // كل القيم متساوية {3, 3, 3}\n        int[] A = { 3, 3, 3 };\n        Console.Write(MinFrom(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n    {   // الأصغر في النهاية {4, 1, -6}\n        int[] A = { 4, 1, -6 };\n        Console.Write(MinFrom(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -6\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -9851,7 +9851,7 @@ const m01: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(IndexOf(A, 5, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n    {   // القيمة غير موجودة: 5 في {4, 9}\n        int[] A = { 4, 9 };\n        Console.Write(IndexOf(A, 5, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n    {   // القيمة في الخلية الأخيرة: 2 في {4, 9, 2}\n        int[] A = { 4, 9, 2 };\n        Console.Write(IndexOf(A, 2, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 4, 9, 2, 9 };\n        Console.Write(IndexOf(A, 9, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(IndexOf(A, 5, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n    {   // القيمة غير موجودة: 5 في {4, 9}\n        int[] A = { 4, 9 };\n        Console.Write(IndexOf(A, 5, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n    {   // القيمة في الخلية الأخيرة: 2 في {4, 9, 2}\n        int[] A = { 4, 9, 2 };\n        Console.Write(IndexOf(A, 2, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -10081,7 +10081,7 @@ const m01: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(Average(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // قيمة واحدة {6}\n        int[] A = { 6 };\n        Console.Write(Average(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   6\n    }\n    {   // {1, 2}: معدّل غير صحيح\n        int[] A = { 1, 2 };\n        Console.Write(Average(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1.5\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 4, 7, 8 };\n        Console.Write(Average(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   6.333333333333333\n    }\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(Average(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // قيمة واحدة {6}\n        int[] A = { 6 };\n        Console.Write(Average(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   6\n    }\n    {   // {1, 2}: معدّل غير صحيح\n        int[] A = { 1, 2 };\n        Console.Write(Average(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1.5\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -10376,7 +10376,7 @@ const m01: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(Alternates(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // قيمة واحدة {-4}\n        int[] A = { -4 };\n        Console.Write(Alternates(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // {5, 0, 5}: فيها صفر\n        int[] A = { 5, 0, 5 };\n        Console.Write(Alternates(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 3, -1, 7, 2 };\n        Console.Write(Alternates(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(Alternates(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // قيمة واحدة {-4}\n        int[] A = { -4 };\n        Console.Write(Alternates(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // {5, 0, 5}: فيها صفر\n        int[] A = { 5, 0, 5 };\n        Console.Write(Alternates(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -10665,7 +10665,7 @@ const m01: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // نص فارغ\n        Console.Write(AddAfter(\"\", 'a', '*') + \"|\");\n        Console.WriteLine();\n        // المتوقّع:\n        //   |\n    }\n    {   // xyz: الرمز a غير موجود\n        Console.Write(AddAfter(\"xyz\", 'a', '*'));\n        Console.WriteLine();\n        // المتوقّع:\n        //   xyz\n    }\n    {   // aa: كل الرموز متساوية\n        Console.Write(AddAfter(\"aa\", 'a', '*'));\n        Console.WriteLine();\n        // المتوقّع:\n        //   a*a*\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Console.Write(AddAfter(\"aba\", 'a', '*'));\n        Console.WriteLine();\n        // المتوقّع:\n        //   a*ba*\n    }\n    {   // نص فارغ\n        Console.Write(AddAfter(\"\", 'a', '*') + \"|\");\n        Console.WriteLine();\n        // المتوقّع:\n        //   |\n    }\n    {   // xyz: الرمز a غير موجود\n        Console.Write(AddAfter(\"xyz\", 'a', '*'));\n        Console.WriteLine();\n        // المتوقّع:\n        //   xyz\n    }\n    {   // aa: كل الرموز متساوية\n        Console.Write(AddAfter(\"aa\", 'a', '*'));\n        Console.WriteLine();\n        // المتوقّع:\n        //   a*a*\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -10944,7 +10944,7 @@ const m01: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // n = 0\n        Console.Write(ReverseNum(0, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // منزلة واحدة: 8\n        Console.Write(ReverseNum(8, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   8\n    }\n    {   // n = 120: الصفر يصير في اليسار ولا يظهر\n        Console.Write(ReverseNum(120, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   21\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Console.Write(ReverseNum(472, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   274\n    }\n    {   // n = 0\n        Console.Write(ReverseNum(0, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // منزلة واحدة: 8\n        Console.Write(ReverseNum(8, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   8\n    }\n    {   // n = 120: الصفر يصير في اليسار ولا يظهر\n        Console.Write(ReverseNum(120, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   21\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -11276,7 +11276,7 @@ const m01: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // نصّان فارغان\n        Console.Write(Merge(\"\", \"\") + \"|\");\n        Console.WriteLine();\n        // المتوقّع:\n        //   |\n    }\n    {   // a فارغ و b هو xy\n        Console.Write(Merge(\"\", \"xy\"));\n        Console.WriteLine();\n        // المتوقّع:\n        //   xy\n    }\n    {   // رموز متساوية: aa و a\n        Console.Write(Merge(\"aa\", \"a\"));\n        Console.WriteLine();\n        // المتوقّع:\n        //   aaa\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Console.Write(Merge(\"ac\", \"bcz\"));\n        Console.WriteLine();\n        // المتوقّع:\n        //   abccz\n    }\n    {   // نصّان فارغان\n        Console.Write(Merge(\"\", \"\") + \"|\");\n        Console.WriteLine();\n        // المتوقّع:\n        //   |\n    }\n    {   // a فارغ و b هو xy\n        Console.Write(Merge(\"\", \"xy\"));\n        Console.WriteLine();\n        // المتوقّع:\n        //   xy\n    }\n    {   // رموز متساوية: aa و a\n        Console.Write(Merge(\"aa\", \"a\"));\n        Console.WriteLine();\n        // المتوقّع:\n        //   aaa\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -11534,7 +11534,7 @@ const m01: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مصفوفة فارغة: Find(A, 3, 0, -1)\n        int[] A = new int[0];\n        Console.Write(Find(A, 3, 0, -1));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n    {   // القيمة في الخلية الأولى: 2 في {2, 5, 8}\n        int[] A = { 2, 5, 8 };\n        Console.Write(Find(A, 2, 0, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // القيمة غير موجودة: 6 في {2, 5, 8}\n        int[] A = { 2, 5, 8 };\n        Console.Write(Find(A, 6, 0, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 2, 5, 8, 12, 20, 31 };\n        Console.Write(Find(A, 20, 0, 5));\n        Console.WriteLine();\n        // المتوقّع:\n        //   4\n    }\n    {   // مصفوفة فارغة: Find(A, 3, 0, -1)\n        int[] A = new int[0];\n        Console.Write(Find(A, 3, 0, -1));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n    {   // القيمة في الخلية الأولى: 2 في {2, 5, 8}\n        int[] A = { 2, 5, 8 };\n        Console.Write(Find(A, 2, 0, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // القيمة غير موجودة: 6 في {2, 5, 8}\n        int[] A = { 2, 5, 8 };\n        Console.Write(Find(A, 6, 0, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -11779,7 +11779,7 @@ const m01: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(CountRising(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // منزلتان متساويتان: IsRising(1339)\n        Console.Write(IsRising(1339));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // IsRising(0)\n        Console.Write(IsRising(0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 135, 40, 7 };\n        Console.Write(CountRising(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2\n    }\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(CountRising(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // منزلتان متساويتان: IsRising(1339)\n        Console.Write(IsRising(1339));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // IsRising(0)\n        Console.Write(IsRising(0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {

@@ -433,16 +433,33 @@ function splitTypes(text) {
   }
   return { types: types.join("\n\n"), ops };
 }
+/** The solution with one of its operations answering at once: [what, the text] of each. */
+function idleAnswers(ops, rest) {
+  return ops.flatMap(op => {
+    const m = /^(?:(?:public|private|static)\s+)*([\w<>[\]]+)\s+(\w+)\s*\(([^)]*)\)\s*\{/.exec(op);
+    if (!m || m[1] === "void") return [];
+    const [head, type, name, params] = m;
+    const given = params.split(",").map(p => p.trim().split(/\s+/)).filter(p => p[0] === type).map(p => p[1]);
+    const fixed = type === "bool" ? ["true", "false"] : type === "int" || type === "double" ? ["0", "1", "-1"] : type === "string" ? ['""'] : ["null"];
+    return [...fixed, ...given].map(v => [name + ": return " + v + ";", rest.replace(op, () => head + "\n    return " + v + ";\n}")]);
+  });
+}
 const HERE = "// ← اكتب هنا العملية المطلوبة";
 /**
  * DS6 — the learner checks the program they WROTE: a complete program with a place for the operation, the helpers and classes it needs,
- * and a `Main` with up to three of the edge cases and the output each must print. It never holds the solution. What is proven, here and
+ * and a `Main` with the exercise's own example first, then up to three of the edge cases, and the output each must print (edge cases
+ * alone let an operation pass that does nothing). It never holds the solution. What is proven, here and
  * by the real compiler, is the text AS THE LEARNER GETS IT with the operation written at its place, and nothing hidden beside it.
  */
 function checkProgram(title, sol, signature) {
-  const cases = sol.tests.filter(t => (t.code ?? sol.code) === sol.code && !t.allowError).slice(0, 3);
+  const same = t => t && (t.code ?? sol.code) === sol.code && !t.allowError;
+  const example = same(sol.prove) ? [{ given: "مثال", ...sol.prove }] : same(sol.trace) && sol.trace.run ? [{ given: "مثال", run: sol.trace.run, lib: sol.trace.lib }] : [];
+  const cases = [...example, ...sol.tests.filter(same).slice(0, 3)].map(t => {   // `printed`: what this case alone prints
+    const printed = execute(program({ code: sol.code, run: t.run, lib: t.lib ?? sol.lib, quiet: sol.quiet }), 6000).out;
+    return { ...t, printed, out: t.out ?? printed };
+  });
   if (!cases.length || !sol.code) return [];
-  const body = cases.map(t => "{   // " + t.given.replace(/[`*]/g, "") + "\n" + indent4(dedent(t.run) + (/Console\.Write\([^;]*\);\s*$/.test(t.run) ? "\nConsole.WriteLine();" : "")) + "\n    // المتوقّع:\n" + t.out.trim().split("\n").map(l => "    //   " + l).join("\n") + "\n}").join("\n");
+  const body = cases.map(t => "{   // " + t.given.replace(/[`*]/g, "") + "\n" + indent4(dedent(t.run) + (t.printed.endsWith("\n") ? "" : "\nConsole.WriteLine();")) + "\n    // المتوقّع:\n" + t.out.trim().split("\n").map(l => "    //   " + l).join("\n") + "\n}").join("\n");
   const { types, ops } = splitTypes(dedent(sol.code));
   // an operation the question itself prints (a tracing question) is given; when nothing is left to write there is nothing to check
   const flat = s => s.replace(/\/\/[^\n]*/g, "").replace(/\s+/g, ""), printed = flat(signature);
@@ -458,6 +475,12 @@ function checkProgram(title, sol, signature) {
   const out = cases.map(t => t.out.trim()).join("\n");
   const lines = s => bare(s).split("\n").map(l => l.trim()).filter(Boolean).join("\n");
   if (lines(got) !== lines(out)) throw new Error("EXERCISE «" + title + "»: the check program prints " + JSON.stringify(got) + ", not " + JSON.stringify(out));
+  // a check that an operation doing nothing passes checks nothing: each fixed answer, and each parameter given back, must be told apart
+  for (const [idle, code] of idleAnswers(write, rest)) {
+    let same = false;
+    try { same = lines(execute(program({ code: text.replace(at, () => code), quiet: sol.quiet }), 6000).out) === lines(out); } catch { /* it stops: told apart */ }
+    if (same) throw new Error("EXERCISE «" + title + "»: the check program accepts `" + idle + "`");
+  }
   const tree = /\d\([^)]*[,\d-]/.test(out);
   return [
     { ...XP("**افحص حلّك:** افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»." + (tree ? " الشجرة تُكتب هكذا: `5(3,9)` تعني أنّ قيمة الخلية 5، وابنها الأيسر 3، وابنها الأيمن 9. والعلامة `-` تعني أنّه لا يوجد ابن (أو أنّ الشجرة فارغة)." : "")), _own: "k" },

@@ -385,7 +385,7 @@ export default {
                 return Level(t.GetRight(), x, lvl + 1);
             }
 
-            // أ: فرق المستويات للزوج المتعاكس الذي ينتمي إليه num، أو 1-
+            // أ: فرق المستويات للزوج المتعاكس الذي ينتمي إليه num، أو -1
             public static int LevelGap(BinNode<int> t, int num)
             {
                 int a = Level(t, num, 0);

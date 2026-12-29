@@ -50,7 +50,7 @@ function page(u, p, x) {
     });
     blocks.push({ ...w, config: { ...w.config, runs: true }, _program: b });
   });
-  blocks.push(...[XH("سؤال مشابه من إعداد الكتاب", 2), XNOTE("ليس سؤال بجروت", "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."), ...x.similar].map(own));
+  blocks.push(...[XH("سؤال مشابه من إعداد الكتاب", 2), XNOTE("ليس سؤال بجروت", "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."), ...x.similar].map(own));
   return { ...p, blocks };
 }
 
