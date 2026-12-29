@@ -1,4 +1,4 @@
-// @vitest-environment jsdom
+// @vitest-environment happy-dom
 // SNET3 — «نسخ الأوامر» copies commands a CLI accepts, for every listing of the Cisco reference (m40); a listing of the book has no button.
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
