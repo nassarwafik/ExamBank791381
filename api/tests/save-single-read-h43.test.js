@@ -73,7 +73,7 @@ function afterFirstSubmissionRead(container, fn) {
   let fired = false; const get = container.getBlobClient.bind(container);
   container.getBlobClient = name => {
     const client = get(name), download = client.download.bind(client);
-    if (name === SNAME) client.download = async (...args) => { try { return await download(...args); } catch (e) { throw e; } finally { if (!fired) { fired = true; fn(); } } };
+    if (name === SNAME) client.download = async (...args) => { try { return await download(...args); } finally { if (!fired) { fired = true; fn(); } } };
     return client;
   };
 }
