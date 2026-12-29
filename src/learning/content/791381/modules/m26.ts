@@ -56,7 +56,7 @@ const m26: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m26-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m26-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m26/wan-vs-lan-scope", motion: false,
               source: src(207),
               title: "مخطط: نطاق LAN مقابل WAN",
@@ -123,7 +123,7 @@ const m26: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m26-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m26-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m26/frame-relay-vs-atm", motion: false,
               source: src(208),
               title: "مخطط: Frame Relay مقابل ATM",
@@ -190,7 +190,7 @@ const m26: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m26-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m26-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m26/hdlc-vs-metro", motion: false,
               source: src(209),
               title: "مخطط: HDLC مقابل Metro Ethernet",

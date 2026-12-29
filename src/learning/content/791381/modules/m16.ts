@@ -111,7 +111,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/collision-domains", motion: true,
               source: src(98),
               title: "مخطط: مجالات التصادم — Hub مقابل Switch",
@@ -180,7 +180,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/collision-domains", motion: true,
               source: src(99),
               title: "مخطط: كيف يقلّل السويتش التصادم",
@@ -261,7 +261,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l02-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l02-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/broadcast-domain", motion: true,
               source: src(100),
               title: "مخطط: مجال البث",
@@ -415,7 +415,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/stp-loop-blocking", motion: true,
               source: src(102),
               title: "مخطط: STP يحظر مسارًا زائدًا",
@@ -476,7 +476,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l03-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l03-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/half-full-duplex", motion: true,
               source: src(103),
               title: "مخطط: Half Duplex مقابل Full Duplex",
@@ -543,7 +543,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l04-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l04-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/localhost-loopback", motion: true,
               source: src(104),
               title: "مخطط: Localhost والعودة إلى الجهاز نفسه",
@@ -616,7 +616,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l04-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l04-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/apipa-fallback", motion: true,
               source: src(105),
               title: "مخطط: APIPA عند غياب DHCP",

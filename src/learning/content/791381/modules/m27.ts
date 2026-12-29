@@ -65,7 +65,7 @@ const m27: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m27-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/routing-methods-overview", motion: false,
               source: src(210),
               title: "مخطط: نظرة عامة على طرق التوجيه",
@@ -133,7 +133,7 @@ const m27: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m27-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/static-route-path", motion: true,
               source: src(211),
               title: "مخطط: المسار الثابت يحدّده المدير",
@@ -196,7 +196,7 @@ const m27: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m27-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/routing-update-types", motion: true,
               source: src(212),
               title: "مخطط: Distance Vector مقابل Link-State",
@@ -267,7 +267,7 @@ const m27: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m27-l01-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l01-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/admin-distance", motion: false,
               source: src(213),
               title: "مخطط: Metric مقابل Administrative Distance",
@@ -401,7 +401,7 @@ const m27: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m27-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/ospf-topology", motion: false,
               source: src(215),
               title: "مخطط: مثال شبكة OSPF",
@@ -636,7 +636,7 @@ const m27: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m27-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/eigrp-metric-adaptation", motion: false,
               source: src(218),
               title: "مخطط: مقياس EIGRP والتكيّف السريع",
@@ -914,7 +914,7 @@ const m27: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m27-l03-p05-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l03-p05-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/show-ip-route", motion: false,
               source: src(222),
               title: "مخطط: قراءة سطر من جدول التوجيه",

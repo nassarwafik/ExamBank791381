@@ -71,7 +71,7 @@ const m22: ContentModule = {
             {
               // ENRICHMENT (Batch 8; Reader follow-up: teacher-authorized unit-level enrichment showing the TWO DHCP
               // methods — router-as-DHCP or a dedicated DHCP server — both introduced in this unit, PDF 169–176).
-              id: "m22-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m22-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m22/dhcp-automatic-config", motion: true,
               // Teacher-enrichment evidence range: the automatic-DHCP concept prints on PDF 169; the two source
               // methods (router-as-DHCP, dedicated server) are established across the unit (PDF 169–176). The PAGE
@@ -139,7 +139,7 @@ const m22: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m22-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m22-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m22/dhcp-dora", motion: true,
               source: src(170),
               title: "مخطط: مراحل DHCP الأربع (DORA)",
@@ -199,7 +199,7 @@ const m22: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m22-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m22-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m22/dhcp-pool-excluded", motion: false,
               source: src(171),
               title: "مخطط: نطاق توزيع DHCP في المثال",
@@ -580,7 +580,7 @@ const m22: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m22-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m22-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m22/dedicated-dhcp-server", motion: false,
               source: src(176),
               title: "مخطط: توزيع DHCP من خادم مخصّص",

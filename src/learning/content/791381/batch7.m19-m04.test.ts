@@ -126,8 +126,8 @@ describe("Batch 7 — validation, identities, mapping PDF 140–157, covers PDF 
       for (const line of b.code.split("\n")) expect(line, b.id).toMatch(/^(Switch|Router)(\(config\)#|\(config-subif\)#|\(config-if\)#|\(config-if-range\)#) \S/);
       expect(b.code, b.id).not.toMatch(/%|\bshow\b|Building configuration|\[OK\]|Enter configuration|copy running|no shutdown|\bexit\b|\bend\b/);
     }
-    // a NET1 correction may name `show vtp status` (the revision check before connecting a used switch)
-    expect(JSON.stringify(allBlocks.filter(b => !CORRECTION.test(b.id)))).not.toMatch(/\bshow (vlan|vtp|running|interfaces)\b|\bhostname\b|write memory|copy run|spanning-tree|ip routing|ip default-gateway|\bsecret\b|\bline (vty|console)|vtp version|vtp pruning|transparent|revision/i);
+    // a NET1 correction may name `show vtp status` (the revision check before connecting a used switch); the block field `revision` is not the VTP word
+    expect(JSON.stringify(allBlocks.filter(b => !CORRECTION.test(b.id)), (k, v) => (k === "revision" ? undefined : v))).not.toMatch(/\bshow (vlan|vtp|running|interfaces)\b|\bhostname\b|write memory|copy run|spanning-tree|ip routing|ip default-gateway|\bsecret\b|\bline (vty|console)|vtp version|vtp pruning|transparent|revision/i);
   });
 });
 

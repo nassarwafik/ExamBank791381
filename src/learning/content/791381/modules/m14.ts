@@ -96,7 +96,7 @@ const m14: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m14-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m14-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m14/protocol-agreement", motion: true,
               source: src(87),
               title: "مخطط: البروتوكول قواعد متّفق عليها",
@@ -170,7 +170,7 @@ const m14: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m14-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m14-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m14/dns-http-dhcp", motion: true,
               source: src(88),
               title: "مخطط: تسلسل DHCP ثم DNS ثم HTTP",
@@ -288,7 +288,7 @@ const m14: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m14-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m14-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m14/ssh-vs-telnet", motion: true,
               source: src(90),
               title: "مخطط: SSH مقابل Telnet",
@@ -484,7 +484,7 @@ const m14: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m14-l03-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m14-l03-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m14/protocols-by-transport", motion: true,
               source: src(92),
               title: "مخطط: البروتوكولات حسب نوع النقل",

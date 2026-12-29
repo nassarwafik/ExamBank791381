@@ -85,7 +85,7 @@ const m06: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m06-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m06-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m06/acl-gate", motion: true,
               source: src(223),
               title: "مخطط: ACL — بوابة Permit / Deny",
@@ -152,7 +152,7 @@ const m06: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content.
-              id: "m06-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m06-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m06/standard-acl-source", motion: true,
               source: src(224),
               title: "مخطط: Standard ACL — القرار على المصدر",
@@ -401,7 +401,7 @@ const m06: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content.
-              id: "m06-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m06-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m06/extended-acl-decision", motion: true,
               source: src(227),
               title: "مخطط: Extended ACL — أربعة معايير",

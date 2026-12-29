@@ -74,7 +74,7 @@ const m04: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m04-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m04-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m04/inter-switch-trunk-ports", motion: false,
               source: src(146),
               title: "مخطط: منافذ الربط بين السويتشات",
@@ -143,7 +143,7 @@ const m04: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m04-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m04-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m04/trunk-multi-vlan", motion: false,
               source: src(147),
               title: "مخطط: Trunk — كابل واحد يحمل عدة VLAN",
@@ -326,7 +326,7 @@ const m04: ContentModule = {
             },
             {
               // ENRICHMENT (Reader follow-up): teacher-requested network diagram — Sw6 ↔ Router trunk topology.
-              id: "m04-l01-p05-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m04-l01-p05-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m04/sw6-router-trunk", motion: false,
               source: src(150),
               title: "مخطط الشبكة: Sw6 مع الراوتر عبر Trunk",
@@ -403,7 +403,7 @@ const m04: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m04-l02-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m04-l02-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m04/router-on-a-stick", motion: false,
               source: src(151),
               title: "مخطط: Router on a Stick — واجهتان فرعيّتان",
@@ -468,7 +468,7 @@ const m04: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m04-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m04-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m04/dot1q-tag-frame", motion: true,
               source: src(152),
               title: "مخطط: Dot1Q يضع Tag يحمل رقم VLAN",
@@ -598,7 +598,7 @@ const m04: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m04-l02-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m04-l02-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m04/subinterfaces-vlan10-20", motion: false,
               source: src(154),
               title: "مخطط الشبكة: Router on a Stick — VLAN 10 / 20",
@@ -669,7 +669,7 @@ const m04: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m04-l02-p05-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m04-l02-p05-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m04/subinterfaces-vlan30-40", motion: false,
               source: src(155),
               title: "مخطط: واجهات فرعية — VLAN 30 / 40",
@@ -749,7 +749,7 @@ const m04: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m04-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m04-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m04/inter-vlan-flow", motion: true,
               source: src(156),
               title: "مخطط: رحلة الحزمة بين VLAN عبر الراوتر",

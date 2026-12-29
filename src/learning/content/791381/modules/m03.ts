@@ -111,7 +111,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/cli-interface", motion: true,
               source: src(121),
               title: "مخطط: CLI — واجهة الأوامر",
@@ -180,7 +180,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l01-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l01-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/cli-mode-ladder", motion: true,
               source: src(122),
               title: "مخطط: الدخول إلى وضع البرمجة",
@@ -250,7 +250,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/switch-ports-map", motion: true,
               source: src(123),
               title: "مخطط: منافذ السويتش من الأمام",
@@ -327,7 +327,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/switch-ports-map", motion: true,
               source: src(124),
               title: "مخطط: اختيار المنفذ قبل البرمجة",
@@ -411,7 +411,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l02-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l02-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/vlan-segmentation", motion: true,
               source: src(125),
               title: "مخطط: سويتش واحد مقسّم منطقيًا",
@@ -485,7 +485,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/vlan-access-trunk-terms", motion: true,
               source: src(126),
               title: "مخطط: Access مقابل Trunk",
@@ -551,7 +551,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l02-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l02-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/vlan-segmentation", motion: true,
               source: src(127),
               title: "مخطط: فكرة VLAN — فصل الأقسام منطقيًا",
@@ -629,7 +629,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l02-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l02-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/vlan-example-topology", motion: true,
               source: src(128),
               title: "مخطط: جدول مثال VLAN — أي جهاز في أي VLAN",
@@ -695,7 +695,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l02-p05-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l02-p05-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/vlan-example-topology", motion: true,
               source: src(129),
               title: "مخطط: توزيع الأجهزة على VLAN",
@@ -777,7 +777,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/create-vlan", motion: true,
               source: src(130),
               title: "مخطط: إنشاء VLAN بالأمر vlan",
@@ -857,7 +857,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l03-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l03-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/access-port-assignment", motion: true,
               source: src(131),
               title: "مخطط: ربط المنفذ بـ VLAN",
@@ -920,7 +920,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l03-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l03-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/access-port-assignment", motion: true,
               source: src(132),
               title: "مخطط: Access Port — جهاز واحد في VLAN واحدة",
@@ -989,7 +989,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l03-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l03-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/svi-interface", motion: true,
               source: src(133),
               title: "مخطط: الواجهة المنطقية SVI",
@@ -1055,7 +1055,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l03-p05-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l03-p05-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/svi-gateway", motion: true,
               source: src(134),
               title: "مخطط: Gateway — الخروج إلى الشبكات الأخرى",
@@ -1137,7 +1137,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l04-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l04-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/tagged-untagged-native", motion: true,
               source: src(135),
               title: "مخطط: Tagged و Untagged و Native",
@@ -1206,7 +1206,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l04-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l04-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/tagged-untagged-native", motion: true,
               source: src(136),
               title: "مخطط: إعداد Native VLAN",
@@ -1275,7 +1275,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l04-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l04-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/tagged-untagged-native", motion: true,
               source: src(137),
               title: "مخطط: إعداد Tagged VLAN عبر Trunk",
@@ -1397,7 +1397,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l04-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l04-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/access-port-assignment", motion: true,
               source: src(138),
               title: "مخطط: إعداد Untagged / Access",

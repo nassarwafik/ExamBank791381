@@ -173,7 +173,7 @@ const m13: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m13-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m13-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m13/osi-seven-layers", motion: true,
               source: src(78),
               title: "مخطط: طبقات OSI السبع — إرسال من 7 إلى 1 واستقبال من 1 إلى 7",
@@ -452,7 +452,7 @@ const m13: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m13-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m13-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m13/tcpip-layers", motion: true,
               source: src(82),
               title: "مخطط: طبقات TCP/IP الأربع",
@@ -540,7 +540,7 @@ const m13: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m13-l02-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m13-l02-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m13/osi-vs-tcpip", motion: true,
               source: src(83),
               title: "مخطط: مقارنة OSI وTCP/IP",
@@ -627,7 +627,7 @@ const m13: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m13-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m13-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m13/tcp-vs-udp", motion: true,
               source: src(84),
               title: "مخطط: TCP مقابل UDP",

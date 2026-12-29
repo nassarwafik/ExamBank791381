@@ -68,7 +68,7 @@ const m05: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m05-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m05-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m05/cisco-cli-overview", motion: false,
               source: src(192),
               title: "مخطط: إدارة أجهزة Cisco عبر CLI",
@@ -511,7 +511,7 @@ const m05: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m05-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m05-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m05/show-commands-map", motion: false,
               source: src(198),
               title: "مخطط: خريطة أوامر الفحص show",
