@@ -3361,7 +3361,7 @@ const m02: ContentModule = {
                 ],
                 "alternative": {
                   "why": "الفحص `Sod` في كل حلقة ليس ضروريًّا للنتيجة. إذا لم يكن `x` في الشجرة الجزئية، لا أحد يضيف شيئًا والمجموع 0 أصلًا. بلا هذا الفحص نمرّ على كل حلقة مرة واحدة فقط: `O(n)`.",
-                  "code": "public static int SumParents(BinNode<int> root, int x)\n{\n    if (root == null)\n        return 0;\n    int sum = SumParents(root.GetLeft(), x) + SumParents(root.GetRight(), x);\n    bool isParent = (root.GetLeft() != null && root.GetLeft().GetValue() == x) ||\n                    (root.GetRight() != null && root.GetRight().GetValue() == x);\n    if (isParent)\n        sum += root.GetValue();\n    return sum;\n}"
+                  "code": "public static int SumParents(BinNode<int> root, int x)\n{\n    if (root == null)\n        return 0;\n    int sum = SumParents(root.GetLeft(), x) + SumParents(root.GetRight(), x);\n    bool atLeft = root.GetLeft() != null && root.GetLeft().GetValue() == x;\n    bool atRight = root.GetRight() != null && root.GetRight().GetValue() == x;\n    if (atLeft || atRight)\n        sum += root.GetValue();\n    return sum;\n}"
                 },
                 "runs": true
               },

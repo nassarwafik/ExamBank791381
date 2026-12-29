@@ -359,9 +359,9 @@ export default {
             if (root == null)
                 return 0;
             int sum = SumParents(root.GetLeft(), x) + SumParents(root.GetRight(), x);
-            bool isParent = (root.GetLeft() != null && root.GetLeft().GetValue() == x) ||
-                            (root.GetRight() != null && root.GetRight().GetValue() == x);
-            if (isParent)
+            bool atLeft = root.GetLeft() != null && root.GetLeft().GetValue() == x;
+            bool atRight = root.GetRight() != null && root.GetRight().GetValue() == x;
+            if (atLeft || atRight)
                 sum += root.GetValue();
             return sum;
         }`,
