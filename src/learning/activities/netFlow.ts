@@ -48,7 +48,7 @@ export function readNetFlow(config: unknown): NetFlowConfig | null {
   }
   for (const l of config.links) if (!obj(l) || !ids.has(l.a) || !ids.has(l.b)) return null;
   for (const s of config.scenarios) {
-    if (!obj(s) || typeof s.label !== "string" || !Array.isArray(s.steps) || !s.steps.length) return null;
+    if (!obj(s) || typeof s.id !== "string" || typeof s.label !== "string" || !Array.isArray(s.steps) || !s.steps.length) return null;
     for (const t of s.steps) {
       if (!obj(t) || !ids.has(t.at) || typeof t.note !== "string" || (t.to !== undefined && (!texts(t.to) || !t.to.every(x => ids.has(x)))) || (t.ask !== undefined && badAsk(t.ask))) return null;
       if (t.fields !== undefined && !(Array.isArray(t.fields) && t.fields.every(f => obj(f) && typeof f.name === "string" && typeof f.value === "string"))) return null;
