@@ -201,7 +201,7 @@ const m27: ContentModule = {
               source: src(212),
               title: "مخطط: Distance Vector مقابل Link-State",
               alt: "مخطط متحرّك يقارن Distance Vector الذي يرسل تحديثات دورية (مثل EIGRP) بـ Link-State الذي يرسل تحديثًا عند التغيير ويبني خريطة كاملة (مثل OSPF).",
-              caption: "‏Distance Vector يرسل دوريًا · Link-State يرسل عند التغيير.",
+              caption: "بحسب بطاقتي الكتاب: Distance Vector يرسل دوريًا (مثل RIP) · Link-State يرسل عند التغيير.",
             },
             {
               id: "m27-l01-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
