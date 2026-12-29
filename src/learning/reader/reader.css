@@ -109,6 +109,9 @@
 .learning-reader-page.is-calm .learning-reader-block.is-enrichment.kind-heading{ margin-block-start:var(--eb-space-3); }
 .learning-reader-page.is-calm .learning-reader-block.is-enrichment.kind-heading:first-child{ margin-block-start:0; }
 
+/* CS5 — the shell controls of an activity («إعادة تعيين») are full-size targets on every touch screen, not only on a phone. */
+@media (pointer:coarse){ .learning-reader-page .learning-activity-head .eb-button{ min-block-size:44px; } }
+
 /* Callout */
 /* Phase 12A — one calm box language for every callout kind: a soft tint, a 4px accent bar and a LABEL in the kind's
    colour (تذكّر / مهم / تنبيه / نصيحة / الخلاصة) so a student tells them apart at a glance; the body reads at the
