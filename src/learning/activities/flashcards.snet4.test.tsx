@@ -32,7 +32,9 @@ describe("flashcards", () => {
     expect(screen.getByText("عرفت 1 من 2")).toBeTruthy();
     expect(screen.getByText("HTTP")).toBeTruthy();
     press("أظهر الجواب"); press("عرفتها");
-    expect(screen.getByRole("status").textContent).toContain("راجع هذه مرة أخرى");
+    const card = screen.getByRole("group");
+    expect(card.textContent).toContain("راجع هذه مرة أخرى");
+    expect(document.activeElement).toBe(card);   // the last button is gone: the focus is on the end message
     expect(screen.getByText("HTTP")).toBeTruthy();
     expect(screen.queryByText("SSH")).toBeNull();
   });
