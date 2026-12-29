@@ -5877,28 +5877,28 @@ const m03: ContentModule = {
        "reveal": true,
        "question": {
         "kind": "multipleChoice",
-        "prompt": "ماذا يحدث إذا حذفنا السطر \u2066Node<int> Next = Pos.GetNext();\u2069 وكتبنا في آخر الحلقة \u2066Pos = Pos.GetNext();\u2069؟",
+        "prompt": "نفّذنا \u2066Reverse\u2069 على السلسلة \u2066[2,5,9]\u2069، لكن حذفنا السطر \u2066Node<int> Next = Pos.GetNext();\u2069 وكتبنا في آخر الحلقة \u2066Pos = Pos.GetNext();\u2069. أي سلسلة تعيد العملية؟",
         "options": [
          {
           "id": "o1",
-          "text": "لا شيء، النتيجة نفسها"
+          "text": "\u2066[9,5,2]\u2069"
          },
          {
           "id": "o2",
-          "text": "نرجع إلى الجزء المعكوس ونفقد بقية السلسلة",
-          "correct": true
+          "text": "\u2066[2,5,9]\u2069"
          },
          {
           "id": "o3",
-          "text": "السلسلة تبقى كما كانت"
+          "text": "\u2066[2]\u2069",
+          "correct": true
          },
          {
           "id": "o4",
-          "text": "خطأ في الترجمة"
+          "text": "لا تعيد شيئًا: الحلقة لا تتوقّف"
          }
         ],
         "feedback": {
-         "explanation": "بعد \u2066Pos.SetNext(Done)\u2069 يشير \u2066Pos.GetNext()\u2069 إلى الجزء المعكوس، لا إلى بقية السلسلة."
+         "explanation": "في الدورة الأولى \u2066Done\u2069 يساوي \u2066null\u2069. بعد \u2066Pos.SetNext(Done)\u2069 لا شيء بعد الخلية 2، فيعيد \u2066Pos.GetNext()\u2069 القيمة \u2066null\u2069 وتتوقّف الحلقة. ضاعت الخليتان 5 و 9."
         }
        },
        "origin": "teacher-enrichment"
