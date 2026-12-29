@@ -218,10 +218,6 @@ const m04: ContentModule = {
               ],
             },
             {
-              id: "m04-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "إذا لم يقف القناع عند خانة كاملة", style: "strong" }, { text: " نحوّل الخانة الأخيرة إلى ثنائي ونعدّ الآحاد. مثال: " }, { text: "255.255.255.240", style: "code" }, { text: "، والرقم 240 هو " }, { text: "11110000", style: "code" }, { text: " وفيه 4 آحاد، إذن القناع " }, { text: "/28", style: "code" }, { text: ". يبقى 4 بتات للأجهزة: " }, { text: "16 − 2 = 14", style: "code" }, { text: " جهازًا." }],
-            },
-            {
               id: "m04-l01-p04-table", type: "table", origin: "book",
               headers: ["الصيغة", "قناع الشبكة", "عدد بتات الشبكة", "عدد الأجهزة تقريبًا"],
               rows: [
@@ -234,6 +230,10 @@ const m04: ContentModule = {
             {
               id: "m04-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "من أين يأتي عدد الأجهزة؟", style: "strong" }, { text: " بتات الجهاز = 32 ناقص الرقم بعد الشرطة. عدد الأجهزة = 2 أس بتات الجهاز، ناقص 2 (عنوان الشبكة وعنوان البث). مثال " }, { text: "/24", style: "code" }, { text: ": يبقى 8 بتات، إذن " }, { text: "256 − 2 = 254", style: "code" }, { text: " جهازًا. ومع " }, { text: "/16", style: "code" }, { text: " العدد 65,534." }],
+            },
+            {
+              id: "m04-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "إذا لم يقف القناع عند خانة كاملة", style: "strong" }, { text: " نحوّل الخانة التي ليست 255 ولا 0 إلى ثنائي ونعدّ الآحاد. مثال: " }, { text: "255.255.255.240", style: "code" }, { text: ": كل 255 فيها 8 آحاد، أي 24، والرقم 240 هو " }, { text: "11110000", style: "code" }, { text: " وفيه 4 آحاد، إذن القناع " }, { text: "/28", style: "code" }, { text: " لأن 24 + 4 = 28. يبقى 4 بتات للأجهزة: " }, { text: "16 − 2 = 14", style: "code" }, { text: " جهازًا." }],
             },
             {
               id: "m04-l01-p04-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",

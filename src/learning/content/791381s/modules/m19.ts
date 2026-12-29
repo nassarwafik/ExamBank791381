@@ -530,8 +530,8 @@ const m19: ContentModule = {
               id: "m19-l02-p01-q05", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
                 kind: "multipleChoice", prompt: "ماذا يحدث إذا كان أحد طرفي الكابل Trunk والآخر ليس Trunk؟",
-                options: [{ id: "a", text: "لن تمرّ VLAN بينهما", correct: true }, { id: "b", text: "تمرّ كل VLAN بشكل عادي" }, { id: "c", text: "تمرّ VLAN 10 فقط" }, { id: "d", text: "يصبح الطرفان Access تلقائيًا" }],
-                feedback: { explanation: "إذا كان أحد الطرفين Trunk والآخر ليس Trunk، لن تمرّ VLAN بينهما. يجب أن يكون الإعداد متّفقًا من الجهتين." },
+                options: [{ id: "a", text: "يصبح الإعداد خاطئًا، ولا تمرّ كل الـ VLAN بينهما", correct: true }, { id: "b", text: "تمرّ كل VLAN بشكل عادي" }, { id: "c", text: "تزيد سرعة الكابل" }, { id: "d", text: "يصبح الطرفان Access تلقائيًا" }],
+                feedback: { explanation: "إذا كان أحد الطرفين Trunk والآخر Access فالإعداد خاطئ: تمرّ شبكة واحدة على الأكثر بلا Tag، وباقي الـ VLAN لا تمرّ. يجب أن يكون الطرفان Trunk." },
               },
             },
             {

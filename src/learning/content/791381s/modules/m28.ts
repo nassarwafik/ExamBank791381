@@ -284,7 +284,7 @@ const m28: ContentModule = {
             },
             {
               id: "m28-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "للفحص:", style: "strong" }, { text: " " }, { text: "show ip ospf neighbor", style: "code" }, { text: " يعرض الجيران، و" }, { text: "show ip route", style: "code" }, { text: " يعرض الشبكات البعيدة بالحرف O. ولحساب Wildcard نطرح كل خانة من 255: القناع " }, { text: "255.255.255.192", style: "code" }, { text: " يصبح " }, { text: "0.0.0.63", style: "code" }, { text: "." }],
+              spans: [{ text: "للفحص:", style: "strong" }, { text: " " }, { text: "show ip ospf neighbor", style: "code" }, { text: " يعرض الجيران، و" }, { text: "show ip route", style: "code" }, { text: " يعرض الشبكات البعيدة بالحرف O. ومثال آخر على Wildcard: القناع " }, { text: "255.255.255.192", style: "code" }, { text: " يصبح " }, { text: "0.0.0.63", style: "code" }, { text: "، لأن 255 − 192 = 63." }],
             },
           ],
         },

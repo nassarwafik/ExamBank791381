@@ -367,7 +367,7 @@ const m08: ContentModule = {
             },
             {
               id: "m08-l02-p01-q09", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "في جدول وحدات التخزين، كل وحدة أكبر من التي قبلها 1024 ضعفًا بلا أي استثناء.", answer: false, feedback: { explanation: "من وحدة إلى الوحدة الأكبر منها نضرب في 1024، ما عدا أول خطوة: البايت = 8 بت." } },
+              question: { kind: "trueFalse", prompt: "في جدول وحدات التخزين، كل وحدة أكبر من التي قبلها 1024 ضعفًا بلا أي استثناء.", answer: false, feedback: { explanation: "كل وحدة تساوي 1024 من الوحدة التي قبلها، ما عدا البايت: البايت = 8 بت. مثال: 1 MB = 1024 KB." } },
             },
             {
               id: "m08-l02-p01-q10", type: "practice", origin: "teacher-enrichment", reveal: true,

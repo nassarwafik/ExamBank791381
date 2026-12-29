@@ -158,7 +158,7 @@ const m25: ContentModule = {
             },
             {
               id: "m25-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "الأمران " }, { text: "line console 0", style: "code" }, { text: " و" }, { text: "line vty 0 4", style: "code" }, { text: " " }, { text: "يفتحان إعدادات الخط فقط", style: "strong" }, { text: ". الحماية تتمّ بعد سطرين: " }, { text: "password", style: "code" }, { text: " ثم " }, { text: "login", style: "code" }, { text: ". وفي الجدول أوامر من أوضاع مختلفة: " }, { text: "switchport", style: "code" }, { text: " داخل المنفذ، و" }, { text: "encapsulation", style: "code" }, { text: " داخل المنفذ الفرعي، والباقي في وضع الإعدادات العامة." }],
+              spans: [{ text: "الأمران " }, { text: "line console 0", style: "code" }, { text: " و" }, { text: "line vty 0 4", style: "code" }, { text: " " }, { text: "يفتحان إعدادات الخط فقط", style: "strong" }, { text: ". الحماية تتمّ بعد سطرين: " }, { text: "password", style: "code" }, { text: " ثم " }, { text: "login", style: "code" }, { text: ". وفي الجدول أوامر من أوضاع مختلفة: " }, { text: "switchport", style: "code" }, { text: " داخل المنفذ، و" }, { text: "encapsulation", style: "code" }, { text: " و" }, { text: "ip address", style: "code" }, { text: " داخل المنفذ الفرعي، والباقي في وضع الإعدادات العامة." }],
             },
             {
               id: "m25-l01-p02-sim-portsec", type: "simulation", origin: "teacher-enrichment",

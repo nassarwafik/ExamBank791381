@@ -443,7 +443,7 @@ const m35: ContentModule = {
             },
             {
               id: "m35-l01-p07-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "في آخر كل قائمة سطر مخفي يمنع الباقي. لذلك القائمة 100 تسمح بـ HTTP فقط، وتمنع DNS وHTTPS وping. للسماح بالباقي نضيف: " }, { text: "access-list 100 permit ip any any", style: "code" }, { text: "." }],
+              spans: [{ text: "في آخر كل قائمة سطر مخفي يمنع الباقي. لذلك القائمة 100 تسمح بـ HTTP فقط، وتمنع DNS وHTTPS وping. نضيف سطر سماح لكل خدمة نحتاجها، مثل: " }, { text: "access-list 100 permit tcp any any eq 443", style: "code" }, { text: "." }],
             },
             {
               id: "m35-l01-p07-sim", type: "simulation", origin: "teacher-enrichment",

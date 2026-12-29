@@ -113,7 +113,7 @@ const m33: ContentModule = {
             },
             {
               id: "m33-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "إذا لم يقف القناع عند خانة كاملة", style: "strong" }, { text: " نحسب القفزة = 256 ناقص الخانة الأخيرة في القناع. مثال " }, { text: "192.168.1.70/26", style: "code" }, { text: ": القناع " }, { text: "255.255.255.192", style: "code" }, { text: " والقفزة 64. الشبكة " }, { text: "192.168.1.64", style: "code" }, { text: "، وأول جهاز " }, { text: "192.168.1.65", style: "code" }, { text: "، وآخر جهاز " }, { text: "192.168.1.126", style: "code" }, { text: "، والبث " }, { text: "192.168.1.127", style: "code" }, { text: "، وعدد الأجهزة 62." }],
+              spans: [{ text: "إذا لم يقف القناع عند خانة كاملة", style: "strong" }, { text: " نحسب القفزة = 256 ناقص الخانة التي ليست 255 ولا 0 في القناع. مثال " }, { text: "192.168.1.70/26", style: "code" }, { text: ": القناع " }, { text: "255.255.255.192", style: "code" }, { text: " والقفزة 64. الشبكة " }, { text: "192.168.1.64", style: "code" }, { text: "، وأول جهاز " }, { text: "192.168.1.65", style: "code" }, { text: "، وآخر جهاز " }, { text: "192.168.1.126", style: "code" }, { text: "، والبث " }, { text: "192.168.1.127", style: "code" }, { text: "، وعدد الأجهزة 62." }],
             },
             { id: "m33-l01-p02-method-h", type: "heading", origin: "book", level: 3, text: "طريقة الحل للعنوان 192.168.1.25/24:" },
             {

@@ -163,7 +163,7 @@ const m20: ContentModule = {
             },
             {
               id: "m20-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "PAN اسم عام للشبكة الشخصية، وقد تكون بكابل USB. إذا كانت بلا كابل نسمّيها WPAN. لذلك " }, { text: "جواب البلوتوث في الامتحان: WPAN", style: "strong" }, { text: "." }],
+              spans: [{ text: "PAN اسم عام للشبكة الشخصية، وقد تكون بكابل USB. إذا كانت بلا كابل نسمّيها WPAN. لذلك إذا ظهر WPAN بين الخيارات فهو الجواب الأدقّ للبلوتوث، وإذا لم يظهر نختار PAN." }],
             },
             {
               // ENRICHMENT: SVG of the table — the four types placed from the nearest to the widest, with the table's examples.

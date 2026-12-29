@@ -138,10 +138,6 @@ const m06: ContentModule = {
               spans: [{ text: "هذه الأشكال تستعمل جهازًا مركزيًا مثل السويتش. إذا تعطّل حاسوب واحد، تبقى باقي الأجهزة تعمل بشكل عادي." }],
             },
             {
-              id: "m06-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "عيب شكل Star:", style: "strong" }, { text: " إذا تعطّل السويتش المركزي لا تستطيع الأجهزة الموصولة به أن تتواصل. وفي شكل Bus إذا انقطع الخط المشترك تتعطّل الشبكة." }],
-            },
-            {
               id: "m06-l01-p03-drawing", type: "diagram", origin: "book",
               src: "/learning-assets/791381s/ceb1b31fe9b1c0b3.png",
               alt: "ثلاث رسومات: أربعة حواسيب متصلة بجهاز في الوسط مكتوب عليه «Switch»؛ جهاز في الأعلى يتفرّع إلى جهازين، وكل منهما يتفرّع إلى حاسوبين؛ خط مشترك عليه جهازان، وكل جهاز متصل بحاسوبين.",
@@ -153,6 +149,10 @@ const m06: ContentModule = {
                 { id: "m06-l01-p03-c2", term: "Tree · الشجرة", text: [{ text: "شبكة على شكل مستويات (طبقات) فوق بعضها." }] },
                 { id: "m06-l01-p03-c3", term: "Hybrid · المختلطة", text: [{ text: "دمج أكثر من نوع في شبكة واحدة (مثل Bus + Star)." }] },
               ],
+            },
+            {
+              id: "m06-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "عيب شكل Star:", style: "strong" }, { text: " إذا تعطّل السويتش المركزي لا تستطيع الأجهزة الموصولة به أن تتواصل. وفي شكل Bus إذا انقطع الخط المشترك تتعطّل الشبكة." }],
             },
             {
               id: "m06-l01-p03-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",

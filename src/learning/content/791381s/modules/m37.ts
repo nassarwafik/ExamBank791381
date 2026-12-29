@@ -135,6 +135,7 @@ const PORTSEC = build({
     { id: "max", label: "SW1: جهاز واحد فقط على f0/1 (maximum 1)", weight: 1, kind: "switch.portSecurityMaximum", deviceId: "sw1", interface: "f0/1", value: 1 },
     { id: "sticky", label: "SW1: Sticky MAC على f0/1", weight: 1, kind: "switch.portSecuritySticky", deviceId: "sw1", interface: "f0/1", value: true },
     { id: "viol", label: "SW1: المخالفة على f0/1 = restrict", weight: 1, kind: "switch.portSecurityViolation", deviceId: "sw1", interface: "f0/1", value: "restrict" },
+    { id: "max2", label: "SW1: جهاز واحد فقط على f0/2 (maximum 1)", weight: 1, kind: "switch.portSecurityMaximum", deviceId: "sw1", interface: "f0/2", value: 1 },
     { id: "sticky2", label: "SW1: Sticky MAC على f0/2", weight: 1, kind: "switch.portSecuritySticky", deviceId: "sw1", interface: "f0/2", value: true },
     { id: "viol2", label: "SW1: المخالفة على f0/2 = restrict", weight: 1, kind: "switch.portSecurityViolation", deviceId: "sw1", interface: "f0/2", value: "restrict" },
     reach("ping", "PC1 ما زال يصل إلى PC2", "pc1", "pc2"),

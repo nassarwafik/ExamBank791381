@@ -181,7 +181,7 @@ const m03: ContentModule = {
             },
             {
               id: "m03-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "قاعدة «لا ينتهي بـ 0 أو 255» صحيحة مع القناع ", style: "strong" }, { text: "/24", style: "code" }, { text: ".", style: "strong" }, { text: " القاعدة العامة: ننظر إلى جزء الجهاز كله. إذا كان كله أصفارًا فهو عنوان الشبكة، وإذا كان كله 255 فهو عنوان البث. لذلك " }, { text: "10.0.255.0/8", style: "code" }, { text: " عنوان صالح لجهاز. وكل عنوان يبدأ بـ 224 أو أكثر لا نعطيه لحاسوب." }],
+              spans: [{ text: "قاعدة «لا ينتهي بـ 0 أو 255» صحيحة مع القناع ", style: "strong" }, { text: "/24", style: "code" }, { text: ".", style: "strong" }, { text: " القاعدة العامة: ننظر إلى جزء الجهاز كله. إذا كان كله أصفارًا فهو عنوان الشبكة، وإذا كانت كل بتاته 1 فهو عنوان البث. لذلك " }, { text: "10.0.255.0/8", style: "code" }, { text: " عنوان صالح لجهاز. وكل عنوان يبدأ بـ 224 أو أكثر لا نعطيه لحاسوب." }],
             },
             {
               id: "m03-l01-p04-warning", type: "callout", origin: "book", kind: "warning", title: "انتبه!",
