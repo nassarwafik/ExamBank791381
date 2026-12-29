@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Cell, Frame, Group, Line, Title } from "../../kit";
 
 /**
  * «ما هو Trunk؟» (Book 791381, PDF 147) — ONE cable between Switch 1 and Switch 2 carries VLAN 10, 20 and 30; every frame keeps its
@@ -11,43 +12,39 @@ const START_X = 106, LANE_Y = 74;
 const parkedX = (i: number) => 118 + i * 72;
 const SW = (y: number, h: number) => [1, 2].map(n => (
   <g key={n}>
-    <rect className="eb-visual-switch-box" x={n === 1 ? 6 : 302} y={y} width="72" height={h} rx="6" />
-    <text className="eb-visual-node-label is-inverse" x={n === 1 ? 42 : 338} y={y + h / 2} textAnchor="middle" dominantBaseline="central">Switch {n}</text>
+    <Cell c="switch-box" x={n === 1 ? 6 : 302} y={y} w={72} h={h} r={6} t="node-label is-inverse">Switch {n}</Cell>
   </g>
 ));
-export default function TrunkMultiVlan({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+export default function TrunkMultiVlan({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 230"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-node-label" x="190" y="20" textAnchor="middle" style={{ fontSize: 14.5 }}>‏Trunk: كابل واحد يحمل عدة VLAN</text>
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 230">
+      <Title>‏Trunk: كابل واحد يحمل عدة VLAN</Title>
       <g data-trunk="1">
-        <line className="eb-visual-link is-strong" x1="78" y1={LANE_Y} x2="302" y2={LANE_Y} style={{ strokeWidth: 5 }} />
-        <text className="eb-visual-zone-label" x="190" y="48" textAnchor="middle" style={{ fontSize: 13 }}>Trunk</text>
+        <Line x1={78} y1={LANE_Y} x2={302} y2={LANE_Y} style={{ strokeWidth: 5 }} />
+        <Base c="zone-label" x={190} y={48} s={13}>Trunk</Base>
       </g>
       {/* the leading frame (VLAN 30) leaves first; each rests at its own place on the cable */}
       {VLANS.map((v, i) => (
-        <g key={v} data-tagvlan={v} className="eb-visual-packet" transform={`translate(${reducedMotion ? parkedX(i) : START_X} ${LANE_Y})`}>
-          <rect x="-28" y="-14" width="56" height="28" rx="5" style={{ stroke: "var(--eb-surface)", strokeWidth: 1.5 }} />
-          <text className="eb-visual-node-label is-inverse" x="0" y="0" textAnchor="middle" dominantBaseline="central">Tag {v}</text>
+        <Group key={v} data-tagvlan={v} c="packet" transform={`translate(${reducedMotion ? parkedX(i) : START_X} ${LANE_Y})`}>
+          <Cell x={-28} y={-14} w={56} h={28} r={5} style={{ stroke: "var(--eb-surface)", strokeWidth: 1.5 }} t="node-label is-inverse">Tag {v}</Cell>
           {!reducedMotion && (
             <animateTransform attributeName="transform" type="translate" begin={`${0.3 + (2 - i) * 0.7}s`} dur={`${0.5 + i * 0.6}s`}
               fill="freeze" from={`${START_X} ${LANE_Y}`} to={`${parkedX(i)} ${LANE_Y}`} />
           )}
-        </g>
+        </Group>
       ))}
       {SW(LANE_Y - 18, 36)}
-      <text className="eb-visual-caption-svg" x="190" y="112" textAnchor="middle">VLAN 10 · VLAN 20 · VLAN 30</text>
+      <Base c="caption-svg" x={190} y={112}>VLAN 10 · VLAN 20 · VLAN 30</Base>
 
-      <line className="eb-visual-divider" x1="8" y1="126" x2="372" y2="126" />
-      <text className="eb-visual-node-label" x="190" y="146" textAnchor="middle">‏بدون Trunk: كابل منفصل لكل VLAN</text>
+      <Line c="divider" x1={8} y1={126} x2={372} y2={126} />
+      <Base x={190} y={146}>‏بدون Trunk: كابل منفصل لكل VLAN</Base>
       {VLANS.map((v, i) => (
         <g key={v}>
-          <line className="eb-visual-link is-strong" x1="78" y1={168 + i * 22} x2="302" y2={168 + i * 22} />
-          <rect x="156" y={159 + i * 22} width="68" height="18" rx="4" style={{ fill: "var(--eb-surface-2)" }} />
-          <text className="eb-visual-node-label" x="190" y={168 + i * 22} textAnchor="middle" dominantBaseline="central">VLAN {v}</text>
+          <Line x1={78} y1={168 + i * 22} x2={302} y2={168 + i * 22} />
+          <Cell x={156} y={159 + i * 22} w={68} h={18} r={4} style={{ fill: "var(--eb-surface-2)" }}>VLAN {v}</Cell>
         </g>
       ))}
       {SW(156, 68)}
-    </svg>
+    </Frame>
   );
 }

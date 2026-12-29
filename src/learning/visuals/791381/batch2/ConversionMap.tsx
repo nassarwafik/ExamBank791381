@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Frame, Line, Link, Mid, Txt } from "../../kit";
 
 /**
  * «خلاصة التحويلات» (Book 791381, PDF 23) — the four methods the page lists, as one map: every conversion starts or ends
@@ -16,31 +17,30 @@ const both = (p: { x: number; y: number }, q: { x: number; y: number }) => {
   return `M ${x1} ${y1} L ${x2} ${y2} ${head(x2, y2, t)} ${head(x1, y1, t + Math.PI)}`;
 };
 
-export default function ConversionMap({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+export default function ConversionMap({ reducedMotion, ...svg }: LearningVisualProps) {
   const note = (x: number, y: number, lines: string[], anchor: "start" | "middle" | "end") => lines.map((l, k) => (
-    <text key={l} className="eb-visual-caption-svg" x={x} y={y + k * 18} textAnchor={anchor} style={{ fontSize: 13.5 }}>{l}</text>
+    <Txt key={l} c="caption-svg" x={x} y={y + k * 18} textAnchor={anchor} s={13.5}>{l}</Txt>
   ));
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 220"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <path className="eb-visual-link is-strong" fill="none" d={both(DEC, BIN)} />
-      <path className="eb-visual-link is-strong" fill="none" d={both(HEX, BIN)} />
-      <line className="eb-visual-ring" x1={DEC.x + 42} y1={DEC.y} x2={HEX.x - 42} y2={HEX.y} style={{ stroke: "var(--eb-muted)" }} />
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 220">
+      <Link d={both(DEC, BIN)} />
+      <Link d={both(HEX, BIN)} />
+      <Line c="ring" x1={DEC.x + 42} y1={DEC.y} x2={HEX.x - 42} y2={HEX.y} style={{ stroke: "var(--eb-muted)" }} />
       {note(100, 84, ["الصناديق", "وجمع القيم"], "end")}
       {note(280, 84, ["كل رمز", "4 بتات"], "start")}
       {note(190, 158, ["نمرّ عبر الثنائي"], "middle")}
       {/* the dot goes through binary, there and back, under the circles */}
       {!reducedMotion && (
-        <circle className="eb-visual-dot" r="6">
+        <circle className="eb-visual-dot" r={6}>
           <animateMotion dur="6s" repeatCount="indefinite" path={`M ${DEC.x} ${DEC.y} L ${BIN.x} ${BIN.y} L ${HEX.x} ${HEX.y} L ${BIN.x} ${BIN.y} Z`} />
         </circle>
       )}
       {NODES.map((n, i) => (
         <g key={i}>
-          <circle className="eb-visual-hub" cx={n.x} cy={n.y} r="40" />
-          <text className="eb-visual-hub-label" x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 17 }}>{n.label}</text>
+          <circle className="eb-visual-hub" cx={n.x} cy={n.y} r={40} />
+          <Mid c="hub-label" x={n.x} y={n.y} s={17}>{n.label}</Mid>
         </g>
       ))}
-    </svg>
+    </Frame>
   );
 }

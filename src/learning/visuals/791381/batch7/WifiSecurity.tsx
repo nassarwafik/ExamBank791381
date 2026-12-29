@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, End, Frame, Mid, Stroke } from "../../kit";
 
 /**
  * «أمان الشبكة اللاسلكية» (Book 791381, PDF 163) — an OPEN network and the page's three risks (eavesdropping, entry
@@ -10,26 +11,25 @@ const card = (key: string, x: number, open: boolean, title: string, head: string
   const tone = open ? "var(--eb-danger-tx)" : "var(--eb-success-tx)";
   return (
     <g data-state={key}>
-      <rect x={x} y="4" width="172" height="178" rx="9" style={{ fill: open ? "var(--eb-danger-bg)" : "var(--eb-success-bg)", stroke: tone, strokeWidth: 1.5 }} />
-      <path d={`M ${x + 78} 28 v -7 a 8 8 0 0 1 16 0${open ? " v 2" : " v 7"}`} fill="none" style={{ stroke: tone, strokeWidth: 3 }} transform={open ? `rotate(-24 ${x + 78} 28)` : undefined} />
-      <rect x={x + 73} y="28" width="26" height="18" rx="3" style={{ fill: tone }} />
-      <text className="eb-visual-node-label" x={x + 86} y="62" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14, fill: tone }}>{title}</text>
-      <text className="eb-visual-caption-svg" x={x + 86} y="84" textAnchor="middle" dominantBaseline="central">{head}</text>
+      <Box x={x} y={4} w={172} h={178} r={9} style={{ fill: open ? "var(--eb-danger-bg)" : "var(--eb-success-bg)", stroke: tone, strokeWidth: 1.5 }} />
+      <Stroke d={`M ${x + 78} 28 v -7 a 8 8 0 0 1 16 0${open ? " v 2" : " v 7"}`} style={{ stroke: tone, strokeWidth: 3 }} transform={open ? `rotate(-24 ${x + 78} 28)` : undefined} />
+      <Box x={x + 73} y={28} w={26} h={18} r={3} style={{ fill: tone }} />
+      <Mid x={x + 86} y={62} s={14} style={{ fill: tone }}>{title}</Mid>
+      <Mid c="caption-svg" x={x + 86} y={84}>{head}</Mid>
       {lines.map((l, i) => (
         <g key={l}>
-          <text className="eb-visual-node-label" x={x + 160} y={110 + i * 24} textAnchor="middle" dominantBaseline="central" style={{ fill: tone }}>{open ? "✕" : "✓"}</text>
-          <text className="eb-visual-node-label" x={x + 148} y={110 + i * 24} textAnchor="end" dominantBaseline="central" style={{ fontSize: 12 }}>{l}</text>
+          <Mid x={x + 160} y={110 + i * 24} style={{ fill: tone }}>{open ? "✕" : "✓"}</Mid>
+          <End x={x + 148} y={110 + i * 24} s={12}>{l}</End>
         </g>
       ))}
     </g>
   );
 };
-export default function WifiSecurity({ ariaLabel, className }: LearningVisualProps) {
+export default function WifiSecurity(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 186"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 186">
       {card("protected", 4, false, "شبكة محمية", "تشفير وكلمة مرور قوية", ["البيانات مشفّرة", "الدخول بكلمة مرور فقط", "يصعب التنصّت عليها"])}
       {card("open", 184, true, "شبكة مفتوحة", "بلا كلمة مرور", ["التنصّت على البيانات", "الدخول دون إذن", "‏Spoofing: انتحال الهوية"])}
-    </svg>
+    </Frame>
   );
 }

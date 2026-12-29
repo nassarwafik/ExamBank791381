@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, Cell, End, Frame, Mid, Start } from "../../kit";
 
 /**
  * «تأمين المنافذ Port Security» (Book 791381, PDF 255) — the five configuration steps in the order of the page's
@@ -18,34 +19,32 @@ const VIOLATIONS: [string, string, string][] = [
   ["Restrict", "إسقاط الإطارات", "مع تنبيه"],
   ["Protect", "إسقاط الإطارات", "بلا تنبيه"],
 ];
-export default function PortSecurityConfigSummary({ ariaLabel, className }: LearningVisualProps) {
+export default function PortSecurityConfigSummary(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 250"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 250">
       {STEPS.map(([k, d], i) => {
         const y = 4 + i * 30;
         return (
           <g key={k} data-step={k}>
-            <rect className="eb-visual-seg" x="4" y={y} width="352" height="26" rx="6" />
-            <rect className="eb-visual-router" x="4" y={y} width="26" height="26" rx="6" />
-            <text className="eb-visual-node-label is-inverse" x="17" y={y + 13} textAnchor="middle" dominantBaseline="central">{i + 1}</text>
-            <text className="eb-visual-node-label" x="40" y={y + 13} dominantBaseline="central" style={{ fontSize: 14 }}>{k}</text>
-            <text className="eb-visual-caption-svg" x="346" y={y + 13} textAnchor="end" dominantBaseline="central">{d}</text>
+            <Box c="seg" x={4} y={y} w={352} h={26} r={6} />
+            <Cell c="router" x={4} y={y} w={26} h={26} r={6} t="node-label is-inverse">{i + 1}</Cell>
+            <Start x={40} y={y + 13} s={14}>{k}</Start>
+            <End c="caption-svg" x={346} y={y + 13}>{d}</End>
           </g>
         );
       })}
-      <text className="eb-visual-node-label" x="180" y="168" textAnchor="middle" dominantBaseline="central">عند المخالفة، نختار واحدة من ثلاث</text>
+      <Mid x={180} y={168}>عند المخالفة، نختار واحدة من ثلاث</Mid>
       {VIOLATIONS.map(([k, a, b], i) => {
         const x = 4 + i * 119;
         return (
           <g key={k} data-violation={k}>
-            <rect className={"eb-visual-seg " + (i ? "is-v6" : "is-v4")} x={x} y="182" width="114" height="64" rx="7" />
-            <text className="eb-visual-node-label" x={x + 57} y="197" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>{k}</text>
-            <text className="eb-visual-caption-svg" x={x + 57} y="216" textAnchor="middle" dominantBaseline="central">{a}</text>
-            <text className="eb-visual-node-label" x={x + 57} y="233" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 12 }}>{b}</text>
+            <Box c={"seg " + (i ? "is-v6" : "is-v4")} x={x} y={182} w={114} h={64} r={7} />
+            <Mid x={x + 57} y={197} s={14}>{k}</Mid>
+            <Mid c="caption-svg" x={x + 57} y={216}>{a}</Mid>
+            <Mid x={x + 57} y={233} s={12}>{b}</Mid>
           </g>
         );
       })}
-    </svg>
+    </Frame>
   );
 }

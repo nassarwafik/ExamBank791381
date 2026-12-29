@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Cell, Frame, Line } from "../../kit";
 
 /**
  * «احتياجات بناء شبكة» (Book 791381, PDF 12) — three foundations build a working network: البنية التحتية،
@@ -12,29 +13,24 @@ const PILLARS = [
 ];
 const PW = 104;
 
-export default function NetworkBuildingBlocks({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+export default function NetworkBuildingBlocks({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <svg
-      className={"eb-visual" + (className ? " " + className : "")}
-      viewBox="0 0 380 222" role="img" aria-label={ariaLabel}
-      xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"
-    >
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
       {/* the network bar the foundations carry */}
-      <rect className="eb-visual-hub" x="12" y="14" width="356" height="46" rx="10" />
-      <text className="eb-visual-hub-label" x="190" y="37" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 17 }}>شبكة تعمل</text>
+      <Cell c="hub" x={12} y={14} w={356} h={46} r={10} t="hub-label" s={17}>شبكة تعمل</Cell>
 
       {/* three foundation pillars */}
       {PILLARS.map((p, i) => (
         <g key={i}>
-          <rect className={"eb-visual-pillar" + (reducedMotion ? "" : " eb-visual-pillar-anim")} x={p.x} y="72" width={PW} height="126" rx="8"
+          <Box c={"pillar" + (reducedMotion ? "" : " eb-visual-pillar-anim")} x={p.x} y={72} w={PW} h={126}
             style={reducedMotion ? undefined : { animationDelay: `${i * 0.6}s` }} />
-          {p.lines.map((l, k) => <text key={k} className="eb-visual-pillar-label" x={p.x + PW / 2} y={100 + k * 20} textAnchor="middle" style={{ fontSize: 15 }}>{l}</text>)}
-          {p.eg.map((l, k) => <text key={k} className="eb-visual-caption-svg" x={p.x + PW / 2} y={154 + k * 20} textAnchor="middle" style={{ fontSize: 13 }}>{l}</text>)}
+          {p.lines.map((l, k) => <Base key={k} c="pillar-label" x={p.x + PW / 2} y={100 + k * 20} s={15}>{l}</Base>)}
+          {p.eg.map((l, k) => <Base key={k} c="caption-svg" x={p.x + PW / 2} y={154 + k * 20} s={13}>{l}</Base>)}
         </g>
       ))}
 
       {/* ground line */}
-      <line className="eb-visual-ground" x1="12" y1="208" x2="368" y2="208" />
-    </svg>
+      <Line c="ground" x1={12} y1={208} x2={368} y2={208} />
+    </Frame>
   );
 }

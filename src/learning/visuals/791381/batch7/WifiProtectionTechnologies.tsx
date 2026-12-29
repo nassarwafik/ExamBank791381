@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, End, Frame, Start } from "../../kit";
 
 /**
  * «تقنيات حماية Wi-Fi» (Book 791381, PDF 164) — the page's technologies from the oldest and weakest to the newest and
@@ -10,25 +11,24 @@ const RUNGS: [string, string, string, string][] = [
   ["WPA", "‏أفضل من WEP", "‏حسّن WEP بمفاتيح تتغيّر", "info"],
   ["WPA2 / WPA3", "الأفضل", "الأحدث والأكثر أمانًا، ويُوصى به اليوم", "success"],
 ];
-export default function WifiProtectionTechnologies({ ariaLabel, className }: LearningVisualProps) {
+export default function WifiProtectionTechnologies(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 190"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 190">
       {RUNGS.map(([tech, rate, desc, tone], i) => {
         const y = 4 + i * 63;
         return (
           <g key={tech} data-tech={tech}>
-            <rect x="4" y={y} width="352" height="54" rx="8" style={{ fill: `var(--eb-${tone}-bg)`, stroke: `var(--eb-${tone}-tx)`, strokeWidth: 1.5 }} />
-            <text className="eb-visual-node-label" x="16" y={y + 18} dominantBaseline="central" style={{ fontSize: 15 }}>{tech}</text>
-            <text className="eb-visual-node-label" x="344" y={y + 18} textAnchor="end" dominantBaseline="central" style={{ fontSize: 14, fill: `var(--eb-${tone}-tx)` }}>{rate}</text>
+            <Box x={4} y={y} w={352} h={54} style={{ fill: `var(--eb-${tone}-bg)`, stroke: `var(--eb-${tone}-tx)`, strokeWidth: 1.5 }} />
+            <Start x={16} y={y + 18} s={15}>{tech}</Start>
+            <End x={344} y={y + 18} s={14} style={{ fill: `var(--eb-${tone}-tx)` }}>{rate}</End>
             {[0, 1, 2].map(k => (
-              <rect key={k} x={16 + k * 26} y={y + 34} width="22" height="9" rx="2" style={{ fill: k <= i ? `var(--eb-${tone}-tx)` : "none", stroke: `var(--eb-${tone}-tx)`, strokeWidth: 1.2 }} />
+              <Box key={k} x={16 + k * 26} y={y + 34} w={22} h={9} r={2} style={{ fill: k <= i ? `var(--eb-${tone}-tx)` : "none", stroke: `var(--eb-${tone}-tx)`, strokeWidth: 1.2 }} />
             ))}
-            <text className="eb-visual-caption-svg" x="344" y={y + 39} textAnchor="end" dominantBaseline="central">{desc}</text>
+            <End c="caption-svg" x={344} y={y + 39}>{desc}</End>
             {i < 2 && <path d={`M 172 ${y + 55} h 16 l -8 7 z`} style={{ fill: "var(--eb-muted)" }} />}
           </g>
         );
       })}
-    </svg>
+    </Frame>
   );
 }
