@@ -56,9 +56,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "نموذج OSI ونموذج TCP/IP 2026"
               ]
             },
             {
@@ -73,9 +71,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "البروتوكولات وأرقام المنافذ 2026"
               ]
             },
             {
@@ -90,9 +86,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2026"
               ]
             },
             {
@@ -107,9 +101,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "مفاهيم التوجيه وجدول التوجيه 2026"
               ]
             },
             {
@@ -124,9 +116,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "توزيع العناوين تلقائيًّا 2026"
               ]
             },
             {
@@ -141,9 +131,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2026"
               ]
             },
             {
@@ -158,9 +146,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "عناوين IP: المبنى والفئات والأنواع 2026"
               ]
             },
             {
@@ -175,9 +161,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى متوسّط",
-                "بجروت صيف 2026"
+                "البروتوكولات وأرقام المنافذ 2026"
               ]
             },
             {
@@ -192,9 +176,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "أنظمة العدّ والتحويل بينها 2026"
               ]
             },
             {
@@ -209,9 +191,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "أنظمة العدّ والتحويل بينها 2026"
               ]
             },
             {
@@ -226,9 +206,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نظام التشغيل والحاسوب",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "نظام التشغيل والحاسوب 2026"
               ]
             },
             {
@@ -243,9 +221,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "عناوين IP: المبنى والفئات والأنواع 2026"
               ]
             },
             {
@@ -260,9 +236,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنواع الشبكات وأشكال التوصيل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "أنواع الشبكات وأشكال التوصيل 2026"
               ]
             },
             {
@@ -277,9 +251,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "نموذج OSI ونموذج TCP/IP 2026"
               ]
             },
             {
@@ -294,9 +266,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متوسّط",
-                "بجروت صيف 2026"
+                "قناع الشبكة وتقسيم العناوين 2026"
               ]
             },
             {
@@ -311,9 +281,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أسماء المواقع والعناوين",
-                "مستوى متوسّط",
-                "بجروت صيف 2026"
+                "أسماء المواقع والعناوين 2026"
               ]
             },
             {
@@ -328,9 +296,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "أوامر أجهزة Cisco وأوضاع العمل 2026"
               ]
             },
             {
@@ -345,9 +311,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متوسّط",
-                "بجروت صيف 2026"
+                "قناع الشبكة وتقسيم العناوين 2026"
               ]
             },
             {
@@ -362,9 +326,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "أوامر أجهزة Cisco وأوضاع العمل 2026"
               ]
             },
             {
@@ -379,9 +341,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "مفاهيم التوجيه وجدول التوجيه 2026"
               ]
             },
             {
@@ -396,9 +356,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى متوسّط",
-                "بجروت صيف 2026"
+                "عناوين IP: المبنى والفئات والأنواع 2026"
               ]
             },
             {
@@ -413,9 +371,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "نموذج OSI ونموذج TCP/IP 2026"
               ]
             },
             {
@@ -430,9 +386,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "أوامر الفحص واكتشاف الخلل 2026"
               ]
             },
             {
@@ -447,9 +401,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنواع الشبكات وأشكال التوصيل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "أنواع الشبكات وأشكال التوصيل 2026"
               ]
             },
             {
@@ -464,9 +416,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "البروتوكولات وأرقام المنافذ 2026"
               ]
             }
           ]
@@ -500,9 +450,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "البروتوكولات وأرقام المنافذ 2026"
               ]
             },
             {
@@ -517,9 +465,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متوسّط",
-                "بجروت صيف 2026"
+                "قناع الشبكة وتقسيم العناوين 2026"
               ]
             },
             {
@@ -534,9 +480,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2026"
               ]
             },
             {
@@ -551,9 +495,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى متوسّط",
-                "بجروت صيف 2026"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2026"
               ]
             },
             {
@@ -568,9 +510,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى أساسيّ",
-                "بجروت صيف 2026"
+                "توزيع العناوين تلقائيًّا 2026"
               ]
             },
             {
@@ -585,9 +525,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متوسّط",
-                "بجروت صيف 2026"
+                "توزيع العناوين تلقائيًّا 2026"
               ]
             },
             {
@@ -602,9 +540,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متوسّط",
-                "بجروت صيف 2026"
+                "توزيع العناوين تلقائيًّا 2026"
               ]
             },
             {
@@ -619,9 +555,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى متوسّط",
-                "بجروت صيف 2026"
+                "مفاهيم التوجيه وجدول التوجيه 2026"
               ]
             },
             {
@@ -636,9 +570,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متقدّم",
-                "بجروت صيف 2026"
+                "بروتوكول OSPF 2026"
               ]
             },
             {
@@ -653,9 +585,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متقدّم",
-                "بجروت صيف 2026"
+                "بروتوكول OSPF 2026"
               ]
             },
             {
@@ -670,9 +600,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "ترجمة العناوين NAT",
-                "مستوى متقدّم",
-                "بجروت صيف 2026"
+                "ترجمة العناوين NAT 2026"
               ]
             },
             {
@@ -687,9 +615,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى متقدّم",
-                "بجروت صيف 2026"
+                "البروتوكولات وأرقام المنافذ 2026"
               ]
             }
           ]
@@ -738,9 +664,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى متوسّط",
-                "بجروت صيف 2025"
+                "أنظمة العدّ والتحويل بينها 2025"
               ]
             },
             {
@@ -755,9 +679,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "أنظمة العدّ والتحويل بينها 2025"
               ]
             },
             {
@@ -772,9 +694,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنواع الشبكات وأشكال التوصيل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "أنواع الشبكات وأشكال التوصيل 2025"
               ]
             },
             {
@@ -789,9 +709,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى متوسّط",
-                "بجروت صيف 2025"
+                "عناوين IP: المبنى والفئات والأنواع 2025"
               ]
             },
             {
@@ -806,9 +724,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "أوامر أجهزة Cisco وأوضاع العمل 2025"
               ]
             },
             {
@@ -823,9 +739,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متوسّط",
-                "بجروت صيف 2025"
+                "توزيع العناوين تلقائيًّا 2025"
               ]
             },
             {
@@ -840,9 +754,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "قناع الشبكة وتقسيم العناوين 2025"
               ]
             },
             {
@@ -857,9 +769,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "قناع الشبكة وتقسيم العناوين 2025"
               ]
             },
             {
@@ -874,9 +784,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "عناوين IP: المبنى والفئات والأنواع 2025"
               ]
             },
             {
@@ -891,9 +799,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "عناوين IP: المبنى والفئات والأنواع 2025"
               ]
             },
             {
@@ -908,9 +814,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى متوسّط",
-                "بجروت صيف 2025"
+                "عناوين IP: المبنى والفئات والأنواع 2025"
               ]
             },
             {
@@ -925,9 +829,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "أوامر أجهزة Cisco وأوضاع العمل 2025"
               ]
             },
             {
@@ -942,9 +844,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى متوسّط",
-                "بجروت صيف 2025"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2025"
               ]
             },
             {
@@ -959,9 +859,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "البروتوكولات وأرقام المنافذ 2025"
               ]
             },
             {
@@ -976,9 +874,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2025"
               ]
             },
             {
@@ -993,9 +889,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "قناع الشبكة وتقسيم العناوين 2025"
               ]
             },
             {
@@ -1010,9 +904,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متوسّط",
-                "بجروت صيف 2025"
+                "أوامر أجهزة Cisco وأوضاع العمل 2025"
               ]
             },
             {
@@ -1027,9 +919,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى متوسّط",
-                "بجروت صيف 2025"
+                "أنظمة العدّ والتحويل بينها 2025"
               ]
             },
             {
@@ -1044,9 +934,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "أجهزة الشبكة 2025"
               ]
             },
             {
@@ -1061,9 +949,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "عناوين IP: المبنى والفئات والأنواع 2025"
               ]
             },
             {
@@ -1078,9 +964,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2025"
               ]
             },
             {
@@ -1095,9 +979,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "مفاهيم التوجيه وجدول التوجيه 2025"
               ]
             }
           ]
@@ -1131,9 +1013,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى متوسّط",
-                "بجروت صيف 2025"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2025"
               ]
             },
             {
@@ -1148,9 +1028,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "أوامر أجهزة Cisco وأوضاع العمل 2025"
               ]
             },
             {
@@ -1165,9 +1043,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى متوسّط",
-                "بجروت صيف 2025"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2025"
               ]
             },
             {
@@ -1182,9 +1058,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2025"
+                "نموذج OSI ونموذج TCP/IP 2025"
               ]
             },
             {
@@ -1199,9 +1073,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متوسّط",
-                "بجروت صيف 2025"
+                "قناع الشبكة وتقسيم العناوين 2025"
               ]
             },
             {
@@ -1216,9 +1088,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى متقدّم",
-                "بجروت صيف 2025"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2025"
               ]
             },
             {
@@ -1233,9 +1103,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متقدّم",
-                "بجروت صيف 2025"
+                "قوائم الوصول ACL 2025"
               ]
             },
             {
@@ -1250,9 +1118,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى متوسّط",
-                "بجروت صيف 2025"
+                "البروتوكولات وأرقام المنافذ 2025"
               ]
             },
             {
@@ -1267,9 +1133,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متقدّم",
-                "بجروت صيف 2025"
+                "بروتوكول OSPF 2025"
               ]
             },
             {
@@ -1284,9 +1148,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى متقدّم",
-                "بجروت صيف 2025"
+                "التوجيه الثابت 2025"
               ]
             },
             {
@@ -1301,9 +1163,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متقدّم",
-                "بجروت صيف 2025"
+                "بروتوكول OSPF 2025"
               ]
             },
             {
@@ -1318,9 +1178,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى متقدّم",
-                "بجروت صيف 2025"
+                "مفاهيم التوجيه وجدول التوجيه 2025"
               ]
             }
           ]
@@ -1369,9 +1227,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "أنظمة العدّ والتحويل بينها 2024"
               ]
             },
             {
@@ -1386,9 +1242,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "البروتوكولات وأرقام المنافذ 2024"
               ]
             },
             {
@@ -1403,9 +1257,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "قناع الشبكة وتقسيم العناوين 2024"
               ]
             },
             {
@@ -1420,9 +1272,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "عناوين IP: المبنى والفئات والأنواع 2024"
               ]
             },
             {
@@ -1437,9 +1287,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "أوامر أجهزة Cisco وأوضاع العمل 2024"
               ]
             },
             {
@@ -1454,9 +1302,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "أوامر الفحص واكتشاف الخلل 2024"
               ]
             },
             {
@@ -1471,9 +1317,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "أنظمة العدّ والتحويل بينها 2024"
               ]
             },
             {
@@ -1488,9 +1332,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "البروتوكولات وأرقام المنافذ 2024"
               ]
             },
             {
@@ -1505,9 +1347,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "قناع الشبكة وتقسيم العناوين 2024"
               ]
             },
             {
@@ -1522,9 +1362,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "عناوين IP: المبنى والفئات والأنواع 2024"
               ]
             },
             {
@@ -1539,9 +1377,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "أوامر أجهزة Cisco وأوضاع العمل 2024"
               ]
             },
             {
@@ -1556,9 +1392,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "عناوين IP: المبنى والفئات والأنواع 2024"
               ]
             },
             {
@@ -1573,9 +1407,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "نموذج OSI ونموذج TCP/IP 2024"
               ]
             },
             {
@@ -1590,9 +1422,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "أجهزة الشبكة 2024"
               ]
             },
             {
@@ -1607,9 +1437,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نظام التشغيل والحاسوب",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "نظام التشغيل والحاسوب 2024"
               ]
             },
             {
@@ -1624,9 +1452,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "عناوين IP: المبنى والفئات والأنواع 2024"
               ]
             },
             {
@@ -1641,9 +1467,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "توزيع العناوين تلقائيًّا 2024"
               ]
             },
             {
@@ -1658,9 +1482,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "قناع الشبكة وتقسيم العناوين 2024"
               ]
             },
             {
@@ -1675,9 +1497,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "نموذج OSI ونموذج TCP/IP 2024"
               ]
             },
             {
@@ -1692,9 +1512,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "توزيع العناوين تلقائيًّا 2024"
               ]
             },
             {
@@ -1709,9 +1527,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "أجهزة الشبكة 2024"
               ]
             },
             {
@@ -1726,9 +1542,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "قناع الشبكة وتقسيم العناوين 2024"
               ]
             },
             {
@@ -1743,9 +1557,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نظام التشغيل والحاسوب",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "نظام التشغيل والحاسوب 2024"
               ]
             },
             {
@@ -1760,9 +1572,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2024"
               ]
             },
             {
@@ -1777,9 +1587,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "كلمات المرور والدخول إلى الأجهزة 2024"
               ]
             }
           ]
@@ -1813,9 +1621,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "أنظمة العدّ والتحويل بينها 2024"
               ]
             },
             {
@@ -1830,9 +1636,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "عناوين IP: المبنى والفئات والأنواع 2024"
               ]
             },
             {
@@ -1847,9 +1651,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2024"
               ]
             },
             {
@@ -1864,9 +1666,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "أجهزة الشبكة 2024"
               ]
             },
             {
@@ -1881,9 +1681,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى متقدّم",
-                "بجروت صيف 2024"
+                "كلمات المرور والدخول إلى الأجهزة 2024"
               ]
             },
             {
@@ -1898,9 +1696,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "كلمات المرور والدخول إلى الأجهزة 2024"
               ]
             },
             {
@@ -1915,9 +1711,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف 2024"
+                "البروتوكولات وأرقام المنافذ 2024"
               ]
             },
             {
@@ -1932,9 +1726,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "توزيع العناوين تلقائيًّا 2024"
               ]
             },
             {
@@ -1949,9 +1741,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات طبقة النقل",
-                "مستوى متقدّم",
-                "بجروت صيف 2024"
+                "بروتوكولات طبقة النقل 2024"
               ]
             },
             {
@@ -1966,9 +1756,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متقدّم",
-                "بجروت صيف 2024"
+                "توزيع العناوين تلقائيًّا 2024"
               ]
             },
             {
@@ -1983,9 +1771,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "بروتوكول OSPF 2024"
               ]
             },
             {
@@ -2000,9 +1786,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى متقدّم",
-                "بجروت صيف 2024"
+                "التوجيه الثابت 2024"
               ]
             },
             {
@@ -2017,9 +1801,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "قناع الشبكة وتقسيم العناوين 2024"
               ]
             },
             {
@@ -2034,9 +1816,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متقدّم",
-                "بجروت صيف 2024"
+                "قوائم الوصول ACL 2024"
               ]
             },
             {
@@ -2051,9 +1831,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى متوسّط",
-                "بجروت صيف 2024"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2024"
               ]
             },
             {
@@ -2068,9 +1846,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "ربط المفاتيح، والتوجيه بين شبكات VLAN",
-                "مستوى متقدّم",
-                "بجروت صيف 2024"
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN 2024"
               ]
             }
           ]
@@ -2119,9 +1895,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "عناوين IP: المبنى والفئات والأنواع 2023"
               ]
             },
             {
@@ -2136,9 +1910,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "أنظمة العدّ والتحويل بينها 2023"
               ]
             },
             {
@@ -2153,9 +1925,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "عناوين IP: المبنى والفئات والأنواع 2023"
               ]
             },
             {
@@ -2170,9 +1940,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "عناوين IP: المبنى والفئات والأنواع 2023"
               ]
             },
             {
@@ -2187,9 +1955,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى متوسّط",
-                "بجروت صيف 2023"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2023"
               ]
             },
             {
@@ -2204,9 +1970,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IPv6",
-                "مستوى متوسّط",
-                "بجروت صيف 2023"
+                "عناوين IPv6 2023"
               ]
             },
             {
@@ -2221,9 +1985,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ",
-                "مستوى متوسّط",
-                "بجروت صيف 2023"
+                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ 2023"
               ]
             },
             {
@@ -2238,9 +2000,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "قناع الشبكة وتقسيم العناوين 2023"
               ]
             },
             {
@@ -2255,9 +2015,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "توزيع العناوين تلقائيًّا 2023"
               ]
             },
             {
@@ -2272,9 +2030,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "عناوين IP: المبنى والفئات والأنواع 2023"
               ]
             },
             {
@@ -2289,9 +2045,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى متوسّط",
-                "بجروت صيف 2023"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2023"
               ]
             },
             {
@@ -2306,9 +2060,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "مفاهيم التوجيه وجدول التوجيه 2023"
               ]
             }
           ]
@@ -2330,9 +2082,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "قناع الشبكة وتقسيم العناوين 2023"
               ]
             },
             {
@@ -2347,9 +2097,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى متوسّط",
-                "بجروت صيف 2023"
+                "نموذج OSI ونموذج TCP/IP 2023"
               ]
             },
             {
@@ -2364,9 +2112,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "أوامر الفحص واكتشاف الخلل 2023"
               ]
             },
             {
@@ -2381,9 +2127,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "نموذج OSI ونموذج TCP/IP 2023"
               ]
             },
             {
@@ -2398,9 +2142,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "عناوين IP: المبنى والفئات والأنواع 2023"
               ]
             },
             {
@@ -2415,9 +2157,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "أجهزة الشبكة 2023"
               ]
             },
             {
@@ -2432,9 +2172,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متوسّط",
-                "بجروت صيف 2023"
+                "توزيع العناوين تلقائيًّا 2023"
               ]
             },
             {
@@ -2449,9 +2187,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متوسّط",
-                "بجروت صيف 2023"
+                "أوامر أجهزة Cisco وأوضاع العمل 2023"
               ]
             },
             {
@@ -2466,9 +2202,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "البروتوكولات وأرقام المنافذ 2023"
               ]
             },
             {
@@ -2483,9 +2217,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متوسّط",
-                "بجروت صيف 2023"
+                "بروتوكول OSPF 2023"
               ]
             },
             {
@@ -2500,9 +2232,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متوسّط",
-                "بجروت صيف 2023"
+                "أوامر أجهزة Cisco وأوضاع العمل 2023"
               ]
             },
             {
@@ -2517,9 +2247,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكة اللاسلكيّة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "الشبكة اللاسلكيّة 2023"
               ]
             }
           ]
@@ -2541,9 +2269,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متوسّط",
-                "بجروت صيف 2023"
+                "قوائم الوصول ACL 2023"
               ]
             },
             {
@@ -2558,9 +2284,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متقدّم",
-                "بجروت صيف 2023"
+                "بروتوكول OSPF 2023"
               ]
             },
             {
@@ -2575,9 +2299,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2023"
+                "أوامر الفحص واكتشاف الخلل 2023"
               ]
             },
             {
@@ -2592,9 +2314,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "حماية منافذ المفتاح",
-                "مستوى متقدّم",
-                "بجروت صيف 2023"
+                "حماية منافذ المفتاح 2023"
               ]
             },
             {
@@ -2609,9 +2329,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "ربط المفاتيح، والتوجيه بين شبكات VLAN",
-                "مستوى متقدّم",
-                "بجروت صيف 2023"
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN 2023"
               ]
             },
             {
@@ -2626,9 +2344,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متقدّم",
-                "بجروت صيف 2023"
+                "توزيع العناوين تلقائيًّا 2023"
               ]
             },
             {
@@ -2643,9 +2359,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متقدّم",
-                "بجروت صيف 2023"
+                "قوائم الوصول ACL 2023"
               ]
             },
             {
@@ -2660,9 +2374,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى متقدّم",
-                "بجروت صيف 2023"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2023"
               ]
             }
           ]
@@ -2711,9 +2423,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "أوامر أجهزة Cisco وأوضاع العمل 2022"
               ]
             },
             {
@@ -2728,9 +2438,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "عناوين IP: المبنى والفئات والأنواع 2022"
               ]
             },
             {
@@ -2745,9 +2453,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "البروتوكولات وأرقام المنافذ 2022"
               ]
             },
             {
@@ -2762,9 +2468,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "عناوين IP: المبنى والفئات والأنواع 2022"
               ]
             },
             {
@@ -2779,9 +2483,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "نموذج OSI ونموذج TCP/IP 2022"
               ]
             },
             {
@@ -2796,9 +2498,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "أنظمة العدّ والتحويل بينها 2022"
               ]
             },
             {
@@ -2813,9 +2513,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "نموذج OSI ونموذج TCP/IP 2022"
               ]
             },
             {
@@ -2830,9 +2528,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "أوامر الفحص واكتشاف الخلل 2022"
               ]
             },
             {
@@ -2847,9 +2543,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "أوامر الفحص واكتشاف الخلل 2022"
               ]
             },
             {
@@ -2864,9 +2558,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "عناوين IP: المبنى والفئات والأنواع 2022"
               ]
             },
             {
@@ -2881,9 +2573,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2022"
               ]
             },
             {
@@ -2898,9 +2588,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "أنظمة العدّ والتحويل بينها 2022"
               ]
             }
           ]
@@ -2922,9 +2610,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "كلمات المرور والدخول إلى الأجهزة 2022"
               ]
             },
             {
@@ -2939,9 +2625,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "قناع الشبكة وتقسيم العناوين 2022"
               ]
             },
             {
@@ -2956,9 +2640,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "قناع الشبكة وتقسيم العناوين 2022"
               ]
             },
             {
@@ -2973,9 +2655,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2022"
               ]
             },
             {
@@ -2990,9 +2670,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "التوجيه الثابت 2022"
               ]
             },
             {
@@ -3007,9 +2685,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات طبقة النقل",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "بروتوكولات طبقة النقل 2022"
               ]
             },
             {
@@ -3024,9 +2700,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "عناوين IP: المبنى والفئات والأنواع 2022"
               ]
             },
             {
@@ -3041,9 +2715,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IPv6",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "عناوين IPv6 2022"
               ]
             },
             {
@@ -3058,9 +2730,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "حماية منافذ المفتاح",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "حماية منافذ المفتاح 2022"
               ]
             },
             {
@@ -3075,9 +2745,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "توزيع العناوين تلقائيًّا 2022"
               ]
             },
             {
@@ -3092,9 +2760,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2022"
               ]
             },
             {
@@ -3109,9 +2775,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "مفاهيم التوجيه وجدول التوجيه 2022"
               ]
             }
           ]
@@ -3133,9 +2797,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "نموذج OSI ونموذج TCP/IP 2022"
               ]
             },
             {
@@ -3150,9 +2812,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف موعد خاص 2022"
+                "أوامر أجهزة Cisco وأوضاع العمل 2022"
               ]
             },
             {
@@ -3167,9 +2827,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "بروتوكول OSPF 2022"
               ]
             },
             {
@@ -3184,9 +2842,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متقدّم",
-                "بجروت صيف موعد خاص 2022"
+                "قوائم الوصول ACL 2022"
               ]
             },
             {
@@ -3201,9 +2857,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى متقدّم",
-                "بجروت صيف موعد خاص 2022"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2022"
               ]
             },
             {
@@ -3218,9 +2872,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "التوجيه الثابت 2022"
               ]
             },
             {
@@ -3235,9 +2887,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى متوسّط",
-                "بجروت صيف موعد خاص 2022"
+                "نموذج OSI ونموذج TCP/IP 2022"
               ]
             },
             {
@@ -3252,9 +2902,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متقدّم",
-                "بجروت صيف موعد خاص 2022"
+                "قوائم الوصول ACL 2022"
               ]
             }
           ]
@@ -3303,9 +2951,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "كلمات المرور والدخول إلى الأجهزة 2021"
               ]
             },
             {
@@ -3320,9 +2966,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "كلمات المرور والدخول إلى الأجهزة 2021"
               ]
             },
             {
@@ -3337,9 +2981,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "توزيع العناوين تلقائيًّا 2021"
               ]
             },
             {
@@ -3354,9 +2996,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "توزيع العناوين تلقائيًّا 2021"
               ]
             },
             {
@@ -3371,9 +3011,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "أجهزة الشبكة 2021"
               ]
             },
             {
@@ -3388,9 +3026,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "حماية منافذ المفتاح",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "حماية منافذ المفتاح 2021"
               ]
             },
             {
@@ -3405,9 +3041,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "توزيع العناوين تلقائيًّا 2021"
               ]
             },
             {
@@ -3422,9 +3056,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2021"
               ]
             },
             {
@@ -3439,9 +3071,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "أنظمة العدّ والتحويل بينها 2021"
               ]
             },
             {
@@ -3456,9 +3086,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "بروتوكول OSPF 2021"
               ]
             },
             {
@@ -3473,9 +3101,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "أوامر الفحص واكتشاف الخلل 2021"
               ]
             },
             {
@@ -3490,9 +3116,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "توزيع العناوين تلقائيًّا 2021"
               ]
             }
           ]
@@ -3514,9 +3138,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "كلمات المرور والدخول إلى الأجهزة 2021"
               ]
             },
             {
@@ -3531,9 +3153,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "بروتوكول OSPF 2021"
               ]
             },
             {
@@ -3548,9 +3168,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "البروتوكولات وأرقام المنافذ 2021"
               ]
             },
             {
@@ -3565,9 +3183,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "مفاهيم التوجيه وجدول التوجيه 2021"
               ]
             },
             {
@@ -3582,9 +3198,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى متقدّم",
-                "بجروت صيف 2021"
+                "كلمات المرور والدخول إلى الأجهزة 2021"
               ]
             },
             {
@@ -3599,9 +3213,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات طبقة النقل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "بروتوكولات طبقة النقل 2021"
               ]
             },
             {
@@ -3616,9 +3228,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "نموذج OSI ونموذج TCP/IP 2021"
               ]
             },
             {
@@ -3633,9 +3243,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "أنظمة العدّ والتحويل بينها 2021"
               ]
             },
             {
@@ -3650,9 +3258,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "حماية منافذ المفتاح",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "حماية منافذ المفتاح 2021"
               ]
             },
             {
@@ -3667,9 +3273,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
               ]
             },
             {
@@ -3684,9 +3288,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "توزيع العناوين تلقائيًّا 2021"
               ]
             },
             {
@@ -3701,9 +3303,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2021"
               ]
             },
             {
@@ -3718,9 +3318,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2021"
               ]
             },
             {
@@ -3735,9 +3333,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IPv6",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "عناوين IPv6 2021"
               ]
             },
             {
@@ -3752,9 +3348,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2021"
               ]
             },
             {
@@ -3769,9 +3363,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "أجهزة الشبكة 2021"
               ]
             },
             {
@@ -3786,9 +3378,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "أجهزة الشبكة 2021"
               ]
             },
             {
@@ -3803,9 +3393,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى متقدّم",
-                "بجروت صيف 2021"
+                "أوامر الفحص واكتشاف الخلل 2021"
               ]
             },
             {
@@ -3820,9 +3408,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "بروتوكول OSPF 2021"
               ]
             },
             {
@@ -3837,9 +3423,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "مفاهيم التوجيه وجدول التوجيه 2021"
               ]
             },
             {
@@ -3854,9 +3438,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "التوجيه الثابت 2021"
               ]
             },
             {
@@ -3871,9 +3453,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "التوجيه الثابت 2021"
               ]
             },
             {
@@ -3888,9 +3468,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "بروتوكول OSPF 2021"
               ]
             },
             {
@@ -3905,9 +3483,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "بروتوكول OSPF 2021"
               ]
             }
           ]
@@ -3929,9 +3505,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "قوائم الوصول ACL 2021"
               ]
             },
             {
@@ -3946,9 +3520,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أمان الشبكة والهجمات",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "أمان الشبكة والهجمات 2021"
               ]
             },
             {
@@ -3963,9 +3535,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "حماية منافذ المفتاح",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "حماية منافذ المفتاح 2021"
               ]
             },
             {
@@ -3980,9 +3550,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "قوائم الوصول ACL 2021"
               ]
             },
             {
@@ -3997,9 +3565,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IPv6",
-                "مستوى متوسّط",
-                "بجروت صيف 2021"
+                "عناوين IPv6 2021"
               ]
             },
             {
@@ -4014,9 +3580,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021"
+                "كلمات المرور والدخول إلى الأجهزة 2021"
               ]
             }
           ]
@@ -4065,9 +3629,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "البروتوكولات وأرقام المنافذ 2021"
               ]
             },
             {
@@ -4082,9 +3644,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "عناوين IP: المبنى والفئات والأنواع 2021"
               ]
             },
             {
@@ -4099,9 +3659,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أجهزة الشبكة 2021"
               ]
             },
             {
@@ -4116,9 +3674,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "عناوين IP: المبنى والفئات والأنواع 2021"
               ]
             },
             {
@@ -4133,9 +3689,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "عناوين IP: المبنى والفئات والأنواع 2021"
               ]
             },
             {
@@ -4150,9 +3704,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2021"
               ]
             },
             {
@@ -4167,9 +3719,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أوامر الفحص واكتشاف الخلل 2021"
               ]
             },
             {
@@ -4184,9 +3734,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2021"
               ]
             },
             {
@@ -4201,9 +3749,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2021"
               ]
             },
             {
@@ -4218,9 +3764,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أوامر الفحص واكتشاف الخلل 2021"
               ]
             },
             {
@@ -4235,9 +3779,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2021"
               ]
             },
             {
@@ -4252,9 +3794,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "نموذج OSI ونموذج TCP/IP 2021"
               ]
             }
           ]
@@ -4276,9 +3816,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2021"
               ]
             },
             {
@@ -4293,9 +3831,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "بروتوكول OSPF 2021"
               ]
             },
             {
@@ -4310,9 +3846,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أنظمة العدّ والتحويل بينها 2021"
               ]
             },
             {
@@ -4327,9 +3861,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "التوجيه الثابت 2021"
               ]
             },
             {
@@ -4344,9 +3876,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "عناوين IP: المبنى والفئات والأنواع 2021"
               ]
             },
             {
@@ -4361,9 +3891,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "البروتوكولات وأرقام المنافذ 2021"
               ]
             },
             {
@@ -4378,9 +3906,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "نموذج OSI ونموذج TCP/IP 2021"
               ]
             },
             {
@@ -4395,9 +3921,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "قناع الشبكة وتقسيم العناوين 2021"
               ]
             },
             {
@@ -4412,9 +3936,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2021"
               ]
             },
             {
@@ -4429,9 +3951,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات طبقة النقل",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "بروتوكولات طبقة النقل 2021"
               ]
             },
             {
@@ -4446,9 +3966,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أوامر الفحص واكتشاف الخلل 2021"
               ]
             },
             {
@@ -4463,9 +3981,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2021"
               ]
             },
             {
@@ -4480,9 +3996,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IPv6",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "عناوين IPv6 2021"
               ]
             },
             {
@@ -4497,9 +4011,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "نموذج OSI ونموذج TCP/IP 2021"
               ]
             },
             {
@@ -4514,9 +4026,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
               ]
             },
             {
@@ -4531,9 +4041,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكة الواسعة WAN",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "الشبكة الواسعة WAN 2021"
               ]
             },
             {
@@ -4548,9 +4056,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكة الواسعة WAN",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "الشبكة الواسعة WAN 2021"
               ]
             },
             {
@@ -4565,9 +4071,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "مفاهيم التوجيه وجدول التوجيه 2021"
               ]
             },
             {
@@ -4582,9 +4086,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "نموذج OSI ونموذج TCP/IP 2021"
               ]
             },
             {
@@ -4599,9 +4101,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
               ]
             },
             {
@@ -4616,9 +4116,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
               ]
             },
             {
@@ -4633,9 +4131,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "قناع الشبكة وتقسيم العناوين 2021"
               ]
             },
             {
@@ -4650,9 +4146,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
               ]
             },
             {
@@ -4667,9 +4161,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
               ]
             }
           ]
@@ -4691,9 +4183,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متقدّم",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "قناع الشبكة وتقسيم العناوين 2021"
               ]
             },
             {
@@ -4708,9 +4198,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أوامر الفحص واكتشاف الخلل 2021"
               ]
             },
             {
@@ -4725,9 +4213,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى متقدّم",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "التوجيه الثابت 2021"
               ]
             },
             {
@@ -4742,9 +4228,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "حماية منافذ المفتاح",
-                "مستوى متقدّم",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "حماية منافذ المفتاح 2021"
               ]
             },
             {
@@ -4759,9 +4243,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
               ]
             },
             {
@@ -4776,9 +4258,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متوسّط",
-                "بجروت صيف 2021 — موعد العاجزين"
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
               ]
             }
           ]
@@ -4827,9 +4307,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "البروتوكولات وأرقام المنافذ 2020"
               ]
             },
             {
@@ -4844,9 +4322,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "أوامر الفحص واكتشاف الخلل 2020"
               ]
             },
             {
@@ -4861,9 +4337,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ",
-                "مستوى متوسّط",
-                "بجروت صيف 2020"
+                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ 2020"
               ]
             },
             {
@@ -4878,9 +4352,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "عناوين IP: المبنى والفئات والأنواع 2020"
               ]
             },
             {
@@ -4895,9 +4367,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "نموذج OSI ونموذج TCP/IP 2020"
               ]
             },
             {
@@ -4912,9 +4382,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "أوامر الفحص واكتشاف الخلل 2020"
               ]
             },
             {
@@ -4929,9 +4397,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "ربط المفاتيح، والتوجيه بين شبكات VLAN",
-                "مستوى متوسّط",
-                "بجروت صيف 2020"
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN 2020"
               ]
             },
             {
@@ -4946,9 +4412,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متوسّط",
-                "بجروت صيف 2020"
+                "قناع الشبكة وتقسيم العناوين 2020"
               ]
             },
             {
@@ -4963,9 +4427,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "عناوين IP: المبنى والفئات والأنواع 2020"
               ]
             },
             {
@@ -4980,9 +4442,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى متوسّط",
-                "بجروت صيف 2020"
+                "نموذج OSI ونموذج TCP/IP 2020"
               ]
             }
           ]
@@ -5004,9 +4464,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2020"
               ]
             },
             {
@@ -5021,9 +4479,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "أوامر الفحص واكتشاف الخلل 2020"
               ]
             },
             {
@@ -5038,9 +4494,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متوسّط",
-                "بجروت صيف 2020"
+                "أوامر أجهزة Cisco وأوضاع العمل 2020"
               ]
             },
             {
@@ -5055,9 +4509,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "نموذج OSI ونموذج TCP/IP 2020"
               ]
             },
             {
@@ -5072,9 +4524,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IPv6",
-                "مستوى متوسّط",
-                "بجروت صيف 2020"
+                "عناوين IPv6 2020"
               ]
             },
             {
@@ -5089,9 +4539,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IPv6",
-                "مستوى متوسّط",
-                "بجروت صيف 2020"
+                "عناوين IPv6 2020"
               ]
             },
             {
@@ -5106,9 +4554,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "نموذج OSI ونموذج TCP/IP 2020"
               ]
             },
             {
@@ -5123,9 +4569,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى متوسّط",
-                "بجروت صيف 2020"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2020"
               ]
             },
             {
@@ -5140,9 +4584,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "كلمات المرور والدخول إلى الأجهزة 2020"
               ]
             },
             {
@@ -5157,9 +4599,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2020"
               ]
             },
             {
@@ -5174,9 +4614,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكة اللاسلكيّة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "الشبكة اللاسلكيّة 2020"
               ]
             },
             {
@@ -5191,9 +4629,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكة اللاسلكيّة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2020"
+                "الشبكة اللاسلكيّة 2020"
               ]
             },
             {
@@ -5208,9 +4644,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى متوسّط",
-                "بجروت صيف 2020"
+                "مفاهيم التوجيه وجدول التوجيه 2020"
               ]
             }
           ]
@@ -5232,9 +4666,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "حماية منافذ المفتاح",
-                "مستوى متوسّط",
-                "بجروت صيف 2020"
+                "حماية منافذ المفتاح 2020"
               ]
             },
             {
@@ -5249,9 +4681,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متوسّط",
-                "بجروت صيف 2020"
+                "قوائم الوصول ACL 2020"
               ]
             },
             {
@@ -5266,9 +4696,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متقدّم",
-                "بجروت صيف 2020"
+                "قوائم الوصول ACL 2020"
               ]
             },
             {
@@ -5283,9 +4711,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى متوسّط",
-                "بجروت صيف 2020"
+                "كلمات المرور والدخول إلى الأجهزة 2020"
               ]
             }
           ]
@@ -5334,9 +4760,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2019"
               ]
             },
             {
@@ -5351,9 +4775,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2019"
               ]
             },
             {
@@ -5368,9 +4790,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "نموذج OSI ونموذج TCP/IP 2019"
               ]
             },
             {
@@ -5385,9 +4805,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2019"
               ]
             },
             {
@@ -5402,9 +4820,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2019"
               ]
             },
             {
@@ -5419,9 +4835,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "أجهزة الشبكة 2019"
               ]
             },
             {
@@ -5436,9 +4850,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2019"
               ]
             },
             {
@@ -5453,9 +4865,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى متوسّط",
-                "بجروت صيف 2019"
+                "أوامر الفحص واكتشاف الخلل 2019"
               ]
             },
             {
@@ -5470,9 +4880,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الكوابل ووسائط الاتصال",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "الكوابل ووسائط الاتصال 2019"
               ]
             },
             {
@@ -5487,9 +4895,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "أوامر أجهزة Cisco وأوضاع العمل 2019"
               ]
             }
           ]
@@ -5511,9 +4917,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الكوابل ووسائط الاتصال",
-                "مستوى متوسّط",
-                "بجروت صيف 2019"
+                "الكوابل ووسائط الاتصال 2019"
               ]
             },
             {
@@ -5528,9 +4932,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "عناوين IP: المبنى والفئات والأنواع 2019"
               ]
             },
             {
@@ -5545,9 +4947,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "أنظمة العدّ والتحويل بينها 2019"
               ]
             },
             {
@@ -5562,9 +4962,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "أنظمة العدّ والتحويل بينها 2019"
               ]
             },
             {
@@ -5579,9 +4977,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "قناع الشبكة وتقسيم العناوين 2019"
               ]
             },
             {
@@ -5596,9 +4992,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "توزيع العناوين تلقائيًّا 2019"
               ]
             },
             {
@@ -5613,9 +5007,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أمان الشبكة والهجمات",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "أمان الشبكة والهجمات 2019"
               ]
             },
             {
@@ -5630,9 +5022,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "توزيع العناوين تلقائيًّا 2019"
               ]
             },
             {
@@ -5647,9 +5037,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "ترجمة العناوين NAT",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "ترجمة العناوين NAT 2019"
               ]
             },
             {
@@ -5664,9 +5052,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى متوسّط",
-                "بجروت صيف 2019"
+                "كلمات المرور والدخول إلى الأجهزة 2019"
               ]
             },
             {
@@ -5681,9 +5067,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "قناع الشبكة وتقسيم العناوين 2019"
               ]
             },
             {
@@ -5698,9 +5082,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "أوامر أجهزة Cisco وأوضاع العمل 2019"
               ]
             },
             {
@@ -5715,9 +5097,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2019"
               ]
             },
             {
@@ -5732,9 +5112,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "البروتوكولات وأرقام المنافذ 2019"
               ]
             },
             {
@@ -5749,9 +5127,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أنواع الشبكات وأشكال التوصيل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "أنواع الشبكات وأشكال التوصيل 2019"
               ]
             },
             {
@@ -5766,9 +5142,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى متوسّط",
-                "بجروت صيف 2019"
+                "التوجيه الثابت 2019"
               ]
             },
             {
@@ -5783,9 +5157,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "أوامر أجهزة Cisco وأوضاع العمل 2019"
               ]
             },
             {
@@ -5800,9 +5172,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الشبكة اللاسلكيّة",
-                "مستوى متوسّط",
-                "بجروت صيف 2019"
+                "الشبكة اللاسلكيّة 2019"
               ]
             },
             {
@@ -5817,9 +5187,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متوسّط",
-                "بجروت صيف 2019"
+                "قوائم الوصول ACL 2019"
               ]
             },
             {
@@ -5834,9 +5202,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "بجروت صيف 2019"
+                "نموذج OSI ونموذج TCP/IP 2019"
               ]
             }
           ]
@@ -5858,9 +5224,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نشر تعريف شبكات VLAN بين المفاتيح",
-                "مستوى متوسّط",
-                "بجروت صيف 2019"
+                "نشر تعريف شبكات VLAN بين المفاتيح 2019"
               ]
             },
             {
@@ -5875,9 +5239,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى متوسّط",
-                "بجروت صيف 2019"
+                "أجهزة الشبكة 2019"
               ]
             },
             {
@@ -5892,9 +5254,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "ربط المفاتيح، والتوجيه بين شبكات VLAN",
-                "مستوى متقدّم",
-                "بجروت صيف 2019"
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN 2019"
               ]
             },
             {
@@ -5909,9 +5269,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متوسّط",
-                "بجروت صيف 2019"
+                "توزيع العناوين تلقائيًّا 2019"
               ]
             },
             {
@@ -5926,9 +5284,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ",
-                "مستوى متوسّط",
-                "بجروت صيف 2019"
+                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ 2019"
               ]
             }
           ]
@@ -5975,9 +5331,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 4"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "أجهزة الشبكة"
               ]
             },
             {
@@ -5991,9 +5345,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 1"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "أنظمة العدّ والتحويل بينها"
               ]
             },
             {
@@ -6007,9 +5359,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 1"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى متوسّط",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "عناوين IP: المبنى والفئات والأنواع"
               ]
             },
             {
@@ -6023,9 +5373,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 2"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "البروتوكولات وأرقام المنافذ"
               ]
             },
             {
@@ -6039,9 +5387,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 3"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "عناوين IP: المبنى والفئات والأنواع"
               ]
             },
             {
@@ -6055,9 +5401,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 4"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "عناوين IP: المبنى والفئات والأنواع"
               ]
             },
             {
@@ -6071,9 +5415,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 20"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "توزيع العناوين تلقائيًّا"
               ]
             },
             {
@@ -6087,9 +5429,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 23"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "نموذج OSI ونموذج TCP/IP"
               ]
             },
             {
@@ -6103,9 +5443,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 1"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "أنظمة العدّ والتحويل بينها"
               ]
             },
             {
@@ -6119,9 +5457,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 24"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات"
               ]
             },
             {
@@ -6135,9 +5471,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 16"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى متوسّط",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "نموذج OSI ونموذج TCP/IP"
               ]
             },
             {
@@ -6151,9 +5485,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 18"
               },
               "keywords": [
-                "بروتوكولات طبقة النقل",
-                "مستوى متوسّط",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "بروتوكولات طبقة النقل"
               ]
             },
             {
@@ -6167,9 +5499,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 هـ"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متوسّط",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "قناع الشبكة وتقسيم العناوين"
               ]
             },
             {
@@ -6183,9 +5513,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 18"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "أوامر أجهزة Cisco وأوضاع العمل"
               ]
             }
           ]
@@ -6206,9 +5534,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 د"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى متوسّط",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
               ]
             },
             {
@@ -6222,9 +5548,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 32"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى متوسّط",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
               ]
             },
             {
@@ -6238,9 +5562,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 17"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "أوامر أجهزة Cisco وأوضاع العمل"
               ]
             },
             {
@@ -6254,9 +5576,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 23"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "أوامر أجهزة Cisco وأوضاع العمل"
               ]
             },
             {
@@ -6270,9 +5590,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 أ"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى متوسّط",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
               ]
             },
             {
@@ -6286,9 +5604,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 د"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى متوسّط",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات"
               ]
             },
             {
@@ -6302,9 +5618,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 5 أ"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى متوسّط",
-                "امتحان تدريبي 1 — من مخزن الأسئلة"
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
               ]
             }
           ]
@@ -6351,9 +5665,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 21"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص"
               ]
             },
             {
@@ -6367,9 +5679,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 18"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "قناع الشبكة وتقسيم العناوين"
               ]
             },
             {
@@ -6383,9 +5693,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 10"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "عناوين IP: المبنى والفئات والأنواع"
               ]
             },
             {
@@ -6399,9 +5707,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 7"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "قناع الشبكة وتقسيم العناوين"
               ]
             },
             {
@@ -6415,9 +5721,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 4"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "عناوين IP: المبنى والفئات والأنواع"
               ]
             },
             {
@@ -6431,9 +5735,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 6"
               },
               "keywords": [
-                "عناوين IPv6",
-                "مستوى متوسّط",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "عناوين IPv6"
               ]
             },
             {
@@ -6447,9 +5749,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 14"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "نموذج OSI ونموذج TCP/IP"
               ]
             },
             {
@@ -6463,9 +5763,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 11"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات"
               ]
             },
             {
@@ -6479,9 +5777,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 2 أ"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص"
               ]
             },
             {
@@ -6495,9 +5791,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 19"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "أجهزة الشبكة"
               ]
             },
             {
@@ -6511,9 +5805,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 1 أ"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "البروتوكولات وأرقام المنافذ"
               ]
             },
             {
@@ -6527,9 +5819,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 هـ"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "قناع الشبكة وتقسيم العناوين"
               ]
             },
             {
@@ -6543,9 +5833,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 25"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "كلمات المرور والدخول إلى الأجهزة"
               ]
             },
             {
@@ -6559,9 +5847,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 5"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متوسّط",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "أوامر أجهزة Cisco وأوضاع العمل"
               ]
             }
           ]
@@ -6582,9 +5868,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 13"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى متوسّط",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "أوامر الفحص واكتشاف الخلل"
               ]
             },
             {
@@ -6598,9 +5882,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 13"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى متوسّط",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "مفاهيم التوجيه وجدول التوجيه"
               ]
             },
             {
@@ -6614,9 +5896,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 6"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "مفاهيم التوجيه وجدول التوجيه"
               ]
             },
             {
@@ -6630,9 +5910,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ي ب"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى متوسّط",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "التوجيه الثابت"
               ]
             },
             {
@@ -6646,9 +5924,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ي ب"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متوسّط",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "بروتوكول OSPF"
               ]
             },
             {
@@ -6662,9 +5938,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 7 د"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متوسّط",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "قوائم الوصول ACL"
               ]
             },
             {
@@ -6678,9 +5952,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 4 د"
               },
               "keywords": [
-                "ترجمة العناوين NAT",
-                "مستوى متوسّط",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "ترجمة العناوين NAT"
               ]
             },
             {
@@ -6694,9 +5966,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 17"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى أساسيّ",
-                "امتحان تدريبي 2 — من مخزن الأسئلة"
+                "التوجيه الثابت"
               ]
             }
           ]
@@ -6753,8 +6023,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 12"
               },
               "keywords": [
-                "أنواع الشبكات وأشكال التوصيل",
-                "مستوى أساسيّ"
+                "أنواع الشبكات وأشكال التوصيل"
               ]
             },
             {
@@ -6768,8 +6037,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 3"
               },
               "keywords": [
-                "أنواع الشبكات وأشكال التوصيل",
-                "مستوى متوسّط"
+                "أنواع الشبكات وأشكال التوصيل"
               ]
             },
             {
@@ -6783,8 +6051,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 23"
               },
               "keywords": [
-                "أنواع الشبكات وأشكال التوصيل",
-                "مستوى متقدّم"
+                "أنواع الشبكات وأشكال التوصيل"
               ]
             }
           ]
@@ -6805,8 +6072,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 2 د"
               },
               "keywords": [
-                "الكوابل ووسائط الاتصال",
-                "مستوى أساسيّ"
+                "الكوابل ووسائط الاتصال"
               ]
             },
             {
@@ -6820,8 +6086,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 3 أ"
               },
               "keywords": [
-                "الكوابل ووسائط الاتصال",
-                "مستوى متوسّط"
+                "الكوابل ووسائط الاتصال"
               ]
             },
             {
@@ -6835,8 +6100,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 2 د"
               },
               "keywords": [
-                "الكوابل ووسائط الاتصال",
-                "مستوى متقدّم"
+                "الكوابل ووسائط الاتصال"
               ]
             }
           ]
@@ -6857,8 +6121,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 1 هـ"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى أساسيّ"
+                "أجهزة الشبكة"
               ]
             },
             {
@@ -6872,8 +6135,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 18"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى متوسّط"
+                "أجهزة الشبكة"
               ]
             },
             {
@@ -6887,8 +6149,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 7 ب"
               },
               "keywords": [
-                "أجهزة الشبكة",
-                "مستوى متقدّم"
+                "أجهزة الشبكة"
               ]
             }
           ]
@@ -6909,8 +6170,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 5"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى أساسيّ"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات"
               ]
             },
             {
@@ -6924,8 +6184,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ط و"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى متوسّط"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات"
               ]
             },
             {
@@ -6939,8 +6198,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 29"
               },
               "keywords": [
-                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
-                "مستوى متقدّم"
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات"
               ]
             }
           ]
@@ -6961,8 +6219,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 15"
               },
               "keywords": [
-                "نظام التشغيل والحاسوب",
-                "مستوى أساسيّ"
+                "نظام التشغيل والحاسوب"
               ]
             },
             {
@@ -6976,8 +6233,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 10"
               },
               "keywords": [
-                "نظام التشغيل والحاسوب",
-                "مستوى متوسّط"
+                "نظام التشغيل والحاسوب"
               ]
             },
             {
@@ -6991,8 +6247,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 23"
               },
               "keywords": [
-                "نظام التشغيل والحاسوب",
-                "مستوى متقدّم"
+                "نظام التشغيل والحاسوب"
               ]
             }
           ]
@@ -7013,8 +6268,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 4 هـ"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى أساسيّ"
+                "نموذج OSI ونموذج TCP/IP"
               ]
             },
             {
@@ -7028,8 +6282,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 31"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى متوسّط"
+                "نموذج OSI ونموذج TCP/IP"
               ]
             },
             {
@@ -7043,8 +6296,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 7"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP",
-                "مستوى متقدّم"
+                "نموذج OSI ونموذج TCP/IP"
               ]
             }
           ]
@@ -7065,8 +6317,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 21"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى أساسيّ"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص"
               ]
             },
             {
@@ -7080,8 +6331,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 و"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى متوسّط"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص"
               ]
             },
             {
@@ -7095,8 +6345,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ج"
               },
               "keywords": [
-                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
-                "مستوى متقدّم"
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص"
               ]
             }
           ]
@@ -7117,8 +6366,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 3 و"
               },
               "keywords": [
-                "بروتوكولات طبقة النقل",
-                "مستوى أساسيّ"
+                "بروتوكولات طبقة النقل"
               ]
             },
             {
@@ -7132,8 +6380,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 18"
               },
               "keywords": [
-                "بروتوكولات طبقة النقل",
-                "مستوى متوسّط"
+                "بروتوكولات طبقة النقل"
               ]
             },
             {
@@ -7147,8 +6394,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ط"
               },
               "keywords": [
-                "بروتوكولات طبقة النقل",
-                "مستوى متقدّم"
+                "بروتوكولات طبقة النقل"
               ]
             }
           ]
@@ -7169,8 +6415,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 2"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى أساسيّ"
+                "البروتوكولات وأرقام المنافذ"
               ]
             },
             {
@@ -7184,8 +6429,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 1 أ"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى متوسّط"
+                "البروتوكولات وأرقام المنافذ"
               ]
             },
             {
@@ -7199,8 +6443,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ح"
               },
               "keywords": [
-                "البروتوكولات وأرقام المنافذ",
-                "مستوى متقدّم"
+                "البروتوكولات وأرقام المنافذ"
               ]
             }
           ]
@@ -7221,8 +6464,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 1"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى أساسيّ"
+                "أنظمة العدّ والتحويل بينها"
               ]
             },
             {
@@ -7236,8 +6478,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 1"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى متوسّط"
+                "أنظمة العدّ والتحويل بينها"
               ]
             },
             {
@@ -7251,8 +6492,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 18"
               },
               "keywords": [
-                "أنظمة العدّ والتحويل بينها",
-                "مستوى متقدّم"
+                "أنظمة العدّ والتحويل بينها"
               ]
             }
           ]
@@ -7273,8 +6513,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 10"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى أساسيّ"
+                "عناوين IP: المبنى والفئات والأنواع"
               ]
             },
             {
@@ -7288,8 +6527,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 1"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى متوسّط"
+                "عناوين IP: المبنى والفئات والأنواع"
               ]
             },
             {
@@ -7303,8 +6541,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 4"
               },
               "keywords": [
-                "عناوين IP: المبنى والفئات والأنواع",
-                "مستوى متقدّم"
+                "عناوين IP: المبنى والفئات والأنواع"
               ]
             }
           ]
@@ -7325,8 +6562,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 18"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى أساسيّ"
+                "قناع الشبكة وتقسيم العناوين"
               ]
             },
             {
@@ -7340,8 +6576,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 هـ"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متوسّط"
+                "قناع الشبكة وتقسيم العناوين"
               ]
             },
             {
@@ -7355,8 +6590,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 ب"
               },
               "keywords": [
-                "قناع الشبكة وتقسيم العناوين",
-                "مستوى متقدّم"
+                "قناع الشبكة وتقسيم العناوين"
               ]
             }
           ]
@@ -7377,8 +6611,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 4 ج"
               },
               "keywords": [
-                "عناوين IPv6",
-                "مستوى أساسيّ"
+                "عناوين IPv6"
               ]
             },
             {
@@ -7392,8 +6625,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 6"
               },
               "keywords": [
-                "عناوين IPv6",
-                "مستوى متوسّط"
+                "عناوين IPv6"
               ]
             },
             {
@@ -7407,8 +6639,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 7 هـ"
               },
               "keywords": [
-                "عناوين IPv6",
-                "مستوى متقدّم"
+                "عناوين IPv6"
               ]
             }
           ]
@@ -7429,8 +6660,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 1 ج"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى أساسيّ"
+                "توزيع العناوين تلقائيًّا"
               ]
             },
             {
@@ -7444,8 +6674,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 7 د"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متوسّط"
+                "توزيع العناوين تلقائيًّا"
               ]
             },
             {
@@ -7459,8 +6688,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 30"
               },
               "keywords": [
-                "توزيع العناوين تلقائيًّا",
-                "مستوى متقدّم"
+                "توزيع العناوين تلقائيًّا"
               ]
             }
           ]
@@ -7481,8 +6709,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ح"
               },
               "keywords": [
-                "أسماء المواقع والعناوين",
-                "مستوى أساسيّ"
+                "أسماء المواقع والعناوين"
               ]
             },
             {
@@ -7496,8 +6723,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 15"
               },
               "keywords": [
-                "أسماء المواقع والعناوين",
-                "مستوى متوسّط"
+                "أسماء المواقع والعناوين"
               ]
             },
             {
@@ -7511,8 +6737,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ح"
               },
               "keywords": [
-                "أسماء المواقع والعناوين",
-                "مستوى متقدّم"
+                "أسماء المواقع والعناوين"
               ]
             }
           ]
@@ -7533,8 +6758,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 6"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى أساسيّ"
+                "أوامر الفحص واكتشاف الخلل"
               ]
             },
             {
@@ -7548,8 +6772,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 3 ب–هـ"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى متوسّط"
+                "أوامر الفحص واكتشاف الخلل"
               ]
             },
             {
@@ -7563,8 +6786,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 2 ج"
               },
               "keywords": [
-                "أوامر الفحص واكتشاف الخلل",
-                "مستوى متقدّم"
+                "أوامر الفحص واكتشاف الخلل"
               ]
             }
           ]
@@ -7585,8 +6807,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 5"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى أساسيّ"
+                "أوامر أجهزة Cisco وأوضاع العمل"
               ]
             },
             {
@@ -7600,8 +6821,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 23"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متوسّط"
+                "أوامر أجهزة Cisco وأوضاع العمل"
               ]
             },
             {
@@ -7615,8 +6835,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 6 و"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل",
-                "مستوى متقدّم"
+                "أوامر أجهزة Cisco وأوضاع العمل"
               ]
             }
           ]
@@ -7637,8 +6856,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 25"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى أساسيّ"
+                "كلمات المرور والدخول إلى الأجهزة"
               ]
             },
             {
@@ -7652,8 +6870,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 7 د–هـ"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى متوسّط"
+                "كلمات المرور والدخول إلى الأجهزة"
               ]
             },
             {
@@ -7667,8 +6884,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 هـ"
               },
               "keywords": [
-                "كلمات المرور والدخول إلى الأجهزة",
-                "مستوى متقدّم"
+                "كلمات المرور والدخول إلى الأجهزة"
               ]
             }
           ]
@@ -7689,8 +6905,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 16"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى أساسيّ"
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
               ]
             },
             {
@@ -7704,8 +6919,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 د"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى متوسّط"
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
               ]
             },
             {
@@ -7719,8 +6933,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 5 أ"
               },
               "keywords": [
-                "الشبكات المحلّيّة الافتراضيّة VLAN",
-                "مستوى متقدّم"
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
               ]
             }
           ]
@@ -7741,8 +6954,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 3"
               },
               "keywords": [
-                "ربط المفاتيح، والتوجيه بين شبكات VLAN",
-                "مستوى أساسيّ"
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN"
               ]
             },
             {
@@ -7756,8 +6968,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 29"
               },
               "keywords": [
-                "ربط المفاتيح، والتوجيه بين شبكات VLAN",
-                "مستوى متوسّط"
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN"
               ]
             },
             {
@@ -7771,8 +6982,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ط ز"
               },
               "keywords": [
-                "ربط المفاتيح، والتوجيه بين شبكات VLAN",
-                "مستوى متقدّم"
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN"
               ]
             }
           ]
@@ -7793,8 +7003,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 2 هـ"
               },
               "keywords": [
-                "نشر تعريف شبكات VLAN بين المفاتيح",
-                "مستوى أساسيّ"
+                "نشر تعريف شبكات VLAN بين المفاتيح"
               ]
             },
             {
@@ -7808,8 +7017,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 7 أ"
               },
               "keywords": [
-                "نشر تعريف شبكات VLAN بين المفاتيح",
-                "مستوى متوسّط"
+                "نشر تعريف شبكات VLAN بين المفاتيح"
               ]
             },
             {
@@ -7823,8 +7031,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 2 ب"
               },
               "keywords": [
-                "نشر تعريف شبكات VLAN بين المفاتيح",
-                "مستوى متقدّم"
+                "نشر تعريف شبكات VLAN بين المفاتيح"
               ]
             }
           ]
@@ -7845,8 +7052,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 7"
               },
               "keywords": [
-                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ",
-                "مستوى أساسيّ"
+                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ"
               ]
             },
             {
@@ -7860,8 +7066,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 7 هـ"
               },
               "keywords": [
-                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ",
-                "مستوى متوسّط"
+                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ"
               ]
             },
             {
@@ -7875,8 +7080,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 5 هـ"
               },
               "keywords": [
-                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ",
-                "مستوى متقدّم"
+                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ"
               ]
             }
           ]
@@ -7897,8 +7101,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 1 و"
               },
               "keywords": [
-                "حماية منافذ المفتاح",
-                "مستوى أساسيّ"
+                "حماية منافذ المفتاح"
               ]
             },
             {
@@ -7912,8 +7115,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 7 أ"
               },
               "keywords": [
-                "حماية منافذ المفتاح",
-                "مستوى متوسّط"
+                "حماية منافذ المفتاح"
               ]
             },
             {
@@ -7927,8 +7129,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 28"
               },
               "keywords": [
-                "حماية منافذ المفتاح",
-                "مستوى متقدّم"
+                "حماية منافذ المفتاح"
               ]
             }
           ]
@@ -7949,8 +7150,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 12"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى أساسيّ"
+                "مفاهيم التوجيه وجدول التوجيه"
               ]
             },
             {
@@ -7964,8 +7164,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 6 ب"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى متوسّط"
+                "مفاهيم التوجيه وجدول التوجيه"
               ]
             },
             {
@@ -7979,8 +7178,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 6"
               },
               "keywords": [
-                "مفاهيم التوجيه وجدول التوجيه",
-                "مستوى متقدّم"
+                "مفاهيم التوجيه وجدول التوجيه"
               ]
             }
           ]
@@ -8001,8 +7199,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 7 ج"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى أساسيّ"
+                "التوجيه الثابت"
               ]
             },
             {
@@ -8016,8 +7213,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ي ب"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى متوسّط"
+                "التوجيه الثابت"
               ]
             },
             {
@@ -8031,8 +7227,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 30"
               },
               "keywords": [
-                "التوجيه الثابت",
-                "مستوى متقدّم"
+                "التوجيه الثابت"
               ]
             }
           ]
@@ -8053,8 +7248,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 6"
               },
               "keywords": [
-                "التوجيه حسب عدد القفزات",
-                "مستوى أساسيّ"
+                "التوجيه حسب عدد القفزات"
               ]
             },
             {
@@ -8068,8 +7262,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ي ب"
               },
               "keywords": [
-                "التوجيه حسب عدد القفزات",
-                "مستوى متوسّط"
+                "التوجيه حسب عدد القفزات"
               ]
             },
             {
@@ -8083,8 +7276,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 ط"
               },
               "keywords": [
-                "التوجيه حسب عدد القفزات",
-                "مستوى متقدّم"
+                "التوجيه حسب عدد القفزات"
               ]
             }
           ]
@@ -8105,8 +7297,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 6 و"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى أساسيّ"
+                "بروتوكول OSPF"
               ]
             },
             {
@@ -8120,8 +7311,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ي أ"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متوسّط"
+                "بروتوكول OSPF"
               ]
             },
             {
@@ -8135,8 +7325,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ي أ"
               },
               "keywords": [
-                "بروتوكول OSPF",
-                "مستوى متقدّم"
+                "بروتوكول OSPF"
               ]
             }
           ]
@@ -8157,8 +7346,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 6 ب"
               },
               "keywords": [
-                "بروتوكول EIGRP",
-                "مستوى أساسيّ"
+                "بروتوكول EIGRP"
               ]
             },
             {
@@ -8172,8 +7360,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 6"
               },
               "keywords": [
-                "بروتوكول EIGRP",
-                "مستوى متوسّط"
+                "بروتوكول EIGRP"
               ]
             },
             {
@@ -8187,8 +7374,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 6 أ"
               },
               "keywords": [
-                "بروتوكول EIGRP",
-                "مستوى متقدّم"
+                "بروتوكول EIGRP"
               ]
             }
           ]
@@ -8209,8 +7395,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 5 د"
               },
               "keywords": [
-                "الشبكة الواسعة WAN",
-                "مستوى أساسيّ"
+                "الشبكة الواسعة WAN"
               ]
             },
             {
@@ -8224,8 +7409,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 5 هـ"
               },
               "keywords": [
-                "الشبكة الواسعة WAN",
-                "مستوى متوسّط"
+                "الشبكة الواسعة WAN"
               ]
             },
             {
@@ -8239,8 +7423,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 5 د"
               },
               "keywords": [
-                "الشبكة الواسعة WAN",
-                "مستوى متقدّم"
+                "الشبكة الواسعة WAN"
               ]
             }
           ]
@@ -8261,8 +7444,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 7 أ"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى أساسيّ"
+                "قوائم الوصول ACL"
               ]
             },
             {
@@ -8276,8 +7458,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ز"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متوسّط"
+                "قوائم الوصول ACL"
               ]
             },
             {
@@ -8291,8 +7472,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 32"
               },
               "keywords": [
-                "قوائم الوصول ACL",
-                "مستوى متقدّم"
+                "قوائم الوصول ACL"
               ]
             }
           ]
@@ -8313,8 +7493,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 4 د"
               },
               "keywords": [
-                "ترجمة العناوين NAT",
-                "مستوى أساسيّ"
+                "ترجمة العناوين NAT"
               ]
             },
             {
@@ -8328,8 +7507,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 ي أ"
               },
               "keywords": [
-                "ترجمة العناوين NAT",
-                "مستوى متوسّط"
+                "ترجمة العناوين NAT"
               ]
             },
             {
@@ -8343,8 +7521,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 ي أ"
               },
               "keywords": [
-                "ترجمة العناوين NAT",
-                "مستوى متقدّم"
+                "ترجمة العناوين NAT"
               ]
             }
           ]
@@ -8365,8 +7542,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 24"
               },
               "keywords": [
-                "الشبكة اللاسلكيّة",
-                "مستوى أساسيّ"
+                "الشبكة اللاسلكيّة"
               ]
             },
             {
@@ -8380,8 +7556,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 5 هـ"
               },
               "keywords": [
-                "الشبكة اللاسلكيّة",
-                "مستوى متوسّط"
+                "الشبكة اللاسلكيّة"
               ]
             },
             {
@@ -8395,8 +7570,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 6 ج"
               },
               "keywords": [
-                "الشبكة اللاسلكيّة",
-                "مستوى متقدّم"
+                "الشبكة اللاسلكيّة"
               ]
             }
           ]
@@ -8417,8 +7591,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 7 ب"
               },
               "keywords": [
-                "أمان الشبكة والهجمات",
-                "مستوى أساسيّ"
+                "أمان الشبكة والهجمات"
               ]
             },
             {
@@ -8432,8 +7605,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 4 ب"
               },
               "keywords": [
-                "أمان الشبكة والهجمات",
-                "مستوى متوسّط"
+                "أمان الشبكة والهجمات"
               ]
             },
             {
@@ -8447,8 +7619,7 @@ const manifest: LearningCourseManifest = {
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 7 ب"
               },
               "keywords": [
-                "أمان الشبكة والهجمات",
-                "مستوى متقدّم"
+                "أمان الشبكة والهجمات"
               ]
             }
           ]

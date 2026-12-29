@@ -37,7 +37,7 @@ export function trainUnit(exams, help) {
     entries["l" + pad(li + 2) + "-p" + pad(i + 1)] = { topic: t, level: q.level, ...q.help };
     const last = q.blocks.findLastIndex(b => b.type === "practice");
     if (last < 0) throw new Error("a training page without an answer: " + q.title);
-    return { title: "تدريب " + (i + 1) + " — " + q.title, pdf: src.pdf, from: q.from, own: true, revision: true, keywords: keywordsOf(t, q.level),
+    return { title: "تدريب " + (i + 1) + " — " + q.title, pdf: src.pdf, from: q.from, own: true, revision: true, keywords: keywordsOf(t),
       blocks: q.blocks.map((b, k) => ({ ...b, origin: "teacher-enrichment", ...(b.type === "practice" ? { studyEligible: false } : {}), ...(k === last ? { reviewPageId: "791381b-" + src.id } : {}) })) };
   }) }));
   // the guide: which exam questions ask each topic, by year, and where its training is
@@ -70,13 +70,14 @@ export function trainUnit(exams, help) {
     ] }, ...lessons],
   } };
 }
-/** What the course search finds a page by, besides its title. */
-export const keywordsOf = (topic, level) => [plain(TOPICS[topic][0]), "مستوى " + LEVELS[level]];
+/** What the course search finds a page by, besides its title: the topic, and the year of an exam question. In ONE string, and without the level (the
+ *  page's card and the guide say it): the keywords ship in the course manifest, which has a gzip budget. */
+export const keywordsOf = (topic, year) => [plain(TOPICS[topic][0]) + (year ? " " + year : "")];
 
 /** Each exam's question page leads to the training of its topic: the last answer without a review page takes it. */
 export const withTrainingLinks = (exams, help) => exams.map(u => ({ ...u, lessons: u.lessons.map((l, li) => ({ ...l, pages: l.pages.map((p, pi) => {
   const e = help["m" + pad(u.n)]?.["l" + pad(li + 1) + "-p" + pad(pi + 1)];
   if (!e) return p;
   const last = p.blocks.findLastIndex(b => b.type === "practice");
-  return { ...p, keywords: [...keywordsOf(e.topic, e.level), plain(u.title)], blocks: TRAIN[e.topic] ? p.blocks.map((b, k) => (k === last && !b.reviewPageId ? { ...b, reviewPageId: "791381b-" + trainPageId(e.topic) } : b)) : p.blocks };
+  return { ...p, keywords: keywordsOf(e.topic, u.title.match(/20\d\d/)?.[0]), blocks: TRAIN[e.topic] ? p.blocks.map((b, k) => (k === last && !b.reviewPageId ? { ...b, reviewPageId: "791381b-" + trainPageId(e.topic) } : b)) : p.blocks };
 }) })) }));

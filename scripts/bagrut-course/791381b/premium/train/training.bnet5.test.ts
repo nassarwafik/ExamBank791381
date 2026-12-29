@@ -52,9 +52,9 @@ describe("791381b — BNET5: the training by pattern", () => {
     expect(linked).toBe(Object.values(H).reduce((n, m) => n + Object.keys(m).length, 0));
     for (const p of pagesOf(modules)) for (const b of p.blocks) if (b.reviewPageId) expect(byId.has(b.reviewPageId), b.id + " → " + b.reviewPageId).toBe(true);
   });
-  it("a page is found by its topic, its level and its exam", () => {
-    for (const p of pagesOf(exams)) if (topicOf(p.id)) expect(p.keywords, p.id).toHaveLength(3);
-    for (const l of questions) for (const p of l.pages) expect(p.keywords, p.id).toHaveLength(2);
+  it("a page is found by its topic, and an exam question by its year too", () => {
+    for (const m of exams) for (const p of m.lessons.flatMap(l => l.pages)) if (topicOf(p.id)) expect(p.keywords?.[0], p.id).toMatch(new RegExp("\\S+.* " + m.title.match(/20\d\d/)![0] + "$"));
+    for (const l of questions) for (const p of l.pages) expect(p.keywords, p.id).toEqual([l.title]);
   });
   it("no question is copied: neither from an exam nor from another training page", () => {
     const seen = new Set(pagesOf(modules.filter(m => m !== training)).flatMap(p => p.blocks).map(b => b.question?.prompt)), twice: string[] = [];
