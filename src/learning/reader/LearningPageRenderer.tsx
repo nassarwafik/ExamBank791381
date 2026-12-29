@@ -99,6 +99,11 @@ export default function LearningPageRenderer({ header, body, activity, training,
   // Undefined attributes are omitted by React, so an unthemed course renders exactly the markup it always had.
   const themeAttrs = { "data-course-theme": header.theme?.id, "data-theme-tone": header.theme?.tone };
 
+  const added = body.kind === "ready" && body.page.blocks.length > 0 && body.page.blocks.every(b => b.origin === "teacher-enrichment");
+  // CS5 (docs/enterprise-cs5-reader-cs-books.md) — `is-calm`: a page of the C# books that holds ONLY added blocks says so once, in its head; its
+  // text, code and tables are then drawn on the page itself, not each in a tinted box with the same tag. The tags stay in the document for
+  // assistive technology; a page that mixes the book with additions keeps every box.
+
   // Unit-opener pages render an intentionally distinct hero instead of the normal lesson header. The hero owns the
   // focus target (its <h2> carries the reader's title id/class); the source line is kept for traceability.
   if (body.kind === "ready" && body.page.layout === "opener") {
@@ -115,7 +120,7 @@ export default function LearningPageRenderer({ header, body, activity, training,
   }
 
   return (
-    <article className={"learning-reader-page" + (isCalmPage(header.courseId, body) ? " is-calm" : "")} aria-labelledby="learning-reader-page-title" {...themeAttrs}>
+    <article className={"learning-reader-page" + (added && /^899371b?$/.test(header.courseId) ? " is-calm" : "")} aria-labelledby="learning-reader-page-title" {...themeAttrs}>
       <header className="learning-reader-pagehead">
         {/* Phase L.1 — the kicker names the unit (the Reader's toolbar already names the book), the context line the lesson. */}
         <p className="learning-reader-kicker">{header.moduleTitle}</p>
@@ -129,7 +134,7 @@ export default function LearningPageRenderer({ header, body, activity, training,
             // EDU-09 — a page of an exam names the exam's kind, also when it holds only the answers to one of its items
             : header.source?.exam
               ? <span className="learning-reader-frombook"><IconBook size={14} aria-hidden="true" />{header.source.exam === "official" ? "من امتحان بجروت رسمي" : "من امتحان تجريبي — ليس بجروت رسميًّا"}</span>
-            : body.kind === "ready" && body.page.blocks.length > 0 && body.page.blocks.every(b => b.origin === "teacher-enrichment")
+            : added
               // 899371 P6 (plan §19): a page of added blocks only (e.g. a «نحلّ معًا» walkthrough) never claims to be the book
               ? <span className="learning-reader-frombook is-enrichment"><IconSparkles size={14} aria-hidden="true" />إثراء تعليمي</span>
               : <span className="learning-reader-frombook"><IconBook size={14} aria-hidden="true" />من الكتاب</span>}
@@ -141,14 +146,6 @@ export default function LearningPageRenderer({ header, body, activity, training,
       </div>
     </article>
   );
-}
-
-/** CS5 (docs/enterprise-cs5-reader-cs-books.md) — a page of the C# books that holds ONLY added blocks says so once, in its head («إثراء
- *  تعليمي» / «تدريبات تفاعلية»): its text, code and tables are then drawn on the page itself, not each in a tinted box with the same tag.
- *  The tags stay in the document for assistive technology; a page that mixes the book with additions keeps every box. */
-const CALM_COURSES: ReadonlySet<string> = new Set(["899371", "899371b"]);
-function isCalmPage(courseId: string, body: ReaderPageBody): boolean {
-  return CALM_COURSES.has(courseId) && body.kind === "ready" && body.page.blocks.length > 0 && body.page.blocks.every(b => b.origin === "teacher-enrichment");
 }
 
 /** Phase L.1 — the source reference (PDF pages, printed page) is traceability, not reading: it stays one click away under
