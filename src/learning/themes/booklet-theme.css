@@ -148,7 +148,7 @@
 /* SNET2 — a revision page is drawn calm (no box per block), so its one note («انتبه») keeps a coloured edge to be found at a glance. */
 .learning-reader-page[data-course-theme="booklet"].is-revision .learning-reader-block.kind-callout {
   padding: var(--eb-space-3) var(--eb-space-4);
-  border-inline-start: 4px solid var(--eb-book-crimson); border-radius: var(--eb-radius-sm, 8px);
+  border-inline-start: 4px solid var(--eb-book-crimson); border-radius: var(--eb-r);
   background: var(--eb-book-crimson-soft);
 }
 .learning-reader-page[data-course-theme="booklet"].is-revision .learning-reader-block.kind-callout strong { color: var(--eb-book-crimson-ink); }
