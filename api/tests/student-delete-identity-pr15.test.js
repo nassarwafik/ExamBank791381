@@ -226,6 +226,19 @@ describe("PR-15 — deleting a student removes the identity number and the name,
     expect(leaks(ctx)).toEqual([]);
   });
 
+  it("F3 (Q9, Q9b): a teacher's allowRetry for a student with no submission yet creates one without the identity number or the name", async () => {
+    const ctx = ctxOf();
+    ctx.setJson("platform/assignments/a2.json", assignment("a2", "c1"));
+    const r = await resultsHandler({ method: "POST", url: "https://x/api/assignment-results", json: async () => ({ action: "allowRetry", assignmentId: "a2", studentId: "s2" }) }, ctx.deps);
+    expect(r.status, JSON.stringify(r.jsonBody)).toBe(200);
+    const doc = ctx.getJson("platform/submissions/a2/s2.json");
+    expect(doc).toMatchObject({ assignmentId: "a2", studentId: "s2", classId: "c1" });
+    expect(Object.keys(doc)).not.toContain("studentCode");
+    expect(Object.keys(doc)).not.toContain("studentName");
+    expect(JSON.stringify(doc)).not.toContain(ID2);
+    expect(JSON.stringify(doc)).not.toContain(NAME2);
+  });
+
   it("idempotent: running the removal again changes no document (no write, same ETag)", async () => {
     const ctx = ctxOf();
     await students(ctx, { action: "delete", userId: "s1" });

@@ -259,12 +259,19 @@ async function removeIdentityAfterDelete(container, studentId, deps = {}, obs = 
   }
 }
 
-/** A record that is not JSON is replaced by a fresh one (compare-and-swap on the bytes read). → the fresh record, or null. */
+/**
+ * A record that is not a JSON object (not JSON at all, or JSON such as `[]`) is replaced by a fresh one, compare-and-swap on the bytes
+ * read, so a record another poll replaced or progressed meanwhile is never overwritten. The deleting teacher is kept when the bytes
+ * still name a safe id after "by"; otherwise the completion audit has no forTeacher. → the fresh record, or null.
+ */
 async function recoverRecord(container, name, studentId, at, deps) {
   const raw = await (deps.downloadBinaryOrNull || downloadBinaryOrNull)(container, name);
   if (!raw) return null;
-  try { const v = JSON.parse(raw.buffer.toString("utf8")); if (isObject(v)) return v; } catch { /* still not JSON */ }
-  const fresh = { schemaVersion: SCHEMA_VERSION, studentId, requestedAt: at, phase: PHASE_KEYS[0], cursor: "", counts: emptyCounts(), recovered: 1 };
+  const text = raw.buffer.toString("utf8");
+  try { const v = JSON.parse(text); if (isObject(v)) return v; } catch { /* not JSON */ }
+  const named = /"by"\s*:\s*"([^"\\]{1,128})"/.exec(text);
+  const by = named && ACTOR_RE.test(named[1]) ? named[1] : "";
+  const fresh = { schemaVersion: SCHEMA_VERSION, studentId, requestedAt: at, ...(by ? { by } : {}), phase: PHASE_KEYS[0], cursor: "", counts: emptyCounts(), recovered: 1 };
   await (deps.uploadJsonConditional || uploadJsonConditional)(container, name, fresh, raw.etag || null);
   return fresh;
 }
@@ -303,7 +310,8 @@ async function drainIdentityRemovals(container, deps = {}, { maxRecords = MAX_RE
     if (!isSafeId(studentId)) continue;
     try {
       let record;
-      try { record = await dl(container, name); } catch (e) { if (!(e instanceof SyntaxError)) throw e; record = await recoverRecord(container, name, studentId, at, deps); }
+      try { record = await dl(container, name); } catch (e) { if (!(e instanceof SyntaxError)) throw e; record = undefined; }
+      if (!isObject(record)) record = await recoverRecord(container, name, studentId, at, deps);   // not JSON, or not an object
       if (!isObject(record)) continue;
       const retryAfter = Date.parse(String(record.retryAfter || ""));
       if (Number.isFinite(retryAfter) && retryAfter > nowMs) continue;

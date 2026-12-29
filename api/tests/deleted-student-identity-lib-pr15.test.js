@@ -240,13 +240,29 @@ describe("review fix 1 — independence, fail-closed, exactly-once audit, bounde
     let polls = 0;
     while (ctx.names(RECORD_PREFIX).length && polls < 20) { reads = 0; await drainIdentityRemovals(ctx.container, { now: () => NOW, random: () => 0 }); perPoll.push(reads); polls++; }
     expect(ctx.names(RECORD_PREFIX)).toEqual([]);
-    expect(polls).toBeLessThanOrEqual(Math.ceil(N / DRAIN_READ_BUDGET) + 1);           // 1000 games → at most 6 polls
-    // A poll: the record and the user document, then at most DRAIN_READ_BUDGET documents, each changed one read again under CAS
-    // (≤ 10 here), plus the record's progress read.
-    for (const n of perPoll) expect(n).toBeLessThanOrEqual(2 + DRAIN_READ_BUDGET + 10 + 2);
-    expect(maxInFlight).toBeLessThanOrEqual(READ_CONCURRENCY);
+    expect(polls).toBeLessThanOrEqual(6);                                              // 1000 games, 200 per poll → at most 6 polls
+    // A poll: the record and the user document, then at most 200 documents (the written value, not the module's constant), each
+    // changed one read again under CAS (≤ 10 here), plus the record's progress read. The first poll uses its whole budget.
+    for (const n of perPoll) expect(n).toBeLessThanOrEqual(2 + 200 + 10 + 2);
+    expect(perPoll[0]).toBeGreaterThanOrEqual(200);
+    expect(DRAIN_READ_BUDGET).toBe(200);
+    expect(READ_CONCURRENCY).toBe(8);
+    expect(maxInFlight).toBeLessThanOrEqual(8);
     expect(maxInFlight).toBeGreaterThan(1);                                            // they do run a few at once
     expect(ctx.names("platform/games/live-challenge-sessions/").filter(n => JSON.stringify(ctx.getJson(n)).includes(NAME))).toEqual([]);
+  });
+  it("RF2 (Q6): a delete's inline step reads at most 400 documents (the written value) and leaves the rest pending", async () => {
+    const ctx = createMemoryContainer({});
+    for (let i = 0; i < 1000; i++) ctx.setJson("platform/games/live-challenge-sessions/G" + String(i).padStart(5, "0") + ".json", { participants: [{ studentId: "x" + i, displayName: "لاعب" }] });
+    await requestIdentityRemoval(ctx.container, "s1");
+    let reads = 0;
+    const real = ctx.container.getBlobClient.bind(ctx.container);
+    ctx.container.getBlobClient = name => { const c = real(name); const d = c.download.bind(c); c.download = async (...a) => { reads++; return d(...a); }; return c; };
+    const r = await removeIdentityAfterDelete(ctx.container, "s1");
+    expect(r.complete).toBe(false);
+    expect(reads).toBeGreaterThanOrEqual(400);
+    expect(reads).toBeLessThanOrEqual(1 + 400 + 1);                                    // the record, 400 sessions, the progress write's read
+    expect(ctx.getJson(RECORD_PREFIX + "s1.json")).toMatchObject({ phase: "liveSessions", cursor: "platform/games/live-challenge-sessions/G00399.json" });
   });
   it("R14: a concurrent write to a feed event or a live game during the removal is kept (compare-and-swap, never overwritten)", async () => {
     const FEED = "platform/feed/c1/a1_s1.json", GAME = "platform/games/live-challenge-sessions/AAAAAA.json";
@@ -295,5 +311,82 @@ describe("the dry-run inventory (students deleted before PR-15)", () => {
     });
     expect(new Map(ctx.names("").map(n => [n, ctx.store.get(n).etag]))).toEqual(before);
     expect(JSON.stringify(report)).not.toMatch(/gone|s2|300000|سلمى/);
+  });
+});
+
+// Review fix 2 (the re-review's surviving mutants Q2, Q4, Q5, Q7, Q8; residuals Pa, Pa2): the secondary paths of exactly-once and
+// no re-creation, the per-poll record cap and its rotating start, and a record that is JSON but not an object.
+describe("review fix 2 — secondary paths, record cap and rotation, non-object records", () => {
+  const NOW = Date.parse("2026-12-29T12:00:00.000Z");
+  const audited = () => { const audit = []; return { audit, recordAuditEvent: async (_c, ev) => { audit.push(ev); } }; };
+  const sessions = (ctx, n) => { for (let i = 0; i < n; i++) ctx.setJson("platform/games/live-challenge-sessions/G" + String(i).padStart(5, "0") + ".json", { participants: [{ studentId: "s1", displayName: NAME }] }); };
+  it("Q2: the replacement of a corrupt record is conditional: a record another poll repaired meanwhile is never overwritten", async () => {
+    const REC = RECORD_PREFIX + "s1.json";
+    let fired = false;
+    const theirs = { schemaVersion: 1, studentId: "s1", requestedAt: new Date(NOW).toISOString(), by: "teacher-9", phase: "feedPosts", cursor: "", counts: { submissions: 1, liveSessions: 0, feedPosts: 0, unreadable: 0 }, recovered: 1 };
+    const ctx = createMemoryContainer({ "platform/submissions/a1/s1.json": sub("s1") }, {
+      beforeConditionalUpload(name, api) { if (fired || name !== REC) return; fired = true; api.setJson(name, theirs); }
+    });
+    ctx.store.set(REC, { content: Buffer.from("{not json"), etag: "e-bad", contentType: "" });
+    const { audit, recordAuditEvent } = audited();
+    expect(await drainIdentityRemovals(ctx.container, { recordAuditEvent, now: () => NOW, random: () => 0 })).toBe(0);
+    expect(fired).toBe(true);
+    expect(ctx.getJson(REC)).toEqual(theirs);
+    expect(audit).toEqual([]);
+  });
+  it("Q4: a progress write never moves a record back behind what another poll saved meanwhile", async () => {
+    const ctx = createMemoryContainer({ "platform/submissions/a1/s1.json": sub("s1") });
+    sessions(ctx, 70);
+    await requestIdentityRemoval(ctx.container, "s1");
+    const listBlobNames = async (_c, prefix) => {
+      if (prefix === "platform/submissions/") { const r = ctx.getJson(RECORD_PREFIX + "s1.json"); ctx.setJson(RECORD_PREFIX + "s1.json", { ...r, phase: "feedPosts", cursor: "" }); }
+      return ctx.names(prefix);
+    };
+    expect(await drainIdentityRemovals(ctx.container, { listBlobNames, now: () => NOW, random: () => 0 })).toBe(0);
+    expect(ctx.getJson(RECORD_PREFIX + "s1.json")).toMatchObject({ phase: "feedPosts", cursor: "" });
+  });
+  it("Q5: a back-off after another poll cleared the record never re-creates it", async () => {
+    const ctx = createMemoryContainer({ "platform/submissions/a1/s1.json": sub("s1") });
+    await requestIdentityRemoval(ctx.container, "s1");
+    const real = ctx.container.getBlobClient.bind(ctx.container);
+    ctx.container.getBlobClient = name => {
+      const c = real(name);
+      if (name === "platform/submissions/a1/s1.json") c.download = async () => { ctx.store.delete(RECORD_PREFIX + "s1.json"); throw Object.assign(new Error("unavailable"), { statusCode: 503 }); };
+      return c;
+    };
+    expect(await drainIdentityRemovals(ctx.container, { now: () => NOW, random: () => 0 })).toBe(0);
+    expect(ctx.names(RECORD_PREFIX)).toEqual([]);
+  });
+  it("Q7: one poll looks at 20 records at most, whatever its budget", async () => {
+    const ctx = createMemoryContainer({});
+    for (let i = 0; i < 25; i++) { const id = "s" + String(i).padStart(2, "0"); ctx.setJson("platform/submissions/a1/" + id + ".json", sub(id)); await requestIdentityRemoval(ctx.container, id); }
+    expect(await drainIdentityRemovals(ctx.container, { now: () => NOW, random: () => 0 })).toBe(20);
+    expect(ctx.names(RECORD_PREFIX)).toHaveLength(5);
+    expect(await drainIdentityRemovals(ctx.container, { now: () => NOW, random: () => 0 })).toBe(5);
+  });
+  it("Q8: a poll starts at a rotating place, so a budget spent early does not always favour the first records", async () => {
+    const ctx = createMemoryContainer({});
+    for (const id of ["s0", "s1", "s2", "s3"]) { ctx.setJson("platform/submissions/a1/" + id + ".json", sub(id)); await requestIdentityRemoval(ctx.container, id); }
+    expect(await drainIdentityRemovals(ctx.container, { now: () => NOW, random: () => 0.5 }, { budget: { writes: 1, reads: 200 } })).toBe(1);
+    expect(ctx.names(RECORD_PREFIX).sort()).toEqual(["s0", "s1", "s3"].map(id => RECORD_PREFIX + id + ".json"));
+    expect(ctx.getJson("platform/submissions/a1/s2.json").studentCode).toBeUndefined();
+    expect(ctx.getJson("platform/submissions/a1/s0.json").studentCode).toBe(ID);
+  });
+  it("Pa: a record that is JSON but not an object (e.g. []) is restarted like a corrupt one, and the removal completes", async () => {
+    const ctx = createMemoryContainer({ "platform/submissions/a1/s1.json": sub("s1") });
+    ctx.setJson(RECORD_PREFIX + "s1.json", []);
+    const { audit, recordAuditEvent } = audited();
+    expect(await drainIdentityRemovals(ctx.container, { recordAuditEvent, now: () => NOW, random: () => 0 })).toBe(1);
+    expect(ctx.getJson("platform/submissions/a1/s1.json").studentCode).toBeUndefined();
+    expect(ctx.names(RECORD_PREFIX)).toEqual([]);
+    expect(audit[0].details).toMatchObject({ recovered: 1 });
+    expect(audit[0].forTeacher).toBeUndefined();                                       // nothing readable names the deleting teacher
+  });
+  it("Pa2: a corrupt record that still names the deleting teacher keeps it, so the completion reaches that teacher's log", async () => {
+    const ctx = createMemoryContainer({ "platform/submissions/a1/s1.json": sub("s1") });
+    ctx.store.set(RECORD_PREFIX + "s1.json", { content: Buffer.from('{"schemaVersion":1,"studentId":"s1","by":"teacher-1","phase":"subm'), etag: "e-cut", contentType: "" });
+    const { audit, recordAuditEvent } = audited();
+    expect(await drainIdentityRemovals(ctx.container, { recordAuditEvent, now: () => NOW, random: () => 0 })).toBe(1);
+    expect(audit[0]).toMatchObject({ action: "student.identityRemoved", forTeacher: "teacher-1", targetId: "s1", details: { recovered: 1 } });
   });
 });
