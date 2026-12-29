@@ -103,11 +103,11 @@ const content: ContentModule = {
           id: "791381s-m42-l01-p04", title: "مسار ساعة واحدة", order: 4, revision: true, source: src(4, 93),
           blocks: [
             {
-              id: "m42-l01-p04-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الأعداد والعناوين (13 دقيقة)", items: [
+              id: "m42-l01-p04-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الأعداد والعناوين (14 دقيقة)", items: [
                 { id: "i1", text: [{ text: "الأعداد والتحويل" }], note: "دقيقتان", pageId: "791381s-m39-l01-p02" },
                 { id: "i2", text: [{ text: "عناوين IP" }], note: "دقيقتان", pageId: "791381s-m39-l01-p03" },
                 { id: "i3", text: [{ text: "الفئات والقناع و CIDR" }], note: "دقيقتان", pageId: "791381s-m39-l01-p04" },
-                { id: "i4", text: [{ text: "حوّل واحسب" }], note: "7 دقائق", pageId: "791381s-m41-l06-p01" },
+                { id: "i4", text: [{ text: "حوّل واحسب" }], note: "8 دقائق", pageId: "791381s-m41-l06-p01" },
               ],
             },
             {
@@ -274,9 +274,9 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m42-l02-p03-l3", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 9: تلخيص واختبار (52 دقيقة)", items: [
+              id: "m42-l02-p03-l3", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 9: تلخيص واختبار (51 دقيقة)", items: [
                 { id: "i1", text: [{ text: "تدريبات الوحدة 36: الخدمات والأوامر" }], note: "26 دقيقة", pageId: "791381s-m36-l02-p01" },
-                { id: "i2", text: [{ text: "حساب الشبكة خطوة بخطوة" }], note: "5 دقائق", pageId: "791381s-m42-l05-p02" },
+                { id: "i2", text: [{ text: "حساب الشبكة خطوة بخطوة" }], note: "4 دقائق", pageId: "791381s-m42-l05-p02" },
                 { id: "i3", text: [{ text: "تحدٍّ 1: أساسيات" }], note: "6 دقائق", pageId: "791381s-m41-l07-p01" },
                 { id: "i4", text: [{ text: "تحدٍّ 2: السويتش والخدمات" }], note: "6 دقائق", pageId: "791381s-m41-l07-p02" },
                 { id: "i5", text: [{ text: "تحدٍّ 3: التوجيه والأمان" }], note: "6 دقائق", pageId: "791381s-m41-l07-p03" },
@@ -325,10 +325,10 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m42-l03-p01-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اليوم الثاني: تدرّب (33 دقيقة)", items: [
+              id: "m42-l03-p01-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اليوم الثاني: تدرّب (34 دقيقة)", items: [
                 { id: "i1", text: [{ text: "بطاقات: ما الأمر؟" }], note: "4 دقائق", pageId: "791381s-m41-l01-p06" },
                 { id: "i2", text: [{ text: "أكمل: أوامر السويتش" }], note: "5 دقائق", pageId: "791381s-m41-l02-p01" },
-                { id: "i3", text: [{ text: "أكمل: أوامر الراوتر" }], note: "5 دقائق", pageId: "791381s-m41-l02-p02" },
+                { id: "i3", text: [{ text: "أكمل: أوامر الراوتر" }], note: "6 دقائق", pageId: "791381s-m41-l02-p02" },
                 { id: "i4", text: [{ text: "أكمل: الخدمات والحماية" }], note: "5 دقائق", pageId: "791381s-m41-l02-p03" },
                 { id: "i5", text: [{ text: "أين الخطأ؟ الراوتر" }], note: "5 دقائق", pageId: "791381s-m41-l03-p02" },
                 { id: "i6", text: [{ text: "ابنِ الشبكة: VLAN على سويتشين" }], note: "9 دقائق", pageId: "791381s-m37-l01-p01" },
@@ -346,16 +346,16 @@ const content: ContentModule = {
           id: "791381s-m42-l03-p02", title: "مسار الحسابات والعناوين", order: 2, revision: true, source: src(4, 6),
           blocks: [
             {
-              id: "m42-l03-p02-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "تعلّم الطريقة (14 دقيقة)", items: [
+              id: "m42-l03-p02-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "تعلّم الطريقة (13 دقيقة)", items: [
                 { id: "i1", text: [{ text: "حساب الأعداد خطوة بخطوة" }], note: "4 دقائق", pageId: "791381s-m42-l05-p01" },
-                { id: "i2", text: [{ text: "حساب الشبكة خطوة بخطوة" }], note: "5 دقائق", pageId: "791381s-m42-l05-p02" },
+                { id: "i2", text: [{ text: "حساب الشبكة خطوة بخطوة" }], note: "4 دقائق", pageId: "791381s-m42-l05-p02" },
                 { id: "i3", text: [{ text: "بطاقة: الأقنعة" }], note: "3 دقائق", pageId: "791381s-m39-l08-p03" },
                 { id: "i4", text: [{ text: "بطاقة: Wildcard" }], note: "دقيقتان", pageId: "791381s-m39-l08-p05" },
               ],
             },
             {
-              id: "m42-l03-p02-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "تدرّب (38 دقيقة)", items: [
-                { id: "i1", text: [{ text: "حوّل واحسب" }], note: "7 دقائق", pageId: "791381s-m41-l06-p01" },
+              id: "m42-l03-p02-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "تدرّب (39 دقيقة)", items: [
+                { id: "i1", text: [{ text: "حوّل واحسب" }], note: "8 دقائق", pageId: "791381s-m41-l06-p01" },
                 { id: "i2", text: [{ text: "أين الخطأ؟ عنوان الحاسوب" }], note: "4 دقائق", pageId: "791381s-m41-l03-p03" },
                 { id: "i3", text: [{ text: "تدريبات الوحدة 2" }], note: "14 دقيقة", pageId: "791381s-m02-l02-p01" },
                 { id: "i4", text: [{ text: "تدريبات الوحدة 4" }], note: "13 دقيقة", pageId: "791381s-m04-l02-p01" },
@@ -373,10 +373,10 @@ const content: ContentModule = {
           id: "791381s-m42-l03-p03", title: "مسار الأخطاء الشائعة", order: 3, revision: true, source: src(1, 93),
           blocks: [
             {
-              id: "m42-l03-p03-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اقرأ (9 دقائق)", items: [
-                { id: "i1", text: [{ text: "أخطاء في العناوين والمفاهيم" }], note: "3 دقائق", pageId: "791381s-m42-l04-p01" },
+              id: "m42-l03-p03-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اقرأ (7 دقائق)", items: [
+                { id: "i1", text: [{ text: "أخطاء في العناوين والمفاهيم" }], note: "دقيقتان", pageId: "791381s-m42-l04-p01" },
                 { id: "i2", text: [{ text: "أخطاء في الأوامر" }], note: "3 دقائق", pageId: "791381s-m42-l04-p02" },
-                { id: "i3", text: [{ text: "كلمات متشابهة" }], note: "3 دقائق", pageId: "791381s-m42-l04-p03" },
+                { id: "i3", text: [{ text: "كلمات متشابهة" }], note: "دقيقتان", pageId: "791381s-m42-l04-p03" },
               ],
             },
             {

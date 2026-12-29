@@ -15,10 +15,10 @@ const lists = m42.lessons.flatMap(l => l.pages).flatMap(p => p.blocks).filter((b
 const minutesOf = (s: string) => { const m = s.match(/دقيقة واحدة|دقيقتان|(\d+) (?:دقائق|دقيقة)/); return !m ? null : m[1] ? Number(m[1]) : m[0] === "دقيقتان" ? 2 : 1; };
 const paths = lists.filter(l => l.items.some(i => i.note && minutesOf(i.note) !== null && /^[^:]*$/.test(i.note)));
 
-const DATA = new Set(["id", "type", "origin", "kind", "style", "source", "dir", "columnDirs", "language", "visualId", "alt", "reviewPageId", "variant", "accept", "explanation", "guidedType", "steps", "capabilities"]);
+const DATA = new Set(["id", "type", "origin", "kind", "style", "source", "dir", "columnDirs", "language", "visualId", "alt", "reviewPageId", "variant", "accept", "explanation", "guidedType", "steps", "capabilities", "pageId"]);
 const words = (v: unknown): number => typeof v === "string" ? v.trim().split(/\s+/).length : Array.isArray(v) ? v.reduce<number>((a, x) => a + words(x), 0)
   : v && typeof v === "object" ? Object.entries(v).reduce((a, [k, x]) => DATA.has(k) ? a : a + words(x), 0) : 0;
-/** 100 words a minute, 45 seconds a question, 12 seconds a card, 8 minutes a network to build. */
+/** 100 words a minute, 45 seconds a question, 12 seconds a card, 8 minutes a network to build, a minute and a half a table to fill or an exam item. */
 function minutes(page: ContentPage): number {
   let t = 0;
   for (const b of page.blocks) {
@@ -40,7 +40,7 @@ describe("791381s m42 — exam preparation", () => {
       let sum = 0;
       for (const it of path.items) {
         const m = minutesOf(it.note!)!;
-        expect(m, path.title + " → " + it.pageId).toBeGreaterThanOrEqual(Math.floor(minutes(cache.get(it.pageId!)!)));
+        expect(m, path.title + " → " + it.pageId).toBeGreaterThanOrEqual(minutes(cache.get(it.pageId!)!) - 1e-6);
         sum += m;
       }
       expect(minutesOf(path.title!), path.title).toBe(sum);
