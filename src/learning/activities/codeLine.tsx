@@ -18,6 +18,8 @@ export function commentAt(line: string): number {
 }
 /** DS6: in a narrow panel a long call breaks after a dot or a bracket, not inside a name. The text itself is unchanged. */
 const softBreaks = (code: string): ReactNode => code.split(/(?<=\.)|(?<=\()(?!\))/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>);
+/** A negative number among Arabic words keeps its sign on its left («ارتفاع شجرة فارغة -1»); `1-` typed for the page stays as typed. */
+const signed = (words: string): ReactNode => words.split(/((?<![^\s(=،:])-\d+)/).map((t, i) => (i % 2 ? <bdi key={i} dir="ltr">{t}</bdi> : t));
 /** The words of an Arabic comment read right to left, also when they start with a name («k يعدّ الدورات»); a method's name before a colon
  *  («IsMagic: هل …») stays beside the `//`. A comment that is mostly code keeps the direction of its first letter. */
 export function codeLine(line: string, soft = false): ReactNode {
@@ -25,7 +27,7 @@ export function codeLine(line: string, soft = false): ReactNode {
   if (at < 0 || !ARABIC.test(line.slice(at))) return line ? (soft ? softBreaks(line) : line) : " ";
   const from = at + (/^\w+: +/.exec(line.slice(at))?.[0].length ?? 0), words = line.slice(from);
   const arabic = (words.match(/[\u0600-\u06FF]/g) ?? []).length > (words.match(/[A-Za-z]/g) ?? []).length;
-  return <>{soft ? softBreaks(line.slice(0, from)) : line.slice(0, from)}<bdi dir={arabic ? "rtl" : undefined}>{words}</bdi></>;
+  return <>{soft ? softBreaks(line.slice(0, from)) : line.slice(0, from)}<bdi dir={arabic ? "rtl" : undefined}>{signed(words)}</bdi></>;
 }
 
 /**

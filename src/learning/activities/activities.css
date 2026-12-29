@@ -879,11 +879,11 @@
 .learning-ds-cell.is-head{ fill:var(--eb-primary-100); stroke:var(--eb-primary); stroke-width:2.5; }
 .learning-ds-split{ stroke:var(--eb-border-strong); stroke-width:1.5; }
 .learning-ds-value{ fill:var(--eb-text); font-size:14px; font-weight:600; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
-.learning-ds-name{ fill:var(--eb-primary-strong); font-size:13px; font-weight:700; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.learning-ds-name{ fill:var(--eb-primary-strong); font-size:14px; font-weight:700; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
 .learning-ds-name.is-dim{ fill:var(--eb-muted); font-weight:400; }
-.learning-ds-tag, .learning-ds-muted{ fill:var(--eb-muted); font-size:12px; }
+.learning-ds-tag, .learning-ds-muted{ fill:var(--eb-muted); font-size:14px; }   /* DS5: 14px everywhere: 11px at the smallest scale (DsDraw.tsx) */
 .learning-ds-null{ fill:var(--eb-muted); font-size:14px; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
-.learning-ds-order{ fill:var(--eb-success-tx); font-size:12px; font-weight:700; }
+.learning-ds-order{ fill:var(--eb-success-tx); font-size:14px; font-weight:700; }
 .learning-ds-dot{ fill:var(--eb-text); }
 .learning-ds-link{ fill:none; stroke:var(--eb-text); stroke-width:1.6; }
 .learning-ds-pointer{ fill:none; stroke:var(--eb-primary); stroke-width:1.8; }
@@ -953,14 +953,14 @@
 .ds-growth-controls select{ min-height:44px; }
 .ds-growth-slide{ flex:1 1 16rem; }
 .ds-growth-order{ color:var(--eb-text-secondary); font-family:var(--eb-font-mono, ui-monospace, monospace); }
-.ds-growth-svg{ min-width:420px; margin-inline:auto; }
+.ds-growth-svg{ min-width:442px; margin-inline:auto; }
 .ds-growth-line{ fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
 .ds-growth-line.is-s0{ stroke:var(--s0); } .ds-growth-line.is-s1{ stroke:var(--s1); } .ds-growth-line.is-s2{ stroke:var(--s2); } .ds-growth-line.is-s3{ stroke:var(--s3); }
 .ds-growth-dot{ stroke:var(--eb-surface); stroke-width:2; paint-order:stroke; }
 .ds-growth-dot.is-s0{ fill:var(--s0); } .ds-growth-dot.is-s1{ fill:var(--s1); } .ds-growth-dot.is-s2{ fill:var(--s2); } .ds-growth-dot.is-s3{ fill:var(--s3); }
 .ds-growth-grid{ stroke:var(--eb-line); stroke-width:1; }
 .ds-growth-now{ stroke:var(--eb-text-secondary); stroke-width:1.5; stroke-dasharray:6 4; }
-.ds-growth-tick, .ds-growth-axis{ fill:var(--eb-text-secondary); font-size:12px; font-variant-numeric:tabular-nums; }
+.ds-growth-tick, .ds-growth-axis{ fill:var(--eb-text-secondary); font-size:14px; font-variant-numeric:tabular-nums; }
 .ds-growth-axis{ font-size:14px; font-weight:700; }
 .ds-growth-read{ margin:0; padding-inline-start:var(--eb-space-4); line-height:var(--eb-lh-body); }
 .ds-growth-more summary{ min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:var(--eb-fw-semibold); color:var(--eb-primary-strong); }

@@ -6,7 +6,7 @@ import { chainLabelKey, chainLayout, queueLayout, rowArrowKey, rowLayout, stackL
  * DS-A1 (docs/enterprise-data-structures-course.md) — the SVG drawings of the course's structures, shared by the trace, the lab
  * and the figure: a stack (the head on top), a queue (the head on the left, like ToString), a chain of cells with its arrows and
  * a binary tree. Left-to-right like the code beside them. Each drawing is one `role="img"` with a sentence saying what it shows;
- * the drawing never shrinks below 78% of its size: its box scrolls instead, and says so (DS6). No timers.
+ * the drawing never shrinks below MIN_SCALE of its size: its box scrolls instead, and says so (DS6). No timers.
  * Visual lab V4 (docs/enterprise-csharp-visual-lab-plan.md §12): an OPTIONAL `motion` / `fresh` marks what just entered or left, as
  * classes (is-enter / is-leave) that only the lab's player animates (src/studentTools/labTrace.css). The course never passes them.
  * CE4a (docs/enterprise-csharp-editor-review-ce.md §4): the geometry of the stack, the queue, the row and the chain is computed by
@@ -16,12 +16,20 @@ import { chainLabelKey, chainLayout, queueLayout, rowArrowKey, rowLayout, stackL
  * player (useStepTweens.ts) slides those parts from where they were. The course never passes `tag`: its markup is unchanged.
  */
 export type DrawMotion = { enter?: boolean; leaving?: string };
-const MIN_SCALE = 0.78;   // DS5: 0.72 left words under 11 px on a phone; at 0.85 drawings that fit a desktop page began to scroll
+/** DS5: every word of a drawing is 14px (activities.css), so at this scale the smallest is 11.06px. At 0.85 drawings that fit a desktop page
+ *  began to scroll. */
+export const MIN_SCALE = 0.79;
 export type DrawLabel = { name: string; top?: boolean };
 
-/** DS6: a drawing wider than its frame says so in words, and opens on its `focus` (a tree: on its root), so a phone never shows half a
+/** A line of names centred at `x`. */
+type Centred = { x: number; s: string };
+/** `texts`: names that may be wider than what they stand under. The canvas grows to hold them; no coordinate of the drawing moves, so the
+ *  geometry the player reads (dsLayout.ts) is untouched.
+ *  DS6: a drawing wider than its frame says so in words, and opens on its `focus` (a tree: on its root), so a phone never shows half a
  *  tree as if it were whole. */
-function Canvas({ w, h, label, focus, children }: { w: number; h: number; label: string; focus?: number; children: ReactNode }) {
+function Canvas({ w: inner, h, label, focus, texts = [], children }: { w: number; h: number; label: string; focus?: number; texts?: Centred[]; children: ReactNode }) {
+  const half = (t: Centred) => ([...t.s].length * 8.6) / 2 + 2;   // the names are bold 14px monospace
+  const left = Math.ceil(Math.max(0, ...texts.map(t => half(t) - t.x))), w = Math.ceil(Math.max(inner, ...texts.map(t => t.x + half(t)))) + left;
   const box = useRef<HTMLDivElement>(null);
   const [more, setMore] = useState(false);
   useEffect(() => {
@@ -30,7 +38,7 @@ function Canvas({ w, h, label, focus, children }: { w: number; h: number; label:
     let wide = false;
     const look = () => {
       const now = el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0;
-      if (now && !wide && focus !== undefined) el.scrollLeft = (focus / w) * el.scrollWidth - el.clientWidth / 2;
+      if (now && !wide && focus !== undefined) el.scrollLeft = ((focus + left) / w) * el.scrollWidth - el.clientWidth / 2;
       wide = now; setMore(now);
     };
     look();
@@ -38,11 +46,11 @@ function Canvas({ w, h, label, focus, children }: { w: number; h: number; label:
     const watch = new ResizeObserver(look);
     watch.observe(el);
     return () => watch.disconnect();
-  }, [w, focus]);
+  }, [w, left, focus]);
   return (
     <>
       <div ref={box} className="learning-ds-canvas" dir="ltr">
-        <svg className="learning-ds-svg" viewBox={`0 0 ${w} ${h}`} width={w} height={h} style={{ minWidth: Math.round(w * MIN_SCALE) }} role="img" aria-label={label}>
+        <svg className="learning-ds-svg" viewBox={`${-left} 0 ${w} ${h}`} width={w} height={h} style={{ minWidth: Math.round(w * MIN_SCALE) }} role="img" aria-label={label}>
           {children}
         </svg>
       </div>
@@ -69,7 +77,7 @@ export function StackDrawing({ items, labels, changed, motion, tag }: { items: s
   const name = names(labels);
   const say = (name ? "الراصّة " + name + ": " : "راصّة: ") + (items.length ? "من الرأس إلى القاع: " + items.join("، ") : "فارغة");
   return (
-    <Canvas w={w} h={h} label={say}>
+    <Canvas w={w} h={h} label={say} texts={[{ x: x + pad + cw / 2, s: name }]}>
       <path className={"learning-ds-box" + (changed ? " is-changed" : "")} d={`M${x} ${top - 12} V${top + rows * ch + pad} H${x + cw + 2 * pad} V${top - 12}`} />
       {items.length === 0 && <text className="learning-ds-muted" x={x + pad + cw / 2} y={top + ch / 2 + 5} textAnchor="middle">فارغة</text>}
       {items.map((v, i) => (
@@ -101,7 +109,7 @@ export function QueueDrawing({ items, labels, changed, motion, tag }: { items: s
   const name = names(labels);
   const say = (name ? "الدور " + name + ": " : "دور: ") + (items.length ? "من الرأس إلى النهاية: " + items.join("، ") : "فارغ");
   return (
-    <Canvas w={w} h={h} label={say}>
+    <Canvas w={w} h={h} label={say} texts={[{ x: x0 + 6 + inner / 2, s: name }]}>
       <path className={"learning-ds-box" + (changed ? " is-changed" : "")} d={`M${x0 - 4} ${top - 5} H${x0 + inner + 16} M${x0 - 4} ${top + ch + 2} H${x0 + inner + 16}`} />
       <Arrow className="learning-ds-pointer" x1={x0 - 6} y1={top + ch / 2 - 1} x2={10} y2={top + ch / 2 - 1} />
       <Arrow className="learning-ds-pointer" x1={w - 8} y1={top + ch / 2 - 1} x2={x0 + inner + 20} y2={top + ch / 2 - 1} />
@@ -142,7 +150,7 @@ export function RowDrawing({ kind, type, items, labels, indexed, marks, tag }: {
     + (items.length ? items.map((v, i) => (indexed ? i + ": " : "") + v).join("، ") : "فارغة")
     + [...(marks ?? [])].map(m => "، " + m.name + " = " + m.at).join("");
   return (
-    <Canvas w={w} h={h} label={say}>
+    <Canvas w={w} h={h} label={say} texts={[{ x: x0 + inner / 2, s: name }, ...(marks ?? []).map(m => ({ x: mx(m.at), s: m.name }))]}>
       <text className="learning-ds-tag" x={x0} y={14}>{type}</text>
       {kind === "set" && <>
         <text className="learning-ds-null" x={x0 - 12} y={top + ch / 2 + 5}>{"{"}</text>
@@ -181,7 +189,7 @@ export function GridDrawing({ type, rows, labels, mark }: { type: string; rows: 
   const say = "المصفوفة الثنائية " + (name ? name + " " : "") + "(" + type + "): " + rows.map((r, i) => "الصف " + i + ": " + r.join("، ")).join("؛ ")
     + (mark ? "؛ [" + mark.names + "] = [" + mark.r + ", " + mark.c + "]" : "");
   return (
-    <Canvas w={w} h={h} label={say}>
+    <Canvas w={w} h={h} label={say} texts={[{ x: x0 + (cols * cw) / 2, s: name }]}>
       <text className="learning-ds-tag" x={x0} y={12}>{type}</text>
       {Array.from({ length: cols }, (_, c) => <text key={"c" + c} className="learning-ds-tag" x={x0 + c * cw + cw / 2} y={top - 6} textAnchor="middle">{c}</text>)}
       {rows.map((r, i) => (
@@ -236,7 +244,7 @@ export function MapDrawing({ type, keys, items, labels }: { type: string; keys: 
   const w = Math.max(x0 + kw + GAP + vw + 10, textW(type) + 20), h = top + rows * rh + (name ? 24 : 8);
   const say = "القاموس " + (name ? name + " " : "") + "(" + type + "): " + (keys.length ? keys.map((k, i) => k + " ← " + items[i]).join("، ") : "فارغ");
   return (
-    <Canvas w={w} h={h} label={say}>
+    <Canvas w={w} h={h} label={say} texts={[{ x: x0 + (kw + GAP + vw) / 2, s: name }]}>
       <text className="learning-ds-tag" x={x0} y={14}>{type}</text>
       {keys.length === 0 && <text className="learning-ds-muted" x={x0 + 10} y={top + rh / 2 + 4}>فارغ</text>}
       {keys.map((k, i) => (
@@ -267,7 +275,8 @@ export function ChainDrawing({ cells, end = "null", join, onPick, picked, tag, g
     : "سلسلة فارغة: null";
   return (
     // a removed cell's falling copy, and the end sliding back past it, stay inside the drawing while they move
-    <Canvas w={Math.max(w, 70, ...(gone ?? []).map(g => g.end + textW(endText) + 12))} h={h} label={say}>
+    <Canvas w={Math.max(w, 70, ...(gone ?? []).map(g => g.end + textW(endText) + 12))} h={h} label={say}
+      texts={cells.flatMap((c, i) => (c.labels ?? []).map(l => ({ x: xs[i] + ws[i] / 2, s: l.name })))}>
       {gone?.map(g => {
         const gw = Math.max(40, textW(g.v) + 18);
         return (
@@ -315,7 +324,7 @@ export function TreeDrawing({ cells, onPick, picked, levels, tag }: { cells: Tre
     return "الخلية " + c.v + ": " + [l ? "ابنها الأيسر " + l.v : "", r ? "ابنها الأيمن " + r.v : ""].filter(Boolean).join("، ");
   }).join("؛ ");
   return (
-    <Canvas w={Math.max(w, 90)} h={Math.max(h, 70)} label={say} focus={root && at(root).cx}>
+    <Canvas w={Math.max(w, 90)} h={Math.max(h, 70)} label={say} focus={root && at(root).cx} texts={cells.flatMap(c => (c.labels ?? []).map(l => ({ x: at(c).cx, s: l.name })))}>
       {!cells.length && <text className="learning-ds-null" x={16} y={36}>null</text>}
       {levels && Array.from({ length: rows }, (_, d) => <text key={d} className="learning-ds-tag" x={4} y={top + d * DY + 4}>{"المستوى " + d}</text>)}
       {cells.map(c => {
@@ -333,7 +342,7 @@ export function TreeDrawing({ cells, onPick, picked, levels, tag }: { cells: Tre
             {c.walk && c.order === undefined && <text className="learning-ds-order" x={cx + R + 3} y={cy - R + 4} aria-hidden="true">✓</text>}
             <text className="learning-ds-value" x={cx} y={cy + 5} textAnchor="middle">{c.v}</text>
             {c.order !== undefined && <text className="learning-ds-order" x={cx + R + 2} y={cy - R + 6}>{c.order}</text>}
-            {(c.labels ?? []).map((l, k) => <text key={l.name} className={"learning-ds-name" + (l.top === false ? " is-dim" : "")} x={cx} y={cy + R + 15 + k * 14} textAnchor="middle">{l.name}</text>)}
+            {(c.labels ?? []).map((l, k) => <text key={l.name} className={"learning-ds-name" + (l.top === false ? " is-dim" : "")} x={cx} y={cy + R + 15 + k * 15} textAnchor="middle">{l.name}</text>)}
           </g>
         );
       })}
