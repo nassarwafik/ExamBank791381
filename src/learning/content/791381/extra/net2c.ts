@@ -364,7 +364,7 @@ const M24: Extra[] = [
     ]),
   ] },
   { page: P("m24-l02-p03"), after: "m24-l02-p03-note", blocks: [
-    code("m24-l02-p03-e01", ["! before", "line console 0", " password cisco123", "! after service password-encryption", "line console 0", " password 7 0822455D0A165445", "enable secret 5 $1$mERr$hx5rVt7rPNoS4w"]),
+    code("m24-l02-p03-e01", ["! before", "line console 0", " password cisco123", "! after service password-encryption", "line console 0", " password 7 0822455D0A16544541", "enable secret 5 $1$mERr$hx5rVt7rPNoS4w"]),
     say("m24-l02-p03-e02", "tip", "ماذا أقرأ هنا؟", "قبل الأمر يقرأ كلمة المرور كل من يقف خلف الشاشة. بعده يظهر الرقم 7، وهو إخفاء ضعيف يمكن فكّه. الرقم 5 بجانب `enable secret` بصمة لا نستطيع أن نرجع منها إلى الكلمة. الأحرف في الصندوق مثال فقط."),
   ] },
   { page: P("m24-l02-p04"), after: "m24-l02-p04-note", blocks: [
