@@ -7,6 +7,9 @@ import "./annotations.css";
 // passage (the «ملاحظاتي» panel, opened on demand, is AnnotationsPanel.tsx) (the state hook and the highlight painter live in useReaderAnnotations.ts). Everything here is mounted only when the
 // host hands the Reader an annotations client (the student portal); a teacher preview has none.
 
+/** Direction marks (NET6) are not text: the same passage with and without them is one passage. */
+const bare = (quote: string) => quote.replace(/[\u200e\u200f]/g, "");
+
 /** The selected passage inside the page article, collapsed as the server stores it, with where to show the chip. */
 function readSelection(contentRoot: HTMLElement | null): { quote: string; top: number; left: number } | null {
   const sel = typeof window.getSelection === "function" ? window.getSelection() : null;
@@ -34,7 +37,7 @@ export function HighlightChip({ contentRef, pageId, api }: { contentRef: RefObje
   }, [contentRef]);
   if (!sel || api.state.status !== "ready") return null;
   const tooLong = sel.quote.length > QUOTE_MAX, tooShort = sel.quote.length < QUOTE_MIN;
-  const already = api.state.data.highlights.some(h => h.pageId === pageId && h.quote === sel.quote);
+  const already = api.state.data.highlights.some(h => h.pageId === pageId && bare(h.quote) === bare(sel.quote));
   const style = { "--eb-hl-chip-top": sel.top + "px", "--eb-hl-chip-left": sel.left + "px" } as CSSProperties;
   return (
     <div className="learning-reader-hl-chip" style={style} role="group" aria-label="المقطع المحدد">

@@ -59,4 +59,4 @@
   .stt-panel.is-fullscreen .netlab > .netlab-device { grid-column: 2; grid-row: 1 / span 9; }
 }
 /* NET6 — a finger needs 44px; a mouse keeps the compact size. */
-@media (pointer: coarse) { .netlab .net2-actions button, .netlab .net2-devices button, .netlab .net2-apps button, .netlab-style, .netlab-select select, .netlab-connect-with select { min-height: 44px; } }
+@media (pointer: coarse) { .netlab .net2-actions button, .netlab .net2-devices button, .netlab .net2-apps button, .netlab-style, .netlab-select select, .netlab-connect-with select, .netlab .netlab-pop select, .netlab .netlab-cable select { min-height: 44px; } }
