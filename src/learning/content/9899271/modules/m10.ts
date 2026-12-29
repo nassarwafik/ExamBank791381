@@ -1054,7 +1054,7 @@ const m10: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1123,7 +1123,7 @@ const m10: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان. هذا الشرط يخصّ الدَّوْرين."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها. هذا الشرط يخصّ الدَّوْرين."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -1173,6 +1173,28 @@ const m10: ContentModule = {
               "fallback": {
                 "text": "رسم: دور من الرأس إلى النهاية: 14، 11، 14، 17 (⁦scans⁩)؛ دور من الرأس إلى النهاية: 11، 12، 14، 15، 17 (⁦list⁩)؛ دور من الرأس إلى النهاية: 12، 15 (الدَّوْر المُعاد)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l02-p01-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l02-p01-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Queue<int> scans = new Queue<int>();\n        scans.Insert(14);\n        scans.Insert(11);\n        scans.Insert(14);\n        scans.Insert(17);\n        Queue<int> list = new Queue<int>();\n        list.Insert(11);\n        list.Insert(12);\n        list.Insert(14);\n        list.Insert(15);\n        list.Insert(17);\n        Console.WriteLine(Missing(scans, list));\n        Console.WriteLine(scans);\n        Console.WriteLine(list);\n        // المتوقّع:\n        //   [12,15]\n        //   [14,11,14,17]\n        //   [11,12,14,15,17]\n    }\n    {   // scans فارغ: الكل غائب\n        Queue<int> scans = new Queue<int>();\n        Queue<int> list = new Queue<int>();\n        list.Insert(5);\n        list.Insert(6);\n        Console.WriteLine(Missing(scans, list));\n        // المتوقّع:\n        //   [5,6]\n    }\n    {   // لا يوجد غائب: scans فيه 6,5,6، و list فيه 5,6\n        Queue<int> scans = new Queue<int>();\n        scans.Insert(6);\n        scans.Insert(5);\n        scans.Insert(6);\n        Queue<int> list = new Queue<int>();\n        list.Insert(5);\n        list.Insert(6);\n        Console.WriteLine(Missing(scans, list));\n        // المتوقّع:\n        //   []\n    }\n    {   // مسجّل واحد وغائب: scans فارغ، و list فيه 9\n        Queue<int> scans = new Queue<int>();\n        Queue<int> list = new Queue<int>();\n        list.Insert(9);\n        Console.WriteLine(Missing(scans, list));\n        Console.WriteLine(list);\n        // المتوقّع:\n        //   [9]\n        //   [9]\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -2197,7 +2219,7 @@ const m10: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2273,7 +2295,7 @@ const m10: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -2328,6 +2350,28 @@ const m10: ContentModule = {
               "fallback": {
                 "text": "رسم: سلسلة خلايا: W ← B ← null (الزوج الأوّل: الألوان)؛ سلسلة خلايا: 3 ← 2 ← null (الزوج الأوّل: الأعداد)؛ سلسلة خلايا: W ← W ← B ← null (الزوج الثاني: الألوان)؛ سلسلة خلايا: 1 ← 2 ← 2 ← null (الزوج الثاني: الأعداد)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l02-p02-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l02-p02-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Node<char> aChars = new Node<char>('W', new Node<char>('B'));\n        Node<int> aCounts = new Node<int>(3, new Node<int>(2));\n        Node<char> bChars = new Node<char>('W', new Node<char>('W', new Node<char>('B')));\n        Node<int> bCounts = new Node<int>(1, new Node<int>(2, new Node<int>(2)));\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   True\n    }\n    {   // نفس الألوان، والصفّ الثاني أطول: W بعدد 3، و W بعدد 4\n        Node<char> aChars = new Node<char>('W');\n        Node<int> aCounts = new Node<int>(3);\n        Node<char> bChars = new Node<char>('W');\n        Node<int> bCounts = new Node<int>(4);\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   False\n    }\n    {   // لون مختلف في النقطة الأخيرة: WB مع 2,1، و W مع 3\n        Node<char> aChars = new Node<char>('W', new Node<char>('B'));\n        Node<int> aCounts = new Node<int>(2, new Node<int>(1));\n        Node<char> bChars = new Node<char>('W');\n        Node<int> bCounts = new Node<int>(3);\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   False\n    }\n    {   // مقطع كبير مقسّم: B مع 1000، و BBB مع 400,500,100\n        Node<char> aChars = new Node<char>('B');\n        Node<int> aCounts = new Node<int>(1000);\n        Node<char> bChars = new Node<char>('B', new Node<char>('B', new Node<char>('B')));\n        Node<int> bCounts = new Node<int>(400, new Node<int>(500, new Node<int>(100)));\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   True\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -2995,21 +3039,7 @@ const m10: ContentModule = {
               "title": "انتبه: ما اعتمدناه في الحل",
               "spans": [
                 {
-                  "text": "في جدول العمليّة "
-                },
-                {
-                  "text": "IsLeaf",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " في ملفّ الامتحان تظهر علامات تنسيق "
-                },
-                {
-                  "text": "<br>",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " داخل النصّ (خطأ طباعة في الملفّ)؛ نقلنا الجدول بدونها، والمعنى لم يتغيّر. العمليّة "
+                  "text": "العمليّة "
                 },
                 {
                   "text": "IsLeaf",
@@ -3115,10 +3145,10 @@ const m10: ContentModule = {
                 "interactive": true
               },
               "config": {
-                "code": "// معطاة في الامتحان؛ نطبّقها هنا لكي يعمل البرنامج\npublic static bool IsLeaf(BinNode<int> node)\n{\n    return !node.HasLeft() && !node.HasRight();\n}\n\n// عدد المسارات من الجذر إلى ورقة مجموعها sum\npublic static int CountPaths(BinNode<int> tree, int sum)\n{\n    if (IsLeaf(tree))\n        return tree.GetValue() == sum ? 1 : 0;\n    int rest = sum - tree.GetValue();      // ما يجب أن يجمعه باقي المسار\n    int count = 0;\n    if (tree.HasLeft())\n        count += CountPaths(tree.GetLeft(), rest);\n    if (tree.HasRight())\n        count += CountPaths(tree.GetRight(), rest);\n    return count;\n}\n\nstatic void Main()\n{\n    // الشجرة الأولى (جذرها 5)\n    BinNode<int> minus1 = new BinNode<int>(new BinNode<int>(5), -1, null);\n    BinNode<int> left3 = new BinNode<int>(new BinNode<int>(4), 3, minus1);\n    BinNode<int> low3 = new BinNode<int>(new BinNode<int>(0), 3, new BinNode<int>(6));\n    BinNode<int> right4 = new BinNode<int>(null, 4, low3);\n    BinNode<int> tree = new BinNode<int>(left3, 5, right4);\n    Console.WriteLine(\"CountPaths(tree, 12) = \" + CountPaths(tree, 12));\n    Console.WriteLine(\"CountPaths(tree, 9)  = \" + CountPaths(tree, 9));\n    Console.WriteLine(\"CountPaths(tree, 18) = \" + CountPaths(tree, 18));\n    Console.WriteLine(\"CountPaths(tree, 7)  = \" + CountPaths(tree, 7));\n\n    // الشجرة الثانية (جذرها 2)\n    BinNode<int> minus2 = new BinNode<int>(new BinNode<int>(1), -2, new BinNode<int>(-1));\n    BinNode<int> tree2 = new BinNode<int>(minus2, 2, new BinNode<int>(3));\n    Console.WriteLine(\"CountPaths(tree2, 1)  = \" + CountPaths(tree2, 1));\n    Console.WriteLine(\"CountPaths(tree2, -1) = \" + CountPaths(tree2, -1));\n\n    // شجرة فيها عقدة واحدة\n    Console.WriteLine(\"CountPaths(7, 7) = \" + CountPaths(new BinNode<int>(7), 7));\n}",
+                "code": "// معطاة في الامتحان؛ نطبّقها هنا لكي يعمل البرنامج\npublic static bool IsLeaf(BinNode<int> node)\n{\n    return !node.HasLeft() && !node.HasRight();\n}\n\n// عدد المسارات من الجذر إلى ورقة مجموعها sum\npublic static int CountPaths(BinNode<int> tree, int sum)\n{\n    if (IsLeaf(tree))\n    {\n        if (tree.GetValue() == sum)\n            return 1;\n        return 0;\n    }\n    int rest = sum - tree.GetValue();      // ما يجب أن يجمعه باقي المسار\n    int count = 0;\n    if (tree.HasLeft())\n        count += CountPaths(tree.GetLeft(), rest);\n    if (tree.HasRight())\n        count += CountPaths(tree.GetRight(), rest);\n    return count;\n}\n\nstatic void Main()\n{\n    // الشجرة الأولى (جذرها 5)\n    BinNode<int> minus1 = new BinNode<int>(new BinNode<int>(5), -1, null);\n    BinNode<int> left3 = new BinNode<int>(new BinNode<int>(4), 3, minus1);\n    BinNode<int> low3 = new BinNode<int>(new BinNode<int>(0), 3, new BinNode<int>(6));\n    BinNode<int> right4 = new BinNode<int>(null, 4, low3);\n    BinNode<int> tree = new BinNode<int>(left3, 5, right4);\n    Console.WriteLine(\"CountPaths(tree, 12) = \" + CountPaths(tree, 12));\n    Console.WriteLine(\"CountPaths(tree, 9)  = \" + CountPaths(tree, 9));\n    Console.WriteLine(\"CountPaths(tree, 18) = \" + CountPaths(tree, 18));\n    Console.WriteLine(\"CountPaths(tree, 7)  = \" + CountPaths(tree, 7));\n\n    // الشجرة الثانية (جذرها 2)\n    BinNode<int> minus2 = new BinNode<int>(new BinNode<int>(1), -2, new BinNode<int>(-1));\n    BinNode<int> tree2 = new BinNode<int>(minus2, 2, new BinNode<int>(3));\n    Console.WriteLine(\"CountPaths(tree2, 1)  = \" + CountPaths(tree2, 1));\n    Console.WriteLine(\"CountPaths(tree2, -1) = \" + CountPaths(tree2, -1));\n\n    // شجرة فيها عقدة واحدة\n    Console.WriteLine(\"CountPaths(7, 7) = \" + CountPaths(new BinNode<int>(7), 7));\n}",
                 "trace": {
-                  "code": "// معطاة في الامتحان؛ نطبّقها هنا لكي يعمل البرنامج\npublic static bool IsLeaf(BinNode<int> node)\n{\n    return !node.HasLeft() && !node.HasRight();\n}\n\n// عدد المسارات من الجذر إلى ورقة مجموعها sum\npublic static int CountPaths(BinNode<int> tree, int sum)\n{\n    if (IsLeaf(tree))\n        return tree.GetValue() == sum ? 1 : 0;\n    int rest = sum - tree.GetValue();      // ما يجب أن يجمعه باقي المسار\n    int count = 0;\n    if (tree.HasLeft())\n        count += CountPaths(tree.GetLeft(), rest);\n    if (tree.HasRight())\n        count += CountPaths(tree.GetRight(), rest);\n    return count;\n}",
-                  "program": "// معطاة في الامتحان؛ نطبّقها هنا لكي يعمل البرنامج\npublic static bool IsLeaf(BinNode<int> node)\n{\n    return !node.HasLeft() && !node.HasRight();\n}\n\n// عدد المسارات من الجذر إلى ورقة مجموعها sum\npublic static int CountPaths(BinNode<int> tree, int sum)\n{\n    if (IsLeaf(tree))\n        return tree.GetValue() == sum ? 1 : 0;\n    int rest = sum - tree.GetValue();      // ما يجب أن يجمعه باقي المسار\n    int count = 0;\n    if (tree.HasLeft())\n        count += CountPaths(tree.GetLeft(), rest);\n    if (tree.HasRight())\n        count += CountPaths(tree.GetRight(), rest);\n    return count;\n}\n\nstatic void Main()\n{\n    BinNode<int> tree = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), -2, new BinNode<int>(-1)), 2, new BinNode<int>(3));\n    Console.WriteLine(CountPaths(tree, 1));\n}",
+                  "code": "// معطاة في الامتحان؛ نطبّقها هنا لكي يعمل البرنامج\npublic static bool IsLeaf(BinNode<int> node)\n{\n    return !node.HasLeft() && !node.HasRight();\n}\n\n// عدد المسارات من الجذر إلى ورقة مجموعها sum\npublic static int CountPaths(BinNode<int> tree, int sum)\n{\n    if (IsLeaf(tree))\n    {\n        if (tree.GetValue() == sum)\n            return 1;\n        return 0;\n    }\n    int rest = sum - tree.GetValue();      // ما يجب أن يجمعه باقي المسار\n    int count = 0;\n    if (tree.HasLeft())\n        count += CountPaths(tree.GetLeft(), rest);\n    if (tree.HasRight())\n        count += CountPaths(tree.GetRight(), rest);\n    return count;\n}",
+                  "program": "// معطاة في الامتحان؛ نطبّقها هنا لكي يعمل البرنامج\npublic static bool IsLeaf(BinNode<int> node)\n{\n    return !node.HasLeft() && !node.HasRight();\n}\n\n// عدد المسارات من الجذر إلى ورقة مجموعها sum\npublic static int CountPaths(BinNode<int> tree, int sum)\n{\n    if (IsLeaf(tree))\n    {\n        if (tree.GetValue() == sum)\n            return 1;\n        return 0;\n    }\n    int rest = sum - tree.GetValue();      // ما يجب أن يجمعه باقي المسار\n    int count = 0;\n    if (tree.HasLeft())\n        count += CountPaths(tree.GetLeft(), rest);\n    if (tree.HasRight())\n        count += CountPaths(tree.GetRight(), rest);\n    return count;\n}\n\nstatic void Main()\n{\n    BinNode<int> tree = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), -2, new BinNode<int>(-1)), 2, new BinNode<int>(3));\n    Console.WriteLine(CountPaths(tree, 1));\n}",
                   "given": "الشجرة الثانية في السؤال، مع `sum = 1`.",
                   "out": "1\n",
                   "flow": {
@@ -3181,6 +3211,7 @@ const m10: ContentModule = {
                         6
                       ],
                       null,
+                      null,
                       [
                         1,
                         2,
@@ -3207,6 +3238,7 @@ const m10: ContentModule = {
                         4,
                         8
                       ],
+                      null,
                       null,
                       [
                         1,
@@ -3237,6 +3269,7 @@ const m10: ContentModule = {
                         10
                       ],
                       null,
+                      null,
                       [
                         1,
                         2
@@ -3260,31 +3293,31 @@ const m10: ContentModule = {
                         "true"
                       ],
                       [
-                        18,
+                        19,
                         "1"
                       ],
                       [
-                        23,
+                        24,
                         "true"
-                      ],
-                      [
-                        25,
-                        "0"
                       ],
                       [
                         27,
-                        "1"
-                      ],
-                      [
-                        32,
-                        "true"
-                      ],
-                      [
-                        34,
                         "0"
                       ],
                       [
-                        36,
+                        29,
+                        "1"
+                      ],
+                      [
+                        34,
+                        "true"
+                      ],
+                      [
+                        37,
+                        "0"
+                      ],
+                      [
+                        39,
                         "1"
                       ]
                     ]
@@ -3294,39 +3327,42 @@ const m10: ContentModule = {
 {"l":2,"n":"تبدأ العملية \`IsLeaf\` مع \`node\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}]]},{"name":"IsLeaf","vars":[["node",{"t":"ref","id":5}]]}]},
 {"l":4,"n":"العملية \`IsLeaf\` تُعيد \`false\`.","o":0},
 {"l":10,"n":"الشرط \`IsLeaf(tree)\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}]]}]},
-{"l":12,"n":"\`rest = -1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}]]}]},
-{"l":13,"n":"\`count = 0\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]}]},
-{"l":14,"n":"الشرط \`tree.HasLeft()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":16,"n":"\`rest = -1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}]]}]},
+{"l":17,"n":"\`count = 0\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]}]},
+{"l":18,"n":"الشرط \`tree.HasLeft()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
 {"l":8,"n":"تبدأ العملية \`CountPaths\` مع \`tree\` = الخلية التي قيمتها \`-2\`، \`sum = -1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}]]}]},
 {"l":2,"n":"تبدأ العملية \`IsLeaf\` مع \`node\` = الخلية التي قيمتها \`-2\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}]]},{"name":"IsLeaf","vars":[["node",{"t":"ref","id":3}]]}]},
 {"l":4,"n":"العملية \`IsLeaf\` تُعيد \`false\`.","o":0},
 {"l":10,"n":"الشرط \`IsLeaf(tree)\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}]]}]},
-{"l":12,"n":"\`rest = 1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}]]}]},
-{"l":13,"n":"\`count = 0\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}],["count",{"t":"v","s":"0"}]]}]},
-{"l":14,"n":"الشرط \`tree.HasLeft()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":16,"n":"\`rest = 1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}]]}]},
+{"l":17,"n":"\`count = 0\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}],["count",{"t":"v","s":"0"}]]}]},
+{"l":18,"n":"الشرط \`tree.HasLeft()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
 {"l":8,"n":"تبدأ العملية \`CountPaths\` مع \`tree\` = الخلية التي قيمتها \`1\`، \`sum = 1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":1}],["sum",{"t":"v","s":"1"}]]}]},
 {"l":2,"n":"تبدأ العملية \`IsLeaf\` مع \`node\` = الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":1}],["sum",{"t":"v","s":"1"}]]},{"name":"IsLeaf","vars":[["node",{"t":"ref","id":1}]]}]},
 {"l":4,"n":"العملية \`IsLeaf\` تُعيد \`true\`.","o":0},
 {"l":10,"n":"الشرط \`IsLeaf(tree)\` صحيح: ننفّذ ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":1}],["sum",{"t":"v","s":"1"}]]}]},
-{"l":11,"n":"العملية \`CountPaths\` تُعيد \`1\`.","o":0},
-{"l":15,"n":"قيمة \`count\` كانت \`0\` وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}],["count",{"t":"v","s":"1"}]]}]},
-{"l":16,"n":"الشرط \`tree.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"الشرط \`tree.GetValue() == sum\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":13,"n":"العملية \`CountPaths\` تُعيد \`1\`.","o":0},
+{"l":19,"n":"قيمة \`count\` كانت \`0\` وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}],["count",{"t":"v","s":"1"}]]}]},
+{"l":20,"n":"الشرط \`tree.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
 {"l":8,"n":"تبدأ العملية \`CountPaths\` مع \`tree\` = الخلية التي قيمتها \`-1\`، \`sum = 1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}],["count",{"t":"v","s":"1"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":2}],["sum",{"t":"v","s":"1"}]]}]},
 {"l":2,"n":"تبدأ العملية \`IsLeaf\` مع \`node\` = الخلية التي قيمتها \`-1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}],["count",{"t":"v","s":"1"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":2}],["sum",{"t":"v","s":"1"}]]},{"name":"IsLeaf","vars":[["node",{"t":"ref","id":2}]]}]},
 {"l":4,"n":"العملية \`IsLeaf\` تُعيد \`true\`.","o":0},
 {"l":10,"n":"الشرط \`IsLeaf(tree)\` صحيح: ننفّذ ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}],["count",{"t":"v","s":"1"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":2}],["sum",{"t":"v","s":"1"}]]}]},
-{"l":11,"n":"العملية \`CountPaths\` تُعيد \`0\`.","o":0},
-{"l":17,"n":"قيمة \`count\` كانت \`1\` وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}],["count",{"t":"v","s":"1"}]]}]},
-{"l":18,"n":"العملية \`CountPaths\` تُعيد \`1\`.","o":0},
-{"l":15,"n":"قيمة \`count\` كانت \`0\` وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"1"}]]}]},
-{"l":16,"n":"الشرط \`tree.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"الشرط \`tree.GetValue() == sum\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":14,"n":"العملية \`CountPaths\` تُعيد \`0\`.","o":0},
+{"l":21,"n":"قيمة \`count\` كانت \`1\` وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"0"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"-1"}],["rest",{"t":"v","s":"1"}],["count",{"t":"v","s":"1"}]]}]},
+{"l":22,"n":"العملية \`CountPaths\` تُعيد \`1\`.","o":0},
+{"l":19,"n":"قيمة \`count\` كانت \`0\` وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"1"}]]}]},
+{"l":20,"n":"الشرط \`tree.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
 {"l":8,"n":"تبدأ العملية \`CountPaths\` مع \`tree\` = الخلية التي قيمتها \`3\`، \`sum = -1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"1"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":4}],["sum",{"t":"v","s":"-1"}]]}]},
 {"l":2,"n":"تبدأ العملية \`IsLeaf\` مع \`node\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"1"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":4}],["sum",{"t":"v","s":"-1"}]]},{"name":"IsLeaf","vars":[["node",{"t":"ref","id":4}]]}]},
 {"l":4,"n":"العملية \`IsLeaf\` تُعيد \`true\`.","o":0},
 {"l":10,"n":"الشرط \`IsLeaf(tree)\` صحيح: ننفّذ ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"1"}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":4}],["sum",{"t":"v","s":"-1"}]]}]},
-{"l":11,"n":"العملية \`CountPaths\` تُعيد \`0\`.","o":0},
-{"l":17,"n":"قيمة \`count\` كانت \`1\` وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"1"}]]}]},
-{"l":18,"n":"العملية \`CountPaths\` تُعيد \`1\`.","o":0},
+{"l":12,"n":"الشرط \`tree.GetValue() == sum\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":14,"n":"العملية \`CountPaths\` تُعيد \`0\`.","o":0},
+{"l":21,"n":"قيمة \`count\` كانت \`1\` وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]},{"name":"CountPaths","vars":[["tree",{"t":"ref","id":5}],["sum",{"t":"v","s":"1"}],["rest",{"t":"v","s":"-1"}],["count",{"t":"v","s":"1"}]]}]},
+{"l":22,"n":"العملية \`CountPaths\` تُعيد \`1\`.","o":0},
 {"l":0,"n":"نطبع: \`1\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["tree",{"t":"ref","id":5}]]}]}
 ]`)
                 },
@@ -3409,7 +3445,7 @@ const m10: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3464,7 +3500,7 @@ const m10: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -3507,6 +3543,28 @@ const m10: ContentModule = {
               "fallback": {
                 "text": "رسم: شجرة ثنائية (المسار: 3 ثم ⁦-4⁩ ثم 0)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l02-p03-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l02-p03-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(new BinNode<int>(0), -4, new BinNode<int>(-2)), 3, new BinNode<int>(new BinNode<int>(9), -6, null));\n        Console.WriteLine(SafeGames(t, 2));\n        // المتوقّع:\n        //   1\n    }\n    {   // عقدة واحدة: -6، مع points = 6: العدد 0 ليس خسارة\n        BinNode<int> t = new BinNode<int>(-6);\n        Console.WriteLine(SafeGames(t, 6));\n        // المتوقّع:\n        //   1\n    }\n    {   // عقدة واحدة: -6، مع points = 5\n        BinNode<int> t = new BinNode<int>(-6);\n        Console.WriteLine(SafeGames(t, 5));\n        // المتوقّع:\n        //   0\n    }\n    {   // الجذر -5 وتحته 9، مع points = 4: الربح بعد الخسارة لا يساعد\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(9), -5, null);\n        Console.WriteLine(SafeGames(t, 4));\n        // المتوقّع:\n        //   0\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {

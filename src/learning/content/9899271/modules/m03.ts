@@ -1207,7 +1207,7 @@ const m03: ContentModule = {
                 "mistakes": [
                   "إنشاء حلقة لكل ظهور للرقم: الرقم 3 يظهر في السلسلة مرتين بدل حلقة واحدة فيها `count = 2`.",
                   "إضافة أرقام لم تظهر في العدد، مع `count = 0`: السؤال يطلب فقط الأرقام الموجودة.",
-                  "تنفيذ `num / 10` قبل قراءة `num % 10`: الرقم الأخير يضيع ولا يُعدّ.",
+                  "تنفيذ `num = num / 10` قبل قراءة `num % 10`: الرقم الأخير يضيع ولا يُعدّ.",
                   "في `BuildMaxNum` كتابة كل رقم مرة واحدة وإهمال `count`: للعدد 303 يخرج 30 بدل 330."
                 ],
                 "alternative": {
@@ -1235,7 +1235,7 @@ const m03: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1311,7 +1311,7 @@ const m03: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -1353,6 +1353,28 @@ const m03: ContentModule = {
               "fallback": {
                 "text": "رسم: سلسلة خلايا: 7 ← 7 ← 7 ← 2 ← 2 ← 7 ← null (⁦lst⁩)؛ سلسلة خلايا: 7, 3 ← 2, 2 ← 7, 1 ← null (الجواب: القيمة، وبعدها الطول)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    static string ShowRuns(Node<Run> lst)\n    {\n        string s = \"\";\n        while (lst != null)\n        {\n            s += lst.GetValue() + \" → \";\n            lst = lst.GetNext();\n        }\n        return s + \"null\";\n    }\n\n    public class Run\n    {\n        private int value;\n        private int length;\n        public Run(int value, int length) { this.value = value; this.length = length; }\n        public int GetValue() { return value; }\n        public int GetLength() { return length; }\n        public override string ToString() { return \"(\" + value + \",\" + length + \")\"; }\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Node<int> lst = new Node<int>(7, new Node<int>(7, new Node<int>(7, new Node<int>(2, new Node<int>(2, new Node<int>(7))))));\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   (7,3) → (2,2) → (7,1) → null\n        }\n        {   // كل القيم متساوية: 4, 4, 4\n            Node<int> lst = new Node<int>(4, new Node<int>(4, new Node<int>(4)));\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   (4,3) → null\n        }\n        {   // كل القيم مختلفة: 1, 2\n            Node<int> lst = new Node<int>(1, new Node<int>(2));\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   (1,1) → (2,1) → null\n        }\n        {   // سلسلة فارغة\n            Node<int> lst = null;\n            Console.WriteLine(ShowRuns(Compress(lst)));\n            // المتوقّع:\n            //   null\n        }\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -2103,7 +2125,7 @@ const m03: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "إذا أخرجنا المكعّب ثم أدخلناه إلى نهاية الدَّوْر، يتغيّر ترتيب الدَّوْر — وهذا ممنوع (الترتيب الأصليّ يُحفَظ).\nمكعّب يبقى في متغيّر داخل العمليّة يضيع عند نهايتها، ودَوْر أخرجنا حدوده لا يرجع وحده كما كان.\nHead تسمح لنا بأن نرى رأس الدَّوْر بدون أن نُخرجه. Add لا تغيّر العلبة إذا أعادت false، فلا ضرر في المحاولة.\nهكذا: ⁦while (!q.IsEmpty() && b.Add(q.Head())) q.Remove();⁩"
+                  "explanation": "إذا أخرجنا المكعّب ثم أدخلناه إلى نهاية الدَّوْر، يتغيّر ترتيب الدَّوْر — وهذا ممنوع (الترتيب الأصليّ يُحفَظ).\nمكعّب يبقى في متغيّر داخل العمليّة يضيع عند نهايتها، ودَوْر أخرجنا حدوده لا يرجع وحده كما كان.\nHead تسمح لنا بأن نرى رأس الدَّوْر بدون أن نُخرجه. Add لا تغيّر العلبة إذا أعادت false، فلا ضرر في المحاولة.\nما دامت ⁦Add⁩ تُعيد true نُخرج الرأس ونجرّب الرأس التالي."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2332,10 +2354,10 @@ const m03: ContentModule = {
                 "interactive": true
               },
               "config": {
-                "code": "public class Cube\n{\n    private int size;\n    private char type;\n    public Cube(int size, char type) { this.size = size; this.type = type; }\n    public int GetSize() { return size; }\n    public new char GetType() { return type; }     // new: تُخفي GetType الموروثة من object\n    public override string ToString() { return \"(\" + size + \",\" + type + \")\"; }\n}\n\npublic class Box\n{\n    private Cube[] cubes;\n    private int count;\n\n    public Box()\n    {\n        cubes = new Cube[3];\n        count = 0;\n    }\n\n    // معطاة في الامتحان: نطبّقها حسب وصفها لكي يعمل البرنامج\n    public bool Add(Cube c)\n    {\n        if (count == 3)\n            return false;\n        bool sameType = true, sameSize = true;\n        for (int i = 0; i < count; i++)\n        {\n            if (cubes[i].GetType() != c.GetType()) sameType = false;\n            if (cubes[i].GetSize() != c.GetSize()) sameSize = false;\n        }\n        if (!sameType && !sameSize)\n            return false;\n        cubes[count] = c;\n        count++;\n        return true;\n    }\n\n    // أ: ثلاثة مكعّبات من نفس النوع ومن نفس الكِبَر\n    public bool IsPerfect()\n    {\n        if (count < 3)\n            return false;\n        for (int i = 1; i < 3; i++)\n        {\n            if (cubes[i].GetType() != cubes[0].GetType() || cubes[i].GetSize() != cubes[0].GetSize())\n                return false;\n        }\n        return true;\n    }\n\n    public int GetCount() { return count; }\n\n    public override string ToString()\n    {\n        string s = \"{\";\n        for (int i = 0; i < 3; i++)\n            s += (cubes[i] == null ? \"null\" : cubes[i].ToString()) + (i < 2 ? \" \" : \"\");\n        return s + \" count=\" + count + \"}\";\n    }\n}\n\npublic class Program\n{\n    // ب(1): علبة واحدة من رأس الدَّوْر، والمكعّبات الباقية تبقى بترتيبها\n    public static Box PackBox(Queue<Cube> q)\n    {\n        Box b = new Box();\n        while (!q.IsEmpty() && b.Add(q.Head()))   // نُخرج المكعّب فقط إذا دخل إلى العلبة\n            q.Remove();\n        return b;\n    }\n\n    // ب(2): كل المكعّبات في عُلَب، وطباعة perfect / not perfect\n    public static Queue<Box> PackAll(Queue<Cube> q)\n    {\n        Queue<Box> boxes = new Queue<Box>();\n        bool perfect = false;\n        while (!q.IsEmpty())\n        {\n            Box b = PackBox(q);\n            if (b.IsPerfect())\n                perfect = true;\n            boxes.Insert(b);\n        }\n        if (perfect)\n            Console.WriteLine(\"perfect\");\n        else\n            Console.WriteLine(\"not perfect\");\n        return boxes;\n    }\n\n    static Queue<Cube> Make(int[] sizes, string types)\n    {\n        Queue<Cube> q = new Queue<Cube>();\n        for (int i = 0; i < sizes.Length; i++)\n            q.Insert(new Cube(sizes[i], types[i]));\n        return q;\n    }\n\n    static void Main()\n    {\n        int[] sizes = { 1, 2, 2, 1, 1, 1, 3, 3 };\n        string types = \"aabaaaba\";\n\n        Queue<Cube> q = Make(sizes, types);\n        Box b = PackBox(q);\n        Console.WriteLine(\"PackBox: \" + b + \"  IsPerfect = \" + b.IsPerfect());\n        Console.WriteLine(\"الدَّوْر بعد PackBox: \" + q);\n\n        Queue<Box> boxes = PackAll(Make(sizes, types));\n        Console.WriteLine(boxes);\n\n        Queue<Box> other = PackAll(Make(new int[] { 2, 2, 2, 2, 1, 3 }, \"abcaab\"));\n        Console.WriteLine(other);\n    }\n}",
+                "code": "public class Cube\n{\n    private int size;\n    private char type;\n    public Cube(int size, char type) { this.size = size; this.type = type; }\n    public int GetSize() { return size; }\n    public new char GetType() { return type; }     // new: تُخفي GetType الموروثة من object\n    public override string ToString() { return \"(\" + size + \",\" + type + \")\"; }\n}\n\npublic class Box\n{\n    private Cube[] cubes;\n    private int count;\n\n    public Box()\n    {\n        cubes = new Cube[3];\n        count = 0;\n    }\n\n    // معطاة في الامتحان: نطبّقها حسب وصفها لكي يعمل البرنامج\n    public bool Add(Cube c)\n    {\n        if (count == 3)\n            return false;\n        bool sameType = true, sameSize = true;\n        for (int i = 0; i < count; i++)\n        {\n            if (cubes[i].GetType() != c.GetType()) sameType = false;\n            if (cubes[i].GetSize() != c.GetSize()) sameSize = false;\n        }\n        if (!sameType && !sameSize)\n            return false;\n        cubes[count] = c;\n        count++;\n        return true;\n    }\n\n    // أ: ثلاثة مكعّبات من نفس النوع ومن نفس الكِبَر\n    public bool IsPerfect()\n    {\n        if (count < 3)\n            return false;\n        for (int i = 1; i < 3; i++)\n        {\n            if (cubes[i].GetType() != cubes[0].GetType() || cubes[i].GetSize() != cubes[0].GetSize())\n                return false;\n        }\n        return true;\n    }\n\n    public int GetCount() { return count; }\n\n    public override string ToString()\n    {\n        string s = \"{\";\n        for (int i = 0; i < 3; i++)\n        {\n            if (cubes[i] == null)\n                s += \"null\";\n            else\n                s += cubes[i].ToString();\n            if (i < 2)\n                s += \" \";\n        }\n        return s + \" count=\" + count + \"}\";\n    }\n}\n\npublic class Program\n{\n    // ب(1): علبة واحدة من رأس الدَّوْر، والمكعّبات الباقية تبقى بترتيبها\n    public static Box PackBox(Queue<Cube> q)\n    {\n        Box b = new Box();\n        while (!q.IsEmpty() && b.Add(q.Head()))   // نُخرج المكعّب فقط إذا دخل إلى العلبة\n            q.Remove();\n        return b;\n    }\n\n    // ب(2): كل المكعّبات في عُلَب، وطباعة perfect / not perfect\n    public static Queue<Box> PackAll(Queue<Cube> q)\n    {\n        Queue<Box> boxes = new Queue<Box>();\n        bool perfect = false;\n        while (!q.IsEmpty())\n        {\n            Box b = PackBox(q);\n            if (b.IsPerfect())\n                perfect = true;\n            boxes.Insert(b);\n        }\n        if (perfect)\n            Console.WriteLine(\"perfect\");\n        else\n            Console.WriteLine(\"not perfect\");\n        return boxes;\n    }\n\n    static Queue<Cube> Make(int[] sizes, string types)\n    {\n        Queue<Cube> q = new Queue<Cube>();\n        for (int i = 0; i < sizes.Length; i++)\n            q.Insert(new Cube(sizes[i], types[i]));\n        return q;\n    }\n\n    static void Main()\n    {\n        int[] sizes = { 1, 2, 2, 1, 1, 1, 3, 3 };\n        string types = \"aabaaaba\";\n\n        Queue<Cube> q = Make(sizes, types);\n        Box b = PackBox(q);\n        Console.WriteLine(\"PackBox: \" + b + \"  IsPerfect = \" + b.IsPerfect());\n        Console.WriteLine(\"الدَّوْر بعد PackBox: \" + q);\n\n        Queue<Box> boxes = PackAll(Make(sizes, types));\n        Console.WriteLine(boxes);\n\n        Queue<Box> other = PackAll(Make(new int[] { 2, 2, 2, 2, 1, 3 }, \"abcaab\"));\n        Console.WriteLine(other);\n    }\n}",
                 "trace": {
                   "code": "// ب(1): علبة واحدة من رأس الدَّوْر، والمكعّبات الباقية تبقى بترتيبها\npublic static Box PackBox(Queue<Cube> q)\n{\n    Box b = new Box();\n    while (!q.IsEmpty() && b.Add(q.Head()))   // نُخرج المكعّب فقط إذا دخل إلى العلبة\n        q.Remove();\n    return b;\n}\n\n// ب(2): كل المكعّبات في عُلَب، وطباعة perfect / not perfect\npublic static Queue<Box> PackAll(Queue<Cube> q)\n{\n    Queue<Box> boxes = new Queue<Box>();\n    bool perfect = false;\n    while (!q.IsEmpty())\n    {\n        Box b = PackBox(q);\n        if (b.IsPerfect())\n            perfect = true;\n        boxes.Insert(b);\n    }\n    if (perfect)\n        Console.WriteLine(\"perfect\");\n    else\n        Console.WriteLine(\"not perfect\");\n    return boxes;\n}",
-                  "program": "public class Program\n{\n    // ب(1): علبة واحدة من رأس الدَّوْر، والمكعّبات الباقية تبقى بترتيبها\n    public static Box PackBox(Queue<Cube> q)\n    {\n        Box b = new Box();\n        while (!q.IsEmpty() && b.Add(q.Head()))   // نُخرج المكعّب فقط إذا دخل إلى العلبة\n            q.Remove();\n        return b;\n    }\n\n    // ب(2): كل المكعّبات في عُلَب، وطباعة perfect / not perfect\n    public static Queue<Box> PackAll(Queue<Cube> q)\n    {\n        Queue<Box> boxes = new Queue<Box>();\n        bool perfect = false;\n        while (!q.IsEmpty())\n        {\n            Box b = PackBox(q);\n            if (b.IsPerfect())\n                perfect = true;\n            boxes.Insert(b);\n        }\n        if (perfect)\n            Console.WriteLine(\"perfect\");\n        else\n            Console.WriteLine(\"not perfect\");\n        return boxes;\n    }\n\n    public class Cube\n    {\n        private int size;\n        private char type;\n        public Cube(int size, char type) { this.size = size; this.type = type; }\n        public int GetSize() { return size; }\n        public char GetKind() { return type; }     // new: تُخفي GetType الموروثة من object\n        public override string ToString() { return \"(\" + size + \",\" + type + \")\"; }\n    }\n\n    public class Box\n    {\n        private Cube[] cubes;\n        private int count;\n\n        public Box()\n        {\n            cubes = new Cube[3];\n            count = 0;\n        }\n\n        // معطاة في الامتحان: نطبّقها حسب وصفها لكي يعمل البرنامج\n        public bool Add(Cube c)\n        {\n            if (count == 3)\n                return false;\n            bool sameType = true, sameSize = true;\n            for (int i = 0; i < count; i++)\n            {\n                if (cubes[i].GetKind() != c.GetKind()) sameType = false;\n                if (cubes[i].GetSize() != c.GetSize()) sameSize = false;\n            }\n            if (!sameType && !sameSize)\n                return false;\n            cubes[count] = c;\n            count++;\n            return true;\n        }\n\n        // أ: ثلاثة مكعّبات من نفس النوع ومن نفس الكِبَر\n        public bool IsPerfect()\n        {\n            if (count < 3)\n                return false;\n            for (int i = 1; i < 3; i++)\n            {\n                if (cubes[i].GetKind() != cubes[0].GetKind() || cubes[i].GetSize() != cubes[0].GetSize())\n                    return false;\n            }\n            return true;\n        }\n\n        public int GetCount() { return count; }\n\n        public override string ToString()\n        {\n            string s = \"{\";\n            for (int i = 0; i < 3; i++)\n                s += (cubes[i] == null ? \"null\" : cubes[i].ToString()) + (i < 2 ? \" \" : \"\");\n            return s + \" count=\" + count + \"}\";\n        }\n    }\n\n    static void Main()\n    {\n        Queue<Cube> q = new Queue<Cube>();\n        q.Insert(new Cube(1, 'a'));\n        q.Insert(new Cube(2, 'a'));\n        q.Insert(new Cube(2, 'b'));\n        Queue<Box> boxes = PackAll(q);\n        Console.WriteLine(boxes);\n    }\n}",
+                  "program": "public class Program\n{\n    // ب(1): علبة واحدة من رأس الدَّوْر، والمكعّبات الباقية تبقى بترتيبها\n    public static Box PackBox(Queue<Cube> q)\n    {\n        Box b = new Box();\n        while (!q.IsEmpty() && b.Add(q.Head()))   // نُخرج المكعّب فقط إذا دخل إلى العلبة\n            q.Remove();\n        return b;\n    }\n\n    // ب(2): كل المكعّبات في عُلَب، وطباعة perfect / not perfect\n    public static Queue<Box> PackAll(Queue<Cube> q)\n    {\n        Queue<Box> boxes = new Queue<Box>();\n        bool perfect = false;\n        while (!q.IsEmpty())\n        {\n            Box b = PackBox(q);\n            if (b.IsPerfect())\n                perfect = true;\n            boxes.Insert(b);\n        }\n        if (perfect)\n            Console.WriteLine(\"perfect\");\n        else\n            Console.WriteLine(\"not perfect\");\n        return boxes;\n    }\n\n    public class Cube\n    {\n        private int size;\n        private char type;\n        public Cube(int size, char type) { this.size = size; this.type = type; }\n        public int GetSize() { return size; }\n        public char GetKind() { return type; }     // new: تُخفي GetType الموروثة من object\n        public override string ToString() { return \"(\" + size + \",\" + type + \")\"; }\n    }\n\n    public class Box\n    {\n        private Cube[] cubes;\n        private int count;\n\n        public Box()\n        {\n            cubes = new Cube[3];\n            count = 0;\n        }\n\n        // معطاة في الامتحان: نطبّقها حسب وصفها لكي يعمل البرنامج\n        public bool Add(Cube c)\n        {\n            if (count == 3)\n                return false;\n            bool sameType = true, sameSize = true;\n            for (int i = 0; i < count; i++)\n            {\n                if (cubes[i].GetKind() != c.GetKind()) sameType = false;\n                if (cubes[i].GetSize() != c.GetSize()) sameSize = false;\n            }\n            if (!sameType && !sameSize)\n                return false;\n            cubes[count] = c;\n            count++;\n            return true;\n        }\n\n        // أ: ثلاثة مكعّبات من نفس النوع ومن نفس الكِبَر\n        public bool IsPerfect()\n        {\n            if (count < 3)\n                return false;\n            for (int i = 1; i < 3; i++)\n            {\n                if (cubes[i].GetKind() != cubes[0].GetKind() || cubes[i].GetSize() != cubes[0].GetSize())\n                    return false;\n            }\n            return true;\n        }\n\n        public int GetCount() { return count; }\n\n        public override string ToString()\n        {\n            string s = \"{\";\n            for (int i = 0; i < 3; i++)\n            {\n                if (cubes[i] == null)\n                    s += \"null\";\n                else\n                    s += cubes[i].ToString();\n                if (i < 2)\n                    s += \" \";\n            }\n            return s + \" count=\" + count + \"}\";\n        }\n    }\n\n    static void Main()\n    {\n        Queue<Cube> q = new Queue<Cube>();\n        q.Insert(new Cube(1, 'a'));\n        q.Insert(new Cube(2, 'a'));\n        q.Insert(new Cube(2, 'b'));\n        Queue<Box> boxes = PackAll(q);\n        Console.WriteLine(boxes);\n    }\n}",
                   "given": "ثلاثة مكعّبات من الرأس: `(1,a)` ثم `(2,a)` ثم `(2,b)`. عمليات الفئة `Box` تعمل بلا خطوات.",
                   "out": "not perfect\n[{(1,a) (2,a) null count=2},{(2,b) null null count=1}]\n",
                   "steps": JSON.parse(`[
@@ -2445,7 +2467,7 @@ const m03: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2566,6 +2588,28 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
+              "id": "m03-l02-p02-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    public class Ferry\n    {\n        private int used;\n        private string cars;\n        public Ferry() { used = 0; cars = \"\"; }\n        public bool Load(int length)\n        {\n            if (used + length > 10)\n                return false;\n            used += length;\n            if (cars != \"\")\n                cars += \"+\";\n            cars += length;\n            return true;\n        }\n        public override string ToString() { return cars; }\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Queue<int> q = new Queue<int>();\n            q.Insert(4);\n            q.Insert(5);\n            q.Insert(3);\n            q.Insert(12);\n            q.Insert(6);\n            q.Insert(2);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   1\n            //   [4+5,3+6,2]\n        }\n        {   // كل السيارات أطول من 10: [11,15]\n            Queue<int> q = new Queue<int>();\n            q.Insert(11);\n            q.Insert(15);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   2\n            //   []\n        }\n        {   // عبّارة تمتلئ بالضبط: [6,4,1]\n            Queue<int> q = new Queue<int>();\n            q.Insert(6);\n            q.Insert(4);\n            q.Insert(1);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   0\n            //   [6+4,1]\n        }\n        {   // سيارة طولها 10 بالضبط\n            Queue<int> q = new Queue<int>();\n            q.Insert(10);\n            Console.WriteLine(CrossAll(q));\n            // المتوقّع:\n            //   0\n            //   [10]\n        }\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m03-l02-p02-h12",
               "type": "guided",
               "guidedType": "ds-solution",
@@ -2631,7 +2675,7 @@ const m03: ContentModule = {
                 "interactive": true
               },
               "config": {
-                "code": "public class Ferry\n{\n    private int used;\n    private string cars;\n    public Ferry() { used = 0; cars = \"\"; }\n    public bool Load(int length)\n    {\n        if (used + length > 10)\n            return false;\n        used += length;\n        cars += (cars == \"\" ? \"\" : \"+\") + length;\n        return true;\n    }\n    public override string ToString() { return cars; }\n}\n\npublic static Queue<Ferry> CrossAll(Queue<int> q)\n{\n    Queue<Ferry> result = new Queue<Ferry>();\n    Ferry open = null;\n    int tooLong = 0;\n    while (!q.IsEmpty())\n    {\n        int length = q.Remove();\n        if (length > 10)\n            tooLong++;\n        else if (open == null || !open.Load(length))\n        {\n            open = new Ferry();\n            open.Load(length);\n            result.Insert(open);\n        }\n    }\n    Console.WriteLine(tooLong);\n    return result;\n}",
+                "code": "public class Ferry\n{\n    private int used;\n    private string cars;\n    public Ferry() { used = 0; cars = \"\"; }\n    public bool Load(int length)\n    {\n        if (used + length > 10)\n            return false;\n        used += length;\n        if (cars != \"\")\n            cars += \"+\";\n        cars += length;\n        return true;\n    }\n    public override string ToString() { return cars; }\n}\n\npublic static Queue<Ferry> CrossAll(Queue<int> q)\n{\n    Queue<Ferry> result = new Queue<Ferry>();\n    Ferry open = null;\n    int tooLong = 0;\n    while (!q.IsEmpty())\n    {\n        int length = q.Remove();\n        if (length > 10)\n            tooLong++;\n        else if (open == null || !open.Load(length))\n        {\n            open = new Ferry();\n            open.Load(length);\n            result.Insert(open);\n        }\n    }\n    Console.WriteLine(tooLong);\n    return result;\n}",
                 "hints": [
                   "ماذا يحدث لبرنامجك إذا وقفت سيارة طولها 12 في رأس الدور ولم تُخرجها؟",
                   "عند كل سيارة هناك ثلاث حالات. اكتبها قبل أن تكتب البرنامج.",
@@ -3535,7 +3579,7 @@ const m03: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3632,7 +3676,7 @@ const m03: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"

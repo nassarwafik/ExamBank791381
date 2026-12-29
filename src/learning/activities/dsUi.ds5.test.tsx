@@ -4,7 +4,7 @@ import { afterEach, describe, it, expect } from "vitest";
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { codeLine, commentAt } from "./codeLine";
-import { ChainDrawing, Marked, MIN_SCALE, QueueDrawing, RowDrawing, StackDrawing, TreeDrawing } from "./DsDraw";
+import { ChainDrawing, GridDrawing, Marked, MIN_SCALE, PlaceValueDrawing, QueueDrawing, RowDrawing, StackDrawing, TreeDrawing } from "./DsDraw";
 import LearningActivityHost from "./LearningActivityHost";
 import type { GuidedBlock, SimulationBlock } from "../content/types";
 
@@ -59,7 +59,7 @@ describe("DS5 — the listings of the activities", () => {
   const code = "static int F(int n)\n{\n" + line + "\n    return k;\n}";
   const base = { id: "a", origin: "teacher-enrichment", version: 1, title: "نشاط" } as const;
   const sim = (simulationType: string, config: Record<string, unknown>) => ({ ...base, type: "simulation", simulationType, capabilities: { interactive: true }, config }) as SimulationBlock;
-  const isolated = () => [...document.querySelectorAll(".learning-trace-linecode")].find(l => l.textContent === line)?.querySelector("bdi")?.textContent;
+  const isolated = () => [...document.querySelectorAll(".learning-trace-linecode")].find(l => l.textContent!.trim() === line.trim())?.querySelector("bdi")?.textContent;
   it("the trace isolates an Arabic comment's words", async () => {
     render(<LearningActivityHost courseId="DS" block={sim("ds-trace", { code, out: "", steps: [{ l: 1, n: "تبدأ العملية `F`.", o: 0, f: [{ name: "F", vars: [] }], h: [] }] })} />);
     await waitFor(() => expect(isolated()).toBe("k يعدّ الدورات"));
@@ -79,6 +79,8 @@ describe("DS5 — the listings of the activities", () => {
     expect(signs("return -1; // ارتفاع شجرة فارغة -1")).toEqual(["-1"]);
     expect(signs("// القيم (-2) و -100")).toEqual(["-2", "-100"]);
     expect(signs("// الحدّ n-1 ثم 1- في النهاية")).toEqual([]);
+    for (const l of ["// نرجع x = -1 إذا فشل", "// هنا return -1 دائمًا", "// نستدعي F(-1) مرة", "// القيمة n + -1 هنا"]) expect(signs(l), l).toEqual([]);
+    expect(signs("// -1 يعني: لا يوجد")).toEqual(["-1"]);
   });
   it("a mark never leaves its code, and a result is never cut inside a word", () => {
     expect(css).toMatch(/\.learning-ds-codeend\{ white-space:nowrap; \}/);
@@ -93,6 +95,23 @@ describe("DS5 — the words of the drawings", () => {
     }
     const tick = Number(/\.ds-growth-tick[^{]*\{[^}]*font-size:(\d+)px/.exec(css)![1]), min = Number(/\.ds-growth-svg\{ min-width:(\d+)px/.exec(css)![1]);
     expect((tick * min) / 560).toBeGreaterThanOrEqual(11);
+  });
+  it("the call tree keeps the same rule, for what a call waits on and how often it repeats", () => {
+    expect(readFileSync("src/studentTools/CallTreeView.tsx", "utf8")).toContain("minWidth: Math.round(W * MIN_SCALE)");
+    const lab = readFileSync("src/studentTools/labTrace.css", "utf8");
+    for (const c of ["lab-call-waits", "lab-call-same"]) expect(Number(new RegExp("\\.lab-call \\." + c + "\\{[^}]*font-size:(\\d+)px").exec(lab)![1]) * MIN_SCALE, c).toBeGreaterThanOrEqual(11);
+  });
+  it("labels beside each other have room: long place values, a small grid's type and index, three names under one cell", () => {
+    const at = (svg: Element, text: string) => Number([...svg.querySelectorAll("text")].find(t => t.textContent === text)!.getAttribute("x"));
+    const place = render(<PlaceValueDrawing name="n" base={10} value="12345678" digits={[..."12345678"]} hot={false} />).container.querySelector("svg")!;
+    expect(at(place, "1000000") - at(place, "10000000")).toBeGreaterThan((8 + 7) / 2 * 8);
+    expect(at(place, "10000000")).toBeGreaterThan(4 * 8);
+    const grid = render(<GridDrawing type="int[,]" rows={[["1", "2"]]} mark={{ r: 0, c: 0, names: "row, col" }} />).container.querySelector("svg")!;
+    expect(at(grid, "[row, col]") - "[row, col]".length * 8.2).toBeGreaterThan(at(grid, "int[,]") + 6 * 8);
+    expect(Number(grid.getAttribute("width"))).toBeGreaterThan(at(grid, "[row, col]"));
+    const tree = render(<TreeDrawing cells={[{ key: 1, v: "1", x: 0, depth: 0, parent: null, labels: [{ name: "a" }, { name: "b" }, { name: "c" }] }]} />).container.querySelector("svg")!;
+    const last = [...tree.querySelectorAll("text")].find(t => t.textContent === "c")!;
+    expect(Number(last.getAttribute("y")) + 4).toBeLessThanOrEqual(Number(tree.getAttribute("height")));
   });
   it("a name wider than what it stands under is inside the canvas; a short one changes nothing", () => {
     const long = "OperationsStackOfTheWholeProgram", labels = [{ name: long }];

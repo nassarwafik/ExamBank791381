@@ -186,6 +186,29 @@ export default {
       "ملء `r` من البداية إلى النهاية: `r` هو جواب بقية السلسلة، فنعرفه فقط في طريق العودة.",
       "اعتبار 0 أصغر بُعد: الشرط `d != 0` يستثنيه، لأن 0 يعني أن القيمة لم تظهر بعد هذه الحلقة.",
     ],
+    alternative: {
+      why: "العملية نفسها بأمر `while` بدل التراجعية. نقف على كل حلقة، ونعدّ الخطوات حتى الظهور التالي لقيمتها، ونحفظ أصغر عدد. النجاعة هي نفسها: `O(n²)` في أسوأ حالة.",
+      code: `
+        public static int GuessLoops(Node<int> lst)
+        {
+            int min = 0;
+            while (lst != null)
+            {
+                int d = 1;
+                Node<int> pos = lst.GetNext();
+                while (pos != null && pos.GetValue() != lst.GetValue())
+                {
+                    d++;
+                    pos = pos.GetNext();
+                }
+                if (pos != null && (min == 0 || d < min))
+                    min = d;
+                lst = lst.GetNext();
+            }
+            return min;
+        }`,
+      run: chainOf("lst", "int", LIST) + "\nConsole.WriteLine(GuessLoops(lst));", out: "2",
+    },
     similar: EXERCISE({
       level: "مستوى البجروت", title: "لعبة القفز على الحجارة", figure: "المثال",
       ask: "كل حلقة هي حجر عليه عدد. من يقف على حجر عليه العدد `k` يقفز `k` أحجار إلى الأمام. أمامك العمليتان `Peek` و `Mystery`. (1) ماذا يطبع السطر `Console.WriteLine(Mystery(lst))` للسلسلة التي في الرسم؟ اعرض التتبّع. (2) اشرح في جملة واحدة ماذا تُعيد `Mystery`. (3) اكتب عملية `JumpSum` بلا تراجعية، تُعيد دائمًا نفس ما تُعيده `Mystery`.",

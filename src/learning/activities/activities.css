@@ -707,6 +707,8 @@
 .learning-trace-code:focus-visible{ outline:2px solid var(--eb-code-type); outline-offset:2px; }
 .learning-trace-line.is-current .learning-trace-lineno{ color:var(--eb-code-fg); }
 .learning-trace-linecode{ font:inherit; color:inherit; background:none; }
+.learning-trace-indent{ font-size:0; }   /* the margin draws it; a copied line keeps it */
+.learning-trace-code.is-whole .learning-trace-linecode{ flex:1 1 auto; min-width:0; white-space:pre-wrap; overflow-wrap:break-word; }   /* DS6: the line being explained is read whole, never cut at the panel's edge */
 /* CE10b (C# studio, several files): the listing goes file by file — each file's name above its lines (not a line of the program). */
 .learning-trace-filehead{ margin-block-start:var(--eb-space-2); padding:var(--eb-space-1) var(--eb-space-3); border-block-end:1px solid var(--eb-code-gutter); color:var(--eb-code-type); font-weight:var(--eb-fw-bold); }
 .learning-trace-filehead:first-child{ margin-block-start:0; }
@@ -869,6 +871,7 @@
    44 px target; a drawing scrolls inside its own box, never the page; the only motion is a short colour transition. */
 .learning-ds{ min-width:0; }
 .learning-ds-canvas{ max-width:100%; overflow-x:auto; direction:ltr; }
+.learning-ds-more{ margin:var(--eb-space-1) 0 0; font-size:var(--eb-fs-14); color:var(--eb-muted); text-align:center; }
 .learning-ds-svg{ display:block; max-width:100%; height:auto; }
 .learning-ds-box{ fill:none; stroke:var(--eb-border-strong); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; transition:stroke 160ms ease; }
 .learning-ds-box.is-changed{ stroke:var(--eb-primary); }

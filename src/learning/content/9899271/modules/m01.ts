@@ -1023,7 +1023,7 @@ const m01: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1071,7 +1071,7 @@ const m01: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -1103,6 +1103,28 @@ const m01: ContentModule = {
               "fallback": {
                 "text": "رسم: دور من الرأس إلى النهاية: 2، 7، 4، 9، 1 (المثال: قمّتان، 7 و 9)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p01-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p01-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Queue<int> q = new Queue<int>();\n        q.Insert(2);\n        q.Insert(7);\n        q.Insert(4);\n        q.Insert(9);\n        q.Insert(1);\n        Console.WriteLine(CountPeaks(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   2\n        //   [2,7,4,9,1]\n    }\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(CountPeaks(q));\n        // المتوقّع:\n        //   0\n    }\n    {   // قيمتان: [5,1]\n        Queue<int> q = new Queue<int>();\n        q.Insert(5);\n        q.Insert(1);\n        Console.WriteLine(CountPeaks(q));\n        // المتوقّع:\n        //   0\n    }\n    {   // قيم متساوية: [3,3,3]\n        Queue<int> q = new Queue<int>();\n        q.Insert(3);\n        q.Insert(3);\n        q.Insert(3);\n        Console.WriteLine(CountPeaks(q));\n        // المتوقّع:\n        //   0\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -2045,7 +2067,7 @@ const m01: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3317,7 +3339,7 @@ const m01: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -4305,7 +4327,7 @@ const m01: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -4416,7 +4438,7 @@ const m01: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -4445,6 +4467,28 @@ const m01: ContentModule = {
               "fallback": {
                 "text": "رسم: سلسلة خلايا: 6 ← 3 ← null (الجواب)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p04-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p04-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    public class Shop\n    {\n        private int[] products = new int[20];\n        private int amount;\n        public Shop(int[] list)\n        {\n            for (int i = 0; i < list.Length; i++)\n                products[i] = list[i];\n            amount = list.Length;\n        }\n        public int[] GetProducts() { return products; }\n        public int GetAmount() { return amount; }\n        public bool Sells(int p)\n        {\n            for (int i = 0; i < amount; i++)\n            {\n                if (products[i] == p)\n                    return true;\n            }\n            return false;\n        }\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Shop[] shops = { new Shop(new int[] { 3, 8, 5 }), new Shop(new int[] { 8, 6 }), new Shop(new int[] { 5, 8 }) };\n            Node<int> result = OnlyOnce(shops);\n            for (int v = 1; v <= 9; v++)   // نطبع من الأصغر إلى الأكبر، لأنّ ترتيب السلسلة حرّ\n            {\n                for (Node<int> p = result; p != null; p = p.GetNext())\n                {\n                    if (p.GetValue() == v)\n                        Console.Write(v + \" \");\n                }\n            }\n            Console.WriteLine(result == null);\n            // المتوقّع:\n            //   3 6 False\n        }\n        {   // متجر واحد: 4, 2\n            Shop[] shops = { new Shop(new int[] { 4, 2 }) };\n            Node<int> result = OnlyOnce(shops);\n            for (int v = 1; v <= 9; v++)   // نطبع من الأصغر إلى الأكبر، لأنّ ترتيب السلسلة حرّ\n            {\n                for (Node<int> p = result; p != null; p = p.GetNext())\n                {\n                    if (p.GetValue() == v)\n                        Console.Write(v + \" \");\n                }\n            }\n            Console.WriteLine(result == null);\n            // المتوقّع:\n            //   2 4 False\n        }\n        {   // متجران يبيعان المنتجات نفسها\n            Shop[] shops = { new Shop(new int[] { 1, 2 }), new Shop(new int[] { 2, 1 }) };\n            Node<int> result = OnlyOnce(shops);\n            for (int v = 1; v <= 9; v++)   // نطبع من الأصغر إلى الأكبر، لأنّ ترتيب السلسلة حرّ\n            {\n                for (Node<int> p = result; p != null; p = p.GetNext())\n                {\n                    if (p.GetValue() == v)\n                        Console.Write(v + \" \");\n                }\n            }\n            Console.WriteLine(result == null);\n            // المتوقّع:\n            //   True\n        }\n        {   // لا منتج مشترك: 1 و 2\n            Shop[] shops = { new Shop(new int[] { 1 }), new Shop(new int[] { 2 }) };\n            Node<int> result = OnlyOnce(shops);\n            for (int v = 1; v <= 9; v++)   // نطبع من الأصغر إلى الأكبر، لأنّ ترتيب السلسلة حرّ\n            {\n                for (Node<int> p = result; p != null; p = p.GetNext())\n                {\n                    if (p.GetValue() == v)\n                        Console.Write(v + \" \");\n                }\n            }\n            Console.WriteLine(result == null);\n            // المتوقّع:\n            //   1 2 False\n        }\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -4508,7 +4552,7 @@ const m01: ContentModule = {
                 "tests": [
                   {
                     "given": "متجر واحد: `4, 2`",
-                    "result": "`2 → 4 → null`"
+                    "result": "`2` و `4`، بأيّ ترتيب"
                   },
                   {
                     "given": "متجران يبيعان المنتجات نفسها",
@@ -4516,7 +4560,7 @@ const m01: ContentModule = {
                   },
                   {
                     "given": "لا منتج مشترك: `1` و `2`",
-                    "result": "`2 → 1 → null`"
+                    "result": "`1` و `2`، بأيّ ترتيب"
                   }
                 ],
                 "mistakes": [
@@ -5338,7 +5382,7 @@ const m01: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -5400,7 +5444,7 @@ const m01: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -5441,6 +5485,28 @@ const m01: ContentModule = {
               "fallback": {
                 "text": "رسم: سلسلة خلايا: 5 ← 0 ← 4 ← 0 ← 2 ← 7 ← 1 ← 0 ← 9 ← null (المثال: الجواب 3)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p05-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p05-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> lst = new Node<int>(5, new Node<int>(0, new Node<int>(4, new Node<int>(0, new Node<int>(2, new Node<int>(7, new Node<int>(1, new Node<int>(0, new Node<int>(9)))))))));\n        Console.WriteLine(LongestOpen(lst));\n        // المتوقّع:\n        //   3\n    }\n    {   // صفران متجاوران: 0, 0\n        Node<int> lst = new Node<int>(0, new Node<int>(0));\n        Console.WriteLine(LongestOpen(lst));\n        // المتوقّع:\n        //   0\n    }\n    {   // صفر واحد: 3, 0, 8\n        Node<int> lst = new Node<int>(3, new Node<int>(0, new Node<int>(8)));\n        Console.WriteLine(LongestOpen(lst));\n        // المتوقّع:\n        //   -1\n    }\n    {   // سلسلة فارغة\n        Node<int> lst = null;\n        Console.WriteLine(LongestOpen(lst));\n        // المتوقّع:\n        //   -1\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {

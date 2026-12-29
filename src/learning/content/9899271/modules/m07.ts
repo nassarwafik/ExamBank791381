@@ -994,7 +994,7 @@ const m07: ContentModule = {
                 "mistakes": [
                   "إضافة `x` إلى `sum` قبل المقارنة: عندها نقارن الحدّ بمجموع يحتوي عليه، وهذا المجموع أكبر منه دائمًا، ما عدا في المكان الأول.",
                   "كتابة `return` في وسط المرور في البند أ: الحدود التي خرجت لا تعود إلى الدَّوْر.",
-                  "نسيان الحدّ الأول: عندما `m = 1` يجب أن يكون الجواب دائمًا `false`.",
+                  "الحدّ الأول: ليس قبله حدود، فعندما `m = 1` الجواب دائمًا `false`. هنا القيم موجبة، فالنتيجة صحيحة حتى بدون الشرط `m > 1`، لكنّ كتابته تُظهر أنّك فحصت هذه الحالة.",
                   "مقارنة الحدّ بالحدّ الذي قبله فقط، بدل مجموع كل الحدود التي قبله."
                 ],
                 "alternative": {
@@ -1022,7 +1022,7 @@ const m07: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1077,7 +1077,7 @@ const m07: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -1109,6 +1109,28 @@ const m07: ContentModule = {
               "fallback": {
                 "text": "رسم: دور من الرأس إلى النهاية: 100، -40، 20، -90، 50 (المثال: الجواب 4، فالرصيد صار ⁦-10⁩)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p01-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p01-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Queue<int> q = new Queue<int>();\n        q.Insert(100);\n        q.Insert(-40);\n        q.Insert(20);\n        q.Insert(-90);\n        q.Insert(50);\n        Console.WriteLine(FirstOverdraft(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   4\n        //   [100,-40,20,-90,50]\n    }\n    {   // دَوْر فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(FirstOverdraft(q));\n        // المتوقّع:\n        //   0\n    }\n    {   // الرصيد يصل إلى 0 فقط: [30,-30]\n        Queue<int> q = new Queue<int>();\n        q.Insert(30);\n        q.Insert(-30);\n        Console.WriteLine(FirstOverdraft(q));\n        // المتوقّع:\n        //   0\n    }\n    {   // سالب مرتين: [-5,10,-20]\n        Queue<int> q = new Queue<int>();\n        q.Insert(-5);\n        q.Insert(10);\n        q.Insert(-20);\n        Console.WriteLine(FirstOverdraft(q));\n        // المتوقّع:\n        //   1\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -1918,7 +1940,7 @@ const m07: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2036,7 +2058,7 @@ const m07: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -2064,6 +2086,28 @@ const m07: ContentModule = {
               "fallback": {
                 "text": "رسم: سلسلة خلايا: 7A ← null (السلسلة المُعادة)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p02-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p02-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    public class Bus\n    {\n        private string line;\n        private int[] riders = new int[24];\n        private int trips;\n        public Bus(string line, int[] r)\n        {\n            this.line = line;\n            for (int i = 0; i < r.Length; i++)\n                riders[i] = r[i];\n            trips = r.Length;\n        }\n        public string GetLine() { return line; }\n        public int[] GetRiders() { return riders; }\n        public int GetTrips() { return trips; }\n    }\n\n    static string Show(Node<string> lst)\n    {\n        string s = \"\";\n        while (lst != null)\n        {\n            s += lst.GetValue() + \" → \";\n            lst = lst.GetNext();\n        }\n        return s + \"null\";\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Bus[] arr = new Bus[] { new Bus(\"7A\", new int[] { 20, 25, 23 }), new Bus(\"12\", new int[] { 40, 10, 12 }) };\n            Console.WriteLine(Show(SteadyLines(arr, 5)));\n            // المتوقّع:\n            //   7A → null\n        }\n        {   // لا يوجد خط منتظم\n            Bus[] arr = new Bus[] { new Bus(\"3\", new int[] { 1, 50 }) };\n            Console.WriteLine(Show(SteadyLines(arr, 5)));\n            // المتوقّع:\n            //   null\n        }\n        {   // خط فيه رحلة واحدة: لا يوجد فرق\n            Bus[] arr = new Bus[] { new Bus(\"8\", new int[] { 30 }) };\n            Console.WriteLine(Show(SteadyLines(arr, 0)));\n            // المتوقّع:\n            //   8 → null\n        }\n        {   // كل الخطوط منتظمة: يبقى ترتيب المصفوفة\n            Bus[] arr = new Bus[] { new Bus(\"1\", new int[] { 5, 6 }), new Bus(\"2\", new int[] { 9, 9 }), new Bus(\"3\", new int[] { 4, 2 }) };\n            Console.WriteLine(Show(SteadyLines(arr, 2)));\n            // المتوقّع:\n            //   1 → 2 → 3 → null\n        }\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -2158,7 +2202,7 @@ const m07: ContentModule = {
                   }
                 ],
                 "mistakes": [
-                  "المرور حتى `trips - 1`: نقارن الرحلة الأخيرة بخلية لم تُستعمل، قيمتها 0.",
+                  "كتابة `i < trips` بدل `i < trips - 1`: نقارن الرحلة الأخيرة بخلية لم تُستعمل، قيمتها 0.",
                   "نسيان `Math.Abs`: انخفاض كبير في عدد الركّاب لا يُكتشف."
                 ]
               },
@@ -2202,7 +2246,7 @@ const m07: ContentModule = {
                 ],
                 [
                   "المستوى (تقدير الكتاب)",
-                  "صعب"
+                  "متقدّم"
                 ],
                 [
                   "راجع قبل الحل",
@@ -3369,7 +3413,7 @@ const m07: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3473,7 +3517,7 @@ const m07: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -3519,6 +3563,28 @@ const m07: ContentModule = {
               "fallback": {
                 "text": "رسم: شجرة ثنائية (المثال)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p03-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p03-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static int Size(BinNode<int> t)\n{\n    if (t == null)\n        return 0;\n    return 1 + Size(t.GetLeft()) + Size(t.GetRight());\n}\n\npublic static int Hidden(BinNode<int> t)\n{\n    if (t == null)\n        return 0;\n    int d = Math.Abs(Size(t.GetLeft()) - Size(t.GetRight()));\n    int m = Math.Max(Hidden(t.GetLeft()), Hidden(t.GetRight()));\n    return Math.Max(d, m);\n}\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 8, new BinNode<int>(new BinNode<int>(6), 4, null)), 3, null), 5, new BinNode<int>(new BinNode<int>(2), 7, new BinNode<int>(9)));\n        Console.WriteLine(Hidden(t));\n        Console.WriteLine(IsTilted(t, 3));\n        Console.WriteLine(IsTilted(t, 4));\n        // المتوقّع:\n        //   4\n        //   True\n        //   False\n    }\n    {   // شجرة فارغة، k = 0\n        BinNode<int> t = null;\n        Console.WriteLine(Hidden(t));\n        Console.WriteLine(IsTilted(t, 0));\n        // المتوقّع:\n        //   0\n        //   False\n    }\n    {   // ورقة واحدة، k = 0\n        BinNode<int> t = new BinNode<int>(5);\n        Console.WriteLine(Hidden(t));\n        Console.WriteLine(IsTilted(t, 0));\n        // المتوقّع:\n        //   0\n        //   False\n    }\n    {   // الفرق في الجذر 0، لكنه 1 تحته: k = 0\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(new BinNode<int>(4), 2, null), 1, new BinNode<int>(null, 3, new BinNode<int>(5)));\n        Console.WriteLine(Hidden(t));\n        Console.WriteLine(IsTilted(t, 0));\n        // المتوقّع:\n        //   1\n        //   True\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {

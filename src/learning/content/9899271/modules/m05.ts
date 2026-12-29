@@ -1002,6 +1002,10 @@ const m05: ContentModule = {
                   "حساب المعدّل بحسب عدد القياسات: كل محطة تُعدّ مرة واحدة، فنقسم على عدد المحطات.",
                   "استعمال دَوْر الفجوات مرة ثانية بعد أن أفرغناه في حساب المجموع: يجب أن نحفظ الكائنات في دَوْر آخر."
                 ],
+                "alternative": {
+                  "why": "ننقل القياسات مرة واحدة إلى دَوْر `all` ونعدّها، ثم نعمل عليه وحده. في كل دورة نُخرج عددًا معروفًا من القياسات: قياس لمحطة أخرى يعود فورًا إلى النهاية، وقياس لنفس المحطة لا يعود. النجاعة هي نفسها: `O(n·k)`.",
+                  "code": "public static Queue<Reading> TempGapsRotate(Queue<Reading> q)\n{\n    Queue<Reading> all = new Queue<Reading>();\n    int n = 0;\n    while (!q.IsEmpty())\n    {\n        all.Insert(q.Remove());\n        n++;\n    }\n    Queue<Reading> result = new Queue<Reading>();\n    while (n > 0)\n    {\n        Reading first = all.Remove();\n        int st = first.GetStation();\n        int min = first.GetTemp(), max = first.GetTemp();\n        int left = 0;\n        for (int i = 1; i < n; i++)\n        {\n            Reading r = all.Remove();\n            if (r.GetStation() == st)\n            {\n                if (r.GetTemp() < min) min = r.GetTemp();\n                if (r.GetTemp() > max) max = r.GetTemp();\n            }\n            else\n            {\n                all.Insert(r);\n                left++;\n            }\n        }\n        n = left;\n        result.Insert(new Reading(st, max - min));\n    }\n    return result;\n}"
+                },
                 "runs": true
               },
               "fallback": {
@@ -1023,7 +1027,7 @@ const m05: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1113,7 +1117,7 @@ const m05: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -1152,6 +1156,28 @@ const m05: ContentModule = {
               "fallback": {
                 "text": "رسم: دور من الرأس إلى النهاية: 4, 6، 9, 3، 4, 7، 2, 12 (المثال: (الدرّاجة، المسافة)، ⁦limit = 10⁩)؛ دور من الرأس إلى النهاية: 4، 2 (النتيجة)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l02-p01-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l02-p01-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    public class Ride\n    {\n        private int bike;\n        private int km;\n        public Ride(int bike, int km) { this.bike = bike; this.km = km; }\n        public int GetBike() { return bike; }\n        public int GetKm() { return km; }\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Queue<Ride> q = new Queue<Ride>();\n            q.Insert(new Ride(4, 6));\n            q.Insert(new Ride(9, 3));\n            q.Insert(new Ride(4, 7));\n            q.Insert(new Ride(2, 12));\n            Console.WriteLine(NeedService(q, 10));\n            while (!q.IsEmpty())\n            {\n                Ride r = q.Remove();\n                Console.Write(r.GetBike() + \" \" + r.GetKm() + \"; \");\n            }\n            Console.WriteLine();\n            // المتوقّع:\n            //   [4,2]\n            //   4 6; 9 3; 4 7; 2 12;\n        }\n        {   // دَوْر فارغ\n            Queue<Ride> q = new Queue<Ride>();\n\n            Console.WriteLine(NeedService(q, 10));\n            // المتوقّع:\n            //   []\n        }\n        {   // المجموع يساوي limit بالضبط: (5,4)، (5,6)\n            Queue<Ride> q = new Queue<Ride>();\n            q.Insert(new Ride(5, 4));\n            q.Insert(new Ride(5, 6));\n            Console.WriteLine(NeedService(q, 10));\n            // المتوقّع:\n            //   []\n        }\n        {   // كل الرحلات لدرّاجة واحدة\n            Queue<Ride> q = new Queue<Ride>();\n            q.Insert(new Ride(8, 5));\n            q.Insert(new Ride(8, 5));\n            q.Insert(new Ride(8, 5));\n            Console.WriteLine(NeedService(q, 10));\n            // المتوقّع:\n            //   [8]\n        }\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -1983,7 +2009,7 @@ const m05: ContentModule = {
                 "interactive": true
               },
               "config": {
-                "code": "// أ: وزن الإطار الذي يبدؤه ويُنهيه num، أو 1- إذا ظهر مرّة واحدة\npublic static int FrameWeight(Node<int> lst, int num)\n{\n    Node<int> p = lst;                     // مؤشّر مساعد: السلسلة لا تتغيّر\n    while (p.GetValue() != num)            // num يظهر في السلسلة\n        p = p.GetNext();\n    p = p.GetNext();\n    int sum = 0;\n    while (p != null)\n    {\n        if (p.GetValue() == num)\n            return sum;                    // وصلنا إلى الطرف الثاني\n        sum += p.GetValue();\n        p = p.GetNext();\n    }\n    return -1;                             // لا يوجد ظهور ثانٍ\n}\n\n// ب: العدد الذي يبدأ ويُنهي الإطار الأثقل، أو 1-\npublic static int Heaviest(Node<int> lst)\n{\n    int best = -1, bestWeight = -1;\n    for (Node<int> p = lst; p != null; p = p.GetNext())\n    {\n        int w = FrameWeight(lst, p.GetValue());\n        if (w > bestWeight)                // أكبر فقط: عند التساوي يبقى الأسبق\n        {\n            bestWeight = w;\n            best = p.GetValue();\n        }\n    }\n    return best;\n}\n\n// بناء سلسلة حلقات من قيم بالترتيب، وعرضها\nstatic Node<int> Build(int[] values)\n{\n    Node<int> first = null;\n    for (int i = values.Length - 1; i >= 0; i--)\n        first = new Node<int>(values[i], first);\n    return first;\n}\n\nstatic string Show(Node<int> lst)\n{\n    string s = \"\";\n    while (lst != null)\n    {\n        s += lst.GetValue() + \" → \";\n        lst = lst.GetNext();\n    }\n    return s + \"null\";\n}\n\nstatic void Main()\n{\n    Node<int> lst = Build(new int[] { 6, 2, 9, 4, 2, 11, 6, 3, 9, 8 });\n    Console.WriteLine(\"lst: \" + Show(lst));\n    Console.WriteLine(\"FrameWeight(lst, 6)  = \" + FrameWeight(lst, 6));\n    Console.WriteLine(\"FrameWeight(lst, 2)  = \" + FrameWeight(lst, 2));\n    Console.WriteLine(\"FrameWeight(lst, 11) = \" + FrameWeight(lst, 11));\n    Console.WriteLine(\"FrameWeight(lst, 9)  = \" + FrameWeight(lst, 9));\n    Console.WriteLine(\"FrameWeight(lst, 3)  = \" + FrameWeight(lst, 3));\n    Console.WriteLine(\"Heaviest(lst) = \" + Heaviest(lst));\n    Console.WriteLine(\"5 → 5 → 1: FrameWeight 5 = \" + FrameWeight(Build(new int[] { 5, 5, 1 }), 5));\n    Console.WriteLine(\"7 → 2 → 7 → 3 → 1 → 1 → 3: Heaviest = \" + Heaviest(Build(new int[] { 7, 2, 7, 3, 1, 1, 3 })));\n    Console.WriteLine(\"1 → 2 → 3: Heaviest = \" + Heaviest(Build(new int[] { 1, 2, 3 })));\n}",
+                "code": "// أ: وزن الإطار الذي يبدؤه ويُنهيه num، أو سالب واحد إذا ظهر مرّة واحدة\npublic static int FrameWeight(Node<int> lst, int num)\n{\n    Node<int> p = lst;                     // مؤشّر مساعد: السلسلة لا تتغيّر\n    while (p.GetValue() != num)            // num يظهر في السلسلة\n        p = p.GetNext();\n    p = p.GetNext();\n    int sum = 0;\n    while (p != null)\n    {\n        if (p.GetValue() == num)\n            return sum;                    // وصلنا إلى الطرف الثاني\n        sum += p.GetValue();\n        p = p.GetNext();\n    }\n    return -1;                             // لا يوجد ظهور ثانٍ\n}\n\n// ب: العدد الذي يبدأ ويُنهي الإطار الأثقل، أو -1\npublic static int Heaviest(Node<int> lst)\n{\n    int best = -1, bestWeight = -1;\n    for (Node<int> p = lst; p != null; p = p.GetNext())\n    {\n        int w = FrameWeight(lst, p.GetValue());\n        if (w > bestWeight)                // أكبر فقط: عند التساوي يبقى الأسبق\n        {\n            bestWeight = w;\n            best = p.GetValue();\n        }\n    }\n    return best;\n}\n\n// بناء سلسلة حلقات من قيم بالترتيب، وعرضها\nstatic Node<int> Build(int[] values)\n{\n    Node<int> first = null;\n    for (int i = values.Length - 1; i >= 0; i--)\n        first = new Node<int>(values[i], first);\n    return first;\n}\n\nstatic string Show(Node<int> lst)\n{\n    string s = \"\";\n    while (lst != null)\n    {\n        s += lst.GetValue() + \" → \";\n        lst = lst.GetNext();\n    }\n    return s + \"null\";\n}\n\nstatic void Main()\n{\n    Node<int> lst = Build(new int[] { 6, 2, 9, 4, 2, 11, 6, 3, 9, 8 });\n    Console.WriteLine(\"lst: \" + Show(lst));\n    Console.WriteLine(\"FrameWeight(lst, 6)  = \" + FrameWeight(lst, 6));\n    Console.WriteLine(\"FrameWeight(lst, 2)  = \" + FrameWeight(lst, 2));\n    Console.WriteLine(\"FrameWeight(lst, 11) = \" + FrameWeight(lst, 11));\n    Console.WriteLine(\"FrameWeight(lst, 9)  = \" + FrameWeight(lst, 9));\n    Console.WriteLine(\"FrameWeight(lst, 3)  = \" + FrameWeight(lst, 3));\n    Console.WriteLine(\"Heaviest(lst) = \" + Heaviest(lst));\n    Console.WriteLine(\"5 → 5 → 1: FrameWeight 5 = \" + FrameWeight(Build(new int[] { 5, 5, 1 }), 5));\n    Console.WriteLine(\"7 → 2 → 7 → 3 → 1 → 1 → 3: Heaviest = \" + Heaviest(Build(new int[] { 7, 2, 7, 3, 1, 1, 3 })));\n    Console.WriteLine(\"1 → 2 → 3: Heaviest = \" + Heaviest(Build(new int[] { 1, 2, 3 })));\n}",
                 "trace": {
                   "code": "public static int FrameWeight(Node<int> lst, int num)\n{\n    Node<int> p = lst;                     // مؤشّر مساعد: السلسلة لا تتغيّر\n    while (p.GetValue() != num)            // num يظهر في السلسلة\n        p = p.GetNext();\n    p = p.GetNext();\n    int sum = 0;\n    while (p != null)\n    {\n        if (p.GetValue() == num)\n            return sum;                    // وصلنا إلى الطرف الثاني\n        sum += p.GetValue();\n        p = p.GetNext();\n    }\n    return -1;                             // لا يوجد ظهور ثانٍ\n}\n\npublic static int Heaviest(Node<int> lst)\n{\n    int best = -1, bestWeight = -1;\n    for (Node<int> p = lst; p != null; p = p.GetNext())\n    {\n        int w = FrameWeight(lst, p.GetValue());\n        if (w > bestWeight)                // أكبر فقط: عند التساوي يبقى الأسبق\n        {\n            bestWeight = w;\n            best = p.GetValue();\n        }\n    }\n    return best;\n}",
                   "program": "public static int FrameWeight(Node<int> lst, int num)\n{\n    Node<int> p = lst;                     // مؤشّر مساعد: السلسلة لا تتغيّر\n    while (p.GetValue() != num)            // num يظهر في السلسلة\n        p = p.GetNext();\n    p = p.GetNext();\n    int sum = 0;\n    while (p != null)\n    {\n        if (p.GetValue() == num)\n            return sum;                    // وصلنا إلى الطرف الثاني\n        sum += p.GetValue();\n        p = p.GetNext();\n    }\n    return -1;                             // لا يوجد ظهور ثانٍ\n}\n\npublic static int Heaviest(Node<int> lst)\n{\n    int best = -1, bestWeight = -1;\n    for (Node<int> p = lst; p != null; p = p.GetNext())\n    {\n        int w = FrameWeight(lst, p.GetValue());\n        if (w > bestWeight)                // أكبر فقط: عند التساوي يبقى الأسبق\n        {\n            bestWeight = w;\n            best = p.GetValue();\n        }\n    }\n    return best;\n}\n\nstatic void Main()\n{\n    Node<int> lst = new Node<int>(2, new Node<int>(5, new Node<int>(2)));\n    Console.WriteLine(Heaviest(lst));\n}",
@@ -2132,7 +2158,7 @@ const m05: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2187,7 +2213,7 @@ const m05: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -2233,6 +2259,28 @@ const m05: ContentModule = {
               "fallback": {
                 "text": "رسم: سلسلة خلايا: 9 ← 0 ← 3 ← 4 ← 0 ← 6 ← 0 ← 8 ← null (المثال: المجموعان هما 7 و 6، والنتيجة 7)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l02-p02-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l02-p02-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> lst = new Node<int>(9, new Node<int>(0, new Node<int>(3, new Node<int>(4, new Node<int>(0, new Node<int>(6, new Node<int>(0, new Node<int>(8))))))));\n        Console.WriteLine(BestShift(lst));\n        // المتوقّع:\n        //   7\n    }\n    {   // سلسلة فارغة\n        Node<int> lst = null;\n        Console.WriteLine(BestShift(lst));\n        // المتوقّع:\n        //   -1\n    }\n    {   // صفر واحد: 5 → 0 → 9\n        Node<int> lst = new Node<int>(5, new Node<int>(0, new Node<int>(9)));\n        Console.WriteLine(BestShift(lst));\n        // المتوقّع:\n        //   -1\n    }\n    {   // صفران متلاصقان: 5 → 0 → 0 → 9\n        Node<int> lst = new Node<int>(5, new Node<int>(0, new Node<int>(0, new Node<int>(9))));\n        Console.WriteLine(BestShift(lst));\n        // المتوقّع:\n        //   0\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -3239,7 +3287,7 @@ const m05: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3337,6 +3385,28 @@ const m05: ContentModule = {
               "fallback": {
                 "text": "رسم: شجرة ثنائية (قبل)؛ شجرة ثنائية (بعد: 4 أوراق)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l02-p03-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m05-l02-p03-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> tr = new BinNode<int>(60);\n        Console.WriteLine(BuildFactors(tr));\n        Console.WriteLine(tr.GetLeft().GetValue() + \" \" + tr.GetRight().GetValue());\n        // المتوقّع:\n        //   4\n        //   2 30\n    }\n    {   // عدد أوّلي: 13\n        BinNode<int> tr = new BinNode<int>(13);\n        Console.WriteLine(BuildFactors(tr));\n        Console.WriteLine(tr.HasLeft());\n        // المتوقّع:\n        //   1\n        //   False\n    }\n    {   // أصغر عدد: 2\n        BinNode<int> tr = new BinNode<int>(2);\n        Console.WriteLine(BuildFactors(tr));\n        // المتوقّع:\n        //   1\n    }\n    {   // نفس العامل يتكرّر: 32\n        BinNode<int> tr = new BinNode<int>(32);\n        Console.WriteLine(BuildFactors(tr));\n        // المتوقّع:\n        //   5\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {

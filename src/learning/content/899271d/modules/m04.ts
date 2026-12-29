@@ -1183,13 +1183,13 @@ const m04: ContentModule = {
           "text": "لأنّ الراصّة تعيد قيمها تلقائيًا"
          },
          {
+          "id": "o3",
+          "text": "لأنّ \u2066Pop\u2069 لا تُخرج القيمة"
+         },
+         {
           "id": "o2",
           "text": "لأنّ الحلقة تعمل على النسخة \u2066Temp\u2069 وليس على الراصّة الأصلية",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "لأنّ \u2066Pop\u2069 لا تُخرج القيمة"
          },
          {
           "id": "o4",
@@ -1779,17 +1779,17 @@ const m04: ContentModule = {
         "prompt": "طالب بدّل ترتيب السطرين في \u2066Push\u2069: كتب أولًا \u2066Head = Temp;\u2069 ثم \u2066Temp.SetNext(Head);\u2069. ماذا يحدث؟",
         "options": [
          {
+          "id": "o3",
+          "text": "الخلية الجديدة تشير إلى نفسها، وتضيع كل القيم القديمة",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "لا فرق، لأنّ السطرين يُنفَّذان على كل حال"
          },
          {
           "id": "o2",
           "text": "الراصّة تصير مقلوبة"
-         },
-         {
-          "id": "o3",
-          "text": "الخلية الجديدة تشير إلى نفسها، وتضيع كل القيم القديمة",
-          "correct": true
          },
          {
           "id": "o4",
@@ -2195,13 +2195,13 @@ const m04: ContentModule = {
         "prompt": "لماذا لا يكفي أن نعدّ الأقواس المفتوحة والمغلقة ونقارن العددين؟",
         "options": [
          {
-          "id": "o1",
-          "text": "لأنّ العدّ بطيء"
-         },
-         {
           "id": "o2",
           "text": "لأنّ الترتيب مهم: \u2066[(])\u2069 فيه عددان متساويان لكنّه غير مُتّزن",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "لأنّ العدّ بطيء"
          },
          {
           "id": "o3",
@@ -3434,14 +3434,21 @@ const m04: ContentModule = {
          "dir": "ltr"
         },
         {
-         "text": ". لاحظ أيضًا: في اللحظة التي تفرغ فيها الراصّة يكون في الذاكرة "
+         "text": ". لاحظ أيضًا: الاستدعاء الذي يجد الراصّة فارغة هو الاستدعاء رقم "
         },
         {
          "text": "n + 1",
          "dir": "ltr"
         },
         {
-         "text": " استدعاءات مفتوحة."
+         "text": "، وتحته في الذاكرة "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " استدعاءات تنتظر."
         }
        ],
        "origin": "teacher-enrichment"
@@ -3470,7 +3477,7 @@ const m04: ContentModule = {
       "نسخ",
       "مرجع",
       "CopyStack",
-      "وسيط"
+      "بارامتر"
      ],
      "blocks": [
       {
@@ -4185,13 +4192,13 @@ const m04: ContentModule = {
           "text": "لأنّ \u2066Pop\u2069 تعيد قيمة أخرى"
          },
          {
-          "id": "o2",
-          "text": "لأنّ \u2066Top\u2069 أسرع"
-         },
-         {
           "id": "o3",
           "text": "لأنّ \u2066Pop\u2069 تُضيع قيمة القاع",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "لأنّ \u2066Top\u2069 أسرع"
          },
          {
           "id": "o4",
@@ -4419,13 +4426,13 @@ const m04: ContentModule = {
           "text": "\u2066O(n)\u2069"
          },
          {
-          "id": "o3",
-          "text": "\u2066O(2n)\u2069"
-         },
-         {
           "id": "o4",
           "text": "\u2066O(n²)\u2069",
           "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "\u2066O(2n)\u2069"
          }
         ],
         "feedback": {
@@ -4839,7 +4846,7 @@ const m04: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// خطأ\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nreturn temp;\n\n// صحيح: نقلة ثانية تعيد القيم إلى الأصل وتبني النسخة\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nwhile (!temp.IsEmpty())\n{\n    st.Push(temp.Top());\n    copy.Push(temp.Pop());\n}\nreturn copy;",
+       "code": "// خطأ\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nreturn temp;\n\n// صحيح: نقلة ثانية تعيد القيم إلى الأصل وتبني النسخة\nStack<int> copy = new Stack<int>();\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nwhile (!temp.IsEmpty())\n{\n    st.Push(temp.Top());\n    copy.Push(temp.Pop());\n}\nreturn copy;",
        "origin": "teacher-enrichment"
       },
       {
@@ -4945,13 +4952,13 @@ const m04: ContentModule = {
           "text": "فقط حين تكون الراصّة فارغة"
          },
          {
-          "id": "o2",
-          "text": "فقط حين لا توجد قيمتان متساويتان"
-         },
-         {
           "id": "o3",
           "text": "لكل راصّة غير فارغة",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "فقط حين لا توجد قيمتان متساويتان"
          },
          {
           "id": "o4",
@@ -5032,6 +5039,18 @@ const m04: ContentModule = {
      ],
      "blocks": [
       {
+       "id": "m04-l95-p91-d90",
+       "type": "callout",
+       "kind": "warning",
+       "title": "بأي شيء تبدأ؟",
+       "spans": [
+        {
+         "text": "التمارين هنا للكتابة من الصفر. إذا لم تكن واثقًا بعد، فابدأ بدرس «أسئلة وتمارين» الذي يأتي بعد البنك: فيه أسئلة تتبّع محلولة. ثم ارجع إلى هنا، وتقدّم من المستوى الأسهل إلى مستوى البجروت."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m04-l95-p91-b01",
        "type": "heading",
        "level": 3,
@@ -5081,9 +5100,31 @@ const m04: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(1);\n        st.Push(7);\n        st.Push(4);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   4\n        //   [4,7,1]\n    }\n    {   // قيمة واحدة: [6]\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   6\n        //   [6]\n    }\n    {   // متوسّط فيه كسر: [5,2]\n        Stack<int> st = new Stack<int>();\n        st.Push(2);\n        st.Push(5);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   3.5\n        //   [5,2]\n    }\n    {   // أعداد سالبة: [-3,-5]\n        Stack<int> st = new Stack<int>();\n        st.Push(-5);\n        st.Push(-3);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   -4\n        //   [-3,-5]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -5232,9 +5273,31 @@ const m04: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(9);\n        st.Push(2);\n        st.Push(6);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   2\n        //   [6,2,9]\n    }\n    {   // قيمة واحدة: [8]\n        Stack<int> st = new Stack<int>();\n        st.Push(8);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   8\n        //   [8]\n    }\n    {   // الأصغر في القاع: [5,4,-1]\n        Stack<int> st = new Stack<int>();\n        st.Push(-1);\n        st.Push(4);\n        st.Push(5);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   -1\n        //   [5,4,-1]\n    }\n    {   // كل القيم متساوية: [3,3]\n        Stack<int> st = new Stack<int>();\n        st.Push(3);\n        st.Push(3);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   3\n        //   [3,3]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -5462,6 +5525,28 @@ const m04: ContentModule = {
        "fallback": {
         "text": "رسم: راصّة من الرأس إلى القاع: 1، 2، 3 (قبل)؛ راصّة من الرأس إلى القاع: 3، 2، 1 (بعد)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p91-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(3);\n        st.Push(2);\n        st.Push(1);\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [3,2,1]\n    }\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   []\n    }\n    {   // قيمة واحدة: [5]\n        Stack<int> st = new Stack<int>();\n        st.Push(5);\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [5]\n    }\n    {   // قيم متكرّرة: [2,2,7]\n        Stack<int> st = new Stack<int>();\n        st.Push(7);\n        st.Push(2);\n        st.Push(2);\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [7,2,2]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -5755,6 +5840,28 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
+       "id": "m04-l95-p92-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(4);\n        st.Push(5);\n        st.Push(2);\n        st.Push(7);\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [7,5]\n    }\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   []\n    }\n    {   // تُحذف كلها: [1,2]، limit = 5\n        Stack<int> st = new Stack<int>();\n        st.Push(2);\n        st.Push(1);\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   []\n    }\n    {   // لا يُحذف شيء: [5,6]، limit = 5\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(5);\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [5,6]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m04-l95-p92-b06",
        "type": "guided",
        "guidedType": "ds-solution",
@@ -5990,6 +6097,28 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
+       "id": "m04-l95-p92-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(3);\n        st.Push(8);\n        InsertAtBottom(st, 6);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [8,3,6]\n    }\n    {   // راصّة فارغة، x = 6\n        Stack<int> st = new Stack<int>();\n        InsertAtBottom(st, 6);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [6]\n    }\n    {   // قيمة واحدة: [4]، x = 4\n        Stack<int> st = new Stack<int>();\n        st.Push(4);\n        InsertAtBottom(st, 4);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [4,4]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m04-l95-p92-b12",
        "type": "guided",
        "guidedType": "ds-solution",
@@ -6149,7 +6278,7 @@ const m04: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. الراصّتان معًا."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. الراصّتان معًا."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -6188,6 +6317,28 @@ const m04: ContentModule = {
        "fallback": {
         "text": "رسم: راصّة من الرأس إلى القاع: 5، 2، 7 (\u2066s1\u2069)؛ راصّة من الرأس إلى القاع: 5، 2، 1 (\u2066s2\u2069)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p92-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(7);\n        s1.Push(2);\n        s1.Push(5);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(1);\n        s2.Push(2);\n        s2.Push(5);\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   False\n        //   [5,2,7]\n        //   [5,2,1]\n    }\n    {   // راصّتان فارغتان\n        Stack<int> s1 = new Stack<int>();\n        Stack<int> s2 = new Stack<int>();\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   True\n        //   []\n        //   []\n    }\n    {   // واحدة أطول: [1,2] و [1]\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(2);\n        s1.Push(1);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(1);\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   False\n        //   [1,2]\n        //   [1]\n    }\n    {   // متساويتان: [3,3] و [3,3]\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(3);\n        s1.Push(3);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(3);\n        s2.Push(3);\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   True\n        //   [3,3]\n        //   [3,3]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -6363,9 +6514,31 @@ const m04: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(5);\n        st.Push(7);\n        st.Push(4);\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   False\n        //   [4,7,5]\n    }\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   True\n        //   []\n    }\n    {   // قيمة واحدة: [6]\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   True\n        //   [6]\n    }\n    {   // قيم سالبة: [-3,2,-1]\n        Stack<int> st = new Stack<int>();\n        st.Push(-1);\n        st.Push(2);\n        st.Push(-3);\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   True\n        //   [-3,2,-1]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -6624,6 +6797,28 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
+       "id": "m04-l95-p93-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(9);\n        st.Push(5);\n        st.Push(2);\n        InsertSorted(st, 7);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [2,5,7,9]\n    }\n    {   // راصّة فارغة، x = 4\n        Stack<int> st = new Stack<int>();\n        InsertSorted(st, 4);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [4]\n    }\n    {   // الأصغر: [3,6]، x = 1\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(3);\n        InsertSorted(st, 1);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [1,3,6]\n    }\n    {   // الأكبر: [3,6]، x = 8\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(3);\n        InsertSorted(st, 8);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [3,6,8]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m04-l95-p93-b11",
        "type": "guided",
        "guidedType": "ds-solution",
@@ -6809,9 +7004,31 @@ const m04: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p93-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(3);\n        st.Push(8);\n        Console.WriteLine(CountBigger(st, 5));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   2\n        //   [8,3,6]\n    }\n    {   // راصّة فارغة، num = 5\n        Stack<int> st = new Stack<int>();\n        Console.WriteLine(CountBigger(st, 5));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   0\n        //   []\n    }\n    {   // كلها تساوي num: [5,5]\n        Stack<int> st = new Stack<int>();\n        st.Push(5);\n        st.Push(5);\n        Console.WriteLine(CountBigger(st, 5));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   0\n        //   [5,5]\n    }\n    {   // قيم سالبة: [-1,-8]، num = -3\n        Stack<int> st = new Stack<int>();\n        st.Push(-8);\n        st.Push(-1);\n        Console.WriteLine(CountBigger(st, -3));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   1\n        //   [-1,-8]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -7074,7 +7291,7 @@ const m04: ContentModule = {
        "id": "m04-l95-p94-b02",
        "type": "heading",
        "level": 3,
-       "text": "مستوى البجروت — أطول سلسلة متساوية",
+       "text": "مستوى البجروت — أطول تتابع متساوٍ",
        "origin": "teacher-enrichment"
       },
       {
@@ -7082,18 +7299,18 @@ const m04: ContentModule = {
        "type": "text",
        "spans": [
         {
-         "text": "سلسلة متساوية",
+         "text": "تتابع متساوٍ",
          "style": "strong"
         },
         {
-         "text": " هي قيم متجاورة ومتساوية في الراصّة. اكتب العملية "
+         "text": " هو قيم متجاورة ومتساوية في الراصّة. اكتب العملية "
         },
         {
          "text": "LongestRun",
          "dir": "ltr"
         },
         {
-         "text": " التي تعيد طول أطول سلسلة متساوية، ثم حدّد نجاعتها وعلّل."
+         "text": " التي تعيد طول أطول تتابع متساوٍ، ثم حدّد نجاعتها وعلّل."
         }
        ],
        "origin": "teacher-enrichment"
@@ -7120,13 +7337,35 @@ const m04: ContentModule = {
         ],
         [
          "المطلوب",
-         "طول أطول سلسلة متساوية. في المثال: 3 (القيمة 7). راصّة فارغة: 0."
+         "طول أطول تتابع متساوٍ. في المثال: 3 (القيمة 7). راصّة فارغة: 0."
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Stack<int> st = new Stack<int>();\n        st.Push(7);\n        st.Push(7);\n        st.Push(4);\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   2\n        //   [4,7,7]\n    }\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   0\n        //   []\n    }\n    {   // قيمة واحدة: [9]\n        Stack<int> st = new Stack<int>();\n        st.Push(9);\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   1\n        //   [9]\n    }\n    {   // كلها متساوية: [2,2,2]\n        Stack<int> st = new Stack<int>();\n        st.Push(2);\n        st.Push(2);\n        st.Push(2);\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   3\n        //   [2,2,2]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -7134,7 +7373,7 @@ const m04: ContentModule = {
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
-       "title": "حل: أطول سلسلة متساوية",
+       "title": "حل: أطول تتابع متساوٍ",
        "steps": [
         {
          "id": "s1",
@@ -7170,7 +7409,7 @@ const m04: ContentModule = {
            "dir": "ltr"
           },
           {
-           "text": "، فلا ننسى سلسلة تنتهي في القاع."
+           "text": "، فلا ننسى تتابعًا ينتهي في القاع."
           }
          ]
         },
@@ -7243,10 +7482,10 @@ const m04: ContentModule = {
         },
         "hints": [
          "أي معلومات تحتاج إلى حفظها أثناء المرور؟",
-         "ثلاثة متغيّرات: القيمة السابقة، طول السلسلة الحالية، وأفضل طول حتى الآن.",
-         "حين تتغيّر القيمة تبدأ سلسلة جديدة طولها 1، لا 0."
+         "ثلاثة متغيّرات: القيمة السابقة، طول التتابع الحالي، وأفضل طول حتى الآن.",
+         "حين تتغيّر القيمة يبدأ تتابع جديد طوله 1، لا 0."
         ],
-        "efficiency": "`O(n)`: مرور واحد للفحص ومرور واحد للإرجاع. لا نعدّ كل سلسلة من جديد.",
+        "efficiency": "`O(n)`: مرور واحد للفحص ومرور واحد للإرجاع. لا نعدّ كل تتابع من جديد.",
         "tests": [
          {
           "given": "راصّة فارغة",
@@ -7266,12 +7505,12 @@ const m04: ContentModule = {
          }
         ],
         "mistakes": [
-         "تحديث `best` فقط حين تتغيّر القيمة: السلسلة التي في القاع لا تُحسب.",
+         "تحديث `best` فقط حين تتغيّر القيمة: التتابع الذي في القاع لا يُحسب.",
          "عدّ كل ظهور للقيمة في الراصّة: في `[4,4,7,7,7,4]` القيمة 4 تظهر ثلاث مرات، لكنها ليست كلها متجاورة."
         ]
        },
        "fallback": {
-        "text": "حل السؤال: راصّة فارغة: نعيد 0 فورًا، ولم نُخرج شيئًا. نُخرج القيم واحدة واحدة. قيمة تساوي السابقة تزيد run، وقيمة مختلفة تعيده إلى 1. بعد كل قيمة نحدّث best، فلا ننسى سلسلة تنتهي في القاع. نعيد القيم إلى الراصّة ونعيد best."
+        "text": "حل السؤال: راصّة فارغة: نعيد 0 فورًا، ولم نُخرج شيئًا. نُخرج القيم واحدة واحدة. قيمة تساوي السابقة تزيد run، وقيمة مختلفة تعيده إلى 1. بعد كل قيمة نحدّث best، فلا ننسى تتابعًا ينتهي في القاع. نعيد القيم إلى الراصّة ونعيد best."
        },
        "origin": "teacher-enrichment"
       },
@@ -7372,6 +7611,28 @@ const m04: ContentModule = {
        "fallback": {
         "text": "رسم: راصّة من الرأس إلى القاع: A، B، C، D (رموز الصناديق قبل)؛ راصّة من الرأس إلى القاع: A، B، D (بعد \u2066TakeOut(st, \"C\")\u2069)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m04-l95-p94-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    public class Box\n    {\n        private string code;\n        private int weight;\n        public Box(string code, int weight)\n        {\n            this.code = code;\n            this.weight = weight;\n        }\n        public string GetCode() { return code; }\n        public int GetWeight() { return weight; }\n    }\n\n    static void Main()\n    {\n        {   // مثال\n            Stack<Box> st = new Stack<Box>();\n            st.Push(new Box(\"D\", 10));\n            st.Push(new Box(\"C\", 10));\n            st.Push(new Box(\"B\", 10));\n            st.Push(new Box(\"A\", 10));\n            Console.WriteLine(TakeOut(st, \"C\"));\n            while (!st.IsEmpty())\n                Console.Write(st.Pop().GetCode() + \" \");\n            Console.WriteLine();\n            // المتوقّع:\n            //   2\n            //   A B D\n        }\n        {   // الصندوق في الرأس: A من [A,B]\n            Stack<Box> st = new Stack<Box>();\n            st.Push(new Box(\"B\", 10));\n            st.Push(new Box(\"A\", 10));\n            Console.WriteLine(TakeOut(st, \"A\"));\n            while (!st.IsEmpty())\n                Console.Write(st.Pop().GetCode() + \" \");\n            Console.WriteLine();\n            // المتوقّع:\n            //   0\n            //   B\n        }\n        {   // رمز غير موجود: X، والكومة [A,B]\n            Stack<Box> st = new Stack<Box>();\n            st.Push(new Box(\"B\", 10));\n            st.Push(new Box(\"A\", 10));\n            Console.WriteLine(TakeOut(st, \"X\"));\n            while (!st.IsEmpty())\n                Console.Write(st.Pop().GetCode() + \" \");\n            Console.WriteLine();\n            // المتوقّع:\n            //   -1\n            //   A B\n        }\n        {   // كومة فارغة\n            Stack<Box> st = new Stack<Box>();\n\n            Console.WriteLine(TakeOut(st, \"A\"));\n            while (!st.IsEmpty())\n                Console.Write(st.Pop().GetCode() + \" \");\n            Console.WriteLine();\n            // المتوقّع:\n            //   -1\n        }\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -8662,17 +8923,17 @@ const m04: ContentModule = {
         "prompt": "كيف ستبدو الراصّة \u2066st\u2069 بعد انتهاء الاستدعاء؟",
         "options": [
          {
+          "id": "o3",
+          "text": "\u2066[7,2,9]\u2069",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "\u2066[9,2,7]\u2069"
          },
          {
           "id": "o2",
           "text": "\u2066[4,4,4]\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[7,2,9]\u2069",
-          "correct": true
          },
          {
           "id": "o4",
@@ -8890,17 +9151,17 @@ const m04: ContentModule = {
         "prompt": "لأي من النصوص التالية تعيد العملية \u2066Strawberry\u2069 القيمة \u2066true\u2069؟",
         "options": [
          {
+          "id": "o3",
+          "text": "\u2066\"([]())\"\u2069",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "\u2066\"([)]\"\u2069"
          },
          {
           "id": "o2",
           "text": "\u2066\"(()[\"\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "\u2066\"([]())\"\u2069",
-          "correct": true
          },
          {
           "id": "o4",
@@ -8926,13 +9187,13 @@ const m04: ContentModule = {
           "text": "تفحص إن كان عدد الأقواس المفتوحة يساوي عدد الأقواس المغلقة"
          },
          {
+          "id": "o3",
+          "text": "تعيد \u2066true\u2069 إذا بدأ النص بقوس مفتوح"
+         },
+         {
           "id": "o2",
           "text": "تفحص إن كانت الأقواس في النص مُتّزنة ومتداخلة بشكل صحيح",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "تعيد \u2066true\u2069 إذا بدأ النص بقوس مفتوح"
          },
          {
           "id": "o4",
@@ -9327,17 +9588,17 @@ const m04: ContentModule = {
           "text": "ترتّب حدود الراصّة تصاعديًا بحيث يكون الأصغر في الرأس"
          },
          {
+          "id": "o4",
+          "text": "تنقل أكبر قيمة إلى رأس الراصّة وتحذف تكراراتها الأخرى",
+          "correct": true
+         },
+         {
           "id": "o2",
           "text": "تنقل أكبر قيمة إلى رأس الراصّة دون تغيير عدد الحدود"
          },
          {
           "id": "o3",
           "text": "تعكس ترتيب حدود الراصّة ثم تضيف أكبر قيمة إلى الرأس"
-         },
-         {
-          "id": "o4",
-          "text": "تنقل أكبر قيمة إلى رأس الراصّة وتحذف تكراراتها الأخرى",
-          "correct": true
          }
         ],
         "feedback": {
@@ -9593,13 +9854,13 @@ const m04: ContentModule = {
         "prompt": "كيف ستبدو الراصّة التي تعيدها \u2066Watermelon(st)\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[1,2,3,4]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[4,3,2,1]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[1,2,3,4]\u2069"
          },
          {
           "id": "o3",
@@ -12581,6 +12842,11 @@ const m04: ContentModule = {
         "prompt": "أي عملية في الفئة \u2066Stack<T>\u2069 نجاعتها ليست \u2066O(1)\u2069؟",
         "options": [
          {
+          "id": "o4",
+          "text": "ToString",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "Push"
          },
@@ -12591,11 +12857,6 @@ const m04: ContentModule = {
          {
           "id": "o3",
           "text": "IsEmpty"
-         },
-         {
-          "id": "o4",
-          "text": "ToString",
-          "correct": true
          }
         ],
         "feedback": {
@@ -12613,17 +12874,17 @@ const m04: ContentModule = {
         "prompt": "ماذا يحدث عند استدعاء \u2066Pop\u2069 على راصّة فارغة؟",
         "options": [
          {
+          "id": "o3",
+          "text": "خطأ في التشغيل: العملية تشترط ألا تكون الراصّة فارغة",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "تُعاد القيمة 0"
          },
          {
           "id": "o2",
           "text": "تُعاد \u2066null\u2069 دائمًا"
-         },
-         {
-          "id": "o3",
-          "text": "خطأ في التشغيل: العملية تشترط ألا تكون الراصّة فارغة",
-          "correct": true
          },
          {
           "id": "o4",
@@ -12747,13 +13008,13 @@ const m04: ContentModule = {
         "prompt": "في ألغوريثم ديكسترا لحساب تعبير حسابي، متى يبدأ الحساب؟",
         "options": [
          {
-          "id": "o1",
-          "text": "عند قراءة قوس مفتوح"
-         },
-         {
           "id": "o2",
           "text": "عند قراءة قوس مغلق",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "عند قراءة قوس مفتوح"
          },
          {
           "id": "o3",

@@ -495,7 +495,7 @@ export default {
       efficiency: "`n` هو عدد العُقد و `h` هو ارتفاع الشجرة. كل حساب لطابق يمرّ على `n` عُقد على الأكثر، وعدد الطوابق `h + 1`: `O(n · h)`. في شجرة تشبه سلسلة `h = n - 1`، إذن أسوأ حالة `O(n²)`.",
       tests: [
         { given: "عقدة واحدة: 4", run: treeOf("t", 4) + "\nConsole.WriteLine(RichestLevel(t));", out: "0" },
-        { given: "كل القيم سالبة: الجذر `-5` وابنه `-1`", run: treeOf("t", [-5, -1, null]) + "\nConsole.WriteLine(RichestLevel(t));", out: "1" },
+        { given: "كل القيم سالبة: `-5`، وتحته `-3`، وتحته `-1`", run: treeOf("t", [-5, [-3, -1, null], null]) + "\nConsole.WriteLine(RichestLevel(t));", out: "2" },
         { given: "تساوٍ: الجذر 6 وابناه 2 و 4", run: treeOf("t", [6, 2, 4]) + "\nConsole.WriteLine(RichestLevel(t));", out: "0" },
       ],
       mistakes: [

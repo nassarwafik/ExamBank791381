@@ -514,13 +514,13 @@ const m02: ContentModule = {
         "prompt": "لماذا لا نقيس نجاعة الألغوريثم بساعة توقيت؟",
         "options": [
          {
-          "id": "o1",
-          "text": "لأنّ الساعة غير دقيقة"
-         },
-         {
           "id": "o2",
           "text": "لأنّ زمن التنفيذ يتعلّق بالحاسوب ومكوّناته، لا بالألغوريثم وحده",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "لأنّ الساعة غير دقيقة"
          },
          {
           "id": "o3",
@@ -550,17 +550,17 @@ const m02: ContentModule = {
           "text": "عملية واحدة"
          },
          {
-          "id": "o2",
-          "text": "عمليتان: \u2066+\u2069 و \u2066=\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "ثلاث عمليات"
          },
          {
           "id": "o4",
           "text": "ليس فيه عمليات أساسية"
+         },
+         {
+          "id": "o2",
+          "text": "عمليتان: \u2066+\u2069 و \u2066=\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -1658,17 +1658,17 @@ const m02: ContentModule = {
         "prompt": "حلقة تدور 1000 مرة دائمًا، مهما كان الإدخال. ما درجة نجاعتها؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066O(1)\u2069",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "\u2066O(n)\u2069"
          },
          {
           "id": "o3",
           "text": "\u2066O(1000)\u2069"
+         },
+         {
+          "id": "o1",
+          "text": "\u2066O(1)\u2069",
+          "correct": true
          },
          {
           "id": "o4",
@@ -1694,13 +1694,13 @@ const m02: ContentModule = {
           "text": "الحالة الأحسن، لأنّها الأسرع"
          },
          {
-          "id": "o2",
-          "text": "الحالة المتوسّطة، لأنّها الأسهل في الحساب"
-         },
-         {
           "id": "o3",
           "text": "الحالة الأسوأ، لأنّها تضمن حدًّا أعلى لزمن التشغيل",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "الحالة المتوسّطة، لأنّها الأسهل في الحساب"
          },
          {
           "id": "o4",
@@ -2204,13 +2204,13 @@ const m02: ContentModule = {
         "prompt": "حلقتان متداخلتان: الخارجية تدور \u2066n\u2069 مرة، والداخلية تدور \u2066n\u2069 مرة في كل دورة من الخارجية. كم مرة يُنفَّذ جسم الحلقة الداخلية؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066n + n\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066n × n\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066n + n\u2069"
          },
          {
           "id": "o3",
@@ -2580,13 +2580,13 @@ const m02: ContentModule = {
           "text": "\u2066O(n)\u2069"
          },
          {
+          "id": "o4",
+          "text": "\u2066O(log n)\u2069"
+         },
+         {
           "id": "o3",
           "text": "\u2066O(n²)\u2069",
           "correct": true
-         },
-         {
-          "id": "o4",
-          "text": "\u2066O(log n)\u2069"
          }
         ],
         "feedback": {
@@ -4226,13 +4226,13 @@ const m02: ContentModule = {
         "prompt": "أي علاقة تراجعية تصف دالّة زمن التشغيل للعملية \u2066MergeSort\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066T(n) = T(n/2) + c\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066T(n) = 2T(n/2) + n\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066T(n) = T(n/2) + c\u2069"
          },
          {
           "id": "o3",
@@ -5452,17 +5452,17 @@ const m02: ContentModule = {
           "text": "\u2066O(n)\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066O(n²)\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "\u2066O(log n)\u2069"
          },
          {
           "id": "o4",
           "text": "\u2066O(2ⁿ)\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066O(n²)\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -6250,13 +6250,13 @@ const m02: ContentModule = {
         "prompt": "في مصفوفة مرتّبة استعملنا البحث الثنائي بدل البحث الخطي. أي نوع من التحسين هذا؟",
         "options": [
          {
-          "id": "o1",
-          "text": "تحسين ضمن الدرجة نفسها"
-         },
-         {
           "id": "o2",
           "text": "تحسين من درجة إلى درجة أفضل: من خطية إلى لوغاريثمية",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "تحسين ضمن الدرجة نفسها"
          },
          {
           "id": "o3",
@@ -7040,17 +7040,17 @@ const m02: ContentModule = {
           "text": "لأنّ التراجعية بطيئة دائمًا"
          },
          {
-          "id": "o2",
-          "text": "لأنّه يحسب الحدود نفسها مرات كثيرة، فيتضاعف عدد الاستدعاءات تقريبًا مع كل مستوى",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "لأنّه يستعمل متغيّرات كثيرة"
          },
          {
           "id": "o4",
           "text": "لأنّ عدد أسطره أكبر من عدد أسطر الحل التكراري"
+         },
+         {
+          "id": "o2",
+          "text": "لأنّه يحسب الحدود نفسها مرات كثيرة، فيتضاعف عدد الاستدعاءات تقريبًا مع كل مستوى",
+          "correct": true
          }
         ],
         "feedback": {
@@ -7637,13 +7637,13 @@ const m02: ContentModule = {
           "text": "\u2066O(n)\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066O(n log n)\u2069"
-         },
-         {
           "id": "o3",
           "text": "\u2066O(n²)\u2069",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "\u2066O(n log n)\u2069"
          },
          {
           "id": "o4",
@@ -8383,13 +8383,13 @@ const m02: ContentModule = {
           "text": "\u2066O(n)\u2069: يوجد \u2066n\u2069 استدعاءً"
          },
          {
-          "id": "o2",
-          "text": "\u2066O(n log n)\u2069: حلقة وتراجعية معًا"
-         },
-         {
           "id": "o3",
           "text": "\u2066O(n²)\u2069: حلقة في كل استدعاء",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "\u2066O(n log n)\u2069: حلقة وتراجعية معًا"
          },
          {
           "id": "o4",
@@ -9383,6 +9383,11 @@ const m02: ContentModule = {
         "prompt": "استعملنا \u2066HasPair\u2069 على مصفوفة غير مرتّبة. ماذا يمكن أن يحدث؟",
         "options": [
          {
+          "id": "o4",
+          "text": "قد يعيد \u2066False\u2069 مع أن الزوج موجود",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "الجواب صحيح دائمًا، لكن العمل أبطأ"
          },
@@ -9393,11 +9398,6 @@ const m02: ContentModule = {
          {
           "id": "o3",
           "text": "الحلقة لا تتوقّف"
-         },
-         {
-          "id": "o4",
-          "text": "قد يعيد \u2066False\u2069 مع أن الزوج موجود",
-          "correct": true
          }
         ],
         "feedback": {
@@ -9734,17 +9734,17 @@ const m02: ContentModule = {
         "prompt": "نبحث عن 5 في \u2066{2, 5}\u2069 بالعملية أعلاه. ماذا يحدث؟",
         "options": [
          {
+          "id": "o3",
+          "text": "لا تتوقّف الحلقة",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "تعيد 1 كما يجب"
          },
          {
           "id": "o2",
           "text": "تعيد \u2066-1\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "لا تتوقّف الحلقة",
-          "correct": true
          },
          {
           "id": "o4",
@@ -9831,6 +9831,18 @@ const m02: ContentModule = {
      ],
      "blocks": [
       {
+       "id": "m02-l95-p91-d90",
+       "type": "callout",
+       "kind": "warning",
+       "title": "بأي شيء تبدأ؟",
+       "spans": [
+        {
+         "text": "التمارين هنا للكتابة من الصفر. إذا لم تكن واثقًا بعد، فابدأ بدرس «أسئلة وتمارين» الذي يأتي بعد البنك: فيه أسئلة تتبّع محلولة. ثم ارجع إلى هنا، وتقدّم من المستوى الأسهل إلى مستوى البجروت."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m02-l95-p91-b01",
        "type": "callout",
        "kind": "warning",
@@ -9892,9 +9904,31 @@ const m02: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. نقرأ القيم فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p91-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p91-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 4, 3, 6 };\n        Console.Write(AverageEven(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(AverageEven(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // كل القيم فردية {3, 5}\n        int[] A = { 3, 5 };\n        Console.Write(AverageEven(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // {2, 3, 5, 4, 1, 1}\n        int[] A = { 2, 3, 5, 4, 1, 1 };\n        Console.Write(AverageEven(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -10063,9 +10097,31 @@ const m02: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p91-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p91-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 4, 9, 1, 6 };\n        Console.Write(Range(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   8\n    }\n    {   // قيمة واحدة {7}\n        int[] A = { 7 };\n        Console.Write(Range(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // كل القيم سالبة {-5, -2, -9}\n        int[] A = { -5, -2, -9 };\n        Console.Write(Range(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // كل القيم متساوية {3, 3}\n        int[] A = { 3, 3 };\n        Console.Write(Range(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -10261,9 +10317,31 @@ const m02: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. المعطى عدد، ولا يوجد مبنى يتغيّر."
+         "المعطى عدد، ولا يوجد مبنى يتغيّر."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p91-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p91-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Console.Write(SumEvenUpTo(7));\n        Console.WriteLine();\n        // المتوقّع:\n        //   12\n    }\n    {   // n = 0\n        Console.Write(SumEvenUpTo(0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // n = 1: لا يوجد عدد زوجي\n        Console.Write(SumEvenUpTo(1));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // n = 8: العدد نفسه يدخل في المجموع\n        Console.Write(SumEvenUpTo(8));\n        Console.WriteLine();\n        // المتوقّع:\n        //   20\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -10436,9 +10514,31 @@ const m02: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p92-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p92-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 1, 4, 4, 9 };\n        Console.Write(HasDuplicate(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(HasDuplicate(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // قيمة واحدة {5}\n        int[] A = { 5 };\n        Console.Write(HasDuplicate(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // التكرار في النهاية {1, 2, 3, 3}\n        int[] A = { 1, 2, 3, 3 };\n        Console.Write(HasDuplicate(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -10606,9 +10706,31 @@ const m02: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. نكتب في المصفوفة الجديدة فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نكتب في المصفوفة الجديدة فقط."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p92-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p92-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(int[] A)\n{\n    string s = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) s += \", \";\n        s += A[t];\n    }\n    return s + \"}\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 1, 5 };\n        int[] B = { 2, 5, 8 };\n        Console.Write(Show(MergeSorted(A, B)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {1, 2, 5, 5, 8}\n    }\n    {   // المصفوفتان فارغتان\n        int[] A = new int[0];\n        int[] B = new int[0];\n        Console.Write(Show(MergeSorted(A, B)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {}\n    }\n    {   // A فارغة و B = {3, 4}\n        int[] A = new int[0];\n        int[] B = { 3, 4 };\n        Console.Write(Show(MergeSorted(A, B)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {3, 4}\n    }\n    {   // كل قيم A أكبر: {7, 9} و {1, 2}\n        int[] A = { 7, 9 };\n        int[] B = { 1, 2 };\n        Console.Write(Show(MergeSorted(A, B)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {1, 2, 7, 9}\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -10859,9 +10981,31 @@ const m02: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p92-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p92-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(int[] A)\n{\n    string s = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) s += \", \";\n        s += A[t];\n    }\n    return s + \"}\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 2, 5, 9 };\n        Console.Write(Show(InsertSorted(A, 6)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {2, 5, 6, 9}\n    }\n    {   // مصفوفة فارغة، x = 4\n        int[] A = new int[0];\n        Console.Write(Show(InsertSorted(A, 4)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {4}\n    }\n    {   // أصغر من كل القيم: 1 إلى {2, 5}\n        int[] A = { 2, 5 };\n        Console.Write(Show(InsertSorted(A, 1)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {1, 2, 5}\n    }\n    {   // أكبر من كل القيم: 8 إلى {2, 5}\n        int[] A = { 2, 5 };\n        Console.Write(Show(InsertSorted(A, 8)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {2, 5, 8}\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -11052,9 +11196,31 @@ const m02: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p92-k07",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p92-k08",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(int[] A)\n{\n    string s = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) s += \", \";\n        s += A[t];\n    }\n    return s + \"}\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 3, 7, 3 };\n        Console.Write(Show(Without(A, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {7}\n    }\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(Show(Without(A, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {}\n    }\n    {   // كل القيم تُحذف: {3, 3}\n        int[] A = { 3, 3 };\n        Console.Write(Show(Without(A, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {}\n    }\n    {   // القيمة غير موجودة: 3 في {1, 2}\n        int[] A = { 1, 2 };\n        Console.Write(Show(Without(A, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {1, 2}\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -11314,9 +11480,31 @@ const m02: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p93-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p93-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 2, 5, 5, 5, 9 };\n        Console.Write(FirstIndexOf(A, 5));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(FirstIndexOf(A, 5));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n    {   // كل القيم متساوية {5, 5, 5, 5}\n        int[] A = { 5, 5, 5, 5 };\n        Console.Write(FirstIndexOf(A, 5));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // القيمة غير موجودة: 4 في {2, 5, 9}\n        int[] A = { 2, 5, 9 };\n        Console.Write(FirstIndexOf(A, 4));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -11548,9 +11736,31 @@ const m02: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p93-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p93-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 4, 1, 7, 3, 2 };\n        Console.Write(BestWindow(A, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   10\n    }\n    {   // k يساوي الطول: {2, 3} و k = 2\n        int[] A = { 2, 3 };\n        Console.Write(BestWindow(A, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // k = 1: أكبر قيمة في {4, 9, 1}\n        int[] A = { 4, 9, 1 };\n        Console.Write(BestWindow(A, 1));\n        Console.WriteLine();\n        // المتوقّع:\n        //   9\n    }\n    {   // كل القيم سالبة: {-4, -1, -3} و k = 2\n        int[] A = { -4, -1, -3 };\n        Console.Write(BestWindow(A, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -4\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -11748,9 +11958,31 @@ const m02: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p93-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l95-p93-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        int[] A = { 7, 2, 7 };\n        Console.Write(MostCommon(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // قيمة واحدة {0}\n        int[] A = { 0 };\n        Console.Write(MostCommon(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // تساوٍ بين 8 و 3: {8, 3, 3, 8}\n        int[] A = { 8, 3, 3, 8 };\n        Console.Write(MostCommon(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n    {   // كل القيم متساوية {9, 9}\n        int[] A = { 9, 9 };\n        Console.Write(MostCommon(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   9\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -12080,17 +12312,17 @@ const m02: ContentModule = {
         "prompt": "غيّرنا الحلقة الداخلية إلى \u2066for (int j = 1; j <= 3; j++)\u2069. ما درجة النجاعة الآن؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066O(n)\u2069",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "\u2066O(n log n)\u2069"
          },
          {
           "id": "o3",
           "text": "\u2066O(1)\u2069"
+         },
+         {
+          "id": "o1",
+          "text": "\u2066O(n)\u2069",
+          "correct": true
          },
          {
           "id": "o4",
@@ -15348,17 +15580,17 @@ const m02: ContentModule = {
           "text": "نقيس زمن تشغيله بالثواني"
          },
          {
-          "id": "o2",
-          "text": "نعدّ العمليات الأساسية ونكتب العدد كدالّة متعلّقة بحجم الإدخال",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "نعدّ أسطر الكود"
          },
          {
           "id": "o4",
           "text": "نعدّ المتغيّرات المستعملة"
+         },
+         {
+          "id": "o2",
+          "text": "نعدّ العمليات الأساسية ونكتب العدد كدالّة متعلّقة بحجم الإدخال",
+          "correct": true
          }
         ],
         "feedback": {
@@ -15380,13 +15612,13 @@ const m02: ContentModule = {
           "text": "\u2066O(n²)\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u2066O(100)\u2069"
+         },
+         {
           "id": "o2",
           "text": "\u2066O(n³)\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u2066O(100)\u2069"
          },
          {
           "id": "o4",
@@ -15578,13 +15810,13 @@ const m02: ContentModule = {
           "text": "خطية \u2066O(n)\u2069"
          },
          {
+          "id": "o3",
+          "text": "تربيعية \u2066O(n²)\u2069"
+         },
+         {
           "id": "o2",
           "text": "خطية لوغاريثمية \u2066O(n log n)\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "تربيعية \u2066O(n²)\u2069"
          },
          {
           "id": "o4",
@@ -15670,13 +15902,13 @@ const m02: ContentModule = {
           "text": "\u2066k\u2069 موجود في وسط المصفوفة"
          },
          {
+          "id": "o4",
+          "text": "المصفوفة مرتّبة"
+         },
+         {
           "id": "o3",
           "text": "\u2066k\u2069 غير موجود في المصفوفة",
           "correct": true
-         },
-         {
-          "id": "o4",
-          "text": "المصفوفة مرتّبة"
          }
         ],
         "feedback": {
@@ -15698,17 +15930,17 @@ const m02: ContentModule = {
           "text": "بقيت خطية"
          },
          {
-          "id": "o2",
-          "text": "انتقلت من خطية إلى ثابتة",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "انتقلت من تربيعية إلى خطية"
          },
          {
           "id": "o4",
           "text": "انتقلت من خطية إلى لوغاريثمية"
+         },
+         {
+          "id": "o2",
+          "text": "انتقلت من خطية إلى ثابتة",
+          "correct": true
          }
         ],
         "feedback": {

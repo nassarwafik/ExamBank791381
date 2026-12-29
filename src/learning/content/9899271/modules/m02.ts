@@ -832,7 +832,7 @@ const m02: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -901,7 +901,7 @@ const m02: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -942,6 +942,28 @@ const m02: ContentModule = {
               "fallback": {
                 "text": "رسم: سلسلة خلايا: 4 ← 9 ← 4 ← 6 ← 9 ← 4 ← null (⁦votes⁩، والعدد ⁦k = 2⁩)؛ سلسلة خلايا: 4 ← 9 ← null (الجواب: المشترك 4 حصل على ثلاثة أصوات، والمشترك 9 على صوتين)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l02-p01-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l02-p01-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic string Show(Node<int> lst)\n{\n    string s = \"\";\n    while (lst != null)\n    {\n        s += lst.GetValue() + \" → \";\n        lst = lst.GetNext();\n    }\n    return s + \"null\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> votes = new Node<int>(4, new Node<int>(9, new Node<int>(4, new Node<int>(6, new Node<int>(9, new Node<int>(4))))));\n        Console.WriteLine(Show(Winners(votes, 2)));\n        // المتوقّع:\n        //   4 → 9 → null\n    }\n    {   // k = 1: كل مشترك مرة واحدة\n        Node<int> votes = new Node<int>(4, new Node<int>(9, new Node<int>(4, new Node<int>(6))));\n        Console.WriteLine(Show(Winners(votes, 1)));\n        // المتوقّع:\n        //   4 → 9 → 6 → null\n    }\n    {   // k أكبر من كل عدد أصوات\n        Node<int> votes = new Node<int>(4, new Node<int>(9, new Node<int>(4)));\n        Console.WriteLine(Show(Winners(votes, 3)));\n        // المتوقّع:\n        //   null\n    }\n    {   // سلسلة فارغة\n        Node<int> votes = null;\n        Console.WriteLine(Show(Winners(votes, 1)));\n        // المتوقّع:\n        //   null\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -2022,7 +2044,7 @@ const m02: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2084,7 +2106,7 @@ const m02: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -2127,6 +2149,28 @@ const m02: ContentModule = {
               "fallback": {
                 "text": "رسم: دور من الرأس إلى النهاية: 4، 1، 7، 4، 1، 7 (الجواب ⁦true⁩: الرسالة ⁦4, 1, 7⁩ مرتين)؛ دور من الرأس إلى النهاية: 4، 1، 1، 4 (الجواب ⁦false⁩)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l02-p02-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l02-p02-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(1);\n        q.Insert(7);\n        q.Insert(4);\n        q.Insert(1);\n        q.Insert(7);\n        Console.WriteLine(SentTwice(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   True\n        //   [4,1,7,4,1,7]\n    }\n    {   // نصفان متعاكسان: [4,1,1,4]\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(1);\n        q.Insert(1);\n        q.Insert(4);\n        Console.WriteLine(SentTwice(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   False\n        //   [4,1,1,4]\n    }\n    {   // طول فردي: [5,5,5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(5);\n        q.Insert(5);\n        q.Insert(5);\n        Console.WriteLine(SentTwice(q));\n        // المتوقّع:\n        //   False\n    }\n    {   // حدّان متساويان: [8,8]\n        Queue<int> q = new Queue<int>();\n        q.Insert(8);\n        q.Insert(8);\n        Console.WriteLine(SentTwice(q));\n        // المتوقّع:\n        //   True\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -3188,7 +3232,7 @@ const m02: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3264,7 +3308,7 @@ const m02: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
