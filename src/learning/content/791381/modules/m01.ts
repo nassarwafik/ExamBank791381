@@ -79,7 +79,7 @@ const m01: ContentModule = {
             },
             {
               // ENRICHMENT: SVG visual for the core idea — a network IS connected devices exchanging data.
-              id: "m01-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m01-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/ch1/network-connected-devices", motion: true,
               source: src(8, 6),
               title: "رسم توضيحي: الشبكة أجهزة متصلة",
@@ -122,7 +122,7 @@ const m01: ContentModule = {
             },
             {
               // ENRICHMENT: SVG concept map — the four uses radiate from one central network.
-              id: "m01-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m01-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/ch1/network-uses-map", motion: true,
               source: src(9, 7),
               title: "مخطط: استخدامات الشبكة",
@@ -163,7 +163,7 @@ const m01: ContentModule = {
             },
             {
               // ENRICHMENT: SVG for the book's own shared-printer example — many computers, one printer.
-              id: "m01-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m01-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/ch1/shared-printer", motion: true,
               source: src(10, 8),
               title: "رسم توضيحي: مشاركة الطابعة",
@@ -281,7 +281,7 @@ const m01: ContentModule = {
             },
             {
               // ENRICHMENT: SVG for the three foundations that build a network (complements the guided reveal below).
-              id: "m01-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m01-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/ch1/network-building-blocks", motion: true,
               source: src(12, 10),
               title: "مخطط: أسس بناء الشبكة",
@@ -351,7 +351,7 @@ const m01: ContentModule = {
             },
             {
               // ENRICHMENT: SVG cycle of the four ongoing network-management areas.
-              id: "m01-l02-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m01-l02-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/ch1/network-management-cycle", motion: true,
               source: src(13, 11),
               title: "مخطط: دورة إدارة الشبكة",

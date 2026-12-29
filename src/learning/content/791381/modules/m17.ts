@@ -98,7 +98,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/attack-targets", motion: true,
               source: src(108),
               title: "مخطط: أهداف الهجوم المحتملة",
@@ -159,7 +159,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/dos-vs-ddos", motion: true,
               source: src(109),
               title: "مخطط: DoS مقابل DDoS",
@@ -220,7 +220,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/hijacking-vs-mitm", motion: true,
               source: src(110),
               title: "مخطط: Session Hijacking مقابل MitM",
@@ -290,7 +290,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l01-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l01-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/phishing-vs-spoofing", motion: true,
               source: src(111),
               title: "مخطط: Phishing مقابل Spoofing",
@@ -361,7 +361,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l02-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l02-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/secure-two-pillars", motion: true,
               source: src(112),
               title: "مخطط: ركيزتا الاتصال الآمن",
@@ -420,7 +420,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/vpn-tunnel", motion: true,
               source: src(113),
               title: "مخطط: نفق VPN المشفّر",
@@ -483,7 +483,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l02-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l02-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/https-secure-channel", motion: true,
               source: src(114),
               title: "مخطط: SSL/TLS و HTTPS",
@@ -584,7 +584,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l02-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l02-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m14/ssh-vs-telnet", motion: true,
               source: src(115),
               title: "مخطط: SSH الآمن مقابل Telnet",

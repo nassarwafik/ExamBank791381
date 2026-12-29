@@ -108,7 +108,7 @@ const m18: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m18-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m18-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m18/encapsulation-stack", motion: true,
               source: src(116),
               title: "مخطط: التغليف: Data ثم Segment ثم Packet ثم Frame",
@@ -177,7 +177,7 @@ const m18: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m18-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m18-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m18/pdu-anatomy", motion: true,
               source: src(117),
               title: "مخطط: بنية Segment و Packet و Frame",

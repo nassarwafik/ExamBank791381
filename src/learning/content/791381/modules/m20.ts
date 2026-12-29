@@ -78,7 +78,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/dmz-three-zone", motion: true,
               source: src(159),
               title: "مخطط: DMZ — بنية المناطق الثلاث",
@@ -139,7 +139,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/wifi-radio-link", motion: true,
               source: src(160),
               title: "مخطط: Wi-Fi — الوصلة اللاسلكية",
@@ -220,7 +220,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/wireless-network-types", motion: false,
               source: src(161),
               title: "مخطط: أنواع الشبكات اللاسلكية حسب المدى",
@@ -287,7 +287,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l02-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l02-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/ssid-beacon", motion: true,
               source: src(162),
               title: "مخطط: SSID — بثّ اسم الشبكة",
@@ -348,7 +348,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/wifi-security", motion: false,
               source: src(163),
               title: "مخطط: أمان الشبكة اللاسلكية",
@@ -410,7 +410,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l02-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l02-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/wifi-protection-technologies", motion: false,
               source: src(164),
               title: "مخطط: تقنيات حماية Wi-Fi",
@@ -480,7 +480,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l02-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l02-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/access-point-bridge", motion: false,
               source: src(165),
               title: "مخطط: Access Point يربط اللاسلكي بالسلكي",

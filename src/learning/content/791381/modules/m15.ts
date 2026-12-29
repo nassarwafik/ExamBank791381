@@ -104,7 +104,7 @@ const m15: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m15-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m15-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m15/ping-echo", motion: true,
               source: src(93),
               title: "مخطط: طلب ورد أمر ping",
@@ -203,7 +203,7 @@ const m15: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m15-l02-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m15-l02-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m15/tracert-hops", motion: true,
               source: src(95),
               title: "مخطط: مسار أمر tracert قفزة بقفزة",
@@ -347,7 +347,7 @@ const m15: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m15-l02-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m15-l02-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m15/arp-association", motion: true,
               source: src(97),
               title: "مخطط: ربط IP بعنوان MAC (arp)",

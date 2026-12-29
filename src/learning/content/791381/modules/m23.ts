@@ -71,7 +71,7 @@ const m23: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m23-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m23-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m23/port-security-concept", motion: true,
               source: src(180),
               title: "مخطط: مفهوم Port Security",
@@ -144,7 +144,7 @@ const m23: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m23-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m23-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m23/port-security-scenario", motion: false,
               source: src(181),
               title: "مخطط: سيناريو Port Security",

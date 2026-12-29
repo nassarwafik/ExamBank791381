@@ -65,7 +65,7 @@ const m19: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m19-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m19-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m19/vtp-roles", motion: false,
               source: src(140),
               title: "مخطط: أدوار VTP — Server و Client",
@@ -130,7 +130,7 @@ const m19: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m19-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m19-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m19/vtp-propagation", motion: true,
               source: src(141),
               title: "مخطط: VTP — من Server إلى Clients تلقائيًا",

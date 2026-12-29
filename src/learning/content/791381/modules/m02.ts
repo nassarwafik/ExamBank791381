@@ -122,7 +122,7 @@ const m02: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m02-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m02-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m02/binary-to-decimal", motion: true,
               source: src(16),
               title: "مخطط: قيمة كل خانة ثنائية",
@@ -299,7 +299,7 @@ const m02: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m02-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m02-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m02/hex-to-binary", motion: true,
               source: src(20),
               title: "مخطط: كل رمز Hex إلى 4 بتات",
@@ -418,7 +418,7 @@ const m02: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m02-l01-p09-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m02-l01-p09-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m02/conversion-map", motion: true,
               source: src(23),
               title: "مخطط: خريطة التحويلات",
