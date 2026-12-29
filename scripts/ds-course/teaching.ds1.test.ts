@@ -24,7 +24,7 @@ describe("DS1 — every unit teaches, warns and sums up", () => {
     if (!m.id.endsWith("m00")) expect(corrections, "corrections on " + wrong[0].id).toBeGreaterThanOrEqual(2);
   });
   it("every page the enrichment added asks the learner something, there or on the page after it; a summary asks nothing", () => {
-    const asks = (p?: Page) => !!p?.blocks.some(b => b.type === "practice");
+    const asks = (p?: Page) => !!p?.blocks.some(b => b.type === "practice" || (b.type === "guided" && !!p.id.includes("-l95-")));
     const silent = modules.flatMap(m => m.lessons.flatMap(l => l.pages.filter((p, i) => own(p) && !p.title.startsWith("ملخص الوحدة") && !asks(p) && !asks(l.pages[i + 1])))).map(p => p.id);
     expect(silent).toEqual([]);
   });

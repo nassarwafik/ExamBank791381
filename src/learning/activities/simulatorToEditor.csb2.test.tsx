@@ -117,16 +117,15 @@ describe("CS-B2 — the button under a trace of «مبنى المعطيات»", 
     expect(cfgOf(WITH_INPUT).stdin).toBeTruthy();
   });
 
-  it("every trace of the course hands its own program", () => {
-    for (const b of TRACES) {
-      const opened = vi.fn();
-      provide(opened);
-      const r = render(<Trace block={b} />);
-      fireEvent.click(screen.getByRole("button", { name: NAME }));
-      expect(opened.mock.calls[0][0], b.id).toEqual({ source: cfgOf(b).program, ...(cfgOf(b).stdin !== undefined ? { stdin: cfgOf(b).stdin } : {}) });
-      r.unmount();
-      act(() => { withdraw?.(); withdraw = null; });
-    }
+  // one test for each: the book grows, and a single test over all of them would near its time limit
+  it.each(TRACES.map(b => [b.id, b] as const))("every trace of the course hands its own program — %s", (_, b) => {
+    const opened = vi.fn();
+    provide(opened);
+    const r = render(<Trace block={b} />);
+    fireEvent.click(screen.getByRole("button", { name: NAME }));
+    expect(opened.mock.calls[0][0], b.id).toEqual({ source: cfgOf(b).program, ...(cfgOf(b).stdin !== undefined ? { stdin: cfgOf(b).stdin } : {}) });
+    r.unmount();
+    act(() => { withdraw?.(); withdraw = null; });
   });
 
   it("a trace without a program — or with one that is not a bounded text — is shown as before, with no button", () => {
@@ -211,18 +210,17 @@ describe("CS-B2 — the solution window", () => {
     expect(opened).toHaveBeenCalledWith({ source: traceOf(SOLVED)!.program, stdin: "4\n2" });
   });
 
-  it("every solution trace of the course hands its own program", () => {
-    for (const b of TRACED_SOLUTIONS) {
-      const opened = vi.fn();
-      provide(opened);
-      const r = render(<Solution block={b} />);
-      fireEvent.click(screen.getByRole("button", { name: "الحل" }));
-      fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: NAME }));
-      const t = traceOf(b)!;
-      expect(opened.mock.calls[0][0], b.id).toEqual({ source: t.program, ...(t.stdin !== undefined ? { stdin: t.stdin } : {}) });
-      r.unmount();
-      act(() => { withdraw?.(); withdraw = null; });
-    }
+  // one test for each: the book grows, and a single test over all of them would near its time limit
+  it.each(TRACED_SOLUTIONS.map(b => [b.id, b] as const))("every solution trace of the course hands its own program — %s", (_, b) => {
+    const opened = vi.fn();
+    provide(opened);
+    const r = render(<Solution block={b} />);
+    fireEvent.click(screen.getByRole("button", { name: "الحل" }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: NAME }));
+    const t = traceOf(b)!;
+    expect(opened.mock.calls[0][0], b.id).toEqual({ source: t.program, ...(t.stdin !== undefined ? { stdin: t.stdin } : {}) });
+    r.unmount();
+    act(() => { withdraw?.(); withdraw = null; });
   });
 
   it("the book's bar: from the window to the editor — the window closed, the program in the editor", async () => {

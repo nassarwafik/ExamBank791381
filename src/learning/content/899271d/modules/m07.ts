@@ -762,43 +762,43 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `ToBST` مع `A = {5, 3, 7, 4}`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]}],"h":[]},
-{"l":3,"n":"ننشئ خلية شجرة قيمتها `5` بلا أبناء. `bt` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"bin","v":"5","l":null,"r":null}]},
-{"l":4,"n":"`i = 1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"1"}]]}]},
-{"l":4,"n":"الشرط `i < A.Length` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"تبدأ العملية `InsertIntoBST` مع `bt` = الخلية التي قيمتها `5`، `Value = 3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"1"}]]},{"name":"InsertIntoBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"3"}]]}]},
-{"l":10,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":12,"n":"الشرط `bt.GetLeft() == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":13,"n":"ننشئ خلية شجرة قيمتها `3` بلا أبناء. الابن الأيسر للخلية `bt` (قيمتها `5`) يصبح الخلية التي قيمتها `3`.","o":0,"h":[{"id":2,"k":"bin","v":"5","l":3,"r":null},{"id":3,"k":"bin","v":"3","l":null,"r":null}]},
-{"l":24,"n":"تنتهي العملية `InsertIntoBST` ونعود إلى من استدعاها.","o":0},
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`ToBST\` مع \`A = {5, 3, 7, 4}\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]}],"h":[]},
+{"l":3,"n":"ننشئ خلية شجرة قيمتها \`5\` بلا أبناء. \`bt\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"bin","v":"5","l":null,"r":null}]},
+{"l":4,"n":"\`i = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"1"}]]}]},
+{"l":4,"n":"الشرط \`i < A.Length\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"تبدأ العملية \`InsertIntoBST\` مع \`bt\` = الخلية التي قيمتها \`5\`، \`Value = 3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"1"}]]},{"name":"InsertIntoBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"3"}]]}]},
+{"l":10,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"الشرط \`bt.GetLeft() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":13,"n":"ننشئ خلية شجرة قيمتها \`3\` بلا أبناء. الابن الأيسر للخلية \`bt\` (قيمتها \`5\`) يصبح الخلية التي قيمتها \`3\`.","o":0,"h":[{"id":2,"k":"bin","v":"5","l":3,"r":null},{"id":3,"k":"bin","v":"3","l":null,"r":null}]},
+{"l":24,"n":"تنتهي العملية \`InsertIntoBST\` ونعود إلى من استدعاها.","o":0},
 {"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"1"}]]}]},
-{"l":4,"n":"قيمة `i` تزيد بواحد وتصبح `2`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"2"}]]}]},
-{"l":4,"n":"الشرط `i < A.Length` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"تبدأ العملية `InsertIntoBST` مع `bt` = الخلية التي قيمتها `5`، `Value = 7`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"2"}]]},{"name":"InsertIntoBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"7"}]]}]},
-{"l":10,"n":"الشرط `bt.GetValue() > Value` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":19,"n":"الشرط `bt.GetRight() == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":20,"n":"ننشئ خلية شجرة قيمتها `7` بلا أبناء. الابن الأيمن للخلية `bt` (قيمتها `5`) يصبح الخلية التي قيمتها `7`.","o":0,"h":[{"id":2,"k":"bin","v":"5","l":3,"r":4},{"id":3,"k":"bin","v":"3","l":null,"r":null},{"id":4,"k":"bin","v":"7","l":null,"r":null}]},
-{"l":24,"n":"تنتهي العملية `InsertIntoBST` ونعود إلى من استدعاها.","o":0},
+{"l":4,"n":"قيمة \`i\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"2"}]]}]},
+{"l":4,"n":"الشرط \`i < A.Length\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"تبدأ العملية \`InsertIntoBST\` مع \`bt\` = الخلية التي قيمتها \`5\`، \`Value = 7\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"2"}]]},{"name":"InsertIntoBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"7"}]]}]},
+{"l":10,"n":"الشرط \`bt.GetValue() > Value\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":19,"n":"الشرط \`bt.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":20,"n":"ننشئ خلية شجرة قيمتها \`7\` بلا أبناء. الابن الأيمن للخلية \`bt\` (قيمتها \`5\`) يصبح الخلية التي قيمتها \`7\`.","o":0,"h":[{"id":2,"k":"bin","v":"5","l":3,"r":4},{"id":3,"k":"bin","v":"3","l":null,"r":null},{"id":4,"k":"bin","v":"7","l":null,"r":null}]},
+{"l":24,"n":"تنتهي العملية \`InsertIntoBST\` ونعود إلى من استدعاها.","o":0},
 {"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"2"}]]}]},
-{"l":4,"n":"قيمة `i` تزيد بواحد وتصبح `3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"3"}]]}]},
-{"l":4,"n":"الشرط `i < A.Length` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"تبدأ العملية `InsertIntoBST` مع `bt` = الخلية التي قيمتها `5`، `Value = 4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"3"}]]},{"name":"InsertIntoBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"4"}]]}]},
-{"l":10,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":12,"n":"الشرط `bt.GetLeft() == null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":8,"n":"تبدأ العملية `InsertIntoBST` مع `bt` = الخلية التي قيمتها `3`، `Value = 4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"3"}]]},{"name":"InsertIntoBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"4"}]]},{"name":"InsertIntoBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"4"}]]}]},
-{"l":10,"n":"الشرط `bt.GetValue() > Value` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":19,"n":"الشرط `bt.GetRight() == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":20,"n":"ننشئ خلية شجرة قيمتها `4` بلا أبناء. الابن الأيمن للخلية `bt` (قيمتها `3`) يصبح الخلية التي قيمتها `4`.","o":0,"h":[{"id":2,"k":"bin","v":"5","l":3,"r":4},{"id":3,"k":"bin","v":"3","l":null,"r":5},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"4","l":null,"r":null}]},
-{"l":24,"n":"تنتهي العملية `InsertIntoBST` ونعود إلى من استدعاها.","o":0},
+{"l":4,"n":"قيمة \`i\` تزيد بواحد وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"3"}]]}]},
+{"l":4,"n":"الشرط \`i < A.Length\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"تبدأ العملية \`InsertIntoBST\` مع \`bt\` = الخلية التي قيمتها \`5\`، \`Value = 4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"3"}]]},{"name":"InsertIntoBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"4"}]]}]},
+{"l":10,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"الشرط \`bt.GetLeft() == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":8,"n":"تبدأ العملية \`InsertIntoBST\` مع \`bt\` = الخلية التي قيمتها \`3\`، \`Value = 4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"3"}]]},{"name":"InsertIntoBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"4"}]]},{"name":"InsertIntoBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"4"}]]}]},
+{"l":10,"n":"الشرط \`bt.GetValue() > Value\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":19,"n":"الشرط \`bt.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":20,"n":"ننشئ خلية شجرة قيمتها \`4\` بلا أبناء. الابن الأيمن للخلية \`bt\` (قيمتها \`3\`) يصبح الخلية التي قيمتها \`4\`.","o":0,"h":[{"id":2,"k":"bin","v":"5","l":3,"r":4},{"id":3,"k":"bin","v":"3","l":null,"r":5},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"4","l":null,"r":null}]},
+{"l":24,"n":"تنتهي العملية \`InsertIntoBST\` ونعود إلى من استدعاها.","o":0},
 {"l":15,"n":"","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"3"}]]},{"name":"InsertIntoBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"4"}]]}]},
-{"l":24,"n":"تنتهي العملية `InsertIntoBST` ونعود إلى من استدعاها.","o":0},
+{"l":24,"n":"تنتهي العملية \`InsertIntoBST\` ونعود إلى من استدعاها.","o":0},
 {"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"3"}]]}]},
-{"l":4,"n":"قيمة `i` تزيد بواحد وتصبح `4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"4"}]]}]},
-{"l":4,"n":"الشرط `i < A.Length` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":6,"n":"العملية `ToBST` تُعيد الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}]]}]},
+{"l":4,"n":"قيمة \`i\` تزيد بواحد وتصبح \`4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}],["i",{"t":"v","s":"4"}]]}]},
+{"l":4,"n":"الشرط \`i < A.Length\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":6,"n":"العملية \`ToBST\` تُعيد الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}]]},{"name":"ToBST","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}]]}]},
 {"l":0,"n":"انتهى التنفيذ.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","3","7","4"]}],["bt",{"t":"ref","id":2}]]}]}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (35 خطوة)."
@@ -1580,75 +1580,75 @@ const m07: ContentModule = {
          ],
          "returns": []
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"6","l":null,"r":null},{"id":5,"k":"bin","v":"8","l":null,"r":null},{"id":6,"k":"bin","v":"7","l":4,"r":5},{"id":7,"k":"bin","v":"5","l":3,"r":6}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":0},
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"6","l":null,"r":null},{"id":5,"k":"bin","v":"8","l":null,"r":null},{"id":6,"k":"bin","v":"7","l":4,"r":5},{"id":7,"k":"bin","v":"5","l":3,"r":6}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":0},
 {"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
-{"l":6,"n":"نطبع: `2 ` (بلا سطر جديد).","o":2},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":2},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":2},
+{"l":6,"n":"نطبع: \`2 \` (بلا سطر جديد).","o":2},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":2},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":2},
 {"l":7,"n":"","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":2},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":2},
 {"l":5,"n":"","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
-{"l":6,"n":"نطبع: `3 ` (بلا سطر جديد).","o":4},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `4`.","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":4},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":4},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":4},
+{"l":6,"n":"نطبع: \`3 \` (بلا سطر جديد).","o":4},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`4\`.","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":4},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":4},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":4},
 {"l":5,"n":"","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":6,"n":"نطبع: `4 ` (بلا سطر جديد).","o":6},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":6},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":6},
+{"l":6,"n":"نطبع: \`4 \` (بلا سطر جديد).","o":6},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":6},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":6},
 {"l":7,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":6},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":6},
 {"l":7,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":6},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":6},
 {"l":5,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]}]},
-{"l":6,"n":"نطبع: `5 ` (بلا سطر جديد).","o":8},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `7`.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":8},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `6`.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":8},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":8},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":8},
+{"l":6,"n":"نطبع: \`5 \` (بلا سطر جديد).","o":8},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`7\`.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":8},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`6\`.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":8},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":8},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":8},
 {"l":5,"n":"","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":6,"n":"نطبع: `6 ` (بلا سطر جديد).","o":10},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":10,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":10},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":10},
+{"l":6,"n":"نطبع: \`6 \` (بلا سطر جديد).","o":10},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":10,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":10},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":10},
 {"l":7,"n":"","o":10,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":10},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":10},
 {"l":5,"n":"","o":10,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]}]},
-{"l":6,"n":"نطبع: `7 ` (بلا سطر جديد).","o":12},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `8`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":12},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":12},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":12},
+{"l":6,"n":"نطبع: \`7 \` (بلا سطر جديد).","o":12},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`8\`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":12},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":12},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":12},
 {"l":5,"n":"","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]}]},
-{"l":6,"n":"نطبع: `8 ` (بلا سطر جديد).","o":14},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":14,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":14},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":14},
+{"l":6,"n":"نطبع: \`8 \` (بلا سطر جديد).","o":14},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":14,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":14},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":14},
 {"l":7,"n":"","o":14,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":14},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":14},
 {"l":7,"n":"","o":14,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":14},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":14},
 {"l":7,"n":"","o":14,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":14},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":14},
 {"l":0,"n":"انتهى التنفيذ.","o":14,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (67 خطوة)؛ ناتج البرنامج: 2 3 4 5 6 7 8."
@@ -2095,23 +2095,23 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `ExistsInBST` مع `bt` = الخلية التي قيمتها `5`، `Value = 6`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"6"}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"6","l":null,"r":null},{"id":5,"k":"bin","v":"8","l":null,"r":null},{"id":6,"k":"bin","v":"7","l":4,"r":5},{"id":7,"k":"bin","v":"5","l":3,"r":6}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":4,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":6,"n":"الشرط `bt.GetValue() > Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `ExistsInBST` مع `bt` = الخلية التي قيمتها `7`، `Value = 6`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"6"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"6"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":4,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":6,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `ExistsInBST` مع `bt` = الخلية التي قيمتها `6`، `Value = 6`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"6"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"6"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"6"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":4,"n":"الشرط `bt.GetValue() == Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":5,"n":"العملية `ExistsInBST` تُعيد `true`.","o":0},
-{"l":7,"n":"العملية `ExistsInBST` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"6"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"6"}]]}]},
-{"l":8,"n":"العملية `ExistsInBST` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"6"}]]}]},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`ExistsInBST\` مع \`bt\` = الخلية التي قيمتها \`5\`، \`Value = 6\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"6"}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"6","l":null,"r":null},{"id":5,"k":"bin","v":"8","l":null,"r":null},{"id":6,"k":"bin","v":"7","l":4,"r":5},{"id":7,"k":"bin","v":"5","l":3,"r":6}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"الشرط \`bt.GetValue() > Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`ExistsInBST\` مع \`bt\` = الخلية التي قيمتها \`7\`، \`Value = 6\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"6"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"6"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`ExistsInBST\` مع \`bt\` = الخلية التي قيمتها \`6\`، \`Value = 6\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"6"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"6"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"6"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`bt.GetValue() == Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":5,"n":"العملية \`ExistsInBST\` تُعيد \`true\`.","o":0},
+{"l":7,"n":"العملية \`ExistsInBST\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"6"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"6"}]]}]},
+{"l":8,"n":"العملية \`ExistsInBST\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"6"}]]}]},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (15 خطوة)؛ ناتج البرنامج: True."
@@ -2208,27 +2208,27 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `ExistsInBST` مع `bt` = الخلية التي قيمتها `5`، `Value = 1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"6","l":null,"r":null},{"id":5,"k":"bin","v":"8","l":null,"r":null},{"id":6,"k":"bin","v":"7","l":4,"r":5},{"id":7,"k":"bin","v":"5","l":3,"r":6}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":4,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":6,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `ExistsInBST` مع `bt` = الخلية التي قيمتها `3`، `Value = 1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"1"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":4,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":6,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `ExistsInBST` مع `bt` = الخلية التي قيمتها `2`، `Value = 1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"1"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":4,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":6,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `ExistsInBST` مع `bt` = `null`، `Value = 1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"null"}],["Value",{"t":"v","s":"1"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":3,"n":"العملية `ExistsInBST` تُعيد `false`.","o":0},
-{"l":7,"n":"العملية `ExistsInBST` تُعيد `false`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"1"}]]}]},
-{"l":7,"n":"العملية `ExistsInBST` تُعيد `false`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"1"}]]}]},
-{"l":7,"n":"العملية `ExistsInBST` تُعيد `false`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]}]},
-{"l":0,"n":"نطبع: `False`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`ExistsInBST\` مع \`bt\` = الخلية التي قيمتها \`5\`، \`Value = 1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"6","l":null,"r":null},{"id":5,"k":"bin","v":"8","l":null,"r":null},{"id":6,"k":"bin","v":"7","l":4,"r":5},{"id":7,"k":"bin","v":"5","l":3,"r":6}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`ExistsInBST\` مع \`bt\` = الخلية التي قيمتها \`3\`، \`Value = 1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`ExistsInBST\` مع \`bt\` = الخلية التي قيمتها \`2\`، \`Value = 1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`ExistsInBST\` مع \`bt\` = \`null\`، \`Value = 1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"null"}],["Value",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":3,"n":"العملية \`ExistsInBST\` تُعيد \`false\`.","o":0},
+{"l":7,"n":"العملية \`ExistsInBST\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"العملية \`ExistsInBST\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"العملية \`ExistsInBST\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"1"}]]}]},
+{"l":0,"n":"نطبع: \`False\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (19 خطوة)؛ ناتج البرنامج: False."
@@ -3492,13 +3492,13 @@ const m07: ContentModule = {
         "program": "public static bool IsBST(BinNode<int> bt)\n{\n    if (bt == null)\n        return true; // الشجرة الفارغة شجرة بحث\n    if (bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue())\n        return false; // في اليسار قيمة ليست أصغر من قيمة الأب\n    if (bt.GetRight() != null && MinOfTree(bt.GetRight()) < bt.GetValue())\n        return false; // في اليمين قيمة أصغر من قيمة الأب\n    return IsBST(bt.GetLeft()) && IsBST(bt.GetRight());\n}\n\n// أكبر قيمة في شجرة ثنائية غير فارغة (أي شجرة، لا شجرة بحث بالضرورة)\npublic static int MaxOfTree(BinNode<int> bt)\n{\n    int Max = bt.GetValue();\n    if (bt.GetLeft() != null)\n        Max = Math.Max(Max, MaxOfTree(bt.GetLeft()));\n    if (bt.GetRight() != null)\n        Max = Math.Max(Max, MaxOfTree(bt.GetRight()));\n    return Max;\n}\n// أصغر قيمة في شجرة ثنائية غير فارغة\npublic static int MinOfTree(BinNode<int> bt)\n{\n    int Min = bt.GetValue();\n    if (bt.GetLeft() != null)\n        Min = Math.Min(Min, MinOfTree(bt.GetLeft()));\n    if (bt.GetRight() != null)\n        Min = Math.Min(Min, MinOfTree(bt.GetRight()));\n    return Min;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 2, new BinNode<int>(4)), 3, new BinNode<int>(5));\n    Console.WriteLine(IsBST(bt));\n}",
         "given": "الشجرة `bt` المرسومة أعلاه (جذرها `3`)، والاستدعاء `IsBST(bt)`.",
         "out": "False\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"2","l":1,"r":2},{"id":4,"k":"bin","v":"5","l":null,"r":null},{"id":5,"k":"bin","v":"3","l":3,"r":4}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":6,"n":"العملية `IsBST` تُعيد `false`.","o":0},
-{"l":0,"n":"نطبع: `False`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"2","l":1,"r":2},{"id":4,"k":"bin","v":"5","l":null,"r":null},{"id":5,"k":"bin","v":"3","l":3,"r":4}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`IsBST\` تُعيد \`false\`.","o":0},
+{"l":0,"n":"نطبع: \`False\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (5 خطوة)؛ ناتج البرنامج: False."
@@ -3693,52 +3693,52 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":3,"r":4}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.GetRight() != null && MinOfTree(bt.GetRight()) < bt.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.GetRight() != null && MinOfTree(bt.GetRight()) < bt.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":1}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.GetRight() != null && MinOfTree(bt.GetRight()) < bt.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":1}]]},{"name":"IsBST","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `IsBST` تُعيد `true`.","o":0},
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = `null`.","o":0},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `IsBST` تُعيد `true`.","o":0},
-{"l":9,"n":"العملية `IsBST` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":1}]]}]},
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.GetRight() != null && MinOfTree(bt.GetRight()) < bt.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":2}]]},{"name":"IsBST","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `IsBST` تُعيد `true`.","o":0},
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = `null`.","o":0},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `IsBST` تُعيد `true`.","o":0},
-{"l":9,"n":"العملية `IsBST` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":9,"n":"العملية `IsBST` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]}]},
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.GetRight() != null && MinOfTree(bt.GetRight()) < bt.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":4}]]},{"name":"IsBST","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `IsBST` تُعيد `true`.","o":0},
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = `null`.","o":0},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `IsBST` تُعيد `true`.","o":0},
-{"l":9,"n":"العملية `IsBST` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":9,"n":"العملية `IsBST` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]}]},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":3,"r":4}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.GetRight() != null && MinOfTree(bt.GetRight()) < bt.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.GetRight() != null && MinOfTree(bt.GetRight()) < bt.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.GetRight() != null && MinOfTree(bt.GetRight()) < bt.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":1}]]},{"name":"IsBST","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`IsBST\` تُعيد \`true\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = \`null\`.","o":0},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`IsBST\` تُعيد \`true\`.","o":0},
+{"l":9,"n":"العملية \`IsBST\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.GetRight() != null && MinOfTree(bt.GetRight()) < bt.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":2}]]},{"name":"IsBST","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`IsBST\` تُعيد \`true\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = \`null\`.","o":0},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`IsBST\` تُعيد \`true\`.","o":0},
+{"l":9,"n":"العملية \`IsBST\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":9,"n":"العملية \`IsBST\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetLeft() != null && MaxOfTree(bt.GetLeft()) >= bt.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.GetRight() != null && MinOfTree(bt.GetRight()) < bt.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":4}]]},{"name":"IsBST","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`IsBST\` تُعيد \`true\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = \`null\`.","o":0},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`IsBST\` تُعيد \`true\`.","o":0},
+{"l":9,"n":"العملية \`IsBST\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":4}]]}]},
+{"l":9,"n":"العملية \`IsBST\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]}]},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (44 خطوة)؛ ناتج البرنامج: True."
@@ -4949,25 +4949,25 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `50`، `Value = 10`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"10"}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"70","l":null,"r":null},{"id":5,"k":"bin","v":"50","l":3,"r":4}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `30`، `Value = 10`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"10"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"10"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `10`، `Value = 10`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"10"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"10"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"10"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"الشرط `Value > bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":12,"n":"الشرط `bt.GetLeft() == null && bt.GetRight() == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":13,"n":"العملية `DeleteFromBST` تُعيد `null`.","o":0},
-{"l":6,"n":"الابن الأيسر للخلية `bt` (قيمتها `30`) يصبح `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"10"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"10"}]]}],"h":[{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":null,"r":2},{"id":4,"k":"bin","v":"70","l":null,"r":null},{"id":5,"k":"bin","v":"50","l":3,"r":4}]},
-{"l":22,"n":"العملية `DeleteFromBST` تُعيد الخلية التي قيمتها `30`.","o":0},
-{"l":6,"n":"الابن الأيسر للخلية `bt` (قيمتها `50`) يصبح الخلية التي قيمتها `30`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"10"}]]}]},
-{"l":22,"n":"العملية `DeleteFromBST` تُعيد الخلية التي قيمتها `50`.","o":0},
-{"l":0,"n":"نطبع: `30 ` (بلا سطر جديد). نطبع: `40 ` (بلا سطر جديد). نطبع: `50 ` (بلا سطر جديد). نطبع: `70 ` (بلا سطر جديد). انتهى التنفيذ.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 10\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"10"}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"70","l":null,"r":null},{"id":5,"k":"bin","v":"50","l":3,"r":4}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`30\`، \`Value = 10\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"10"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"10"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`10\`، \`Value = 10\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"10"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"10"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"10"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"الشرط \`Value > bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":12,"n":"الشرط \`bt.GetLeft() == null && bt.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":13,"n":"العملية \`DeleteFromBST\` تُعيد \`null\`.","o":0},
+{"l":6,"n":"الابن الأيسر للخلية \`bt\` (قيمتها \`30\`) يصبح \`null\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"10"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"10"}]]}],"h":[{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":null,"r":2},{"id":4,"k":"bin","v":"70","l":null,"r":null},{"id":5,"k":"bin","v":"50","l":3,"r":4}]},
+{"l":22,"n":"العملية \`DeleteFromBST\` تُعيد الخلية التي قيمتها \`30\`.","o":0},
+{"l":6,"n":"الابن الأيسر للخلية \`bt\` (قيمتها \`50\`) يصبح الخلية التي قيمتها \`30\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"10"}]]}]},
+{"l":22,"n":"العملية \`DeleteFromBST\` تُعيد الخلية التي قيمتها \`50\`.","o":0},
+{"l":0,"n":"نطبع: \`30 \` (بلا سطر جديد). نطبع: \`40 \` (بلا سطر جديد). نطبع: \`50 \` (بلا سطر جديد). نطبع: \`70 \` (بلا سطر جديد). انتهى التنفيذ.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (17 خطوة)؛ ناتج البرنامج: 30 40 50 70."
@@ -5066,21 +5066,21 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `50`، `Value = 30`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"30"}]]}],"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":2,"k":"bin","v":"30","l":null,"r":1},{"id":3,"k":"bin","v":"60","l":null,"r":null},{"id":4,"k":"bin","v":"80","l":null,"r":null},{"id":5,"k":"bin","v":"70","l":3,"r":4},{"id":6,"k":"bin","v":"50","l":2,"r":5}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `30`، `Value = 30`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"30"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"30"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"الشرط `Value > bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":12,"n":"الشرط `bt.GetLeft() == null && bt.GetRight() == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":14,"n":"الشرط `bt.GetLeft() == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":15,"n":"العملية `DeleteFromBST` تُعيد الخلية التي قيمتها `40`.","o":0},
-{"l":6,"n":"الابن الأيسر للخلية `bt` (قيمتها `50`) يصبح الخلية التي قيمتها `40`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"30"}]]}],"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"60","l":null,"r":null},{"id":4,"k":"bin","v":"80","l":null,"r":null},{"id":5,"k":"bin","v":"70","l":3,"r":4},{"id":6,"k":"bin","v":"50","l":1,"r":5}]},
-{"l":22,"n":"العملية `DeleteFromBST` تُعيد الخلية التي قيمتها `50`.","o":0},
-{"l":0,"n":"نطبع: `40 ` (بلا سطر جديد). نطبع: `50 ` (بلا سطر جديد). نطبع: `60 ` (بلا سطر جديد). نطبع: `70 ` (بلا سطر جديد). نطبع: `80 ` (بلا سطر جديد). انتهى التنفيذ.","o":15,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 30\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"30"}]]}],"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":2,"k":"bin","v":"30","l":null,"r":1},{"id":3,"k":"bin","v":"60","l":null,"r":null},{"id":4,"k":"bin","v":"80","l":null,"r":null},{"id":5,"k":"bin","v":"70","l":3,"r":4},{"id":6,"k":"bin","v":"50","l":2,"r":5}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`30\`، \`Value = 30\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"30"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"30"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"الشرط \`Value > bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":12,"n":"الشرط \`bt.GetLeft() == null && bt.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":14,"n":"الشرط \`bt.GetLeft() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":15,"n":"العملية \`DeleteFromBST\` تُعيد الخلية التي قيمتها \`40\`.","o":0},
+{"l":6,"n":"الابن الأيسر للخلية \`bt\` (قيمتها \`50\`) يصبح الخلية التي قيمتها \`40\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"30"}]]}],"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"60","l":null,"r":null},{"id":4,"k":"bin","v":"80","l":null,"r":null},{"id":5,"k":"bin","v":"70","l":3,"r":4},{"id":6,"k":"bin","v":"50","l":1,"r":5}]},
+{"l":22,"n":"العملية \`DeleteFromBST\` تُعيد الخلية التي قيمتها \`50\`.","o":0},
+{"l":0,"n":"نطبع: \`40 \` (بلا سطر جديد). نطبع: \`50 \` (بلا سطر جديد). نطبع: \`60 \` (بلا سطر جديد). نطبع: \`70 \` (بلا سطر جديد). نطبع: \`80 \` (بلا سطر جديد). انتهى التنفيذ.","o":15,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (13 خطوة)؛ ناتج البرنامج: 40 50 60 70 80."
@@ -5215,36 +5215,36 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `50`، `Value = 50`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}]]}],"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":2,"k":"bin","v":"60","l":null,"r":null},{"id":3,"k":"bin","v":"80","l":null,"r":null},{"id":4,"k":"bin","v":"70","l":2,"r":3},{"id":5,"k":"bin","v":"50","l":1,"r":4}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"الشرط `Value > bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":12,"n":"الشرط `bt.GetLeft() == null && bt.GetRight() == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":14,"n":"الشرط `bt.GetLeft() == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":16,"n":"الشرط `bt.GetRight() == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":25,"n":"تبدأ العملية `MinOfBST` مع `bt` = الخلية التي قيمتها `70`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}]]},{"name":"MinOfBST","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":27,"n":"الشرط `bt.GetLeft() != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":28,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}]]},{"name":"MinOfBST","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":27,"n":"الشرط `bt.GetLeft() != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":29,"n":"العملية `MinOfBST` تُعيد `60`.","o":0},
-{"l":18,"n":"`Min = 60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]}]},
-{"l":19,"n":"قيمة الخلية `bt` تتغيّر من `50` إلى `60`.","o":0,"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":2,"k":"bin","v":"60","l":null,"r":null},{"id":3,"k":"bin","v":"80","l":null,"r":null},{"id":4,"k":"bin","v":"70","l":2,"r":3},{"id":5,"k":"bin","v":"60","l":1,"r":4}]},
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `70`، `Value = 60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `60`، `Value = 60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"60"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"الشرط `Value > bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":12,"n":"الشرط `bt.GetLeft() == null && bt.GetRight() == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":13,"n":"العملية `DeleteFromBST` تُعيد `null`.","o":0},
-{"l":6,"n":"الابن الأيسر للخلية `bt` (قيمتها `70`) يصبح `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}]]}],"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"80","l":null,"r":null},{"id":4,"k":"bin","v":"70","l":null,"r":3},{"id":5,"k":"bin","v":"60","l":1,"r":4}]},
-{"l":22,"n":"العملية `DeleteFromBST` تُعيد الخلية التي قيمتها `70`.","o":0},
-{"l":20,"n":"الابن الأيمن للخلية `bt` (قيمتها `60`) يصبح الخلية التي قيمتها `70`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]}]},
-{"l":22,"n":"العملية `DeleteFromBST` تُعيد الخلية التي قيمتها `60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}]]}]},
-{"l":0,"n":"نطبع: `60 ` (بلا سطر جديد). نطبع: `40 ` (بلا سطر جديد). نطبع: `70 ` (بلا سطر جديد). نطبع: `80 ` (بلا سطر جديد). انتهى التنفيذ.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 50\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}]]}],"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":2,"k":"bin","v":"60","l":null,"r":null},{"id":3,"k":"bin","v":"80","l":null,"r":null},{"id":4,"k":"bin","v":"70","l":2,"r":3},{"id":5,"k":"bin","v":"50","l":1,"r":4}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"الشرط \`Value > bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":12,"n":"الشرط \`bt.GetLeft() == null && bt.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":14,"n":"الشرط \`bt.GetLeft() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":16,"n":"الشرط \`bt.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":25,"n":"تبدأ العملية \`MinOfBST\` مع \`bt\` = الخلية التي قيمتها \`70\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}]]},{"name":"MinOfBST","vars":[["bt",{"t":"ref","id":4}]]}]},
+{"l":27,"n":"الشرط \`bt.GetLeft() != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":28,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}]]},{"name":"MinOfBST","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":27,"n":"الشرط \`bt.GetLeft() != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":29,"n":"العملية \`MinOfBST\` تُعيد \`60\`.","o":0},
+{"l":18,"n":"\`Min = 60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]}]},
+{"l":19,"n":"قيمة الخلية \`bt\` تتغيّر من \`50\` إلى \`60\`.","o":0,"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":2,"k":"bin","v":"60","l":null,"r":null},{"id":3,"k":"bin","v":"80","l":null,"r":null},{"id":4,"k":"bin","v":"70","l":2,"r":3},{"id":5,"k":"bin","v":"60","l":1,"r":4}]},
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`70\`، \`Value = 60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`60\`، \`Value = 60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"60"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"الشرط \`Value > bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":12,"n":"الشرط \`bt.GetLeft() == null && bt.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":13,"n":"العملية \`DeleteFromBST\` تُعيد \`null\`.","o":0},
+{"l":6,"n":"الابن الأيسر للخلية \`bt\` (قيمتها \`70\`) يصبح \`null\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}]]}],"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"80","l":null,"r":null},{"id":4,"k":"bin","v":"70","l":null,"r":3},{"id":5,"k":"bin","v":"60","l":1,"r":4}]},
+{"l":22,"n":"العملية \`DeleteFromBST\` تُعيد الخلية التي قيمتها \`70\`.","o":0},
+{"l":20,"n":"الابن الأيمن للخلية \`bt\` (قيمتها \`60\`) يصبح الخلية التي قيمتها \`70\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]}]},
+{"l":22,"n":"العملية \`DeleteFromBST\` تُعيد الخلية التي قيمتها \`60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"50"}]]}]},
+{"l":0,"n":"نطبع: \`60 \` (بلا سطر جديد). نطبع: \`40 \` (بلا سطر جديد). نطبع: \`70 \` (بلا سطر جديد). نطبع: \`80 \` (بلا سطر جديد). انتهى التنفيذ.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (28 خطوة)؛ ناتج البرنامج: 60 40 70 80."
@@ -5658,30 +5658,30 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `50`، `Value = 50`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}]]}],"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"65","l":null,"r":null},{"id":3,"k":"bin","v":"60","l":null,"r":2},{"id":4,"k":"bin","v":"80","l":null,"r":null},{"id":5,"k":"bin","v":"70","l":3,"r":4},{"id":6,"k":"bin","v":"50","l":1,"r":5}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"الشرط `Value > bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":11,"n":"الشرط `bt.GetLeft() == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":13,"n":"الشرط `bt.GetRight() == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":15,"n":"`Min = 60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]}]},
-{"l":16,"n":"قيمة الخلية `bt` تتغيّر من `50` إلى `60`.","o":0,"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"65","l":null,"r":null},{"id":3,"k":"bin","v":"60","l":null,"r":2},{"id":4,"k":"bin","v":"80","l":null,"r":null},{"id":5,"k":"bin","v":"70","l":3,"r":4},{"id":6,"k":"bin","v":"60","l":1,"r":5}]},
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `70`، `Value = 60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"60"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `60`، `Value = 60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"60"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"الشرط `Value > bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":11,"n":"الشرط `bt.GetLeft() == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":12,"n":"العملية `DeleteFromBST` تُعيد الخلية التي قيمتها `65`.","o":0},
-{"l":6,"n":"الابن الأيسر للخلية `bt` (قيمتها `70`) يصبح الخلية التي قيمتها `65`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"60"}]]}],"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"65","l":null,"r":null},{"id":4,"k":"bin","v":"80","l":null,"r":null},{"id":5,"k":"bin","v":"70","l":2,"r":4},{"id":6,"k":"bin","v":"60","l":1,"r":5}]},
-{"l":19,"n":"العملية `DeleteFromBST` تُعيد الخلية التي قيمتها `70`.","o":0},
-{"l":17,"n":"الابن الأيمن للخلية `bt` (قيمتها `60`) يصبح الخلية التي قيمتها `70`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]}]},
-{"l":19,"n":"العملية `DeleteFromBST` تُعيد الخلية التي قيمتها `60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}]]}]},
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 50\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}]]}],"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"65","l":null,"r":null},{"id":3,"k":"bin","v":"60","l":null,"r":2},{"id":4,"k":"bin","v":"80","l":null,"r":null},{"id":5,"k":"bin","v":"70","l":3,"r":4},{"id":6,"k":"bin","v":"50","l":1,"r":5}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"الشرط \`Value > bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":11,"n":"الشرط \`bt.GetLeft() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":13,"n":"الشرط \`bt.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":15,"n":"\`Min = 60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]}]},
+{"l":16,"n":"قيمة الخلية \`bt\` تتغيّر من \`50\` إلى \`60\`.","o":0,"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"65","l":null,"r":null},{"id":3,"k":"bin","v":"60","l":null,"r":2},{"id":4,"k":"bin","v":"80","l":null,"r":null},{"id":5,"k":"bin","v":"70","l":3,"r":4},{"id":6,"k":"bin","v":"60","l":1,"r":5}]},
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`70\`، \`Value = 60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"60"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`60\`، \`Value = 60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"60"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"الشرط \`Value > bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":11,"n":"الشرط \`bt.GetLeft() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"العملية \`DeleteFromBST\` تُعيد الخلية التي قيمتها \`65\`.","o":0},
+{"l":6,"n":"الابن الأيسر للخلية \`bt\` (قيمتها \`70\`) يصبح الخلية التي قيمتها \`65\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":5}],["Value",{"t":"v","s":"60"}]]}],"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"65","l":null,"r":null},{"id":4,"k":"bin","v":"80","l":null,"r":null},{"id":5,"k":"bin","v":"70","l":2,"r":4},{"id":6,"k":"bin","v":"60","l":1,"r":5}]},
+{"l":19,"n":"العملية \`DeleteFromBST\` تُعيد الخلية التي قيمتها \`70\`.","o":0},
+{"l":17,"n":"الابن الأيمن للخلية \`bt\` (قيمتها \`60\`) يصبح الخلية التي قيمتها \`70\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"60"}]]}]},
+{"l":19,"n":"العملية \`DeleteFromBST\` تُعيد الخلية التي قيمتها \`60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"50"}]]}]},
 {"l":0,"n":"انتهى التنفيذ.","o":15,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]}]}
-],
+]`),
         "input": "أصغر قيمة لها ابن",
         "cases": [
          {
@@ -5732,40 +5732,40 @@ const m07: ContentModule = {
             ]
            ]
           },
-          "steps": [
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `50`، `Value = 50`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"50"}]]}],"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"80","l":null,"r":null},{"id":3,"k":"bin","v":"70","l":null,"r":2},{"id":4,"k":"bin","v":"50","l":1,"r":3}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"الشرط `Value > bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":11,"n":"الشرط `bt.GetLeft() == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":13,"n":"الشرط `bt.GetRight() == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":15,"n":"`Min = 70`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"70"}]]}]},
-{"l":16,"n":"قيمة الخلية `bt` تتغيّر من `50` إلى `70`.","o":0,"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"80","l":null,"r":null},{"id":3,"k":"bin","v":"70","l":null,"r":2},{"id":4,"k":"bin","v":"70","l":1,"r":3}]},
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `70`، `Value = 70`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"70"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"70"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"الشرط `Value > bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":11,"n":"الشرط `bt.GetLeft() == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":12,"n":"العملية `DeleteFromBST` تُعيد الخلية التي قيمتها `80`.","o":0},
-{"l":17,"n":"الابن الأيمن للخلية `bt` (قيمتها `70`) يصبح الخلية التي قيمتها `80`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"70"}]]}],"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"80","l":null,"r":null},{"id":4,"k":"bin","v":"70","l":1,"r":2}]},
-{"l":19,"n":"العملية `DeleteFromBST` تُعيد الخلية التي قيمتها `70`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"50"}]]}]},
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 50\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"50"}]]}],"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"80","l":null,"r":null},{"id":3,"k":"bin","v":"70","l":null,"r":2},{"id":4,"k":"bin","v":"50","l":1,"r":3}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"الشرط \`Value > bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":11,"n":"الشرط \`bt.GetLeft() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":13,"n":"الشرط \`bt.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":15,"n":"\`Min = 70\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"70"}]]}]},
+{"l":16,"n":"قيمة الخلية \`bt\` تتغيّر من \`50\` إلى \`70\`.","o":0,"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"80","l":null,"r":null},{"id":3,"k":"bin","v":"70","l":null,"r":2},{"id":4,"k":"bin","v":"70","l":1,"r":3}]},
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`70\`، \`Value = 70\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"70"}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"70"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"الشرط \`Value > bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":11,"n":"الشرط \`bt.GetLeft() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"العملية \`DeleteFromBST\` تُعيد الخلية التي قيمتها \`80\`.","o":0},
+{"l":17,"n":"الابن الأيمن للخلية \`bt\` (قيمتها \`70\`) يصبح الخلية التي قيمتها \`80\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"50"}],["Min",{"t":"v","s":"70"}]]}],"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"80","l":null,"r":null},{"id":4,"k":"bin","v":"70","l":1,"r":2}]},
+{"l":19,"n":"العملية \`DeleteFromBST\` تُعيد الخلية التي قيمتها \`70\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"50"}]]}]},
 {"l":0,"n":"انتهى التنفيذ.","o":9,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]}]}
-]
+]`)
          },
          {
           "label": "خلية واحدة",
           "program": "public static BinNode<int> DeleteFromBST(BinNode<int> bt, int Value)\n{\n    if (bt == null)\n        return null;\n    if (Value < bt.GetValue())\n        bt.SetLeft(DeleteFromBST(bt.GetLeft(), Value));\n    else if (Value > bt.GetValue())\n        bt.SetRight(DeleteFromBST(bt.GetRight(), Value));\n    else\n    {\n        if (bt.GetLeft() == null)\n            return bt.GetRight(); // ورقة، أو ابن أيمن فقط\n        if (bt.GetRight() == null)\n            return bt.GetLeft(); // ابن أيسر فقط\n        int Min = MinOfBST(bt.GetRight()); // ابنان\n        bt.SetValue(Min);\n        bt.SetRight(DeleteFromBST(bt.GetRight(), Min));\n    }\n    return bt;\n}\n\npublic static int MinOfBST(BinNode<int> bt)\n{\n    while (bt.GetLeft() != null)\n        bt = bt.GetLeft();\n    return bt.GetValue();\n}\npublic static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    PreOrder(bt.GetLeft());\n    PreOrder(bt.GetRight());\n}\npublic static void InOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    InOrder(bt.GetLeft());\n    Console.Write(bt.GetValue() + \" \");\n    InOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(50);\n    bt = DeleteFromBST(bt, 50);\n    Console.WriteLine(bt == null);\n}",
           "given": "الجذر وحده: تصير الشجرة فارغة.",
           "out": "True\n",
-          "steps": [
-{"l":1,"n":"تبدأ العملية `DeleteFromBST` مع `bt` = الخلية التي قيمتها `50`، `Value = 50`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"50"}]]}],"h":[{"id":1,"k":"bin","v":"50","l":null,"r":null}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Value < bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"الشرط `Value > bt.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":11,"n":"الشرط `bt.GetLeft() == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":12,"n":"العملية `DeleteFromBST` تُعيد `null`.","o":0},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"null"}]]}],"h":[]}
-]
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteFromBST\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 50\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"DeleteFromBST","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"50"}]]}],"h":[{"id":1,"k":"bin","v":"50","l":null,"r":null}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Value < bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"الشرط \`Value > bt.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":11,"n":"الشرط \`bt.GetLeft() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"العملية \`DeleteFromBST\` تُعيد \`null\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"null"}]]}],"h":[]}
+]`)
          }
         ]
        },
@@ -7245,81 +7245,81 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":7,"n":"تبدأ العملية `BuildTree` مع `PreA = {2, 1, 3}`، `InA = {1, 2, 3}`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]}],"h":[]},
-{"l":9,"n":"الشرط `PreA == null || InA == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":12,"n":"`RootPre = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}]]}]},
-{"l":14,"n":"`RootIn = 1`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}]]}]},
-{"l":17,"n":"`Size = 1`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}]]}]},
-{"l":18,"n":"`SizeLeft = 1`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}]]}]},
-{"l":19,"n":"`InLeft` يشير الآن إلى `null`. `PreLeft` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}]]}]},
-{"l":20,"n":"الشرط `Size > 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":22,"n":"`InLeft = {0}`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["0"]}],["PreLeft",{"t":"null"}]]}]},
-{"l":23,"n":"`i = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["0"]}],["PreLeft",{"t":"null"}],["i",{"t":"v","s":"0"}]]}]},
-{"l":23,"n":"الشرط `i < Size` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":24,"n":"`InLeft[i] = 1`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"null"}],["i",{"t":"v","s":"0"}]]}]},
-{"l":23,"n":"قيمة `i` تزيد بواحد وتصبح `1`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"null"}],["i",{"t":"v","s":"1"}]]}]},
-{"l":23,"n":"الشرط `i < Size` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":25,"n":"`PreLeft = {0}`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["0"]}]]}]},
-{"l":26,"n":"`i = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["0"]}],["i",{"t":"v","s":"0"}]]}]},
-{"l":26,"n":"الشرط `i < Size` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":27,"n":"`PreLeft[i] = 1`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["i",{"t":"v","s":"0"}]]}]},
-{"l":26,"n":"قيمة `i` تزيد بواحد وتصبح `1`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["i",{"t":"v","s":"1"}]]}]},
-{"l":26,"n":"الشرط `i < Size` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":30,"n":"`InRight` يشير الآن إلى `null`. `PreRight` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]}]},
-{"l":31,"n":"`Size = 1`.","o":0},
-{"l":32,"n":"الشرط `Size > 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":34,"n":"`InRight = {0}`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["0"]}],["PreRight",{"t":"null"}]]}]},
-{"l":35,"n":"`i = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["0"]}],["PreRight",{"t":"null"}],["i",{"t":"v","s":"0"}]]}]},
-{"l":35,"n":"الشرط `i < Size` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":36,"n":"`InRight[i] = 3`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"null"}],["i",{"t":"v","s":"0"}]]}]},
-{"l":35,"n":"قيمة `i` تزيد بواحد وتصبح `1`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"null"}],["i",{"t":"v","s":"1"}]]}]},
-{"l":35,"n":"الشرط `i < Size` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":37,"n":"`PreRight = {0}`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["0"]}]]}]},
-{"l":38,"n":"`i = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["0"]}],["i",{"t":"v","s":"0"}]]}]},
-{"l":38,"n":"الشرط `i < Size` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":39,"n":"`PreRight[i] = 3`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}],["i",{"t":"v","s":"0"}]]}]},
-{"l":38,"n":"قيمة `i` تزيد بواحد وتصبح `1`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}],["i",{"t":"v","s":"1"}]]}]},
-{"l":38,"n":"الشرط `i < Size` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":7,"n":"تبدأ العملية `BuildTree` مع `PreA = {1}`، `InA = {1}`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}]]}]},
-{"l":9,"n":"الشرط `PreA == null || InA == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":12,"n":"`RootPre = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}]]}]},
-{"l":14,"n":"`RootIn = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}]]}]},
-{"l":17,"n":"`Size = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}]]}]},
-{"l":18,"n":"`SizeLeft = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}]]}]},
-{"l":19,"n":"`InLeft` يشير الآن إلى `null`. `PreLeft` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}]]}]},
-{"l":20,"n":"الشرط `Size > 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":30,"n":"`InRight` يشير الآن إلى `null`. `PreRight` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]}]},
-{"l":31,"n":"`Size = 0`.","o":0},
-{"l":32,"n":"الشرط `Size > 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"تبدأ العملية `BuildTree` مع `PreA` = `null`، `InA` = `null`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]},{"name":"BuildTree","vars":[["PreA",{"t":"null"}],["InA",{"t":"null"}]]}]},
-{"l":9,"n":"الشرط `PreA == null || InA == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":10,"n":"العملية `BuildTree` تُعيد `null`.","o":0},
-{"l":7,"n":"تبدأ العملية `BuildTree` مع `PreA` = `null`، `InA` = `null`.","o":0},
-{"l":9,"n":"الشرط `PreA == null || InA == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":10,"n":"العملية `BuildTree` تُعيد `null`.","o":0},
-{"l":41,"n":"ننشئ خلية شجرة قيمتها `1` مع ابنيها. العملية `BuildTree` تُعيد الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]}]},
-{"l":7,"n":"تبدأ العملية `BuildTree` مع `PreA = {3}`، `InA = {3}`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}]]}]},
-{"l":9,"n":"الشرط `PreA == null || InA == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":12,"n":"`RootPre = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}]]}]},
-{"l":14,"n":"`RootIn = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}]]}]},
-{"l":17,"n":"`Size = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}]]}]},
-{"l":18,"n":"`SizeLeft = 0`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}]]}]},
-{"l":19,"n":"`InLeft` يشير الآن إلى `null`. `PreLeft` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}]]}]},
-{"l":20,"n":"الشرط `Size > 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":30,"n":"`InRight` يشير الآن إلى `null`. `PreRight` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]}]},
-{"l":31,"n":"`Size = 0`.","o":0},
-{"l":32,"n":"الشرط `Size > 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"تبدأ العملية `BuildTree` مع `PreA` = `null`، `InA` = `null`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]},{"name":"BuildTree","vars":[["PreA",{"t":"null"}],["InA",{"t":"null"}]]}]},
-{"l":9,"n":"الشرط `PreA == null || InA == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":10,"n":"العملية `BuildTree` تُعيد `null`.","o":0},
-{"l":7,"n":"تبدأ العملية `BuildTree` مع `PreA` = `null`، `InA` = `null`.","o":0},
-{"l":9,"n":"الشرط `PreA == null || InA == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":10,"n":"العملية `BuildTree` تُعيد `null`.","o":0},
-{"l":41,"n":"ننشئ خلية شجرة قيمتها `3` مع ابنيها. العملية `BuildTree` تُعيد الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]}]},
-{"l":41,"n":"ننشئ خلية شجرة قيمتها `2` مع ابنيها. العملية `BuildTree` تُعيد الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]}]},
-{"l":0,"n":"نطبع: `1 ` (بلا سطر جديد). نطبع: `3 ` (بلا سطر جديد). نطبع: `2 ` (بلا سطر جديد). انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["bt",{"t":"ref","id":9}]]}],"h":[{"id":7,"k":"bin","v":"1","l":null,"r":null},{"id":8,"k":"bin","v":"3","l":null,"r":null},{"id":9,"k":"bin","v":"2","l":7,"r":8}]}
-]
+        "steps": JSON.parse(`[
+{"l":7,"n":"تبدأ العملية \`BuildTree\` مع \`PreA = {2, 1, 3}\`، \`InA = {1, 2, 3}\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]}],"h":[]},
+{"l":9,"n":"الشرط \`PreA == null || InA == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":12,"n":"\`RootPre = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}]]}]},
+{"l":14,"n":"\`RootIn = 1\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}]]}]},
+{"l":17,"n":"\`Size = 1\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}]]}]},
+{"l":18,"n":"\`SizeLeft = 1\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}]]}]},
+{"l":19,"n":"\`InLeft\` يشير الآن إلى \`null\`. \`PreLeft\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}]]}]},
+{"l":20,"n":"الشرط \`Size > 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":22,"n":"\`InLeft = {0}\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["0"]}],["PreLeft",{"t":"null"}]]}]},
+{"l":23,"n":"\`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["0"]}],["PreLeft",{"t":"null"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":23,"n":"الشرط \`i < Size\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":24,"n":"\`InLeft[i] = 1\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"null"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":23,"n":"قيمة \`i\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"null"}],["i",{"t":"v","s":"1"}]]}]},
+{"l":23,"n":"الشرط \`i < Size\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":25,"n":"\`PreLeft = {0}\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["0"]}]]}]},
+{"l":26,"n":"\`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["0"]}],["i",{"t":"v","s":"0"}]]}]},
+{"l":26,"n":"الشرط \`i < Size\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":27,"n":"\`PreLeft[i] = 1\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["i",{"t":"v","s":"0"}]]}]},
+{"l":26,"n":"قيمة \`i\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["i",{"t":"v","s":"1"}]]}]},
+{"l":26,"n":"الشرط \`i < Size\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":30,"n":"\`InRight\` يشير الآن إلى \`null\`. \`PreRight\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]}]},
+{"l":31,"n":"\`Size = 1\`.","o":0},
+{"l":32,"n":"الشرط \`Size > 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":34,"n":"\`InRight = {0}\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["0"]}],["PreRight",{"t":"null"}]]}]},
+{"l":35,"n":"\`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["0"]}],["PreRight",{"t":"null"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":35,"n":"الشرط \`i < Size\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":36,"n":"\`InRight[i] = 3\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"null"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":35,"n":"قيمة \`i\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"null"}],["i",{"t":"v","s":"1"}]]}]},
+{"l":35,"n":"الشرط \`i < Size\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":37,"n":"\`PreRight = {0}\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["0"]}]]}]},
+{"l":38,"n":"\`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["0"]}],["i",{"t":"v","s":"0"}]]}]},
+{"l":38,"n":"الشرط \`i < Size\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":39,"n":"\`PreRight[i] = 3\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}],["i",{"t":"v","s":"0"}]]}]},
+{"l":38,"n":"قيمة \`i\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}],["i",{"t":"v","s":"1"}]]}]},
+{"l":38,"n":"الشرط \`i < Size\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":7,"n":"تبدأ العملية \`BuildTree\` مع \`PreA = {1}\`، \`InA = {1}\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}]]}]},
+{"l":9,"n":"الشرط \`PreA == null || InA == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":12,"n":"\`RootPre = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}]]}]},
+{"l":14,"n":"\`RootIn = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}]]}]},
+{"l":17,"n":"\`Size = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}]]}]},
+{"l":18,"n":"\`SizeLeft = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}]]}]},
+{"l":19,"n":"\`InLeft\` يشير الآن إلى \`null\`. \`PreLeft\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}]]}]},
+{"l":20,"n":"الشرط \`Size > 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":30,"n":"\`InRight\` يشير الآن إلى \`null\`. \`PreRight\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]}]},
+{"l":31,"n":"\`Size = 0\`.","o":0},
+{"l":32,"n":"الشرط \`Size > 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`BuildTree\` مع \`PreA\` = \`null\`، \`InA\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]},{"name":"BuildTree","vars":[["PreA",{"t":"null"}],["InA",{"t":"null"}]]}]},
+{"l":9,"n":"الشرط \`PreA == null || InA == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":10,"n":"العملية \`BuildTree\` تُعيد \`null\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`BuildTree\` مع \`PreA\` = \`null\`، \`InA\` = \`null\`.","o":0},
+{"l":9,"n":"الشرط \`PreA == null || InA == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":10,"n":"العملية \`BuildTree\` تُعيد \`null\`.","o":0},
+{"l":41,"n":"ننشئ خلية شجرة قيمتها \`1\` مع ابنيها. العملية \`BuildTree\` تُعيد الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["1"]}],["InA",{"t":"arr","items":["1"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]}]},
+{"l":7,"n":"تبدأ العملية \`BuildTree\` مع \`PreA = {3}\`، \`InA = {3}\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}]]}]},
+{"l":9,"n":"الشرط \`PreA == null || InA == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":12,"n":"\`RootPre = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}]]}]},
+{"l":14,"n":"\`RootIn = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}]]}]},
+{"l":17,"n":"\`Size = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}]]}]},
+{"l":18,"n":"\`SizeLeft = 0\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}]]}]},
+{"l":19,"n":"\`InLeft\` يشير الآن إلى \`null\`. \`PreLeft\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}]]}]},
+{"l":20,"n":"الشرط \`Size > 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":30,"n":"\`InRight\` يشير الآن إلى \`null\`. \`PreRight\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]}]},
+{"l":31,"n":"\`Size = 0\`.","o":0},
+{"l":32,"n":"الشرط \`Size > 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`BuildTree\` مع \`PreA\` = \`null\`، \`InA\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]},{"name":"BuildTree","vars":[["PreA",{"t":"null"}],["InA",{"t":"null"}]]}]},
+{"l":9,"n":"الشرط \`PreA == null || InA == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":10,"n":"العملية \`BuildTree\` تُعيد \`null\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`BuildTree\` مع \`PreA\` = \`null\`، \`InA\` = \`null\`.","o":0},
+{"l":9,"n":"الشرط \`PreA == null || InA == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":10,"n":"العملية \`BuildTree\` تُعيد \`null\`.","o":0},
+{"l":41,"n":"ننشئ خلية شجرة قيمتها \`3\` مع ابنيها. العملية \`BuildTree\` تُعيد الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["3"]}],["InA",{"t":"arr","items":["3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"0"}],["Size",{"t":"v","s":"0"}],["SizeLeft",{"t":"v","s":"0"}],["InLeft",{"t":"null"}],["PreLeft",{"t":"null"}],["InRight",{"t":"null"}],["PreRight",{"t":"null"}]]}]},
+{"l":41,"n":"ننشئ خلية شجرة قيمتها \`2\` مع ابنيها. العملية \`BuildTree\` تُعيد الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}]]},{"name":"BuildTree","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["RootPre",{"t":"v","s":"0"}],["RootIn",{"t":"v","s":"1"}],["Size",{"t":"v","s":"1"}],["SizeLeft",{"t":"v","s":"1"}],["InLeft",{"t":"arr","items":["1"]}],["PreLeft",{"t":"arr","items":["1"]}],["InRight",{"t":"arr","items":["3"]}],["PreRight",{"t":"arr","items":["3"]}]]}]},
+{"l":0,"n":"نطبع: \`1 \` (بلا سطر جديد). نطبع: \`3 \` (بلا سطر جديد). نطبع: \`2 \` (بلا سطر جديد). انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["2","1","3"]}],["InA",{"t":"arr","items":["1","2","3"]}],["bt",{"t":"ref","id":9}]]}],"h":[{"id":7,"k":"bin","v":"1","l":null,"r":null},{"id":8,"k":"bin","v":"3","l":null,"r":null},{"id":9,"k":"bin","v":"2","l":7,"r":8}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (73 خطوة)؛ ناتج البرنامج: 1 3 2."
@@ -7986,50 +7986,50 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {9, 7, 3}`، `PostA = {9, 3, 7}`، `fromIn = 0`، `fromPost = 0`، `size = 3`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}]]}],"h":[]},
-{"l":3,"n":"الشرط `size == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`Root = 7`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}]]}]},
-{"l":6,"n":"`k = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"0"}]]}]},
-{"l":7,"n":"الشرط `InA[k] != Root` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"قيمة `k` تزيد بواحد وتصبح `1`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}]]}]},
-{"l":7,"n":"الشرط `InA[k] != Root` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":9,"n":"`left = 1`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]}]},
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {9, 7, 3}`، `PostA = {9, 3, 7}`، `fromIn = 0`، `fromPost = 0`، `size = 1`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}]]}]},
-{"l":3,"n":"الشرط `size == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`Root = 9`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}]]}]},
-{"l":6,"n":"`k = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}],["k",{"t":"v","s":"0"}]]}]},
-{"l":7,"n":"الشرط `InA[k] != Root` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":9,"n":"`left = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}]]}]},
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {9, 7, 3}`، `PostA = {9, 3, 7}`، `fromIn = 0`، `fromPost = 0`، `size = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"0"}]]}]},
-{"l":3,"n":"الشرط `size == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `BuildFromPost` تُعيد `null`.","o":0},
-{"l":10,"n":"`L` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]}]},
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {9, 7, 3}`، `PostA = {9, 3, 7}`، `fromIn = 1`، `fromPost = 0`، `size = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"0"}]]}]},
-{"l":3,"n":"الشرط `size == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `BuildFromPost` تُعيد `null`.","o":0},
-{"l":11,"n":"`R` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}],["R",{"t":"null"}]]}]},
-{"l":12,"n":"ننشئ خلية شجرة قيمتها `9` مع ابنيها. العملية `BuildFromPost` تُعيد الخلية التي قيمتها `9`.","o":0},
-{"l":10,"n":"`L` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]}],"h":[{"id":3,"k":"bin","v":"9","l":null,"r":null}]},
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {9, 7, 3}`، `PostA = {9, 3, 7}`، `fromIn = 2`، `fromPost = 1`، `size = 1`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}]]}]},
-{"l":3,"n":"الشرط `size == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`Root = 3`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}]]}]},
-{"l":6,"n":"`k = 2`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}],["k",{"t":"v","s":"2"}]]}]},
-{"l":7,"n":"الشرط `InA[k] != Root` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":9,"n":"`left = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}],["k",{"t":"v","s":"2"}],["left",{"t":"v","s":"0"}]]}]},
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {9, 7, 3}`، `PostA = {9, 3, 7}`، `fromIn = 2`، `fromPost = 1`، `size = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}],["k",{"t":"v","s":"2"}],["left",{"t":"v","s":"0"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"0"}]]}]},
-{"l":3,"n":"الشرط `size == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `BuildFromPost` تُعيد `null`.","o":0},
-{"l":10,"n":"`L` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}],["k",{"t":"v","s":"2"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]}]},
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {9, 7, 3}`، `PostA = {9, 3, 7}`، `fromIn = 3`، `fromPost = 1`، `size = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}],["k",{"t":"v","s":"2"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"3"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"0"}]]}]},
-{"l":3,"n":"الشرط `size == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `BuildFromPost` تُعيد `null`.","o":0},
-{"l":11,"n":"`R` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}],["k",{"t":"v","s":"2"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}],["R",{"t":"null"}]]}]},
-{"l":12,"n":"ننشئ خلية شجرة قيمتها `3` مع ابنيها. العملية `BuildFromPost` تُعيد الخلية التي قيمتها `3`.","o":0},
-{"l":11,"n":"`R` يشير الآن إلى الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}],["R",{"t":"ref","id":4}]]}],"h":[{"id":3,"k":"bin","v":"9","l":null,"r":null},{"id":4,"k":"bin","v":"3","l":null,"r":null}]},
-{"l":12,"n":"ننشئ خلية شجرة قيمتها `7` مع ابنيها. العملية `BuildFromPost` تُعيد الخلية التي قيمتها `7`.","o":0},
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {9, 7, 3}\`، \`PostA = {9, 3, 7}\`، \`fromIn = 0\`، \`fromPost = 0\`، \`size = 3\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`size == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`Root = 7\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}]]}]},
+{"l":6,"n":"\`k = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"الشرط \`InA[k] != Root\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"قيمة \`k\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"الشرط \`InA[k] != Root\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":9,"n":"\`left = 1\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]}]},
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {9, 7, 3}\`، \`PostA = {9, 3, 7}\`، \`fromIn = 0\`، \`fromPost = 0\`، \`size = 1\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`size == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`Root = 9\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}]]}]},
+{"l":6,"n":"\`k = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}],["k",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"الشرط \`InA[k] != Root\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":9,"n":"\`left = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}]]}]},
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {9, 7, 3}\`، \`PostA = {9, 3, 7}\`، \`fromIn = 0\`، \`fromPost = 0\`، \`size = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط \`size == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`BuildFromPost\` تُعيد \`null\`.","o":0},
+{"l":10,"n":"\`L\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]}]},
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {9, 7, 3}\`، \`PostA = {9, 3, 7}\`، \`fromIn = 1\`، \`fromPost = 0\`، \`size = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط \`size == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`BuildFromPost\` تُعيد \`null\`.","o":0},
+{"l":11,"n":"\`R\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"9"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}],["R",{"t":"null"}]]}]},
+{"l":12,"n":"ننشئ خلية شجرة قيمتها \`9\` مع ابنيها. العملية \`BuildFromPost\` تُعيد الخلية التي قيمتها \`9\`.","o":0},
+{"l":10,"n":"\`L\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]}],"h":[{"id":3,"k":"bin","v":"9","l":null,"r":null}]},
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {9, 7, 3}\`، \`PostA = {9, 3, 7}\`، \`fromIn = 2\`، \`fromPost = 1\`، \`size = 1\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`size == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`Root = 3\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}]]}]},
+{"l":6,"n":"\`k = 2\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}],["k",{"t":"v","s":"2"}]]}]},
+{"l":7,"n":"الشرط \`InA[k] != Root\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":9,"n":"\`left = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}],["k",{"t":"v","s":"2"}],["left",{"t":"v","s":"0"}]]}]},
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {9, 7, 3}\`، \`PostA = {9, 3, 7}\`، \`fromIn = 2\`، \`fromPost = 1\`، \`size = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}],["k",{"t":"v","s":"2"}],["left",{"t":"v","s":"0"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط \`size == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`BuildFromPost\` تُعيد \`null\`.","o":0},
+{"l":10,"n":"\`L\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}],["k",{"t":"v","s":"2"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]}]},
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {9, 7, 3}\`، \`PostA = {9, 3, 7}\`، \`fromIn = 3\`، \`fromPost = 1\`، \`size = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}],["k",{"t":"v","s":"2"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"3"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط \`size == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`BuildFromPost\` تُعيد \`null\`.","o":0},
+{"l":11,"n":"\`R\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"1"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"3"}],["k",{"t":"v","s":"2"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}],["R",{"t":"null"}]]}]},
+{"l":12,"n":"ننشئ خلية شجرة قيمتها \`3\` مع ابنيها. العملية \`BuildFromPost\` تُعيد الخلية التي قيمتها \`3\`.","o":0},
+{"l":11,"n":"\`R\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"3"}],["Root",{"t":"v","s":"7"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"1"}],["L",{"t":"ref","id":3}],["R",{"t":"ref","id":4}]]}],"h":[{"id":3,"k":"bin","v":"9","l":null,"r":null},{"id":4,"k":"bin","v":"3","l":null,"r":null}]},
+{"l":12,"n":"ننشئ خلية شجرة قيمتها \`7\` مع ابنيها. العملية \`BuildFromPost\` تُعيد الخلية التي قيمتها \`7\`.","o":0},
 {"l":0,"n":"انتهى التنفيذ.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["9","7","3"]}],["PostA",{"t":"arr","items":["9","3","7"]}],["bt",{"t":"ref","id":5}]]}],"h":[{"id":3,"k":"bin","v":"9","l":null,"r":null},{"id":4,"k":"bin","v":"3","l":null,"r":null},{"id":5,"k":"bin","v":"7","l":3,"r":4}]}
-],
+]`),
         "input": "جذر وابنان",
         "cases": [
          {
@@ -8128,48 +8128,48 @@ const m07: ContentModule = {
             ]
            ]
           },
-          "steps": [
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {5, 8}`، `PostA = {8, 5}`، `fromIn = 0`، `fromPost = 0`، `size = 2`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}]]}],"h":[]},
-{"l":3,"n":"الشرط `size == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`Root = 5`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}]]}]},
-{"l":6,"n":"`k = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}]]}]},
-{"l":7,"n":"الشرط `InA[k] != Root` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":9,"n":"`left = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}]]}]},
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {5, 8}`، `PostA = {8, 5}`، `fromIn = 0`، `fromPost = 0`، `size = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"0"}]]}]},
-{"l":3,"n":"الشرط `size == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `BuildFromPost` تُعيد `null`.","o":0},
-{"l":10,"n":"`L` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]}]},
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {5, 8}`، `PostA = {8, 5}`، `fromIn = 1`، `fromPost = 0`، `size = 1`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}]]}]},
-{"l":3,"n":"الشرط `size == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`Root = 8`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}]]}]},
-{"l":6,"n":"`k = 1`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}],["k",{"t":"v","s":"1"}]]}]},
-{"l":7,"n":"الشرط `InA[k] != Root` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":9,"n":"`left = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"0"}]]}]},
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {5, 8}`، `PostA = {8, 5}`، `fromIn = 1`، `fromPost = 0`، `size = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"0"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"0"}]]}]},
-{"l":3,"n":"الشرط `size == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `BuildFromPost` تُعيد `null`.","o":0},
-{"l":10,"n":"`L` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]}]},
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {5, 8}`، `PostA = {8, 5}`، `fromIn = 2`، `fromPost = 0`، `size = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"0"}]]}]},
-{"l":3,"n":"الشرط `size == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `BuildFromPost` تُعيد `null`.","o":0},
-{"l":11,"n":"`R` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}],["R",{"t":"null"}]]}]},
-{"l":12,"n":"ننشئ خلية شجرة قيمتها `8` مع ابنيها. العملية `BuildFromPost` تُعيد الخلية التي قيمتها `8`.","o":0},
-{"l":11,"n":"`R` يشير الآن إلى الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}],["R",{"t":"ref","id":3}]]}],"h":[{"id":3,"k":"bin","v":"8","l":null,"r":null}]},
-{"l":12,"n":"ننشئ خلية شجرة قيمتها `5` مع ابنيها. العملية `BuildFromPost` تُعيد الخلية التي قيمتها `5`.","o":0},
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {5, 8}\`، \`PostA = {8, 5}\`، \`fromIn = 0\`، \`fromPost = 0\`، \`size = 2\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`size == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`Root = 5\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}]]}]},
+{"l":6,"n":"\`k = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"الشرط \`InA[k] != Root\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":9,"n":"\`left = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}]]}]},
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {5, 8}\`، \`PostA = {8, 5}\`، \`fromIn = 0\`، \`fromPost = 0\`، \`size = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط \`size == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`BuildFromPost\` تُعيد \`null\`.","o":0},
+{"l":10,"n":"\`L\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]}]},
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {5, 8}\`، \`PostA = {8, 5}\`، \`fromIn = 1\`، \`fromPost = 0\`، \`size = 1\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`size == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`Root = 8\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}]]}]},
+{"l":6,"n":"\`k = 1\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}],["k",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"الشرط \`InA[k] != Root\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":9,"n":"\`left = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"0"}]]}]},
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {5, 8}\`، \`PostA = {8, 5}\`، \`fromIn = 1\`، \`fromPost = 0\`، \`size = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"0"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط \`size == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`BuildFromPost\` تُعيد \`null\`.","o":0},
+{"l":10,"n":"\`L\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]}]},
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {5, 8}\`، \`PostA = {8, 5}\`، \`fromIn = 2\`، \`fromPost = 0\`، \`size = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"2"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط \`size == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`BuildFromPost\` تُعيد \`null\`.","o":0},
+{"l":11,"n":"\`R\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"1"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"1"}],["Root",{"t":"v","s":"8"}],["k",{"t":"v","s":"1"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}],["R",{"t":"null"}]]}]},
+{"l":12,"n":"ننشئ خلية شجرة قيمتها \`8\` مع ابنيها. العملية \`BuildFromPost\` تُعيد الخلية التي قيمتها \`8\`.","o":0},
+{"l":11,"n":"\`R\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"2"}],["Root",{"t":"v","s":"5"}],["k",{"t":"v","s":"0"}],["left",{"t":"v","s":"0"}],["L",{"t":"null"}],["R",{"t":"ref","id":3}]]}],"h":[{"id":3,"k":"bin","v":"8","l":null,"r":null}]},
+{"l":12,"n":"ننشئ خلية شجرة قيمتها \`5\` مع ابنيها. العملية \`BuildFromPost\` تُعيد الخلية التي قيمتها \`5\`.","o":0},
 {"l":0,"n":"انتهى التنفيذ.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":["5","8"]}],["PostA",{"t":"arr","items":["8","5"]}],["bt",{"t":"ref","id":4}]]}],"h":[{"id":3,"k":"bin","v":"8","l":null,"r":null},{"id":4,"k":"bin","v":"5","l":null,"r":3}]}
-]
+]`)
          },
          {
           "label": "شجرة فارغة",
           "program": "public static BinNode<int> BuildFromPost(int[] InA, int[] PostA, int fromIn, int fromPost, int size)\n{\n    if (size == 0)\n        return null;\n    int Root = PostA[fromPost + size - 1]; // آخر قيمة في الجزء\n    int k = fromIn;\n    while (InA[k] != Root)\n        k++;\n    int left = k - fromIn; // كم قيمة في الجهة اليسرى\n    BinNode<int> L = BuildFromPost(InA, PostA, fromIn, fromPost, left);\n    BinNode<int> R = BuildFromPost(InA, PostA, k + 1, fromPost + left, size - left - 1);\n    return new BinNode<int>(L, Root, R);\n}\n\nstatic void Main()\n{\n    int[] InA = new int[0];\n    int[] PostA = new int[0];\n    BinNode<int> bt = BuildFromPost(InA, PostA, 0, 0, 0);\n    Console.WriteLine(bt == null);\n}",
           "given": "المصفوفتان بطول 0، و `size = 0`.",
           "out": "True\n",
-          "steps": [
-{"l":1,"n":"تبدأ العملية `BuildFromPost` مع `InA = {}`، `PostA = {}`، `fromIn = 0`، `fromPost = 0`، `size = 0`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":[]}],["PostA",{"t":"arr","items":[]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":[]}],["PostA",{"t":"arr","items":[]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"0"}]]}],"h":[]},
-{"l":3,"n":"الشرط `size == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `BuildFromPost` تُعيد `null`.","o":0},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":[]}],["PostA",{"t":"arr","items":[]}],["bt",{"t":"null"}]]}]}
-]
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`BuildFromPost\` مع \`InA = {}\`، \`PostA = {}\`، \`fromIn = 0\`، \`fromPost = 0\`، \`size = 0\`.","o":0,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":[]}],["PostA",{"t":"arr","items":[]}]]},{"name":"BuildFromPost","vars":[["InA",{"t":"arr","items":[]}],["PostA",{"t":"arr","items":[]}],["fromIn",{"t":"v","s":"0"}],["fromPost",{"t":"v","s":"0"}],["size",{"t":"v","s":"0"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`size == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`BuildFromPost\` تُعيد \`null\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["InA",{"t":"arr","items":[]}],["PostA",{"t":"arr","items":[]}],["bt",{"t":"null"}]]}]}
+]`)
          }
         ]
        },
@@ -9033,47 +9033,47 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {2, 4, 6, 8, 10}`، `from = 0`، `to = 4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}]]}],"h":[]},
-{"l":3,"n":"الشرط `from > to` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`mid = 2`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]}]},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {2, 4, 6, 8, 10}`، `from = 0`، `to = 1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}]]}]},
-{"l":3,"n":"الشرط `from > to` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`mid = 0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]}]},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {2, 4, 6, 8, 10}`، `from = 0`، `to = -1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"-1"}]]}]},
-{"l":3,"n":"الشرط `from > to` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `FromSorted` تُعيد `null`.","o":0},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {2, 4, 6, 8, 10}`، `from = 1`، `to = 1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}]]}]},
-{"l":3,"n":"الشرط `from > to` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`mid = 1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]}]},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {2, 4, 6, 8, 10}`، `from = 1`، `to = 0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"0"}]]}]},
-{"l":3,"n":"الشرط `from > to` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `FromSorted` تُعيد `null`.","o":0},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {2, 4, 6, 8, 10}`، `from = 2`، `to = 1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"2"}],["to",{"t":"v","s":"1"}]]}]},
-{"l":3,"n":"الشرط `from > to` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `FromSorted` تُعيد `null`.","o":0},
-{"l":6,"n":"ننشئ خلية شجرة قيمتها `4` مع ابنيها. العملية `FromSorted` تُعيد الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]}]},
-{"l":6,"n":"ننشئ خلية شجرة قيمتها `2` مع ابنيها. العملية `FromSorted` تُعيد الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]}]},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {2, 4, 6, 8, 10}`، `from = 3`، `to = 4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}]]}]},
-{"l":3,"n":"الشرط `from > to` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`mid = 3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]}]},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {2, 4, 6, 8, 10}`، `from = 3`، `to = 2`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"2"}]]}]},
-{"l":3,"n":"الشرط `from > to` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `FromSorted` تُعيد `null`.","o":0},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {2, 4, 6, 8, 10}`، `from = 4`، `to = 4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"4"}],["to",{"t":"v","s":"4"}]]}]},
-{"l":3,"n":"الشرط `from > to` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`mid = 4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"4"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"4"}]]}]},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {2, 4, 6, 8, 10}`، `from = 4`، `to = 3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"4"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"4"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"4"}],["to",{"t":"v","s":"3"}]]}]},
-{"l":3,"n":"الشرط `from > to` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `FromSorted` تُعيد `null`.","o":0},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {2, 4, 6, 8, 10}`، `from = 5`، `to = 4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"4"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"4"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"5"}],["to",{"t":"v","s":"4"}]]}]},
-{"l":3,"n":"الشرط `from > to` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `FromSorted` تُعيد `null`.","o":0},
-{"l":6,"n":"ننشئ خلية شجرة قيمتها `10` مع ابنيها. العملية `FromSorted` تُعيد الخلية التي قيمتها `10`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"4"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"4"}]]}]},
-{"l":6,"n":"ننشئ خلية شجرة قيمتها `8` مع ابنيها. العملية `FromSorted` تُعيد الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]}]},
-{"l":6,"n":"ننشئ خلية شجرة قيمتها `6` مع ابنيها. العملية `FromSorted` تُعيد الخلية التي قيمتها `6`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]}]},
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {2, 4, 6, 8, 10}\`، \`from = 0\`، \`to = 4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`from > to\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`mid = 2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]}]},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {2, 4, 6, 8, 10}\`، \`from = 0\`، \`to = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`mid = 0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]}]},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {2, 4, 6, 8, 10}\`، \`from = 0\`، \`to = -1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"-1"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`FromSorted\` تُعيد \`null\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {2, 4, 6, 8, 10}\`، \`from = 1\`، \`to = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`mid = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]}]},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {2, 4, 6, 8, 10}\`، \`from = 1\`، \`to = 0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`FromSorted\` تُعيد \`null\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {2, 4, 6, 8, 10}\`، \`from = 2\`، \`to = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"2"}],["to",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`FromSorted\` تُعيد \`null\`.","o":0},
+{"l":6,"n":"ننشئ خلية شجرة قيمتها \`4\` مع ابنيها. العملية \`FromSorted\` تُعيد الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]}]},
+{"l":6,"n":"ننشئ خلية شجرة قيمتها \`2\` مع ابنيها. العملية \`FromSorted\` تُعيد الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]}]},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {2, 4, 6, 8, 10}\`، \`from = 3\`، \`to = 4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`mid = 3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]}]},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {2, 4, 6, 8, 10}\`، \`from = 3\`، \`to = 2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"2"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`FromSorted\` تُعيد \`null\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {2, 4, 6, 8, 10}\`، \`from = 4\`، \`to = 4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"4"}],["to",{"t":"v","s":"4"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`mid = 4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"4"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"4"}]]}]},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {2, 4, 6, 8, 10}\`، \`from = 4\`، \`to = 3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"4"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"4"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"4"}],["to",{"t":"v","s":"3"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`FromSorted\` تُعيد \`null\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {2, 4, 6, 8, 10}\`، \`from = 5\`، \`to = 4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"4"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"4"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"5"}],["to",{"t":"v","s":"4"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`FromSorted\` تُعيد \`null\`.","o":0},
+{"l":6,"n":"ننشئ خلية شجرة قيمتها \`10\` مع ابنيها. العملية \`FromSorted\` تُعيد الخلية التي قيمتها \`10\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"4"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"4"}]]}]},
+{"l":6,"n":"ننشئ خلية شجرة قيمتها \`8\` مع ابنيها. العملية \`FromSorted\` تُعيد الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"3"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"3"}]]}]},
+{"l":6,"n":"ننشئ خلية شجرة قيمتها \`6\` مع ابنيها. العملية \`FromSorted\` تُعيد الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"4"}],["mid",{"t":"v","s":"2"}]]}]},
 {"l":0,"n":"انتهى التنفيذ.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6","8","10"]}],["bt",{"t":"ref","id":6}]]}],"h":[{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"2","l":null,"r":2},{"id":4,"k":"bin","v":"10","l":null,"r":null},{"id":5,"k":"bin","v":"8","l":null,"r":4},{"id":6,"k":"bin","v":"6","l":3,"r":5}]}
-],
+]`),
         "input": "5 قيم",
         "cases": [
          {
@@ -9155,38 +9155,38 @@ const m07: ContentModule = {
             ]
            ]
           },
-          "steps": [
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {3, 9}`، `from = 0`، `to = 1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}]]}],"h":[]},
-{"l":3,"n":"الشرط `from > to` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`mid = 0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]}]},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {3, 9}`، `from = 0`، `to = -1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"-1"}]]}]},
-{"l":3,"n":"الشرط `from > to` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `FromSorted` تُعيد `null`.","o":0},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {3, 9}`، `from = 1`، `to = 1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}]]}]},
-{"l":3,"n":"الشرط `from > to` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`mid = 1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]}]},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {3, 9}`، `from = 1`، `to = 0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"0"}]]}]},
-{"l":3,"n":"الشرط `from > to` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `FromSorted` تُعيد `null`.","o":0},
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {3, 9}`، `from = 2`، `to = 1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"2"}],["to",{"t":"v","s":"1"}]]}]},
-{"l":3,"n":"الشرط `from > to` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `FromSorted` تُعيد `null`.","o":0},
-{"l":6,"n":"ننشئ خلية شجرة قيمتها `9` مع ابنيها. العملية `FromSorted` تُعيد الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]}]},
-{"l":6,"n":"ننشئ خلية شجرة قيمتها `3` مع ابنيها. العملية `FromSorted` تُعيد الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]}]},
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {3, 9}\`، \`from = 0\`، \`to = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`from > to\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`mid = 0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]}]},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {3, 9}\`، \`from = 0\`، \`to = -1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"-1"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`FromSorted\` تُعيد \`null\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {3, 9}\`، \`from = 1\`، \`to = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`mid = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]}]},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {3, 9}\`، \`from = 1\`، \`to = 0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`FromSorted\` تُعيد \`null\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {3, 9}\`، \`from = 2\`، \`to = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"2"}],["to",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`from > to\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`FromSorted\` تُعيد \`null\`.","o":0},
+{"l":6,"n":"ننشئ خلية شجرة قيمتها \`9\` مع ابنيها. العملية \`FromSorted\` تُعيد الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"1"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"1"}]]}]},
+{"l":6,"n":"ننشئ خلية شجرة قيمتها \`3\` مع ابنيها. العملية \`FromSorted\` تُعيد الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":["3","9"]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"1"}],["mid",{"t":"v","s":"0"}]]}]},
 {"l":0,"n":"انتهى التنفيذ.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9"]}],["bt",{"t":"ref","id":3}]]}],"h":[{"id":2,"k":"bin","v":"9","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":null,"r":2}]}
-]
+]`)
          },
          {
           "label": "مصفوفة فارغة",
           "program": "public static BinNode<int> FromSorted(int[] A, int from, int to)\n{\n    if (from > to)\n        return null;\n    int mid = (from + to) / 2;\n    return new BinNode<int>(FromSorted(A, from, mid - 1),\n                            A[mid],\n                            FromSorted(A, mid + 1, to));\n}\n\nstatic void Main()\n{\n    int[] A = new int[0];\n    BinNode<int> bt = FromSorted(A, 0, A.Length - 1);\n    Console.WriteLine(bt == null);\n}",
           "given": "مصفوفة طولها 0: الاستدعاء `FromSorted(A, 0, -1)` يعيد شجرة فارغة.",
           "out": "True\n",
-          "steps": [
-{"l":1,"n":"تبدأ العملية `FromSorted` مع `A = {}`، `from = 0`، `to = -1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":[]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":[]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"-1"}]]}],"h":[]},
-{"l":3,"n":"الشرط `from > to` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `FromSorted` تُعيد `null`.","o":0},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":[]}],["bt",{"t":"null"}]]}]}
-]
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`FromSorted\` مع \`A = {}\`، \`from = 0\`، \`to = -1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":[]}]]},{"name":"FromSorted","vars":[["A",{"t":"arr","items":[]}],["from",{"t":"v","s":"0"}],["to",{"t":"v","s":"-1"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`from > to\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`FromSorted\` تُعيد \`null\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":[]}],["bt",{"t":"null"}]]}]}
+]`)
          }
         ]
        },
@@ -9448,25 +9448,25 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `InsertIfNew` مع `bt` = الخلية التي قيمتها `50`، `Value = 35`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"35"}]]}],"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":2,"k":"bin","v":"30","l":null,"r":1},{"id":3,"k":"bin","v":"70","l":null,"r":null},{"id":4,"k":"bin","v":"50","l":2,"r":3}]},
-{"l":3,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.HasLeft()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `InsertIfNew` مع `bt` = الخلية التي قيمتها `30`، `Value = 35`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"35"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":3,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() > Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":12,"n":"الشرط `bt.HasRight()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `InsertIfNew` مع `bt` = الخلية التي قيمتها `40`، `Value = 35`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"35"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":3,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.HasLeft()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":9,"n":"ننشئ خلية شجرة قيمتها `35` بلا أبناء. الابن الأيسر للخلية `bt` (قيمتها `40`) يصبح الخلية التي قيمتها `35`.","o":0,"h":[{"id":1,"k":"bin","v":"40","l":5,"r":null},{"id":2,"k":"bin","v":"30","l":null,"r":1},{"id":3,"k":"bin","v":"70","l":null,"r":null},{"id":4,"k":"bin","v":"50","l":2,"r":3},{"id":5,"k":"bin","v":"35","l":null,"r":null}]},
-{"l":10,"n":"العملية `InsertIfNew` تُعيد `true`.","o":0},
-{"l":13,"n":"العملية `InsertIfNew` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"35"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":8,"n":"العملية `InsertIfNew` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]}]}
-],
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`InsertIfNew\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 35\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"35"}]]}],"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":2,"k":"bin","v":"30","l":null,"r":1},{"id":3,"k":"bin","v":"70","l":null,"r":null},{"id":4,"k":"bin","v":"50","l":2,"r":3}]},
+{"l":3,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.HasLeft()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`InsertIfNew\` مع \`bt\` = الخلية التي قيمتها \`30\`، \`Value = 35\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"35"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":3,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() > Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":12,"n":"الشرط \`bt.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`InsertIfNew\` مع \`bt\` = الخلية التي قيمتها \`40\`، \`Value = 35\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"35"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":3,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.HasLeft()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":9,"n":"ننشئ خلية شجرة قيمتها \`35\` بلا أبناء. الابن الأيسر للخلية \`bt\` (قيمتها \`40\`) يصبح الخلية التي قيمتها \`35\`.","o":0,"h":[{"id":1,"k":"bin","v":"40","l":5,"r":null},{"id":2,"k":"bin","v":"30","l":null,"r":1},{"id":3,"k":"bin","v":"70","l":null,"r":null},{"id":4,"k":"bin","v":"50","l":2,"r":3},{"id":5,"k":"bin","v":"35","l":null,"r":null}]},
+{"l":10,"n":"العملية \`InsertIfNew\` تُعيد \`true\`.","o":0},
+{"l":13,"n":"العملية \`InsertIfNew\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"35"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":8,"n":"العملية \`InsertIfNew\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]}]}
+]`),
         "input": "قيمة جديدة: 35",
         "cases": [
          {
@@ -9527,34 +9527,34 @@ const m07: ContentModule = {
             ]
            ]
           },
-          "steps": [
-{"l":1,"n":"تبدأ العملية `InsertIfNew` مع `bt` = الخلية التي قيمتها `50`، `Value = 40`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"40"}]]}],"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":2,"k":"bin","v":"30","l":null,"r":1},{"id":3,"k":"bin","v":"70","l":null,"r":null},{"id":4,"k":"bin","v":"50","l":2,"r":3}]},
-{"l":3,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.HasLeft()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `InsertIfNew` مع `bt` = الخلية التي قيمتها `30`، `Value = 40`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"40"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"40"}]]}]},
-{"l":3,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() > Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":12,"n":"الشرط `bt.HasRight()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `InsertIfNew` مع `bt` = الخلية التي قيمتها `40`، `Value = 40`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"40"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"40"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"40"}]]}]},
-{"l":3,"n":"الشرط `bt.GetValue() == Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `InsertIfNew` تُعيد `false`.","o":0},
-{"l":13,"n":"العملية `InsertIfNew` تُعيد `false`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"40"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"40"}]]}]},
-{"l":8,"n":"العملية `InsertIfNew` تُعيد `false`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"40"}]]}]},
-{"l":0,"n":"نطبع: `False`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]}]}
-]
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`InsertIfNew\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 40\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"40"}]]}],"h":[{"id":1,"k":"bin","v":"40","l":null,"r":null},{"id":2,"k":"bin","v":"30","l":null,"r":1},{"id":3,"k":"bin","v":"70","l":null,"r":null},{"id":4,"k":"bin","v":"50","l":2,"r":3}]},
+{"l":3,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.HasLeft()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`InsertIfNew\` مع \`bt\` = الخلية التي قيمتها \`30\`، \`Value = 40\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"40"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"40"}]]}]},
+{"l":3,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() > Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":12,"n":"الشرط \`bt.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`InsertIfNew\` مع \`bt\` = الخلية التي قيمتها \`40\`، \`Value = 40\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"40"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"40"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"40"}]]}]},
+{"l":3,"n":"الشرط \`bt.GetValue() == Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`InsertIfNew\` تُعيد \`false\`.","o":0},
+{"l":13,"n":"العملية \`InsertIfNew\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"40"}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"40"}]]}]},
+{"l":8,"n":"العملية \`InsertIfNew\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"40"}]]}]},
+{"l":0,"n":"نطبع: \`False\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]}]}
+]`)
          },
          {
           "label": "قيمة مساوية للجذر",
           "program": "public static bool InsertIfNew(BinNode<int> bt, int Value)\n{\n    if (bt.GetValue() == Value)\n        return false; // القيمة موجودة: لا نغيّر شيئًا\n    if (bt.GetValue() > Value)\n    {\n        if (bt.HasLeft())\n            return InsertIfNew(bt.GetLeft(), Value);\n        bt.SetLeft(new BinNode<int>(Value));\n        return true;\n    }\n    if (bt.HasRight())\n        return InsertIfNew(bt.GetRight(), Value);\n    bt.SetRight(new BinNode<int>(Value));\n    return true;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(50);\n    Console.WriteLine(InsertIfNew(bt, 50));\n}",
           "given": "شجرة فيها الجذر 50 فقط.",
           "out": "False\n",
-          "steps": [
-{"l":1,"n":"تبدأ العملية `InsertIfNew` مع `bt` = الخلية التي قيمتها `50`، `Value = 50`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"50"}]]}],"h":[{"id":1,"k":"bin","v":"50","l":null,"r":null}]},
-{"l":3,"n":"الشرط `bt.GetValue() == Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `InsertIfNew` تُعيد `false`.","o":0},
-{"l":0,"n":"نطبع: `False`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]}]}
-]
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`InsertIfNew\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 50\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"InsertIfNew","vars":[["bt",{"t":"ref","id":1}],["Value",{"t":"v","s":"50"}]]}],"h":[{"id":1,"k":"bin","v":"50","l":null,"r":null}]},
+{"l":3,"n":"الشرط \`bt.GetValue() == Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`InsertIfNew\` تُعيد \`false\`.","o":0},
+{"l":0,"n":"نطبع: \`False\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]}]}
+]`)
          }
         ]
        },
@@ -10254,9 +10254,2502 @@ const m07: ContentModule = {
    ]
   },
   {
+   "id": "899271d-m07-l95",
+   "title": "بنك التمارين",
+   "order": 10,
+   "pages": [
+    {
+     "id": "899271d-m07-l95-p91",
+     "title": "مبتدئ",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 257,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تكتب عمليات قصيرة تستعمل ترتيب شجرة البحث لتقرّر إلى أين تنزل.",
+     "keywords": [
+      "بنك التمارين",
+      "مجموع بحسب شرط",
+      "إدخال بلا تراجعية",
+      "تتبّع"
+     ],
+     "blocks": [
+      {
+       "id": "m07-l95-p91-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "في كل تمرين اسأل أولًا: هل يساعدني الترتيب على ترك جهة كاملة؟ افتح التلميحات "
+        },
+        {
+         "text": "واحدًا بعد واحد",
+         "style": "strong"
+        },
+        {
+         "text": "، ولا تفتح الحل قبل أن تجرّب."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — مجموع القيم الأصغر من \u2066x\u2069",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تعيد مجموع القيم "
+        },
+        {
+         "text": "الأصغر من",
+         "style": "strong"
+        },
+        {
+         "text": " "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": " في شجرة بحث. لا تنزل إلى جهة تعرف مسبقًا أنّ كل قيمها كبيرة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int SumLess(BinNode<int> bt, int x)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b05",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 (قد تكون فارغة) وعدد \u2066x\u2069."
+        ],
+        [
+         "المطلوب",
+         "مجموع القيم الأصغر من \u2066x\u2069. إذا لم توجد قيمة كهذه: 0."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b06",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           [
+            70,
+            60,
+            80
+           ]
+          ],
+          "label": "للعدد \u2066x = 50\u2069 الجواب \u206610 + 30 + 40 = 80\u2069",
+          "hi": [
+           "L",
+           "LL",
+           "LR"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (للعدد \u2066x = 50\u2069 الجواب \u206610 + 30 + 40 = 80\u2069)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b07",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: مجموع القيم الأصغر من \u2066x\u2069",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الشجرة الفارغة تعيد 0."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "إذا كانت القيمة ليست أصغر من "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " فكل اليمين مثلها: نكمل في اليسار فقط."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "خلاف ذلك نضيف القيمة ونكمل في الجهتين. في اليمين قد توجد أيضًا قيم أصغر من "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int SumLess(BinNode<int> bt, int x)\n{\n    if (bt == null)\n        return 0;\n    if (bt.GetValue() >= x)\n        return SumLess(bt.GetLeft(), x);\n    return bt.GetValue() + SumLess(bt.GetLeft(), x) + SumLess(bt.GetRight(), x);\n}",
+        "hints": [
+         "إذا كانت قيمة الخلية `x` أو أكبر، ماذا تعرف عن كل ما في يمينها؟",
+         "إذا كانت قيمة الخلية أصغر من `x`، هل يكفي أن ننزل إلى جهة واحدة؟",
+         "حالتان: ننزل إلى اليسار فقط، أو نضيف القيمة وننزل إلى الجهتين."
+        ],
+        "efficiency": "`O(n)` في أسوأ الحالات: إذا كانت كل القيم أصغر من `x` نجمعها كلها. في شجرة متوازنة، إذا كانت القيم الصغيرة قليلة، نزور خلايا أقل بكثير. في سلسلة إلى اليسار نمرّ على كل القيم الكبيرة حتى نصل إلى الصغيرة.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "`0`"
+         },
+         {
+          "given": "`x = 10`، أصغر قيمة في الشجرة",
+          "result": "`0`"
+         },
+         {
+          "given": "`x = 1000`، أكبر من كل القيم",
+          "result": "`340`"
+         }
+        ],
+        "mistakes": [
+         "النزول إلى اليسار فقط بعد إضافة القيمة: عند `x = 45` نخسر 40، وهي في **يمين** 30."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الشجرة الفارغة تعيد 0. إذا كانت القيمة ليست أصغر من x فكل اليمين مثلها: نكمل في اليسار فقط. خلاف ذلك نضيف القيمة ونكمل في الجهتين. في اليمين قد توجد أيضًا قيم أصغر من x."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b08",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — إدخال بدون تراجعية",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b09",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تُدخل قيمة إلى شجرة بحث غير فارغة "
+        },
+        {
+         "text": "بحلقة",
+         "style": "strong"
+        },
+        {
+         "text": "، بلا استدعاء تراجعي. القيمة المساوية تذهب إلى اليمين."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b10",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void InsertLoop(BinNode<int> bt, int Value)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b11",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 غير فارغة وعدد \u2066Value\u2069."
+        ],
+        [
+         "المطلوب",
+         "العملية لا تعيد شيئًا. القيمة صارت ورقة جديدة في مكانها الصحيح."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. تُضاف خلية واحدة إلى الشجرة نفسها."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b12",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           70
+          ],
+          "label": "قبل الإدخال"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            [
+             40,
+             35,
+             null
+            ]
+           ],
+           70
+          ],
+          "label": "بعد إدخال 35",
+          "hi": [
+           "LRL"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (قبل الإدخال)؛ شجرة ثنائية (بعد إدخال 35)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b13",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: إدخال بدون تراجعية",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "Pos",
+           "dir": "ltr"
+          },
+          {
+           "text": " ينزل من الجذر، و "
+          },
+          {
+           "text": "Father",
+           "dir": "ltr"
+          },
+          {
+           "text": " يتبعه بخلية واحدة."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "عند كل خلية: القيمة الأصغر إلى اليسار، وغير ذلك إلى اليمين."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "حين يصير "
+          },
+          {
+           "text": "Pos",
+           "dir": "ltr"
+          },
+          {
+           "text": " هو "
+          },
+          {
+           "text": "null",
+           "dir": "ltr"
+          },
+          {
+           "text": " يكون "
+          },
+          {
+           "text": "Father",
+           "dir": "ltr"
+          },
+          {
+           "text": " هو الأب الجديد."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "نقارن مرة أخيرة لنعرف في أي جهة من "
+          },
+          {
+           "text": "Father",
+           "dir": "ltr"
+          },
+          {
+           "text": " نربط الخلية."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void InsertLoop(BinNode<int> bt, int Value)\n{\n    BinNode<int> Father = null;\n    BinNode<int> Pos = bt;\n    while (Pos != null)\n    {\n        Father = Pos;\n        if (Pos.GetValue() > Value)\n            Pos = Pos.GetLeft();\n        else\n            Pos = Pos.GetRight();\n    }\n    if (Father.GetValue() > Value)\n        Father.SetLeft(new BinNode<int>(Value));\n    else\n        Father.SetRight(new BinNode<int>(Value));\n}",
+        "hints": [
+         "كيف تبحث عن مكان القيمة بحلقة؟ تذكّر `ExistsInBST` بدون تراجعية.",
+         "حين تصل إلى `null` لا تستطيع أن تربط خلية. من تحتاج؟",
+         "احفظ مع `Pos` مؤشّرًا ثانيًا إلى الأب، وحدّثه قبل كل نزول."
+        ],
+        "efficiency": "`O(h)`: ننزل في مسار واحد. بخلاف الحل التراجعي لا توجد استدعاءات تنتظر، فالذاكرة الإضافية `O(1)`.",
+        "tests": [
+         {
+          "given": "خلية واحدة 50، ندخل 20",
+          "result": "20 ابن أيسر للجذر"
+         },
+         {
+          "given": "خلية واحدة 50، ندخل 50",
+          "result": "القيمة المساوية ابن أيمن للجذر"
+         },
+         {
+          "given": "سلسلة 1 ثم 2 ثم 3، ندخل 9",
+          "result": "9 ابن أيمن للخلية 3"
+         }
+        ],
+        "mistakes": [
+         "كتابة `Pos = new BinNode<int>(Value);` في النهاية: الخلية الجديدة غير مربوطة بالشجرة."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: Pos ينزل من الجذر، و Father يتبعه بخلية واحدة. عند كل خلية: القيمة الأصغر إلى اليسار، وغير ذلك إلى اليمين. حين يصير Pos هو null يكون Father هو الأب الجديد. نقارن مرة أخيرة لنعرف في أي جهة من Father نربط الخلية."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b14",
+       "type": "heading",
+       "level": 3,
+       "text": "تتبّع: مهمّة عملية مجهولة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int What(BinNode<int> bt, int x)\n{\n    int res = -1;\n    while (bt != null)\n    {\n        if (bt.GetValue() < x)\n        {\n            res = bt.GetValue();\n            bt = bt.GetRight();\n        }\n        else\n            bt = bt.GetLeft();\n    }\n    return res;\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b16",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "شجرة البحث \u2066bt\u2069",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           [
+            70,
+            60,
+            80
+           ]
+          ],
+          "label": "",
+          "pointers": [
+           [
+            "bt",
+            ""
+           ]
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b17",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "ماذا يعيد الاستدعاء \u2066What(bt, 60)\u2069 للشجرة التي في الرسم؟",
+        "answer": "50",
+        "feedback": {
+         "explanation": "50 أصغر من 60: نحفظها وننزل يمينًا. 70 و60 ليستا أصغر من 60: ننزل يسارًا في المرتين حتى \u2066null\u2069. بقي 50.",
+         "hints": [
+          "ما قيمة \u2066res\u2069 بعد كل خلية؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-b18",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "كل القيم في الشجرة موجبة. ما مهمّة \u2066What\u2069؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "تعيد أصغر قيمة في الشجرة أكبر من \u2066x\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "تعيد \u2066x\u2069 إذا كانت موجودة، وإلا \u2066-1\u2069"
+         },
+         {
+          "id": "o3",
+          "text": "تعيد أكبر قيمة أصغر من \u2066x\u2069، أو \u2066-1\u2069 إذا لم توجد",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "تعيد عدد القيم الأصغر من \u2066x\u2069"
+         }
+        ],
+        "feedback": {
+         "explanation": "كلما وجدنا قيمة أصغر من \u2066x\u2069 نحفظها، وننزل يمينًا لنبحث عن قيمة أكبر منها ولا تزال أصغر من \u2066x\u2069. القيمة \u2066x\u2069 نفسها لا تُحفظ لأنّ الشرط \u2066<\u2069."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m07-l95-p92",
+     "title": "متوسط",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 257,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تجد قيمة خاصّة في شجرة بحث بالنزول في مسار واحد.",
+     "keywords": [
+      "بنك التمارين",
+      "ثاني أكبر قيمة",
+      "أقرب قيمة",
+      "سلف مشترك"
+     ],
+     "blocks": [
+      {
+       "id": "m07-l95-p92-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — ثاني أكبر قيمة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تعيد "
+        },
+        {
+         "text": "ثاني أكبر",
+         "style": "strong"
+        },
+        {
+         "text": " قيمة في شجرة بحث، دون أن تزور كل الخلايا."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int SecondLargest(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 فيها خليتان على الأقل، والقيم لا تتكرّر."
+        ],
+        [
+         "المطلوب",
+         "القيمة التي لا يوجد أكبر منها إلا قيمة واحدة."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. المؤشّر \u2066bt\u2069 نسخة، وتحريكه لا يغيّر الشجرة."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "حالتان",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           30,
+           [
+            80,
+            [
+             70,
+             60,
+             75
+            ],
+            null
+           ]
+          ],
+          "label": "الأكبر 80 لها ابن أيسر: الجواب 75",
+          "hi": [
+           "RLR"
+          ]
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           30,
+           70
+          ],
+          "label": "الأكبر 70 ورقة: الجواب أبوها 50",
+          "hi": [
+           ""
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (الأكبر 80 لها ابن أيسر: الجواب 75)؛ شجرة ثنائية (الأكبر 70 ورقة: الجواب أبوها 50)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: ثاني أكبر قيمة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نمشي إلى اليمين حتى أكبر قيمة، ونحفظ أباها."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "إذا لم يكن لها ابن أيسر: القيمة الثانية بعد الأكبر هي قيمة الأب."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كان لها ابن أيسر: الجواب هو أكبر قيمة في هذه الشجرة الفرعية. ننزل إليه، ثم إلى اليمين حتى النهاية."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "لأنّ في الشجرة خليتين على الأقل، لا يمكن أن يكون الأب غير موجود والابن الأيسر غير موجود معًا."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int SecondLargest(BinNode<int> bt)\n{\n    BinNode<int> Father = null;\n    while (bt.HasRight())\n    {\n        Father = bt;\n        bt = bt.GetRight();\n    }\n    // bt هي الآن خلية أكبر قيمة\n    if (!bt.HasLeft())\n        return Father.GetValue();\n    bt = bt.GetLeft();\n    while (bt.HasRight())\n        bt = bt.GetRight();\n    return bt.GetValue();\n}",
+        "hints": [
+         "أين الخلية التي فيها أكبر قيمة؟",
+         "ارسم حالتين: لهذه الخلية ابن أيسر، أو ليس لها.",
+         "إذا كان لها ابن أيسر، فكل ما تحته أصغر منها لكن أكبر من أبيها."
+        ],
+        "efficiency": "`O(h)`: ننزل دائمًا إلى الأسفل ولا نعود إلى خلية سبق أن تركناها.",
+        "tests": [
+         {
+          "given": "الجذر 5 وله ابن أيسر 3",
+          "result": "`3`"
+         },
+         {
+          "given": "الجذر 5 وله ابن أيمن 9",
+          "result": "`5`"
+         },
+         {
+          "given": "سلسلة إلى اليسار: 9 ثم 6 ثم 2",
+          "result": "`6`"
+         }
+        ],
+        "mistakes": [
+         "إعادة قيمة الأب دائمًا: في الرسم الأول يخرج 50 بدل 75.",
+         "إعادة قيمة الابن الأيسر مباشرة: يخرج 70، لكنّ في يمينه 75."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نمشي إلى اليمين حتى أكبر قيمة، ونحفظ أباها. إذا لم يكن لها ابن أيسر: القيمة الثانية بعد الأكبر هي قيمة الأب. إذا كان لها ابن أيسر: الجواب هو أكبر قيمة في هذه الشجرة الفرعية. ننزل إليه، ثم إلى اليمين حتى النهاية. لأنّ في الشجرة خليتين على الأقل، لا يمكن أن يكون الأب غير موجود والابن الأيسر غير موجود معًا."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — أقرب قيمة إلى \u2066x\u2069",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تعيد القيمة "
+        },
+        {
+         "text": "الأقرب",
+         "style": "strong"
+        },
+        {
+         "text": " إلى "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": " في شجرة بحث. إذا كانت قيمتان على البعد نفسه تعيد الصغرى."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int Closest(BinNode<int> bt, int x)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 غير فارغة وعدد \u2066x\u2069. ليس من الضروري أن يكون \u2066x\u2069 في الشجرة."
+        ],
+        [
+         "المطلوب",
+         "القيمة التي الفرق بينها وبين \u2066x\u2069 هو الأصغر."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. المؤشّر \u2066bt\u2069 نسخة، وتحريكه لا يغيّر الشجرة."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           [
+            70,
+            60,
+            80
+           ]
+          ],
+          "label": "للعدد \u2066x = 43\u2069 نمرّ على 50 و30 و40: الجواب 40",
+          "hi": [
+           "",
+           "L",
+           "LR"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (للعدد \u2066x = 43\u2069 نمرّ على 50 و30 و40: الجواب 40)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أقرب قيمة إلى \u2066x\u2069",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نبدأ "
+          },
+          {
+           "text": "best",
+           "dir": "ltr"
+          },
+          {
+           "text": " من قيمة الجذر."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "عند كل خلية نقارن بعدها عن "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " ببعد "
+          },
+          {
+           "text": "best",
+           "dir": "ltr"
+          },
+          {
+           "text": "، ونبدّل إذا كانت أقرب، أو على البعد نفسه وأصغر."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "ننزل كما في البحث: إلى اليسار إذا كانت القيمة أكبر من "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": "، وإلا إلى اليمين."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "لماذا يكفي مسار واحد؟ إذا تركنا جهة، فكل قيمها ليست أقرب إلى "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " من قيمة الخلية التي نحن عندها."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int Closest(BinNode<int> bt, int x)\n{\n    int best = bt.GetValue();\n    while (bt != null)\n    {\n        int v = bt.GetValue();\n        int d = Math.Abs(v - x);\n        int dBest = Math.Abs(best - x);\n        if (d < dBest || (d == dBest && v < best))\n            best = v;\n        if (v > x)\n            bt = bt.GetLeft();\n        else\n            bt = bt.GetRight();\n    }\n    return best;\n}",
+        "hints": [
+         "كيف يبحث `ExistsInBST` عن `x`؟ امشِ في المسار نفسه.",
+         "في الطريق احفظ أفضل قيمة رأيتها حتى الآن. متى تبدّلها؟",
+         "`Math.Abs(v - x)` يعطي البعد. لا تنسَ حالة التساوي في البعد."
+        ],
+        "efficiency": "`O(h)`: مسار واحد من الجذر. تمشيط كل الشجرة يعطي جوابًا صحيحًا أيضًا، لكن في `O(n)`.",
+        "tests": [
+         {
+          "given": "خلية واحدة 8، و `x = 100`",
+          "result": "`8`"
+         },
+         {
+          "given": "`x = 60` موجود في الشجرة",
+          "result": "`60`"
+         },
+         {
+          "given": "`x = 45`: البعد نفسه عن 40 و50",
+          "result": "`40`"
+         },
+         {
+          "given": "`x = -7`، أصغر من كل القيم",
+          "result": "`10`"
+         }
+        ],
+        "mistakes": [
+         "إعادة آخر خلية في المسار: عند `x = 53` آخر خلية هي 60، لكنّ 50 أقرب."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نبدأ best من قيمة الجذر. عند كل خلية نقارن بعدها عن x ببعد best، ونبدّل إذا كانت أقرب، أو على البعد نفسه وأصغر. ننزل كما في البحث: إلى اليسار إذا كانت القيمة أكبر من x، وإلا إلى اليمين. لماذا يكفي مسار واحد؟ إذا تركنا جهة، فكل قيمها ليست أقرب إلى x من قيمة الخلية التي نحن عندها."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b13",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — أسفل سلف مشترك",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b14",
+       "type": "text",
+       "spans": [
+        {
+         "text": "سلف خلية هو كل خلية في المسار من الجذر إليها، والخلية نفسها أيضًا. اكتب عملية تتلقّى قيمتين موجودتين في شجرة بحث، وتعيد قيمة "
+        },
+        {
+         "text": "أسفل",
+         "style": "strong"
+        },
+        {
+         "text": " خلية هي سلف للاثنتين."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int CommonAncestor(BinNode<int> bt, int a, int b)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b16",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 قيمها لا تتكرّر، وقيمتان \u2066a\u2069 و \u2066b\u2069 موجودتان فيها."
+        ],
+        [
+         "المطلوب",
+         "قيمة السلف المشترك الأسفل."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b17",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           [
+            70,
+            60,
+            80
+           ]
+          ],
+          "label": "للقيمتين 10 و40 الجواب 30",
+          "hi": [
+           "L",
+           "LL",
+           "LR"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (للقيمتين 10 و40 الجواب 30)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-b18",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أسفل سلف مشترك",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "إذا كانت القيمتان أصغر من قيمة الخلية فهما في يسارها: ننزل إلى اليسار."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "إذا كانتا أكبر منها ننزل إلى اليمين."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "خلاف ذلك: كل قيمة في جهة، أو إحداهما هي الخلية نفسها. هذه أسفل خلية مشتركة."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "الحلقة "
+          },
+          {
+           "text": "while (true)",
+           "dir": "ltr"
+          },
+          {
+           "text": " بلا شرط توقّف: نخرج منها بالأمر "
+          },
+          {
+           "text": "return",
+           "dir": "ltr"
+          },
+          {
+           "text": " فقط. وهي تنتهي دائمًا، لأنّ القيمتين موجودتان."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int CommonAncestor(BinNode<int> bt, int a, int b)\n{\n    while (true)\n    {\n        if (a < bt.GetValue() && b < bt.GetValue())\n            bt = bt.GetLeft();\n        else if (a > bt.GetValue() && b > bt.GetValue())\n            bt = bt.GetRight();\n        else\n            return bt.GetValue();\n    }\n}",
+        "hints": [
+         "قف عند الجذر. إذا كانت القيمتان أصغر منه، أين السلف المشترك؟",
+         "متى تفترق الطريقان إلى `a` وإلى `b`؟",
+         "تتوقّف عند أول خلية لا تقع القيمتان فيها في الجهة نفسها."
+        ],
+        "efficiency": "`O(h)`: مسار واحد من الجذر حتى مكان الافتراق.",
+        "tests": [
+         {
+          "given": "قيمتان على جهتي الجذر: 10 و80",
+          "result": "`50`"
+         },
+         {
+          "given": "إحداهما سلف للثانية: 70 و60",
+          "result": "`70`"
+         },
+         {
+          "given": "القيمتان متساويتان: 40 و40",
+          "result": "`40`"
+         }
+        ],
+        "mistakes": [
+         "افتراض أنّ `a` أصغر من `b`: الشرط يجب أن يعمل بالترتيبين.",
+         "كتابة `>=` بدل `>`: عند 70 و80 ننزل من 70 إلى 80، مع أنّ الجواب هو 70."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: إذا كانت القيمتان أصغر من قيمة الخلية فهما في يسارها: ننزل إلى اليسار. إذا كانتا أكبر منها ننزل إلى اليمين. خلاف ذلك: كل قيمة في جهة، أو إحداهما هي الخلية نفسها. هذه أسفل خلية مشتركة. الحلقة while (true) بلا شرط توقّف: نخرج منها بالأمر return فقط. وهي تنتهي دائمًا، لأنّ القيمتين موجودتان."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m07-l95-p93",
+     "title": "متقدّم",
+     "order": 3,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 257,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تغيّر شجرة بحث أو تدمج شجرتين، وأن تستعمل ترتيب \u2066Inorder\u2069 للوصول إلى نجاعة أفضل.",
+     "keywords": [
+      "بنك التمارين",
+      "حذف بحسب شرط",
+      "أصغر فرق",
+      "دمج شجرتي بحث"
+     ],
+     "blocks": [
+      {
+       "id": "m07-l95-p93-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — حذف كل القيم الأكبر من \u2066x\u2069",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تحذف من شجرة بحث "
+        },
+        {
+         "text": "كل",
+         "style": "strong"
+        },
+        {
+         "text": " القيم الأكبر من "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": "، وتعيد جذر الشجرة الباقية. لا تستعمل "
+        },
+        {
+         "text": "DeleteFromBST",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static BinNode<int> DeleteGreater(BinNode<int> bt, int x)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 (قد تكون فارغة) وعدد \u2066x\u2069."
+        ],
+        [
+         "المطلوب",
+         "جذر شجرة بحث فيها فقط القيم التي ليست أكبر من \u2066x\u2069. قد يكون الجذر الجديد خلية أخرى أو \u2066null\u2069."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. الخلايا الكبيرة تُحذف من الشجرة نفسها. نستدعي هكذا: \u2066bt = DeleteGreater(bt, x);\u2069."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           [
+            70,
+            60,
+            80
+           ]
+          ],
+          "label": "قبل: \u2066x = 60\u2069",
+          "hi": [
+           "R",
+           "RR"
+          ]
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           60
+          ],
+          "label": "بعد: 60 أخذت مكان 70",
+          "hi": [
+           "R"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (قبل: \u2066x = 60\u2069)؛ شجرة ثنائية (بعد: 60 أخذت مكان 70)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: حذف كل القيم الأكبر من \u2066x\u2069",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الشجرة الفارغة تعيد "
+          },
+          {
+           "text": "null",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "خلية أكبر من "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": ": هي وكل يمينها يُحذفان. الجواب هو تنظيف يسارها."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "خلية ليست أكبر من "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": ": تبقى هي ويسارها، وننظّف يمينها ونربطه من جديد."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static BinNode<int> DeleteGreater(BinNode<int> bt, int x)\n{\n    if (bt == null)\n        return null;\n    if (bt.GetValue() > x)\n        return DeleteGreater(bt.GetLeft(), x);\n    bt.SetRight(DeleteGreater(bt.GetRight(), x));\n    return bt;\n}",
+        "hints": [
+         "إذا كانت قيمة الجذر أكبر من `x`، ماذا تعرف عن كل يمينه؟",
+         "في هذه الحالة أي شجرة تبقى بعد حذف الجذر وكل يمينه؟ هل هي نظيفة؟",
+         "إذا كانت قيمة الجذر ليست أكبر من `x`، فاليسار سليم كله. أين قد توجد قيم للحذف؟"
+        ],
+        "efficiency": "`O(h)`: عند كل خلية استدعاء **واحد** فقط، إلى اليسار أو إلى اليمين. نحذف أجزاء كاملة بلا زيارتها.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "تبقى فارغة"
+         },
+         {
+          "given": "`x = 45`: الجذر نفسه يُحذف",
+          "result": "الجذر الجديد 30، وابناه 10 و40"
+         },
+         {
+          "given": "`x = 5`: كل القيم أكبر",
+          "result": "تصير الشجرة فارغة"
+         },
+         {
+          "given": "`x = 80`: لا قيمة أكبر",
+          "result": "لا تتغيّر الشجرة"
+         }
+        ],
+        "mistakes": [
+         "كتابة `return bt.GetLeft();` لخلية كبيرة: في يسارها قد توجد أيضًا قيم أكبر من `x`. عند `x = 35` يبقى 40.",
+         "كتابة `return null;` لخلية كبيرة: نخسر القيم الصغيرة التي في يسارها."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الشجرة الفارغة تعيد null. خلية أكبر من x: هي وكل يمينها يُحذفان. الجواب هو تنظيف يسارها. خلية ليست أكبر من x: تبقى هي ويسارها، وننظّف يمينها ونربطه من جديد."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — أصغر فرق بين قيمتين",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تعيد "
+        },
+        {
+         "text": "أصغر فرق",
+         "style": "strong"
+        },
+        {
+         "text": " بين أي قيمتين في شجرة بحث. يجوز استعمال "
+        },
+        {
+         "text": "Size",
+         "dir": "ltr"
+        },
+        {
+         "text": " و "
+        },
+        {
+         "text": "Inorder",
+         "dir": "ltr"
+        },
+        {
+         "text": " (التي تنسخ إلى مصفوفة) من الوحدة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int MinDiff(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 فيها خليتان على الأقل."
+        ],
+        [
+         "المطلوب",
+         "أصغر فرق، وهو عدد غير سالب."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تنسخ القيم إلى مصفوفة، والشجرة لا تتغيّر."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           20,
+           [
+            10,
+            4,
+            17
+           ],
+           [
+            40,
+            28,
+            null
+           ]
+          ],
+          "label": "الجواب 3: الفرق بين 17 و20",
+          "hi": [
+           "",
+           "LR"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (الجواب 3: الفرق بين 17 و20)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أصغر فرق بين قيمتين",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "Inorder",
+           "dir": "ltr"
+          },
+          {
+           "text": " يعطي القيم مرتّبة ترتيبًا تصاعديًا."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "في مصفوفة مرتّبة أقرب قيمة لكل خانة هي في الخانة المجاورة. لذلك نفحص الأزواج المتجاورة فقط."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نبدأ من الفرق بين أول خانتين، ونكمل من الخانة 2."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int MinDiff(BinNode<int> bt)\n{\n    int[] arr = new int[Size(bt)];\n    Inorder(bt, arr, 0);\n    int min = arr[1] - arr[0];\n    for (int i = 2; i < arr.Length; i++)\n        min = Math.Min(min, arr[i] - arr[i - 1]);\n    return min;\n}",
+        "hints": [
+         "هل يكفي أن نقارن كل أب بابنيه؟ انظر إلى 17 و20 في الرسم.",
+         "كيف نحصل على القيم مرتّبة؟",
+         "في مصفوفة مرتّبة، أي أزواج تكفي للفحص؟"
+        ],
+        "efficiency": "`O(n)`: نمشّط الشجرة مرتين (العدد ثم النسخ)، ثم نمرّ على المصفوفة مرة. مقارنة كل زوج من القيم كانت ستكلّف `O(n²)`.",
+        "tests": [
+         {
+          "given": "خليتان: 5 و9",
+          "result": "`4`"
+         },
+         {
+          "given": "قيمة مكرّرة: 5 وابنها الأيمن 5",
+          "result": "`0`"
+         },
+         {
+          "given": "قيم سالبة: `-10` و `-4` و 1",
+          "result": "`5`"
+         }
+        ],
+        "mistakes": [
+         "مقارنة كل أب بابنيه فقط: في الرسم نحصل على 6 بدل 3."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: Inorder يعطي القيم مرتّبة ترتيبًا تصاعديًا. في مصفوفة مرتّبة أقرب قيمة لكل خانة هي في الخانة المجاورة. لذلك نفحص الأزواج المتجاورة فقط. نبدأ من الفرق بين أول خانتين، ونكمل من الخانة 2."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b13",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — دمج شجرتي بحث",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b14",
+       "type": "text",
+       "spans": [
+        {
+         "text": "معطاة شجرتا بحث لا توجد قيمة مشتركة بينهما. اكتب عملية تبني شجرة بحث "
+        },
+        {
+         "text": "جديدة ومتوازنة",
+         "style": "strong"
+        },
+        {
+         "text": " فيها كل القيم. يجوز استعمال "
+        },
+        {
+         "text": "Size",
+         "dir": "ltr"
+        },
+        {
+         "text": " و "
+        },
+        {
+         "text": "Inorder",
+         "dir": "ltr"
+        },
+        {
+         "text": " من الوحدة، و "
+        },
+        {
+         "text": "FromSorted",
+         "dir": "ltr"
+        },
+        {
+         "text": " من درس «الشكل يحدّد النجاعة»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static BinNode<int> MergeBST(BinNode<int> t1, BinNode<int> t2)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b16",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرتا بحث \u2066t1\u2069 و \u2066t2\u2069. قد تكون إحداهما فارغة أو كلتاهما. كل القيم مختلفة."
+        ],
+        [
+         "المطلوب",
+         "جذر شجرة بحث جديدة متوازنة."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. الشجرتان لا تتغيّران، وكل خلايا النتيجة جديدة."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b17",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           20,
+           10,
+           30
+          ],
+          "label": "\u2066t1\u2069"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           25,
+           15,
+           null
+          ],
+          "label": "\u2066t2\u2069"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           20,
+           [
+            10,
+            null,
+            15
+           ],
+           [
+            25,
+            null,
+            30
+           ]
+          ],
+          "label": "النتيجة"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (\u2066t1\u2069)؛ شجرة ثنائية (\u2066t2\u2069)؛ شجرة ثنائية (النتيجة)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-b18",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: دمج شجرتي بحث",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "ننسخ كل شجرة إلى مصفوفة بتمشيط "
+          },
+          {
+           "text": "Inorder",
+           "dir": "ltr"
+          },
+          {
+           "text": ": المصفوفتان مرتّبتان."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "ندمجهما: في كل خطوة نقارن أول قيمة باقية في كل مصفوفة، ونأخذ الأصغر. إذا انتهت إحدى المصفوفتين نأخذ من الثانية."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نبني من المصفوفة المرتّبة شجرة متوازنة بالعملية "
+          },
+          {
+           "text": "FromSorted",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static BinNode<int> MergeBST(BinNode<int> t1, BinNode<int> t2)\n{\n    int[] A = new int[Size(t1)];\n    Inorder(t1, A, 0);\n    int[] B = new int[Size(t2)];\n    Inorder(t2, B, 0);\n\n    int[] C = new int[A.Length + B.Length];\n    int a = 0, b = 0;\n    for (int i = 0; i < C.Length; i++)\n    {\n        if (b == B.Length || (a < A.Length && A[a] < B[b]))\n        {\n            C[i] = A[a];\n            a++;\n        }\n        else\n        {\n            C[i] = B[b];\n            b++;\n        }\n    }\n    return FromSorted(C, 0, C.Length - 1);\n}",
+        "hints": [
+         "لماذا لا يكفي أن نُدخل قيم `t2` إلى `t1`؟ اقرأ كلمة «جديدة» وكلمة «متوازنة».",
+         "حوّل كل شجرة إلى مصفوفة مرتّبة. ماذا نعمل بمصفوفتين مرتّبتين؟",
+         "ادمجهما إلى مصفوفة مرتّبة واحدة، كما تدمج سلسلتين مرتّبتين، ثم ابنِ منها شجرة."
+        ],
+        "efficiency": "`O(n + m)`، حيث `n` و `m` عدد خلايا الشجرتين: النسخ والدمج والبناء، كل منها يمرّ على كل قيمة عددًا ثابتًا من المرات.",
+        "tests": [
+         {
+          "given": "الشجرتان فارغتان",
+          "result": "شجرة فارغة"
+         },
+         {
+          "given": "`t1` فارغة و `t2` خلية واحدة 7",
+          "result": "خلية جديدة قيمتها 7"
+         },
+         {
+          "given": "كل قيم `t1` أصغر: 1 و2، و `t2` خلية 9",
+          "result": "الجذر 2 وابناه 1 و9"
+         }
+        ],
+        "mistakes": [
+         "المقارنة `A[a] < B[b]` بلا فحص أنّ `b` لم يصل إلى نهاية `B`: نخرج من حدود المصفوفة.",
+         "إدخال القيم المرتّبة بالعملية `ToBST`: تخرج سلسلة، والبناء `O(n²)`."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: ننسخ كل شجرة إلى مصفوفة بتمشيط Inorder: المصفوفتان مرتّبتان. ندمجهما: في كل خطوة نقارن أول قيمة باقية في كل مصفوفة، ونأخذ الأصغر. إذا انتهت إحدى المصفوفتين نأخذ من الثانية. نبني من المصفوفة المرتّبة شجرة متوازنة بالعملية FromSorted."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m07-l95-p94",
+     "title": "مستوى البجروت",
+     "order": 4,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 257,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تحلّ سؤالًا من عدّة بنود على شجرة بحث: كتابة، تعليل ونجاعة.",
+     "keywords": [
+      "بنك التمارين",
+      "مستوى البجروت",
+      "مرتبة",
+      "احتواء",
+      "نجاعة"
+     ],
+     "blocks": [
+      {
+       "id": "m07-l95-p94-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "أسئلة كتبناها بأسلوب أسئلة الامتحان. هي "
+        },
+        {
+         "text": "ليست",
+         "style": "strong"
+        },
+        {
+         "text": " أسئلة رسمية."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — علامات المتسابقين ومراتبهم",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "شجرة بحث تحفظ علامات متسابقين، وكل العلامات مختلفة. "
+        },
+        {
+         "text": "مرتبة",
+         "style": "strong"
+        },
+        {
+         "text": " العلامة الكبرى 1، والتي بعدها 2، وهكذا. أ. بأي ترتيب يجب أن نزور الخلايا حتى نلتقي العلامات من الكبرى إلى الصغرى؟ ب. اكتب عملية تستبدل كل علامة بمرتبتها، في تمشيط "
+        },
+        {
+         "text": "واحد",
+         "style": "strong"
+        },
+        {
+         "text": ". ج. هل تبقى الشجرة شجرة بحث؟"
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void ReplaceByRank(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b05",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة بحث \u2066bt\u2069 قيمها لا تتكرّر (قد تكون فارغة)."
+        ],
+        [
+         "المطلوب",
+         "العملية لا تعيد شيئًا. في كل خلية تصير القيمة مرتبتها."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. شكل الشجرة لا يتغيّر، لكنّ العلامات نفسها تضيع."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b06",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           70,
+           [
+            55,
+            40,
+            60
+           ],
+           [
+            90,
+            80,
+            null
+           ]
+          ],
+          "label": "قبل: علامات"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           3,
+           [
+            5,
+            6,
+            4
+           ],
+           [
+            1,
+            2,
+            null
+           ]
+          ],
+          "label": "بعد: مراتب"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (قبل: علامات)؛ شجرة ثنائية (بعد: مراتب)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b07",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: علامات المتسابقين ومراتبهم",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "البند أ: اليمين، ثم الأب، ثم اليسار. هذا "
+          },
+          {
+           "text": "Inorder",
+           "dir": "ltr"
+          },
+          {
+           "text": " معكوس."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "البند ب: العملية المساعدة "
+          },
+          {
+           "text": "Rank",
+           "dir": "ltr"
+          },
+          {
+           "text": " تتلقّى "
+          },
+          {
+           "text": "count",
+           "dir": "ltr"
+          },
+          {
+           "text": "، عدد العلامات الأكبر التي زرناها."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نعالج اليمين ونحفظ العدد الجديد. نزيده بواحد، ونكتبه في الخلية. ثم نمرّره إلى اليسار."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "الشجرة الفارغة تعيد "
+          },
+          {
+           "text": "count",
+           "dir": "ltr"
+          },
+          {
+           "text": " كما تلقّته."
+          }
+         ]
+        },
+        {
+         "id": "s5",
+         "text": [
+          {
+           "text": "البند ج: لا، إذا كان في الشجرة أكثر من خلية. العلامة الأصغر في اليسار أخذت مرتبة "
+          },
+          {
+           "text": "أكبر",
+           "style": "strong"
+          },
+          {
+           "text": "، فانعكس الترتيب."
+          }
+         ]
+        }
+       ],
+       "result": [
+        {
+         "text": "أ. يمين، أب، يسار. ج. لا: في اليسار مراتب أكبر من مرتبة الأب."
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "// count: كم قيمة أكبر رأينا حتى الآن. تعيد العملية العدد بعد هذه الشجرة الفرعية\npublic static int Rank(BinNode<int> bt, int count)\n{\n    if (bt == null)\n        return count;\n    count = Rank(bt.GetRight(), count);\n    count++;\n    bt.SetValue(count);\n    return Rank(bt.GetLeft(), count);\n}\n\npublic static void ReplaceByRank(BinNode<int> bt)\n{\n    Rank(bt, 0);\n}",
+        "hints": [
+         "`InOrder` يزور من الصغرى إلى الكبرى. ماذا تبدّل فيه؟",
+         "حين نصل إلى خلية، مرتبتها هي عدد العلامات الأكبر التي زرناها، زائد 1. كيف ينتقل هذا العدد بين الاستدعاءات؟",
+         "عملية مساعدة تتلقّى العدد قبل الشجرة الفرعية، **وتعيد** العدد بعدها."
+        ],
+        "efficiency": "`O(n)`: كل خلية تُزار مرة واحدة. لو حسبنا لكل خلية من جديد كم علامة أكبر منها في كل الشجرة لوصلنا إلى `O(n²)`.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "تبقى فارغة"
+         },
+         {
+          "given": "متسابق واحد علامته 70",
+          "result": "مرتبته 1"
+         },
+         {
+          "given": "سلسلة إلى اليمين: 60 ثم 75 ثم 90",
+          "result": "تصير 3 ثم 2 ثم 1"
+         }
+        ],
+        "mistakes": [
+         "استدعاء `Rank(bt.GetRight(), count);` بلا حفظ الجواب: الخلية لا تعرف كم علامة أكبر منها زرنا.",
+         "تغيير القيمة قبل معالجة اليمين: يختلّ الترقيم."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: البند أ: اليمين، ثم الأب، ثم اليسار. هذا Inorder معكوس. البند ب: العملية المساعدة Rank تتلقّى count، عدد العلامات الأكبر التي زرناها. نعالج اليمين ونحفظ العدد الجديد. نزيده بواحد، ونكتبه في الخلية. ثم نمرّره إلى اليسار. الشجرة الفارغة تعيد count كما تلقّته. البند ج: لا، إذا كان في الشجرة أكثر من خلية. العلامة الأصغر في اليسار أخذت مرتبة أكبر، فانعكس الترتيب."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b08",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — هل كل قيم الشجرة الأولى في الثانية؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b09",
+       "type": "text",
+       "spans": [
+        {
+         "text": "معطاة شجرتا بحث "
+        },
+        {
+         "text": "t1",
+         "dir": "ltr"
+        },
+        {
+         "text": " و "
+        },
+        {
+         "text": "t2",
+         "dir": "ltr"
+        },
+        {
+         "text": "، في كل واحدة القيم لا تتكرّر. أ. اكتب عملية تفحص هل كل قيمة في "
+        },
+        {
+         "text": "t1",
+         "dir": "ltr"
+        },
+        {
+         "text": " موجودة أيضًا في "
+        },
+        {
+         "text": "t2",
+         "dir": "ltr"
+        },
+        {
+         "text": ". يجوز استعمال "
+        },
+        {
+         "text": "ExistsInBST",
+         "dir": "ltr"
+        },
+        {
+         "text": ". ب. في "
+        },
+        {
+         "text": "t1",
+         "dir": "ltr"
+        },
+        {
+         "text": " يوجد "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " خلايا وفي "
+        },
+        {
+         "text": "t2",
+         "dir": "ltr"
+        },
+        {
+         "text": " يوجد "
+        },
+        {
+         "text": "m",
+         "dir": "ltr"
+        },
+        {
+         "text": " خلايا. ما نجاعة الحل إذا كانت "
+        },
+        {
+         "text": "t2",
+         "dir": "ltr"
+        },
+        {
+         "text": " متوازنة، وإذا كانت سلسلة؟"
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b10",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool AllIn(BinNode<int> t1, BinNode<int> t2)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b11",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرتا بحث \u2066t1\u2069 و \u2066t2\u2069 (قد تكونان فارغتين)."
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 إذا كانت كل قيم \u2066t1\u2069 موجودة في \u2066t2\u2069. إذا كانت \u2066t1\u2069 فارغة: \u2066true\u2069."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b12",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "مثال جوابه \u2066true\u2069",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           40,
+           10,
+           60
+          ],
+          "label": "\u2066t1\u2069"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           60,
+           [
+            30,
+            10,
+            40
+           ],
+           80
+          ],
+          "label": "\u2066t2\u2069: فيها 10 و40 و60",
+          "hi": [
+           "",
+           "LL",
+           "LR"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (\u2066t1\u2069)؛ شجرة ثنائية (\u2066t2\u2069: فيها 10 و40 و60)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b13",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: هل كل قيم الشجرة الأولى في الثانية؟",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "إذا كانت "
+          },
+          {
+           "text": "t1",
+           "dir": "ltr"
+          },
+          {
+           "text": " فارغة: "
+          },
+          {
+           "text": "true",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نبحث عن قيمة جذر "
+          },
+          {
+           "text": "t1",
+           "dir": "ltr"
+          },
+          {
+           "text": " في كل "
+          },
+          {
+           "text": "t2",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نطلب الشيء نفسه من جهتي "
+          },
+          {
+           "text": "t1",
+           "dir": "ltr"
+          },
+          {
+           "text": "، و "
+          },
+          {
+           "text": "t2",
+           "dir": "ltr"
+          },
+          {
+           "text": " تبقى نفسها في كل استدعاء."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "البند ب: لكل خلية من "
+          },
+          {
+           "text": "n",
+           "dir": "ltr"
+          },
+          {
+           "text": " خلايا بحث واحد نجاعته "
+          },
+          {
+           "text": "O(h)",
+           "dir": "ltr"
+          },
+          {
+           "text": "، حيث "
+          },
+          {
+           "text": "h",
+           "dir": "ltr"
+          },
+          {
+           "text": " ارتفاع "
+          },
+          {
+           "text": "t2",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "result": [
+        {
+         "text": "ب. إذا كانت "
+        },
+        {
+         "text": "t2",
+         "dir": "ltr"
+        },
+        {
+         "text": " متوازنة: "
+        },
+        {
+         "text": "O(n log m)",
+         "dir": "ltr"
+        },
+        {
+         "text": ". إذا كانت سلسلة: "
+        },
+        {
+         "text": "O(n * m)",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool AllIn(BinNode<int> t1, BinNode<int> t2)\n{\n    if (t1 == null)\n        return true;\n    return ExistsInBST(t2, t1.GetValue())\n        && AllIn(t1.GetLeft(), t2)\n        && AllIn(t1.GetRight(), t2);\n}",
+        "hints": [
+         "أي شجرة نمشّط كلها، وفي أي شجرة نبحث؟",
+         "هل يجب أن تكون القيمة في المكان نفسه في الشجرتين؟ انظر إلى 40 في الرسم.",
+         "سؤال «هل كل»: الخلية الحالية، والجهة اليسرى، والجهة اليمنى، كلها بالعلامة `&&`. و `t2` تُمرَّر دائمًا كاملة."
+        ],
+        "efficiency": "`O(n * h)`، حيث `n` عدد خلايا `t1` و `h` ارتفاع `t2`: بحث واحد لكل خلية من `t1`.",
+        "tests": [
+         {
+          "given": "`t1` فارغة",
+          "result": "`True`"
+         },
+         {
+          "given": "`t2` فارغة و `t1` فيها خلية",
+          "result": "`False`"
+         },
+         {
+          "given": "قيمة واحدة ناقصة: 99 في `t1`",
+          "result": "`False`"
+         }
+        ],
+        "mistakes": [
+         "النزول في الشجرتين معًا، مثل `AllIn(t1.GetLeft(), t2.GetLeft())`: القيمة 40 هي جذر `t1`، لكنّها في مكان آخر في `t2`."
+        ],
+        "alternative": {
+         "why": "ننسخ كل شجرة إلى مصفوفة مرتّبة بتمشيط `Inorder`، ثم نمشي في المصفوفتين معًا بلا رجوع. النجاعة `O(n + m)` لكل شكل، مقابل ذاكرة إضافية للمصفوفتين.",
+         "code": "public static bool AllIn(BinNode<int> t1, BinNode<int> t2)\n{\n    int[] A = new int[Size(t1)];\n    Inorder(t1, A, 0);\n    int[] B = new int[Size(t2)];\n    Inorder(t2, B, 0);\n    int b = 0;\n    for (int a = 0; a < A.Length; a++)\n    {\n        while (b < B.Length && B[b] < A[a])\n            b++;\n        if (b == B.Length || B[b] != A[a])\n            return false;\n    }\n    return true;\n}"
+        }
+       },
+       "fallback": {
+        "text": "حل السؤال: إذا كانت t1 فارغة: true. نبحث عن قيمة جذر t1 في كل t2. نطلب الشيء نفسه من جهتي t1، و t2 تبقى نفسها في كل استدعاء. البند ب: لكل خلية من n خلايا بحث واحد نجاعته O(h)، حيث h ارتفاع t2."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b14",
+       "type": "heading",
+       "level": 3,
+       "text": "سؤال فهم: حفظ شجرة في مصفوفة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b15",
+       "type": "text",
+       "spans": [
+        {
+         "text": "نسخنا قيم شجرة البحث التي في الرسم إلى المصفوفة "
+        },
+        {
+         "text": "PreA",
+         "dir": "ltr"
+        },
+        {
+         "text": " بترتيب "
+        },
+        {
+         "text": "Preorder",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم نفّذنا البرنامج التالي:"
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b16",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "الشجرة الأصلية",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           50,
+           [
+            30,
+            10,
+            40
+           ],
+           [
+            70,
+            60,
+            80
+           ]
+          ],
+          "label": "\u2066Preorder\u2069: \u2066[50,30,10,40,70,60,80]\u2069"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (\u2066Preorder\u2069: \u2066[50,30,10,40,70,60,80]\u2069)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b17",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void Main()\n{\n    int[] PreA = { 50, 30, 10, 40, 70, 60, 80 };\n    BinNode<int> t = ToBST(PreA);\n    PreOrder(t);\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-b18",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "ما العلاقة بين الشجرة الجديدة \u2066t\u2069 والشجرة الأصلية؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "القيم نفسها، لكنّ \u2066t\u2069 سلسلة"
+         },
+         {
+          "id": "o2",
+          "text": "القيم نفسها، لكنّ جذر \u2066t\u2069 هو 40"
+         },
+         {
+          "id": "o3",
+          "text": "القيم نفسها والشكل نفسه، والخلايا جديدة",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "\u2066t\u2069 ليست شجرة بحث"
+         }
+        ],
+        "feedback": {
+         "explanation": "في \u2066Preorder\u2069 كل أب يسبق كل ما تحته. لذلك حين نُدخل قيمة يكون كل أسلافها قد دخلوا، فتنزل في المسار نفسه إلى المكان نفسه. مع \u2066Inorder\u2069 كنّا سنحصل على سلسلة.",
+         "hints": [
+          "أدخِل القيم على ورقة واحدة بعد الأخرى وارسم."
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "899271d-m07-l08",
    "title": "أسئلة وتمارين",
-   "order": 10,
+   "order": 11,
    "pages": [
     {
      "id": "899271d-m07-l08-p01",
@@ -10453,15 +12946,15 @@ const m07: ContentModule = {
         "code": "public static void Main()\n{\n    int[] A = { 40, 20, 60, 10, 30 };\n    BinNode<int> bt = ToBST(A);\n    InsertIntoBST(bt, 25);\n    InsertIntoBST(bt, 50);\n    PreOrder(bt);\n}",
         "program": "public static void Main()\n{\n    int[] A = { 40, 20, 60, 10, 30 };\n    BinNode<int> bt = ToBST(A);\n    InsertIntoBST(bt, 25);\n    InsertIntoBST(bt, 50);\n    PreOrder(bt);\n}\n\npublic static BinNode<int> ToBST(int[] A)\n{\n    BinNode<int> bt = new BinNode<int>(A[0]);\n    for (int i = 1; i < A.Length; i++)\n        InsertIntoBST(bt, A[i]);// لاحظ أنّ إضافة كلّ قيمة جديدة تبدأ عند الجذر\n    return bt;\n}\npublic static void InsertIntoBST(BinNode<int> bt, int Value)\n{\n    if (bt.GetValue() > Value)\n    {\n        if (bt.GetLeft() == null)\n            bt.SetLeft(new BinNode<int>(Value));\n        else\n            InsertIntoBST(bt.GetLeft(), Value);\n    }\n    else\n    {\n        if (bt.GetRight() == null)\n            bt.SetRight(new BinNode<int>(Value));\n        else\n            InsertIntoBST(bt.GetRight(), Value);\n    }\n}\npublic static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \"); // نطبع قيمة الأب أوّلا\n    PreOrder (bt.GetLeft());// ثمّ نطبع قيمة الولد الأيسر\n    PreOrder (bt.GetRight());// ثمّ نطبع قيمة الولد الأيمن\n}\npublic static void InOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    InOrder(bt.GetLeft());\n    Console.Write(bt.GetValue() + \" \");\n    InOrder(bt.GetRight());\n}\npublic static void PostOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    PostOrder (bt.GetLeft());\n    PostOrder (bt.GetRight());\n    Console.Write(bt.GetValue() + \" \");\n}",
         "out": "40 20 10 30 25 60 50 ",
-        "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"`A = {40, 20, 60, 10, 30}`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["40","20","60","10","30"]}]]}]},
-{"l":4,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `40`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["40","20","60","10","30"]}],["bt",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"bin","v":"40","l":3,"r":4},{"id":3,"k":"bin","v":"20","l":5,"r":6},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"10","l":null,"r":null},{"id":6,"k":"bin","v":"30","l":null,"r":null}]},
+        "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"\`A = {40, 20, 60, 10, 30}\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["40","20","60","10","30"]}]]}]},
+{"l":4,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`40\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["40","20","60","10","30"]}],["bt",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"bin","v":"40","l":3,"r":4},{"id":3,"k":"bin","v":"20","l":5,"r":6},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"10","l":null,"r":null},{"id":6,"k":"bin","v":"30","l":null,"r":null}]},
 {"l":5,"n":"","o":0,"h":[{"id":2,"k":"bin","v":"40","l":3,"r":4},{"id":3,"k":"bin","v":"20","l":5,"r":6},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"10","l":null,"r":null},{"id":6,"k":"bin","v":"30","l":7,"r":null},{"id":7,"k":"bin","v":"25","l":null,"r":null}]},
 {"l":6,"n":"","o":0,"h":[{"id":2,"k":"bin","v":"40","l":3,"r":4},{"id":3,"k":"bin","v":"20","l":5,"r":6},{"id":4,"k":"bin","v":"60","l":8,"r":null},{"id":5,"k":"bin","v":"10","l":null,"r":null},{"id":6,"k":"bin","v":"30","l":7,"r":null},{"id":7,"k":"bin","v":"25","l":null,"r":null},{"id":8,"k":"bin","v":"50","l":null,"r":null}]},
 {"l":7,"n":"","o":21},
 {"l":8,"n":"ينتهي البرنامج.","o":21}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (7 خطوة)؛ ناتج البرنامج: 40 20 10 30 25 60 50."
@@ -10629,18 +13122,18 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `Secret` مع `bt` = الخلية التي قيمتها `50`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"bin","v":"20","l":null,"r":null},{"id":2,"k":"bin","v":"10","l":null,"r":1},{"id":3,"k":"bin","v":"40","l":null,"r":null},{"id":4,"k":"bin","v":"30","l":2,"r":3},{"id":5,"k":"bin","v":"60","l":null,"r":null},{"id":6,"k":"bin","v":"80","l":null,"r":null},{"id":7,"k":"bin","v":"70","l":5,"r":6},{"id":8,"k":"bin","v":"50","l":4,"r":7}]},
-{"l":3,"n":"الشرط `bt.GetLeft() == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `Secret` مع `bt` = الخلية التي قيمتها `30`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt.GetLeft() == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `Secret` مع `bt` = الخلية التي قيمتها `10`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":3,"n":"الشرط `bt.GetLeft() == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `Secret` تُعيد `10`.","o":0},
-{"l":5,"n":"العملية `Secret` تُعيد `10`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":5,"n":"العملية `Secret` تُعيد `10`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":8}]]}]},
-{"l":0,"n":"نطبع: `10`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Secret\` مع \`bt\` = الخلية التي قيمتها \`50\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"bin","v":"20","l":null,"r":null},{"id":2,"k":"bin","v":"10","l":null,"r":1},{"id":3,"k":"bin","v":"40","l":null,"r":null},{"id":4,"k":"bin","v":"30","l":2,"r":3},{"id":5,"k":"bin","v":"60","l":null,"r":null},{"id":6,"k":"bin","v":"80","l":null,"r":null},{"id":7,"k":"bin","v":"70","l":5,"r":6},{"id":8,"k":"bin","v":"50","l":4,"r":7}]},
+{"l":3,"n":"الشرط \`bt.GetLeft() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Secret\` مع \`bt\` = الخلية التي قيمتها \`30\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt.GetLeft() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Secret\` مع \`bt\` = الخلية التي قيمتها \`10\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`bt.GetLeft() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Secret\` تُعيد \`10\`.","o":0},
+{"l":5,"n":"العملية \`Secret\` تُعيد \`10\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":4}]]}]},
+{"l":5,"n":"العملية \`Secret\` تُعيد \`10\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Secret","vars":[["bt",{"t":"ref","id":8}]]}]},
+{"l":0,"n":"نطبع: \`10\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (10 خطوة)؛ ناتج البرنامج: 10."
@@ -10762,43 +13255,43 @@ const m07: ContentModule = {
         "program": "public static void Path(BinNode<int> bt, int Value)\n{\n    while (bt != null)\n    {\n        Console.Write(bt.GetValue() + \" \");\n        if (bt.GetValue() == Value)\n            return;\n        if (bt.GetValue() > Value)\n            bt = bt.GetLeft();\n        else\n            bt = bt.GetRight();\n    }\n    Console.Write(\"X\");\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n    Path(bt, 60);\n    Console.WriteLine();\n    Path(bt, 35);\n    Console.WriteLine();\n}",
         "given": "الشجرة `bt` المرسومة أعلاه، والاستدعاءان `Path(bt, 60)` ثم `Path(bt, 35)`.",
         "out": "50 70 60 \n50 30 40 X\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `Path` مع `bt` = الخلية التي قيمتها `50`، `Value = 60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"60"}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"80","l":null,"r":null},{"id":6,"k":"bin","v":"70","l":4,"r":5},{"id":7,"k":"bin","v":"50","l":3,"r":6}]},
-{"l":3,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":5,"n":"نطبع: `50 ` (بلا سطر جديد).","o":3},
-{"l":6,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":3},
-{"l":8,"n":"الشرط `bt.GetValue() > Value` غير صحيح: ننتقل إلى `else`.","o":3},
-{"l":11,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `70`.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"60"}]]}]},
-{"l":3,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":3},
-{"l":5,"n":"نطبع: `70 ` (بلا سطر جديد).","o":6},
-{"l":6,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":6},
-{"l":8,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":6},
-{"l":9,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `60`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}]]}]},
-{"l":3,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":6},
-{"l":5,"n":"نطبع: `60 ` (بلا سطر جديد).","o":9},
-{"l":6,"n":"الشرط `bt.GetValue() == Value` صحيح: ننفّذ ما بعد `if`.","o":9},
-{"l":7,"n":"نخرج من العملية `Path`.","o":9},
-{"l":1,"n":"تبدأ العملية `Path` مع `bt` = الخلية التي قيمتها `50`، `Value = 35`.","o":10,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":3,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":10},
-{"l":5,"n":"نطبع: `50 ` (بلا سطر جديد).","o":13},
-{"l":6,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":13},
-{"l":8,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":13},
-{"l":9,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `30`.","o":13,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":3,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":13},
-{"l":5,"n":"نطبع: `30 ` (بلا سطر جديد).","o":16},
-{"l":6,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":16},
-{"l":8,"n":"الشرط `bt.GetValue() > Value` غير صحيح: ننتقل إلى `else`.","o":16},
-{"l":11,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `40`.","o":16,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":3,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":16},
-{"l":5,"n":"نطبع: `40 ` (بلا سطر جديد).","o":19},
-{"l":6,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":19},
-{"l":8,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":19},
-{"l":9,"n":"`bt` يشير الآن إلى `null`.","o":19,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"null"}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":3,"n":"الشرط `bt != null` غير صحيح: نخرج من الحلقة.","o":19},
-{"l":13,"n":"نطبع: `X` (بلا سطر جديد).","o":20},
-{"l":14,"n":"تنتهي العملية `Path` ونعود إلى من استدعاها.","o":20},
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Path\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"60"}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"80","l":null,"r":null},{"id":6,"k":"bin","v":"70","l":4,"r":5},{"id":7,"k":"bin","v":"50","l":3,"r":6}]},
+{"l":3,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":5,"n":"نطبع: \`50 \` (بلا سطر جديد).","o":3},
+{"l":6,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":3},
+{"l":8,"n":"الشرط \`bt.GetValue() > Value\` غير صحيح: ننتقل إلى \`else\`.","o":3},
+{"l":11,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`70\`.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"60"}]]}]},
+{"l":3,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":3},
+{"l":5,"n":"نطبع: \`70 \` (بلا سطر جديد).","o":6},
+{"l":6,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":6},
+{"l":8,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":6},
+{"l":9,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`60\`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}]]}]},
+{"l":3,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":6},
+{"l":5,"n":"نطبع: \`60 \` (بلا سطر جديد).","o":9},
+{"l":6,"n":"الشرط \`bt.GetValue() == Value\` صحيح: ننفّذ ما بعد \`if\`.","o":9},
+{"l":7,"n":"نخرج من العملية \`Path\`.","o":9},
+{"l":1,"n":"تبدأ العملية \`Path\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 35\`.","o":10,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":3,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":10},
+{"l":5,"n":"نطبع: \`50 \` (بلا سطر جديد).","o":13},
+{"l":6,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":13},
+{"l":8,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":13},
+{"l":9,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`30\`.","o":13,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":3,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":13},
+{"l":5,"n":"نطبع: \`30 \` (بلا سطر جديد).","o":16},
+{"l":6,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":16},
+{"l":8,"n":"الشرط \`bt.GetValue() > Value\` غير صحيح: ننتقل إلى \`else\`.","o":16},
+{"l":11,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`40\`.","o":16,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":3,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":16},
+{"l":5,"n":"نطبع: \`40 \` (بلا سطر جديد).","o":19},
+{"l":6,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":19},
+{"l":8,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":19},
+{"l":9,"n":"\`bt\` يشير الآن إلى \`null\`.","o":19,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"Path","vars":[["bt",{"t":"null"}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":3,"n":"الشرط \`bt != null\` غير صحيح: نخرج من الحلقة.","o":19},
+{"l":13,"n":"نطبع: \`X\` (بلا سطر جديد).","o":20},
+{"l":14,"n":"تنتهي العملية \`Path\` ونعود إلى من استدعاها.","o":20},
 {"l":0,"n":"نطبع سطرًا فارغًا. انتهى التنفيذ.","o":21,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (35 خطوة)؛ ناتج البرنامج: 50 70 60  ↵ 50 30 40 X."
@@ -10953,17 +13446,17 @@ const m07: ContentModule = {
         "code": "public static void Main()\n{\n    int[] A = { 50, 30, 70, 10, 40, 60, 80 };\n    BinNode<int> bt = ToBST(A);\n    bt = DeleteFromBST(bt, 10);\n    bt = DeleteFromBST(bt, 30);\n    bt = DeleteFromBST(bt, 50);\n    Console.WriteLine(bt.GetValue());\n    InOrder(bt);\n}",
         "program": "public static void Main()\n{\n    int[] A = { 50, 30, 70, 10, 40, 60, 80 };\n    BinNode<int> bt = ToBST(A);\n    bt = DeleteFromBST(bt, 10);\n    bt = DeleteFromBST(bt, 30);\n    bt = DeleteFromBST(bt, 50);\n    Console.WriteLine(bt.GetValue());\n    InOrder(bt);\n}\n\npublic static BinNode<int> ToBST(int[] A)\n{\n    BinNode<int> bt = new BinNode<int>(A[0]);\n    for (int i = 1; i < A.Length; i++)\n        InsertIntoBST(bt, A[i]);// لاحظ أنّ إضافة كلّ قيمة جديدة تبدأ عند الجذر\n    return bt;\n}\npublic static void InsertIntoBST(BinNode<int> bt, int Value)\n{\n    if (bt.GetValue() > Value)\n    {\n        if (bt.GetLeft() == null)\n            bt.SetLeft(new BinNode<int>(Value));\n        else\n            InsertIntoBST(bt.GetLeft(), Value);\n    }\n    else\n    {\n        if (bt.GetRight() == null)\n            bt.SetRight(new BinNode<int>(Value));\n        else\n            InsertIntoBST(bt.GetRight(), Value);\n    }\n}\npublic static BinNode<int> DeleteFromBST(BinNode<int> bt, int Value)\n{\n    if (bt == null)\n        return null; // القيمة غير موجودة في الشجرة\n    if (Value < bt.GetValue())\n        bt.SetLeft(DeleteFromBST(bt.GetLeft(), Value));\n    else if (Value > bt.GetValue())\n        bt.SetRight(DeleteFromBST(bt.GetRight(), Value));\n    else\n    {\n        // وجدنا الخلية التي نريد حذفها\n        if (bt.GetLeft() == null && bt.GetRight() == null)\n            return null; // الحالة 1: ورقة\n        if (bt.GetLeft() == null)\n            return bt.GetRight(); // الحالة 2: ابن واحد (أيمن)\n        if (bt.GetRight() == null)\n            return bt.GetLeft(); // الحالة 2: ابن واحد (أيسر)\n        int Min = MinOfBST(bt.GetRight()); // الحالة 3: ابنان\n        bt.SetValue(Min);\n        bt.SetRight(DeleteFromBST(bt.GetRight(), Min));\n    }\n    return bt;\n}\n// أصغر قيمة في شجرة بحث غير فارغة: نمشي إلى اليسار حتى النهاية\npublic static int MinOfBST(BinNode<int> bt)\n{\n    while (bt.GetLeft() != null)\n        bt = bt.GetLeft();\n    return bt.GetValue();\n}\npublic static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \"); // نطبع قيمة الأب أوّلا\n    PreOrder (bt.GetLeft());// ثمّ نطبع قيمة الولد الأيسر\n    PreOrder (bt.GetRight());// ثمّ نطبع قيمة الولد الأيمن\n}\npublic static void InOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    InOrder(bt.GetLeft());\n    Console.Write(bt.GetValue() + \" \");\n    InOrder(bt.GetRight());\n}\npublic static void PostOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    PostOrder (bt.GetLeft());\n    PostOrder (bt.GetRight());\n    Console.Write(bt.GetValue() + \" \");\n}",
         "out": "60\n40 60 70 80 ",
-        "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"`A = {50, 30, 70, 10, 40, 60, 80}`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["50","30","70","10","40","60","80"]}]]}]},
-{"l":4,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `50`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["50","30","70","10","40","60","80"]}],["bt",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"bin","v":"50","l":3,"r":4},{"id":3,"k":"bin","v":"30","l":5,"r":6},{"id":4,"k":"bin","v":"70","l":7,"r":8},{"id":5,"k":"bin","v":"10","l":null,"r":null},{"id":6,"k":"bin","v":"40","l":null,"r":null},{"id":7,"k":"bin","v":"60","l":null,"r":null},{"id":8,"k":"bin","v":"80","l":null,"r":null}]},
-{"l":5,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `50`.","o":0,"h":[{"id":2,"k":"bin","v":"50","l":3,"r":4},{"id":3,"k":"bin","v":"30","l":null,"r":6},{"id":4,"k":"bin","v":"70","l":7,"r":8},{"id":6,"k":"bin","v":"40","l":null,"r":null},{"id":7,"k":"bin","v":"60","l":null,"r":null},{"id":8,"k":"bin","v":"80","l":null,"r":null}]},
-{"l":6,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `50`.","o":0,"h":[{"id":2,"k":"bin","v":"50","l":6,"r":4},{"id":4,"k":"bin","v":"70","l":7,"r":8},{"id":6,"k":"bin","v":"40","l":null,"r":null},{"id":7,"k":"bin","v":"60","l":null,"r":null},{"id":8,"k":"bin","v":"80","l":null,"r":null}]},
-{"l":7,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `60`.","o":0,"h":[{"id":2,"k":"bin","v":"60","l":6,"r":4},{"id":4,"k":"bin","v":"70","l":null,"r":8},{"id":6,"k":"bin","v":"40","l":null,"r":null},{"id":8,"k":"bin","v":"80","l":null,"r":null}]},
-{"l":8,"n":"نطبع: `60`.","o":3},
+        "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"\`A = {50, 30, 70, 10, 40, 60, 80}\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["50","30","70","10","40","60","80"]}]]}]},
+{"l":4,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`50\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["50","30","70","10","40","60","80"]}],["bt",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"bin","v":"50","l":3,"r":4},{"id":3,"k":"bin","v":"30","l":5,"r":6},{"id":4,"k":"bin","v":"70","l":7,"r":8},{"id":5,"k":"bin","v":"10","l":null,"r":null},{"id":6,"k":"bin","v":"40","l":null,"r":null},{"id":7,"k":"bin","v":"60","l":null,"r":null},{"id":8,"k":"bin","v":"80","l":null,"r":null}]},
+{"l":5,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`50\`.","o":0,"h":[{"id":2,"k":"bin","v":"50","l":3,"r":4},{"id":3,"k":"bin","v":"30","l":null,"r":6},{"id":4,"k":"bin","v":"70","l":7,"r":8},{"id":6,"k":"bin","v":"40","l":null,"r":null},{"id":7,"k":"bin","v":"60","l":null,"r":null},{"id":8,"k":"bin","v":"80","l":null,"r":null}]},
+{"l":6,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`50\`.","o":0,"h":[{"id":2,"k":"bin","v":"50","l":6,"r":4},{"id":4,"k":"bin","v":"70","l":7,"r":8},{"id":6,"k":"bin","v":"40","l":null,"r":null},{"id":7,"k":"bin","v":"60","l":null,"r":null},{"id":8,"k":"bin","v":"80","l":null,"r":null}]},
+{"l":7,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`60\`.","o":0,"h":[{"id":2,"k":"bin","v":"60","l":6,"r":4},{"id":4,"k":"bin","v":"70","l":null,"r":8},{"id":6,"k":"bin","v":"40","l":null,"r":null},{"id":8,"k":"bin","v":"80","l":null,"r":null}]},
+{"l":8,"n":"نطبع: \`60\`.","o":3},
 {"l":9,"n":"","o":15},
 {"l":10,"n":"ينتهي البرنامج.","o":15}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (9 خطوة)؛ ناتج البرنامج: 60 ↵ 40 60 70 80."
@@ -11132,14 +13625,14 @@ const m07: ContentModule = {
         "code": "public static void Main()\n{\n    int[] PreA = { 17, 10, -1, 5, 12, 28 };\n    int[] InA = { -1, 5, 10, 12, 17, 28 };\n    BinNode<int> bt = BuildTree(PreA, InA);\n    PostOrder(bt);\n}",
         "program": "public static void Main()\n{\n    int[] PreA = { 17, 10, -1, 5, 12, 28 };\n    int[] InA = { -1, 5, 10, 12, 17, 28 };\n    BinNode<int> bt = BuildTree(PreA, InA);\n    PostOrder(bt);\n}\n\npublic static int Find(int[] A, int value)\n{\n    for (int i = 0; i < A.Length; i++)\n        if (A[i] == value) return i;\n    return -1;\n}\npublic static BinNode<int> BuildTree(int[] PreA, int[] InA)\n{\n    if (PreA == null || InA == null)\n        return null;\n    // First value in the PreA is the root\n    int RootPre = 0;\n    // Find the index of the root value in the InA array\n    int RootIn = Find(InA, PreA[RootPre]);\n\n    // Build the arrays for the left sub tree\n    int Size = RootIn;\n    int SizeLeft = Size;\n    int[] InLeft = null, PreLeft = null;\n    if (Size > 0)\n    {\n        InLeft = new int[Size];\n        for (int i = 0; i < Size; i++)\n            InLeft[i] = InA[i];\n        PreLeft = new int[Size];\n        for (int i = 0; i < Size; i++)\n            PreLeft[i] = PreA[i + 1];\n    }\n    // Build the arrays for the right sub tree\n    int[] InRight = null, PreRight = null;\n    Size = InA.Length - RootIn - 1;\n    if (Size > 0)\n    {\n        InRight = new int[Size];\n        for (int i = 0; i < Size; i++)\n            InRight[i] = InA[RootIn + i + 1];\n        PreRight = new int[Size];\n        for (int i = 0; i < Size; i++)\n            PreRight[i] = PreA[SizeLeft + i + 1];\n    }\n    return new BinNode<int>(BuildTree(PreLeft, InLeft),\n                            PreA[RootPre],\n                            BuildTree(PreRight, InRight));\n}\npublic static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \"); // نطبع قيمة الأب أوّلا\n    PreOrder (bt.GetLeft());// ثمّ نطبع قيمة الولد الأيسر\n    PreOrder (bt.GetRight());// ثمّ نطبع قيمة الولد الأيمن\n}\npublic static void InOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    InOrder(bt.GetLeft());\n    Console.Write(bt.GetValue() + \" \");\n    InOrder(bt.GetRight());\n}\npublic static void PostOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    PostOrder (bt.GetLeft());\n    PostOrder (bt.GetRight());\n    Console.Write(bt.GetValue() + \" \");\n}",
         "out": "5 -1 12 10 28 17 ",
-        "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"`PreA = {17, 10, -1, 5, 12, 28}`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["17","10","-1","5","12","28"]}]]}]},
-{"l":4,"n":"`InA = {-1, 5, 10, 12, 17, 28}`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["17","10","-1","5","12","28"]}],["InA",{"t":"arr","items":["-1","5","10","12","17","28"]}]]}]},
-{"l":5,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `17`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["17","10","-1","5","12","28"]}],["InA",{"t":"arr","items":["-1","5","10","12","17","28"]}],["bt",{"t":"ref","id":18}]]}],"h":[{"id":13,"k":"bin","v":"5","l":null,"r":null},{"id":14,"k":"bin","v":"-1","l":null,"r":13},{"id":15,"k":"bin","v":"12","l":null,"r":null},{"id":16,"k":"bin","v":"10","l":14,"r":15},{"id":17,"k":"bin","v":"28","l":null,"r":null},{"id":18,"k":"bin","v":"17","l":16,"r":17}]},
+        "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"\`PreA = {17, 10, -1, 5, 12, 28}\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["17","10","-1","5","12","28"]}]]}]},
+{"l":4,"n":"\`InA = {-1, 5, 10, 12, 17, 28}\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["17","10","-1","5","12","28"]}],["InA",{"t":"arr","items":["-1","5","10","12","17","28"]}]]}]},
+{"l":5,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`17\`.","o":0,"f":[{"name":"Main","vars":[["PreA",{"t":"arr","items":["17","10","-1","5","12","28"]}],["InA",{"t":"arr","items":["-1","5","10","12","17","28"]}],["bt",{"t":"ref","id":18}]]}],"h":[{"id":13,"k":"bin","v":"5","l":null,"r":null},{"id":14,"k":"bin","v":"-1","l":null,"r":13},{"id":15,"k":"bin","v":"12","l":null,"r":null},{"id":16,"k":"bin","v":"10","l":14,"r":15},{"id":17,"k":"bin","v":"28","l":null,"r":null},{"id":18,"k":"bin","v":"17","l":16,"r":17}]},
 {"l":6,"n":"","o":17},
 {"l":7,"n":"ينتهي البرنامج.","o":17}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (6 خطوة)؛ ناتج البرنامج: 5 -1 12 10 28 17."
@@ -11414,15 +13907,15 @@ const m07: ContentModule = {
          "code": "public static void Main()\n{\n    int[] A = { 7, 3, 9, 1, 5 };\n    BinNode<int> bt = ToBST(A);\n    InsertIntoBST(bt, 4);\n    InsertIntoBST(bt, 8);\n    InOrder(bt);\n}",
          "program": "public static void Main()\n{\n    int[] A = { 7, 3, 9, 1, 5 };\n    BinNode<int> bt = ToBST(A);\n    InsertIntoBST(bt, 4);\n    InsertIntoBST(bt, 8);\n    InOrder(bt);\n}\n\npublic static BinNode<int> ToBST(int[] A)\n{\n    BinNode<int> bt = new BinNode<int>(A[0]);\n    for (int i = 1; i < A.Length; i++)\n        InsertIntoBST(bt, A[i]);// لاحظ أنّ إضافة كلّ قيمة جديدة تبدأ عند الجذر\n    return bt;\n}\npublic static void InsertIntoBST(BinNode<int> bt, int Value)\n{\n    if (bt.GetValue() > Value)\n    {\n        if (bt.GetLeft() == null)\n            bt.SetLeft(new BinNode<int>(Value));\n        else\n            InsertIntoBST(bt.GetLeft(), Value);\n    }\n    else\n    {\n        if (bt.GetRight() == null)\n            bt.SetRight(new BinNode<int>(Value));\n        else\n            InsertIntoBST(bt.GetRight(), Value);\n    }\n}\npublic static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \"); // نطبع قيمة الأب أوّلا\n    PreOrder (bt.GetLeft());// ثمّ نطبع قيمة الولد الأيسر\n    PreOrder (bt.GetRight());// ثمّ نطبع قيمة الولد الأيمن\n}\npublic static void InOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    InOrder(bt.GetLeft());\n    Console.Write(bt.GetValue() + \" \");\n    InOrder(bt.GetRight());\n}\npublic static void PostOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    PostOrder (bt.GetLeft());\n    PostOrder (bt.GetRight());\n    Console.Write(bt.GetValue() + \" \");\n}",
          "out": "1 3 4 5 7 8 9 ",
-         "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"`A = {7, 3, 9, 1, 5}`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["7","3","9","1","5"]}]]}]},
-{"l":4,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["7","3","9","1","5"]}],["bt",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"bin","v":"7","l":3,"r":4},{"id":3,"k":"bin","v":"3","l":5,"r":6},{"id":4,"k":"bin","v":"9","l":null,"r":null},{"id":5,"k":"bin","v":"1","l":null,"r":null},{"id":6,"k":"bin","v":"5","l":null,"r":null}]},
+         "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"\`A = {7, 3, 9, 1, 5}\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["7","3","9","1","5"]}]]}]},
+{"l":4,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["7","3","9","1","5"]}],["bt",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"bin","v":"7","l":3,"r":4},{"id":3,"k":"bin","v":"3","l":5,"r":6},{"id":4,"k":"bin","v":"9","l":null,"r":null},{"id":5,"k":"bin","v":"1","l":null,"r":null},{"id":6,"k":"bin","v":"5","l":null,"r":null}]},
 {"l":5,"n":"","o":0,"h":[{"id":2,"k":"bin","v":"7","l":3,"r":4},{"id":3,"k":"bin","v":"3","l":5,"r":6},{"id":4,"k":"bin","v":"9","l":null,"r":null},{"id":5,"k":"bin","v":"1","l":null,"r":null},{"id":6,"k":"bin","v":"5","l":7,"r":null},{"id":7,"k":"bin","v":"4","l":null,"r":null}]},
 {"l":6,"n":"","o":0,"h":[{"id":2,"k":"bin","v":"7","l":3,"r":4},{"id":3,"k":"bin","v":"3","l":5,"r":6},{"id":4,"k":"bin","v":"9","l":8,"r":null},{"id":5,"k":"bin","v":"1","l":null,"r":null},{"id":6,"k":"bin","v":"5","l":7,"r":null},{"id":7,"k":"bin","v":"4","l":null,"r":null},{"id":8,"k":"bin","v":"8","l":null,"r":null}]},
 {"l":7,"n":"","o":14},
 {"l":8,"n":"ينتهي البرنامج.","o":14}
-]
+]`)
         }
        },
        "fallback": {
@@ -11627,14 +14120,14 @@ const m07: ContentModule = {
          "code": "public static void Main()\n{\n    int[] A = { 4, 2, 6, 1, 3, 5, 7 };\n    int[] B = { 1, 2, 3, 4, 5, 6, 7 };\n    Console.WriteLine(Height(ToBST(A)));\n    Console.WriteLine(Height(ToBST(B)));\n}",
          "program": "public static void Main()\n{\n    int[] A = { 4, 2, 6, 1, 3, 5, 7 };\n    int[] B = { 1, 2, 3, 4, 5, 6, 7 };\n    Console.WriteLine(Height(ToBST(A)));\n    Console.WriteLine(Height(ToBST(B)));\n}\n\npublic static BinNode<int> ToBST(int[] A)\n{\n    BinNode<int> bt = new BinNode<int>(A[0]);\n    for (int i = 1; i < A.Length; i++)\n        InsertIntoBST(bt, A[i]);// لاحظ أنّ إضافة كلّ قيمة جديدة تبدأ عند الجذر\n    return bt;\n}\npublic static void InsertIntoBST(BinNode<int> bt, int Value)\n{\n    if (bt.GetValue() > Value)\n    {\n        if (bt.GetLeft() == null)\n            bt.SetLeft(new BinNode<int>(Value));\n        else\n            InsertIntoBST(bt.GetLeft(), Value);\n    }\n    else\n    {\n        if (bt.GetRight() == null)\n            bt.SetRight(new BinNode<int>(Value));\n        else\n            InsertIntoBST(bt.GetRight(), Value);\n    }\n}\npublic static int Height(BinNode<int> bt)\n{\n    if (bt == null)\n        return -1; // ارتفاع شجرة فارغة -1\n    int hl = Height(bt.GetLeft()); // نحسب ارتفاع الشجرة الفرعيّة اليُسرى\n    int hr = Height(bt.GetRight()); // نحسب ارتفاع الشجرة الفرعيّة اليُمنى\n    int h = 1 + Math.Max(hl, hr); // ثم نُعيد الأعلى من بين الارتفاعين بعد إضافة 1\n    return h;\n}",
          "out": "2\n6\n",
-         "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"`A = {4, 2, 6, 1, 3, 5, 7}`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","2","6","1","3","5","7"]}]]}]},
-{"l":4,"n":"`B = {1, 2, 3, 4, 5, 6, 7}`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","2","6","1","3","5","7"]}],["B",{"t":"arr","items":["1","2","3","4","5","6","7"]}]]}]},
-{"l":5,"n":"نطبع: `2`.","o":2},
-{"l":6,"n":"نطبع: `6`.","o":4},
+         "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"\`A = {4, 2, 6, 1, 3, 5, 7}\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","2","6","1","3","5","7"]}]]}]},
+{"l":4,"n":"\`B = {1, 2, 3, 4, 5, 6, 7}\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","2","6","1","3","5","7"]}],["B",{"t":"arr","items":["1","2","3","4","5","6","7"]}]]}]},
+{"l":5,"n":"نطبع: \`2\`.","o":2},
+{"l":6,"n":"نطبع: \`6\`.","o":4},
 {"l":7,"n":"ينتهي البرنامج.","o":4}
-]
+]`)
         }
        },
        "fallback": {
@@ -12113,75 +14606,75 @@ const m07: ContentModule = {
           ],
           "returns": []
          },
-         "steps": [
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]}],"h":[{"id":1,"k":"bin","v":"-6","l":null,"r":null},{"id":2,"k":"bin","v":"-1","l":1,"r":null},{"id":3,"k":"bin","v":"8","l":null,"r":null},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"-1","l":4,"r":null},{"id":6,"k":"bin","v":"5","l":3,"r":5},{"id":7,"k":"bin","v":"3","l":2,"r":6}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `-1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `-6`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":0},
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]}],"h":[{"id":1,"k":"bin","v":"-6","l":null,"r":null},{"id":2,"k":"bin","v":"-1","l":1,"r":null},{"id":3,"k":"bin","v":"8","l":null,"r":null},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"-1","l":4,"r":null},{"id":6,"k":"bin","v":"5","l":3,"r":5},{"id":7,"k":"bin","v":"3","l":2,"r":6}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`-1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`-6\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":0},
 {"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
-{"l":6,"n":"نطبع: `-6 ` (بلا سطر جديد).","o":3},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":3},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":3},
+{"l":6,"n":"نطبع: \`-6 \` (بلا سطر جديد).","o":3},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":3},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":3},
 {"l":7,"n":"","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":3},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":3},
 {"l":5,"n":"","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":6,"n":"نطبع: `-1 ` (بلا سطر جديد).","o":6},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":6},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":6},
+{"l":6,"n":"نطبع: \`-1 \` (بلا سطر جديد).","o":6},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":6},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":6},
 {"l":7,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":6},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":6},
 {"l":5,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]}]},
-{"l":6,"n":"نطبع: `3 ` (بلا سطر جديد).","o":8},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `5`.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":8},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `8`.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":8},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":8},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":8},
+{"l":6,"n":"نطبع: \`3 \` (بلا سطر جديد).","o":8},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`5\`.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":8},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`8\`.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":8},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":8},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":8},
 {"l":5,"n":"","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
-{"l":6,"n":"نطبع: `8 ` (بلا سطر جديد).","o":10},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":10,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":10},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":10},
+{"l":6,"n":"نطبع: \`8 \` (بلا سطر جديد).","o":10},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":10,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":10},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":10},
 {"l":7,"n":"","o":10,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":10},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":10},
 {"l":5,"n":"","o":10,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]}]},
-{"l":6,"n":"نطبع: `5 ` (بلا سطر جديد).","o":12},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `-1`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":12},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `7`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":12},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":12},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":12},
+{"l":6,"n":"نطبع: \`5 \` (بلا سطر جديد).","o":12},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`-1\`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":12},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = الخلية التي قيمتها \`7\`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":12},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":12},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":12},
 {"l":5,"n":"","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":6,"n":"نطبع: `7 ` (بلا سطر جديد).","o":14},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":14,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":14},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":14},
+{"l":6,"n":"نطبع: \`7 \` (بلا سطر جديد).","o":14},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":14,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":14},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":14},
 {"l":7,"n":"","o":14,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":14},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":14},
 {"l":5,"n":"","o":14,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]}]},
-{"l":6,"n":"نطبع: `-1 ` (بلا سطر جديد).","o":17},
-{"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = `null`.","o":17,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":17},
-{"l":4,"n":"نخرج من العملية `InOrder`.","o":17},
+{"l":6,"n":"نطبع: \`-1 \` (بلا سطر جديد).","o":17},
+{"l":1,"n":"تبدأ العملية \`InOrder\` مع \`bt\` = \`null\`.","o":17,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":17},
+{"l":4,"n":"نخرج من العملية \`InOrder\`.","o":17},
 {"l":7,"n":"","o":17,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":17},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":17},
 {"l":7,"n":"","o":17,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":6}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":17},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":17},
 {"l":7,"n":"","o":17,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":7}]]}]},
-{"l":8,"n":"تنتهي العملية `InOrder` ونعود إلى من استدعاها.","o":17},
+{"l":8,"n":"تنتهي العملية \`InOrder\` ونعود إلى من استدعاها.","o":17},
 {"l":0,"n":"انتهى التنفيذ.","o":17,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
-]
+]`)
         }
        },
        "fallback": {
@@ -12458,15 +14951,15 @@ const m07: ContentModule = {
          "code": "public static void Main()\n{\n    int[] A = { 50, 30, 70, 20, 40, 60, 80 };\n    BinNode<int> bt = ToBST(A);\n    bt = DeleteFromBST(bt, 50);\n    InsertIntoBST(bt, 50);\n    PreOrder(bt);\n}",
          "program": "public static void Main()\n{\n    int[] A = { 50, 30, 70, 20, 40, 60, 80 };\n    BinNode<int> bt = ToBST(A);\n    bt = DeleteFromBST(bt, 50);\n    InsertIntoBST(bt, 50);\n    PreOrder(bt);\n}\n\npublic static BinNode<int> ToBST(int[] A)\n{\n    BinNode<int> bt = new BinNode<int>(A[0]);\n    for (int i = 1; i < A.Length; i++)\n        InsertIntoBST(bt, A[i]);// لاحظ أنّ إضافة كلّ قيمة جديدة تبدأ عند الجذر\n    return bt;\n}\npublic static void InsertIntoBST(BinNode<int> bt, int Value)\n{\n    if (bt.GetValue() > Value)\n    {\n        if (bt.GetLeft() == null)\n            bt.SetLeft(new BinNode<int>(Value));\n        else\n            InsertIntoBST(bt.GetLeft(), Value);\n    }\n    else\n    {\n        if (bt.GetRight() == null)\n            bt.SetRight(new BinNode<int>(Value));\n        else\n            InsertIntoBST(bt.GetRight(), Value);\n    }\n}\npublic static BinNode<int> DeleteFromBST(BinNode<int> bt, int Value)\n{\n    if (bt == null)\n        return null; // القيمة غير موجودة في الشجرة\n    if (Value < bt.GetValue())\n        bt.SetLeft(DeleteFromBST(bt.GetLeft(), Value));\n    else if (Value > bt.GetValue())\n        bt.SetRight(DeleteFromBST(bt.GetRight(), Value));\n    else\n    {\n        // وجدنا الخلية التي نريد حذفها\n        if (bt.GetLeft() == null && bt.GetRight() == null)\n            return null; // الحالة 1: ورقة\n        if (bt.GetLeft() == null)\n            return bt.GetRight(); // الحالة 2: ابن واحد (أيمن)\n        if (bt.GetRight() == null)\n            return bt.GetLeft(); // الحالة 2: ابن واحد (أيسر)\n        int Min = MinOfBST(bt.GetRight()); // الحالة 3: ابنان\n        bt.SetValue(Min);\n        bt.SetRight(DeleteFromBST(bt.GetRight(), Min));\n    }\n    return bt;\n}\n// أصغر قيمة في شجرة بحث غير فارغة: نمشي إلى اليسار حتى النهاية\npublic static int MinOfBST(BinNode<int> bt)\n{\n    while (bt.GetLeft() != null)\n        bt = bt.GetLeft();\n    return bt.GetValue();\n}\npublic static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \"); // نطبع قيمة الأب أوّلا\n    PreOrder (bt.GetLeft());// ثمّ نطبع قيمة الولد الأيسر\n    PreOrder (bt.GetRight());// ثمّ نطبع قيمة الولد الأيمن\n}\npublic static void InOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    InOrder(bt.GetLeft());\n    Console.Write(bt.GetValue() + \" \");\n    InOrder(bt.GetRight());\n}\npublic static void PostOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    PostOrder (bt.GetLeft());\n    PostOrder (bt.GetRight());\n    Console.Write(bt.GetValue() + \" \");\n}",
          "out": "60 30 20 40 50 70 80 ",
-         "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"`A = {50, 30, 70, 20, 40, 60, 80}`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["50","30","70","20","40","60","80"]}]]}]},
-{"l":4,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `50`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["50","30","70","20","40","60","80"]}],["bt",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"bin","v":"50","l":3,"r":4},{"id":3,"k":"bin","v":"30","l":5,"r":6},{"id":4,"k":"bin","v":"70","l":7,"r":8},{"id":5,"k":"bin","v":"20","l":null,"r":null},{"id":6,"k":"bin","v":"40","l":null,"r":null},{"id":7,"k":"bin","v":"60","l":null,"r":null},{"id":8,"k":"bin","v":"80","l":null,"r":null}]},
-{"l":5,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `60`.","o":0,"h":[{"id":2,"k":"bin","v":"60","l":3,"r":4},{"id":3,"k":"bin","v":"30","l":5,"r":6},{"id":4,"k":"bin","v":"70","l":null,"r":8},{"id":5,"k":"bin","v":"20","l":null,"r":null},{"id":6,"k":"bin","v":"40","l":null,"r":null},{"id":8,"k":"bin","v":"80","l":null,"r":null}]},
+         "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"\`A = {50, 30, 70, 20, 40, 60, 80}\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["50","30","70","20","40","60","80"]}]]}]},
+{"l":4,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`50\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["50","30","70","20","40","60","80"]}],["bt",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"bin","v":"50","l":3,"r":4},{"id":3,"k":"bin","v":"30","l":5,"r":6},{"id":4,"k":"bin","v":"70","l":7,"r":8},{"id":5,"k":"bin","v":"20","l":null,"r":null},{"id":6,"k":"bin","v":"40","l":null,"r":null},{"id":7,"k":"bin","v":"60","l":null,"r":null},{"id":8,"k":"bin","v":"80","l":null,"r":null}]},
+{"l":5,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`60\`.","o":0,"h":[{"id":2,"k":"bin","v":"60","l":3,"r":4},{"id":3,"k":"bin","v":"30","l":5,"r":6},{"id":4,"k":"bin","v":"70","l":null,"r":8},{"id":5,"k":"bin","v":"20","l":null,"r":null},{"id":6,"k":"bin","v":"40","l":null,"r":null},{"id":8,"k":"bin","v":"80","l":null,"r":null}]},
 {"l":6,"n":"","o":0,"h":[{"id":2,"k":"bin","v":"60","l":3,"r":4},{"id":3,"k":"bin","v":"30","l":5,"r":6},{"id":4,"k":"bin","v":"70","l":null,"r":8},{"id":5,"k":"bin","v":"20","l":null,"r":null},{"id":6,"k":"bin","v":"40","l":null,"r":9},{"id":8,"k":"bin","v":"80","l":null,"r":null},{"id":9,"k":"bin","v":"50","l":null,"r":null}]},
 {"l":7,"n":"","o":21},
 {"l":8,"n":"ينتهي البرنامج.","o":21}
-]
+]`)
         }
        },
        "fallback": {
@@ -13048,72 +15541,72 @@ const m07: ContentModule = {
           ],
           "returns": []
          },
-         "steps": [
-{"l":11,"n":"تبدأ العملية `What1` مع `Root` = الخلية التي قيمتها `15`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"bin","v":"15","l":4,"r":3},{"id":3,"k":"bin","v":"17","l":null,"r":7},{"id":4,"k":"bin","v":"9","l":5,"r":6},{"id":5,"k":"bin","v":"5","l":null,"r":null},{"id":6,"k":"bin","v":"10","l":null,"r":null},{"id":7,"k":"bin","v":"21","l":8,"r":null},{"id":8,"k":"bin","v":"19","l":null,"r":null}]},
-{"l":13,"n":"`A = {0, 0, 0, 0}`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["0","0","0","0"]}]]}]},
-{"l":16,"n":"تبدأ العملية `What2` مع `Root` = الخلية التي قيمتها `15`، `A = {0, 0, 0, 0}`، `Len = 0`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["0","0","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["0","0","0","0"]}],["Len",{"t":"v","s":"0"}]]}]},
-{"l":18,"n":"الشرط `Root == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":20,"n":"`A[Len] = 15`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","0","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","0","0","0"]}],["Len",{"t":"v","s":"0"}]]}]},
-{"l":21,"n":"قيمة `Len` تزيد بواحد وتصبح `1`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","0","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","0","0","0"]}],["Len",{"t":"v","s":"1"}]]}]},
-{"l":23,"n":"الشرط `Root.GetLeft() == null && Root.GetRight() == null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":16,"n":"تبدأ العملية `What2` مع `Root` = الخلية التي قيمتها `9`، `A = {15, 0, 0, 0}`، `Len = 1`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","0","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","0","0","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","0","0","0"]}],["Len",{"t":"v","s":"1"}]]}]},
-{"l":18,"n":"الشرط `Root == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":20,"n":"`A[Len] = 9`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"1"}]]}]},
-{"l":21,"n":"قيمة `Len` تزيد بواحد وتصبح `2`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":23,"n":"الشرط `Root.GetLeft() == null && Root.GetRight() == null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":16,"n":"تبدأ العملية `What2` مع `Root` = الخلية التي قيمتها `5`، `A = {15, 9, 0, 0}`، `Len = 2`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":5}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":18,"n":"الشرط `Root == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":20,"n":"`A[Len] = 5`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":5}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":21,"n":"قيمة `Len` تزيد بواحد وتصبح `3`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":5}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"3"}]]}]},
-{"l":23,"n":"الشرط `Root.GetLeft() == null && Root.GetRight() == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+         "steps": JSON.parse(`[
+{"l":11,"n":"تبدأ العملية \`What1\` مع \`Root\` = الخلية التي قيمتها \`15\`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"bin","v":"15","l":4,"r":3},{"id":3,"k":"bin","v":"17","l":null,"r":7},{"id":4,"k":"bin","v":"9","l":5,"r":6},{"id":5,"k":"bin","v":"5","l":null,"r":null},{"id":6,"k":"bin","v":"10","l":null,"r":null},{"id":7,"k":"bin","v":"21","l":8,"r":null},{"id":8,"k":"bin","v":"19","l":null,"r":null}]},
+{"l":13,"n":"\`A = {0, 0, 0, 0}\`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["0","0","0","0"]}]]}]},
+{"l":16,"n":"تبدأ العملية \`What2\` مع \`Root\` = الخلية التي قيمتها \`15\`، \`A = {0, 0, 0, 0}\`، \`Len = 0\`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["0","0","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["0","0","0","0"]}],["Len",{"t":"v","s":"0"}]]}]},
+{"l":18,"n":"الشرط \`Root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":20,"n":"\`A[Len] = 15\`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","0","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","0","0","0"]}],["Len",{"t":"v","s":"0"}]]}]},
+{"l":21,"n":"قيمة \`Len\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","0","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","0","0","0"]}],["Len",{"t":"v","s":"1"}]]}]},
+{"l":23,"n":"الشرط \`Root.GetLeft() == null && Root.GetRight() == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":16,"n":"تبدأ العملية \`What2\` مع \`Root\` = الخلية التي قيمتها \`9\`، \`A = {15, 0, 0, 0}\`، \`Len = 1\`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","0","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","0","0","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","0","0","0"]}],["Len",{"t":"v","s":"1"}]]}]},
+{"l":18,"n":"الشرط \`Root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":20,"n":"\`A[Len] = 9\`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"1"}]]}]},
+{"l":21,"n":"قيمة \`Len\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"2"}]]}]},
+{"l":23,"n":"الشرط \`Root.GetLeft() == null && Root.GetRight() == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":16,"n":"تبدأ العملية \`What2\` مع \`Root\` = الخلية التي قيمتها \`5\`، \`A = {15, 9, 0, 0}\`، \`Len = 2\`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","0","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":5}],["A",{"t":"arr","items":["15","9","0","0"]}],["Len",{"t":"v","s":"2"}]]}]},
+{"l":18,"n":"الشرط \`Root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":20,"n":"\`A[Len] = 5\`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":5}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"2"}]]}]},
+{"l":21,"n":"قيمة \`Len\` تزيد بواحد وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":5}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"3"}]]}]},
+{"l":23,"n":"الشرط \`Root.GetLeft() == null && Root.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
 {"l":24,"n":"","o":8},
-{"l":30,"n":"تنتهي العملية `What2` ونعود إلى من استدعاها.","o":8},
+{"l":30,"n":"تنتهي العملية \`What2\` ونعود إلى من استدعاها.","o":8},
 {"l":27,"n":"","o":8,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":16,"n":"تبدأ العملية `What2` مع `Root` = الخلية التي قيمتها `10`، `A = {15, 9, 5, 0}`، `Len = 2`.","o":8,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":6}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":18,"n":"الشرط `Root == null` غير صحيح: نتخطّى ما بعد `if`.","o":8},
-{"l":20,"n":"`A[Len] = 10`.","o":8,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":6}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":21,"n":"قيمة `Len` تزيد بواحد وتصبح `3`.","o":8,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":6}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"3"}]]}]},
-{"l":23,"n":"الشرط `Root.GetLeft() == null && Root.GetRight() == null` صحيح: ننفّذ ما بعد `if`.","o":8},
+{"l":16,"n":"تبدأ العملية \`What2\` مع \`Root\` = الخلية التي قيمتها \`10\`، \`A = {15, 9, 5, 0}\`، \`Len = 2\`.","o":8,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":6}],["A",{"t":"arr","items":["15","9","5","0"]}],["Len",{"t":"v","s":"2"}]]}]},
+{"l":18,"n":"الشرط \`Root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":8},
+{"l":20,"n":"\`A[Len] = 10\`.","o":8,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":6}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"2"}]]}]},
+{"l":21,"n":"قيمة \`Len\` تزيد بواحد وتصبح \`3\`.","o":8,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":6}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"3"}]]}]},
+{"l":23,"n":"الشرط \`Root.GetLeft() == null && Root.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":8},
 {"l":24,"n":"","o":17},
-{"l":30,"n":"تنتهي العملية `What2` ونعود إلى من استدعاها.","o":17},
+{"l":30,"n":"تنتهي العملية \`What2\` ونعود إلى من استدعاها.","o":17},
 {"l":28,"n":"","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":4}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":30,"n":"تنتهي العملية `What2` ونعود إلى من استدعاها.","o":17},
+{"l":30,"n":"تنتهي العملية \`What2\` ونعود إلى من استدعاها.","o":17},
 {"l":27,"n":"","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"1"}]]}]},
-{"l":16,"n":"تبدأ العملية `What2` مع `Root` = الخلية التي قيمتها `17`، `A = {15, 9, 10, 0}`، `Len = 1`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"1"}]]}]},
-{"l":18,"n":"الشرط `Root == null` غير صحيح: نتخطّى ما بعد `if`.","o":17},
-{"l":20,"n":"`A[Len] = 17`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"1"}]]}]},
-{"l":21,"n":"قيمة `Len` تزيد بواحد وتصبح `2`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":23,"n":"الشرط `Root.GetLeft() == null && Root.GetRight() == null` غير صحيح: ننتقل إلى `else`.","o":17},
-{"l":16,"n":"تبدأ العملية `What2` مع `Root` = `null`، `A = {15, 17, 10, 0}`، `Len = 2`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"null"}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":18,"n":"الشرط `Root == null` صحيح: ننفّذ ما بعد `if`.","o":17},
-{"l":18,"n":"نخرج من العملية `What2`.","o":17},
+{"l":16,"n":"تبدأ العملية \`What2\` مع \`Root\` = الخلية التي قيمتها \`17\`، \`A = {15, 9, 10, 0}\`، \`Len = 1\`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","9","10","0"]}],["Len",{"t":"v","s":"1"}]]}]},
+{"l":18,"n":"الشرط \`Root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":17},
+{"l":20,"n":"\`A[Len] = 17\`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"1"}]]}]},
+{"l":21,"n":"قيمة \`Len\` تزيد بواحد وتصبح \`2\`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"2"}]]}]},
+{"l":23,"n":"الشرط \`Root.GetLeft() == null && Root.GetRight() == null\` غير صحيح: ننتقل إلى \`else\`.","o":17},
+{"l":16,"n":"تبدأ العملية \`What2\` مع \`Root\` = \`null\`، \`A = {15, 17, 10, 0}\`، \`Len = 2\`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"null"}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"2"}]]}]},
+{"l":18,"n":"الشرط \`Root == null\` صحيح: ننفّذ ما بعد \`if\`.","o":17},
+{"l":18,"n":"نخرج من العملية \`What2\`.","o":17},
 {"l":27,"n":"","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":16,"n":"تبدأ العملية `What2` مع `Root` = الخلية التي قيمتها `21`، `A = {15, 17, 10, 0}`، `Len = 2`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":18,"n":"الشرط `Root == null` غير صحيح: نتخطّى ما بعد `if`.","o":17},
-{"l":20,"n":"`A[Len] = 21`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":21,"n":"قيمة `Len` تزيد بواحد وتصبح `3`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"3"}]]}]},
-{"l":23,"n":"الشرط `Root.GetLeft() == null && Root.GetRight() == null` غير صحيح: ننتقل إلى `else`.","o":17},
-{"l":16,"n":"تبدأ العملية `What2` مع `Root` = الخلية التي قيمتها `19`، `A = {15, 17, 21, 0}`، `Len = 3`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"3"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":8}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"3"}]]}]},
-{"l":18,"n":"الشرط `Root == null` غير صحيح: نتخطّى ما بعد `if`.","o":17},
-{"l":20,"n":"`A[Len] = 19`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"3"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":8}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"3"}]]}]},
-{"l":21,"n":"قيمة `Len` تزيد بواحد وتصبح `4`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"3"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":8}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"4"}]]}]},
-{"l":23,"n":"الشرط `Root.GetLeft() == null && Root.GetRight() == null` صحيح: ننفّذ ما بعد `if`.","o":17},
+{"l":16,"n":"تبدأ العملية \`What2\` مع \`Root\` = الخلية التي قيمتها \`21\`، \`A = {15, 17, 10, 0}\`، \`Len = 2\`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","10","0"]}],["Len",{"t":"v","s":"2"}]]}]},
+{"l":18,"n":"الشرط \`Root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":17},
+{"l":20,"n":"\`A[Len] = 21\`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"2"}]]}]},
+{"l":21,"n":"قيمة \`Len\` تزيد بواحد وتصبح \`3\`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"3"}]]}]},
+{"l":23,"n":"الشرط \`Root.GetLeft() == null && Root.GetRight() == null\` غير صحيح: ننتقل إلى \`else\`.","o":17},
+{"l":16,"n":"تبدأ العملية \`What2\` مع \`Root\` = الخلية التي قيمتها \`19\`، \`A = {15, 17, 21, 0}\`، \`Len = 3\`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","0"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"3"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":8}],["A",{"t":"arr","items":["15","17","21","0"]}],["Len",{"t":"v","s":"3"}]]}]},
+{"l":18,"n":"الشرط \`Root == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":17},
+{"l":20,"n":"\`A[Len] = 19\`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"3"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":8}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"3"}]]}]},
+{"l":21,"n":"قيمة \`Len\` تزيد بواحد وتصبح \`4\`.","o":17,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"3"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":8}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"4"}]]}]},
+{"l":23,"n":"الشرط \`Root.GetLeft() == null && Root.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":17},
 {"l":24,"n":"","o":30},
-{"l":30,"n":"تنتهي العملية `What2` ونعود إلى من استدعاها.","o":30},
+{"l":30,"n":"تنتهي العملية \`What2\` ونعود إلى من استدعاها.","o":30},
 {"l":27,"n":"","o":30,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"3"}]]}]},
-{"l":16,"n":"تبدأ العملية `What2` مع `Root` = `null`، `A = {15, 17, 21, 19}`، `Len = 3`.","o":30,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"3"}]]},{"name":"What2","vars":[["Root",{"t":"null"}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"3"}]]}]},
-{"l":18,"n":"الشرط `Root == null` صحيح: ننفّذ ما بعد `if`.","o":30},
-{"l":18,"n":"نخرج من العملية `What2`.","o":30},
+{"l":16,"n":"تبدأ العملية \`What2\` مع \`Root\` = \`null\`، \`A = {15, 17, 21, 19}\`، \`Len = 3\`.","o":30,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"3"}]]},{"name":"What2","vars":[["Root",{"t":"null"}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"3"}]]}]},
+{"l":18,"n":"الشرط \`Root == null\` صحيح: ننفّذ ما بعد \`if\`.","o":30},
+{"l":18,"n":"نخرج من العملية \`What2\`.","o":30},
 {"l":28,"n":"","o":30,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":7}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"3"}]]}]},
-{"l":30,"n":"تنتهي العملية `What2` ونعود إلى من استدعاها.","o":30},
+{"l":30,"n":"تنتهي العملية \`What2\` ونعود إلى من استدعاها.","o":30},
 {"l":28,"n":"","o":30,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"1"}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":3}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"2"}]]}]},
-{"l":30,"n":"تنتهي العملية `What2` ونعود إلى من استدعاها.","o":30},
+{"l":30,"n":"تنتهي العملية \`What2\` ونعود إلى من استدعاها.","o":30},
 {"l":28,"n":"","o":30,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}]]},{"name":"What2","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}],["Len",{"t":"v","s":"1"}]]}]},
-{"l":30,"n":"تنتهي العملية `What2` ونعود إلى من استدعاها.","o":30},
+{"l":30,"n":"تنتهي العملية \`What2\` ونعود إلى من استدعاها.","o":30},
 {"l":14,"n":"","o":30,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]},{"name":"What1","vars":[["Root",{"t":"ref","id":2}],["A",{"t":"arr","items":["15","17","21","19"]}]]}]},
-{"l":15,"n":"تنتهي العملية `What1` ونعود إلى من استدعاها.","o":30},
+{"l":15,"n":"تنتهي العملية \`What1\` ونعود إلى من استدعاها.","o":30},
 {"l":0,"n":"انتهى التنفيذ.","o":30,"f":[{"name":"Main","vars":[["V",{"t":"arr","items":["15","17","9","5","10","21","19"]}],["bst",{"t":"ref","id":2}]]}]}
-]
+]`)
         }
        },
        "fallback": {
@@ -13309,16 +15802,16 @@ const m07: ContentModule = {
         "program": "public static int MaxOfBST(BinNode<int> bt)\n{\n    while (bt.GetRight() != null)\n        bt = bt.GetRight();\n    return bt.GetValue();\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(new BinNode<int>(75), 80, null)));\n    Console.WriteLine(MaxOfBST(bt));\n}",
         "given": "الشجرة `bt` المرسومة أعلاه، والاستدعاء `MaxOfBST(bt)`.",
         "out": "80\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `MaxOfBST` مع `bt` = الخلية التي قيمتها `50`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"MaxOfBST","vars":[["bt",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"75","l":null,"r":null},{"id":6,"k":"bin","v":"80","l":5,"r":null},{"id":7,"k":"bin","v":"70","l":4,"r":6},{"id":8,"k":"bin","v":"50","l":3,"r":7}]},
-{"l":3,"n":"الشرط `bt.GetRight() != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":4,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `70`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"MaxOfBST","vars":[["bt",{"t":"ref","id":7}]]}]},
-{"l":3,"n":"الشرط `bt.GetRight() != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":4,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `80`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"MaxOfBST","vars":[["bt",{"t":"ref","id":6}]]}]},
-{"l":3,"n":"الشرط `bt.GetRight() != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":5,"n":"العملية `MaxOfBST` تُعيد `80`.","o":0},
-{"l":0,"n":"نطبع: `80`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`MaxOfBST\` مع \`bt\` = الخلية التي قيمتها \`50\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"MaxOfBST","vars":[["bt",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"75","l":null,"r":null},{"id":6,"k":"bin","v":"80","l":5,"r":null},{"id":7,"k":"bin","v":"70","l":4,"r":6},{"id":8,"k":"bin","v":"50","l":3,"r":7}]},
+{"l":3,"n":"الشرط \`bt.GetRight() != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":4,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`70\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"MaxOfBST","vars":[["bt",{"t":"ref","id":7}]]}]},
+{"l":3,"n":"الشرط \`bt.GetRight() != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":4,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`80\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"MaxOfBST","vars":[["bt",{"t":"ref","id":6}]]}]},
+{"l":3,"n":"الشرط \`bt.GetRight() != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":5,"n":"العملية \`MaxOfBST\` تُعيد \`80\`.","o":0},
+{"l":0,"n":"نطبع: \`80\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (8 خطوة)؛ ناتج البرنامج: 80."
@@ -13582,57 +16075,57 @@ const m07: ContentModule = {
          ],
          "returns": []
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `PrintDescending` مع `bt` = الخلية التي قيمتها `50`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"70","l":null,"r":null},{"id":5,"k":"bin","v":"50","l":3,"r":4}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `PrintDescending` مع `bt` = الخلية التي قيمتها `70`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `PrintDescending` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":4}]]},{"name":"PrintDescending","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"نخرج من العملية `PrintDescending`.","o":0},
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`PrintDescending\` مع \`bt\` = الخلية التي قيمتها \`50\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"70","l":null,"r":null},{"id":5,"k":"bin","v":"50","l":3,"r":4}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`PrintDescending\` مع \`bt\` = الخلية التي قيمتها \`70\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`PrintDescending\` مع \`bt\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":4}]]},{"name":"PrintDescending","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`PrintDescending\`.","o":0},
 {"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":6,"n":"نطبع: `70 ` (بلا سطر جديد).","o":3},
-{"l":1,"n":"تبدأ العملية `PrintDescending` مع `bt` = `null`.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":4}]]},{"name":"PrintDescending","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":3},
-{"l":4,"n":"نخرج من العملية `PrintDescending`.","o":3},
+{"l":6,"n":"نطبع: \`70 \` (بلا سطر جديد).","o":3},
+{"l":1,"n":"تبدأ العملية \`PrintDescending\` مع \`bt\` = \`null\`.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":4}]]},{"name":"PrintDescending","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":3},
+{"l":4,"n":"نخرج من العملية \`PrintDescending\`.","o":3},
 {"l":7,"n":"","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":8,"n":"تنتهي العملية `PrintDescending` ونعود إلى من استدعاها.","o":3},
+{"l":8,"n":"تنتهي العملية \`PrintDescending\` ونعود إلى من استدعاها.","o":3},
 {"l":5,"n":"","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]}]},
-{"l":6,"n":"نطبع: `50 ` (بلا سطر جديد).","o":6},
-{"l":1,"n":"تبدأ العملية `PrintDescending` مع `bt` = الخلية التي قيمتها `30`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":6},
-{"l":1,"n":"تبدأ العملية `PrintDescending` مع `bt` = الخلية التي قيمتها `40`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":6},
-{"l":1,"n":"تبدأ العملية `PrintDescending` مع `bt` = `null`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PrintDescending","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":6},
-{"l":4,"n":"نخرج من العملية `PrintDescending`.","o":6},
+{"l":6,"n":"نطبع: \`50 \` (بلا سطر جديد).","o":6},
+{"l":1,"n":"تبدأ العملية \`PrintDescending\` مع \`bt\` = الخلية التي قيمتها \`30\`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":6},
+{"l":1,"n":"تبدأ العملية \`PrintDescending\` مع \`bt\` = الخلية التي قيمتها \`40\`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":6},
+{"l":1,"n":"تبدأ العملية \`PrintDescending\` مع \`bt\` = \`null\`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PrintDescending","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":6},
+{"l":4,"n":"نخرج من العملية \`PrintDescending\`.","o":6},
 {"l":5,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":6,"n":"نطبع: `40 ` (بلا سطر جديد).","o":9},
-{"l":1,"n":"تبدأ العملية `PrintDescending` مع `bt` = `null`.","o":9,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PrintDescending","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":9},
-{"l":4,"n":"نخرج من العملية `PrintDescending`.","o":9},
+{"l":6,"n":"نطبع: \`40 \` (بلا سطر جديد).","o":9},
+{"l":1,"n":"تبدأ العملية \`PrintDescending\` مع \`bt\` = \`null\`.","o":9,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PrintDescending","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":9},
+{"l":4,"n":"نخرج من العملية \`PrintDescending\`.","o":9},
 {"l":7,"n":"","o":9,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":8,"n":"تنتهي العملية `PrintDescending` ونعود إلى من استدعاها.","o":9},
+{"l":8,"n":"تنتهي العملية \`PrintDescending\` ونعود إلى من استدعاها.","o":9},
 {"l":5,"n":"","o":9,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]}]},
-{"l":6,"n":"نطبع: `30 ` (بلا سطر جديد).","o":12},
-{"l":1,"n":"تبدأ العملية `PrintDescending` مع `bt` = الخلية التي قيمتها `10`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":1}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":12},
-{"l":1,"n":"تبدأ العملية `PrintDescending` مع `bt` = `null`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PrintDescending","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":12},
-{"l":4,"n":"نخرج من العملية `PrintDescending`.","o":12},
+{"l":6,"n":"نطبع: \`30 \` (بلا سطر جديد).","o":12},
+{"l":1,"n":"تبدأ العملية \`PrintDescending\` مع \`bt\` = الخلية التي قيمتها \`10\`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":12},
+{"l":1,"n":"تبدأ العملية \`PrintDescending\` مع \`bt\` = \`null\`.","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PrintDescending","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":12},
+{"l":4,"n":"نخرج من العملية \`PrintDescending\`.","o":12},
 {"l":5,"n":"","o":12,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":1}]]}]},
-{"l":6,"n":"نطبع: `10 ` (بلا سطر جديد).","o":15},
-{"l":1,"n":"تبدأ العملية `PrintDescending` مع `bt` = `null`.","o":15,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PrintDescending","vars":[["bt",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":15},
-{"l":4,"n":"نخرج من العملية `PrintDescending`.","o":15},
+{"l":6,"n":"نطبع: \`10 \` (بلا سطر جديد).","o":15},
+{"l":1,"n":"تبدأ العملية \`PrintDescending\` مع \`bt\` = \`null\`.","o":15,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PrintDescending","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":15},
+{"l":4,"n":"نخرج من العملية \`PrintDescending\`.","o":15},
 {"l":7,"n":"","o":15,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":1}]]}]},
-{"l":8,"n":"تنتهي العملية `PrintDescending` ونعود إلى من استدعاها.","o":15},
+{"l":8,"n":"تنتهي العملية \`PrintDescending\` ونعود إلى من استدعاها.","o":15},
 {"l":7,"n":"","o":15,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":3}]]}]},
-{"l":8,"n":"تنتهي العملية `PrintDescending` ونعود إلى من استدعاها.","o":15},
+{"l":8,"n":"تنتهي العملية \`PrintDescending\` ونعود إلى من استدعاها.","o":15},
 {"l":7,"n":"","o":15,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PrintDescending","vars":[["bt",{"t":"ref","id":5}]]}]},
-{"l":8,"n":"تنتهي العملية `PrintDescending` ونعود إلى من استدعاها.","o":15},
+{"l":8,"n":"تنتهي العملية \`PrintDescending\` ونعود إلى من استدعاها.","o":15},
 {"l":0,"n":"انتهى التنفيذ.","o":15,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]}]}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (49 خطوة)؛ ناتج البرنامج: 70 50 40 30 10."
@@ -13775,36 +16268,36 @@ const m07: ContentModule = {
         "program": "public static bool ExistsInBST(BinNode<int> bt, int Value)\n{\n    while (bt != null)\n    {\n        if (bt.GetValue() == Value)\n            return true;\n        if (bt.GetValue() > Value)\n            bt = bt.GetLeft();\n        else\n            bt = bt.GetRight();\n    }\n    return false;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n    Console.WriteLine(ExistsInBST(bt, 60));\n    Console.WriteLine(ExistsInBST(bt, 35));\n}",
         "given": "شجرة البحث التي بُنيت من القيم `[50,30,70,10,40,60,80]` بهذا الترتيب، والاستدعاءان `ExistsInBST(bt, 60)` ثم `ExistsInBST(bt, 35)`.",
         "out": "True\nFalse\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `ExistsInBST` مع `bt` = الخلية التي قيمتها `50`، `Value = 60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"60"}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"80","l":null,"r":null},{"id":6,"k":"bin","v":"70","l":4,"r":5},{"id":7,"k":"bin","v":"50","l":3,"r":6}]},
-{"l":3,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.GetValue() > Value` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":10,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `70`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"60"}]]}]},
-{"l":3,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":8,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}]]}]},
-{"l":3,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() == Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":6,"n":"العملية `ExistsInBST` تُعيد `true`.","o":0},
-{"l":1,"n":"تبدأ العملية `ExistsInBST` مع `bt` = الخلية التي قيمتها `50`، `Value = 35`.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":3,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":5},
-{"l":5,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":5},
-{"l":7,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":5},
-{"l":8,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `30`.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":3,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":5},
-{"l":5,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":5},
-{"l":7,"n":"الشرط `bt.GetValue() > Value` غير صحيح: ننتقل إلى `else`.","o":5},
-{"l":10,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `40`.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":3,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":5},
-{"l":5,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":5},
-{"l":7,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":5},
-{"l":8,"n":"`bt` يشير الآن إلى `null`.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"null"}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":3,"n":"الشرط `bt != null` غير صحيح: نخرج من الحلقة.","o":5},
-{"l":12,"n":"العملية `ExistsInBST` تُعيد `false`.","o":5},
-{"l":0,"n":"نطبع: `False`. انتهى التنفيذ.","o":11,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`ExistsInBST\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"60"}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"80","l":null,"r":null},{"id":6,"k":"bin","v":"70","l":4,"r":5},{"id":7,"k":"bin","v":"50","l":3,"r":6}]},
+{"l":3,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.GetValue() > Value\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":10,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`70\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"60"}]]}]},
+{"l":3,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}]]}]},
+{"l":3,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() == Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`ExistsInBST\` تُعيد \`true\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`ExistsInBST\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 35\`.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":3,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":5},
+{"l":5,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":5},
+{"l":7,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":5},
+{"l":8,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`30\`.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":3,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":5},
+{"l":5,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":5},
+{"l":7,"n":"الشرط \`bt.GetValue() > Value\` غير صحيح: ننتقل إلى \`else\`.","o":5},
+{"l":10,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`40\`.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":3,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":5},
+{"l":5,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":5},
+{"l":7,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":5},
+{"l":8,"n":"\`bt\` يشير الآن إلى \`null\`.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"ExistsInBST","vars":[["bt",{"t":"null"}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":3,"n":"الشرط \`bt != null\` غير صحيح: نخرج من الحلقة.","o":5},
+{"l":12,"n":"العملية \`ExistsInBST\` تُعيد \`false\`.","o":5},
+{"l":0,"n":"نطبع: \`False\`. انتهى التنفيذ.","o":11,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (28 خطوة)؛ ناتج البرنامج: True ↵ False."
@@ -14105,45 +16598,45 @@ const m07: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `CountInRange` مع `bt` = الخلية التي قيمتها `50`، `Low = 35`، `High = 65`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"80","l":null,"r":null},{"id":6,"k":"bin","v":"70","l":4,"r":5},{"id":7,"k":"bin","v":"50","l":3,"r":6}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() < Low` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.GetValue() > High` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `CountInRange` مع `bt` = الخلية التي قيمتها `30`، `Low = 35`، `High = 65`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":3}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() < Low` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `CountInRange` مع `bt` = الخلية التي قيمتها `40`، `Low = 35`، `High = 65`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":3}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":2}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() < Low` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.GetValue() > High` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `CountInRange` مع `bt` = `null`، `Low = 35`، `High = 65`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":3}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":2}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"null"}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `CountInRange` تُعيد `0`.","o":0},
-{"l":1,"n":"تبدأ العملية `CountInRange` مع `bt` = `null`، `Low = 35`، `High = 65`.","o":0},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `CountInRange` تُعيد `0`.","o":0},
-{"l":9,"n":"العملية `CountInRange` تُعيد `1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":3}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":2}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
-{"l":6,"n":"العملية `CountInRange` تُعيد `1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":3}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
-{"l":1,"n":"تبدأ العملية `CountInRange` مع `bt` = الخلية التي قيمتها `70`، `Low = 35`، `High = 65`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":6}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() < Low` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.GetValue() > High` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `CountInRange` مع `bt` = الخلية التي قيمتها `60`، `Low = 35`، `High = 65`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":6}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":4}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetValue() < Low` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `bt.GetValue() > High` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `CountInRange` مع `bt` = `null`، `Low = 35`، `High = 65`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":6}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":4}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"null"}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `CountInRange` تُعيد `0`.","o":0},
-{"l":1,"n":"تبدأ العملية `CountInRange` مع `bt` = `null`، `Low = 35`، `High = 65`.","o":0},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `CountInRange` تُعيد `0`.","o":0},
-{"l":9,"n":"العملية `CountInRange` تُعيد `1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":6}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":4}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
-{"l":8,"n":"العملية `CountInRange` تُعيد `1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":6}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
-{"l":9,"n":"العملية `CountInRange` تُعيد `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
-{"l":0,"n":"نطبع: `3`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CountInRange\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Low = 35\`، \`High = 65\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"80","l":null,"r":null},{"id":6,"k":"bin","v":"70","l":4,"r":5},{"id":7,"k":"bin","v":"50","l":3,"r":6}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() < Low\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.GetValue() > High\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountInRange\` مع \`bt\` = الخلية التي قيمتها \`30\`، \`Low = 35\`، \`High = 65\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":3}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() < Low\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountInRange\` مع \`bt\` = الخلية التي قيمتها \`40\`، \`Low = 35\`، \`High = 65\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":3}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":2}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() < Low\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.GetValue() > High\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountInRange\` مع \`bt\` = \`null\`، \`Low = 35\`، \`High = 65\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":3}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":2}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"null"}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`CountInRange\` تُعيد \`0\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountInRange\` مع \`bt\` = \`null\`، \`Low = 35\`، \`High = 65\`.","o":0},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`CountInRange\` تُعيد \`0\`.","o":0},
+{"l":9,"n":"العملية \`CountInRange\` تُعيد \`1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":3}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":2}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
+{"l":6,"n":"العملية \`CountInRange\` تُعيد \`1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":3}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
+{"l":1,"n":"تبدأ العملية \`CountInRange\` مع \`bt\` = الخلية التي قيمتها \`70\`، \`Low = 35\`، \`High = 65\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":6}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() < Low\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.GetValue() > High\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountInRange\` مع \`bt\` = الخلية التي قيمتها \`60\`، \`Low = 35\`، \`High = 65\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":6}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":4}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() < Low\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`bt.GetValue() > High\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountInRange\` مع \`bt\` = \`null\`، \`Low = 35\`، \`High = 65\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":6}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":4}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"null"}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`CountInRange\` تُعيد \`0\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountInRange\` مع \`bt\` = \`null\`، \`Low = 35\`، \`High = 65\`.","o":0},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`CountInRange\` تُعيد \`0\`.","o":0},
+{"l":9,"n":"العملية \`CountInRange\` تُعيد \`1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":6}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":4}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
+{"l":8,"n":"العملية \`CountInRange\` تُعيد \`1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":6}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
+{"l":9,"n":"العملية \`CountInRange\` تُعيد \`3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"CountInRange","vars":[["bt",{"t":"ref","id":7}],["Low",{"t":"v","s":"35"}],["High",{"t":"v","s":"65"}]]}]},
+{"l":0,"n":"نطبع: \`3\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (37 خطوة)؛ ناتج البرنامج: 3."
@@ -14383,23 +16876,23 @@ const m07: ContentModule = {
         "program": "public static bool IsBST(BinNode<int> bt)\n{\n    if (bt == null)\n        return true;\n    int[] arr = new int[Size(bt)];\n    Inorder(bt, arr, 0); // ننسخ القيم إلى المصفوفة بترتيب التمشيط الداخلي\n    for (int i = 1; i < arr.Length; i++)\n        if (arr[i - 1] > arr[i])\n            return false; // قيمة أصغر من التي قبلها: الترتيب ليس تصاعديًا\n    return true;\n}\n\npublic static int Size(BinNode<int> bt)\n{\n    if (bt == null) return 0;\n    return 1 + Size(bt.GetLeft()) + Size(bt.GetRight());\n}\nstatic int Inorder(BinNode<int> b, int[] arr, int i)\n{\n    if (b == null)\n        return i;\n    if (b.GetLeft() != null)\n        i = Inorder(b.GetLeft(), arr, i);\n    arr[i] = b.GetValue();\n    i++;\n    if (b.GetRight() != null)\n        i = Inorder(b.GetRight(), arr, i);\n    return i;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 2, new BinNode<int>(4)), 3, new BinNode<int>(5));\n    Console.WriteLine(IsBST(bt));\n}",
         "given": "الشجرة `bt` المرسومة أعلاه (جذرها `3`)، والاستدعاء `IsBST(bt)`.",
         "out": "False\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `IsBST` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"2","l":1,"r":2},{"id":4,"k":"bin","v":"5","l":null,"r":null},{"id":5,"k":"bin","v":"3","l":3,"r":4}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`arr = {0, 0, 0, 0, 0}`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}],["arr",{"t":"arr","items":["0","0","0","0","0"]}]]}]},
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsBST\` مع \`bt\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"2","l":1,"r":2},{"id":4,"k":"bin","v":"5","l":null,"r":null},{"id":5,"k":"bin","v":"3","l":3,"r":4}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`arr = {0, 0, 0, 0, 0}\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}],["arr",{"t":"arr","items":["0","0","0","0","0"]}]]}]},
 {"l":6,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}],["arr",{"t":"arr","items":["1","2","4","3","5"]}]]}]},
-{"l":7,"n":"`i = 1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}],["arr",{"t":"arr","items":["1","2","4","3","5"]}],["i",{"t":"v","s":"1"}]]}]},
-{"l":7,"n":"الشرط `i < arr.Length` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"الشرط `arr[i - 1] > arr[i]` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"قيمة `i` تزيد بواحد وتصبح `2`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}],["arr",{"t":"arr","items":["1","2","4","3","5"]}],["i",{"t":"v","s":"2"}]]}]},
-{"l":7,"n":"الشرط `i < arr.Length` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"الشرط `arr[i - 1] > arr[i]` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"قيمة `i` تزيد بواحد وتصبح `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}],["arr",{"t":"arr","items":["1","2","4","3","5"]}],["i",{"t":"v","s":"3"}]]}]},
-{"l":7,"n":"الشرط `i < arr.Length` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"الشرط `arr[i - 1] > arr[i]` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"العملية `IsBST` تُعيد `false`.","o":0},
-{"l":0,"n":"نطبع: `False`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]}]}
-]
+{"l":7,"n":"\`i = 1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}],["arr",{"t":"arr","items":["1","2","4","3","5"]}],["i",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"الشرط \`i < arr.Length\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`arr[i - 1] > arr[i]\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"قيمة \`i\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}],["arr",{"t":"arr","items":["1","2","4","3","5"]}],["i",{"t":"v","s":"2"}]]}]},
+{"l":7,"n":"الشرط \`i < arr.Length\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`arr[i - 1] > arr[i]\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"قيمة \`i\` تزيد بواحد وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"IsBST","vars":[["bt",{"t":"ref","id":5}],["arr",{"t":"arr","items":["1","2","4","3","5"]}],["i",{"t":"v","s":"3"}]]}]},
+{"l":7,"n":"الشرط \`i < arr.Length\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`arr[i - 1] > arr[i]\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"العملية \`IsBST\` تُعيد \`false\`.","o":0},
+{"l":0,"n":"نطبع: \`False\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (15 خطوة)؛ ناتج البرنامج: False."
@@ -14530,23 +17023,23 @@ const m07: ContentModule = {
          "program": "public static int Range(BinNode<int> bt)\n{\n    BinNode<int> Small = bt;\n    while (Small.GetLeft() != null)\n        Small = Small.GetLeft();\n    BinNode<int> Big = bt;\n    while (Big.GetRight() != null)\n        Big = Big.GetRight();\n    return Big.GetValue() - Small.GetValue();\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(new BinNode<int>(75), 80, null)));\n    Console.WriteLine(Range(bt));\n}",
          "given": "شجرة بحث جذرها `50`، أصغر قيمة فيها `10` وأكبر قيمة `80` (وللخلية `80` ابن أيسر `75`)، والاستدعاء `Range(bt)`.",
          "out": "70\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `Range` مع `bt` = الخلية التي قيمتها `50`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"75","l":null,"r":null},{"id":6,"k":"bin","v":"80","l":5,"r":null},{"id":7,"k":"bin","v":"70","l":4,"r":6},{"id":8,"k":"bin","v":"50","l":3,"r":7}]},
-{"l":3,"n":"`Small` يشير الآن إلى الخلية التي قيمتها `50`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}],["Small",{"t":"ref","id":8}]]}]},
-{"l":4,"n":"الشرط `Small.GetLeft() != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":5,"n":"`Small` يشير الآن إلى الخلية التي قيمتها `30`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}],["Small",{"t":"ref","id":3}]]}]},
-{"l":4,"n":"الشرط `Small.GetLeft() != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":5,"n":"`Small` يشير الآن إلى الخلية التي قيمتها `10`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}],["Small",{"t":"ref","id":1}]]}]},
-{"l":4,"n":"الشرط `Small.GetLeft() != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":6,"n":"`Big` يشير الآن إلى الخلية التي قيمتها `50`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}],["Small",{"t":"ref","id":1}],["Big",{"t":"ref","id":8}]]}]},
-{"l":7,"n":"الشرط `Big.GetRight() != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"`Big` يشير الآن إلى الخلية التي قيمتها `70`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}],["Small",{"t":"ref","id":1}],["Big",{"t":"ref","id":7}]]}]},
-{"l":7,"n":"الشرط `Big.GetRight() != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"`Big` يشير الآن إلى الخلية التي قيمتها `80`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}],["Small",{"t":"ref","id":1}],["Big",{"t":"ref","id":6}]]}]},
-{"l":7,"n":"الشرط `Big.GetRight() != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":9,"n":"العملية `Range` تُعيد `70`.","o":0},
-{"l":0,"n":"نطبع: `70`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Range\` مع \`bt\` = الخلية التي قيمتها \`50\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"75","l":null,"r":null},{"id":6,"k":"bin","v":"80","l":5,"r":null},{"id":7,"k":"bin","v":"70","l":4,"r":6},{"id":8,"k":"bin","v":"50","l":3,"r":7}]},
+{"l":3,"n":"\`Small\` يشير الآن إلى الخلية التي قيمتها \`50\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}],["Small",{"t":"ref","id":8}]]}]},
+{"l":4,"n":"الشرط \`Small.GetLeft() != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":5,"n":"\`Small\` يشير الآن إلى الخلية التي قيمتها \`30\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}],["Small",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"الشرط \`Small.GetLeft() != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":5,"n":"\`Small\` يشير الآن إلى الخلية التي قيمتها \`10\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}],["Small",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"الشرط \`Small.GetLeft() != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":6,"n":"\`Big\` يشير الآن إلى الخلية التي قيمتها \`50\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}],["Small",{"t":"ref","id":1}],["Big",{"t":"ref","id":8}]]}]},
+{"l":7,"n":"الشرط \`Big.GetRight() != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"\`Big\` يشير الآن إلى الخلية التي قيمتها \`70\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}],["Small",{"t":"ref","id":1}],["Big",{"t":"ref","id":7}]]}]},
+{"l":7,"n":"الشرط \`Big.GetRight() != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"\`Big\` يشير الآن إلى الخلية التي قيمتها \`80\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"Range","vars":[["bt",{"t":"ref","id":8}],["Small",{"t":"ref","id":1}],["Big",{"t":"ref","id":6}]]}]},
+{"l":7,"n":"الشرط \`Big.GetRight() != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":9,"n":"العملية \`Range\` تُعيد \`70\`.","o":0},
+{"l":0,"n":"نطبع: \`70\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -14666,43 +17159,43 @@ const m07: ContentModule = {
          "program": "public static int LevelOf(BinNode<int> bt, int Value)\n{\n    int Level = 0;\n    while (bt != null)\n    {\n        if (bt.GetValue() == Value)\n            return Level;\n        if (bt.GetValue() > Value)\n            bt = bt.GetLeft();\n        else\n            bt = bt.GetRight();\n        Level++;\n    }\n    return -1;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n    Console.WriteLine(LevelOf(bt, 60));\n    Console.WriteLine(LevelOf(bt, 35));\n}",
          "given": "شجرة البحث التي بُنيت من القيم `[50,30,70,10,40,60,80]` بهذا الترتيب، والاستدعاءان `LevelOf(bt, 60)` ثم `LevelOf(bt, 35)`.",
          "out": "2\n-1\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `LevelOf` مع `bt` = الخلية التي قيمتها `50`، `Value = 60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"60"}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"80","l":null,"r":null},{"id":6,"k":"bin","v":"70","l":4,"r":5},{"id":7,"k":"bin","v":"50","l":3,"r":6}]},
-{"l":3,"n":"`Level = 0`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"60"}],["Level",{"t":"v","s":"0"}]]}]},
-{"l":4,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":8,"n":"الشرط `bt.GetValue() > Value` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":11,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `70`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"60"}],["Level",{"t":"v","s":"0"}]]}]},
-{"l":12,"n":"قيمة `Level` تزيد بواحد وتصبح `1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"60"}],["Level",{"t":"v","s":"1"}]]}]},
-{"l":4,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":8,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `60`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}],["Level",{"t":"v","s":"1"}]]}]},
-{"l":12,"n":"قيمة `Level` تزيد بواحد وتصبح `2`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}],["Level",{"t":"v","s":"2"}]]}]},
-{"l":4,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الشرط `bt.GetValue() == Value` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"العملية `LevelOf` تُعيد `2`.","o":0},
-{"l":1,"n":"تبدأ العملية `LevelOf` مع `bt` = الخلية التي قيمتها `50`، `Value = 35`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"35"}]]}]},
-{"l":3,"n":"`Level = 0`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"0"}]]}]},
-{"l":4,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":2},
-{"l":6,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":2},
-{"l":8,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":2},
-{"l":9,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `30`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"0"}]]}]},
-{"l":12,"n":"قيمة `Level` تزيد بواحد وتصبح `1`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"1"}]]}]},
-{"l":4,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":2},
-{"l":6,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":2},
-{"l":8,"n":"الشرط `bt.GetValue() > Value` غير صحيح: ننتقل إلى `else`.","o":2},
-{"l":11,"n":"`bt` يشير الآن إلى الخلية التي قيمتها `40`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"1"}]]}]},
-{"l":12,"n":"قيمة `Level` تزيد بواحد وتصبح `2`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"2"}]]}]},
-{"l":4,"n":"الشرط `bt != null` صحيح: ننفّذ جسم الحلقة.","o":2},
-{"l":6,"n":"الشرط `bt.GetValue() == Value` غير صحيح: نتخطّى ما بعد `if`.","o":2},
-{"l":8,"n":"الشرط `bt.GetValue() > Value` صحيح: ننفّذ ما بعد `if`.","o":2},
-{"l":9,"n":"`bt` يشير الآن إلى `null`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"null"}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"2"}]]}]},
-{"l":12,"n":"قيمة `Level` تزيد بواحد وتصبح `3`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"null"}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"3"}]]}]},
-{"l":4,"n":"الشرط `bt != null` غير صحيح: نخرج من الحلقة.","o":2},
-{"l":14,"n":"العملية `LevelOf` تُعيد `-1`.","o":2},
-{"l":0,"n":"نطبع: `-1`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`LevelOf\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"60"}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"80","l":null,"r":null},{"id":6,"k":"bin","v":"70","l":4,"r":5},{"id":7,"k":"bin","v":"50","l":3,"r":6}]},
+{"l":3,"n":"\`Level = 0\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"60"}],["Level",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"الشرط \`bt.GetValue() > Value\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":11,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`70\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"60"}],["Level",{"t":"v","s":"0"}]]}]},
+{"l":12,"n":"قيمة \`Level\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":6}],["Value",{"t":"v","s":"60"}],["Level",{"t":"v","s":"1"}]]}]},
+{"l":4,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`60\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}],["Level",{"t":"v","s":"1"}]]}]},
+{"l":12,"n":"قيمة \`Level\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":4}],["Value",{"t":"v","s":"60"}],["Level",{"t":"v","s":"2"}]]}]},
+{"l":4,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`bt.GetValue() == Value\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"العملية \`LevelOf\` تُعيد \`2\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`LevelOf\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`Value = 35\`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"35"}]]}]},
+{"l":3,"n":"\`Level = 0\`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":7}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":2},
+{"l":6,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":2},
+{"l":8,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":2},
+{"l":9,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`30\`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"0"}]]}]},
+{"l":12,"n":"قيمة \`Level\` تزيد بواحد وتصبح \`1\`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":3}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"1"}]]}]},
+{"l":4,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":2},
+{"l":6,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":2},
+{"l":8,"n":"الشرط \`bt.GetValue() > Value\` غير صحيح: ننتقل إلى \`else\`.","o":2},
+{"l":11,"n":"\`bt\` يشير الآن إلى الخلية التي قيمتها \`40\`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"1"}]]}]},
+{"l":12,"n":"قيمة \`Level\` تزيد بواحد وتصبح \`2\`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"ref","id":2}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"2"}]]}]},
+{"l":4,"n":"الشرط \`bt != null\` صحيح: ننفّذ جسم الحلقة.","o":2},
+{"l":6,"n":"الشرط \`bt.GetValue() == Value\` غير صحيح: نتخطّى ما بعد \`if\`.","o":2},
+{"l":8,"n":"الشرط \`bt.GetValue() > Value\` صحيح: ننفّذ ما بعد \`if\`.","o":2},
+{"l":9,"n":"\`bt\` يشير الآن إلى \`null\`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"null"}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"2"}]]}]},
+{"l":12,"n":"قيمة \`Level\` تزيد بواحد وتصبح \`3\`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"LevelOf","vars":[["bt",{"t":"null"}],["Value",{"t":"v","s":"35"}],["Level",{"t":"v","s":"3"}]]}]},
+{"l":4,"n":"الشرط \`bt != null\` غير صحيح: نخرج من الحلقة.","o":2},
+{"l":14,"n":"العملية \`LevelOf\` تُعيد \`-1\`.","o":2},
+{"l":0,"n":"نطبع: \`-1\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -14874,20 +17367,20 @@ const m07: ContentModule = {
            ]
           ]
          },
-         "steps": [
-{"l":1,"n":"تبدأ العملية `DeleteMin` مع `bt` = الخلية التي قيمتها `50`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"bin","v":"20","l":null,"r":null},{"id":2,"k":"bin","v":"10","l":null,"r":1},{"id":3,"k":"bin","v":"40","l":null,"r":null},{"id":4,"k":"bin","v":"30","l":2,"r":3},{"id":5,"k":"bin","v":"60","l":null,"r":null},{"id":6,"k":"bin","v":"80","l":null,"r":null},{"id":7,"k":"bin","v":"70","l":5,"r":6},{"id":8,"k":"bin","v":"50","l":4,"r":7}]},
-{"l":3,"n":"الشرط `bt.GetLeft() == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `DeleteMin` مع `bt` = الخلية التي قيمتها `30`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt.GetLeft() == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `DeleteMin` مع `bt` = الخلية التي قيمتها `10`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":4}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":2}]]}]},
-{"l":3,"n":"الشرط `bt.GetLeft() == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `DeleteMin` تُعيد الخلية التي قيمتها `20`.","o":0},
-{"l":5,"n":"الابن الأيسر للخلية `bt` (قيمتها `30`) يصبح الخلية التي قيمتها `20`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"bin","v":"20","l":null,"r":null},{"id":3,"k":"bin","v":"40","l":null,"r":null},{"id":4,"k":"bin","v":"30","l":1,"r":3},{"id":5,"k":"bin","v":"60","l":null,"r":null},{"id":6,"k":"bin","v":"80","l":null,"r":null},{"id":7,"k":"bin","v":"70","l":5,"r":6},{"id":8,"k":"bin","v":"50","l":4,"r":7}]},
-{"l":6,"n":"العملية `DeleteMin` تُعيد الخلية التي قيمتها `30`.","o":0},
-{"l":5,"n":"الابن الأيسر للخلية `bt` (قيمتها `50`) يصبح الخلية التي قيمتها `30`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":8}]]}]},
-{"l":6,"n":"العملية `DeleteMin` تُعيد الخلية التي قيمتها `50`.","o":0},
-{"l":0,"n":"نطبع: `20 ` (بلا سطر جديد). نطبع: `30 ` (بلا سطر جديد). نطبع: `40 ` (بلا سطر جديد). نطبع: `50 ` (بلا سطر جديد). نطبع: `60 ` (بلا سطر جديد). نطبع: `70 ` (بلا سطر جديد). نطبع: `80 ` (بلا سطر جديد). انتهى التنفيذ.","o":21,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteMin\` مع \`bt\` = الخلية التي قيمتها \`50\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"bin","v":"20","l":null,"r":null},{"id":2,"k":"bin","v":"10","l":null,"r":1},{"id":3,"k":"bin","v":"40","l":null,"r":null},{"id":4,"k":"bin","v":"30","l":2,"r":3},{"id":5,"k":"bin","v":"60","l":null,"r":null},{"id":6,"k":"bin","v":"80","l":null,"r":null},{"id":7,"k":"bin","v":"70","l":5,"r":6},{"id":8,"k":"bin","v":"50","l":4,"r":7}]},
+{"l":3,"n":"الشرط \`bt.GetLeft() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`DeleteMin\` مع \`bt\` = الخلية التي قيمتها \`30\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt.GetLeft() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`DeleteMin\` مع \`bt\` = الخلية التي قيمتها \`10\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":4}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`bt.GetLeft() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`DeleteMin\` تُعيد الخلية التي قيمتها \`20\`.","o":0},
+{"l":5,"n":"الابن الأيسر للخلية \`bt\` (قيمتها \`30\`) يصبح الخلية التي قيمتها \`20\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"bin","v":"20","l":null,"r":null},{"id":3,"k":"bin","v":"40","l":null,"r":null},{"id":4,"k":"bin","v":"30","l":1,"r":3},{"id":5,"k":"bin","v":"60","l":null,"r":null},{"id":6,"k":"bin","v":"80","l":null,"r":null},{"id":7,"k":"bin","v":"70","l":5,"r":6},{"id":8,"k":"bin","v":"50","l":4,"r":7}]},
+{"l":6,"n":"العملية \`DeleteMin\` تُعيد الخلية التي قيمتها \`30\`.","o":0},
+{"l":5,"n":"الابن الأيسر للخلية \`bt\` (قيمتها \`50\`) يصبح الخلية التي قيمتها \`30\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]},{"name":"DeleteMin","vars":[["bt",{"t":"ref","id":8}]]}]},
+{"l":6,"n":"العملية \`DeleteMin\` تُعيد الخلية التي قيمتها \`50\`.","o":0},
+{"l":0,"n":"نطبع: \`20 \` (بلا سطر جديد). نطبع: \`30 \` (بلا سطر جديد). نطبع: \`40 \` (بلا سطر جديد). نطبع: \`50 \` (بلا سطر جديد). نطبع: \`60 \` (بلا سطر جديد). نطبع: \`70 \` (بلا سطر جديد). نطبع: \`80 \` (بلا سطر جديد). انتهى التنفيذ.","o":21,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":8}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -15031,17 +17524,17 @@ const m07: ContentModule = {
            ]
           ]
          },
-         "steps": [
-{"l":1,"n":"تبدأ العملية `HasDuplicates` مع `bt` = الخلية التي قيمتها `6`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"HasDuplicates","vars":[["bt",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":null,"r":null},{"id":3,"k":"bin","v":"4","l":2,"r":null},{"id":4,"k":"bin","v":"3","l":1,"r":3},{"id":5,"k":"bin","v":"9","l":null,"r":null},{"id":6,"k":"bin","v":"6","l":4,"r":5}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetRight() != null && MinOfRight(bt.GetRight()) == bt.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `HasDuplicates` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"HasDuplicates","vars":[["bt",{"t":"ref","id":6}]]},{"name":"HasDuplicates","vars":[["bt",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `bt.GetRight() != null && MinOfRight(bt.GetRight()) == bt.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":6,"n":"العملية `HasDuplicates` تُعيد `true`.","o":0},
-{"l":7,"n":"العملية `HasDuplicates` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"HasDuplicates","vars":[["bt",{"t":"ref","id":6}]]}]},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`HasDuplicates\` مع \`bt\` = الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"HasDuplicates","vars":[["bt",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":null,"r":null},{"id":3,"k":"bin","v":"4","l":2,"r":null},{"id":4,"k":"bin","v":"3","l":1,"r":3},{"id":5,"k":"bin","v":"9","l":null,"r":null},{"id":6,"k":"bin","v":"6","l":4,"r":5}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetRight() != null && MinOfRight(bt.GetRight()) == bt.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`HasDuplicates\` مع \`bt\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"HasDuplicates","vars":[["bt",{"t":"ref","id":6}]]},{"name":"HasDuplicates","vars":[["bt",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetRight() != null && MinOfRight(bt.GetRight()) == bt.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`HasDuplicates\` تُعيد \`true\`.","o":0},
+{"l":7,"n":"العملية \`HasDuplicates\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"HasDuplicates","vars":[["bt",{"t":"ref","id":6}]]}]},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -15266,23 +17759,23 @@ const m07: ContentModule = {
            ]
           ]
          },
-         "steps": [
-{"l":1,"n":"تبدأ العملية `KthSmallest` مع `bt` = الخلية التي قيمتها `50`، `k = 3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"80","l":null,"r":null},{"id":6,"k":"bin","v":"70","l":4,"r":5},{"id":7,"k":"bin","v":"50","l":3,"r":6}]},
-{"l":3,"n":"`LeftSize = 3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]}]},
-{"l":4,"n":"الشرط `k <= LeftSize` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `KthSmallest` مع `bt` = الخلية التي قيمتها `30`، `k = 3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":3}],["k",{"t":"v","s":"3"}]]}]},
-{"l":3,"n":"`LeftSize = 1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":3}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"1"}]]}]},
-{"l":4,"n":"الشرط `k <= LeftSize` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":6,"n":"الشرط `k == LeftSize + 1` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `KthSmallest` مع `bt` = الخلية التي قيمتها `40`، `k = 1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":3}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"1"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":2}],["k",{"t":"v","s":"1"}]]}]},
-{"l":3,"n":"`LeftSize = 0`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":3}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"1"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":2}],["k",{"t":"v","s":"1"}],["LeftSize",{"t":"v","s":"0"}]]}]},
-{"l":4,"n":"الشرط `k <= LeftSize` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":6,"n":"الشرط `k == LeftSize + 1` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"العملية `KthSmallest` تُعيد `40`.","o":0},
-{"l":8,"n":"العملية `KthSmallest` تُعيد `40`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":3}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"1"}]]}]},
-{"l":5,"n":"العملية `KthSmallest` تُعيد `40`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]}]},
-{"l":0,"n":"نطبع: `40`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`KthSmallest\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`k = 3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"bin","v":"10","l":null,"r":null},{"id":2,"k":"bin","v":"40","l":null,"r":null},{"id":3,"k":"bin","v":"30","l":1,"r":2},{"id":4,"k":"bin","v":"60","l":null,"r":null},{"id":5,"k":"bin","v":"80","l":null,"r":null},{"id":6,"k":"bin","v":"70","l":4,"r":5},{"id":7,"k":"bin","v":"50","l":3,"r":6}]},
+{"l":3,"n":"\`LeftSize = 3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]}]},
+{"l":4,"n":"الشرط \`k <= LeftSize\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`KthSmallest\` مع \`bt\` = الخلية التي قيمتها \`30\`، \`k = 3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":3}],["k",{"t":"v","s":"3"}]]}]},
+{"l":3,"n":"\`LeftSize = 1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":3}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"1"}]]}]},
+{"l":4,"n":"الشرط \`k <= LeftSize\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"الشرط \`k == LeftSize + 1\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`KthSmallest\` مع \`bt\` = الخلية التي قيمتها \`40\`، \`k = 1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":3}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"1"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":2}],["k",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"\`LeftSize = 0\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":3}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"1"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":2}],["k",{"t":"v","s":"1"}],["LeftSize",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"الشرط \`k <= LeftSize\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"الشرط \`k == LeftSize + 1\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"العملية \`KthSmallest\` تُعيد \`40\`.","o":0},
+{"l":8,"n":"العملية \`KthSmallest\` تُعيد \`40\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":3}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"1"}]]}]},
+{"l":5,"n":"العملية \`KthSmallest\` تُعيد \`40\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"KthSmallest","vars":[["bt",{"t":"ref","id":7}],["k",{"t":"v","s":"3"}],["LeftSize",{"t":"v","s":"3"}]]}]},
+{"l":0,"n":"نطبع: \`40\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]}]}
+]`)
         }
        },
        "fallback": {

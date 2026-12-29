@@ -8,11 +8,12 @@
 // authored order: `<id>-mNN-lNN-pNN`, block ids `mNN-lNN-pNN-bNN`), fills each page's source (the book pages it comes from, or
 // «إثراء» for an added page), drops the authoring-only fields (`_prog`, `_prove` …) and writes TypeScript modules in the same
 // JSON-literal style as the other generated courses. course899271d.test.ts runs `render()` and compares it with the files.
+import { sourceJson } from "./ds-course/source-json.mjs";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { COURSE, UNITS, CHAPTERS } from "./ds-course/index.mjs";
-import { iso, LRI, PDI } from "./ds-course/dsl.mjs";
+import { iso } from "./ds-course/dsl.mjs";
 import { EXTRA } from "./ds-course/extra/index.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -144,17 +145,6 @@ const HEADER = (what) => `// Learning Materials — «${COURSE.title}» (course 
 // "teacher-enrichment".
 `;
 
-/**
- * JSON for a generated source file: the invisible isolates are written as escapes, so a reviewer sees them; and the recorded steps
- * of a trace are written one step per line (a step is a snapshot of nested frames and objects: indented, a trace would be pages).
- */
-function json(v, indent) {
-  const steps = [];
-  const text = JSON.stringify(v, (key, value) => (key === "steps" && Array.isArray(value) && value.length && "l" in value[0] ? "__STEPS_" + (steps.push(value) - 1) + "__" : value), indent);
-  return text.replace(/"__STEPS_(\d+)__"/g, (_, i) => "[\n" + steps[Number(i)].map(st => JSON.stringify(st)).join(",\n") + "\n]")
-    .replaceAll(LRI, "\\u2066").replaceAll(PDI, "\\u2069");
-}
-
 /** The files the course consists of: path → text. */
 export function render() {
   const { modules } = buildCourse();
@@ -163,7 +153,7 @@ export function render() {
   modules.forEach((m, i) => {
     const name = "m" + pad(UNITS[i].n);
     files[`${dir}/modules/${name}.ts`] = HEADER(`unit ${UNITS[i].n} «${m.title}»`)
-      + `\nimport type { ContentModule } from "../../types";\n\nconst ${name}: ContentModule = ${json(m, 1)};\n\nexport default ${name};\n`;
+      + `\nimport type { ContentModule } from "../../types";\n\nconst ${name}: ContentModule = ${sourceJson(m, 1)};\n\nexport default ${name};\n`;
   });
   const manifest = {
     schemaVersion: "__SCHEMA__", courseId: COURSE.id, title: COURSE.title, direction: "rtl",
@@ -189,7 +179,7 @@ export function render() {
   files[`${dir}/manifest.ts`] = HEADER("content MANIFEST")
     + `//\n// ID policy: \`${COURSE.id}\` · \`${COURSE.id}-mNN\` · \`${COURSE.id}-mNN-lNN\` · \`${COURSE.id}-mNN-lNN-pNN\` — stable, never regenerated at runtime.\n`
     + `\nimport { LEARNING_CONTENT_SCHEMA_VERSION, type LearningCourseManifest } from "../types";\n\nconst manifest: LearningCourseManifest = `
-    + json(manifest, 2).replace('"__SCHEMA__"', "LEARNING_CONTENT_SCHEMA_VERSION") + `;\n\nexport default manifest;\n`;
+    + sourceJson(manifest, 2).replace('"__SCHEMA__"', "LEARNING_CONTENT_SCHEMA_VERSION") + `;\n\nexport default manifest;\n`;
   return files;
 }
 
