@@ -1620,6 +1620,85 @@ const manifest: LearningCourseManifest = {
         },
       ],
     },
+    {
+      // «الاستعداد للامتحان»: ADDED revision material (SNET5, docs/enterprise-snet5-exam-preparation.md) — not a section of the printed booklet.
+      id: "791381s-m42",
+      title: "الاستعداد للامتحان",
+      order: 42,
+      lessons: [
+        {
+          id: "791381s-m42-l01",
+          title: "اختر مسارك",
+          order: 1,
+          pages: [
+            { id: "791381s-m42-l01-p01", title: "كم من الوقت عندك؟", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 112, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l01-p02", title: "مسار 10 دقائق", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 9, pdfPageEnd: 18, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l01-p03", title: "مسار 30 دقيقة", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l01-p04", title: "مسار ساعة واحدة", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m42-l02",
+          title: "المراجعة الكاملة: تسع جلسات",
+          order: 2,
+          pages: [
+            { id: "791381s-m42-l02-p01", title: "الجلسات 1–3: الأساسيات", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 41, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l02-p02", title: "الجلسات 4–6: السويتش والخدمات", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 72, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l02-p03", title: "الجلسات 7–9: الراوتر والتلخيص", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 73, pdfPageEnd: 112, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m42-l03",
+          title: "مسارات خاصة",
+          order: 3,
+          pages: [
+            { id: "791381s-m42-l03-p01", title: "مسار أوامر Cisco", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l03-p02", title: "مسار الحسابات والعناوين", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 6, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l03-p03", title: "مسار الأخطاء الشائعة", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m42-l04",
+          title: "الأخطاء الشائعة",
+          order: 4,
+          pages: [
+            { id: "791381s-m42-l04-p01", title: "أخطاء في العناوين والمفاهيم", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 41, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l04-p02", title: "أخطاء في الأوامر", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l04-p03", title: "كلمات متشابهة", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 9, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m42-l05",
+          title: "الحسابات خطوة بخطوة",
+          order: 5,
+          pages: [
+            { id: "791381s-m42-l05-p01", title: "حساب الأعداد", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 6, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l05-p02", title: "حساب الشبكة", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 13, pdfPageEnd: 18, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m42-l06",
+          title: "الدروس وأسئلة البجروت",
+          order: 6,
+          pages: [
+            { id: "791381s-m42-l06-p01", title: "أساسيات وعناوين (الوحدات 1–8)", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 28, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l06-p02", title: "طبقات وبروتوكولات وأمان (الوحدات 9–14)", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 28, pdfPageEnd: 41, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l06-p03", title: "السويتش و VLAN (الوحدات 15–19)", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l06-p04", title: "الخدمات والحماية (الوحدات 20–25)", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 59, pdfPageEnd: 78, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l06-p05", title: "التوجيه و ACL (الوحدات 26–30)", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 79, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m42-l07",
+          title: "يوم الامتحان",
+          order: 7,
+          pages: [
+            { id: "791381s-m42-l07-p01", title: "هل أنا جاهز؟", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 112, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l07-p02", title: "في قاعة الامتحان", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 112, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+      ],
+    },
   ],
   // The booklet's own groups (its cover and table of contents): the introduction, the six «دفعات» and «الملخص الشامل».
   batches: [
@@ -1632,7 +1711,7 @@ const manifest: LearningCourseManifest = {
     { id: "b6", label: "WAN والتوجيه و ACL", moduleIds: ["791381s-m26", "791381s-m27", "791381s-m28", "791381s-m29", "791381s-m30"] },
     { id: "summary", label: "الملخص الشامل", moduleIds: ["791381s-m31", "791381s-m32", "791381s-m33", "791381s-m34", "791381s-m35", "791381s-m36"] },
     { id: "build", label: "ابنِ الشبكة", moduleIds: ["791381s-m37", "791381s-m38"] },
-    { id: "quick", label: "المراجعة السريعة", moduleIds: ["791381s-m39", "791381s-m40", "791381s-m41"] },   // added revision material
+    { id: "quick", label: "المراجعة السريعة", moduleIds: ["791381s-m39", "791381s-m40", "791381s-m41", "791381s-m42"] },   // added revision material
   ],
 };
 
