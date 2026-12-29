@@ -52,7 +52,7 @@ const { unenrollStudent, EnrollmentRefusal, pendingInSharedClasses, sharedPendin
 // grading-safety guard that refuses a move/archive that would hide work still awaiting the teacher.
 const { isSafeId, normalizeIdentityNumber, cleanText, LIMITS } = require("../lib/roster-input");
 const { createPendingGradingReader, pendingGradingMessage } = require("../lib/pending-grading");
-const { loadDocs, loadEntries, listEntries } = require("../lib/classes-students-read-cache");
+const { loadDocs, listJsonCached, loadEntries, listEntries } = require("../lib/classes-students-read-cache");
 // Roster polish R4 — the roster's «الواجبات» column: «سلّم س من م» per student of the listed class (owner decisions 2026-12-16).
 const { loadPublishedAssignmentsForClasses } = require("../lib/class-assignment-index");
 const { deriveStudentAssignmentProgress, excusedAssignments } = require("../lib/student-assignment-progress");
@@ -280,7 +280,9 @@ async function listStudents(container, classId, includeArchived = false, obs = n
   let progressOf = null;
   if (classId && idSet.size && withSubmissions) {
     try {
-      const idx = await loadPublishedAssignmentsForClasses(container, [classId], opts.deps || {}, obs);
+      // Phase H1-1 (PF-06) — the legacy published-assignment scan (no authoritative index) lists every assignment on each open: an
+      // unchanged document comes from the shared ETag-verified cache, as the user documents above do.
+      const idx = await loadPublishedAssignmentsForClasses(container, [classId], opts.deps || { listJson: listJsonCached }, obs);
       const assignments = idx.byClass.get(classId) || [];
       const [scheme, entries] = await Promise.all([
         downloadJsonOrNull(container, "platform/gradebooks/" + classId + "/scheme.json"),
