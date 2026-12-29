@@ -62,6 +62,7 @@ function CopyCommands({ commands }: { commands: string }) {
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const copy = async () => {
     let ok = false;
+    setStatus("");                                                                       // a second click is announced again
     try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(commands); ok = true; } } catch { ok = false; }
     setStatus(ok ? "تم نسخ الأوامر" : "تعذّر النسخ، حدّد الأوامر وانسخها يدويًا");
     if (timer.current) clearTimeout(timer.current);
