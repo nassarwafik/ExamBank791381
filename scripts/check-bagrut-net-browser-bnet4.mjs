@@ -77,6 +77,7 @@ async function run(width, theme) {
     const cut = await page.locator(".learning-reader-main").evaluate(h => [...h.querySelectorAll("p, li, h4, button, summary")].filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline" && getComputedStyle(e).overflowX !== "auto").map(e => e.textContent.slice(0, 40)));
     check(cut.length === 0, "cut: " + cut.join("; "));
     if (p.drawing) {
+      await page.getByRole("button", { name: "تكبير الرسم" }).first().waitFor({ timeout: 15000 });   // the plain picture stands there until the figure's code arrives
       const img = page.locator(".learning-reader-figure img").first();
       await img.scrollIntoViewIfNeeded();
       await img.evaluate(e => e.complete || new Promise(r => { e.onload = r; }));

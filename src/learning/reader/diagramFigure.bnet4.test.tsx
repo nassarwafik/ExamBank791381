@@ -5,6 +5,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup, within, act } from "@testing-library/react";
 import LearningPageRenderer, { type ReaderPageHeader } from "./LearningPageRenderer";
 import { DiagramAfterVerdict, type Verdict } from "./DiagramFigure";
+import { swipeBlocked } from "./useReaderSwipe";
 import type { ContentPage, DiagramBlock } from "../content/types";
 
 afterEach(() => cleanup());
@@ -51,5 +52,18 @@ describe("BNET4 — the drawing of a question", () => {
     render(<LearningPageRenderer header={header} body={{ kind: "ready", page: page(true) }} />);
     expect(await screen.findByText("ق")).toBeTruthy();
     expect(screen.queryByText("اعرض رسم السؤال هنا")).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: "خطأ" }));
+    expect(await screen.findByText("اعرض رسم السؤال هنا")).toBeTruthy();
+  });
+  it("a touch inside the open window never turns the page behind it, and Escape closes it back to the button", async () => {
+    const { container } = render(<LearningPageRenderer header={header} body={{ kind: "ready", page: page(true) }} />);
+    const button = await screen.findByRole("button", { name: "تكبير الرسم" });
+    button.focus(); fireEvent.click(button);
+    const dialog = screen.getByRole("dialog");
+    expect(container.contains(dialog)).toBe(false);
+    expect(swipeBlocked(within(dialog).getByRole("img"), container)).toBe(true);
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(button);
   });
 });
