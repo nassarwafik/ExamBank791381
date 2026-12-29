@@ -127,7 +127,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ما الكلمات المشتركة بين \u2066{a, ab}\u2069 و \u2066{ab, b}\u2069؟",
+                "prompt": "ما الكلمات المشتركة بين \u2066{a,\u00a0ab}\u2069 و \u2066{ab,\u00a0b}\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -209,7 +209,7 @@ const m04: ContentModule = {
                   "text": " هو اللغة التي تحوي كل الكلمات الموجودة على الأقل في إحدى اللغتين. نرمز له: "
                 },
                 {
-                  "text": "L1 ∪ L2",
+                  "text": "L1\u00a0∪\u00a0L2",
                   "dir": "ltr"
                 }
               ],
@@ -243,7 +243,7 @@ const m04: ContentModule = {
                   "text": " هو اللغة التي تحوي كل الكلمات الموجودة في اللغتين معًا. نرمز له: "
                 },
                 {
-                  "text": "L1 ∩ L2",
+                  "text": "L1\u00a0∩\u00a0L2",
                   "dir": "ltr"
                 }
               ],
@@ -264,14 +264,14 @@ const m04: ContentModule = {
               "title": "لكل لغة L يتحقق",
               "spans": [
                 {
-                  "text": "L ∩ ∅ = ∅",
+                  "text": "L\u00a0∩\u00a0∅\u00a0=\u00a0∅",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "L ∪ ∅ = L",
+                  "text": "L\u00a0∪\u00a0∅\u00a0=\u00a0L",
                   "dir": "ltr"
                 }
               ],
@@ -296,15 +296,15 @@ const m04: ContentModule = {
                 "items": [
                   {
                     "id": "c1",
-                    "text": "\u2066L ∪ ∅\u2069"
+                    "text": "\u2066L\u00a0∪\u00a0∅\u2069"
                   },
                   {
                     "id": "c2",
-                    "text": "\u2066L ∩ ∅\u2069"
+                    "text": "\u2066L\u00a0∩\u00a0∅\u2069"
                   },
                   {
                     "id": "c3",
-                    "text": "\u2066L ∩ L\u2069"
+                    "text": "\u2066L\u00a0∩\u00a0L\u2069"
                   },
                   {
                     "id": "c4",
@@ -312,7 +312,7 @@ const m04: ContentModule = {
                   },
                   {
                     "id": "c5",
-                    "text": "\u2066L ∪ L\u2069"
+                    "text": "\u2066L\u00a0∪\u00a0L\u2069"
                   }
                 ],
                 "assign": {
@@ -351,19 +351,19 @@ const m04: ContentModule = {
               "type": "example",
               "mode": "solved",
               "title": "مثال 1 (أ)",
-              "prompt": "معطاة اللغات: \u2066L1 = {aab, bb, ab}\u2069، \u2066L2 = {ε, ab}\u2069، \u2066L3 = ∅\u2069. احسب: \u2066L1 ∩ L2\u2069، \u2066L1 ∪ L2\u2069، \u2066L1 ∩ L3\u2069، \u2066L1 ∪ L3\u2069، \u2066(L1 ∩ L2) ∪ (L1 ∩ L3)\u2069.",
+              "prompt": "معطاة اللغات: \u2066L1\u00a0=\u00a0{aab,\u00a0bb,\u00a0ab}\u2069، \u2066L2\u00a0=\u00a0{ε,\u00a0ab}\u2069، \u2066L3\u00a0=\u00a0∅\u2069. احسب: \u2066L1\u00a0∩\u00a0L2\u2069، \u2066L1\u00a0∪\u00a0L2\u2069، \u2066L1\u00a0∩\u00a0L3\u2069، \u2066L1\u00a0∪\u00a0L3\u2069، \u2066(L1\u00a0∩\u00a0L2)\u00a0∪\u00a0(L1\u00a0∩\u00a0L3)\u2069.",
               "steps": [
                 {
-                  "text": "\u2066L1 ∩ L2 = {ab}\u2069"
+                  "text": "\u2066L1\u00a0∩\u00a0L2\u00a0=\u00a0{ab}\u2069"
                 },
                 {
                   "text": "\u2066L1 ∪ L2 = {ε, ab, bb, aab}\u2069"
                 },
                 {
-                  "text": "\u2066L1 ∩ L3 = L3\u2069 (أي ∅)"
+                  "text": "\u2066L1\u00a0∩\u00a0L3\u00a0=\u00a0L3\u2069 (أي ∅)"
                 },
                 {
-                  "text": "\u2066L1 ∪ L3 = L1\u2069"
+                  "text": "\u2066L1\u00a0∪\u00a0L3\u00a0=\u00a0L1\u2069"
                 },
                 {
                   "text": "\u2066(L1 ∩ L2) ∪ (L1 ∩ L3) = {ab} ∪ ∅ = {ab}\u2069"
@@ -376,16 +376,16 @@ const m04: ContentModule = {
               "type": "example",
               "mode": "solved",
               "title": "مثال 1 (ب)",
-              "prompt": "معطاة اللغات: \u2066L1 = {aab, bb, ab}\u2069، \u2066L2 = {aⁿbᵐ | n, m ≥ 0}\u2069. احسب \u2066L1 ∩ L2\u2069 و \u2066L1 ∪ L2\u2069.",
+              "prompt": "معطاة اللغات: \u2066L1\u00a0=\u00a0{aab,\u00a0bb,\u00a0ab}\u2069، \u2066L2\u00a0=\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}\u2069. احسب \u2066L1\u00a0∩\u00a0L2\u2069 و \u2066L1\u00a0∪\u00a0L2\u2069.",
               "steps": [
                 {
-                  "text": "كل كلمات L1 من الشكل \u2066aⁿbᵐ\u2069 (\u2066aab\u2069: \u2066n=2\u2069، \u2066m=1\u2069؛ \u2066bb\u2069: \u2066n=0\u2069، \u2066m=2\u2069؛ \u2066ab\u2069: \u2066n=m=1\u2069)، أي \u2066L1 ⊆ L2\u2069."
+                  "text": "كل كلمات L1 من الشكل \u2066aⁿbᵐ\u2069 (\u2066aab\u2069: \u2066n=2\u2069، \u2066m=1\u2069؛ \u2066bb\u2069: \u2066n=0\u2069، \u2066m=2\u2069؛ \u2066ab\u2069: \u2066n=m=1\u2069)، أي \u2066L1\u00a0⊆\u00a0L2\u2069."
                 },
                 {
-                  "text": "\u2066L1 ∩ L2 = L1\u2069"
+                  "text": "\u2066L1\u00a0∩\u00a0L2\u00a0=\u00a0L1\u2069"
                 },
                 {
-                  "text": "\u2066L1 ∪ L2 = L2\u2069"
+                  "text": "\u2066L1\u00a0∪\u00a0L2\u00a0=\u00a0L2\u2069"
                 }
               ],
               "origin": "book"
@@ -395,10 +395,10 @@ const m04: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "shortInput",
-                "prompt": "\u2066L1 = {a, ab, b}\u2069 و \u2066L2 = {ab, ba}\u2069. كم كلمة في \u2066L1 ∪ L2\u2069؟",
+                "prompt": "\u2066L1\u00a0=\u00a0{a,\u00a0ab,\u00a0b}\u2069 و \u2066L2\u00a0=\u00a0{ab,\u00a0ba}\u2069. كم كلمة في \u2066L1\u00a0∪\u00a0L2\u2069؟",
                 "answer": "4",
                 "feedback": {
-                  "explanation": "الاتحاد هو \u2066{a, ab, b, ba}\u2069. الكلمة ab موجودة في اللغتين، لكنها تُعدّ مرة واحدة.",
+                  "explanation": "الاتحاد هو \u2066{a,\u00a0ab,\u00a0b,\u00a0ba}\u2069. الكلمة ab موجودة في اللغتين، لكنها تُعدّ مرة واحدة.",
                   "hints": [
                     "لا تعدّ الكلمة المشتركة مرتين."
                   ]
@@ -429,21 +429,21 @@ const m04: ContentModule = {
                   "text": "معطاة اللغات: "
                 },
                 {
-                  "text": "L1 = {aⁿbⁿ | n ≥ 1}",
+                  "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
                   "text": "، "
                 },
                 {
-                  "text": "L2 = {aⁿbᵐ | n, m ≥ 1}",
+                  "text": "L2\u00a0=\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
                   "text": "، "
                 },
                 {
-                  "text": "L3 = {aⁿbᵐ | n, m ≥ 0}",
+                  "text": "L3\u00a0=\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
@@ -457,7 +457,7 @@ const m04: ContentModule = {
               "type": "visual",
               "visualId": "899271/u01/languages-nested",
               "alt": "ثلاث دوائر متداخلة: L1 داخل L2 داخل L3",
-              "title": "\u2066L1 ⊆ L2 ⊆ L3\u2069",
+              "title": "\u2066L1\u00a0⊆\u00a0L2\u00a0⊆\u00a0L3\u2069",
               "origin": "teacher-enrichment"
             },
             {
@@ -467,16 +467,16 @@ const m04: ContentModule = {
               "title": "مثال 2: أجب",
               "steps": [
                 {
-                  "text": "\u2066L1 ∩ L2 = L1\u2069"
+                  "text": "\u2066L1\u00a0∩\u00a0L2\u00a0=\u00a0L1\u2069"
                 },
                 {
-                  "text": "\u2066L1 ∪ L2 = L2\u2069"
+                  "text": "\u2066L1\u00a0∪\u00a0L2\u00a0=\u00a0L2\u2069"
                 },
                 {
-                  "text": "\u2066L3 ∩ L2 = L2\u2069"
+                  "text": "\u2066L3\u00a0∩\u00a0L2\u00a0=\u00a0L2\u2069"
                 },
                 {
-                  "text": "\u2066L1 ∩ L2 ∩ L3 = L1\u2069"
+                  "text": "\u2066L1\u00a0∩\u00a0L2\u00a0∩\u00a0L3\u00a0=\u00a0L1\u2069"
                 },
                 {
                   "text": "\u2066L1 ∪ (L2 ∩ L3) = L1 ∪ L2 = L2\u2069"
@@ -510,7 +510,7 @@ const m04: ContentModule = {
               ],
               "rows": [
                 [
-                  "\u20661\u2069) \u2066L1 ∩ L2 = ∅\u2069",
+                  "\u20661\u2069) \u2066L1\u00a0∩\u00a0L2\u00a0=\u00a0∅\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -521,7 +521,7 @@ const m04: ContentModule = {
                   }
                 ],
                 [
-                  "\u20662\u2069) \u2066ε ∈ L2 ∪ L3\u2069",
+                  "\u20662\u2069) \u2066ε\u00a0∈\u00a0L2\u00a0∪\u00a0L3\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -532,7 +532,7 @@ const m04: ContentModule = {
                   }
                 ],
                 [
-                  "\u20663\u2069) \u2066abb ∈ L3 ∩ L1\u2069",
+                  "\u20663\u2069) \u2066abb\u00a0∈\u00a0L3\u00a0∩\u00a0L1\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -543,7 +543,7 @@ const m04: ContentModule = {
                   }
                 ],
                 [
-                  "\u20664\u2069) \u2066abb ∈ L1 ∪ L3\u2069",
+                  "\u20664\u2069) \u2066abb\u00a0∈\u00a0L1\u00a0∪\u00a0L3\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -554,7 +554,7 @@ const m04: ContentModule = {
                   }
                 ],
                 [
-                  "\u20665\u2069) \u2066bbb ∈ (L2 ∩ L3) ∪ L1\u2069",
+                  "\u20665\u2069) \u2066bbb\u00a0∈\u00a0(L2\u00a0∩\u00a0L3)\u00a0∪\u00a0L1\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -578,19 +578,19 @@ const m04: ContentModule = {
               "title": "الحلول",
               "steps": [
                 {
-                  "text": "غير صحيح: \u2066ab ∈ L1\u2069 \u2066(n = 1)\u2069 و \u2066ab ∈ L2\u2069 \u2066(n = m = 1)\u2069."
+                  "text": "غير صحيح: \u2066ab\u00a0∈\u00a0L1\u2069 \u2066(n\u00a0=\u00a01)\u2069 و \u2066ab\u00a0∈\u00a0L2\u2069 \u2066(n\u00a0=\u00a0m\u00a0=\u00a01)\u2069."
                 },
                 {
-                  "text": "صحيح: \u2066ε ∈ L3\u2069 عندما \u2066n = m = 0\u2069."
+                  "text": "صحيح: \u2066ε\u00a0∈\u00a0L3\u2069 عندما \u2066n\u00a0=\u00a0m\u00a0=\u00a00\u2069."
                 },
                 {
-                  "text": "غير صحيح: \u2066abb ∈ L3\u2069، لكنها ليست في L1 لأن عدد a لا يساوي عدد b."
+                  "text": "غير صحيح: \u2066abb\u00a0∈\u00a0L3\u2069، لكنها ليست في L1 لأن عدد a لا يساوي عدد b."
                 },
                 {
-                  "text": "صحيح: \u2066abb ∈ L3\u2069 عندما \u2066n = 1\u2069، \u2066m = 2\u2069."
+                  "text": "صحيح: \u2066abb\u00a0∈\u00a0L3\u2069 عندما \u2066n\u00a0=\u00a01\u2069، \u2066m\u00a0=\u00a02\u2069."
                 },
                 {
-                  "text": "غير صحيح: \u2066L2 ∩ L3 = L2\u2069. الكلمة bbb ليست في L1 ولا في L2: في L2 يجب أن يكون a واحد على الأقل."
+                  "text": "غير صحيح: \u2066L2\u00a0∩\u00a0L3\u00a0=\u00a0L2\u2069. الكلمة bbb ليست في L1 ولا في L2: في L2 يجب أن يكون a واحد على الأقل."
                 }
               ],
               "origin": "book"
@@ -646,7 +646,7 @@ const m04: ContentModule = {
                   "text": " لغة كل الكلمات فوق الأبجدية "
                 },
                 {
-                  "text": "{a, b}",
+                  "text": "{a,\u00a0b}",
                   "dir": "ltr"
                 },
                 {
@@ -712,7 +712,7 @@ const m04: ContentModule = {
                   "text": "بحيث يتحقق: "
                 },
                 {
-                  "text": "L1 ∩ L2 ∩ L3 = L",
+                  "text": "L1\u00a0∩\u00a0L2\u00a0∩\u00a0L3\u00a0=\u00a0L",
                   "dir": "ltr"
                 },
                 {
@@ -806,7 +806,7 @@ const m04: ContentModule = {
                   "text": " وحالاته "
                 },
                 {
-                  "text": "q0, q1, …, qn",
+                  "text": "q0,\u00a0q1,\u00a0…,\u00a0qn",
                   "dir": "ltr"
                 },
                 {
@@ -834,7 +834,7 @@ const m04: ContentModule = {
                   "text": " وحالاته "
                 },
                 {
-                  "text": "p0, p1, …, pm",
+                  "text": "p0,\u00a0p1,\u00a0…,\u00a0pm",
                   "dir": "ltr"
                 },
                 {
@@ -870,28 +870,28 @@ const m04: ContentModule = {
                       "text": " الذي يقبل "
                     },
                     {
-                      "text": "L1 ∪ L2",
+                      "text": "L1\u00a0∪\u00a0L2",
                       "dir": "ltr"
                     },
                     {
                       "text": " أو "
                     },
                     {
-                      "text": "L1 ∩ L2",
+                      "text": "L1\u00a0∩\u00a0L2",
                       "dir": "ltr"
                     },
                     {
                       "text": " هي كل الأزواج المرتّبة "
                     },
                     {
-                      "text": "(qi, pj)",
+                      "text": "(qi,\u00a0pj)",
                       "dir": "ltr"
                     },
                     {
                       "text": "، وحالة البداية هي "
                     },
                     {
-                      "text": "(q0, p0)",
+                      "text": "(q0,\u00a0p0)",
                       "dir": "ltr"
                     },
                     {
@@ -907,7 +907,7 @@ const m04: ContentModule = {
                       "text": "لكل حالة "
                     },
                     {
-                      "text": "(qi, pj)",
+                      "text": "(qi,\u00a0pj)",
                       "dir": "ltr"
                     },
                     {
@@ -928,7 +928,7 @@ const m04: ContentModule = {
                       "text": " الانتقال "
                     },
                     {
-                      "text": "qi -a→ qt",
+                      "text": "qi\u00a0-\u2060a→\u00a0qt",
                       "dir": "ltr"
                     },
                     {
@@ -949,7 +949,7 @@ const m04: ContentModule = {
                       "text": " الانتقال "
                     },
                     {
-                      "text": "pj -a→ pm",
+                      "text": "pj\u00a0-\u2060a→\u00a0pm",
                       "dir": "ltr"
                     },
                     {
@@ -963,7 +963,7 @@ const m04: ContentModule = {
                       "text": " الانتقال "
                     },
                     {
-                      "text": "(qi, pj) -a→ (qt, pm)",
+                      "text": "(qi,\u00a0pj)\u00a0-\u2060a→\u00a0(qt,\u00a0pm)",
                       "dir": "ltr"
                     },
                     {
@@ -986,7 +986,7 @@ const m04: ContentModule = {
                       "text": ": "
                     },
                     {
-                      "text": "(qi, pj)",
+                      "text": "(qi,\u00a0pj)",
                       "dir": "ltr"
                     },
                     {
@@ -1062,7 +1062,7 @@ const m04: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في أوتومات الاتحاد، متى يكون الزوج \u2066(qi, pj)\u2069 حالة قبول؟",
+                "prompt": "في أوتومات الاتحاد، متى يكون الزوج \u2066(qi,\u00a0pj)\u2069 حالة قبول؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1081,7 +1081,7 @@ const m04: ContentModule = {
                 "feedback": {
                   "explanation": "في الاتحاد يكفي أن تقبل إحدى الآلتين. الشرط «كلتاهما» هو شرط التقاطع.",
                   "hints": [
-                    "متى تكون كلمة في \u2066L1 ∪ L2\u2069؟"
+                    "متى تكون كلمة في \u2066L1\u00a0∪\u00a0L2\u2069؟"
                   ]
                 }
               },
@@ -1117,7 +1117,7 @@ const m04: ContentModule = {
                   "text": " كل الكلمات فوق "
                 },
                 {
-                  "text": "{a, b}",
+                  "text": "{a,\u00a0b}",
                   "dir": "ltr"
                 },
                 {
@@ -1145,7 +1145,7 @@ const m04: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "A1: الأوتومات للغة \u2066L1 = {abw}\u2069",
+              "title": "A1: الأوتومات للغة \u2066L1\u00a0=\u00a0{abw}\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -1373,7 +1373,7 @@ const m04: ContentModule = {
                   "text": "نبني جدول الانتقالات بدءًا من الحالة "
                 },
                 {
-                  "text": "(q0, p0, t0)",
+                  "text": "(q0,\u00a0p0,\u00a0t0)",
                   "dir": "ltr"
                 },
                 {
@@ -1387,19 +1387,19 @@ const m04: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "نحن في \u2066(q0, p0, t0)\u2069 ونقرأ a. ما الحالة التالية؟",
+                "prompt": "نحن في \u2066(q0,\u00a0p0,\u00a0t0)\u2069 ونقرأ a. ما الحالة التالية؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066(q1, p0, t1)\u2069"
+                    "text": "\u2066(q1,\u00a0p0,\u00a0t1)\u2069"
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066(q3, p1, t0)\u2069"
+                    "text": "\u2066(q3,\u00a0p1,\u00a0t0)\u2069"
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066(q1, p1, t1)\u2069",
+                    "text": "\u2066(q1,\u00a0p1,\u00a0t1)\u2069",
                     "correct": true
                   }
                 ],
@@ -1894,7 +1894,7 @@ const m04: ContentModule = {
                 ],
                 [
                   "ما المعطى؟",
-                  "الأبجدية \u2066{a, b}\u2069، والشرطان: عدد a زوجي؛ الرمز الأخير b."
+                  "الأبجدية \u2066{a,\u00a0b}\u2069، والشرطان: عدد a زوجي؛ الرمز الأخير b."
                 ],
                 [
                   "ما المطلوب؟",
@@ -2057,7 +2057,7 @@ const m04: ContentModule = {
                       "text": "البداية "
                     },
                     {
-                      "text": "(q0, p0)",
+                      "text": "(q0,\u00a0p0)",
                       "dir": "ltr"
                     },
                     {
@@ -2079,7 +2079,7 @@ const m04: ContentModule = {
                       "text": "السطر الأول: من "
                     },
                     {
-                      "text": "(q0, p0)",
+                      "text": "(q0,\u00a0p0)",
                       "dir": "ltr"
                     },
                     {
@@ -2121,7 +2121,7 @@ const m04: ContentModule = {
                       "text": ". الهدف "
                     },
                     {
-                      "text": "(q1, p0)",
+                      "text": "(q1,\u00a0p0)",
                       "dir": "ltr"
                     },
                     {
@@ -2135,7 +2135,7 @@ const m04: ContentModule = {
                       "text": ": الهدف "
                     },
                     {
-                      "text": "(q0, p1)",
+                      "text": "(q0,\u00a0p1)",
                       "dir": "ltr"
                     },
                     {
@@ -2165,7 +2165,7 @@ const m04: ContentModule = {
                       "text": " حالتي قبول. هذا يتحقّق في "
                     },
                     {
-                      "text": "(q0, p1)",
+                      "text": "(q0,\u00a0p1)",
                       "dir": "ltr"
                     },
                     {
@@ -2179,7 +2179,7 @@ const m04: ContentModule = {
                   "text": "أوتومات بأربع حالات، وحالة قبول واحدة "
                 },
                 {
-                  "text": "(q0, p1)",
+                  "text": "(q0,\u00a0p1)",
                   "dir": "ltr"
                 },
                 {
@@ -2200,27 +2200,27 @@ const m04: ContentModule = {
               ],
               "rows": [
                 [
-                  "\u2066(q0, p0)\u2069",
-                  "\u2066(q1, p0)\u2069",
-                  "\u2066(q0, p1)\u2069",
+                  "\u2066(q0,\u00a0p0)\u2069",
+                  "\u2066(q1,\u00a0p0)\u2069",
+                  "\u2066(q0,\u00a0p1)\u2069",
                   "لا"
                 ],
                 [
-                  "\u2066(q1, p0)\u2069",
-                  "\u2066(q0, p0)\u2069",
-                  "\u2066(q1, p1)\u2069",
+                  "\u2066(q1,\u00a0p0)\u2069",
+                  "\u2066(q0,\u00a0p0)\u2069",
+                  "\u2066(q1,\u00a0p1)\u2069",
                   "لا"
                 ],
                 [
-                  "\u2066(q0, p1)\u2069",
-                  "\u2066(q1, p0)\u2069",
-                  "\u2066(q0, p1)\u2069",
+                  "\u2066(q0,\u00a0p1)\u2069",
+                  "\u2066(q1,\u00a0p0)\u2069",
+                  "\u2066(q0,\u00a0p1)\u2069",
                   "نعم"
                 ],
                 [
-                  "\u2066(q1, p1)\u2069",
-                  "\u2066(q0, p0)\u2069",
-                  "\u2066(q1, p1)\u2069",
+                  "\u2066(q1,\u00a0p1)\u2069",
+                  "\u2066(q0,\u00a0p0)\u2069",
+                  "\u2066(q1,\u00a0p1)\u2069",
                   "لا"
                 ]
               ],
@@ -2336,21 +2336,21 @@ const m04: ContentModule = {
                       "text": " تمرّ في "
                     },
                     {
-                      "text": "(q1, p0)",
+                      "text": "(q1,\u00a0p0)",
                       "dir": "ltr"
                     },
                     {
                       "text": "، "
                     },
                     {
-                      "text": "(q0, p0)",
+                      "text": "(q0,\u00a0p0)",
                       "dir": "ltr"
                     },
                     {
                       "text": "، "
                     },
                     {
-                      "text": "(q0, p1)",
+                      "text": "(q0,\u00a0p1)",
                       "dir": "ltr"
                     },
                     {
@@ -2386,7 +2386,7 @@ const m04: ContentModule = {
                       "text": " فيها فردي. تنتهي في "
                     },
                     {
-                      "text": "(q1, p1)",
+                      "text": "(q1,\u00a0p1)",
                       "dir": "ltr"
                     },
                     {
@@ -2408,7 +2408,7 @@ const m04: ContentModule = {
                       "text": "، و "
                     },
                     {
-                      "text": "(q0, p0)",
+                      "text": "(q0,\u00a0p0)",
                       "dir": "ltr"
                     },
                     {
@@ -2534,9 +2534,9 @@ const m04: ContentModule = {
               ],
               "rows": [
                 [
-                  "\u2066(q0, p0)\u2069",
-                  "\u2066(q1, p0)\u2069",
-                  "\u2066(q0, p1)\u2069",
+                  "\u2066(q0,\u00a0p0)\u2069",
+                  "\u2066(q1,\u00a0p0)\u2069",
+                  "\u2066(q0,\u00a0p1)\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -2547,7 +2547,7 @@ const m04: ContentModule = {
                   }
                 ],
                 [
-                  "\u2066(q1, p0)\u2069",
+                  "\u2066(q1,\u00a0p0)\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -2578,7 +2578,7 @@ const m04: ContentModule = {
                   }
                 ],
                 [
-                  "\u2066(q0, p1)\u2069",
+                  "\u2066(q0,\u00a0p1)\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -2609,7 +2609,7 @@ const m04: ContentModule = {
                   }
                 ],
                 [
-                  "\u2066(q1, p1)\u2069",
+                  "\u2066(q1,\u00a0p1)\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -2659,16 +2659,16 @@ const m04: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "كل الأزواج إلا \u2066(q0, p1)\u2069"
+                    "text": "كل الأزواج إلا \u2066(q0,\u00a0p1)\u2069"
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066(q1, p0)\u2069 فقط",
+                    "text": "\u2066(q1,\u00a0p0)\u2069 فقط",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066(q0, p0)\u2069 و \u2066(q1, p0)\u2069"
+                    "text": "\u2066(q0,\u00a0p0)\u2069 و \u2066(q1,\u00a0p0)\u2069"
                   },
                   {
                     "id": "o4",
@@ -2705,7 +2705,7 @@ const m04: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات منتهيًا حتميًا كاملًا لكل الكلمات فوق \u2066{a, b}\u2069 التي يقبل فيها عدد a القسمة على 3، وفيها b مرة واحدة على الأقل.",
+                  "intro": "صمّم أوتومات منتهيًا حتميًا كاملًا لكل الكلمات فوق \u2066{a,\u00a0b}\u2069 التي يقبل فيها عدد a القسمة على 3، وفيها b مرة واحدة على الأقل.",
                   "machine": "DFA",
                   "alphabet": [
                     "a",
@@ -2866,7 +2866,7 @@ const m04: ContentModule = {
                   "text": " عنده: "
                 },
                 {
-                  "text": "q0 -a→ q1",
+                  "text": "q0\u00a0-\u2060a→\u00a0q1",
                   "dir": "ltr"
                 },
                 {
@@ -2887,7 +2887,7 @@ const m04: ContentModule = {
                   "text": " عنده: "
                 },
                 {
-                  "text": "p0 -b→ p1",
+                  "text": "p0\u00a0-\u2060b→\u00a0p1",
                   "dir": "ltr"
                 },
                 {
@@ -2901,7 +2901,7 @@ const m04: ContentModule = {
                   "text": " قبول). بدأ من "
                 },
                 {
-                  "text": "(q0, p0)",
+                  "text": "(q0,\u00a0p0)",
                   "dir": "ltr"
                 },
                 {
@@ -3026,7 +3026,7 @@ const m04: ContentModule = {
                       "text": "الآن من "
                     },
                     {
-                      "text": "(q0, p0)",
+                      "text": "(q0,\u00a0p0)",
                       "dir": "ltr"
                     },
                     {
@@ -3068,7 +3068,7 @@ const m04: ContentModule = {
                       "text": ". الهدف "
                     },
                     {
-                      "text": "(q1, p2)",
+                      "text": "(q1,\u00a0p2)",
                       "dir": "ltr"
                     },
                     {
@@ -3129,27 +3129,27 @@ const m04: ContentModule = {
               ],
               "rows": [
                 [
-                  "\u2066(q0, p0)\u2069",
-                  "\u2066(q1, p2)\u2069",
-                  "\u2066(q2, p1)\u2069",
+                  "\u2066(q0,\u00a0p0)\u2069",
+                  "\u2066(q1,\u00a0p2)\u2069",
+                  "\u2066(q2,\u00a0p1)\u2069",
                   "لا"
                 ],
                 [
-                  "\u2066(q1, p2)\u2069",
-                  "\u2066(q2, p2)\u2069",
-                  "\u2066(q2, p2)\u2069",
+                  "\u2066(q1,\u00a0p2)\u2069",
+                  "\u2066(q2,\u00a0p2)\u2069",
+                  "\u2066(q2,\u00a0p2)\u2069",
                   "نعم"
                 ],
                 [
-                  "\u2066(q2, p1)\u2069",
-                  "\u2066(q2, p2)\u2069",
-                  "\u2066(q2, p2)\u2069",
+                  "\u2066(q2,\u00a0p1)\u2069",
+                  "\u2066(q2,\u00a0p2)\u2069",
+                  "\u2066(q2,\u00a0p2)\u2069",
                   "نعم"
                 ],
                 [
-                  "\u2066(q2, p2)\u2069",
-                  "\u2066(q2, p2)\u2069",
-                  "\u2066(q2, p2)\u2069",
+                  "\u2066(q2,\u00a0p2)\u2069",
+                  "\u2066(q2,\u00a0p2)\u2069",
+                  "\u2066(q2,\u00a0p2)\u2069",
                   "لا"
                 ]
               ],
@@ -3434,7 +3434,7 @@ const m04: ContentModule = {
                   "text": "ابنِ أوتومات حتميًا للغة الكلمات فوق "
                 },
                 {
-                  "text": "{a, b}",
+                  "text": "{a,\u00a0b}",
                   "dir": "ltr"
                 },
                 {
@@ -3467,14 +3467,14 @@ const m04: ContentModule = {
                       "text": "): "
                     },
                     {
-                      "text": "q0 -a→ q1",
+                      "text": "q0\u00a0-\u2060a→\u00a0q1",
                       "dir": "ltr"
                     },
                     {
                       "text": " (قبول، حلقة)، "
                     },
                     {
-                      "text": "q0 -b→ q2",
+                      "text": "q0\u00a0-\u2060b→\u00a0q2",
                       "dir": "ltr"
                     },
                     {
@@ -3636,7 +3636,7 @@ const m04: ContentModule = {
                       "text": " → "
                     },
                     {
-                      "text": "q2p1, q2p0",
+                      "text": "q2p1,\u00a0q2p0",
                       "dir": "ltr"
                     },
                     {
@@ -3787,7 +3787,7 @@ const m04: ContentModule = {
                   "text": "في مثال الشرائح كان يمكن أن تكون هناك "
                 },
                 {
-                  "text": "4 × 2 × 3 = 24",
+                  "text": "4\u00a0×\u00a02\u00a0×\u00a03\u00a0=\u00a024",
                   "dir": "ltr"
                 },
                 {
@@ -3957,7 +3957,7 @@ const m04: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ما \u2066{a, ab} ∩ {ab, ba}\u2069؟",
+                "prompt": "ما \u2066{a,\u00a0ab}\u00a0∩\u00a0{ab,\u00a0ba}\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -3966,7 +3966,7 @@ const m04: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{a, ab, ba}\u2069"
+                    "text": "\u2066{a,\u00a0ab,\u00a0ba}\u2069"
                   },
                   {
                     "id": "o3",
@@ -3974,7 +3974,7 @@ const m04: ContentModule = {
                   },
                   {
                     "id": "o4",
-                    "text": "\u2066{a, ba}\u2069"
+                    "text": "\u2066{a,\u00a0ba}\u2069"
                   }
                 ],
                 "feedback": {
@@ -4064,7 +4064,7 @@ const m04: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "لكل حالة من الثلاث أربعة أزواج: \u20663 · 4 = 12\u2069. وقد نصل إلى أقل من ذلك.",
+                  "explanation": "لكل حالة من الثلاث أربعة أزواج: \u20663\u00a0·\u00a04\u00a0=\u00a012\u2069. وقد نصل إلى أقل من ذلك.",
                   "hints": [
                     "كم زوجًا تبدأ به الحالة q0؟"
                   ]
@@ -4252,11 +4252,11 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "\u2066L1 = {a, ab, b}\u2069 و \u2066L2 = {ab, ε}\u2069. ما \u2066L1 ∪ L2\u2069؟",
+                "prompt": "\u2066L1\u00a0=\u00a0{a,\u00a0ab,\u00a0b}\u2069 و \u2066L2\u00a0=\u00a0{ab,\u00a0ε}\u2069. ما \u2066L1\u00a0∪\u00a0L2\u2069؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{ε, a, b, ab}\u2069",
+                    "text": "\u2066{ε,\u00a0a,\u00a0b,\u00a0ab}\u2069",
                     "correct": true
                   },
                   {
@@ -4265,11 +4265,11 @@ const m04: ContentModule = {
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066{a, b}\u2069"
+                    "text": "\u2066{a,\u00a0b}\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "\u2066{ε, ab}\u2069"
+                    "text": "\u2066{ε,\u00a0ab}\u2069"
                   }
                 ],
                 "feedback": {
@@ -4284,7 +4284,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "\u2066L1 = {a, ab, b}\u2069 و \u2066L2 = {ab, ε}\u2069. ما \u2066L1 ∩ L2\u2069؟",
+                "prompt": "\u2066L1\u00a0=\u00a0{a,\u00a0ab,\u00a0b}\u2069 و \u2066L2\u00a0=\u00a0{ab,\u00a0ε}\u2069. ما \u2066L1\u00a0∩\u00a0L2\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -4297,11 +4297,11 @@ const m04: ContentModule = {
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066{ε, ab}\u2069"
+                    "text": "\u2066{ε,\u00a0ab}\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "\u2066{a, b}\u2069"
+                    "text": "\u2066{a,\u00a0b}\u2069"
                   }
                 ],
                 "feedback": {
@@ -4316,10 +4316,10 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "لكل لغة \u2066L\u2069: \u2066L ∪ ∅ = ∅\u2069.",
+                "prompt": "لكل لغة \u2066L\u2069: \u2066L\u00a0∪\u00a0∅\u00a0=\u00a0∅\u2069.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "\u2066L ∪ ∅ = L\u2069. أما \u2066L ∩ ∅ = ∅\u2069."
+                  "explanation": "\u2066L\u00a0∪\u00a0∅\u00a0=\u00a0L\u2069. أما \u2066L\u00a0∩\u00a0∅\u00a0=\u00a0∅\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -4351,7 +4351,7 @@ const m04: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "كل زوج \u2066(qi, pj)\u2069 حالة: \u20663 × 4 = 12\u2069."
+                  "explanation": "كل زوج \u2066(qi,\u00a0pj)\u2069 حالة: \u20663\u00a0×\u00a04\u00a0=\u00a012\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -4543,7 +4543,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في أوتومات الاتحاد لـ A1 و A2، متى تكون الحالة \u2066(qi, pj)\u2069 حالة قبول؟",
+                "prompt": "في أوتومات الاتحاد لـ A1 و A2، متى تكون الحالة \u2066(qi,\u00a0pj)\u2069 حالة قبول؟",
                 "options": [
                   {
                     "id": "o1",
@@ -4595,7 +4595,7 @@ const m04: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات منتهيًا حتميًا كاملًا يقبل لغة كل الكلمات فوق \u2066{a, b}\u2069 التي تحوي a واحدًا على الأقل وطولها زوجي.",
+                  "intro": "صمّم أوتومات منتهيًا حتميًا كاملًا يقبل لغة كل الكلمات فوق \u2066{a,\u00a0b}\u2069 التي تحوي a واحدًا على الأقل وطولها زوجي.",
                   "machine": "DFA",
                   "alphabet": [
                     "a",

@@ -636,7 +636,7 @@ describe("AI1 RF2 — solved questions, «✅ الحل:», given material and th
   // INDEPENDENT of the exclusion code: named pages of the deployed books, named solution snippets that must be ABSENT from the
   // course's indexed passages and named question texts of the same pages that must be PRESENT. Read from the reviewer's findings.
   // EDU-01 — compared without the invisible direction marks (LRI / PDI), so an «absent» sentence cannot hide behind one
-  const bare = t => t.replace(/[\u2066\u2069]/g, "");
+  const bare = t => t.replace(/[\u2066\u2069\u2060]/g, "");   // EDU-17: and the word joiner a short run keeps after «|» and «-» (U+2060)
   const passagesOf = (courseId, pageId) => bare(courseIndex(courseId).passages.filter(p => p.pageId === pageId).map(p => p.text).join("\n"));
   const PIN = [
     ["899271d", "899271d-m04-l05-p03", ["public static int SumOdd(Stack<int> st)", "public static Stack<Student> Passed(Stack<Student> st)", "ما يُفحص في الحل"],
@@ -823,7 +823,7 @@ describe("AI1 RF3 — solved tasks (owner decision 2026-12-26) and answer reveal
   // INDEPENDENT of the exclusion code: the deployed pages the owner's decision and LOW-D name; named solution steps that must be
   // ABSENT from the course's indexed passages and named task statements of the same pages that must be PRESENT.
   // EDU-01 — compared without the invisible direction marks (LRI / PDI), so an «absent» sentence cannot hide behind one
-  const bare = t => t.replace(/[\u2066\u2069]/g, "");
+  const bare = t => t.replace(/[\u2066\u2069\u2060]/g, "");   // EDU-17: and the word joiner a short run keeps after «|» and «-» (U+2060)
   const passagesOf = (courseId, pageId) => bare(courseIndex(courseId).passages.filter(p => p.pageId === pageId).map(p => p.text).join("\n"));
   const PIN = [
     ["899271", "899271-m11-l02-p01", ["أقصر كلمة: abb.", "أمثلة لكلمات أخرى في اللغة", "حالتا القبول: q2 و q8."],
