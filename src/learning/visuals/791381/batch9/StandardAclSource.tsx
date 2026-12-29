@@ -1,56 +1,51 @@
 import type { LearningVisualProps } from "../../types";
 
 /**
- * «Standard ACL — القرار على المصدر فقط» (Book 791381, PDF 224) — a Standard ACL bases its permit/deny decision on the
- * SOURCE IP ALONE (list numbers 1–99). The gate reads only «من أين جاءت الحزمة؟» — never the destination, the protocol
- * or the port (those belong to the Extended ACL, PDF 227). Motion TEACHES the single criterion: one packet leaves the
- * source, reaches the ACL, and the gate lights its one field before permitting. ONE-SHOT: the packet begins at a fixed
- * time and freezes at the gate, so it plays once. Reduced motion ⇒ the source → ACL → permit/deny gate shown still.
- * Book scope: the source-only decision and the 1–99 range only — NOT the access-list command line.
+ * «Standard ACL» (Book 791381, PDF 224) — a Standard ACL (numbers 1–99) asks ONE question, «من المصدر؟», and then
+ * permits (✓, solid) or denies (✕, dashed). Motion: the packet travels once from the source to the list and stops
+ * there to be checked (one-shot). Still frame: the packet at the list. None of the criteria of the Extended list
+ * appears here.
  */
-export default function StandardAclSource({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const SRC = 60, GATE = 210;
+/** An arrowhead whose tip is at (x, y), pointing right and turned by `deg`. */
+const tip = (x: number, y: number, deg = 0, tone = "var(--eb-primary)") => (
+  <path d="M0 0l-10 -5.5v11z" transform={`translate(${x} ${y}) rotate(${deg})`} style={{ fill: tone }} />
+);
+/** One outcome: the arrow leaves the list (x1, y1) and its tip touches the outcome's box. */
+const outcome = (key: string, y1: number, y: number, tone: string, label: string, dash?: string) => {
+  const x1 = 238, a = Math.atan2(y - y1, 289 - x1);
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 210"
+    <g data-decision={key}>
+      <line x1={x1} y1={y1} x2={289 - 8 * Math.cos(a)} y2={y - 8 * Math.sin(a)} strokeDasharray={dash} style={{ stroke: `var(--eb-${tone}-tx)`, strokeWidth: 2.5 }} />
+      {tip(289, y, a * 180 / Math.PI, `var(--eb-${tone}-tx)`)}
+      <rect x="290" y={y - 15} width="66" height="30" rx="6" style={{ fill: `var(--eb-${tone}-bg)`, stroke: `var(--eb-${tone}-tx)`, strokeWidth: 1.5 }} />
+      <text className="eb-visual-node-label" x="323" y={y} textAnchor="middle" dominantBaseline="central" style={{ fill: `var(--eb-${tone}-tx)` }}>{label}</text>
+    </g>
+  );
+};
+export default function StandardAclSource({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+  return (
+    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 166"
       role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏Standard ACL — القرار على المصدر فقط</text>
-
-      {/* the source */}
       <g data-node="source">
-        <rect className="eb-visual-node is-target" x={SRC - 30} y="70" width="60" height="34" rx="6" />
-        <text className="eb-visual-node-label" x={SRC} y="83" textAnchor="middle" dominantBaseline="central" fontSize="10">المصدر</text>
-        <text className="eb-visual-token is-octet" x={SRC} y="97" textAnchor="middle" dominantBaseline="central" fontSize="9" direction="ltr">192.168.1.0</text>
+        <rect className="eb-visual-node is-target" x="4" y="74" width="100" height="52" rx="7" />
+        <text className="eb-visual-node-label" x="54" y="90" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>المصدر</text>
+        <text className="eb-visual-token" x="54" y="110" textAnchor="middle" dominantBaseline="central">192.168.1.0</text>
       </g>
-
-      {/* the ACL gate + its single criterion */}
-      <line className="eb-visual-divider" x1={GATE} y1="40" x2={GATE} y2="150" stroke="var(--eb-primary)" />
-      <g transform={`translate(${GATE} 87)`}>
-        <rect className="eb-visual-router" x="-24" y="-18" width="48" height="36" rx="6" />
-        <text className="eb-visual-node-label is-inverse" x="0" y="-3" textAnchor="middle" dominantBaseline="central" fontSize="9">ACL</text>
-        <text className="eb-visual-node-label is-inverse" x="0" y="9" textAnchor="middle" dominantBaseline="central" fontSize="8">1–99</text>
-      </g>
+      <line className="eb-visual-link is-strong" x1="104" y1="100" x2="158" y2="100" />
+      {tip(168, 100)}
+      <rect className="eb-visual-router" x="170" y="70" width="68" height="60" rx="8" />
+      <text className="eb-visual-node-label is-inverse" x="204" y="90" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 17 }}>ACL</text>
+      <text className="eb-visual-token is-inverse" x="204" y="112" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>1–99</text>
+      <text className="eb-visual-node-label" x="204" y="54" textAnchor="middle" dominantBaseline="central">Standard</text>
       <g data-reads="source">
-        <text className="eb-visual-part-label" x={GATE} y="168" textAnchor="middle">يفحص: IP المصدر فقط</text>
+        <text className="eb-visual-node-label" x="180" y="16" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>‏سؤال واحد: ما عنوان IP المصدر؟</text>
       </g>
-
-      {/* the source → gate link and the moving packet (one-shot, freeze at the gate) */}
-      <line className="eb-visual-link" x1={SRC + 30} y1="87" x2={GATE - 26} y2="87" />
+      {outcome("permit", 88, 58, "success", "✓ Permit")}
+      {outcome("deny", 112, 142, "danger", "✕ Deny", "6 4")}
       {!reducedMotion ? (
-        <g className="eb-visual-packet"><rect x="-5" y="-5" width="10" height="10" rx="2" />
-          <animateMotion id="stdIn" begin="0.4s" dur="1.2s" fill="freeze" path={`M ${SRC + 30} 87 L ${GATE - 28} 87`} /></g>
-      ) : <rect className="eb-visual-packet-static" x={GATE - 33} y="82" width="10" height="10" rx="2" />}
-
-      {/* the two outcomes */}
-      <g data-decision="permit">
-        <line className="eb-visual-link" x1={GATE} y1="66" x2="352" y2="52" stroke="var(--eb-success)" />
-        <text className="eb-visual-meta" x="326" y="44" textAnchor="middle" fill="var(--eb-success)">Permit ✓</text>
-      </g>
-      <g data-decision="deny">
-        <line className="eb-visual-link" x1={GATE} y1="108" x2="352" y2="122" stroke="var(--eb-danger)" strokeDasharray="5 4" />
-        <text className="eb-visual-meta" x="326" y="134" textAnchor="middle" fill="var(--eb-danger)">Deny ✕</text>
-      </g>
-
-      <text className="eb-visual-caption-svg" x="190" y="198" textAnchor="middle">‏القائمة القياسية تسأل «من المصدر؟» فقط، ثم تسمح أو تمنع</text>
+        <g className="eb-visual-packet"><rect x="-7" y="-7" width="14" height="14" rx="3" />
+          <animateMotion id="stdIn" begin="0s" dur="1.6s" fill="freeze" calcMode="linear" keyPoints="0;0;1" keyTimes="0;0.25;1" path="M 112 100 L 148 100" /></g>
+      ) : <rect className="eb-visual-packet-static" x="141" y="93" width="14" height="14" rx="3" />}
     </svg>
   );
 }

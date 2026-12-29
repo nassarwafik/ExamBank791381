@@ -23,6 +23,11 @@
 }
 .eb-visual-frame{ display:flex; justify-content:center; width:100%; min-width:0; }
 
+/* NET3 — the drawings of 791381 are written in left-to-right coordinates: without this their text inherits the page's rtl, so
+   text-anchor start / end swap sides (a label slides over its neighbour) and «7→1» or «0–255» is reordered. Each text still takes
+   the direction of its own first letter for its words. */
+.eb-visual-frame.is-ltr text{ direction:ltr; unicode-bidi:plaintext; }
+
 /* The SVG scales to its container width and never overflows; height follows the viewBox aspect ratio. The explicit
    min-width:0 stops the inline SVG from imposing a min-content floor on a flex ancestor (which would overflow a
    narrow reading column on mobile). Phase 12A: the cap grows with the screen — a 420px island in a 1400px desktop

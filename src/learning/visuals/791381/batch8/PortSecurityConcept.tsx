@@ -1,53 +1,55 @@
 import type { LearningVisualProps } from "../../types";
 
 /**
- * «Port Security» (Book 791381, PDF 180) — the CONCEPT page (before any scenario): a switch port controls WHO may
- * connect, deciding by the device's MAC address. A device with a known/allowed MAC is let through; an unknown device
- * is denied. Motion TEACHES the decision: the allowed side is admitted, then the denied mark reveals for the unknown
- * device (one-shot, freeze). Reduced motion ⇒ both outcomes shown statically. Book scope for THIS page: the
- * allow-known / deny-unknown idea keyed on MAC only — NOT the PDF 181 scenario's specific hosts (PC0 / PC1 / a named
- * stranger) and NOT the configuration keywords (sticky, maximum) from the CLI pages (PDF 182+).
+ * «Port Security» (Book 791381, PDF 180) — the CONCEPT: the switch port decides by the device's MAC address. The
+ * known device passes (✓, solid line, on to the network); the unknown one is stopped at the port (✕, dashed line that
+ * ends there). Motion: the deny outcome appears once, after the allowed one. Scope of THIS page: no scenario hosts
+ * (PDF 181) and no configuration keywords (PDF 182+).
  */
+/** An arrowhead whose tip is at (x, y), pointing right and turned by `deg`. */
+const tip = (x: number, y: number, deg = 0, tone = "var(--eb-primary)") => (
+  <path d="M0 0l-10 -5.5v11z" transform={`translate(${x} ${y}) rotate(${deg})`} style={{ fill: tone }} />
+);
+const device = (y: number, tone: string, name: string, mac: string) => (
+  <>
+    <rect x="4" y={y} width="104" height="48" rx="7" style={{ fill: `var(--eb-${tone}-bg)`, stroke: `var(--eb-${tone}-tx)`, strokeWidth: 2 }} />
+    <text className="eb-visual-node-label" x="56" y={y + 16} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>{name}</text>
+    <text className="eb-visual-caption-svg" x="56" y={y + 34} textAnchor="middle" dominantBaseline="central">{mac}</text>
+  </>
+);
+const verdict = (y: number, tone: string, word: string) => (
+  <text className="eb-visual-node-label" x="160" y={y} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14, fill: `var(--eb-${tone}-tx)` }}>{word}</text>
+);
 export default function PortSecurityConcept({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 210"
+    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 184"
       role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="22" textAnchor="middle">‏المنفذ يقرّر بحسب عنوان MAC</text>
-
-      {/* the switch with the protected port */}
+      <text className="eb-visual-caption-svg" x="180" y="10" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 13 }}>‏المنفذ يقرّر حسب عنوان MAC</text>
       <g data-node="switch">
-        <rect className="eb-visual-switch-box" x="150" y="86" width="80" height="40" rx="6" />
-        <text className="eb-visual-node-label is-inverse" x="190" y="106" textAnchor="middle" dominantBaseline="central" fontSize="11">Switch</text>
-        <text className="eb-visual-meta" x="190" y="140" textAnchor="middle">منفذ محمي</text>
+        <rect className="eb-visual-switch-box" x="202" y="62" width="72" height="72" rx="7" />
+        <text className="eb-visual-node-label is-inverse" x="241" y="98" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>Switch</text>
+        <rect className="eb-visual-seg" x="194" y="84" width="16" height="28" rx="3" style={{ stroke: "var(--eb-primary)", strokeWidth: 2.5 }} />
+        <text className="eb-visual-caption-svg" x="238" y="148" textAnchor="middle" dominantBaseline="central">منفذ محمي</text>
       </g>
 
-      {/* allowed: a device whose MAC is known */}
       <g data-outcome="allow">
-        <line className="eb-visual-link is-strong" x1="150" y1="100" x2="96" y2="66" />
-        <rect className="eb-visual-node is-target" x="20" y="50" width="76" height="32" rx="6" fill="var(--eb-success)" opacity="0.16" stroke="var(--eb-success)" />
-        <text className="eb-visual-node-label" x="58" y="62" textAnchor="middle" fontSize="10.5">MAC معروف</text>
-        <text className="eb-visual-token" x="58" y="76" textAnchor="middle" fontSize="9">جهاز مسموح</text>
-        <text className="eb-visual-part-label" x="112" y="52" fill="var(--eb-success)">✓ يُسمح</text>
+        {device(28, "success", "جهاز معروف", "‏MAC مسموح")}
+        <line x1="108" y1="56" x2="184" y2="88" style={{ stroke: "var(--eb-success-tx)", strokeWidth: 3 }} />
+        {tip(192, 91, 23, "var(--eb-success-tx)")}
+        {verdict(47, "success", "✓ يُسمح")}
+        <line x1="274" y1="98" x2="284" y2="98" style={{ stroke: "var(--eb-success-tx)", strokeWidth: 3 }} />
+        {tip(293, 98, 0, "var(--eb-success-tx)")}
       </g>
-
-      {/* denied: an unknown device — the deny mark reveals once, after the allowed path */}
       <g data-outcome="deny" opacity={reducedMotion ? 1 : 0}>
-        {!reducedMotion && (
-          <animate id="deny" attributeName="opacity" begin="0.7s" dur="0.6s" values="0;1" fill="freeze" />
-        )}
-        <line className="eb-visual-link is-faint" x1="150" y1="112" x2="96" y2="150" strokeDasharray="5 4" />
-        <rect className="eb-visual-node is-target" x="20" y="134" width="76" height="32" rx="6" fill="var(--eb-danger)" opacity="0.14" stroke="var(--eb-danger)" />
-        <text className="eb-visual-node-label" x="58" y="146" textAnchor="middle" fontSize="10.5">جهاز مجهول</text>
-        <text className="eb-visual-token" x="58" y="160" textAnchor="middle" fontSize="9">غير مسموح</text>
-        <text className="eb-visual-part-label" x="112" y="158" fill="var(--eb-danger)">✕ يُمنع</text>
+        {!reducedMotion && <animate id="deny" attributeName="opacity" begin="0.7s" dur="0.6s" values="0;1" fill="freeze" />}
+        {device(120, "danger", "جهاز مجهول", "‏MAC غير مسموح")}
+        <line x1="108" y1="140" x2="172" y2="113" strokeDasharray="6 4" style={{ stroke: "var(--eb-danger-tx)", strokeWidth: 3 }} />
+        <path d="M 173 105 l 12 12 m 0 -12 l -12 12" fill="none" style={{ stroke: "var(--eb-danger-tx)", strokeWidth: 3.5, strokeLinecap: "round" }} />
+        {verdict(149, "danger", "✕ يُمنع")}
       </g>
 
-      {/* what the port protects toward */}
-      <line className="eb-visual-link is-strong" x1="230" y1="106" x2="300" y2="106" />
-      <rect className="eb-visual-seg is-v4" x="300" y="90" width="60" height="32" rx="6" />
-      <text className="eb-visual-node-label" x="330" y="106" textAnchor="middle" dominantBaseline="central" fontSize="10">الشبكة</text>
-
-      <text className="eb-visual-caption-svg" x="190" y="196" textAnchor="middle">‏Port Security يحمي المنفذ: الجهاز المعروف بعنوان MAC يُسمح له، والجهاز المجهول يُمنع</text>
+      <rect className="eb-visual-seg is-v4" x="296" y="78" width="60" height="40" rx="7" />
+      <text className="eb-visual-node-label" x="326" y="98" textAnchor="middle" dominantBaseline="central">الشبكة</text>
     </svg>
   );
 }

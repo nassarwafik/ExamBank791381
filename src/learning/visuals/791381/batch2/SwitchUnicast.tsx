@@ -2,39 +2,44 @@ import type { LearningVisualProps } from "../../types";
 
 /**
  * «جهاز Switch» (Book 791381, PDF 52) — a switch remembers MAC addresses and sends the frame to the intended device
- * ONLY; the others receive nothing. Faithful to the page's example (frame for PC3 goes out only PC3's port). Motion:
- * a single frame travels to the one destination port. Reduced motion ⇒ one static frame on the destination link.
+ * ONLY; the others receive nothing. Faithful to the page's example: PC1 sends a file to PC3. Motion: a single frame travels
+ * PC1 → Switch → PC3 and no frame goes to PC2 or PC4. Reduced motion ⇒ one static frame on the way to PC3.
  */
 const PORTS = [
-  { x: 320, y: 40, name: "PC2", dest: false },
-  { x: 320, y: 110, name: "PC3", dest: true },
-  { x: 320, y: 180, name: "PC4", dest: false },
+  { y: 36, name: "PC2", dest: false },
+  { y: 106, name: "PC3", dest: true },
+  { y: 176, name: "PC4", dest: false },
 ];
-const SW = { x: 80, y: 110 };
+const SW = { x: 158, y: 106 }, PX = 264;   // PX = left edge of the receivers
 
 export default function SwitchUnicast({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 220"
+    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 246"
       role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      {PORTS.map((p, i) => (
-        <path key={"l" + i} id={"sw-l" + i} className={"eb-visual-link" + (p.dest ? " is-strong" : " is-faint")} fill="none" d={`M ${SW.x + 30} ${SW.y} L ${p.x - 42} ${p.y}`} />
-      ))}
-      <rect className="eb-visual-switch-box" x={SW.x - 34} y={SW.y - 26} width="68" height="52" rx="8" />
-      <text className="eb-visual-node-label is-inverse" x={SW.x} y={SW.y} textAnchor="middle" dominantBaseline="central">Switch</text>
-      {PORTS.map((p, i) => (
-        <g key={"p" + i}>
-          <rect className={"eb-visual-node" + (p.dest ? " is-target" : " is-dim")} x={p.x - 42} y={p.y - 18} width="84" height="36" rx="7" />
-          <text className="eb-visual-node-label" x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" direction="ltr">{p.name}</text>
-        </g>
-      ))}
+      <path className="eb-visual-link is-strong" fill="none" d={`M 76 ${SW.y} H ${SW.x - 38} m -9 -5 l 9 5 l -9 5`} />
+      {PORTS.map((p, i) => (p.dest
+        ? <path key={i} className="eb-visual-link is-strong" fill="none" d={`M ${SW.x} ${SW.y} H ${PX - 2} m -9 -5 l 9 5 l -9 5`} />
+        : <line key={i} className="eb-visual-link" x1={SW.x} y1={SW.y} x2={PX} y2={p.y} strokeDasharray="4 5" style={{ stroke: "var(--eb-muted)" }} />))}
       {!reducedMotion ? (
-        <g className="eb-visual-packet"><rect x="-8" y="-7" width="16" height="14" rx="3" />
-          <animateMotion dur="2s" repeatCount="indefinite" keyTimes="0;0.75;1" keyPoints="0;1;1" calcMode="linear"><mpath href="#sw-l1" /></animateMotion>
+        <g className="eb-visual-packet"><rect x="-9" y="-7" width="18" height="14" rx="3" />
+          <animateMotion dur="3.2s" repeatCount="indefinite" keyTimes="0;0.8;1" keyPoints="0;1;1" calcMode="linear" path={`M 76 ${SW.y} L ${PX + 20} ${SW.y}`} />
         </g>
       ) : (
-        <rect className="eb-visual-packet-static" x={(SW.x + 30 + PORTS[1].x - 42) / 2 - 8} y={SW.y - 7} width="16" height="14" rx="3" />
+        <rect className="eb-visual-packet-static" x="214" y={SW.y - 7} width="18" height="14" rx="3" />
       )}
-      <text className="eb-visual-caption-svg" x="190" y="210" textAnchor="middle">إلى الجهاز المقصود فقط (حسب عنوان MAC)</text>
+      <rect className="eb-visual-node" x="6" y={SW.y - 26} width="70" height="52" rx="8" />
+      <text className="eb-visual-node-label" x="41" y={SW.y - 9} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 15 }}>PC1</text>
+      <text className="eb-visual-caption-svg" x="41" y={SW.y + 11} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 13 }}>المرسِل</text>
+      <rect className="eb-visual-switch-box" x={SW.x - 36} y={SW.y - 28} width="72" height="56" rx="8" />
+      <text className="eb-visual-node-label is-inverse" x={SW.x} y={SW.y} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 16 }}>Switch</text>
+      {PORTS.map((p, i) => (
+        <g key={"p" + i}>
+          <rect className={"eb-visual-node" + (p.dest ? " is-target" : "")} x={PX} y={p.y - 26} width="110" height="52" rx="8" />
+          <text className="eb-visual-node-label" x={PX + 55} y={p.y - 9} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 15 }}>{p.name}</text>
+          <text className="eb-visual-caption-svg" x={PX + 55} y={p.y + 11} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 13 }}>{p.dest ? "المقصود: تصله" : "لا يصله شيء"}</text>
+        </g>
+      ))}
+      <text className="eb-visual-caption-svg" x="190" y="234" textAnchor="middle" style={{ fontSize: 13.5 }}>يعرف منفذ PC3 لأنه يحفظ عناوين MAC</text>
     </svg>
   );
 }

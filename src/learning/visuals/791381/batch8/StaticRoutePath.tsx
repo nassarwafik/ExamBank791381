@@ -1,57 +1,57 @@
 import type { LearningVisualProps } from "../../types";
 
 /**
- * «Static Route — التوجيه الثابت» (Book 791381, PDF 211) — the network administrator defines a FIXED path by hand,
- * clearly, from the router toward the destination network. Motion TEACHES that the path is administrator-set: one
- * packet follows the fixed route once and freezes at the destination (one-shot, no loop) — it does NOT depict any
- * protocol learning a route. Reduced motion ⇒ the fixed route shown drawn. It stays strictly at PDF 211's level: a
- * manual, clearly-defined, resource-light path for small simple networks; it introduces NO dynamic-protocol behaviour
- * (no learning, no automatic updates, no OSPF/EIGRP). Book scope: an admin-defined fixed route + its page traits
- * (manual · small networks · light on resources).
+ * «Static Route — التوجيه الثابت» (Book 791381, PDF 211) — the administrator writes ONE fixed path by hand on the
+ * router (the example is the book's own command of PDF 251), and the packets follow it, through the next router, to
+ * the destination network. Motion: one packet runs the route once and stays at the destination (one-shot). No
+ * protocol behaviour of any kind on this page.
  */
+/** An arrowhead whose tip is at (x, y), pointing right and turned by `deg`. */
+const tip = (x: number, y: number, deg = 0, tone = "var(--eb-primary)") => (
+  <path d="M0 0l-10 -5.5v11z" transform={`translate(${x} ${y}) rotate(${deg})`} style={{ fill: tone }} />
+);
 export default function StaticRoutePath({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const routePath = "M 150 96 L 300 96";
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 210"
+    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 204"
       role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="22" textAnchor="middle">‏مسار ثابت يحدّده المدير يدويًا</text>
-
-      {/* the administrator sets the route by hand */}
       <g data-role="admin">
-        <rect className="eb-visual-node is-target" x="20" y="76" width="74" height="40" rx="7" />
-        <text className="eb-visual-node-label" x="57" y="92" textAnchor="middle" dominantBaseline="central" fontSize="10.5">مدير الشبكة</text>
-        <text className="eb-visual-meta" x="57" y="108" textAnchor="middle">يكتب المسار</text>
+        <rect className="eb-visual-node is-target" x="4" y="4" width="352" height="52" rx="8" />
+        <text className="eb-visual-node-label" x="180" y="19" textAnchor="middle" dominantBaseline="central">مدير الشبكة يكتب المسار يدويًا على الراوتر:</text>
+        <text className="eb-visual-token" x="180" y="40" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 12.5 }}>ip route 192.168.2.0 255.255.255.0 10.0.0.2</text>
       </g>
-      <line className="eb-visual-link is-strong" x1="94" y1="96" x2="118" y2="96" />
+      <line className="eb-visual-link is-strong" x1="48" y1="56" x2="48" y2="80" />
+      {tip(48, 90, 90)}
 
-      {/* the router */}
       <g data-role="router">
-        <rect className="eb-visual-router" x="118" y="80" width="64" height="32" rx="7" />
-        <text className="eb-visual-node-label is-inverse" x="150" y="96" textAnchor="middle" dominantBaseline="central" fontSize="11">Router</text>
+        <rect className="eb-visual-router" x="4" y="92" width="88" height="56" rx="7" />
+        <text className="eb-visual-node-label is-inverse" x="48" y="112" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>Router</text>
       </g>
-
-      {/* the fixed route toward the destination network */}
       <g data-route="static">
-        <line className="eb-visual-route" x1="150" y1="96" x2="300" y2="96" strokeWidth="3" />
-        <text className="eb-visual-token" x="225" y="86" textAnchor="middle" fontSize="9">مسار ثابت — يدوي بوضوح</text>
+        <line x1="92" y1="136" x2="134" y2="136" style={{ stroke: "var(--eb-success-tx)", strokeWidth: 3.5 }} />
+        {tip(143, 136, 0, "var(--eb-success-tx)")}
+        <line x1="219" y1="136" x2="254" y2="136" style={{ stroke: "var(--eb-success-tx)", strokeWidth: 3.5 }} />
+        {tip(263, 136, 0, "var(--eb-success-tx)")}
+        <text className="eb-visual-node-label" x="180" y="80" textAnchor="middle" dominantBaseline="central" style={{ fill: "var(--eb-success-tx)" }}>مسار ثابت واحد</text>
+      </g>
+      <g data-role="next-hop">
+        <rect className="eb-visual-node is-target" x="145" y="92" width="74" height="56" rx="7" />
+        <text className="eb-visual-node-label" x="182" y="107" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 12 }}>راوتر مجاور</text>
+        <text className="eb-visual-token" x="182" y="123" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 11 }}>10.0.0.2</text>
       </g>
       <g data-role="destination">
-        <rect className="eb-visual-seg is-v4" x="300" y="78" width="60" height="36" rx="7" />
-        <text className="eb-visual-node-label" x="330" y="96" textAnchor="middle" dominantBaseline="central" fontSize="10">الشبكة الهدف</text>
+        <rect className="eb-visual-seg is-v6" x="265" y="92" width="91" height="56" rx="7" />
+        <text className="eb-visual-node-label" x="310" y="107" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 12 }}>الشبكة الهدف</text>
+        <text className="eb-visual-token" x="310" y="123" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 11 }}>192.168.2.0</text>
       </g>
-
-      {/* one packet follows the fixed route once, then freezes at the destination (one-shot) */}
-      {!reducedMotion && (
+      {!reducedMotion ? (
         <g className="eb-visual-packet">
-          <rect x="-5" y="-5" width="10" height="10" rx="2" />
-          <animateMotion id="stroll" begin="0.4s" dur="1.1s" fill="freeze" path={routePath} />
+          <rect x="-6" y="-5" width="12" height="10" rx="2" />
+          <animateMotion id="stroll" begin="0s" dur="2s" fill="freeze" calcMode="linear" keyPoints="0;0;1" keyTimes="0;0.2;1" path="M 98 137 L 310 137" />
         </g>
-      )}
+      ) : <rect className="eb-visual-packet-static" x="304" y="132" width="12" height="10" rx="2" />}
 
-      {/* the page's traits of a static route */}
-      <text className="eb-visual-part-label" x="190" y="146" textAnchor="middle">يدوي بوضوح · مناسب للشبكات الصغيرة · لا يستهلك موارد كثيرة</text>
-      <text className="eb-visual-meta" x="190" y="166" textAnchor="middle">أيّ تغيير يحتاج تعديلًا يدويًا من المدير</text>
-      <text className="eb-visual-caption-svg" x="190" y="196" textAnchor="middle">‏التوجيه الثابت: المدير يحدّد المسار يدويًا من الراوتر إلى الشبكة الهدف</text>
+      <text className="eb-visual-node-label" x="180" y="168" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 12 }}>يناسب الشبكات الصغيرة، ولا يستهلك موارد كثيرة</text>
+      <text className="eb-visual-caption-svg" x="180" y="190" textAnchor="middle" dominantBaseline="central">أي تغيير في الشبكة يحتاج تعديلًا يدويًا من المدير</text>
     </svg>
   );
 }
