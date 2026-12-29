@@ -50,6 +50,11 @@ Before any restore: **write down the time of the incident**, and take a **safety
 (Azure Storage Explorer → right-click the folder → *Download*, or `azcopy copy` to a local folder). A restore is itself
 a write; the safety copy is the way back.
 
+**Deleted students (PR-15).** Restoring submissions, feed events (`platform/feed/`) or live challenge sessions from a copy taken
+before a student's identity was removed brings that identity number and name back. After such a restore, run the dry-run inventory
+on the restored copy (`node scripts/deleted-student-identity-inventory.mjs --fixture <dir>`, read-only, counts only) and take what
+it counts to the owner (`docs/enterprise-pr15-deleted-student-data.md` §4, §6).
+
 ### 2.1 One blob was overwritten with wrong content
 
 Container → the blob → **Versions** tab → pick the version from before the incident (the time column) → **Make current
