@@ -178,8 +178,11 @@
 .lab-tt-phase{ margin-inline-start:var(--eb-space-1); font-weight:700; }
 .lab-tt-phase.is-enter{ color:var(--eb-primary-strong); }
 .lab-tt-phase.is-return{ color:var(--eb-success-tx); }
-.lab-call .lab-call-waits{ fill:var(--eb-text-secondary); font-size:11px; }
-.lab-call .lab-call-same{ fill:var(--eb-danger-tx); font-weight:700; font-size:11px; }
+/* DS5: the lab's own diagrams (the call flow, the objects) measure these words at their former size */
+.lab-drawing .learning-ds-tag, .lab-drawing .learning-ds-muted{ font-size:12px; }
+.lab-drawing .learning-ds-name{ font-size:13px; }
+.lab-call .lab-call-waits{ fill:var(--eb-text-secondary); font-size:14px; }
+.lab-call .lab-call-same{ fill:var(--eb-danger-tx); font-weight:700; font-size:14px; }
 /* V24 «أضف عمودًا»: an expression column of C# */
 .lab-tt-add{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }
 /* V26 «املأ الجدول بنفسك»: the next row written by the learner, then checked */

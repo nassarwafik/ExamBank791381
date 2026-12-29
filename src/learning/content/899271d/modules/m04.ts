@@ -3755,7 +3755,7 @@ const m04: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "Stack<int> temp = new Stack<int>();\nwhile (!st.IsEmpty())\n{\n    int x = st.Pop();\n    // هنا نفحص x أو نجمعه\n    temp.Push(x);\n}\nwhile (!temp.IsEmpty())\n    st.Push(temp.Pop());\n// هنا فقط نكتب return",
+       "code": "Stack<int> temp = new Stack<int>();\nwhile (!st.IsEmpty())\n{\n    int x = st.Pop();\n    // هنا الفحص أو الجمع\n    temp.Push(x);\n}\nwhile (!temp.IsEmpty())\n    st.Push(temp.Pop());\n// هنا فقط نكتب return",
        "origin": "teacher-enrichment"
       },
       {
@@ -4839,7 +4839,7 @@ const m04: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// خطأ\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nreturn temp;\n\n// صحيح: نقلة ثانية تعيد القيم إلى st وتبني النسخة\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nwhile (!temp.IsEmpty())\n{\n    st.Push(temp.Top());\n    copy.Push(temp.Pop());\n}\nreturn copy;",
+       "code": "// خطأ\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nreturn temp;\n\n// صحيح: نقلة ثانية تعيد القيم إلى الأصل وتبني النسخة\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nwhile (!temp.IsEmpty())\n{\n    st.Push(temp.Top());\n    copy.Push(temp.Pop());\n}\nreturn copy;",
        "origin": "teacher-enrichment"
       },
       {
