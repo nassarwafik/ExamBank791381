@@ -704,14 +704,14 @@ const m03: ContentModule = {
                     "text": "منفذ المفتاح يمكن أن يخدم جهازًا واحدًا في شبكة واحدة، أو أن يكون «طريقًا مشتركًا» لعدّة شبكات."
                   },
                   {
-                    "text": "المهمّ في السؤال: المنفذ هو بين المفاتيح، ويجب أن ينقل عدّة VLANs. نسأل عن كل أمر: كم VLAN يمرّ في المنفذ بعده؟"
+                    "text": "المهمّ في السؤال: المنفذ هو بين المفاتيح، ويجب أن ينقل عدّة VLANs. نسأل عن كل أمر: ماذا يفعل، وهل يخصّ المنفذ؟"
                   },
                   {
                     "text": "اقرأ الأمر الثالث: في آخره رقم. ماذا يقول هذا الرقم عن عدد الـ VLANs في المنفذ؟ ثم اسأل السؤال نفسه عن باقي الأوامر."
                   }
                 ],
                 "why": {
-                  "text": "الفرق بين الأوامر هو عدد الـ VLANs، فالعدّ يكفي للمقارنة."
+                  "text": "عندما نعرف عمل كل أمر، نقارنه مع المطلوب في السؤال."
                 },
                 "lesson": {
                   "text": "كتاب 791381: «ما هي VLAN؟»، في وحدة «برمجة السويتش CLI و VLAN»"
@@ -775,7 +775,7 @@ const m03: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l20-p01"
+              "reviewPageId": "791381b-m12-l21-p01"
             }
           ]
         },
@@ -1907,7 +1907,7 @@ const m03: ContentModule = {
                     "text": "السؤال عن أهمّ فرق بين النوعين. اسأل عن كل إمكانيّة: هل الوصف صحيح في كل نظام من هذا النوع؟"
                   },
                   {
-                    "text": "اكتب مثالًا لنظام تشغيل من كل نوع. اسأل عن كل مثال: هل يستطيع مبرمج من خارج الشركة أن يقرأ النصّ الذي كُتب به؟ ثم اقرأ الإمكانيّات حتى آخر كلمة، وانتبه لأيّ نظام تتبع كل صفة."
+                    "text": "اكتب مثالًا لنظام تشغيل من كل نوع. ثم افحص كل إمكانيّة على المثالين: هل تصحّ فيهما؟ اقرأ حتى آخر كلمة."
                   }
                 ],
                 "why": {
@@ -1954,7 +1954,7 @@ const m03: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l06-p01"
+              "reviewPageId": "791381b-m12-l06-p02"
             }
           ]
         },
@@ -2755,7 +2755,7 @@ const m03: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l16-p01"
+              "reviewPageId": "791381b-m12-l16-p02"
             }
           ]
         },
@@ -3991,7 +3991,7 @@ const m03: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l02-p01"
+              "reviewPageId": "791381b-m12-l02-p03"
             }
           ]
         },
@@ -4551,7 +4551,7 @@ const m03: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l13-p01"
+              "reviewPageId": "791381b-m12-l13-p03"
             }
           ]
         },
@@ -4865,7 +4865,7 @@ const m03: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l20-p01"
+              "reviewPageId": "791381b-m12-l20-p02"
             }
           ]
         },
@@ -6078,7 +6078,7 @@ const m03: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l28-p01"
+              "reviewPageId": "791381b-m12-l27-p03"
             }
           ]
         },
@@ -7081,7 +7081,7 @@ const m03: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l32-p01"
+              "reviewPageId": "791381b-m12-l32-p02"
             },
             {
               "id": "m03-l03-p12-b08",

@@ -499,7 +499,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l11-p01"
+              "reviewPageId": "791381b-m12-l11-p02"
             }
           ]
         },
@@ -769,7 +769,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l02-p01"
+              "reviewPageId": "791381b-m12-l02-p02"
             }
           ]
         },
@@ -990,7 +990,7 @@ const m02: ContentModule = {
                     "text": "بعض الذاكرات تفقد مضمونها عند انقطاع الكهرباء، وبعضها لا تفقده."
                   },
                   {
-                    "text": "نبحث عن ذاكرة، مضمونها يبقى بعد الإطفاء، وفيها ملفّ التشكيلة. انتبه: ليست كل إمكانيّة هنا اسم ذاكرة."
+                    "text": "نبحث عن مكان يبقى فيه ملفّ التشكيلة بعد الإطفاء. اسأل عن كل إمكانيّة: ما هي، وماذا يُحفظ فيها؟"
                   },
                   {
                     "text": "تخيّل الراوتر يعمل، ثم تنقطع الكهرباء وتعود. اكتب ماذا يجب أن يقرأ عند البدء. ثم اسأل عن كل إمكانيّة: هل هي مكان للحفظ، وماذا يبقى فيها بعد الانقطاع؟"
@@ -3127,7 +3127,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l11-p01"
+              "reviewPageId": "791381b-m12-l11-p03"
             }
           ]
         },
@@ -5029,7 +5029,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l13-p01"
+              "reviewPageId": "791381b-m12-l13-p02"
             }
           ]
         },
@@ -5208,7 +5208,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l08-p01"
+              "reviewPageId": "791381b-m12-l08-p02"
             }
           ]
         },
@@ -5386,7 +5386,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l31-p01"
+              "reviewPageId": "791381b-m12-l31-p02"
             },
             {
               "id": "m02-l03-p08-b06",
@@ -6015,7 +6015,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l10-p01"
+              "reviewPageId": "791381b-m12-l10-p03"
             }
           ]
         },
@@ -6117,11 +6117,11 @@ const m02: ContentModule = {
                     "text": "المعطيات: التعريفات افتراضيّة، ولا يوجد منفذ Loopback في المخرج. نحتاج من الجدول إلى العمودين IP-Address وStatus."
                   },
                   {
-                    "text": "انسخ من المخرج عناوين المنافذ التي حالتها up. رتّب العناوين كما نرتّب أعدادًا: قارن الخانة الأولى، وإذا تساوت انتقل إلى التالية. ثم تذكّر أيّ طرف من الترتيب يختار OSPF."
+                    "text": "تذكّر القاعدة من الدرس: من أين يأخذ OSPF الـ router-ID، وأيّ منافذ تدخل في الاختيار؟ اكتب القاعدة، ثم طبّقها على المخرَج."
                   }
                 ],
                 "why": {
-                  "text": "الترتيب يحوّل القاعدة إلى اختيار عنوان من طرف القائمة."
+                  "text": "القاعدة المكتوبة تعطي جواب البندين معًا."
                 },
                 "lesson": {
                   "text": "كتاب 791381: «OSPF»، في وحدة «بروتوكولات التوجيه»"
@@ -6846,7 +6846,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l28-p01"
+              "reviewPageId": "791381b-m12-l28-p03"
             },
             {
               "id": "m02-l03-p12-b06",
@@ -7424,7 +7424,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l25-p01"
+              "reviewPageId": "791381b-m12-l27-p02"
             }
           ]
         }
