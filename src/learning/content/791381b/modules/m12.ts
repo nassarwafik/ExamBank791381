@@ -8967,8 +8967,7 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false,
-              "reviewPageId": "791381b-m08-l03-p02"
+              "studyEligible": false
             }
           ]
         },
@@ -9869,8 +9868,7 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false,
-              "reviewPageId": "791381b-m07-l03-p24"
+              "studyEligible": false
             }
           ]
         }
@@ -18717,8 +18715,7 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false,
-              "reviewPageId": "791381b-m09-l03-p18"
+              "studyEligible": false
             }
           ]
         }

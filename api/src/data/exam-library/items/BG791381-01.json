@@ -18,8 +18,8 @@
   "autoGradableCount": 26,
   "manualReviewCount": 0,
   "libraryVersion": 1,
-  "sourceSha": "ca6bf8348f2b17b7d6abf39134cd6cb9a470efc93166c501cf02af30674c11d1",
-  "contentHash": "1b359cf6431b54c6a375bdc07bf8da3de7ae9e15d9fa0c5a00d5ea9ef7e16fa7",
+  "sourceSha": "fbe8e169d0cf39c95f823691d6ae2f5b5ccff5e9a413c8f10e07a30193c9a3a1",
+  "contentHash": "21361669337c2c67c71345d1afdf4e3642eaaf7391cf837c39652b5e290f6b8f",
   "convertedAt": "2026-12-15T00:00:00.000Z",
   "source": {
     "repository": "791381b-graded",
@@ -855,7 +855,7 @@
             "sourceQuestionId": "m10-l03-p02-b01",
             "presentationType": "wordBank",
             "marks": 2,
-            "text": "أكمل أوامر المفتاح من المخزن: الحاسوب على المنفذ ⁦f0/5⁩ ينتقل إلى VLAN 30، والمنفذ ⁦g0/1⁩ نحو المفتاح الآخر يحمل كل الـ VLANs.\n⁦interface f0/5⁩ ثم ____ ثم ____؛ وبعد ذلك ⁦interface g0/1⁩ ثم ____.",
+            "text": "أكمل أوامر المفتاح من المخزن: الحاسوب على المنفذ ⁦f0/5⁩ ينتقل إلى VLAN 30، والمنفذ ⁦g0/1⁩ نحو المفتاح الآخر يحمل كل الـ VLANs.\n⁦interface f0/5⁩ ثم ⁦switchport mode access⁩ ثم ____؛ وبعد ذلك ⁦interface g0/1⁩ ثم ____.",
             "image": {
               "exists": true,
               "visible": true,
@@ -865,39 +865,32 @@
                   "id": "img-0",
                   "origin": "uploaded",
                   "contentType": "image/png",
-                  "dataUrl": "/exam-library/assets/BG791381-01/b214df068642a8fb.png"
+                  "dataUrl": "/exam-library/assets/BG791381-01/fdad28dbd702469d.png"
                 }
               ],
               "prompt": null
             },
             "wordBank": [
-              "⁦ip address 30⁩",
               "⁦vlan database⁩",
-              "⁦switchport trunk vlan 30⁩",
-              "⁦switchport access vlan 30⁩",
+              "⁦ip address 30⁩",
               "⁦switchport mode trunk⁩",
-              "⁦switchport mode access⁩"
+              "⁦switchport trunk vlan 30⁩",
+              "⁦switchport access vlan 30⁩"
             ],
             "fields": [
               {
                 "id": "b1",
                 "label": "الفراغ 1",
-                "correct": "⁦switchport mode access⁩"
+                "correct": "⁦switchport access vlan 30⁩"
               },
               {
                 "id": "b2",
                 "label": "الفراغ 2",
-                "correct": "⁦switchport access vlan 30⁩"
-              },
-              {
-                "id": "b3",
-                "label": "الفراغ 3",
                 "correct": "⁦switchport mode trunk⁩"
               }
             ],
             "answer": {
               "values": [
-                "⁦switchport mode access⁩",
                 "⁦switchport access vlan 30⁩",
                 "⁦switchport mode trunk⁩"
               ]
@@ -1174,7 +1167,7 @@
             "sourceQuestionId": "m10-l03-p06-b01",
             "presentationType": "multipleChoice",
             "marks": 1,
-            "text": "مفتاح استقبل إطارًا. متى يرسله إلى كل منافذه (ما عدا المنفذ الذي وصل منه)؟",
+            "text": "مفتاح استقبل إطارًا. متى يرسله إلى كل منافذه في الـ VLAN نفسها (ما عدا المنفذ الذي وصل منه)؟",
             "options": [
               {
                 "text": "عندما يكون عنوان MAC للهدف في جدول MAC"

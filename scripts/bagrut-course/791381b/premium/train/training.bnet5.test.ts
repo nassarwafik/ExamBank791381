@@ -7,7 +7,7 @@ import { buildCourse, loadCourse } from "../../../../build-bagrut-course.mjs";
 // @ts-expect-error — plain ESM authoring data, untyped on purpose.
 import { HELP } from "../../index.mjs";
 // @ts-expect-error — plain ESM authoring data, untyped on purpose.
-import { ORDER_OF_TOPICS, TRAIN, trainPageId } from "./index.mjs";
+import { ORDER_OF_TOPICS, TRAIN, TITLE_TELLS, trainPageId } from "./index.mjs";
 // @ts-expect-error — the API is plain CommonJS
 import { courseIndex } from "../../../../../api/src/lib/assistant/retrieval-index.js";
 
@@ -39,6 +39,7 @@ describe("791381b — BNET5: the training by pattern", () => {
       const answers = p.blocks.filter(b => b.type === "practice");
       expect(answers.length, p.id).toBeGreaterThan(0);
       expect(answers.every(b => b.studyEligible === false), p.id).toBe(true);
+      if ((TITLE_TELLS as Set<string>).has(p.id.slice(8))) { expect(answers.some(b => b.reviewPageId), p.id).toBe(false); continue; }
       const to = answers.at(-1)!.reviewPageId!, unit = exams.find(m => to.startsWith(m.id + "-"))!;
       expect(p.source.sourceNote!.replace(/[\u2066-\u2069]/g, ""), p.id).toContain(unit.title + "، " + byId.get(to)!.title.split(" — ")[0]);
     }
