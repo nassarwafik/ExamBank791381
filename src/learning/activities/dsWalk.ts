@@ -36,21 +36,45 @@ export function withCalls(trace: DsTrace): DsTrace | null {
 }
 
 const BRANCH = /^\s*(?:\}?\s*else\s+)?(?:if|while|for|foreach|do|return)\b|^\s*\}\s*while\b/;
-/** The question «which line runs next?» before the step `to`: the right line and up to three others the run really executes. */
-export type LineQuestion = { to: number; right: number; options: number[] };
+/** A method's first line: the recorder's step there is the START OF A CALL, not a line that runs. */
+const HEADER = /^\s*(?:(?:public|private|protected|internal|static)\s+)+[^=;]*\)\s*\{?\s*$/;
+/** The question before the step `to`: the right line and up to three others the run really executes. `call`: the right line calls this
+ *  method, and the step shown next is that call's start; `back`: the running call has just ended, so the question is where it returns. */
+export type LineQuestion = { to: number; right: number; options: number[]; call?: string; back?: true };
+
+/** Which call frame `d` of step `i` is: its number (`flow`), or its place and name for a run without recursion. */
+const callAt = (trace: DsTrace, i: number, d: number) => trace.flow?.calls[i][d] ?? d + ":" + trace.steps[i].frames[d]?.name;
+
+/** The recorder has no step of its own for «this line calls a method»: the line is read from the caller's next step, which stands on the
+ *  calling line when the call returns. null when the call never returns, or that line does not name the method. */
+function callingLine(trace: DsTrace, to: number): number | null {
+  const d = trace.steps[to].frames.length - 2;
+  if (d < 0) return null;
+  const caller = callAt(trace, to, d), name = trace.steps[to].frames[d + 1].name;
+  const back = trace.steps.findIndex((s, i) => i > to && s.frames.length === d + 1 && callAt(trace, i, d) === caller);
+  const line = back < 0 ? 0 : trace.steps[back].line;
+  return line > 0 && (trace.lines[line - 1] ?? "").includes(name + "(") ? line : null;
+}
+
 /**
- * Asked only where the answer is a DECISION: the step before tested a condition, called a method, or returned from one — never for a
- * plain «next line». The other options are lines this run executes (nearest first), so every option is a real line of the program.
- * null when nothing is worth asking (or the next step is the hidden driver's closing step).
+ * Asked only where the answer is a DECISION: the step before tested a condition, or ended a call — never for a plain «next line». Where
+ * the next step is the start of a call, the line that runs is the one that CALLS (never the method's first line). The other options are
+ * lines this run executes (nearest first), so every option is a real line of the program. null when nothing is worth asking, or the
+ * right line is not certain.
  */
 export function lineQuestion(trace: DsTrace, from: number, to: number): LineQuestion | null {
   if (to !== from + 1) return null;
   const a = trace.steps[from], b = trace.steps[to];
   if (!a || !b || a.line < 1 || b.line < 1 || b.error) return null;
-  const jumped = a.frames.length !== b.frames.length;
-  if (!jumped && !BRANCH.test(trace.lines[a.line - 1] ?? "")) return null;
-  const run = [...new Set(trace.steps.map(s => s.line))].filter(l => l > 0 && l !== b.line);
+  const header = (line: number) => HEADER.test(trace.lines[line - 1] ?? "");
+  const top = a.frames.length - 1, enters = header(b.line);
+  const back = b.frames.length <= top || callAt(trace, to, top) !== callAt(trace, from, top);
+  if (!back && !BRANCH.test(trace.lines[a.line - 1] ?? "")) return null;
+  const right = enters ? callingLine(trace, to) : b.line;
+  // the calling line is already the line shown: nothing to ask
+  if (right === null || (enters && !back && right === a.line)) return null;
+  const run = [...new Set(trace.steps.map(s => s.line))].filter(l => l > 0 && l !== right && !header(l));
   const others = run.sort((x, y) => Math.abs(x - a.line) - Math.abs(y - a.line) || x - y).slice(0, 3);
   if (!others.length) return null;
-  return { to, right: b.line, options: [b.line, ...others].sort((x, y) => x - y) };
+  return { to, right, options: [right, ...others].sort((x, y) => x - y), ...(enters ? { call: b.frames[b.frames.length - 1].name } : {}), ...(back ? { back } : {}) };
 }
