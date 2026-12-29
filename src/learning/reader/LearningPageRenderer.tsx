@@ -223,7 +223,7 @@ function ReaderBody({ header, body, ctx }: { header: ReaderPageHeader; body: Rea
  * which remounts the questions empty. The score is this screen's state only: nothing is stored or sent from here (each
  * exercise talks to the study host itself, and the server decides any point).
  */
-const HINTED_INTRO = "أجب عن كل سؤال. إذا أخطأت، يظهر لك تلميح لتحاول من جديد. ويظهر الشرح بعد الإجابة الصحيحة.";
+const HINTED_INTRO = "أجب عن كل سؤال: إذا أخطأت يظهر لك تلميح، وبعد الإجابة الصحيحة يظهر الشرح.";
 function UnitPracticeBody({ page, ctx }: { page: ContentPage; ctx: ActivityRenderContext }) {
   const questionIds = page.blocks.filter(b => b.type === "practice").map(b => b.id);
   // Phase 8A: the Exam Library trainings of the unit (metadata-only cards) sit in their own section after the score — they
@@ -232,7 +232,7 @@ function UnitPracticeBody({ page, ctx }: { page: ContentPage; ctx: ActivityRende
   const exercises = page.blocks.filter(b => b.type !== "library-training");
   const libraryHeadingId = "learning-unit-practice-library-" + page.id;
   // CS5 — exercises with hints (not reveal mode) keep the answer hidden after a wrong one: the how-to line says what really happens
-  const hinted = questionIds.length > 0 && !page.blocks.some(b => b.type === "practice" && b.reveal);
+  const hinted = !page.blocks.some(b => b.type === "practice" && b.reveal);
   const [round, setRound] = useState(0);
   const [verdicts, setVerdicts] = useState<Record<string, "right" | "wrong">>({});
   const onVerdict = useCallback((id: string, verdict: "right" | "wrong" | null) => {
