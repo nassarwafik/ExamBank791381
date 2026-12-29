@@ -134,7 +134,7 @@ describe("NET5 (b) — the answers, computed again", () => {
     expect([2000 * 10, 2000 * 10 - 10]).toEqual([20000, 19990]);
     expect(typed("m13-l03-p02-x01")).toBe(String([1, 2, 3, 4, 5, 6].filter(n => ![1, 2, 3, 5, 6].includes(n)).length));
     expect(Math.round(1000 / 30)).toBe(33);
-    expect(140 / 2 <= 100 && 140 > 100).toBe(true);
+    expect([140, 140 / 2].map(metres => metres <= 100)).toEqual([false, true]);
   });
   it("IPv6: short, full, number of zero groups", () => {
     expect(typed("m21-l01-p02-x01")).toBe(short6("2001:0db8:0000:0000:0001:0000:0000:0a00"));

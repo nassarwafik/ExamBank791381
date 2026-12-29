@@ -142,7 +142,7 @@ describe("NET5 (a) — the answers, computed again", () => {
     expect(typed("m12-l02-p01-x03")).toBe(broadcast("172.19.30.4", 16));
     expect([8, 16, 24].filter(n => broadcast("10.20.7.255", n) === "10.20.7.255")).toEqual([24]);
     expect(isHost("172.16.5.255", 16)).toBe(true);
-    expect(2 ** 8 - 2 < 300 && 2 ** 16 - 2 === 65534 && 2 ** 24 - 2 === 16777214).toBe(true);
+    expect([8, 16, 24].map(bits => 2 ** bits - 2)).toEqual([254, 65534, 16777214]);
     for (const [ip, role] of rows("m08-l02-p03-x01")) expect(role, ip).toBe(!same(ip, "192.168.60.0", 24) ? "خارج الشبكة" : isHost(ip, 24) ? "عنوان جهاز" : ip === network(ip, 24) ? "عنوان الشبكة" : "عنوان البث");
     expect(options("m08-l03-p01-x01").filter(o => { const [a, b] = o.split(" و "); return same(a, b, 24); })).toEqual([right("m08-l03-p01-x01")]);
     for (const row of (blockOf("m08-l03-p02-x01") as PracticeTableBlock).rows) {
