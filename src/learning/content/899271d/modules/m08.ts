@@ -36,6 +36,33 @@ const m08: ContentModule = {
      ],
      "blocks": [
       {
+       "id": "m08-l01-p01-d01",
+       "type": "list",
+       "variant": "cards",
+       "title": "قبل أن تبدأ",
+       "items": [
+        {
+         "id": "i1",
+         "term": "في هذه الوحدة",
+         "text": [
+          {
+           "text": "تختار المبنى المناسب، وتتتبّع عملية تعمل على مبنيين، وتكتب عملية كهذه، وتقول: ماذا بقي في كل مبنى، وما النجاعة."
+          }
+         ]
+        },
+        {
+         "id": "i2",
+         "term": "راجع قبل أن تبدأ",
+         "text": [
+          {
+           "text": "تمشيط سلسلة (الوحدة 3)، وإرجاع قيم الراصّة والدور (الوحدتان 4 و5)، والتراجعية على شجرة (الوحدة 6)."
+          }
+         ]
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m08-l01-p01-b01",
        "type": "text",
        "spans": [
@@ -466,9 +493,2910 @@ const m08: ContentModule = {
    ]
   },
   {
+   "id": "899271d-m08-l90",
+   "title": "المباني معًا",
+   "order": 2,
+   "pages": [
+    {
+     "id": "899271d-m08-l90-p91",
+     "title": "ماذا يبقى في المبنى بعد العملية؟",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تعرف أي مبنى تُفرغه القراءة، وأن تعيده كما كان.",
+     "keywords": [
+      "الحفاظ على المبنى",
+      "مبنى مساعد",
+      "CountCommon",
+      "نجاعة"
+     ],
+     "blocks": [
+      {
+       "id": "m08-l90-p91-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "القراءة لا تكلّف الشيء نفسه",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l90-p91-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "تقرأ كتابًا فتبقى صفحاته في مكانها. لكن في رزمة صحون ترى الصحن العلوي فقط: لترى الذي تحته يجب أن ترفعه. السلسلة والشجرة مثل الكتاب، والراصّة والدور مثل الرزمة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l90-p91-b03",
+       "type": "table",
+       "headers": [
+        "المبنى",
+        "هل تغيّره القراءة؟",
+        "كيف نحافظ عليه؟"
+       ],
+       "rows": [
+        [
+         "سلسلة",
+         "لا، نتحرّك بمؤشّر مساعد",
+         "لا نستعمل \u2066SetNext\u2069 ولا \u2066SetValue\u2069"
+        ],
+        [
+         "شجرة",
+         "لا، نتحرّك بالمؤشّرات",
+         "لا نستعمل عمليات \u2066Set\u2069"
+        ],
+        [
+         "راصّة",
+         "نعم، نُخرج القيم",
+         "راصّة مساعدة ثم إرجاع: القلب مرتين يعيد الترتيب"
+        ],
+        [
+         "دور",
+         "نعم، نُخرج القيم",
+         "دور مساعد ثم إرجاع: الترتيب لا ينقلب"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l90-p91-b04",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "\u2066CountCommon\u2069: كم قيمة من الراصّة موجودة في السلسلة؟",
+       "description": "قارن المبنيين في النهاية: السلسلة لم تتغيّر أصلًا، والراصّة فرغت ثم عادت كما كانت.",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int CountCommon(Stack<int> s, Node<int> chain)\n{\n    Stack<int> temp = new Stack<int>();\n    int count = 0;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        if (Exists(chain, x))\n            count++;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        s.Push(temp.Pop());\n    return count;\n}",
+        "program": "public static int CountCommon(Stack<int> s, Node<int> chain)\n{\n    Stack<int> temp = new Stack<int>();\n    int count = 0;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        if (Exists(chain, x))\n            count++;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        s.Push(temp.Pop());\n    return count;\n}\n\npublic static bool Exists(Node<int> chain, int x)\n{\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        if (pos.GetValue() == x)\n            return true;\n        pos = pos.GetNext();\n    }\n    return false;\n}\n\nstatic void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(2);\n    s.Push(9);\n    s.Push(4);\n    Node<int> chain = new Node<int>(2, new Node<int>(4, new Node<int>(6)));\n    Console.WriteLine(CountCommon(s, chain));\n    Console.WriteLine(s);\n}",
+        "given": "الراصّة `s = [4,9,2]` والسلسلة `[2,4,6]`. العملية `Exists` تبحث عن قيمة في السلسلة.",
+        "out": "2\n[4,9,2]\n",
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CountCommon\` مع \`s\` = الراصّة \`[4,9,2]\`، \`chain\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"stack","items":["4","9","2"]},{"id":2,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3}]},
+{"l":3,"n":"ننشئ راصّة فارغة باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}],["temp",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"stack","items":["4","9","2"]},{"id":2,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"stack","items":[]}]},
+{"l":4,"n":"\`count = 0\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}],["temp",{"t":"ref","id":5}],["count",{"t":"v","s":"0"}]]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُخرج \`4\` من رأس الراصّة \`s\`. \`x = 4\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}],["temp",{"t":"ref","id":5}],["count",{"t":"v","s":"0"}],["x",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"stack","items":["9","2"]},{"id":2,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"stack","items":[]}]},
+{"l":8,"n":"الشرط \`Exists(chain, x)\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"قيمة \`count\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}],["temp",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"4"}]]}]},
+{"l":10,"n":"نُدخل \`4\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["9","2"]},{"id":2,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"stack","items":["4"]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}],["temp",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"نُخرج \`9\` من رأس الراصّة \`s\`. \`x = 9\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}],["temp",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"9"}]]}],"h":[{"id":1,"k":"stack","items":["2"]},{"id":2,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"stack","items":["4"]}]},
+{"l":8,"n":"الشرط \`Exists(chain, x)\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"نُدخل \`9\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["2"]},{"id":2,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"stack","items":["9","4"]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}],["temp",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"نُخرج \`2\` من رأس الراصّة \`s\`. \`x = 2\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}],["temp",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["x",{"t":"v","s":"2"}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"stack","items":["9","4"]}]},
+{"l":8,"n":"الشرط \`Exists(chain, x)\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"قيمة \`count\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}],["temp",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["x",{"t":"v","s":"2"}]]}]},
+{"l":10,"n":"نُدخل \`2\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"stack","items":["2","9","4"]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}],["temp",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}]]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`2\` من رأس الراصّة \`temp\`. نُدخل \`2\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"stack","items":["2"]},{"id":2,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"stack","items":["9","4"]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`9\` من رأس الراصّة \`temp\`. نُدخل \`9\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"stack","items":["9","2"]},{"id":2,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"stack","items":["4"]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`4\` من رأس الراصّة \`temp\`. نُدخل \`4\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"stack","items":["4","9","2"]},{"id":2,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"stack","items":[]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":14,"n":"العملية \`CountCommon\` تُعيد \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`2\`. نطبع: \`[4,9,2]\`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"stack","items":["4","9","2"]},{"id":2,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3}]}
+]`),
+        "input": "ثلاث قيم",
+        "cases": [
+         {
+          "label": "راصّة فارغة",
+          "program": "public static int CountCommon(Stack<int> s, Node<int> chain)\n{\n    Stack<int> temp = new Stack<int>();\n    int count = 0;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        if (Exists(chain, x))\n            count++;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        s.Push(temp.Pop());\n    return count;\n}\n\npublic static bool Exists(Node<int> chain, int x)\n{\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        if (pos.GetValue() == x)\n            return true;\n        pos = pos.GetNext();\n    }\n    return false;\n}\n\nstatic void Main()\n{\n    Stack<int> s = new Stack<int>();\n    Node<int> chain = new Node<int>(2, new Node<int>(4));\n    Console.WriteLine(CountCommon(s, chain));\n    Console.WriteLine(s);\n}",
+          "given": "`s` فارغة: الجواب 0.",
+          "out": "0\n[]\n",
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CountCommon\` مع \`s\` = الراصّة \`[]\`، \`chain\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"node","v":"4","next":null},{"id":3,"k":"node","v":"2","next":2}]},
+{"l":3,"n":"ننشئ راصّة فارغة باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}],["temp",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"node","v":"4","next":null},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"stack","items":[]}]},
+{"l":4,"n":"\`count = 0\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}],["temp",{"t":"ref","id":4}],["count",{"t":"v","s":"0"}]]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":14,"n":"العملية \`CountCommon\` تُعيد \`0\`.","o":0},
+{"l":0,"n":"نطبع: \`0\`. نطبع: \`[]\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"node","v":"4","next":null},{"id":3,"k":"node","v":"2","next":2}]}
+]`)
+         },
+         {
+          "label": "سلسلة فارغة",
+          "program": "public static int CountCommon(Stack<int> s, Node<int> chain)\n{\n    Stack<int> temp = new Stack<int>();\n    int count = 0;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        if (Exists(chain, x))\n            count++;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        s.Push(temp.Pop());\n    return count;\n}\n\npublic static bool Exists(Node<int> chain, int x)\n{\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        if (pos.GetValue() == x)\n            return true;\n        pos = pos.GetNext();\n    }\n    return false;\n}\n\nstatic void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(5);\n    Node<int> chain = null;\n    Console.WriteLine(CountCommon(s, chain));\n    Console.WriteLine(s);\n}",
+          "given": "`chain = null`: الجواب 0، والراصّة تبقى `[5]`.",
+          "out": "0\n[5]\n",
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CountCommon\` مع \`s\` = الراصّة \`[5]\`، \`chain\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"null"}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"null"}]]}],"h":[{"id":1,"k":"stack","items":["5"]}]},
+{"l":3,"n":"ننشئ راصّة فارغة باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"null"}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"null"}],["temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"stack","items":["5"]},{"id":2,"k":"stack","items":[]}]},
+{"l":4,"n":"\`count = 0\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"null"}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"null"}],["temp",{"t":"ref","id":2}],["count",{"t":"v","s":"0"}]]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُخرج \`5\` من رأس الراصّة \`s\`. \`x = 5\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"null"}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"null"}],["temp",{"t":"ref","id":2}],["count",{"t":"v","s":"0"}],["x",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":[]}]},
+{"l":8,"n":"الشرط \`Exists(chain, x)\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"نُدخل \`5\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"stack","items":["5"]}]},
+{"l":5,"n":"الشرط \`!s.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"null"}]]},{"name":"CountCommon","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"null"}],["temp",{"t":"ref","id":2}],["count",{"t":"v","s":"0"}]]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`5\` من رأس الراصّة \`temp\`. نُدخل \`5\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"stack","items":["5"]},{"id":2,"k":"stack","items":[]}]},
+{"l":12,"n":"الشرط \`!temp.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":14,"n":"العملية \`CountCommon\` تُعيد \`0\`.","o":0},
+{"l":0,"n":"نطبع: \`0\`. نطبع: \`[5]\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"null"}]]}],"h":[{"id":1,"k":"stack","items":["5"]}]}
+]`)
+         }
+        ]
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (27 خطوة)؛ ناتج البرنامج: 2 ↵ [4,9,2]."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l90-p91-b05",
+       "type": "callout",
+       "kind": "warning",
+       "title": "النجاعة",
+       "spans": [
+        {
+         "text": "لكل قيمة من "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " قيم في الراصّة نبحث في سلسلة طولها "
+        },
+        {
+         "text": "m",
+         "dir": "ltr"
+        },
+        {
+         "text": ": "
+        },
+        {
+         "text": "O(n · m)",
+         "dir": "ltr"
+        },
+        {
+         "text": ". إرجاع القيم "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": "، وهو لا يغيّر الدرجة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l90-p91-b06",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "نقلنا قيم الراصّة إلى دور ثم أعدناها إلى الراصّة، فصارت مقلوبة. ماذا نفعل كي تعود كما كانت، بالدور نفسه فقط؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "ندوّر الدور قبل الإرجاع بعدد قيمه"
+         },
+         {
+          "id": "o2",
+          "text": "نُخرج رأس الراصّة ثم نعيده"
+         },
+         {
+          "id": "o3",
+          "text": "نكرّر الذهاب والإياب مرة ثانية",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "لا يمكن ذلك بلا راصّة مساعدة"
+         }
+        ],
+        "feedback": {
+         "explanation": "كل ذهاب وإياب يقلب الراصّة، وقلب مرتين يعيد الترتيب. تدوير الدور بعدد قيمه يعيد الدور نفسه، فلا يغيّر شيئًا. وإخراج الرأس وإعادته لا يحرّك بقية القيم.",
+         "hints": [
+          "جرّب على راصّة فيها قيمتان فقط."
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l90-p91-b07",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "classify",
+        "prompt": "العملية يجب أن تحافظ على المبنى. هل تحتاج إلى إرجاع قيم؟",
+        "groups": [
+         {
+          "id": "g1",
+          "text": "نعم"
+         },
+         {
+          "id": "g2",
+          "text": "لا"
+         }
+        ],
+        "items": [
+         {
+          "id": "c1",
+          "text": "أكبر قيمة في راصّة"
+         },
+         {
+          "id": "c2",
+          "text": "أكبر قيمة في سلسلة"
+         },
+         {
+          "id": "c3",
+          "text": "عدد القيم في دور"
+         },
+         {
+          "id": "c4",
+          "text": "مجموع القيم في شجرة"
+         }
+        ],
+        "assign": {
+         "c1": "g1",
+         "c2": "g2",
+         "c3": "g1",
+         "c4": "g2"
+        },
+        "feedback": {
+         "explanation": "في الراصّة والدور لا نصل إلى كل القيم إلا إذا أخرجناها. في السلسلة والشجرة نصل إليها بالمؤشّرات."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m08-l90-p92",
+     "title": "شجرة مع مبنى مساعد",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تنقل معلومات من شجرة إلى دور، وأن تحدّد ترتيبها فيه.",
+     "keywords": [
+      "AddLeaves",
+      "أوراق",
+      "تمشيط الشجرة",
+      "دور"
+     ],
+     "blocks": [
+      {
+       "id": "m08-l90-p92-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "أوراق الشجرة في دور",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l90-p92-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "العملية تتلقّى الدور من الخارج، وكل استدعاء تراجعي يُدخل إلى "
+        },
+        {
+         "text": "الدور نفسه",
+         "style": "strong"
+        },
+        {
+         "text": ". الترتيب في الدور هو ترتيب الزيارة: ما نزوره أولًا يدخل أولًا."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l90-p92-b03",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "الشجرة المعطاة",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           8,
+           [
+            3,
+            1,
+            null
+           ],
+           9
+          ],
+          "pointers": [
+           [
+            "bt",
+            ""
+           ]
+          ],
+          "hi": [
+           "LL",
+           "R"
+          ],
+          "label": "الأوراق ملوّنة: 1 و9"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (الأوراق ملوّنة: 1 و9)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l90-p92-b04",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "\u2066AddLeaves\u2069 من اليسار إلى اليمين",
+       "description": "انتبه إلى الخلية 3: لها ابن أيسر فقط، فهي ليست ورقة.",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void AddLeaves(BinNode<int> bt, Queue<int> q)\n{\n    if (bt == null)\n        return;\n    if (!bt.HasLeft() && !bt.HasRight())\n        q.Insert(bt.GetValue());\n    AddLeaves(bt.GetLeft(), q);\n    AddLeaves(bt.GetRight(), q);\n}",
+        "program": "public static void AddLeaves(BinNode<int> bt, Queue<int> q)\n{\n    if (bt == null)\n        return;\n    if (!bt.HasLeft() && !bt.HasRight())\n        q.Insert(bt.GetValue());\n    AddLeaves(bt.GetLeft(), q);\n    AddLeaves(bt.GetRight(), q);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, null), 8, new BinNode<int>(9));\n    Queue<int> q = new Queue<int>();\n    AddLeaves(bt, q);\n    Console.WriteLine(q);\n}",
+        "given": "الشجرة `bt` التي في الرسم، ودور فارغ `q`.",
+        "out": "[1,9]\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3,
+           4,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           8,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          [
+           1,
+           2,
+           8,
+           10
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": []
+        },
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = الخلية التي قيمتها \`8\`، \`q\` = الدور \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":1,"r":null},{"id":3,"k":"bin","v":"9","l":null,"r":null},{"id":4,"k":"bin","v":"8","l":2,"r":3},{"id":5,"k":"queue","items":[]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`!bt.HasLeft() && !bt.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = الخلية التي قيمتها \`3\`، \`q\` = الدور \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":2}],["q",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`!bt.HasLeft() && !bt.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = الخلية التي قيمتها \`1\`، \`q\` = الدور \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":2}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`!bt.HasLeft() && !bt.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"نُدخل \`1\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":1,"r":null},{"id":3,"k":"bin","v":"9","l":null,"r":null},{"id":4,"k":"bin","v":"8","l":2,"r":3},{"id":5,"k":"queue","items":["1"]}]},
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = \`null\`، \`q\` = الدور \`[1]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":2}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"null"}],["q",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`AddLeaves\`.","o":0},
+{"l":7,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":2}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":5}]]}]},
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = \`null\`، \`q\` = الدور \`[1]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":2}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"null"}],["q",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`AddLeaves\`.","o":0},
+{"l":8,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":2}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":5}]]}]},
+{"l":9,"n":"تنتهي العملية \`AddLeaves\` ونعود إلى من استدعاها.","o":0},
+{"l":7,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":2}],["q",{"t":"ref","id":5}]]}]},
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = \`null\`، \`q\` = الدور \`[1]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":2}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"null"}],["q",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`AddLeaves\`.","o":0},
+{"l":8,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":2}],["q",{"t":"ref","id":5}]]}]},
+{"l":9,"n":"تنتهي العملية \`AddLeaves\` ونعود إلى من استدعاها.","o":0},
+{"l":7,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]}]},
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = الخلية التي قيمتها \`9\`، \`q\` = الدور \`[1]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":3}],["q",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`!bt.HasLeft() && !bt.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"نُدخل \`9\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":1,"r":null},{"id":3,"k":"bin","v":"9","l":null,"r":null},{"id":4,"k":"bin","v":"8","l":2,"r":3},{"id":5,"k":"queue","items":["1","9"]}]},
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = \`null\`، \`q\` = الدور \`[1,9]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":3}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"null"}],["q",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`AddLeaves\`.","o":0},
+{"l":7,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":3}],["q",{"t":"ref","id":5}]]}]},
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = \`null\`، \`q\` = الدور \`[1,9]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":3}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"null"}],["q",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`AddLeaves\`.","o":0},
+{"l":8,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":3}],["q",{"t":"ref","id":5}]]}]},
+{"l":9,"n":"تنتهي العملية \`AddLeaves\` ونعود إلى من استدعاها.","o":0},
+{"l":8,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]}]},
+{"l":9,"n":"تنتهي العملية \`AddLeaves\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[1,9]\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]}]}
+]`),
+        "input": "الشجرة التي في الرسم",
+        "cases": [
+         {
+          "label": "خلية واحدة",
+          "program": "public static void AddLeaves(BinNode<int> bt, Queue<int> q)\n{\n    if (bt == null)\n        return;\n    if (!bt.HasLeft() && !bt.HasRight())\n        q.Insert(bt.GetValue());\n    AddLeaves(bt.GetLeft(), q);\n    AddLeaves(bt.GetRight(), q);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(5);\n    Queue<int> q = new Queue<int>();\n    AddLeaves(bt, q);\n    Console.WriteLine(q);\n}",
+          "given": "شجرة فيها خلية واحدة: الجذر نفسه ورقة.",
+          "out": "[5]\n",
+          "flow": {
+           "calls": [
+            [
+             1,
+             2
+            ],
+            null,
+            null,
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            [
+             1,
+             2,
+             4
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            null,
+            [
+             1
+            ]
+           ],
+           "returns": []
+          },
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = الخلية التي قيمتها \`5\`، \`q\` = الدور \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"bin","v":"5","l":null,"r":null},{"id":2,"k":"queue","items":[]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`!bt.HasLeft() && !bt.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"نُدخل \`5\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"bin","v":"5","l":null,"r":null},{"id":2,"k":"queue","items":["5"]}]},
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = \`null\`، \`q\` = الدور \`[5]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"AddLeaves","vars":[["bt",{"t":"null"}],["q",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`AddLeaves\`.","o":0},
+{"l":7,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]},
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = \`null\`، \`q\` = الدور \`[5]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"AddLeaves","vars":[["bt",{"t":"null"}],["q",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`AddLeaves\`.","o":0},
+{"l":8,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"AddLeaves","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]},
+{"l":9,"n":"تنتهي العملية \`AddLeaves\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[5]\`. انتهى التنفيذ.","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]}
+]`)
+         },
+         {
+          "label": "شجرة فارغة",
+          "program": "public static void AddLeaves(BinNode<int> bt, Queue<int> q)\n{\n    if (bt == null)\n        return;\n    if (!bt.HasLeft() && !bt.HasRight())\n        q.Insert(bt.GetValue());\n    AddLeaves(bt.GetLeft(), q);\n    AddLeaves(bt.GetRight(), q);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = null;\n    Queue<int> q = new Queue<int>();\n    AddLeaves(bt, q);\n    Console.WriteLine(q);\n}",
+          "given": "`bt = null`: الدور يبقى فارغًا.",
+          "out": "[]\n",
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`AddLeaves\` مع \`bt\` = \`null\`، \`q\` = الدور \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"null"}],["q",{"t":"ref","id":1}]]},{"name":"AddLeaves","vars":[["bt",{"t":"null"}],["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":[]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`AddLeaves\`.","o":0},
+{"l":0,"n":"نطبع: \`[]\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"null"}],["q",{"t":"ref","id":1}]]}]}
+]`)
+         }
+        ]
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (42 خطوة)؛ ناتج البرنامج: [1,9]."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l90-p92-b05",
+       "type": "table",
+       "headers": [
+        "ماذا أريد من الشجرة؟",
+        "كيف أمشي؟",
+        "المبنى المساعد"
+       ],
+       "rows": [
+        [
+         "مجموع، عدد، ارتفاع",
+         "تراجعية",
+         "لا شيء: الراصّة المخفية تكفي"
+        ],
+        [
+         "القيم مستوى بعد مستوى",
+         "حلقة",
+         "دور من الخلايا"
+        ],
+        [
+         "قيم مرتّبة من شجرة بحث ثنائية",
+         "تمشيط داخلي",
+         "سلسلة أو دور للنتيجة"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l90-p92-b06",
+       "type": "callout",
+       "kind": "warning",
+       "title": "النجاعة",
+       "spans": [
+        {
+         "text": "نزور كل خلية مرة واحدة، و "
+        },
+        {
+         "text": "Insert",
+         "dir": "ltr"
+        },
+        {
+         "text": " نجاعتها "
+        },
+        {
+         "text": "O(1)",
+         "dir": "ltr"
+        },
+        {
+         "text": ". لذلك "
+        },
+        {
+         "text": "AddLeaves",
+         "dir": "ltr"
+        },
+        {
+         "text": " نجاعتها "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": "، حيث "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " عدد خلايا الشجرة، لا عدد الأوراق."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l90-p92-b07",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "شجرة جذرها 6. ابنه الأيسر 2 ورقة. ابنه الأيمن 7، وله ابنان: 4 و5. كيف يبدو الدور بعد \u2066AddLeaves\u2069 على دور فارغ؟ اكتبه من الرأس هكذا: \u2066[1,2,3]\u2069.",
+        "answer": "[2,4,5]",
+        "feedback": {
+         "explanation": "الأوراق من اليسار إلى اليمين: 2 ثم 4 ثم 5. الخليتان 6 و7 ليستا ورقتين.",
+         "hints": [
+          "ارسم الشجرة، وضع دائرة حول كل خلية بلا أبناء."
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "899271d-m08-l94",
+   "title": "ملخص الوحدة وأخطاء شائعة",
+   "order": 3,
+   "pages": [
+    {
+     "id": "899271d-m08-l94-p91",
+     "title": "ملخص الوحدة",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تراجع نجاعة العمليات في كل المباني، وأن تعرف إلى أي وحدة ترجع.",
+     "keywords": [
+      "ملخص",
+      "نجاعة",
+      "مراجعة"
+     ],
+     "blocks": [
+      {
+       "id": "m08-l94-p91-b01",
+       "type": "table",
+       "caption": "نجاعة العمليات في كل المباني",
+       "headers": [
+        "العملية",
+        "ما تفعله",
+        "النجاعة"
+       ],
+       "rows": [
+        [
+         "إدخال أو إخراج في راصّة أو دور",
+         "تعمل عند طرف واحد فقط",
+         "\u2066O(1)\u2069"
+        ],
+        [
+         "إدخال بعد خلية معطاة في سلسلة",
+         "تغيير مؤشّرين",
+         "\u2066O(1)\u2069"
+        ],
+        [
+         "بحث في سلسلة",
+         "تمشيط من الرأس",
+         "\u2066O(n)\u2069"
+        ],
+        [
+         "مرور كامل على راصّة أو دور مع إرجاع القيم",
+         "كل قيمة تخرج وتعود",
+         "\u2066O(n)\u2069"
+        ],
+        [
+         "تمشيط شجرة",
+         "زيارة كل خلية مرة واحدة",
+         "\u2066O(n)\u2069"
+        ],
+        [
+         "بحث في شجرة بحث ثنائية ارتفاعها \u2066h\u2069",
+         "نزول في مسار واحد",
+         "\u2066O(h)\u2069"
+        ],
+        [
+         "بحث في سلسلة لكل قيمة من مبنى آخر",
+         "تمشيط داخل حلقة",
+         "\u2066O(n · m)\u2069"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p91-b02",
+       "type": "callout",
+       "kind": "warning",
+       "title": "متى يكون البحث في الشجرة سريعًا؟",
+       "spans": [
+        {
+         "text": "O(h)",
+         "dir": "ltr"
+        },
+        {
+         "text": " هي نحو "
+        },
+        {
+         "text": "O(log n)",
+         "dir": "ltr"
+        },
+        {
+         "text": " حين تكون الشجرة ممتلئة أو كاملة. وهي "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": " حين تكون الشجرة على شكل سلسلة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p91-b03",
+       "type": "list",
+       "variant": "plain",
+       "title": "كيف أعرف؟",
+       "items": [
+        {
+         "id": "i1",
+         "term": "ما ترتيب الخروج المطلوب؟",
+         "text": [
+          {
+           "text": "الأحدث أولًا: راصّة. الأقدم أولًا: دور."
+          }
+         ]
+        },
+        {
+         "id": "i2",
+         "term": "هل طُلب الحفاظ على المبنى؟",
+         "text": [
+          {
+           "text": "في الراصّة والدور أكتب حلقة إرجاع قبل أن أعيد الجواب."
+          }
+         ]
+        },
+        {
+         "id": "i3",
+         "term": "ما النجاعة؟",
+         "text": [
+          {
+           "text": "أعدّ كم مرة تُزار كل قيمة. حلقة بعد حلقة تُجمعان، وحلقة داخل حلقة تُضربان."
+          }
+         ]
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p91-b04",
+       "type": "table",
+       "caption": "أين أراجع؟",
+       "headers": [
+        "إذا صعب عليك",
+        "ارجع إلى"
+       ],
+       "rows": [
+        [
+         "معرفة ما يُطبع عند العودة من التراجعية",
+         "الوحدة 1: التراجعية أمام عينيك"
+        ],
+        [
+         "تحديد درجة النجاعة",
+         "الوحدة 2: قوالب سريعة"
+        ],
+        [
+         "ربط الخلايا وتغيير الرأس",
+         "الوحدة 3: عمليات السلسلة أمام عينيك"
+        ],
+        [
+         "إرجاع القيم إلى الراصّة أو الدور",
+         "الوحدتان 4 و5"
+        ],
+        [
+         "شرط التوقّف والأوراق في شجرة",
+         "الوحدة 6"
+        ],
+        [
+         "اختيار اليمين أو اليسار عند البحث",
+         "الوحدة 7"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m08-l94-p92",
+     "title": "أخطاء شائعة",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تعرف خطأين يتكرّران حين يعمل مبنيان معًا، وأن تجد الخطأ في كود قصير.",
+     "keywords": [
+      "أخطاء شائعة",
+      "مؤشّر مساعد",
+      "بحث داخل حلقة",
+      "null"
+     ],
+     "blocks": [
+      {
+       "id": "m08-l94-p92-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "خطآن تعرفهما من قبل: "
+        },
+        {
+         "text": "Pop",
+         "dir": "ltr"
+        },
+        {
+         "text": " مرتين في دورة واحدة (الوحدة 4)، وإرجاع قيم الدور من راصّة (الوحدة 5). وهذان خطآن يظهران حين يعمل مبنيان معًا."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "1. نتابع البحث من المكان الذي وقفنا فيه",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// داخل الحلقة: لكل قيمة في الراصّة نبحث في السلسلة\nint x = s.Pop();\nwhile (chain != null && chain.GetValue() != x)\n    chain = chain.GetNext();\nif (chain != null)\n    count++;",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b04",
+       "type": "text",
+       "spans": [
+        {
+         "text": "نعدّ كم قيمة من الراصّة "
+        },
+        {
+         "text": "[6,2]",
+         "dir": "ltr"
+        },
+        {
+         "text": " موجودة في السلسلة "
+        },
+        {
+         "text": "[2,4,6]",
+         "dir": "ltr"
+        },
+        {
+         "text": ". الجواب الصحيح 2، لكننا نحصل على 1. البحث عن 6 أوصل "
+        },
+        {
+         "text": "chain",
+         "dir": "ltr"
+        },
+        {
+         "text": " إلى الخلية الأخيرة، فبدأ البحث عن 2 من هناك. التصحيح: كل بحث يبدأ من الرأس، بمؤشّر مساعد جديد."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b05",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "int x = s.Pop();\nNode<int> pos = chain;\nwhile (pos != null && pos.GetValue() != x)\n    pos = pos.GetNext();\nif (pos != null)\n    count++;",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b06",
+       "type": "heading",
+       "level": 3,
+       "text": "2. نُدخل ابنًا غير موجود إلى الدور",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "q.Insert(cell.GetLeft());\nq.Insert(cell.GetRight());",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "في التمشيط بحسب المستوى، الورقة تُدخل "
+        },
+        {
+         "text": "null",
+         "dir": "ltr"
+        },
+        {
+         "text": " مرتين. البرنامج يطبع "
+        },
+        {
+         "text": "8 3 9",
+         "dir": "ltr"
+        },
+        {
+         "text": " ثم يتوقّف بخطأ في التشغيل، حين يُخرج "
+        },
+        {
+         "text": "null",
+         "dir": "ltr"
+        },
+        {
+         "text": " ويطلب قيمته. التصحيح: نفحص قبل الإدخال."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "if (cell.HasLeft())\n    q.Insert(cell.GetLeft());\nif (cell.HasRight())\n    q.Insert(cell.GetRight());",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b10",
+       "type": "heading",
+       "level": 2,
+       "text": "أين الخطأ؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b11",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "Stack<int> s = new Stack<int>();\ns.Push(4);\ns.Push(9);\nStack<int> t = s;\nt.Pop();\nConsole.Write(s.Top());",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b12",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "أراد طالب أن يغيّر نسخة من الراصّة \u2066s\u2069 دون أن يمسّ الأصل. ماذا يطبع المقطع أعلاه؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "9، لأن \u2066t\u2069 نسخة مستقلّة"
+         },
+         {
+          "id": "o2",
+          "text": "4، لأن \u2066t\u2069 و \u2066s\u2069 اسمان للراصّة نفسها",
+          "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "خطأ في التشغيل، لأن \u2066t\u2069 فارغة"
+         },
+         {
+          "id": "o4",
+          "text": "13"
+         }
+        ],
+        "feedback": {
+         "explanation": "الأمر \u2066Stack<int> t = s;\u2069 لا ينشئ راصّة جديدة. إخراج 9 عن طريق \u2066t\u2069 أخرجها من \u2066s\u2069، فصار الرأس 4.",
+         "hints": [
+          "كم مرة كُتب \u2066new\u2069 في المقطع؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b13",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int SumUntilZero(Stack<int> s)\n{\n    int sum = 0;\n    while (s.Top() != 0 && !s.IsEmpty())\n        sum += s.Pop();\n    return sum;\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l94-p92-b14",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "العملية أعلاه تجمع القيم حتى نصل إلى 0. متى تفشل؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "حين يكون الرأس 0 منذ البداية"
+         },
+         {
+          "id": "o2",
+          "text": "حين لا يوجد 0 في الراصّة",
+          "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "حين توجد قيمة سالبة"
+         },
+         {
+          "id": "o4",
+          "text": "لا تفشل أبدًا، لأن فيها فحص \u2066IsEmpty\u2069"
+         }
+        ],
+        "feedback": {
+         "explanation": "الفحص موجود لكنه الثاني. حين تفرغ الراصّة تُستدعى \u2066Top\u2069 أولًا: خطأ في التشغيل. نكتب \u2066!s.IsEmpty() && s.Top() != 0\u2069. إذا كان الرأس 0 تعيد العملية 0، وهذا صحيح.",
+         "hints": [
+          "أي شرط يُفحص أولًا في كل دورة؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "899271d-m08-l95",
+   "title": "بنك التمارين",
+   "order": 4,
+   "pages": [
+    {
+     "id": "899271d-m08-l95-p91",
+     "title": "بنك التمارين: متوسط",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تكتب عملية تعمل على سلسلة مع راصّة أو دور، وأن تقول ماذا بقي في كل مبنى.",
+     "keywords": [
+      "بنك التمارين",
+      "راصّة وسلسلة",
+      "سلسلة ودور"
+     ],
+     "blocks": [
+      {
+       "id": "m08-l95-p91-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — من سلسلة إلى راصّة ودور",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "Split",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تتلقّى سلسلة أعداد صحيحة، وراصّة فارغة "
+        },
+        {
+         "text": "s",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ودورًا فارغًا "
+        },
+        {
+         "text": "q",
+         "dir": "ltr"
+        },
+        {
+         "text": ". العملية تُدخل كل عدد زوجي إلى الراصّة، وكل عدد فردي إلى الدور، بترتيب السلسلة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void Split(Node<int> chain, Stack<int> s, Queue<int> q)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "سلسلة، وقد تكون فارغة، وراصّة فارغة ودور فارغ. مثال: \u2066[1,2,3,4]\u2069"
+        ],
+        [
+         "المطلوب",
+         "لا تعيد شيئًا. في المثال تصير الراصّة \u2066[4,2]\u2069 والدور \u2066[1,3]\u2069، والرأس مكتوب أولًا"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. السلسلة لا تتغيّر. الراصّة والدور يُملآن."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "chain",
+          "items": [
+           1,
+           2,
+           3,
+           4
+          ],
+          "pointers": [
+           [
+            "chain",
+            0
+           ]
+          ],
+          "label": "السلسلة"
+         },
+         {
+          "kind": "stack",
+          "items": [
+           4,
+           2
+          ],
+          "label": "الراصّة: آخر زوجي في الرأس"
+         },
+         {
+          "kind": "queue",
+          "items": [
+           1,
+           3
+          ],
+          "label": "الدور: أول فردي في الرأس"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: سلسلة خلايا: 1 ← 2 ← 3 ← 4 ← null (السلسلة)؛ راصّة من الرأس إلى القاع: 4، 2 (الراصّة: آخر زوجي في الرأس)؛ دور من الرأس إلى النهاية: 1، 3 (الدور: أول فردي في الرأس)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: من سلسلة إلى راصّة ودور",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نمشّط السلسلة بمؤشّر مساعد "
+          },
+          {
+           "text": "pos",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "قيمة زوجية تدخل إلى الراصّة، وقيمة فردية تدخل إلى الدور."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "الأعداد الزوجية تظهر في الراصّة بترتيب مقلوب، والفردية تبقى في الدور بترتيب السلسلة."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "لا ننشئ راصّة أو دورًا جديدًا: العملية تملأ المبنيين اللذين تلقّتهما."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void Split(Node<int> chain, Stack<int> s, Queue<int> q)\n{\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        int x = pos.GetValue();\n        if (x % 2 == 0)\n            s.Push(x);\n        else\n            q.Insert(x);\n        pos = pos.GetNext();\n    }\n}",
+        "trace": {
+         "code": "public static void Split(Node<int> chain, Stack<int> s, Queue<int> q)\n{\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        int x = pos.GetValue();\n        if (x % 2 == 0)\n            s.Push(x);\n        else\n            q.Insert(x);\n        pos = pos.GetNext();\n    }\n}",
+         "program": "public static void Split(Node<int> chain, Stack<int> s, Queue<int> q)\n{\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        int x = pos.GetValue();\n        if (x % 2 == 0)\n            s.Push(x);\n        else\n            q.Insert(x);\n        pos = pos.GetNext();\n    }\n}\n\nstatic void Main()\n{\n    Node<int> chain = new Node<int>(1, new Node<int>(2, new Node<int>(3, new Node<int>(4))));\n    Stack<int> s = new Stack<int>();\n    Queue<int> q = new Queue<int>();\n    Split(chain, s, q);\n    Console.WriteLine(s);\n    Console.WriteLine(q);\n}",
+         "given": "السلسلة `[1,2,3,4]`، وراصّة `s` ودور `q` فارغان. الاستدعاء `Split(chain, s, q)`.",
+         "out": "[4,2]\n[1,3]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Split\` مع \`chain\` = الخلية التي قيمتها \`1\`، \`s\` = الراصّة \`[]\`، \`q\` = الدور \`[]\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"1","next":3},{"id":5,"k":"stack","items":[]},{"id":6,"k":"queue","items":[]}]},
+{"l":3,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"ref","id":4}]]}]},
+{"l":4,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`x = 1\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"الشرط \`x % 2 == 0\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":10,"n":"نُدخل \`1\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"1","next":3},{"id":5,"k":"stack","items":[]},{"id":6,"k":"queue","items":["1"]}]},
+{"l":11,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"1"}]]}]},
+{"l":4,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"ref","id":3}]]}]},
+{"l":6,"n":"\`x = 2\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"2"}]]}]},
+{"l":7,"n":"الشرط \`x % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"نُدخل \`2\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"1","next":3},{"id":5,"k":"stack","items":["2"]},{"id":6,"k":"queue","items":["1"]}]},
+{"l":11,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]}]},
+{"l":4,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"ref","id":2}]]}]},
+{"l":6,"n":"\`x = 3\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"3"}]]}]},
+{"l":7,"n":"الشرط \`x % 2 == 0\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":10,"n":"نُدخل \`3\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"1","next":3},{"id":5,"k":"stack","items":["2"]},{"id":6,"k":"queue","items":["1","3"]}]},
+{"l":11,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"ref","id":1}],["x",{"t":"v","s":"3"}]]}]},
+{"l":4,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"ref","id":1}]]}]},
+{"l":6,"n":"\`x = 4\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"ref","id":1}],["x",{"t":"v","s":"4"}]]}]},
+{"l":7,"n":"الشرط \`x % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"نُدخل \`4\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"1","next":3},{"id":5,"k":"stack","items":["4","2"]},{"id":6,"k":"queue","items":["1","3"]}]},
+{"l":11,"n":"\`pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"null"}],["x",{"t":"v","s":"4"}]]}]},
+{"l":4,"n":"الشرط \`pos != null\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]},{"name":"Split","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}],["pos",{"t":"null"}]]}]},
+{"l":13,"n":"تنتهي العملية \`Split\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[4,2]\`. نطبع: \`[1,3]\`. انتهى التنفيذ.","o":12,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":4}],["s",{"t":"ref","id":5}],["q",{"t":"ref","id":6}]]}]}
+]`)
+        },
+        "hints": [
+         "كم مرة يجب أن نمرّ على السلسلة؟",
+         "العملية `void`. كيف يرى من استدعاها القيم التي دخلت إلى `s` و `q`؟",
+         "في كل خلية قرار واحد: إلى أي مبنى تدخل القيمة؟"
+        ],
+        "efficiency": "`O(n)`، حيث `n` طول السلسلة: تمشيط واحد، و `Push` و `Insert` نجاعتهما `O(1)`.",
+        "tests": [
+         {
+          "given": "سلسلة فارغة",
+          "result": "الراصّة فارغة، والدور فارغ"
+         },
+         {
+          "given": "خلية واحدة: `[6]`",
+          "result": "الراصّة `[6]`، والدور فارغ"
+         },
+         {
+          "given": "كلها فردية: `[7,7,5]`",
+          "result": "الراصّة فارغة، والدور `[7,7,5]`"
+         },
+         {
+          "given": "سالب وصفر: `[-2,-3,0]`",
+          "result": "الراصّة `[0,-2]`، والدور `[-3]`"
+         }
+        ],
+        "mistakes": [
+         "نكتب `s = new Stack<int>();` داخل العملية. عندها تُملأ راصّة أخرى، والراصّة عند من استدعى العملية تبقى فارغة.",
+         "نفحص الفردي بالشرط `x % 2 == 1`، فلا يدخل `-3` إلى الدور."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نمشّط السلسلة بمؤشّر مساعد pos. قيمة زوجية تدخل إلى الراصّة، وقيمة فردية تدخل إلى الدور. الأعداد الزوجية تظهر في الراصّة بترتيب مقلوب، والفردية تبقى في الدور بترتيب السلسلة. لا ننشئ راصّة أو دورًا جديدًا: العملية تملأ المبنيين اللذين تلقّتهما."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — هل في الراصّة والسلسلة القيم نفسها؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "SameContent",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعيد "
+        },
+        {
+         "text": "true",
+         "dir": "ltr"
+        },
+        {
+         "text": " إذا كانت قيم الراصّة من الرأس إلى القاع هي قيم السلسلة من أولها إلى آخرها، بالترتيب نفسه."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool SameContent(Stack<int> s, Node<int> chain)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "راصّة وسلسلة، وقد تكون كل منهما فارغة. مثال: \u2066[4,7,2]\u2069 و \u2066[4,7,2]\u2069"
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 أو \u2066false\u2069. في المثال: \u2066true\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. الراصّة أيضًا، حتى إذا كان الجواب \u2066false\u2069."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "stack",
+          "items": [
+           4,
+           7,
+           2
+          ],
+          "label": "الراصّة \u2066s\u2069"
+         },
+         {
+          "kind": "chain",
+          "items": [
+           4,
+           7,
+           2
+          ],
+          "pointers": [
+           [
+            "chain",
+            0
+           ]
+          ],
+          "label": "السلسلة"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: راصّة من الرأس إلى القاع: 4، 7، 2 (الراصّة \u2066s\u2069)؛ سلسلة خلايا: 4 ← 7 ← 2 ← null (السلسلة)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: هل في الراصّة والسلسلة القيم نفسها؟",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نُخرج القيم من الراصّة إلى راصّة مساعدة، ونتقدّم في السلسلة معها."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "عند أي اختلاف نحفظ "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": " في متغيّر، ولا نخرج من العملية."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا انتهت السلسلة قبل الراصّة، أو بقيت فيها خلايا بعدها، فالجواب "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "نعيد القيم إلى الراصّة، ثم نعيد الجواب."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool SameContent(Stack<int> s, Node<int> chain)\n{\n    Stack<int> temp = new Stack<int>();\n    Node<int> pos = chain;\n    bool same = true;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        temp.Push(x);\n        if (pos == null || pos.GetValue() != x)\n            same = false;\n        if (pos != null)\n            pos = pos.GetNext();\n    }\n    if (pos != null)\n        same = false;\n    while (!temp.IsEmpty())\n        s.Push(temp.Pop());\n    return same;\n}",
+        "trace": {
+         "code": "public static bool SameContent(Stack<int> s, Node<int> chain)\n{\n    Stack<int> temp = new Stack<int>();\n    Node<int> pos = chain;\n    bool same = true;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        temp.Push(x);\n        if (pos == null || pos.GetValue() != x)\n            same = false;\n        if (pos != null)\n            pos = pos.GetNext();\n    }\n    if (pos != null)\n        same = false;\n    while (!temp.IsEmpty())\n        s.Push(temp.Pop());\n    return same;\n}",
+         "program": "public static bool SameContent(Stack<int> s, Node<int> chain)\n{\n    Stack<int> temp = new Stack<int>();\n    Node<int> pos = chain;\n    bool same = true;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        temp.Push(x);\n        if (pos == null || pos.GetValue() != x)\n            same = false;\n        if (pos != null)\n            pos = pos.GetNext();\n    }\n    if (pos != null)\n        same = false;\n    while (!temp.IsEmpty())\n        s.Push(temp.Pop());\n    return same;\n}\n\nstatic void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(7);\n    s.Push(4);\n    Node<int> chain = new Node<int>(4, new Node<int>(9));\n    Console.WriteLine(SameContent(s, chain));\n    Console.WriteLine(s);\n}",
+         "given": "الراصّة `s = [4,7]` والسلسلة `[4,9]`. بعد الجواب تُطبع الراصّة.",
+         "out": "False\n[4,7]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`SameContent\` مع \`s\` = الراصّة \`[4,7]\`، \`chain\` = الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"SameContent","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"stack","items":["4","7"]},{"id":2,"k":"node","v":"9","next":null},{"id":3,"k":"node","v":"4","next":2}]},
+{"l":3,"n":"ننشئ راصّة فارغة باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"SameContent","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}],["temp",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"stack","items":["4","7"]},{"id":2,"k":"node","v":"9","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"stack","items":[]}]},
+{"l":4,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"SameContent","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}],["temp",{"t":"ref","id":4}],["pos",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"\`same = true\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"SameContent","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}],["temp",{"t":"ref","id":4}],["pos",{"t":"ref","id":3}],["same",{"t":"v","s":"true"}]]}]},
+{"l":6,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"نُخرج \`4\` من رأس الراصّة \`s\`. \`x = 4\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"SameContent","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}],["temp",{"t":"ref","id":4}],["pos",{"t":"ref","id":3}],["same",{"t":"v","s":"true"}],["x",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"stack","items":["7"]},{"id":2,"k":"node","v":"9","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"stack","items":[]}]},
+{"l":9,"n":"نُدخل \`4\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":["7"]},{"id":2,"k":"node","v":"9","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"stack","items":["4"]}]},
+{"l":10,"n":"الشرط \`pos == null || pos.GetValue() != x\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":12,"n":"الشرط \`pos != null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":13,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"SameContent","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}],["temp",{"t":"ref","id":4}],["pos",{"t":"ref","id":2}],["same",{"t":"v","s":"true"}],["x",{"t":"v","s":"4"}]]}]},
+{"l":6,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"SameContent","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}],["temp",{"t":"ref","id":4}],["pos",{"t":"ref","id":2}],["same",{"t":"v","s":"true"}]]}]},
+{"l":8,"n":"نُخرج \`7\` من رأس الراصّة \`s\`. \`x = 7\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"SameContent","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}],["temp",{"t":"ref","id":4}],["pos",{"t":"ref","id":2}],["same",{"t":"v","s":"true"}],["x",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"node","v":"9","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"stack","items":["4"]}]},
+{"l":9,"n":"نُدخل \`7\` إلى رأس الراصّة \`temp\`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"node","v":"9","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"stack","items":["7","4"]}]},
+{"l":10,"n":"الشرط \`pos == null || pos.GetValue() != x\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":11,"n":"\`same = false\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"SameContent","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}],["temp",{"t":"ref","id":4}],["pos",{"t":"ref","id":2}],["same",{"t":"v","s":"false"}],["x",{"t":"v","s":"7"}]]}]},
+{"l":12,"n":"الشرط \`pos != null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":13,"n":"\`pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"SameContent","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}],["temp",{"t":"ref","id":4}],["pos",{"t":"null"}],["same",{"t":"v","s":"false"}],["x",{"t":"v","s":"7"}]]}]},
+{"l":6,"n":"الشرط \`!s.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]},{"name":"SameContent","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}],["temp",{"t":"ref","id":4}],["pos",{"t":"null"}],["same",{"t":"v","s":"false"}]]}]},
+{"l":15,"n":"الشرط \`pos != null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":17,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":18,"n":"نُخرج \`7\` من رأس الراصّة \`temp\`. نُدخل \`7\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"stack","items":["7"]},{"id":2,"k":"node","v":"9","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"stack","items":["4"]}]},
+{"l":17,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":18,"n":"نُخرج \`4\` من رأس الراصّة \`temp\`. نُدخل \`4\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"stack","items":["4","7"]},{"id":2,"k":"node","v":"9","next":null},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"stack","items":[]}]},
+{"l":17,"n":"الشرط \`!temp.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":19,"n":"العملية \`SameContent\` تُعيد \`false\`.","o":0},
+{"l":0,"n":"نطبع: \`False\`. نطبع: \`[4,7]\`. انتهى التنفيذ.","o":12,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"stack","items":["4","7"]},{"id":2,"k":"node","v":"9","next":null},{"id":3,"k":"node","v":"4","next":2}]}
+]`)
+        },
+        "hints": [
+         "أي من المبنيين يتغيّر حين نقرأ منه؟",
+         "ماذا يحدث للراصّة إذا كتبت `return false;` داخل الحلقة؟",
+         "متغيّر `bool` يحفظ الجواب حتى تنتهي من إرجاع القيم."
+        ],
+        "efficiency": "`O(n)`، حيث `n` عدد قيم الراصّة: كل قيمة تخرج مرة وتعود مرة، وفي السلسلة لا نتقدّم أكثر من `n` خطوات.",
+        "tests": [
+         {
+          "given": "كلتاهما فارغة",
+          "result": "`true`، والراصّة كما كانت"
+         },
+         {
+          "given": "الراصّة `[5]` والسلسلة فارغة",
+          "result": "`false`، والراصّة كما كانت"
+         },
+         {
+          "given": "السلسلة أطول: `[1,2]` و `[1,2,3]`",
+          "result": "`false`، والراصّة كما كانت"
+         },
+         {
+          "given": "القيم نفسها بترتيب آخر: `[2,1]` و `[1,2]`",
+          "result": "`false`، والراصّة كما كانت"
+         }
+        ],
+        "mistakes": [
+         "نكتب `return false;` عند أول اختلاف، فتبقى الراصّة ناقصة.",
+         "نقرأ `pos.GetValue()` بلا فحص `null` حين تكون السلسلة أقصر."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نُخرج القيم من الراصّة إلى راصّة مساعدة، ونتقدّم في السلسلة معها. عند أي اختلاف نحفظ false في متغيّر، ولا نخرج من العملية. إذا انتهت السلسلة قبل الراصّة، أو بقيت فيها خلايا بعدها، فالجواب false. نعيد القيم إلى الراصّة، ثم نعيد الجواب."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m08-l95-p92",
+     "title": "بنك التمارين: متقدّم",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تستعمل دورًا لتفحص شجرة أو لتبني منها سلسلة.",
+     "keywords": [
+      "بنك التمارين",
+      "شجرة ودور",
+      "أوراق",
+      "مستويات"
+     ],
+     "blocks": [
+      {
+       "id": "m08-l95-p92-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — هل الأوراق مرتّبة من اليسار إلى اليمين؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "LeavesSorted",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعيد "
+        },
+        {
+         "text": "true",
+         "dir": "ltr"
+        },
+        {
+         "text": " إذا كانت قيم أوراق الشجرة، من اليسار إلى اليمين، مرتّبة تصاعديًا (يجوز أن تتساوى قيمتان). استعن بعملية مساعدة تجمع الأوراق في دور."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void AddLeaves(BinNode<int> bt, Queue<int> q)\n{\n    // عملية مساعدة\n}\npublic static bool LeavesSorted(BinNode<int> bt)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية من أعداد صحيحة، وقد تكون فارغة"
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 أو \u2066false\u2069. في المثال: \u2066true\u2069، فالأوراق هي 1 ثم 6 ثم 7. الشجرة الفارغة: \u2066true\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. الدور المساعد نبنيه نحن، فلا بأس أن يفرغ."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           8,
+           [
+            3,
+            1,
+            6
+           ],
+           [
+            5,
+            null,
+            7
+           ]
+          ],
+          "pointers": [
+           [
+            "bt",
+            ""
+           ]
+          ],
+          "hi": [
+           "LL",
+           "LR",
+           "RR"
+          ],
+          "label": "الأوراق: 1 و6 و7"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (الأوراق: 1 و6 و7)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: هل الأوراق مرتّبة من اليسار إلى اليمين؟",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "AddLeaves",
+           "dir": "ltr"
+          },
+          {
+           "text": ": الشجرة الفارغة لا تضيف شيئًا. الورقة تُدخل قيمتها. ثم نزور اليسار قبل اليمين."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نُخرج من الدور قيمة، ونقارنها بالرأس الجديد إذا لم يفرغ الدور."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كانت أكبر منه نعيد "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": ". وإذا فرغ الدور نعيد "
+          },
+          {
+           "text": "true",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void AddLeaves(BinNode<int> bt, Queue<int> q)\n{\n    if (bt == null)\n        return;\n    if (!bt.HasLeft() && !bt.HasRight())\n        q.Insert(bt.GetValue());\n    AddLeaves(bt.GetLeft(), q);\n    AddLeaves(bt.GetRight(), q);\n}\npublic static bool LeavesSorted(BinNode<int> bt)\n{\n    Queue<int> q = new Queue<int>();\n    AddLeaves(bt, q);\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (!q.IsEmpty() && x > q.Head())\n            return false;\n    }\n    return true;\n}",
+        "trace": {
+         "code": "public static void AddLeaves(BinNode<int> bt, Queue<int> q)\n{\n    if (bt == null)\n        return;\n    if (!bt.HasLeft() && !bt.HasRight())\n        q.Insert(bt.GetValue());\n    AddLeaves(bt.GetLeft(), q);\n    AddLeaves(bt.GetRight(), q);\n}\npublic static bool LeavesSorted(BinNode<int> bt)\n{\n    Queue<int> q = new Queue<int>();\n    AddLeaves(bt, q);\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (!q.IsEmpty() && x > q.Head())\n            return false;\n    }\n    return true;\n}",
+         "program": "public static void AddLeaves(BinNode<int> bt, Queue<int> q)\n{\n    if (bt == null)\n        return;\n    if (!bt.HasLeft() && !bt.HasRight())\n        q.Insert(bt.GetValue());\n    AddLeaves(bt.GetLeft(), q);\n    AddLeaves(bt.GetRight(), q);\n}\npublic static bool LeavesSorted(BinNode<int> bt)\n{\n    Queue<int> q = new Queue<int>();\n    AddLeaves(bt, q);\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (!q.IsEmpty() && x > q.Head())\n            return false;\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, new BinNode<int>(6)), 8, new BinNode<int>(null, 5, new BinNode<int>(7)));\n    Console.WriteLine(LeavesSorted(bt));\n}",
+         "given": "الشجرة التي في الرسم. العملية `AddLeaves` تُنفَّذ بلا خطوات خاصة بها.",
+         "out": "True\n",
+         "steps": JSON.parse(`[
+{"l":10,"n":"تبدأ العملية \`LeavesSorted\` مع \`bt\` = الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"LeavesSorted","vars":[["bt",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"6","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":null,"r":4},{"id":6,"k":"bin","v":"8","l":3,"r":5}]},
+{"l":12,"n":"ننشئ دورًا فارغًا باسم \`q\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"LeavesSorted","vars":[["bt",{"t":"ref","id":6}],["q",{"t":"ref","id":7}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"6","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":null,"r":4},{"id":6,"k":"bin","v":"8","l":3,"r":5},{"id":7,"k":"queue","items":[]}]},
+{"l":13,"n":"","o":0,"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"6","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":null,"r":4},{"id":6,"k":"bin","v":"8","l":3,"r":5},{"id":7,"k":"queue","items":["1","6","7"]}]},
+{"l":14,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":16,"n":"نُخرج \`1\` من رأس الدور \`q\`. \`x = 1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"LeavesSorted","vars":[["bt",{"t":"ref","id":6}],["q",{"t":"ref","id":7}],["x",{"t":"v","s":"1"}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"6","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":null,"r":4},{"id":6,"k":"bin","v":"8","l":3,"r":5},{"id":7,"k":"queue","items":["6","7"]}]},
+{"l":17,"n":"رأس الدور \`q\` هو \`6\` (لا يخرج). الشرط \`!q.IsEmpty() && x > q.Head()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":14,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"LeavesSorted","vars":[["bt",{"t":"ref","id":6}],["q",{"t":"ref","id":7}]]}]},
+{"l":16,"n":"نُخرج \`6\` من رأس الدور \`q\`. \`x = 6\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"LeavesSorted","vars":[["bt",{"t":"ref","id":6}],["q",{"t":"ref","id":7}],["x",{"t":"v","s":"6"}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"6","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":null,"r":4},{"id":6,"k":"bin","v":"8","l":3,"r":5},{"id":7,"k":"queue","items":["7"]}]},
+{"l":17,"n":"رأس الدور \`q\` هو \`7\` (لا يخرج). الشرط \`!q.IsEmpty() && x > q.Head()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":14,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"LeavesSorted","vars":[["bt",{"t":"ref","id":6}],["q",{"t":"ref","id":7}]]}]},
+{"l":16,"n":"نُخرج \`7\` من رأس الدور \`q\`. \`x = 7\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"LeavesSorted","vars":[["bt",{"t":"ref","id":6}],["q",{"t":"ref","id":7}],["x",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"6","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":null,"r":4},{"id":6,"k":"bin","v":"8","l":3,"r":5},{"id":7,"k":"queue","items":[]}]},
+{"l":17,"n":"الشرط \`!q.IsEmpty() && x > q.Head()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":14,"n":"الشرط \`!q.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"LeavesSorted","vars":[["bt",{"t":"ref","id":6}],["q",{"t":"ref","id":7}]]}]},
+{"l":20,"n":"العملية \`LeavesSorted\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"6","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":null,"r":4},{"id":6,"k":"bin","v":"8","l":3,"r":5}]}
+]`)
+        },
+        "hints": [
+         "متى تكون الخلية ورقة؟",
+         "أي ابن تزور أولًا لتدخل الأوراق من اليسار إلى اليمين؟",
+         "بعد أن تُخرج قيمة، بأي عملية ترى القيمة التالية دون إخراجها؟"
+        ],
+        "efficiency": "`O(n)`، حيث `n` عدد خلايا الشجرة: `AddLeaves` تزور كل خلية مرة، والفحص يمرّ على الأوراق فقط.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "`true`"
+         },
+         {
+          "given": "خلية واحدة",
+          "result": "`true`"
+         },
+         {
+          "given": "جذر وابناه: 9 ثم 4",
+          "result": "`false`"
+         },
+         {
+          "given": "ورقتان متساويتان: 4 و4",
+          "result": "`true`"
+         }
+        ],
+        "mistakes": [
+         "نقارن بـ `q.Head()` بلا فحص أنّ الدور لم يفرغ.",
+         "نحسب الخلية التي لها ابن واحد ورقة."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: AddLeaves: الشجرة الفارغة لا تضيف شيئًا. الورقة تُدخل قيمتها. ثم نزور اليسار قبل اليمين. نُخرج من الدور قيمة، ونقارنها بالرأس الجديد إذا لم يفرغ الدور. إذا كانت أكبر منه نعيد false. وإذا فرغ الدور نعيد true."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — أكبر قيمة في كل مستوى",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب العملية "
+        },
+        {
+         "text": "MaxOfLevels",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعيد سلسلة: قيمة الخلية الأولى هي أكبر قيمة في المستوى 0، وقيمة الثانية أكبر قيمة في المستوى 1، وهكذا."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static Node<int> MaxOfLevels(BinNode<int> bt)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية من أعداد صحيحة، وقد تكون فارغة"
+        ],
+        [
+         "المطلوب",
+         "رأس سلسلة. في المثال: \u2066[8,5,7]\u2069. للشجرة الفارغة: \u2066null\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. نقرأ الشجرة فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           8,
+           [
+            3,
+            1,
+            6
+           ],
+           [
+            5,
+            null,
+            7
+           ]
+          ],
+          "pointers": [
+           [
+            "bt",
+            ""
+           ]
+          ],
+          "label": "الشجرة"
+         },
+         {
+          "kind": "chain",
+          "items": [
+           8,
+           5,
+           7
+          ],
+          "label": "النتيجة: خلية لكل مستوى"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (الشجرة)؛ سلسلة خلايا: 8 ← 5 ← 7 ← null (النتيجة: خلية لكل مستوى)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أكبر قيمة في كل مستوى",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "في بداية كل دورة خارجية يحوي الدور خلايا مستوى واحد بالضبط، وعددها "
+          },
+          {
+           "text": "count",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نُخرج "
+          },
+          {
+           "text": "count",
+           "dir": "ltr"
+          },
+          {
+           "text": " خلايا، نحدّث أكبر قيمة، ونُدخل الأبناء الموجودين ونعدّهم في "
+          },
+          {
+           "text": "next",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نضيف أكبر قيمة إلى نهاية السلسلة، بمساعدة المؤشّر "
+          },
+          {
+           "text": "last",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "عدد خلايا المستوى التالي هو "
+          },
+          {
+           "text": "next",
+           "dir": "ltr"
+          },
+          {
+           "text": ". إذا كان 0 انتهت الشجرة."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static Node<int> MaxOfLevels(BinNode<int> bt)\n{\n    if (bt == null)\n        return null;\n    Queue<BinNode<int>> q = new Queue<BinNode<int>>();\n    q.Insert(bt);\n    int count = 1;\n    Node<int> start = new Node<int>(0);\n    Node<int> last = start;\n    while (count > 0)\n    {\n        int next = 0;\n        int max = q.Head().GetValue();\n        for (int i = 0; i < count; i++)\n        {\n            BinNode<int> cell = q.Remove();\n            if (cell.GetValue() > max)\n                max = cell.GetValue();\n            if (cell.HasLeft())\n            {\n                q.Insert(cell.GetLeft());\n                next++;\n            }\n            if (cell.HasRight())\n            {\n                q.Insert(cell.GetRight());\n                next++;\n            }\n        }\n        last.SetNext(new Node<int>(max));\n        last = last.GetNext();\n        count = next;\n    }\n    return start.GetNext();\n}",
+        "trace": {
+         "code": "public static Node<int> MaxOfLevels(BinNode<int> bt)\n{\n    if (bt == null)\n        return null;\n    Queue<BinNode<int>> q = new Queue<BinNode<int>>();\n    q.Insert(bt);\n    int count = 1;\n    Node<int> start = new Node<int>(0);\n    Node<int> last = start;\n    while (count > 0)\n    {\n        int next = 0;\n        int max = q.Head().GetValue();\n        for (int i = 0; i < count; i++)\n        {\n            BinNode<int> cell = q.Remove();\n            if (cell.GetValue() > max)\n                max = cell.GetValue();\n            if (cell.HasLeft())\n            {\n                q.Insert(cell.GetLeft());\n                next++;\n            }\n            if (cell.HasRight())\n            {\n                q.Insert(cell.GetRight());\n                next++;\n            }\n        }\n        last.SetNext(new Node<int>(max));\n        last = last.GetNext();\n        count = next;\n    }\n    return start.GetNext();\n}",
+         "program": "public static Node<int> MaxOfLevels(BinNode<int> bt)\n{\n    if (bt == null)\n        return null;\n    Queue<BinNode<int>> q = new Queue<BinNode<int>>();\n    q.Insert(bt);\n    int count = 1;\n    Node<int> start = new Node<int>(0);\n    Node<int> last = start;\n    while (count > 0)\n    {\n        int next = 0;\n        int max = q.Head().GetValue();\n        for (int i = 0; i < count; i++)\n        {\n            BinNode<int> cell = q.Remove();\n            if (cell.GetValue() > max)\n                max = cell.GetValue();\n            if (cell.HasLeft())\n            {\n                q.Insert(cell.GetLeft());\n                next++;\n            }\n            if (cell.HasRight())\n            {\n                q.Insert(cell.GetRight());\n                next++;\n            }\n        }\n        last.SetNext(new Node<int>(max));\n        last = last.GetNext();\n        count = next;\n    }\n    return start.GetNext();\n}\n\npublic static string Show(Node<int> chain)\n{\n    string s = \"[\";\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        s += pos.GetValue();\n        if (pos.HasNext()) s += \",\";\n        pos = pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 8, new BinNode<int>(null, 5, new BinNode<int>(7)));\n    Node<int> res = MaxOfLevels(bt);\n    Console.WriteLine(Show(res));\n}",
+         "given": "شجرة جذرها 8، وابناه 3 و5، وللخلية 5 ابن أيمن 7.",
+         "out": "[8,5,7]\n",
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`MaxOfLevels\` مع \`bt\` = الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"ننشئ دورًا فارغًا باسم \`q\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":[]}]},
+{"l":6,"n":"نُدخل \`8\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":["8"]}]},
+{"l":7,"n":"\`count = 1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}]]}]},
+{"l":8,"n":"ننشئ خلية جديدة قيمتها \`0\`. \`start\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":["8"]},{"id":6,"k":"node","v":"0","next":null}]},
+{"l":9,"n":"\`last\` يشير الآن إلى الخلية التي قيمتها \`0\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":6}]]}]},
+{"l":10,"n":"الشرط \`count > 0\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":12,"n":"\`next = 0\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":6}],["next",{"t":"v","s":"0"}]]}]},
+{"l":13,"n":"رأس الدور \`q\` هو \`8\` (لا يخرج). \`max = 8\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":6}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"8"}]]}]},
+{"l":14,"n":"\`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":6}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"8"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":14,"n":"الشرط \`i < count\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":16,"n":"نُخرج \`8\` من رأس الدور \`q\`. \`cell\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":6}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"8"}],["i",{"t":"v","s":"0"}],["cell",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":[]},{"id":6,"k":"node","v":"0","next":null}]},
+{"l":17,"n":"الشرط \`cell.GetValue() > max\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":19,"n":"الشرط \`cell.HasLeft()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":21,"n":"نُدخل \`3\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":["3"]},{"id":6,"k":"node","v":"0","next":null}]},
+{"l":22,"n":"قيمة \`next\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":6}],["next",{"t":"v","s":"1"}],["max",{"t":"v","s":"8"}],["i",{"t":"v","s":"0"}],["cell",{"t":"ref","id":4}]]}]},
+{"l":24,"n":"الشرط \`cell.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":26,"n":"نُدخل \`5\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":["3","5"]},{"id":6,"k":"node","v":"0","next":null}]},
+{"l":27,"n":"قيمة \`next\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":6}],["next",{"t":"v","s":"2"}],["max",{"t":"v","s":"8"}],["i",{"t":"v","s":"0"}],["cell",{"t":"ref","id":4}]]}]},
+{"l":14,"n":"قيمة \`i\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":6}],["next",{"t":"v","s":"2"}],["max",{"t":"v","s":"8"}],["i",{"t":"v","s":"1"}]]}]},
+{"l":14,"n":"الشرط \`i < count\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":30,"n":"ننشئ خلية جديدة قيمتها \`8\`. الخلية \`last\` (قيمتها \`0\`) تشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":6}],["next",{"t":"v","s":"2"}],["max",{"t":"v","s":"8"}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":["3","5"]},{"id":6,"k":"node","v":"0","next":7},{"id":7,"k":"node","v":"8","next":null}]},
+{"l":31,"n":"\`last\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}],["next",{"t":"v","s":"2"}],["max",{"t":"v","s":"8"}]]}]},
+{"l":32,"n":"\`count = 2\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}],["next",{"t":"v","s":"2"}],["max",{"t":"v","s":"8"}]]}]},
+{"l":10,"n":"الشرط \`count > 0\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}]]}]},
+{"l":12,"n":"\`next = 0\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}],["next",{"t":"v","s":"0"}]]}]},
+{"l":13,"n":"رأس الدور \`q\` هو \`3\` (لا يخرج). \`max = 3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"3"}]]}]},
+{"l":14,"n":"\`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"3"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":14,"n":"الشرط \`i < count\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":16,"n":"نُخرج \`3\` من رأس الدور \`q\`. \`cell\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"3"}],["i",{"t":"v","s":"0"}],["cell",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":["5"]},{"id":6,"k":"node","v":"0","next":7},{"id":7,"k":"node","v":"8","next":null}]},
+{"l":17,"n":"الشرط \`cell.GetValue() > max\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":19,"n":"الشرط \`cell.HasLeft()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":24,"n":"الشرط \`cell.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":14,"n":"قيمة \`i\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"3"}],["i",{"t":"v","s":"1"}]]}]},
+{"l":14,"n":"الشرط \`i < count\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":16,"n":"نُخرج \`5\` من رأس الدور \`q\`. \`cell\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"3"}],["i",{"t":"v","s":"1"}],["cell",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":[]},{"id":6,"k":"node","v":"0","next":7},{"id":7,"k":"node","v":"8","next":null}]},
+{"l":17,"n":"الشرط \`cell.GetValue() > max\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":18,"n":"\`max = 5\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"5"}],["i",{"t":"v","s":"1"}],["cell",{"t":"ref","id":3}]]}]},
+{"l":19,"n":"الشرط \`cell.HasLeft()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":24,"n":"الشرط \`cell.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":26,"n":"نُدخل \`7\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":["7"]},{"id":6,"k":"node","v":"0","next":7},{"id":7,"k":"node","v":"8","next":null}]},
+{"l":27,"n":"قيمة \`next\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}],["next",{"t":"v","s":"1"}],["max",{"t":"v","s":"5"}],["i",{"t":"v","s":"1"}],["cell",{"t":"ref","id":3}]]}]},
+{"l":14,"n":"قيمة \`i\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}],["next",{"t":"v","s":"1"}],["max",{"t":"v","s":"5"}],["i",{"t":"v","s":"2"}]]}]},
+{"l":14,"n":"الشرط \`i < count\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":30,"n":"ننشئ خلية جديدة قيمتها \`5\`. الخلية \`last\` (قيمتها \`8\`) تشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":7}],["next",{"t":"v","s":"1"}],["max",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":["7"]},{"id":6,"k":"node","v":"0","next":7},{"id":7,"k":"node","v":"8","next":8},{"id":8,"k":"node","v":"5","next":null}]},
+{"l":31,"n":"\`last\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"2"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":8}],["next",{"t":"v","s":"1"}],["max",{"t":"v","s":"5"}]]}]},
+{"l":32,"n":"\`count = 1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":8}],["next",{"t":"v","s":"1"}],["max",{"t":"v","s":"5"}]]}]},
+{"l":10,"n":"الشرط \`count > 0\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":8}]]}]},
+{"l":12,"n":"\`next = 0\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":8}],["next",{"t":"v","s":"0"}]]}]},
+{"l":13,"n":"رأس الدور \`q\` هو \`7\` (لا يخرج). \`max = 7\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":8}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"7"}]]}]},
+{"l":14,"n":"\`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":8}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"7"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":14,"n":"الشرط \`i < count\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":16,"n":"نُخرج \`7\` من رأس الدور \`q\`. \`cell\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":8}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"7"}],["i",{"t":"v","s":"0"}],["cell",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":[]},{"id":6,"k":"node","v":"0","next":7},{"id":7,"k":"node","v":"8","next":8},{"id":8,"k":"node","v":"5","next":null}]},
+{"l":17,"n":"الشرط \`cell.GetValue() > max\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":19,"n":"الشرط \`cell.HasLeft()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":24,"n":"الشرط \`cell.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":14,"n":"قيمة \`i\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":8}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"7"}],["i",{"t":"v","s":"1"}]]}]},
+{"l":14,"n":"الشرط \`i < count\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":30,"n":"ننشئ خلية جديدة قيمتها \`7\`. الخلية \`last\` (قيمتها \`5\`) تشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":8}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"queue","items":[]},{"id":6,"k":"node","v":"0","next":7},{"id":7,"k":"node","v":"8","next":8},{"id":8,"k":"node","v":"5","next":9},{"id":9,"k":"node","v":"7","next":null}]},
+{"l":31,"n":"\`last\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"1"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":9}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"7"}]]}]},
+{"l":32,"n":"\`count = 0\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"0"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":9}],["next",{"t":"v","s":"0"}],["max",{"t":"v","s":"7"}]]}]},
+{"l":10,"n":"الشرط \`count > 0\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxOfLevels","vars":[["bt",{"t":"ref","id":4}],["q",{"t":"ref","id":5}],["count",{"t":"v","s":"0"}],["start",{"t":"ref","id":6}],["last",{"t":"ref","id":9}]]}]},
+{"l":34,"n":"العملية \`MaxOfLevels\` تُعيد الخلية التي قيمتها \`8\`.","o":0},
+{"l":0,"n":"نطبع: \`[8,5,7]\`. انتهى التنفيذ.","o":8,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["res",{"t":"ref","id":7}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":7,"k":"node","v":"8","next":8},{"id":8,"k":"node","v":"5","next":9},{"id":9,"k":"node","v":"7","next":null}]}
+]`)
+        },
+        "hints": [
+         "أي مبنى نستعمله للتمشيط بحسب المستوى؟",
+         "حين تبدأ مستوى جديدًا، ما الذي يوجد في الدور بالضبط؟",
+         "احفظ عدد خلايا المستوى الحالي، وعدّ أثناء ذلك الأبناء الذين تُدخلهم."
+        ],
+        "efficiency": "`O(n)`: حلقة داخل حلقة، لكن كل خلية تدخل الدور مرة وتخرج مرة. مجموع دورات الحلقة الداخلية كلها `n`.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "`null`"
+         },
+         {
+          "given": "خلية واحدة: 4",
+          "result": "`[4]`"
+         },
+         {
+          "given": "قيم سالبة: الجذر `-5` وابناه `-9` و `-2`",
+          "result": "`[-5,-2]`"
+         },
+         {
+          "given": "خلية واحدة في كل مستوى",
+          "result": "`[1,2,3]`"
+         }
+        ],
+        "mistakes": [
+         "نبدأ `max` بصفر، فتفشل العملية مع مستوى كل قيمه سالبة.",
+         "نكتب `while (!q.IsEmpty())` في الحلقة الداخلية، فتختلط المستويات.",
+         "نقول إنّ النجاعة `O(n²)` فقط لأن في الكود حلقتين متداخلتين."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: في بداية كل دورة خارجية يحوي الدور خلايا مستوى واحد بالضبط، وعددها count. نُخرج count خلايا، نحدّث أكبر قيمة، ونُدخل الأبناء الموجودين ونعدّهم في next. نضيف أكبر قيمة إلى نهاية السلسلة، بمساعدة المؤشّر last. عدد خلايا المستوى التالي هو next. إذا كان 0 انتهت الشجرة."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m08-l95-p93",
+     "title": "بنك التمارين: مستوى البجروت",
+     "order": 3,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تحلّ سؤالين من عدة بنود، يجمعان مبنيين أو أكثر.",
+     "keywords": [
+      "بنك التمارين",
+      "مستوى البجروت",
+      "سلسلة راصّات",
+      "مسار في شجرة"
+     ],
+     "blocks": [
+      {
+       "id": "m08-l95-p93-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "هذان سؤالان "
+        },
+        {
+         "text": "أصليّان",
+         "style": "strong"
+        },
+        {
+         "text": " كُتبا لهذه الدورة بأسلوب الامتحان. ليسا من امتحان رسمي. حاول أن تحلّ كل بند قبل أن تنتقل إلى الذي بعده."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — رفوف الصناديق",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "في مخزن رفوف مرتّبة في سلسلة. على كل رفّ صناديق موضوعة واحدًا فوق الآخر، محفوظة في راصّة من أوزانها. (أ) اكتب العملية "
+        },
+        {
+         "text": "SumStack",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تعيد مجموع الأوزان في راصّة وتحافظ عليها. (ب) اكتب العملية "
+        },
+        {
+         "text": "Heaviest",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تتلقّى سلسلة الرفوف وتعيد راصّة الرفّ الذي مجموع أوزانه هو الأكبر. إذا تساوى رفّان تعيد الأول. (ج) حدّد درجة نجاعة "
+        },
+        {
+         "text": "Heaviest",
+         "dir": "ltr"
+        },
+        {
+         "text": "، واشرح ما هو "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " عندك."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int SumStack(Stack<int> s)\n{\n    // (أ)\n}\npublic static Stack<int> Heaviest(Node<Stack<int>> chain)\n{\n    // (ب)\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b05",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "\u2066chain\u2069: سلسلة، قيمة كل خلية راصّة من أعداد موجبة. مثال: ثلاثة رفوف \u2066[3,4]\u2069 و \u2066[9]\u2069 و \u2066[2,2,2]\u2069"
+        ],
+        [
+         "المطلوب",
+         "راصّة. في المثال: \u2066[9]\u2069. لسلسلة فارغة: \u2066null\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. السلسلة وكل الراصّات فيها."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b06",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: ثلاثة رفوف",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "stack",
+          "items": [
+           3,
+           4
+          ],
+          "label": "الرفّ الأول: المجموع 7"
+         },
+         {
+          "kind": "stack",
+          "items": [
+           9
+          ],
+          "label": "الرفّ الثاني: المجموع 9"
+         },
+         {
+          "kind": "stack",
+          "items": [
+           2,
+           2,
+           2
+          ],
+          "label": "الرفّ الثالث: المجموع 6"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: راصّة من الرأس إلى القاع: 3، 4 (الرفّ الأول: المجموع 7)؛ راصّة من الرأس إلى القاع: 9 (الرفّ الثاني: المجموع 9)؛ راصّة من الرأس إلى القاع: 2، 2، 2 (الرفّ الثالث: المجموع 6)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b07",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: رفوف الصناديق",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "(أ) نُخرج القيم إلى راصّة مساعدة ونجمعها، ثم نعيدها."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "(ب) نبدأ من الرفّ الأول: هو الأفضل حتى الآن. ثم نمشّط بقية السلسلة."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "لكل رفّ نحسب المجموع مرة واحدة ونحفظه في متغيّر. إذا كان "
+          },
+          {
+           "text": "أكبر",
+           "style": "strong"
+          },
+          {
+           "text": " من الأفضل نحدّث المجموع والراصّة."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "المقارنة "
+          },
+          {
+           "text": ">",
+           "dir": "ltr"
+          },
+          {
+           "text": " لا "
+          },
+          {
+           "text": ">=",
+           "dir": "ltr"
+          },
+          {
+           "text": "، كي يبقى الأول عند التساوي."
+          }
+         ]
+        },
+        {
+         "id": "s5",
+         "text": [
+          {
+           "text": "(ج) كل صندوق يخرج مرة ويعود مرة. إذا كان "
+          },
+          {
+           "text": "n",
+           "dir": "ltr"
+          },
+          {
+           "text": " عدد الصناديق كلها و "
+          },
+          {
+           "text": "r",
+           "dir": "ltr"
+          },
+          {
+           "text": " عدد الرفوف، فالنجاعة "
+          },
+          {
+           "text": "O(n + r)",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int SumStack(Stack<int> s)\n{\n    Stack<int> temp = new Stack<int>();\n    int sum = 0;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        sum += x;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        s.Push(temp.Pop());\n    return sum;\n}\npublic static Stack<int> Heaviest(Node<Stack<int>> chain)\n{\n    if (chain == null)\n        return null;\n    Stack<int> best = chain.GetValue();\n    int max = SumStack(best);\n    Node<Stack<int>> pos = chain.GetNext();\n    while (pos != null)\n    {\n        int sum = SumStack(pos.GetValue());\n        if (sum > max)\n        {\n            max = sum;\n            best = pos.GetValue();\n        }\n        pos = pos.GetNext();\n    }\n    return best;\n}",
+        "trace": {
+         "code": "public static int SumStack(Stack<int> s)\n{\n    Stack<int> temp = new Stack<int>();\n    int sum = 0;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        sum += x;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        s.Push(temp.Pop());\n    return sum;\n}\npublic static Stack<int> Heaviest(Node<Stack<int>> chain)\n{\n    if (chain == null)\n        return null;\n    Stack<int> best = chain.GetValue();\n    int max = SumStack(best);\n    Node<Stack<int>> pos = chain.GetNext();\n    while (pos != null)\n    {\n        int sum = SumStack(pos.GetValue());\n        if (sum > max)\n        {\n            max = sum;\n            best = pos.GetValue();\n        }\n        pos = pos.GetNext();\n    }\n    return best;\n}",
+         "program": "public static int SumStack(Stack<int> s)\n{\n    Stack<int> temp = new Stack<int>();\n    int sum = 0;\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        sum += x;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        s.Push(temp.Pop());\n    return sum;\n}\npublic static Stack<int> Heaviest(Node<Stack<int>> chain)\n{\n    if (chain == null)\n        return null;\n    Stack<int> best = chain.GetValue();\n    int max = SumStack(best);\n    Node<Stack<int>> pos = chain.GetNext();\n    while (pos != null)\n    {\n        int sum = SumStack(pos.GetValue());\n        if (sum > max)\n        {\n            max = sum;\n            best = pos.GetValue();\n        }\n        pos = pos.GetNext();\n    }\n    return best;\n}\n\nstatic void Main()\n{\n    Stack<int> s1 = new Stack<int>();\n    s1.Push(4);\n    s1.Push(3);\n    Stack<int> s2 = new Stack<int>();\n    s2.Push(9);\n    Stack<int> s3 = new Stack<int>();\n    s3.Push(2);\n    s3.Push(2);\n    s3.Push(2);\n    Node<Stack<int>> chain = new Node<Stack<int>>(s1, new Node<Stack<int>>(s2, new Node<Stack<int>>(s3)));\n    Stack<int> h = Heaviest(chain);\n    Console.WriteLine(h);\n}",
+         "given": "سلسلة فيها ثلاث راصّات: `[3,4]` و `[9]` و `[2,2,2]`. العملية `SumStack` تُنفَّذ بلا خطوات خاصة بها.",
+         "out": "[9]\n",
+         "steps": JSON.parse(`[
+{"l":15,"n":"تبدأ العملية \`Heaviest\` مع \`chain\` = الخلية التي قيمتها \`[3,4]\`.","o":0,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}]]},{"name":"Heaviest","vars":[["chain",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"stack","items":["3","4"]},{"id":2,"k":"stack","items":["9"]},{"id":3,"k":"stack","items":["2","2","2"]},{"id":4,"k":"node","v":"[2,2,2]","next":null},{"id":5,"k":"node","v":"[9]","next":4},{"id":6,"k":"node","v":"[3,4]","next":5}]},
+{"l":17,"n":"الشرط \`chain == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":19,"n":"\`best\` يشير الآن إلى الراصّة \`[3,4]\`.","o":0,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}]]},{"name":"Heaviest","vars":[["chain",{"t":"ref","id":6}],["best",{"t":"ref","id":1}]]}]},
+{"l":20,"n":"\`max = 7\`.","o":0,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}]]},{"name":"Heaviest","vars":[["chain",{"t":"ref","id":6}],["best",{"t":"ref","id":1}],["max",{"t":"v","s":"7"}]]}]},
+{"l":21,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`[9]\`.","o":0,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}]]},{"name":"Heaviest","vars":[["chain",{"t":"ref","id":6}],["best",{"t":"ref","id":1}],["max",{"t":"v","s":"7"}],["pos",{"t":"ref","id":5}]]}]},
+{"l":22,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":24,"n":"\`sum = 9\`.","o":0,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}]]},{"name":"Heaviest","vars":[["chain",{"t":"ref","id":6}],["best",{"t":"ref","id":1}],["max",{"t":"v","s":"7"}],["pos",{"t":"ref","id":5}],["sum",{"t":"v","s":"9"}]]}]},
+{"l":25,"n":"الشرط \`sum > max\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":27,"n":"\`max = 9\`.","o":0,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}]]},{"name":"Heaviest","vars":[["chain",{"t":"ref","id":6}],["best",{"t":"ref","id":1}],["max",{"t":"v","s":"9"}],["pos",{"t":"ref","id":5}],["sum",{"t":"v","s":"9"}]]}]},
+{"l":28,"n":"\`best\` يشير الآن إلى الراصّة \`[9]\`.","o":0,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}]]},{"name":"Heaviest","vars":[["chain",{"t":"ref","id":6}],["best",{"t":"ref","id":2}],["max",{"t":"v","s":"9"}],["pos",{"t":"ref","id":5}],["sum",{"t":"v","s":"9"}]]}]},
+{"l":30,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`[2,2,2]\`.","o":0,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}]]},{"name":"Heaviest","vars":[["chain",{"t":"ref","id":6}],["best",{"t":"ref","id":2}],["max",{"t":"v","s":"9"}],["pos",{"t":"ref","id":4}],["sum",{"t":"v","s":"9"}]]}]},
+{"l":22,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}]]},{"name":"Heaviest","vars":[["chain",{"t":"ref","id":6}],["best",{"t":"ref","id":2}],["max",{"t":"v","s":"9"}],["pos",{"t":"ref","id":4}]]}]},
+{"l":24,"n":"\`sum = 6\`.","o":0,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}]]},{"name":"Heaviest","vars":[["chain",{"t":"ref","id":6}],["best",{"t":"ref","id":2}],["max",{"t":"v","s":"9"}],["pos",{"t":"ref","id":4}],["sum",{"t":"v","s":"6"}]]}]},
+{"l":25,"n":"الشرط \`sum > max\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":30,"n":"\`pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}]]},{"name":"Heaviest","vars":[["chain",{"t":"ref","id":6}],["best",{"t":"ref","id":2}],["max",{"t":"v","s":"9"}],["pos",{"t":"null"}],["sum",{"t":"v","s":"6"}]]}]},
+{"l":22,"n":"الشرط \`pos != null\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}]]},{"name":"Heaviest","vars":[["chain",{"t":"ref","id":6}],["best",{"t":"ref","id":2}],["max",{"t":"v","s":"9"}],["pos",{"t":"null"}]]}]},
+{"l":32,"n":"العملية \`Heaviest\` تُعيد الراصّة \`[9]\`.","o":0},
+{"l":0,"n":"نطبع: \`[9]\`. انتهى التنفيذ.","o":4,"f":[{"name":"Main","vars":[["s1",{"t":"ref","id":1}],["s2",{"t":"ref","id":2}],["s3",{"t":"ref","id":3}],["chain",{"t":"ref","id":6}],["h",{"t":"ref","id":2}]]}]}
+]`)
+        },
+        "hints": [
+         "ما نمط `pos.GetValue()` في هذه السلسلة؟",
+         "العملية (ب) تشبه إيجاد أكبر قيمة في سلسلة. ما الذي نقارنه هنا؟",
+         "احفظ شيئين معًا: أكبر مجموع، والراصّة التي أعطته."
+        ],
+        "efficiency": "`O(n + r)`، حيث `n` عدد الصناديق كلها و `r` عدد الرفوف. إذا لم يكن أي رفّ فارغًا، فعدد الرفوف لا يزيد على عدد الصناديق، وتصير الدرجة `O(n)`.",
+        "tests": [
+         {
+          "given": "سلسلة فارغة",
+          "result": "`null`"
+         },
+         {
+          "given": "رفّ واحد فارغ",
+          "result": "راصّة فارغة"
+         },
+         {
+          "given": "تساوٍ: `[5,1]` و `[6]`",
+          "result": "الأول: `[5,1]`"
+         },
+         {
+          "given": "الرفوف بعد العملية: `[1,2]` و `[8]`",
+          "result": "`[1,2]` و `[8]`: لم تتغيّر"
+         }
+        ],
+        "mistakes": [
+         "لا نعيد القيم في `SumStack`، فتعيد `Heaviest` راصّة فارغة.",
+         "نستدعي `SumStack` مرتين لكل رفّ: مرة للمقارنة ومرة للتحديث. الجواب صحيح، لكن العمل يتضاعف.",
+         "نعيد أكبر مجموع (`int`) بدل الراصّة."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: (أ) نُخرج القيم إلى راصّة مساعدة ونجمعها، ثم نعيدها. (ب) نبدأ من الرفّ الأول: هو الأفضل حتى الآن. ثم نمشّط بقية السلسلة. لكل رفّ نحسب المجموع مرة واحدة ونحفظه في متغيّر. إذا كان أكبر من الأفضل نحدّث المجموع والراصّة. المقارنة > لا >=، كي يبقى الأول عند التساوي. (ج) كل صندوق يخرج مرة ويعود مرة. إذا كان n عدد الصناديق كلها و r عدد الرفوف، فالنجاعة O(n + r)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b08",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — المسار من الجذر إلى خلية",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b09",
+       "type": "text",
+       "spans": [
+        {
+         "text": "في شجرة ثنائية كل القيم مختلفة. (أ) اكتب العملية "
+        },
+        {
+         "text": "PathTo",
+         "dir": "ltr"
+        },
+        {
+         "text": " التي تتلقّى شجرة وعددًا "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": " وراصّة "
+        },
+        {
+         "text": "فارغة",
+         "style": "strong"
+        },
+        {
+         "text": ". إذا كان "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": " في الشجرة، تملأ الراصّة بقيم المسار من الجذر إلى خليته، بحيث يكون الجذر في الرأس، وتعيد "
+        },
+        {
+         "text": "true",
+         "dir": "ltr"
+        },
+        {
+         "text": ". وإلا تعيد "
+        },
+        {
+         "text": "false",
+         "dir": "ltr"
+        },
+        {
+         "text": " وتبقى الراصّة فارغة. (ب) ما درجة نجاعة العملية؟ (ج) كيف تعرف من الراصّة في أي مستوى توجد خلية "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": "؟"
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b10",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool PathTo(BinNode<int> bt, int x, Stack<int> s)\n{\n    // اكتب هنا\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b11",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة، وعدد \u2066x\u2069، وراصّة فارغة. مثال: الشجرة التي في الرسم والعدد 6"
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 أو \u2066false\u2069، والراصّة. في المثال: \u2066true\u2069 والراصّة \u2066[8,3,6]\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. الشجرة لا تتغيّر. الراصّة تُملأ."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b12",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           8,
+           [
+            3,
+            1,
+            6
+           ],
+           [
+            5,
+            null,
+            7
+           ]
+          ],
+          "pointers": [
+           [
+            "bt",
+            ""
+           ]
+          ],
+          "hi": [
+           "",
+           "L",
+           "LR"
+          ],
+          "label": "المسار من الجذر إلى 6"
+         },
+         {
+          "kind": "stack",
+          "items": [
+           8,
+           3,
+           6
+          ],
+          "label": "الراصّة: الجذر في الرأس"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (المسار من الجذر إلى 6)؛ راصّة من الرأس إلى القاع: 8، 3، 6 (الراصّة: الجذر في الرأس)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b13",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: المسار من الجذر إلى خلية",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الشجرة الفارغة لا تحوي "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": ": نعيد "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "الخلية على المسار إذا كانت قيمتها "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": "، أو إذا وُجد المسار في اليسار أو في اليمين."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كانت على المسار نُدخل قيمتها ونعيد "
+          },
+          {
+           "text": "true",
+           "dir": "ltr"
+          },
+          {
+           "text": ". الخلية المطلوبة تدخل أولًا، والجذر أخيرًا، فيكون في الرأس."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "(ب) في أسوأ حالة نزور كل الخلايا: "
+          },
+          {
+           "text": "O(n)",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s5",
+         "text": [
+          {
+           "text": "(ج) المستوى هو عدد القيم في الراصّة ناقص 1، لأن الجذر في المستوى 0."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool PathTo(BinNode<int> bt, int x, Stack<int> s)\n{\n    if (bt == null)\n        return false;\n    if (bt.GetValue() == x || PathTo(bt.GetLeft(), x, s) || PathTo(bt.GetRight(), x, s))\n    {\n        s.Push(bt.GetValue());\n        return true;\n    }\n    return false;\n}",
+        "trace": {
+         "code": "public static bool PathTo(BinNode<int> bt, int x, Stack<int> s)\n{\n    if (bt == null)\n        return false;\n    if (bt.GetValue() == x || PathTo(bt.GetLeft(), x, s) || PathTo(bt.GetRight(), x, s))\n    {\n        s.Push(bt.GetValue());\n        return true;\n    }\n    return false;\n}",
+         "program": "public static bool PathTo(BinNode<int> bt, int x, Stack<int> s)\n{\n    if (bt == null)\n        return false;\n    if (bt.GetValue() == x || PathTo(bt.GetLeft(), x, s) || PathTo(bt.GetRight(), x, s))\n    {\n        s.Push(bt.GetValue());\n        return true;\n    }\n    return false;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 8, new BinNode<int>(null, 5, new BinNode<int>(7)));\n    Stack<int> s = new Stack<int>();\n    Console.WriteLine(PathTo(bt, 7, s));\n    Console.WriteLine(s);\n}",
+         "given": "شجرة جذرها 8، وابناه 3 و5، وللخلية 5 ابن أيمن 7. نبحث عن 7، والراصّة `s` فارغة.",
+         "out": "True\n[8,5,7]\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            6
+           ],
+           null,
+           [
+            1,
+            2,
+            6,
+            7
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            8
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            6,
+            "false"
+           ],
+           [
+            9,
+            "false"
+           ],
+           [
+            11,
+            "false"
+           ],
+           [
+            16,
+            "false"
+           ],
+           [
+            21,
+            "true"
+           ],
+           [
+            24,
+            "true"
+           ],
+           [
+            27,
+            "true"
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`PathTo\` مع \`bt\` = الخلية التي قيمتها \`8\`، \`x = 7\`، \`s\` = الراصّة \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":4}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"stack","items":[]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`PathTo\` مع \`bt\` = الخلية التي قيمتها \`3\`، \`x = 7\`، \`s\` = الراصّة \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":4}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`PathTo\` مع \`bt\` = \`null\`، \`x = 7\`، \`s\` = الراصّة \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":4}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"null"}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`PathTo\` تُعيد \`false\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`PathTo\` مع \`bt\` = \`null\`، \`x = 7\`، \`s\` = الراصّة \`[]\`.","o":0},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`PathTo\` تُعيد \`false\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() == x || PathTo(bt.GetLeft(), x, s) || PathTo(bt.GetRight(), x, s)\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":4}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":1}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]}]},
+{"l":10,"n":"العملية \`PathTo\` تُعيد \`false\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`PathTo\` مع \`bt\` = الخلية التي قيمتها \`5\`، \`x = 7\`، \`s\` = الراصّة \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":4}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`PathTo\` مع \`bt\` = \`null\`، \`x = 7\`، \`s\` = الراصّة \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":4}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"null"}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`PathTo\` تُعيد \`false\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`PathTo\` مع \`bt\` = الخلية التي قيمتها \`7\`، \`x = 7\`، \`s\` = الراصّة \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":4}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":2}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() == x || PathTo(bt.GetLeft(), x, s) || PathTo(bt.GetRight(), x, s)\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"نُدخل \`7\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"stack","items":["7"]}]},
+{"l":8,"n":"العملية \`PathTo\` تُعيد \`true\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() == x || PathTo(bt.GetLeft(), x, s) || PathTo(bt.GetRight(), x, s)\` صحيح: ننفّذ ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":4}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]}]},
+{"l":7,"n":"نُدخل \`5\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"stack","items":["5","7"]}]},
+{"l":8,"n":"العملية \`PathTo\` تُعيد \`true\`.","o":0},
+{"l":5,"n":"الشرط \`bt.GetValue() == x || PathTo(bt.GetLeft(), x, s) || PathTo(bt.GetRight(), x, s)\` صحيح: ننفّذ ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["s",{"t":"ref","id":5}]]},{"name":"PathTo","vars":[["bt",{"t":"ref","id":4}],["x",{"t":"v","s":"7"}],["s",{"t":"ref","id":5}]]}]},
+{"l":7,"n":"نُدخل \`8\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":null,"r":2},{"id":4,"k":"bin","v":"8","l":1,"r":3},{"id":5,"k":"stack","items":["8","5","7"]}]},
+{"l":8,"n":"العملية \`PathTo\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. نطبع: \`[8,5,7]\`. انتهى التنفيذ.","o":13,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}],["s",{"t":"ref","id":5}]]}]}
+]`)
+        },
+        "hints": [
+         "من يجب أن يدخل الراصّة أولًا كي يكون الجذر في الرأس؟",
+         "متى تكون الخلية على المسار؟ إذا كانت هي المطلوبة، أو إذا كانت المطلوبة تحتها.",
+         "أدخل القيمة في طريق **العودة** من التراجعية، بعد أن تعرف الجواب من الابنين."
+        ],
+        "efficiency": "`O(n)` في أسوأ حالة: `x` غير موجود، أو هو آخر خلية نزورها. الشجرة ليست شجرة بحث، فلا نعرف أي جهة نترك.",
+        "tests": [
+         {
+          "given": "شجرة فارغة، `x = 4`",
+          "result": "`false`، والراصّة فارغة"
+         },
+         {
+          "given": "خلية واحدة 4، `x = 4`",
+          "result": "`true`، والراصّة `[4]`"
+         },
+         {
+          "given": "`x` هو الجذر: الشجرة التي في الرسم، `x = 8`",
+          "result": "`true`، والراصّة `[8]`"
+         },
+         {
+          "given": "غير موجود: الشجرة التي في الرسم، `x = 9`",
+          "result": "`false`، والراصّة فارغة"
+         }
+        ],
+        "mistakes": [
+         "نُدخل القيمة في طريق **النزول**. عندها تبقى في الراصّة قيم من فروع لا توصل إلى `x`، ويكون الجذر في القاع.",
+         "نستدعي العملية على الابنين ولا نفحص ما أعادته."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الشجرة الفارغة لا تحوي x: نعيد false. الخلية على المسار إذا كانت قيمتها x، أو إذا وُجد المسار في اليسار أو في اليمين. إذا كانت على المسار نُدخل قيمتها ونعيد true. الخلية المطلوبة تدخل أولًا، والجذر أخيرًا، فيكون في الرأس. (ب) في أسوأ حالة نزور كل الخلايا: O(n). (ج) المستوى هو عدد القيم في الراصّة ناقص 1، لأن الجذر في المستوى 0."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "899271d-m08-l02",
    "title": "أسئلة تجمع أكثر من مبنى",
-   "order": 2,
+   "order": 5,
    "pages": [
     {
      "id": "899271d-m08-l02-p01",
@@ -511,6 +3439,38 @@ const m08: ContentModule = {
        "language": "csharp",
        "dir": "ltr",
        "code": "public static Stack<int> ToStack(Node<int> chain)\n{\n    Stack<int> s = new Stack<int>();\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        s.Push(pos.GetValue());\n        pos = pos.GetNext();\n    }\n    return s;\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l02-p01-d01",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المعطى",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "chain",
+          "items": [
+           13,
+           15,
+           17
+          ],
+          "pointers": [
+           [
+            "chain",
+            0
+           ]
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: سلسلة خلايا: 13 ← 15 ← 17 ← null."
+       },
        "origin": "teacher-enrichment"
       },
       {
@@ -606,23 +3566,23 @@ const m08: ContentModule = {
          "program": "public static Stack<int> ToStack(Node<int> chain)\n{\n    Stack<int> s = new Stack<int>();\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        s.Push(pos.GetValue());\n        pos = pos.GetNext();\n    }\n    return s;\n}\n\nstatic void Main()\n{\n    Node<int> chain = new Node<int>(13, new Node<int>(15, new Node<int>(17)));\n    Stack<int> st = ToStack(chain);\n    Console.WriteLine(st);\n}",
          "given": "السلسلة `13 → 15 → 17 → null`، والاستدعاء `ToStack(chain)`.",
          "out": "[17,15,13]\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `ToStack` مع `chain` = الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"ToStack","vars":[["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
-{"l":3,"n":"ننشئ راصّة فارغة باسم `s`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"ToStack","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"stack","items":[]}]},
-{"l":4,"n":"`pos` يشير الآن إلى الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"ToStack","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":3}]]}]},
-{"l":5,"n":"الشرط `pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"نُدخل `13` إلى رأس الراصّة `s`.","o":0,"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"stack","items":["13"]}]},
-{"l":8,"n":"`pos` يشير الآن إلى الخلية التي قيمتها `15`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"ToStack","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"الشرط `pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"نُدخل `15` إلى رأس الراصّة `s`.","o":0,"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"stack","items":["15","13"]}]},
-{"l":8,"n":"`pos` يشير الآن إلى الخلية التي قيمتها `17`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"ToStack","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"نُدخل `17` إلى رأس الراصّة `s`.","o":0,"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"stack","items":["17","15","13"]}]},
-{"l":8,"n":"`pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"ToStack","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":10,"n":"العملية `ToStack` تُعيد الراصّة `[17,15,13]`.","o":0},
-{"l":0,"n":"نطبع: `[17,15,13]`. انتهى التنفيذ.","o":11,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}],["st",{"t":"ref","id":4}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`ToStack\` مع \`chain\` = الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"ToStack","vars":[["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
+{"l":3,"n":"ننشئ راصّة فارغة باسم \`s\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"ToStack","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"stack","items":[]}]},
+{"l":4,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"ToStack","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُدخل \`13\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"stack","items":["13"]}]},
+{"l":8,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`15\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"ToStack","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُدخل \`15\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"stack","items":["15","13"]}]},
+{"l":8,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`17\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"ToStack","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُدخل \`17\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"stack","items":["17","15","13"]}]},
+{"l":8,"n":"\`pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"ToStack","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":10,"n":"العملية \`ToStack\` تُعيد الراصّة \`[17,15,13]\`.","o":0},
+{"l":0,"n":"نطبع: \`[17,15,13]\`. انتهى التنفيذ.","o":11,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}],["st",{"t":"ref","id":4}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -801,27 +3761,27 @@ const m08: ContentModule = {
           ],
           "returns": []
          },
-         "steps": [
-{"l":1,"n":"تبدأ العملية `PrintReversed` مع `chain` = الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
-{"l":3,"n":"الشرط `chain == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `PrintReversed` مع `chain` = الخلية التي قيمتها `15`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":2}]]}]},
-{"l":3,"n":"الشرط `chain == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `PrintReversed` مع `chain` = الخلية التي قيمتها `17`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":2}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":1}]]}]},
-{"l":3,"n":"الشرط `chain == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `PrintReversed` مع `chain` = `null`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":2}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":1}]]},{"name":"PrintReversed","vars":[["chain",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `chain == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"نخرج من العملية `PrintReversed`.","o":0},
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`PrintReversed\` مع \`chain\` = الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
+{"l":3,"n":"الشرط \`chain == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`PrintReversed\` مع \`chain\` = الخلية التي قيمتها \`15\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`chain == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`PrintReversed\` مع \`chain\` = الخلية التي قيمتها \`17\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":2}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط \`chain == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`PrintReversed\` مع \`chain\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":2}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":1}]]},{"name":"PrintReversed","vars":[["chain",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`chain == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`PrintReversed\`.","o":0},
 {"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":2}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":1}]]}]},
-{"l":6,"n":"نطبع: `17 ` (بلا سطر جديد).","o":3},
-{"l":7,"n":"تنتهي العملية `PrintReversed` ونعود إلى من استدعاها.","o":3},
+{"l":6,"n":"نطبع: \`17 \` (بلا سطر جديد).","o":3},
+{"l":7,"n":"تنتهي العملية \`PrintReversed\` ونعود إلى من استدعاها.","o":3},
 {"l":5,"n":"","o":3,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":2}]]}]},
-{"l":6,"n":"نطبع: `15 ` (بلا سطر جديد).","o":6},
-{"l":7,"n":"تنتهي العملية `PrintReversed` ونعود إلى من استدعاها.","o":6},
+{"l":6,"n":"نطبع: \`15 \` (بلا سطر جديد).","o":6},
+{"l":7,"n":"تنتهي العملية \`PrintReversed\` ونعود إلى من استدعاها.","o":6},
 {"l":5,"n":"","o":6,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":3}]]}]},
-{"l":6,"n":"نطبع: `13 ` (بلا سطر جديد).","o":9},
-{"l":7,"n":"تنتهي العملية `PrintReversed` ونعود إلى من استدعاها.","o":9},
+{"l":6,"n":"نطبع: \`13 \` (بلا سطر جديد).","o":9},
+{"l":7,"n":"تنتهي العملية \`PrintReversed\` ونعود إلى من استدعاها.","o":9},
 {"l":0,"n":"انتهى التنفيذ.","o":9,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]}]}
-]
+]`)
         }
        },
        "fallback": {
@@ -842,6 +3802,43 @@ const m08: ContentModule = {
        "language": "csharp",
        "dir": "ltr",
        "code": "public static void Mix(Stack<int> s, Queue<int> q)\n{\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        if (x % 2 == 0)\n            q.Insert(x);\n        else\n            q.Insert(q.Remove());\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l02-p01-d02",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المبنيان قبل الاستدعاء",
+       "description": "ارسم في دفترك جدولًا من ثلاثة أعمدة: القيمة التي خرجت، زوجية أم فردية، الدور بعد الخطوة.",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "stack",
+          "items": [
+           5,
+           2,
+           7,
+           4
+          ],
+          "label": "الراصّة \u2066s\u2069: الرأس 5"
+         },
+         {
+          "kind": "queue",
+          "items": [
+           1,
+           3
+          ],
+          "label": "الدور \u2066q\u2069: الرأس 1"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: راصّة من الرأس إلى القاع: 5، 2، 7، 4 (الراصّة \u2066s\u2069: الرأس 5)؛ دور من الرأس إلى النهاية: 1، 3 (الدور \u2066q\u2069: الرأس 1)."
+       },
        "origin": "teacher-enrichment"
       },
       {
@@ -981,28 +3978,28 @@ const m08: ContentModule = {
          "program": "public static void Mix(Stack<int> s, Queue<int> q)\n{\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        if (x % 2 == 0)\n            q.Insert(x);\n        else\n            q.Insert(q.Remove());\n    }\n}\n\nstatic void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(4);\n    s.Push(7);\n    s.Push(2);\n    s.Push(5);\n    Queue<int> q = new Queue<int>();\n    q.Insert(1);\n    q.Insert(3);\n    Mix(s, q);\n    Console.WriteLine(q);\n}",
          "given": "الراصّة `s = [5,2,7,4]` والدور `q = [1,3]`، والاستدعاء `Mix(s, q)`.",
          "out": "[1,2,3,4]\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `Mix` مع `s` = الراصّة `[5,2,7,4]`، `q` = الدور `[1,3]`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"stack","items":["5","2","7","4"]},{"id":2,"k":"queue","items":["1","3"]}]},
-{"l":3,"n":"الشرط `!s.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":5,"n":"نُخرج `5` من رأس الراصّة `s`. `x = 5`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}],["x",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"stack","items":["2","7","4"]},{"id":2,"k":"queue","items":["1","3"]}]},
-{"l":6,"n":"الشرط `x % 2 == 0` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":9,"n":"نُخرج `1` من رأس الدور `q`. نُدخل `1` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"stack","items":["2","7","4"]},{"id":2,"k":"queue","items":["3","1"]}]},
-{"l":3,"n":"الشرط `!s.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"نُخرج `2` من رأس الراصّة `s`. `x = 2`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]}],"h":[{"id":1,"k":"stack","items":["7","4"]},{"id":2,"k":"queue","items":["3","1"]}]},
-{"l":6,"n":"الشرط `x % 2 == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"نُدخل `2` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"stack","items":["7","4"]},{"id":2,"k":"queue","items":["3","1","2"]}]},
-{"l":3,"n":"الشرط `!s.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"نُخرج `7` من رأس الراصّة `s`. `x = 7`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}],["x",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"stack","items":["4"]},{"id":2,"k":"queue","items":["3","1","2"]}]},
-{"l":6,"n":"الشرط `x % 2 == 0` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":9,"n":"نُخرج `3` من رأس الدور `q`. نُدخل `3` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"stack","items":["4"]},{"id":2,"k":"queue","items":["1","2","3"]}]},
-{"l":3,"n":"الشرط `!s.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"نُخرج `4` من رأس الراصّة `s`. `x = 4`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}],["x",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"queue","items":["1","2","3"]}]},
-{"l":6,"n":"الشرط `x % 2 == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"نُدخل `4` إلى نهاية الدور `q`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"queue","items":["1","2","3","4"]}]},
-{"l":3,"n":"الشرط `!s.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]},
-{"l":11,"n":"تنتهي العملية `Mix` ونعود إلى من استدعاها.","o":0},
-{"l":0,"n":"نطبع: `[1,2,3,4]`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Mix\` مع \`s\` = الراصّة \`[5,2,7,4]\`، \`q\` = الدور \`[1,3]\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"stack","items":["5","2","7","4"]},{"id":2,"k":"queue","items":["1","3"]}]},
+{"l":3,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":5,"n":"نُخرج \`5\` من رأس الراصّة \`s\`. \`x = 5\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}],["x",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"stack","items":["2","7","4"]},{"id":2,"k":"queue","items":["1","3"]}]},
+{"l":6,"n":"الشرط \`x % 2 == 0\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":9,"n":"نُخرج \`1\` من رأس الدور \`q\`. نُدخل \`1\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"stack","items":["2","7","4"]},{"id":2,"k":"queue","items":["3","1"]}]},
+{"l":3,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"نُخرج \`2\` من رأس الراصّة \`s\`. \`x = 2\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]}],"h":[{"id":1,"k":"stack","items":["7","4"]},{"id":2,"k":"queue","items":["3","1"]}]},
+{"l":6,"n":"الشرط \`x % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"نُدخل \`2\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"stack","items":["7","4"]},{"id":2,"k":"queue","items":["3","1","2"]}]},
+{"l":3,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"نُخرج \`7\` من رأس الراصّة \`s\`. \`x = 7\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}],["x",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"stack","items":["4"]},{"id":2,"k":"queue","items":["3","1","2"]}]},
+{"l":6,"n":"الشرط \`x % 2 == 0\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":9,"n":"نُخرج \`3\` من رأس الدور \`q\`. نُدخل \`3\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"stack","items":["4"]},{"id":2,"k":"queue","items":["1","2","3"]}]},
+{"l":3,"n":"الشرط \`!s.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"نُخرج \`4\` من رأس الراصّة \`s\`. \`x = 4\`.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}],["x",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"queue","items":["1","2","3"]}]},
+{"l":6,"n":"الشرط \`x % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"نُدخل \`4\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"stack","items":[]},{"id":2,"k":"queue","items":["1","2","3","4"]}]},
+{"l":3,"n":"الشرط \`!s.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]},{"name":"Mix","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]},
+{"l":11,"n":"تنتهي العملية \`Mix\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[1,2,3,4]\`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["s",{"t":"ref","id":1}],["q",{"t":"ref","id":2}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -1231,39 +4228,39 @@ const m08: ContentModule = {
           ],
           "returns": []
          },
-         "steps": [
-{"l":1,"n":"تبدأ العملية `Fill` مع `bt` = الخلية التي قيمتها `50`، `s` = الراصّة `[]`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"70","l":null,"r":null},{"id":3,"k":"bin","v":"50","l":1,"r":2},{"id":4,"k":"stack","items":[]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `Fill` مع `bt` = الخلية التي قيمتها `30`، `s` = الراصّة `[]`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":1}],["s",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `Fill` مع `bt` = `null`، `s` = الراصّة `[]`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":1}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"null"}],["s",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"نخرج من العملية `Fill`.","o":0},
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Fill\` مع \`bt\` = الخلية التي قيمتها \`50\`، \`s\` = الراصّة \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"70","l":null,"r":null},{"id":3,"k":"bin","v":"50","l":1,"r":2},{"id":4,"k":"stack","items":[]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Fill\` مع \`bt\` = الخلية التي قيمتها \`30\`، \`s\` = الراصّة \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":1}],["s",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Fill\` مع \`bt\` = \`null\`، \`s\` = الراصّة \`[]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":1}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"null"}],["s",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`Fill\`.","o":0},
 {"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":1}],["s",{"t":"ref","id":4}]]}]},
-{"l":6,"n":"نُدخل `30` إلى رأس الراصّة `s`.","o":0,"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"70","l":null,"r":null},{"id":3,"k":"bin","v":"50","l":1,"r":2},{"id":4,"k":"stack","items":["30"]}]},
-{"l":1,"n":"تبدأ العملية `Fill` مع `bt` = `null`، `s` = الراصّة `[30]`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":1}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"null"}],["s",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"نخرج من العملية `Fill`.","o":0},
+{"l":6,"n":"نُدخل \`30\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"70","l":null,"r":null},{"id":3,"k":"bin","v":"50","l":1,"r":2},{"id":4,"k":"stack","items":["30"]}]},
+{"l":1,"n":"تبدأ العملية \`Fill\` مع \`bt\` = \`null\`، \`s\` = الراصّة \`[30]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":1}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"null"}],["s",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`Fill\`.","o":0},
 {"l":7,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":1}],["s",{"t":"ref","id":4}]]}]},
-{"l":8,"n":"تنتهي العملية `Fill` ونعود إلى من استدعاها.","o":0},
+{"l":8,"n":"تنتهي العملية \`Fill\` ونعود إلى من استدعاها.","o":0},
 {"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]}]},
-{"l":6,"n":"نُدخل `50` إلى رأس الراصّة `s`.","o":0,"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"70","l":null,"r":null},{"id":3,"k":"bin","v":"50","l":1,"r":2},{"id":4,"k":"stack","items":["50","30"]}]},
-{"l":1,"n":"تبدأ العملية `Fill` مع `bt` = الخلية التي قيمتها `70`، `s` = الراصّة `[50,30]`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":2}],["s",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `Fill` مع `bt` = `null`، `s` = الراصّة `[50,30]`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":2}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"null"}],["s",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"نخرج من العملية `Fill`.","o":0},
+{"l":6,"n":"نُدخل \`50\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"70","l":null,"r":null},{"id":3,"k":"bin","v":"50","l":1,"r":2},{"id":4,"k":"stack","items":["50","30"]}]},
+{"l":1,"n":"تبدأ العملية \`Fill\` مع \`bt\` = الخلية التي قيمتها \`70\`، \`s\` = الراصّة \`[50,30]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":2}],["s",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Fill\` مع \`bt\` = \`null\`، \`s\` = الراصّة \`[50,30]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":2}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"null"}],["s",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`Fill\`.","o":0},
 {"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":2}],["s",{"t":"ref","id":4}]]}]},
-{"l":6,"n":"نُدخل `70` إلى رأس الراصّة `s`.","o":0,"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"70","l":null,"r":null},{"id":3,"k":"bin","v":"50","l":1,"r":2},{"id":4,"k":"stack","items":["70","50","30"]}]},
-{"l":1,"n":"تبدأ العملية `Fill` مع `bt` = `null`، `s` = الراصّة `[70,50,30]`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":2}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"null"}],["s",{"t":"ref","id":4}]]}]},
-{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"نخرج من العملية `Fill`.","o":0},
+{"l":6,"n":"نُدخل \`70\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"70","l":null,"r":null},{"id":3,"k":"bin","v":"50","l":1,"r":2},{"id":4,"k":"stack","items":["70","50","30"]}]},
+{"l":1,"n":"تبدأ العملية \`Fill\` مع \`bt\` = \`null\`، \`s\` = الراصّة \`[70,50,30]\`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":2}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"null"}],["s",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`bt == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"نخرج من العملية \`Fill\`.","o":0},
 {"l":7,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":2}],["s",{"t":"ref","id":4}]]}]},
-{"l":8,"n":"تنتهي العملية `Fill` ونعود إلى من استدعاها.","o":0},
+{"l":8,"n":"تنتهي العملية \`Fill\` ونعود إلى من استدعاها.","o":0},
 {"l":7,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]}]},
-{"l":8,"n":"تنتهي العملية `Fill` ونعود إلى من استدعاها.","o":0},
-{"l":0,"n":"نطبع: `[70,50,30]`. انتهى التنفيذ.","o":11,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]}]}
-]
+{"l":8,"n":"تنتهي العملية \`Fill\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[70,50,30]\`. انتهى التنفيذ.","o":11,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -1393,32 +4390,32 @@ const m08: ContentModule = {
          "program": "public static Queue<int> Merge(Queue<int> q1, Queue<int> q2)\n{\n    Queue<int> res = new Queue<int>();\n    while (!q1.IsEmpty() && !q2.IsEmpty())\n    {\n        if (q1.Head() <= q2.Head())\n            res.Insert(q1.Remove());\n        else\n            res.Insert(q2.Remove());\n    }\n    while (!q1.IsEmpty())\n        res.Insert(q1.Remove());\n    while (!q2.IsEmpty())\n        res.Insert(q2.Remove());\n    return res;\n}\n\nstatic void Main()\n{\n    Queue<int> q1 = new Queue<int>();\n    q1.Insert(1);\n    q1.Insert(4);\n    q1.Insert(9);\n    Queue<int> q2 = new Queue<int>();\n    q2.Insert(2);\n    q2.Insert(3);\n    q2.Insert(10);\n    Queue<int> res = Merge(q1, q2);\n    Console.WriteLine(res);\n}",
          "given": "الدوران `q1 = [1,4,9]` و `q2 = [2,3,10]`، والاستدعاء `Merge(q1, q2)`.",
          "out": "[1,2,3,4,9,10]\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `Merge` مع `q1` = الدور `[1,4,9]`، `q2` = الدور `[2,3,10]`.","o":0,"f":[{"name":"Main","vars":[["q1",{"t":"ref","id":1}],["q2",{"t":"ref","id":2}]]},{"name":"Merge","vars":[["q1",{"t":"ref","id":1}],["q2",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"queue","items":["1","4","9"]},{"id":2,"k":"queue","items":["2","3","10"]}]},
-{"l":3,"n":"ننشئ دورًا فارغًا باسم `res`.","o":0,"f":[{"name":"Main","vars":[["q1",{"t":"ref","id":1}],["q2",{"t":"ref","id":2}]]},{"name":"Merge","vars":[["q1",{"t":"ref","id":1}],["q2",{"t":"ref","id":2}],["res",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"queue","items":["1","4","9"]},{"id":2,"k":"queue","items":["2","3","10"]},{"id":3,"k":"queue","items":[]}]},
-{"l":4,"n":"الشرط `!q1.IsEmpty() && !q2.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"رأس الدور `q1` هو `1` (لا يخرج). رأس الدور `q2` هو `2` (لا يخرج). الشرط `q1.Head() <= q2.Head()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"نُخرج `1` من رأس الدور `q1`. نُدخل `1` إلى نهاية الدور `res`.","o":0,"h":[{"id":1,"k":"queue","items":["4","9"]},{"id":2,"k":"queue","items":["2","3","10"]},{"id":3,"k":"queue","items":["1"]}]},
-{"l":4,"n":"الشرط `!q1.IsEmpty() && !q2.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"رأس الدور `q1` هو `4` (لا يخرج). رأس الدور `q2` هو `2` (لا يخرج). الشرط `q1.Head() <= q2.Head()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":9,"n":"نُخرج `2` من رأس الدور `q2`. نُدخل `2` إلى نهاية الدور `res`.","o":0,"h":[{"id":1,"k":"queue","items":["4","9"]},{"id":2,"k":"queue","items":["3","10"]},{"id":3,"k":"queue","items":["1","2"]}]},
-{"l":4,"n":"الشرط `!q1.IsEmpty() && !q2.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"رأس الدور `q1` هو `4` (لا يخرج). رأس الدور `q2` هو `3` (لا يخرج). الشرط `q1.Head() <= q2.Head()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":9,"n":"نُخرج `3` من رأس الدور `q2`. نُدخل `3` إلى نهاية الدور `res`.","o":0,"h":[{"id":1,"k":"queue","items":["4","9"]},{"id":2,"k":"queue","items":["10"]},{"id":3,"k":"queue","items":["1","2","3"]}]},
-{"l":4,"n":"الشرط `!q1.IsEmpty() && !q2.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"رأس الدور `q1` هو `4` (لا يخرج). رأس الدور `q2` هو `10` (لا يخرج). الشرط `q1.Head() <= q2.Head()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"نُخرج `4` من رأس الدور `q1`. نُدخل `4` إلى نهاية الدور `res`.","o":0,"h":[{"id":1,"k":"queue","items":["9"]},{"id":2,"k":"queue","items":["10"]},{"id":3,"k":"queue","items":["1","2","3","4"]}]},
-{"l":4,"n":"الشرط `!q1.IsEmpty() && !q2.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"رأس الدور `q1` هو `9` (لا يخرج). رأس الدور `q2` هو `10` (لا يخرج). الشرط `q1.Head() <= q2.Head()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"نُخرج `9` من رأس الدور `q1`. نُدخل `9` إلى نهاية الدور `res`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":["10"]},{"id":3,"k":"queue","items":["1","2","3","4","9"]}]},
-{"l":4,"n":"الشرط `!q1.IsEmpty() && !q2.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":11,"n":"الشرط `!q1.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":13,"n":"الشرط `!q2.IsEmpty()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":14,"n":"نُخرج `10` من رأس الدور `q2`. نُدخل `10` إلى نهاية الدور `res`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":[]},{"id":3,"k":"queue","items":["1","2","3","4","9","10"]}]},
-{"l":13,"n":"الشرط `!q2.IsEmpty()` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":15,"n":"العملية `Merge` تُعيد الدور `[1,2,3,4,9,10]`.","o":0},
-{"l":0,"n":"نطبع: `[1,2,3,4,9,10]`. انتهى التنفيذ.","o":15,"f":[{"name":"Main","vars":[["q1",{"t":"ref","id":1}],["q2",{"t":"ref","id":2}],["res",{"t":"ref","id":3}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Merge\` مع \`q1\` = الدور \`[1,4,9]\`، \`q2\` = الدور \`[2,3,10]\`.","o":0,"f":[{"name":"Main","vars":[["q1",{"t":"ref","id":1}],["q2",{"t":"ref","id":2}]]},{"name":"Merge","vars":[["q1",{"t":"ref","id":1}],["q2",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"queue","items":["1","4","9"]},{"id":2,"k":"queue","items":["2","3","10"]}]},
+{"l":3,"n":"ننشئ دورًا فارغًا باسم \`res\`.","o":0,"f":[{"name":"Main","vars":[["q1",{"t":"ref","id":1}],["q2",{"t":"ref","id":2}]]},{"name":"Merge","vars":[["q1",{"t":"ref","id":1}],["q2",{"t":"ref","id":2}],["res",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"queue","items":["1","4","9"]},{"id":2,"k":"queue","items":["2","3","10"]},{"id":3,"k":"queue","items":[]}]},
+{"l":4,"n":"الشرط \`!q1.IsEmpty() && !q2.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"رأس الدور \`q1\` هو \`1\` (لا يخرج). رأس الدور \`q2\` هو \`2\` (لا يخرج). الشرط \`q1.Head() <= q2.Head()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"نُخرج \`1\` من رأس الدور \`q1\`. نُدخل \`1\` إلى نهاية الدور \`res\`.","o":0,"h":[{"id":1,"k":"queue","items":["4","9"]},{"id":2,"k":"queue","items":["2","3","10"]},{"id":3,"k":"queue","items":["1"]}]},
+{"l":4,"n":"الشرط \`!q1.IsEmpty() && !q2.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"رأس الدور \`q1\` هو \`4\` (لا يخرج). رأس الدور \`q2\` هو \`2\` (لا يخرج). الشرط \`q1.Head() <= q2.Head()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":9,"n":"نُخرج \`2\` من رأس الدور \`q2\`. نُدخل \`2\` إلى نهاية الدور \`res\`.","o":0,"h":[{"id":1,"k":"queue","items":["4","9"]},{"id":2,"k":"queue","items":["3","10"]},{"id":3,"k":"queue","items":["1","2"]}]},
+{"l":4,"n":"الشرط \`!q1.IsEmpty() && !q2.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"رأس الدور \`q1\` هو \`4\` (لا يخرج). رأس الدور \`q2\` هو \`3\` (لا يخرج). الشرط \`q1.Head() <= q2.Head()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":9,"n":"نُخرج \`3\` من رأس الدور \`q2\`. نُدخل \`3\` إلى نهاية الدور \`res\`.","o":0,"h":[{"id":1,"k":"queue","items":["4","9"]},{"id":2,"k":"queue","items":["10"]},{"id":3,"k":"queue","items":["1","2","3"]}]},
+{"l":4,"n":"الشرط \`!q1.IsEmpty() && !q2.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"رأس الدور \`q1\` هو \`4\` (لا يخرج). رأس الدور \`q2\` هو \`10\` (لا يخرج). الشرط \`q1.Head() <= q2.Head()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"نُخرج \`4\` من رأس الدور \`q1\`. نُدخل \`4\` إلى نهاية الدور \`res\`.","o":0,"h":[{"id":1,"k":"queue","items":["9"]},{"id":2,"k":"queue","items":["10"]},{"id":3,"k":"queue","items":["1","2","3","4"]}]},
+{"l":4,"n":"الشرط \`!q1.IsEmpty() && !q2.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"رأس الدور \`q1\` هو \`9\` (لا يخرج). رأس الدور \`q2\` هو \`10\` (لا يخرج). الشرط \`q1.Head() <= q2.Head()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"نُخرج \`9\` من رأس الدور \`q1\`. نُدخل \`9\` إلى نهاية الدور \`res\`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":["10"]},{"id":3,"k":"queue","items":["1","2","3","4","9"]}]},
+{"l":4,"n":"الشرط \`!q1.IsEmpty() && !q2.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":11,"n":"الشرط \`!q1.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":13,"n":"الشرط \`!q2.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":14,"n":"نُخرج \`10\` من رأس الدور \`q2\`. نُدخل \`10\` إلى نهاية الدور \`res\`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":[]},{"id":3,"k":"queue","items":["1","2","3","4","9","10"]}]},
+{"l":13,"n":"الشرط \`!q2.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":15,"n":"العملية \`Merge\` تُعيد الدور \`[1,2,3,4,9,10]\`.","o":0},
+{"l":0,"n":"نطبع: \`[1,2,3,4,9,10]\`. انتهى التنفيذ.","o":15,"f":[{"name":"Main","vars":[["q1",{"t":"ref","id":1}],["q2",{"t":"ref","id":2}],["res",{"t":"ref","id":3}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -1533,34 +4530,34 @@ const m08: ContentModule = {
          "program": "public static bool IsPalindrome(Node<int> chain)\n{\n    Stack<int> s = new Stack<int>();\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        s.Push(pos.GetValue());\n        pos = pos.GetNext();\n    }\n    pos = chain;\n    while (pos != null)\n    {\n        if (pos.GetValue() != s.Pop())\n            return false;\n        pos = pos.GetNext();\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> chain = new Node<int>(1, new Node<int>(2, new Node<int>(1)));\n    Console.WriteLine(IsPalindrome(chain));\n}",
          "given": "السلسلة `1 → 2 → 1 → null`، والاستدعاء `IsPalindrome(chain)`.",
          "out": "True\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `IsPalindrome` مع `chain` = الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2}]},
-{"l":3,"n":"ننشئ راصّة فارغة باسم `s`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":[]}]},
-{"l":4,"n":"`pos` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":3}]]}]},
-{"l":5,"n":"الشرط `pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"نُدخل `1` إلى رأس الراصّة `s`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":["1"]}]},
-{"l":8,"n":"`pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"الشرط `pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"نُدخل `2` إلى رأس الراصّة `s`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":["2","1"]}]},
-{"l":8,"n":"`pos` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"نُدخل `1` إلى رأس الراصّة `s`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":["1","2","1"]}]},
-{"l":8,"n":"`pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":10,"n":"`pos` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":3}]]}]},
-{"l":11,"n":"الشرط `pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":13,"n":"نُخرج `1` من رأس الراصّة `s`. الشرط `pos.GetValue() != s.Pop()` غير صحيح: نتخطّى ما بعد `if`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":["2","1"]}]},
-{"l":15,"n":"`pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":2}]]}]},
-{"l":11,"n":"الشرط `pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":13,"n":"نُخرج `2` من رأس الراصّة `s`. الشرط `pos.GetValue() != s.Pop()` غير صحيح: نتخطّى ما بعد `if`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":["1"]}]},
-{"l":15,"n":"`pos` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":1}]]}]},
-{"l":11,"n":"الشرط `pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":13,"n":"نُخرج `1` من رأس الراصّة `s`. الشرط `pos.GetValue() != s.Pop()` غير صحيح: نتخطّى ما بعد `if`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":[]}]},
-{"l":15,"n":"`pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"null"}]]}]},
-{"l":11,"n":"الشرط `pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":17,"n":"العملية `IsPalindrome` تُعيد `true`.","o":0},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsPalindrome\` مع \`chain\` = الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2}]},
+{"l":3,"n":"ننشئ راصّة فارغة باسم \`s\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":[]}]},
+{"l":4,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُدخل \`1\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":["1"]}]},
+{"l":8,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُدخل \`2\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":["2","1"]}]},
+{"l":8,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نُدخل \`1\` إلى رأس الراصّة \`s\`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":["1","2","1"]}]},
+{"l":8,"n":"\`pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":10,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":3}]]}]},
+{"l":11,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`1\` من رأس الراصّة \`s\`. الشرط \`pos.GetValue() != s.Pop()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":["2","1"]}]},
+{"l":15,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":2}]]}]},
+{"l":11,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`2\` من رأس الراصّة \`s\`. الشرط \`pos.GetValue() != s.Pop()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":["1"]}]},
+{"l":15,"n":"\`pos\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"ref","id":1}]]}]},
+{"l":11,"n":"الشرط \`pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":13,"n":"نُخرج \`1\` من رأس الراصّة \`s\`. الشرط \`pos.GetValue() != s.Pop()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"stack","items":[]}]},
+{"l":15,"n":"\`pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"IsPalindrome","vars":[["chain",{"t":"ref","id":3}],["s",{"t":"ref","id":4}],["pos",{"t":"null"}]]}]},
+{"l":11,"n":"الشرط \`pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":17,"n":"العملية \`IsPalindrome\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2}]}
+]`)
         }
        },
        "fallback": {
