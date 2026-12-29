@@ -76,7 +76,7 @@ const m28: ContentModule = {
               rows: [
                 ["IP — عنوان الجهاز", "عنوان منطقي بطول 32 bit يحدّد الجهاز"],
                 ["IP خاص Private", "10.x · 172.16–31 · 192.168 (داخل الشبكة فقط)"],
-                ["MAC — عنوان البطاقة", "عنوان فيزيائي ثابت 48 bit = 6 أزواج Hex"],
+                ["MAC — عنوان البطاقة", "عنوان فيزيائي ثابت ‎48 bit = 6 أزواج Hex"],
                 ["Subnet Mask — القناع", "يقسّم العنوان إلى جزء شبكة وجزء أجهزة"],
                 ["Gateway — البوابة", "مَخرج الشبكة إلى الإنترنت = عنوان الراوتر"],
               ],
@@ -112,7 +112,7 @@ const m28: ContentModule = {
               id: "m28-l01-p01-q1", type: "practice", origin: "teacher-enrichment",
               question: {
                 kind: "multipleChoice", prompt: "ما طول عنوان MAC بحسب جدول الكتاب؟",
-                options: [opt("m28-l01-p01-q1-a", "48 bit = 6 أزواج Hex", true), opt("m28-l01-p01-q1-b", "32 bit = 4 خانات عشرية"), opt("m28-l01-p01-q1-c", "128 bit = 8 مجموعات")],
+                options: [opt("m28-l01-p01-q1-a", "‎48 bit = 6 أزواج Hex", true), opt("m28-l01-p01-q1-b", "‎32 bit = 4 خانات عشرية"), opt("m28-l01-p01-q1-c", "‎128 bit = 8 مجموعات")],
                 feedback: {
                   hints: ["سطر «MAC — عنوان البطاقة» في الجدول.", "عنوان فيزيائي ثابت من ستة أزواج."],
                   correctFeedback: "صحيح — 48 bit تُكتب ستة أزواج Hex.",
@@ -170,7 +170,7 @@ const m28: ContentModule = {
               question: {
                 kind: "shortInput", prompt: "كم عدد الأجهزة القابلة للاستخدام في شبكة من الفئة C بحسب الجدول؟ (رقم)", answer: "254",
                 feedback: {
-                  hints: ["العمود الأخير في الجدول، سطر Class C.", "الفئة C قناعها /24 فيبقى 8 بتات للأجهزة."],
+                  hints: ["العمود الأخير في الجدول، سطر Class C.", "الفئة C قناعها ‎/24 فيبقى 8 بتات للأجهزة."],
                   correctFeedback: "صحيح — 254 جهازًا.",
                   incorrectFeedback: "افحص سطر Class C: 2^8 − 2 = 254.",
                   explanation: "ثماني بتات للأجهزة تعطي 256 عنوانًا، نطرح عنوان الشبكة وعنوان البث فيبقى 254.",
@@ -786,7 +786,7 @@ const m28: ContentModule = {
               visualId: "791381/m28/subnetting-walkthrough", motion: true,
               source: src(242),
               title: "مخطط: مثال التجزئة 192.168.1.25/24",
-              alt: "مخطط يفصل مثال الكتاب 192.168.1.25/24 إلى جزء الشبكة وجزء الجهاز عند البادئة، ويعرض النتائج: الشبكة 192.168.1.0 وأول جهاز .1 وآخر جهاز .254 والبث .255.",
+              alt: "مخطط يفصل مثال الكتاب 192.168.1.25/24 إلى جزء الشبكة وجزء الجهاز عند البادئة، ويعرض النتائج: الشبكة 192.168.1.0 وأول جهاز ‎.1 وآخر جهاز ‎.254 والبث ‎.255.",
               caption: "‏نصفّر جزء الجهاز للشبكة ونملؤه بـ 255 للبث.",
             },
             {
@@ -801,7 +801,7 @@ const m28: ContentModule = {
                   hints: ["السطر الثاني في الجدول، العمود الأخير.", "املأ الخانتين الأخيرتين بـ 255."],
                   correctFeedback: "صحيح — 172.16.255.255.",
                   incorrectFeedback: "افحص طريقة الحل: البث = ملء جزء الأجهزة بـ 1، أي 255 في الخانتين الأخيرتين.",
-                  explanation: "مع /16 يبقى 16 بت للأجهزة، فالبث 172.16.255.255 وآخر جهاز 172.16.255.254.",
+                  explanation: "مع ‎/16 يبقى 16 بت للأجهزة، فالبث 172.16.255.255 وآخر جهاز 172.16.255.254.",
                 },
               },
             },
@@ -813,7 +813,7 @@ const m28: ContentModule = {
                   hints: ["السطر الأول في الجدول.", "الشبكة 10.0.0.0 زائد واحد."],
                   correctFeedback: "صحيح — 10.0.0.1.",
                   incorrectFeedback: "افحص الخطوة 2 من طريقة الحل: أول جهاز = الشبكة + 1.",
-                  explanation: "مع /8 تُصفَّر الخانات الثلاث الأخيرة للشبكة 10.0.0.0، فأول جهاز 10.0.0.1.",
+                  explanation: "مع ‎/8 تُصفَّر الخانات الثلاث الأخيرة للشبكة 10.0.0.0، فأول جهاز 10.0.0.1.",
                 },
               },
             },
@@ -836,7 +836,7 @@ const m28: ContentModule = {
               caption: "القناع ومقابله",
               headers: ["Subnet Mask", "Wildcard", "المعنى"],
               columnDirs: ["ltr", "ltr", "rtl"],
-              rows: [["255.255.255.255", "0.0.0.0", "جهاز واحد"], ["255.255.255.0", "0.0.0.255", "شبكة /24"], ["255.255.0.0", "0.0.255.255", "شبكة /16"], ["0.0.0.0", "255.255.255.255", "أي عنوان"]],
+              rows: [["255.255.255.255", "0.0.0.0", "جهاز واحد"], ["255.255.255.0", "0.0.0.255", "شبكة ‎/24"], ["255.255.0.0", "0.0.255.255", "شبكة ‎/16"], ["0.0.0.0", "255.255.255.255", "أي عنوان"]],
             },
             {
               id: "m28-l03-p03-rule", type: "callout", origin: "book", kind: "important", title: "القاعدة",
@@ -873,7 +873,7 @@ const m28: ContentModule = {
                   hints: ["السطر الثالث في الجدول.", "اطرح كل خانة من 255."],
                   correctFeedback: "صحيح — 0.0.255.255.",
                   incorrectFeedback: "افحص القاعدة: 255 − 255 = 0 للخانتين الأوليين، و 255 − 0 = 255 للخانتين الأخيرتين.",
-                  explanation: "قناع /16 يقابله wildcard 0.0.255.255 وهو ما يُكتب في OSPF لشبكة /16.",
+                  explanation: "قناع ‎/16 يقابله wildcard 0.0.255.255 وهو ما يُكتب في OSPF لشبكة ‎/16.",
                 },
               },
             },
@@ -913,8 +913,8 @@ const m28: ContentModule = {
               visualId: "791381/m28/ipv6-summary", motion: false,
               source: src(244),
               title: "مخطط: IPv6 — البنية والتصغير",
-              alt: "مخطط يلخّص IPv6: الطول 128 bit في 8 مجموعات Hextet، بادئة /64، ومثال التصغير 2001:0DB8...0001 ثم 2001:DB8:0:0:0:0:0:1 ثم 2001:DB8::1، مع العناوين الخاصة ولا Broadcast.",
-              caption: "‏128 bit · 8 Hextets · /64 · التصغير بـ :: مرة واحدة.",
+              alt: "مخطط يلخّص IPv6: الطول 128 bit في 8 مجموعات Hextet، بادئة ‎/64، ومثال التصغير 2001:0DB8...0001 ثم 2001:DB8:0:0:0:0:0:1 ثم 2001:DB8::1، مع العناوين الخاصة ولا Broadcast.",
+              caption: "‏‎128 bit · 8 Hextets · ‎/64 · التصغير بـ :: مرة واحدة.",
             },
             {
               id: "m28-l03-p04-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
@@ -1856,9 +1856,9 @@ const m28: ContentModule = {
                 startMode: "global",
                 intro: "أنت في وضع الإعداد العام. اكتب القائمتين كما في الكتاب، ثم طبّق القائمة 10 خروجًا على g0/0 والقائمة 100 دخولًا على g0/1.",
                 goals: [
-                  { id: "g-std", label: "القائمة 10 تسمح لـ 192.168.1.0 0.0.0.255", condition: { kind: "acl", number: 10, prop: "entry", value: "permit 192.168.1.0 0.0.0.255" } },
+                  { id: "g-std", label: "القائمة 10 تسمح لـ ‎192.168.1.0 0.0.0.255", condition: { kind: "acl", number: 10, prop: "entry", value: "permit 192.168.1.0 0.0.0.255" } },
                   { id: "g-std-apply", label: "القائمة 10 مطبّقة خروجًا على g0/0", condition: { kind: "interface", name: "g0/0", prop: "accessGroup", value: "10 out" } },
-                  { id: "g-ext", label: "القائمة 100 تسمح بـ tcp من 192.168.1.0 0.0.0.255 إلى any على المنفذ 80", condition: { kind: "acl", number: 100, prop: "entry", value: "permit tcp 192.168.1.0 0.0.0.255 any eq 80" } },
+                  { id: "g-ext", label: "القائمة 100 تسمح بـ tcp من ‎192.168.1.0 0.0.0.255 إلى any على المنفذ 80", condition: { kind: "acl", number: 100, prop: "entry", value: "permit tcp 192.168.1.0 0.0.0.255 any eq 80" } },
                   { id: "g-ext-apply", label: "القائمة 100 مطبّقة دخولًا على g0/1", condition: { kind: "interface", name: "g0/1", prop: "accessGroup", value: "100 in" } },
                 ],
                 hints: ["القوائم تُكتب في الإعداد العام، والتطبيق ip access-group داخل المنفذ.", "القائمة الموسّعة: access-list 100 permit tcp 192.168.1.0 0.0.0.255 any eq 80."],
@@ -1904,7 +1904,7 @@ const m28: ContentModule = {
               rows: [
                 ["NAT", "تحويل عناوين IP الداخلية (خاص) إلى العامة"],
                 ["PAT", "عنوان عام واحد لعدة أجهزة باختلاف المنافذ (NAT + Ports)"],
-                ["APIPA", "عند فشل DHCP، يعطي الجهاز نفسه IP يبدأ بـ 169.254.x.x"],
+                ["APIPA", "عند فشل DHCP، يعطي الجهاز نفسه IP يبدأ بـ ‎169.254.x.x"],
               ],
             },
             {
@@ -2247,11 +2247,11 @@ const m28: ContentModule = {
             {
               id: "m28-l07-p05-r2", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "shortInput", prompt: "ما Wildcard الذي يكتبه الكتاب لشبكة /24 في أوامر OSPF و EIGRP و ACL؟", answer: "0.0.0.255",
+                kind: "shortInput", prompt: "ما Wildcard الذي يكتبه الكتاب لشبكة ‎/24 في أوامر OSPF و EIGRP و ACL؟", answer: "0.0.0.255",
                 feedback: {
                   hints: ["صفحة «قناع البدل Wildcard Mask».", "قناع 255.255.255.0 يقابله…"],
                   correctFeedback: "صحيح — 0.0.0.255.",
-                  incorrectFeedback: "افحص جدول Wildcard: شبكة /24 تقابل 0.0.0.255.",
+                  incorrectFeedback: "افحص جدول Wildcard: شبكة ‎/24 تقابل 0.0.0.255.",
                   explanation: "كل خانة في Wildcard = 255 − خانة القناع.",
                 },
               },

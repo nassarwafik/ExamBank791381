@@ -529,9 +529,9 @@ const m22: ContentModule = {
                 options: [opt("m22-l02-p04-q1-a", "إشارة لمشكلة في DHCP (عنوان APIPA)", true), opt("m22-l02-p04-q1-b", "أن DHCP نجح وأعطاه عنوانًا من النطاق"), opt("m22-l02-p04-q1-c", "أن العنوان مستثنى من التوزيع")],
                 feedback: {
                   hints: ["اقرأ صندوق «تذكّر».", "ما اسم العنوان الذي يأخذه الجهاز إذا فشل DHCP؟"],
-                  correctFeedback: "صحيح — 169.254.x.x عنوان APIPA، وهو إشارة لمشكلة في DHCP.",
-                  incorrectFeedback: "افحص صندوق «تذكّر»: «عنوان APIPA غالبًا يبدأ بـ 169.254.x.x».",
-                  explanation: "إذا فشل DHCP يأخذ الجهاز عنوان APIPA، فالعنوان 169.254.x.x يدل على أن التوزيع لم ينجح.",
+                  correctFeedback: "صحيح — ‎169.254.x.x عنوان APIPA، وهو إشارة لمشكلة في DHCP.",
+                  incorrectFeedback: "افحص صندوق «تذكّر»: «عنوان APIPA غالبًا يبدأ بـ ‎169.254.x.x».",
+                  explanation: "إذا فشل DHCP يأخذ الجهاز عنوان APIPA، فالعنوان ‎169.254.x.x يدل على أن التوزيع لم ينجح.",
                 },
               },
             },
@@ -798,7 +798,7 @@ const m22: ContentModule = {
                 kind: "trueFalse", prompt: "عنوان يبدأ بـ 169.254 على حاسوب يعني أن DHCP عمل بنجاح.", answer: false,
                 feedback: {
                   hints: ["صفحة «ملاحظات مهمة».", "ما اسم هذا العنوان؟"],
-                  correctFeedback: "صحيح — 169.254.x.x عنوان APIPA، وهو إشارة لمشكلة في DHCP.",
+                  correctFeedback: "صحيح — ‎169.254.x.x عنوان APIPA، وهو إشارة لمشكلة في DHCP.",
                   incorrectFeedback: "افحص صندوق «تذكّر» في صفحة الملاحظات المهمة.",
                   explanation: "إذا فشل DHCP يأخذ الجهاز عنوان APIPA الذي يبدأ بـ 169.254.",
                 },
