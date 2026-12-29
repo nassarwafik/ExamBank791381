@@ -24,7 +24,7 @@ describe("791381s m39 — quick revision", () => {
 
   it("the units 1–30 have one card each, in order, with the five parts", () => {
     const cards = m39.lessons.slice(0, 6).flatMap(l => l.pages);
-    expect(cards.map(p => (p.blocks.at(-1) as { reviewPageId: string }).reviewPageId.slice(8, 11))).toEqual(Array.from({ length: 30 }, (_, i) => "m" + String(i + 1).padStart(2, "0")));
+    expect(cards.map(p => (p.blocks.at(-1) as { reviewPageId: string }).reviewPageId.slice(8, 11))).toEqual(Array.from({ length: 30 }, (_, i) => i === 22 ? "m35" : "m" + String(i + 1).padStart(2, "0")));   // unit 23's question is about `restrict`, which the book explains in unit 35
     for (const p of cards) for (const part of ["التعريف:", "الفكرة:", "قواعد أساسية", "مثال:", "انتبه:"]) expect(text(p), p.id + " " + part).toContain(part);
   });
 
