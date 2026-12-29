@@ -1,7 +1,7 @@
 // BNET (docs/enterprise-bnet-excellence.md) — what the book adds around every question of the networks exams, kept apart from the exam files:
 //   • a one-line card (level, topic, skill) at the head of the page;
 //   • «مساعدة على مراحل» before the first answer: the idea, what is asked and the rule that fits it, the first step. They tell no answer
-//     (premium.test.ts compares them with the page's key). The fourth stage is the server's: the worked solution, sent only after an answer;
+//     (leaks.mjs compares them with the page's key). The fourth stage is the server's: the worked solution, sent only after an answer;
 //   • `after`: a common mistake and a way to verify, joined to ONE answer's explanation, so the server sends them with that answer only;
 //   • where the two teaching books explain it (topics.mjs), by the pages' published titles.
 // Nothing here moves a published id: an added block takes an id of its own (`-t01`, `-h01`), and `after` joins a text that is already there.

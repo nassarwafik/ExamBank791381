@@ -1,6 +1,6 @@
 // BNET (docs/enterprise-bnet-excellence.md) — the topics of the networks exams, and where the two teaching books explain each one: a concept page,
 // a solved or detailed page and a lab page of 791381, a summary sheet and a training sheet of 791381s. Text, not links: the platform has no link between
-// two books. Every page is named by its published title; premium.test.ts compares each one with the manifests of the two books.
+// two books. Every page is named by its published title; the test of BNET3 compares each one with the manifests of the two books.
 /** page of 791381 → [its unit, its title]. */
 export const TEACH = {
   "m02-l01-p01": ["الأعداد والموازين","تحويل من الثنائي للعشري"],
