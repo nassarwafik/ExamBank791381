@@ -163,7 +163,7 @@ describe("899371b — what the browser and the server are given", () => {
       // CS4: a worked program is an answer: none is served before the last check of its page is answered (a code block with a `Main` is always
       // the exam's own listing, or a listing to read in a similar question)
       const worked = (await loadBundledModuleContent(CID, m.id)).lessons.flatMap(l => l.pages.flatMap(p => p.blocks)).filter((b): b is Practice => b.type === "practice")
-        .flatMap(b => solutionParts(splitSolution(b.question.feedback!.explanation!).solution)).filter(x => x.kind === "code").map(x => x.text);
+        .flatMap(b => solutionParts(splitSolution(b.question.feedback!.explanation!).solution)).flatMap(x => (x.kind === "code" ? [x.text] : []));
       expect(worked.length, m.id).toBeGreaterThanOrEqual(6);
       const shown = new Set(blocks.filter(b => b.type === "code").map(b => b.code));
       for (const c of worked) { expect(shown.has(c), m.id).toBe(false); expect(text.includes(JSON.stringify(c).slice(1, -1)), m.id).toBe(false); }
