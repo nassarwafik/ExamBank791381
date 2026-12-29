@@ -10,7 +10,7 @@ type Block = { id: string; type: string; kind?: string; title?: string; origin: 
 type Page = { id: string; title: string; blocks: Block[] };
 const DIR = path.resolve(__dirname, "../../api/src/data/learning-content/899271");
 const PAGES: Page[] = fs.readdirSync(DIR).filter(f => /-m\d+\.json$/.test(f)).sort().flatMap(f => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")).lessons.flatMap((l: { pages: Page[] }) => l.pages));
-const bare = (s = "") => s.replace(/[\u2066\u2069]/g, "");
+const bare = (s = "") => s.replace(/[\u2066\u2069]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");   // EDU-17: a short run keeps its spaces from breaking (U+00A0, and U+2060 after «|» and «-»)
 const boxes = PAGES.flatMap(p => p.blocks.filter(b => b.type === "callout").map(b => ({ ...b, page: p.id.slice(7), name: bare(b.title) })));
 
 describe("one look for one meaning", () => {

@@ -14,7 +14,7 @@ type Block = { id: string; type: string; text?: string; origin: string; rows?: s
 type Page = { id: string; title: string; order: number; blocks: Block[] };
 const built = buildCourse() as { modules: { id: string; lessons: { title: string; pages: Page[] }[] }[]; raw: { pageId: string; block: Block }[] };
 const lessons = built.modules.flatMap(m => m.lessons.map(l => ({ m: m.id.slice(-3), ...l }))), pages = lessons.flatMap(l => l.pages);
-const bare = (s: string) => s.replace(/[\u2066-\u2069`*]/g, "");
+const bare = (s: string) => s.replace(/[\u2066-\u2069`*]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");   // EDU-17: a short run keeps its spaces from breaking (U+00A0, and U+2060 after «|» and «-»)
 const ids = LEVEL_PAGE_IDS as string[], ours = ids.map(id => pages.find(p => p.id === "899271-" + id)!);
 const count = (w: string, x: string) => [...w].filter(c => c === x).length;
 
