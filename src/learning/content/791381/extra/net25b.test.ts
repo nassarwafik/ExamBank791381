@@ -67,7 +67,7 @@ describe("NET2 / NET5 (b) — the blocks", () => {
       expect(f.hints, b.id).toHaveLength(2);
       for (const t of [f.correctFeedback, f.incorrectFeedback, f.explanation]) expect((t ?? "").length, b.id).toBeGreaterThan(20);
       // a typed answer never stands in a hint, nor in the block above the question
-      if (b.question.kind === "shortInput" && b.question.answer.length > 2) for (const h of f.hints!) expect(plain(h).includes(b.question.answer), b.id + " " + h).toBe(false);
+      if (b.question.kind === "shortInput" && b.question.answer!.length > 2) for (const h of f.hints!) expect(plain(h).includes(b.question.answer!), b.id + " " + h).toBe(false);
     }
   });
   it("a unit has every level, and the right option moves", () => {
@@ -96,7 +96,7 @@ describe("NET5 (b) — the answers, computed again", () => {
   it("same network or not, with the mask 255.255.255.0", () => {
     const x = q("m09-l02-p01-x01");
     if (x.kind !== "classify") throw new Error();
-    for (const i of x.items) { const [a, b] = plain(i.text).split(" و "); expect(x.assign[i.id].endsWith("g1"), i.text).toBe(net24(a) === net24(b)); }
+    for (const i of x.items) { const [a, b] = plain(i.text).split(" و "); expect(x.assign![i.id].endsWith("g1"), i.text).toBe(net24(a) === net24(b)); }
     expect(typed("m15-l01-p02-x02")).toBe(net24(/IPv4.*: (\S+)/.exec(code("m15-l01-p02-x01"))![1]));
     expect(net24("172.16.4.20") === net24("172.16.4.1") && net24("8.8.8.8") !== net24("172.16.4.20")).toBe(true);
   });

@@ -77,7 +77,7 @@ describe("L.6b — the server's verdict and feedback for every exercise of the b
     const { ctx, attempt } = server([...COURSE_CONTENT_MODULE_IDS[C]]);
     let selfChecks = 0;
     for (const a of all) {
-      const fb = a.block.type === "practice" ? a.block.question.feedback : a.block.type === "practice-table" ? a.block.feedback : undefined;
+      const fb: PracticeFeedback | undefined = a.block.type === "practice" ? a.block.question.feedback : a.block.type === "practice-table" ? a.block.feedback : undefined;
       const no = await attempt({ pageId: a.pageId, activityId: a.block.id, response: wrong(a.key) });
       expect(no.status, a.block.id).toBe(200);
       expect(no.jsonBody.correct, a.block.id).toBe(false);

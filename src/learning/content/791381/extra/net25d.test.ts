@@ -134,17 +134,17 @@ describe("NET2 / NET5 (d) — the numbers are computed again", () => {
     expect([16, 24].map(l => network("172.16.5.1", l) === network("172.16.200.1", l))).toEqual([true, false]);
     expect(right("m28-l03-p02-x02")).toBe("نعم في /16، ولا في /24");
     expect(typed("m28-l03-p02-x03")).toBe(broadcast("192.168.1.100", 27));
-    expect(+typed("m28-l03-p02-x04")).toBe(size(28) - 2);
+    expect(+typed("m28-l03-p02-x04")!).toBe(size(28) - 2);
     const e = words(get("m28-l03-p02-e02"));
     for (const v of [network("192.168.1.100", 26), broadcast("192.168.1.100", 26), "192.168.1.65", "192.168.1.126"]) expect(e).toContain(v);
     expect(broadcast("192.168.4.255", 16)).toBe("192.168.255.255");
     expect(typed("m28-l01-p03-x01")).toBe((200).toString(2).padStart(8, "0"));
-    expect(+typed("m28-l01-p03-x02")).toBe(0x3f);
+    expect(+typed("m28-l01-p03-x02")!).toBe(0x3f);
     expect(right("m28-l01-p03-x03")).toBe((0xb4).toString(2));
     expect([(172).toString(2), (172).toString(16).toUpperCase()]).toEqual(["10101100", "AC"]);
     expect(network("10.1.1.5", 8)).toBe(network("10.200.1.5", 8));
     expect(right("m29-l03-p01-x01")).toBe(String(size(24) - 2 - 20));
-    expect(+typed("m26-l01-p02-x02")).toBe((5 * 4) / 2);
+    expect(+typed("m26-l01-p02-x02")!).toBe((5 * 4) / 2);
   });
   it("IPv6: the short form and back", () => {
     const short = (full: string) => {
@@ -159,13 +159,13 @@ describe("NET2 / NET5 (d) — the numbers are computed again", () => {
   });
   it("OSPF costs, shortest paths and the choice between protocols", () => {
     for (const [bw, , c] of rows("m27-l01-p04-e01")) expect(+c).toBe(cost(parseInt(bw)));
-    expect(+typed("m27-l01-p04-x01")).toBe(sum([10, 10, 10].map(cost)));
-    expect(+typed("m28-l05-p03-x01")).toBe(sum([10, 100, 100].map(cost)));
+    expect(+typed("m27-l01-p04-x01")!).toBe(sum([10, 10, 10].map(cost)));
+    expect(+typed("m28-l05-p03-x01")!).toBe(sum([10, 100, 100].map(cost)));
     expect(right("m27-l01-p04-x04")).toContain(String(sum([100, 100, 100, 100].map(cost))));
     const first = rows("m27-l02-p01-e04"), second = rows("m27-l02-p01-x01");
     expect(paths(first, "R1", "R4")[0]).toBe(5);
     expect(paths(first, "R1", "R4", "R2 - R3")).toEqual([8, 11]);
-    expect(+typed("m27-l02-p01-x02")).toBe(paths(second, "R1", "R4")[0]);
+    expect(+typed("m27-l02-p01-x02")!).toBe(paths(second, "R1", "R4")[0]);
     expect(paths(second, "R1", "R4", "R1 - R3")).toEqual([9, 9]);
     const best = rows("m27-l01-p04-x02").map(([, v, hop]) => ({ hop, v: v.match(/\d+/g)!.map(Number) })).sort((a, b) => a.v[0] - b.v[0] || a.v[1] - b.v[1])[0];
     expect(right("m27-l01-p04-x03")).toBe(best.hop);
