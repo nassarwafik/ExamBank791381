@@ -583,7 +583,8 @@ export default function StudentExamPage({token,assignment,studentName,className,
  // back-off, paused while hidden; see useCodingGradingPoll). Bound to the completed attempt's identity; never while starting a
  // new attempt. Adoption is the SAME readAndAdopt path as every resync (no second reconciliation model).
  const codingStatus=!started&&result?codingGradingStatusOf(result):undefined;
- const pollCodingGrading=useCallback(async(signal:AbortSignal):Promise<PollOutcome>=>{if(startingRef.current)return "skipped";const r=await readAndAdopt(signal);return r==="failed"?"failed":r==="skipped"?"skipped":"ok"},[readAndAdopt]);
+ // Not memoized: useCodingGradingPoll calls the latest function through a ref, so its identity never restarts the chain.
+ const pollCodingGrading=async(signal:AbortSignal):Promise<PollOutcome>=>{if(startingRef.current)return "skipped";const r=await readAndAdopt(signal);return r==="failed"?"failed":r==="skipped"?"skipped":"ok"};
  const codingPoll=useCodingGradingPoll(shouldPollCodingGrading(codingStatus)&&!starting,result?result.attemptNumber+"|"+result.submittedAt:"",pollCodingGrading);
  // Reconnect recovery (#8): server authority FIRST (resync — which also finalizes an expired attempt and
  // adopts a changed one), THEN save the latest dirty snapshot ONLY if the server still reports the SAME
