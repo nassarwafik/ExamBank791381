@@ -164,6 +164,8 @@ describe("SAN1 — exam metadata: an allow-list on the pre-start / paused screen
     expect(sanitizeExamForStudent({ ...structured([mcq()]), metadata: { feedback: "SAN1-M9", note: { explanation: "SAN1-M10", ok: 1 }, presentationNote: "يظهر", flag: true } }).metadata)
       .toEqual({ presentationNote: "يظهر", flag: true });
     expect(sanitizeExamForStudent({ ...structured([mcq()]), metadata: { school: { answer: "SAN1-M11" }, teacherName: ["SAN1-M12"], subject: "حاسوب" } }).metadata).toEqual({ subject: "حاسوب" });
+    // provenance and authoring history go whatever their shape, not only as objects
+    expect(sanitizeExamForStudent({ ...structured([mcq()]), metadata: { import: "SAN1-M13", aiComposer: "SAN1-M14", presentationNote: "يظهر" } }).metadata).toEqual({ presentationNote: "يظهر" });
     expect("metadata" in sanitizeExamForStudent(structured([mcq()]))).toBe(false);
   });
 
