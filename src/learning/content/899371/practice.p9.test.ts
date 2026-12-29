@@ -44,7 +44,7 @@ describe("899371 P9 — every exercise is linked to its page's text", () => {
     }
   });
   it("the served exercise blocks carry exactly the authored links, in order", () => {
-    const served = modules.flatMap(m => m.lessons.flatMap(l => l.pages.filter(p => p.layout === "practice").flatMap(p => p.blocks.filter(b => b.type === "practice"))));
+    const served = modules.flatMap(m => m.lessons.flatMap(l => l.pages.filter(p => p.layout === "practice").flatMap(p => p.blocks.filter(b => b.type === "practice" && !/-s\d\d$/.test(b.id)))));   // the support pages (CS1) have their own test
     expect(served).toHaveLength(110);
     expect(served.map(b => b.reviewPageId)).toEqual(items.map(x => x.it.review!.pageId));
   });

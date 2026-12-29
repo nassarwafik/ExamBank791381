@@ -468,6 +468,24 @@ describe("8C-3 selection changes never carry drafts or stale responses", () => {
     expect((await srv.progressOf("899373", "s2")).progress.BK01?.score).toBeUndefined();
     expect((await srv.progressOf("899373", "s1")).progress.BK01.score).toBe(99);          // the write itself was s1's
   });
+  it("the current student's save bar writes while the previous student's save is still in flight", async () => {
+    const srv = server();
+    const m = await mount("899373");
+    type("BK01", "99");
+    srv.control.hold = true;
+    fireEvent.click(saveBtn());
+    await waitFor(() => expect(srv.posts).toHaveLength(1));
+    await m.rerender("s2");
+    type("BK01", "77");
+    fireEvent.click(saveBtn());                                                           // not refused as a double activation of s1's save
+    await waitFor(() => expect(srv.posts).toHaveLength(2));
+    await screen.findByText("حُفظت 1 علامة.");
+    expect((await srv.progressOf("899373", "s2")).progress.BK01.score).toBe(77);
+    srv.control.release();
+    await flush(); await flush();
+    expect((await srv.progressOf("899373", "s1")).progress.BK01.score).toBe(99);
+    expect(scoreInput("BK01").value).toBe("77");                                          // s2 keeps its own saved value
+  });
   it("a switch of project / class drops a queued single write and its response", async () => {
     const srv = server();
     const m = await mount("899373");

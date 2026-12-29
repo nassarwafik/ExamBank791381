@@ -48,6 +48,12 @@ describe("reveal questions", () => {
 describe("page layouts", () => {
   it("an unknown layout is reported", () => {
     expect(codes(withPage([MC], "weird"))).toContain("invalid-page-layout");
+    expect(codes(withPage([{ ...MC, revision: true }]))).not.toContain("invalid-page-layout");
+    expect(codes(withPage([{ id: "rv-t", type: "text", origin: "book", revision: true, spans: [{ text: "نص من الكتاب" }] }, MC]))).toContain("invalid-page-layout");
+    const revision = (blocks: ContentBlock[], v: unknown = true) => { const c = withPage(blocks); Object.assign(c.modules[0].lessons.at(-1)!.pages[0], { revision: v }); return codes(c); };
+    expect(revision([MC])).not.toContain("invalid-page-layout");
+    expect(revision([MC], false)).toContain("invalid-page-layout");
+    expect(revision([{ id: "rv-t", type: "text", origin: "book", spans: [{ text: "نص من الكتاب" }] }, MC])).toContain("invalid-page-layout");
   });
   it("a practice page holds only teacher-enrichment blocks and at least one exercise", () => {
     expect(codes(withPage([{ id: "rv-t", type: "text", origin: "book", spans: [{ text: "نص من الكتاب" }] }, MC], "practice"))).toContain("invalid-page-layout");

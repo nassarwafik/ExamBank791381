@@ -55,9 +55,11 @@ describe("899371 P8 — the run index", () => {
     const now = B.candidates(CID);
     expect(evidenceFile.candidates.map(e => [e.pageId, e.blockId, e.moduleId, e.codeSha])).toEqual(now.map(c => [c.pageId, c.blockId, c.moduleId, L.codeSha(c.code)]));
     expect(INDEX).toEqual(B.indexFrom(CID, evidenceFile.candidates));
-    expect(evidenceFile.candidates).toHaveLength(93);
-    expect(entries).toHaveLength(91);
-    expect(evidenceFile.candidates.filter(e => e.compileExit !== 0).map(e => [e.blockId, e.diagnostics])).toEqual([["m11-l01-p03-b03", ["CS0246"]], ["m11-l01-p03-b06", ["CS8803"]]]);
+    expect(evidenceFile.candidates).toHaveLength(142);
+    expect(entries).toHaveLength(126);
+    expect(evidenceFile.candidates.filter(e => e.compileExit !== 0 && !/-s\d\d$/.test(e.blockId)).map(e => [e.blockId, e.diagnostics])).toEqual([["m11-l01-p03-b03", ["CS0246"]], ["m11-l01-p03-b06", ["CS8803"]]]);
+    // CS1 — the support pages (`-sNN`) print wrong code on purpose (common mistakes, find-the-error) or a part that needs the class above it
+    expect(evidenceFile.candidates.filter(e => e.compileExit !== 0 && /-s\d\d$/.test(e.blockId))).toHaveLength(14);
     for (const e of entries) expect(e.pageId.startsWith(e.moduleId + "-"), e.pageId).toBe(true);
     expect(Object.isFrozen(INDEX.pages)).toBe(true);
   });
@@ -97,7 +99,7 @@ describe("899371 P8 — who may run (GET the list, POST a run)", () => {
     expect(Object.values(r.jsonBody.blocks).flat().sort()).toEqual(entries.filter(e => e.moduleId === "899371-m04").map(e => e.blockId).sort());
     const t = await list(teacherDeps(seed(null), provider()));
     expect(t.jsonBody.actor).toBe("teacher");
-    expect(Object.values(t.jsonBody.blocks).flat()).toHaveLength(91);
+    expect(Object.values(t.jsonBody.blocks).flat()).toHaveLength(126);
     expect((await list(teacherDeps(seed(null), provider({ available: false })))).jsonBody.available).toBe(false);
   });
   it("refusals: no session 401, unknown course 404, class without the course / no class / archived class 403", async () => {
