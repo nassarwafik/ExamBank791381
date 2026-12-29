@@ -178,6 +178,9 @@ const m21: ContentModule = {
             {
               id: "m21-l01-p02-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "من المختصر إلى الكامل:", style: "strong" }, { text: " نعدّ الأقسام المكتوبة، ونضع مكان " }, { text: "::", style: "code" }, { text: " أقسام " }, { text: "0000", style: "code" }, { text: " حتى يصبح العدد 8، ثم نكمل كل قسم إلى 4 رموز. مثال: " }, { text: "2001:db8::1", style: "code" }, { text: " فيه 3 أقسام، إذن نضيف 5: " }, { text: "2001:0db8:0000:0000:0000:0000:0000:0001", style: "code" }, { text: "." }],
             },
+            {
+              id: "m21-l01-p02-clar4", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "مثالان على حذف الأصفار من بداية القسم: " }, { text: "0db8", style: "code" }, { text: " تصبح " }, { text: "db8", style: "code" }, { text: "، و " }, { text: "0042", style: "code" }, { text: " تصبح " }, { text: "42", style: "code" }, { text: "." }],
+            },
           ],
         },
         {

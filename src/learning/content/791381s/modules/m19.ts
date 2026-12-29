@@ -373,6 +373,9 @@ const m19: ContentModule = {
               spans: [{ text: "الترتيب مهم:", style: "strong" }, { text: " " }, { text: "encapsulation dot1Q", style: "code" }, { text: " أولًا ثم " }, { text: "ip address", style: "code" }, { text: "، وإلا يرفض الراوتر العنوان. والمنفذ الأصلي g0/0 لا يأخذ عنوان IP. والرقم بعد dot1Q هو رقم الـ VLAN، أما الرقم بعد النقطة فهو اسم للمنفذ فقط." }],
             },
             {
+              id: "m19-l01-p06-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "إذا كانت شبكة المنفذ الفرعي هي الـ Native على الـ Trunk نضيف كلمة native: " }, { text: "encapsulation dot1Q 99 native", style: "code" }, { text: ". لباقي الشبكات لا نكتبها." }],
+            },
+            {
               id: "m19-l01-p06-sim-subif", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "مثال موجّه: منفذان فرعيان لـ VLAN 10 و VLAN 20",

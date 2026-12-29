@@ -426,6 +426,9 @@ const m04: ContentModule = {
                 ["Gateway", "الباب الذي يخرج منه الجهاز إلى الخارج (الراوتر)."],
               ],
             },
+            {
+              id: "m04-l01-p07-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "كلمة «خاص» في الخلاصة تعني رقمًا يميّز الجهاز في شبكته. العنوان نفسه قد يكون خاصًا (Private) أو عامًا (Public)." }],
+            },
           ],
         },
       ],

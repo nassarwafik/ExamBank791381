@@ -104,6 +104,9 @@ const m00: ContentModule = {
                 { id: "i4", text: [{ text: "مسار حسب وقتك قبل الامتحان" }], pageId: "791381s-m42-l01-p01" },
               ],
             },
+            {
+              id: "m00-l01-p02-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "ترتيب مقترح لكل وحدة:", style: "strong" }, { text: " اقرأ بطاقة المراجعة السريعة، ثم حلّ تدريبات الوحدة، ثم افتح سؤال البجروت. إذا أخطأت، ارجع إلى درس الوحدة." }],
+            },
           ],
         },
       ],

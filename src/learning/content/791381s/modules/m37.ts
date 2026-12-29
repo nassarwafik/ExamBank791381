@@ -305,9 +305,13 @@ const m37: ContentModule = {
             id: "m37-l01-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر VLAN" }], pageId: "791381s-m40-l03-p01" },
                 { id: "i2", text: [{ text: "أوامر Trunk" }], pageId: "791381s-m40-l03-p02" },
+                { id: "i3", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p03" },
               ],
           },
           TRUNK,
+          {
+            id: "m37-l01-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " منفذ الحاسوب Access، والكابل بين السويتشين Trunk. ننشئ الـ VLAN على السويتشين." }],
+          },
         ]),
         page("791381s-m37-l01-p02", "Native VLAN على الـ Trunk", 2, 48, ["Native VLAN", "Tagged", "Untagged", "allowed vlan"], [
           howTo("m37-l01-p02-how", ["الـ Native VLAN تمرّ بلا علامة.", "يجب أن تكون نفسها على طرفي الـ Trunk."]),
@@ -330,9 +334,13 @@ const m37: ContentModule = {
           {
             id: "m37-l01-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر Trunk و Native" }], pageId: "791381s-m40-l03-p02" },
+                { id: "i2", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p03" },
               ],
           },
           NATIVE,
+          {
+            id: "m37-l01-p02-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " رقم الـ Native يجب أن يكون نفسه على طرفي الـ Trunk." }],
+          },
         ]),
         page("791381s-m37-l01-p03", "VTP — Server وClient", 3, 51, ["VTP", "vtp mode server", "vtp domain"], [
           howTo("m37-l01-p03-how", ["أنشئ الـ VLAN على الـ Server فقط.", "الـ Client يتعلّمها عبر الـ Trunk إذا كان النطاق نفسه."]),
@@ -355,9 +363,13 @@ const m37: ContentModule = {
           {
             id: "m37-l01-p03-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر VTP" }], pageId: "791381s-m40-l03-p03" },
+                { id: "i2", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p03" },
               ],
           },
           VTP,
+          {
+            id: "m37-l01-p03-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " VTP يحتاج ثلاثة أشياء متطابقة: Trunk، واسم المجال، وكلمة المرور. وهو ينقل قائمة VLAN، ولا ينقل ربط المنافذ." }],
+          },
         ]),
       ],
     },
@@ -386,9 +398,13 @@ const m37: ContentModule = {
           {
             id: "m37-l02-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر Port Security" }], pageId: "791381s-m40-l02-p04" },
+                { id: "i2", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
               ],
           },
           PORTSEC,
+          {
+            id: "m37-l02-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " الحماية لا تعمل إلا بعد كتابة السطر " }, { text: "switchport port-security", style: "code" }, { text: " وحده." }],
+          },
         ]),
         page("791381s-m37-l02-p02", "احمِ الراوتر بكلمات المرور", 2, 73, ["enable secret", "line console", "line vty", "service password-encryption"], [
           howTo("m37-l02-p02-how", ["enable secret تُكتب في وضع الإعدادات العامة. وكلمتا مرور Console وVTY تُكتبان بعد line console 0 وline vty 0 4.", "جرّب show running-config لترى الإعدادات."]),
@@ -409,9 +425,13 @@ const m37: ContentModule = {
           {
             id: "m37-l02-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر كلمات المرور" }], pageId: "791381s-m40-l02-p02" },
+                { id: "i2", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
               ],
           },
           PASSWORDS,
+          {
+            id: "m37-l02-p02-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " ثلاثة أبواب: Console، و VTY، و enable. على الخطوط نكتب " }, { text: "password", style: "code" }, { text: " ثم " }, { text: "login", style: "code" }, { text: "." }],
+          },
         ]),
       ],
     },
@@ -441,9 +461,13 @@ const m37: ContentModule = {
           {
             id: "m37-l03-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت خطوة؟", items: [
                 { id: "i1", text: [{ text: "بروتوكول DHCP باختصار" }], pageId: "791381s-m39-l05-p03" },
+                { id: "i2", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
               ],
           },
           DHCP_SERVER,
+          {
+            id: "m37-l03-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " عنوان الخادم نفسه ثابت، والحواسيب تأخذ عناوينها منه." }],
+          },
         ]),
         page("791381s-m37-l03-p02", "خادم ويب في المنطقة العازلة DMZ", 2, 59, ["DMZ", "HTTP", "Router"], [
           howTo("m37-l03-p02-how", ["الـ DMZ شبكة منفصلة على منفذ آخر في الراوتر.", "كل جهاز يحتاج بوابة للوصول إلى الشبكة الأخرى.", "انتبه: هنا نبني التقسيم فقط. في الواقع نضيف جدار حماية أو ACL يمنع خادم الـ DMZ من الدخول إلى الشبكة الداخلية."]),
@@ -468,9 +492,14 @@ const m37: ContentModule = {
           {
             id: "m37-l03-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "إعطاء الواجهة عنوانًا" }], pageId: "791381s-m40-l02-p01" },
+                { id: "i2", text: [{ text: "المنطقة DMZ باختصار" }], pageId: "791381s-m39-l05-p01" },
+                { id: "i3", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
               ],
           },
           DMZ,
+          {
+            id: "m37-l03-p02-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " الخادم المفتوح للناس في شبكة منفصلة، والأجهزة الداخلية في شبكة أخرى." }],
+          },
         ]),
       ],
     },

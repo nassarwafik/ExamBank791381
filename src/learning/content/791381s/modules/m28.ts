@@ -303,7 +303,7 @@ const m28: ContentModule = {
               ].join("\n"),
             },
             {
-              id: "m28-l01-p04-clar4", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "R1 تعلّم شبكة R2 من OSPF. القيمة 110 هي AD، والقيمة 2 هي Cost." }],
+              id: "m28-l01-p04-clar4", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "R1 تعلّم شبكة R2 من OSPF. القيمة 110 هي AD، والقيمة 2 هي Cost: كلفة الخط بين الراوترين 1، وكلفة شبكة R2 هي 1، والمجموع 2. أقل كلفة لأي خط هي 1." }],
             },
           ],
         },

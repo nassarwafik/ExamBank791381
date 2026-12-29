@@ -18,12 +18,12 @@ const paths = lists.filter(l => l.items.some(i => i.note && minutesOf(i.note) !=
 const DATA = new Set(["id", "type", "origin", "kind", "style", "source", "dir", "columnDirs", "language", "visualId", "alt", "reviewPageId", "variant", "accept", "explanation", "guidedType", "steps", "capabilities", "pageId"]);
 const words = (v: unknown): number => typeof v === "string" ? v.trim().split(/\s+/).length : Array.isArray(v) ? v.reduce<number>((a, x) => a + words(x), 0)
   : v && typeof v === "object" ? Object.entries(v).reduce((a, [k, x]) => DATA.has(k) ? a : a + words(x), 0) : 0;
-/** 100 words a minute, 45 seconds a question, 12 seconds a card, 20 minutes a network to build (25 with several routers, m38), 8 another simulation, a minute and a half a table to fill or an exam item. */
+/** 100 words a minute, 45 seconds a question, 12 seconds a card (two and a half minutes for a configuration written on paper), 20 minutes a network to build (25 with several routers, m38), 8 another simulation, a minute and a half a table to fill or an exam item. */
 function minutes(page: ContentPage): number {
   let t = 0;
   for (const b of page.blocks) {
     if (b.type === "practice") t += 0.75 + words(b.question) / 100;
-    else if (b.type === "guided" && b.guidedType === "flashcards") t += 0.2 * (b.config as { cards: unknown[] }).cards.length;
+    else if (b.type === "guided" && b.guidedType === "flashcards") t += (b.config as { cards: { back: string }[] }).cards.reduce((sum, c) => sum + (c.back.includes("\n") ? 2.5 : 0.2), 0);
     else if (b.type === "simulation") t += b.simulationType !== "network-build" ? 8 : page.id.includes("-m38-") ? 25 : 20;
     else if (b.type === "practice-table" || b.type === "exam-item") t += 1.5;
     else t += words(b) / 100;

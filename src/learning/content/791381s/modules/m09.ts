@@ -85,6 +85,9 @@ const m09: ContentModule = {
               id: "m09-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "وحدة البيانات في الطبقة الفيزيائية (1) هي " }, { text: "البتّات (Bits)", style: "strong" }, { text: ": 0 و1 تتحوّل إلى كهرباء أو ضوء أو موجات. والجهاز Hub يعمل في هذه الطبقة." }],
             },
+            {
+              id: "m09-l01-p01-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "مثال للطبقة 6: شكل الصورة JPEG، وتشفير البيانات. مثال للطبقة 5: جلسة دخول إلى موقع تُفتح ثم تُغلق." }],
+            },
             { id: "m09-l01-p01-memo-h", type: "heading", origin: "book", level: 4, text: "للحفظ" },
             {
               id: "m09-l01-p01-memo-1", type: "text", origin: "book",

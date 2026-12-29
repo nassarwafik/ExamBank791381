@@ -247,7 +247,7 @@ const m07: ContentModule = {
               question: {
                 kind: "multipleChoice", prompt: "من كم منزلة سادس عشرية (Hex) يتكوّن عنوان MAC؟",
                 options: [{ id: "a", text: "6" }, { id: "b", text: "4" }, { id: "c", text: "12", correct: true }],
-                feedback: { explanation: "عنوان MAC يتكوّن من 12 منزلة سادس عشرية (Hex): 6 أزواج × 2 = 12 رمزًا." },
+                feedback: { explanation: "عنوان MAC يتكوّن من 12 منزلة سادس عشرية (Hex): 6 أزواج × 2 = 12 رمزًا. كل منزلة 4 بتات، إذن الطول 48 بتًّا. أول 3 أزواج رقم الشركة، وآخر 3 رقم الكرت." },
               },
             },
             {

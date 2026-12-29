@@ -263,7 +263,7 @@ const m08: ContentModule = {
             },
             {
               id: "m08-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "في هذا الجدول تكبر الوحدات " }, { text: "كلما نزلنا", style: "strong" }, { text: " من Bit إلى TB. من وحدة صغيرة إلى كبيرة نقسم، ومن كبيرة إلى صغيرة نضرب. مثال: " }, { text: "3 MB = 3 × 1024 = 3072 KB", style: "code" }, { text: "." }],
+              spans: [{ text: "انتبه: الجملة السابقة معكوسة.", style: "strong" }, { text: " في هذا الجدول تكبر الوحدات كلما نزلنا من Bit إلى TB. من وحدة صغيرة إلى كبيرة نقسم، ومن كبيرة إلى صغيرة نضرب. مثال: " }, { text: "3 MB = 3 × 1024 = 3072 KB", style: "code" }, { text: "." }],
             },
             {
               id: "m08-l01-p03-v-ladder", type: "visual", origin: "teacher-enrichment",

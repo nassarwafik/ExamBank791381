@@ -417,6 +417,9 @@ const content: ContentModule = {
               id: "m40-l03-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " " }, { text: "switchport trunk allowed vlan 30", style: "code" }, { text: " بدون كلمة " }, { text: "add", style: "code" }, { text: " " }, { text: "يستبدل", style: "strong" }, { text: " القائمة كلها، فتتوقّف 10 و 20." }],
             },
             {
+              id: "m40-l03-p02-n3", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "لاختيار Root Bridge في STP:", style: "strong" }, { text: " " }, { text: "spanning-tree vlan 1 priority 4096", style: "code" }, { text: " على السويتش الذي نريده. للفحص: " }, { text: "show spanning-tree", style: "code" }, { text: "." }],
+            },
+            {
               id: "m40-l03-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "القائمة المسموحة 10,20. نريد إضافة 30 بدون إيقاف الباقي. ماذا نكتب؟", options: [{ id: "a", text: "switchport trunk allowed vlan 30" }, { id: "b", text: "switchport trunk allowed vlan add 30", correct: true }, { id: "c", text: "switchport access vlan 30" }, { id: "d", text: "vlan add 30" }],
                 feedback: { explanation: "كلمة add تضيف إلى القائمة. بدونها نستبدل القائمة." } },

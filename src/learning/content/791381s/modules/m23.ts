@@ -89,6 +89,9 @@ const m23: ContentModule = {
               id: "m23-l01-p01-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [{ text: "Port Security = حماية المنفذ حسب الجهاز المتصل به. المنفذ لا يقبل أي جهاز عشوائي، بل المسموح به فقط." }],
             },
+            {
+              id: "m23-l01-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للفحص: " }, { text: "show port-security interface f0/1", style: "code" }, { text: ". الكلمة " }, { text: "Secure-up", style: "code" }, { text: " تعني أن المنفذ محمي ويعمل، و " }, { text: "Secure-shutdown", style: "code" }, { text: " تعني أنه أُغلق بسبب مخالفة." }],
+            },
           ],
         },
         {

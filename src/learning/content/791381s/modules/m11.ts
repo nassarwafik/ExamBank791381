@@ -115,6 +115,16 @@ const m11: ContentModule = {
               id: "m11-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "الأمر " }, { text: "ipconfig", style: "code" }, { text: " وحده يعرض العنوان والقناع والبوابة فقط. " }, { text: "لرؤية عنوان MAC", style: "strong" }, { text: " وخادم DNS نكتب " }, { text: "ipconfig /all", style: "code" }, { text: ". ولتجديد العنوان نكتب " }, { text: "ipconfig /release", style: "code" }, { text: " ثم " }, { text: "ipconfig /renew", style: "code" }, { text: "." }],
             },
+            {
+              id: "m11-l01-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "IPv4 Address    : 192.168.1.20",
+                "Subnet Mask     : 255.255.255.0",
+                "Default Gateway : 192.168.1.1",
+              ].join("\n"),
+            },
+            {
+              id: "m11-l01-p02-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "هكذا نقرأ المخرج: عنوان جهازي، ثم القناع، ثم عنوان الراوتر. إذا بدأ العنوان بـ 169.254 فالجهاز لم يجد خادم DHCP." }],
+            },
           ],
         },
         {

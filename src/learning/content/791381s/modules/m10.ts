@@ -144,6 +144,9 @@ const m10: ContentModule = {
             {
               id: "m10-l01-p01-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "يستعمل DNS بروتوكول UDP للسؤال العادي، و TCP عندما يكون الجواب كبيرًا. والموقع اليوم يُفتح عادة بـ HTTPS، وهو HTTP مع تشفير." }],
             },
+            {
+              id: "m10-l01-p01-clar5", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "الفرق بين POP و IMAP:", style: "strong" }, { text: " POP ينزّل الرسائل إلى جهازك، وعادة يحذفها من الخادم. IMAP يُبقي الرسائل على الخادم، فتراها من كل أجهزتك." }],
+            },
           ],
         },
       ],
@@ -231,7 +234,7 @@ const m10: ContentModule = {
                   { id: "icmp", text: "ICMP" },
                 ],
                 right: [
-                  { id: "r1", text: "إرسال البريد الإلكتروني بين الخوادم" },
+                  { id: "r1", text: "إرسال البريد الإلكتروني (من جهازك إلى الخادم، ومن خادم إلى خادم)" },
                   { id: "r2", text: "يربط عنوان IP بعنوان MAC داخل الشبكة" },
                   { id: "r3", text: "يحوّل اسم الموقع إلى عنوان IP" },
                   { id: "r4", text: "يوزّع عناوين IP على الأجهزة تلقائيًا" },

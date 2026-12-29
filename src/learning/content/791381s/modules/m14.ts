@@ -187,6 +187,9 @@ const m14: ContentModule = {
               id: "m14-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "المصافحة " }, { text: "تفتح", style: "strong" }, { text: " الاتصال فقط. أما موثوقية TCP فتأتي مما يحدث بعدها: يرقّم القطع، ويطلب تأكيدًا على وصولها، ويعيد إرسال ما ضاع، ويرتّبها." }],
             },
+            {
+              id: "m14-l01-p02-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "الترتيب بالأرقام: 1 هي SYN، ثم 2 هي SYN-ACK، ثم 3 هي ACK." }],
+            },
           ],
         },
       ],

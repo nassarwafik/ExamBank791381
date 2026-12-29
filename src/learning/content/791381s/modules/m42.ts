@@ -125,9 +125,9 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m42-l01-p04-l4", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الراوتر والخدمات (16 دقيقة)", items: [
+              id: "m42-l01-p04-l4", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الراوتر والخدمات (17 دقيقة)", items: [
                 { id: "i1", text: [{ text: "مفاهيم التوجيه" }], note: "دقيقتان", pageId: "791381s-m39-l06-p02" },
-                { id: "i2", text: [{ text: "بروتوكول OSPF" }], note: "دقيقتان", pageId: "791381s-m39-l06-p03" },
+                { id: "i2", text: [{ text: "بروتوكول OSPF" }], note: "3 دقائق", pageId: "791381s-m39-l06-p03" },
                 { id: "i3", text: [{ text: "قوائم التحكم ACL" }], note: "3 دقائق", pageId: "791381s-m39-l06-p05" },
                 { id: "i4", text: [{ text: "بروتوكول DHCP" }], note: "دقيقتان", pageId: "791381s-m39-l05-p03" },
                 { id: "i5", text: [{ text: "التحويل NAT و PAT" }], note: "دقيقتان", pageId: "791381s-m39-l07-p09" },
@@ -159,9 +159,9 @@ const content: ContentModule = {
               id: "m42-l02-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "في كل وحدة: اقرأ البطاقة، ثم حلّ تدريبات الوحدة. إذا أخطأت كثيرًا، افتح دروس الوحدة قبل أن تتابع. جلسة واحدة في اليوم تكفي." }],
             },
             {
-              id: "m42-l02-p01-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 1: الأعداد والعناوين (64 دقيقة)", items: [
+              id: "m42-l02-p01-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 1: الأعداد والعناوين (65 دقيقة)", items: [
                 { id: "i1", text: [{ text: "بطاقة: أساسيات الشبكات" }], note: "دقيقتان", pageId: "791381s-m39-l01-p01" },
-                { id: "i2", text: [{ text: "تدريبات الوحدة 1" }], note: "14 دقيقة", pageId: "791381s-m01-l02-p01" },
+                { id: "i2", text: [{ text: "تدريبات الوحدة 1" }], note: "15 دقيقة", pageId: "791381s-m01-l02-p01" },
                 { id: "i3", text: [{ text: "بطاقة: الأعداد والتحويل" }], note: "دقيقتان", pageId: "791381s-m39-l01-p02" },
                 { id: "i4", text: [{ text: "تدريبات الوحدة 2" }], note: "14 دقيقة", pageId: "791381s-m02-l02-p01" },
                 { id: "i5", text: [{ text: "بطاقة: عناوين IP" }], note: "دقيقتان", pageId: "791381s-m39-l01-p03" },
@@ -263,8 +263,8 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m42-l02-p03-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 8: OSPF و EIGRP و ACL (45 دقيقة)", items: [
-                { id: "i1", text: [{ text: "بطاقة: OSPF" }], note: "دقيقتان", pageId: "791381s-m39-l06-p03" },
+              id: "m42-l02-p03-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 8: OSPF و EIGRP و ACL (46 دقيقة)", items: [
+                { id: "i1", text: [{ text: "بطاقة: OSPF" }], note: "3 دقائق", pageId: "791381s-m39-l06-p03" },
                 { id: "i2", text: [{ text: "تدريبات الوحدة 28" }], note: "12 دقيقة", pageId: "791381s-m28-l02-p01" },
                 { id: "i3", text: [{ text: "بطاقة: EIGRP وجدول التوجيه" }], note: "3 دقائق", pageId: "791381s-m39-l06-p04" },
                 { id: "i4", text: [{ text: "تدريبات الوحدة 29" }], note: "12 دقيقة", pageId: "791381s-m29-l02-p01" },
@@ -333,12 +333,12 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m42-l03-p01-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اليوم الثاني: تدرّب (51 دقيقة)", items: [
+              id: "m42-l03-p01-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اليوم الثاني: تدرّب (71 دقيقة)", items: [
                 { id: "i1", text: [{ text: "بطاقات: ما الأمر؟" }], note: "4 دقائق", pageId: "791381s-m41-l01-p06" },
                 { id: "i2", text: [{ text: "أكمل: أوامر السويتش" }], note: "6 دقائق", pageId: "791381s-m41-l02-p01" },
                 { id: "i3", text: [{ text: "أكمل: أوامر الراوتر" }], note: "6 دقائق", pageId: "791381s-m41-l02-p02" },
                 { id: "i4", text: [{ text: "أكمل: الخدمات والحماية" }], note: "5 دقائق", pageId: "791381s-m41-l02-p03" },
-                { id: "i5", text: [{ text: "اكتب الإعداد كاملًا على ورقة" }], note: "4 دقائق", pageId: "791381s-m41-l02-p04" },
+                { id: "i5", text: [{ text: "اكتب الإعداد كاملًا على ورقة" }], note: "24 دقيقة", pageId: "791381s-m41-l02-p04" },
                 { id: "i6", text: [{ text: "أين الخطأ؟ الراوتر" }], note: "5 دقائق", pageId: "791381s-m41-l03-p02" },
                 { id: "i7", text: [{ text: "ابنِ الشبكة: VLAN على سويتشين" }], note: "21 دقيقة", pageId: "791381s-m37-l01-p01" },
               ],
@@ -640,6 +640,14 @@ const content: ContentModule = {
                 feedback: { explanation: "32 عنوانًا ناقص 2 = 30." } },
               reviewPageId: "791381s-m33-l01-p02",
             },
+            {
+              id: "m42-l05-p02-l3", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "كلفة OSPF: أي طريق يختاره الراوتر؟", items: [
+                { id: "i1", text: [{ text: "كلفة الخط = 100 ÷ السرعة بوحدة Mb، وأقل كلفة هي 1." }] },
+                { id: "i2", text: [{ text: "الطريق الأول: 100 Mb ثم 10 Mb. الكلفة 1 + 10 = 11." }] },
+                { id: "i3", text: [{ text: "الطريق الثاني: 10 Mb ثم 10 Mb. الكلفة 10 + 10 = 20." }] },
+                { id: "i4", text: [{ text: "الراوتر يختار الأصغر: الطريق الأول." }] },
+              ],
+            },
           ],
         },
       ],
@@ -719,7 +727,7 @@ const content: ContentModule = {
           blocks: [
             {
               id: "m42-l06-p04-l1", origin: "teacher-enrichment", type: "list", variant: "plain", title: "الموضوع، ودرسه، وأسئلته", items: [
-                { id: "u20", term: "20. المنطقة DMZ والشبكات اللاسلكية", text: [{ text: "الدرس:", style: "strong" }, { text: " «DMZ — المنطقة العازلة» و «أنواع الشبكات اللاسلكية». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2020: السؤال 5 د، ثم بجروت صيف 2020: السؤال 5 هـ." }], pageId: "791381s-m39-l05-p01" },
+                { id: "u20", term: "20. المنطقة DMZ والشبكات اللاسلكية", text: [{ text: "الدرس:", style: "strong" }, { text: " «DMZ — المنطقة العازلة» و «أنواع الشبكات اللاسلكية». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2020: السؤال 5 د، ثم بجروت صيف 2020: السؤال 5 هـ. لا يوجد سؤال مباشر عن DMZ؛ السؤالان عن الشبكة اللاسلكية." }], pageId: "791381s-m39-l05-p01" },
                 { id: "u21", term: "21. العنوان IPv6 والمنافذ", text: [{ text: "الدرس:", style: "strong" }, { text: " «IPv6 — عنوان الجيل الجديد» و «Ports — المنافذ المهمة». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2020: السؤال 4 د، ثم بجروت صيف 2019: السؤال 5 د." }], pageId: "791381s-m39-l05-p02" },
                 { id: "u22", term: "22. بروتوكول DHCP", text: [{ text: "الدرس:", style: "strong" }, { text: " «مراحل عمل DHCP» و «DHCP على الراوتر — الجزء الأول». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2026: السؤال 25 ز، ثم بجروت صيف 2019: السؤال 7 د." }], pageId: "791381s-m39-l05-p03" },
                 { id: "u23", term: "23. حماية المنافذ Port Security", text: [{ text: "الدرس:", style: "strong" }, { text: " «Port Security» و «Port Security — MAC ثابت». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2020: السؤال 7 أ، ثم بجروت صيف 2021: السؤال 7 ج." }], pageId: "791381s-m39-l05-p04" },

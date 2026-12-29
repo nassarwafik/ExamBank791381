@@ -1631,6 +1631,7 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m41-l08-p01", title: "أساسيات وأجهزة", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 34, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m41-l08-p02", title: "اقرأ الرسم والإعدادات", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 43, pdfPageEnd: 62, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m41-l08-p03", title: "علّل: اكتب السبب", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 28, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l08-p04", title: "أسئلة قصيرة: عناوين وأوامر وأمان", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 11, pdfPageEnd: 62, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
       ],

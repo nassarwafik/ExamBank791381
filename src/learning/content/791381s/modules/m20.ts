@@ -97,6 +97,9 @@ const m20: ContentModule = {
             {
               id: "m20-l01-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للتطبيق: في الوحدة 37 تمرين «خادم ويب في المنطقة العازلة DMZ». تبنيه بنفسك، والمختبر يفحصه." }],
             },
+            {
+              id: "m20-l01-p01-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "جدار الحماية (Firewall) يفحص البيانات، ويسمح بها أو يمنعها حسب قواعد. الأول يسمح للزائر بالوصول إلى خوادم DMZ فقط. الثاني يمنعه من دخول الشبكة الداخلية." }],
+            },
           ],
         },
         {
@@ -474,7 +477,8 @@ const m20: ContentModule = {
                 { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l05-p01" },
                 { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l08-p02" },
                 { id: "i3", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m37-l03-p02" },
-                { id: "i4", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
+                { id: "i4", text: [{ text: "أسئلة قصيرة: عناوين وأوامر وأمان" }], pageId: "791381s-m41-l08-p04" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
               ],
             },
           ],

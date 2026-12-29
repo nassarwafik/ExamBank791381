@@ -82,6 +82,7 @@
           "order": [
             "pan",
             "lan",
+            "man",
             "wan"
           ]
         },
@@ -8011,6 +8012,41 @@
           "kind": "multipleChoice",
           "correct": [
             "a"
+          ]
+        }
+      }
+    },
+    "791381s-m41-l08-p04": {
+      "moduleId": "791381s-m41",
+      "activities": {
+        "m41-l08-p04-q1": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m41-l08-p04-q2": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r2",
+            "l2": "r1",
+            "l3": "r3"
+          }
+        },
+        "m41-l08-p04-q3": {
+          "kind": "multipleChoice",
+          "correct": [
+            "b"
+          ]
+        },
+        "m41-l08-p04-q4": {
+          "kind": "multipleChoice",
+          "correct": [
+            "c"
+          ]
+        },
+        "m41-l08-p04-q5": {
+          "kind": "multipleChoice",
+          "correct": [
+            "d"
           ]
         }
       }

@@ -364,7 +364,7 @@ const m18: ContentModule = {
             },
             {
               id: "m18-l02-p01-q08", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "في شبكة VTP نضبط كل السويتشات كـ Server.", answer: false, feedback: { explanation: "كل السويتشات يجب أن تكون داخل نفس الـ Domain، وكل سويتش Client ما عدا الـ Server." } },
+              question: { kind: "trueFalse", prompt: "في شبكة VTP نضبط كل السويتشات كـ Server.", answer: false, feedback: { explanation: "كل السويتشات يجب أن تكون داخل نفس الـ Domain، وكل سويتش Client ما عدا الـ Server. انتبه: السويتش يكون Server من البداية، لذلك نكتب vtp mode client على الباقي." } },
             },
             {
               id: "m18-l02-p01-q09", type: "practice", origin: "teacher-enrichment", reveal: true,

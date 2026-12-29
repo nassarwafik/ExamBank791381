@@ -419,6 +419,9 @@ const m35: ContentModule = {
                 "R1(config-line)# transport input ssh",
               ].join("\n"),
             },
+            {
+              id: "m35-l01-p06-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "بعد الأمر " }, { text: "crypto key generate rsa", style: "code" }, { text: " يسأل الجهاز عن حجم المفتاح. نكتب 1024." }],
+            },
           ],
         },
         {

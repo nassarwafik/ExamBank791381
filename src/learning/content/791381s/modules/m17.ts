@@ -152,6 +152,9 @@ const m17: ContentModule = {
               spans: [{ text: "نكتب الأوامر نفسها على السويتش الثاني.", style: "strong" }, { text: " رقم الـ Native VLAN يجب أن يكون واحدًا في الطرفين، وإلا تظهر الرسالة " }, { text: "Native VLAN mismatch", style: "code" }, { text: "." }],
             },
             {
+              id: "m17-l01-p03-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "قبل هذه الأوامر ننشئ الشبكة على كل سويتش: " }, { text: "vlan 99", style: "code" }, { text: " ثم " }, { text: "exit", style: "code" }, { text: ". تغيير رقم الـ Native لا ينشئ الـ VLAN وحده." }],
+            },
+            {
               id: "m17-l01-p03-steps", type: "list", origin: "book", variant: "ordered",
               items: [
                 { id: "m17-l01-p03-s1", text: [{ text: "نختار المنفذ الذي يربط بين السويتشات (F0/24)." }] },

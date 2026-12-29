@@ -997,7 +997,7 @@ const content: ContentModule = {
             {
               id: "m39-l06-p03-l1", origin: "teacher-enrichment", type: "list", variant: "plain", title: "قواعد أساسية", items: [
                 { id: "i1", text: [{ text: "نعلن الشبكات " }, { text: "الموصولة", style: "strong" }, { text: " بالراوتر فقط، مع Wildcard ورقم المنطقة." }] },
-                { id: "i2", text: [{ text: "المقياس Cost = 100 ÷ سرعة الخط بوحدة Mb. خط 10 Mb كلفته 10، وخط 100 Mb كلفته 1. نجمع كلفة كل الخطوط، والمجموع الأصغر يفوز." }] },
+                { id: "i2", text: [{ text: "المقياس Cost = 100 ÷ سرعة الخط بوحدة Mb. خط 10 Mb كلفته 10، وخط 100 Mb كلفته 1. أقل كلفة هي 1، لذلك خط 1000 Mb كلفته 1 أيضًا. نجمع كلفة كل الخطوط، والمجموع الأصغر يفوز." }] },
                 { id: "i3", text: [{ text: "قيمة AD هي 110." }] },
                 { id: "i4", text: [{ text: "رقم العملية محلي. رقم " }, { text: "area", style: "code" }, { text: " يجب أن يتساوى على الكابل المشترك." }] },
               ],

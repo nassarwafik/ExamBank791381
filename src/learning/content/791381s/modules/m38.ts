@@ -283,9 +283,14 @@ const m38: ContentModule = {
             id: "m38-l01-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر التوجيه الثابت" }], pageId: "791381s-m40-l05-p01" },
                 { id: "i2", text: [{ text: "أوامر Serial و clock rate" }], pageId: "791381s-m40-l05-p05" },
+                { id: "i3", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p05" },
               ],
           },
-          STATIC3]),
+          STATIC3,
+          {
+            id: "m38-l01-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " الراوتر في الطرف يكفيه مسار افتراضي. الراوتر في الوسط يحتاج مسارًا إلى كل طرف. وطريق العودة مهم مثل طريق الذهاب." }],
+          },
+        ]),
         page("791381s-m38-l01-p02", "ثلاثة راوترات — OSPF", 2, 84, [howTo("m38-l01-p02-how", ["أعلن عن كل شبكة متصلة في area 0.", "R2 له جاران: جرّب show ip ospf neighbor."]),
           {
             id: "m38-l01-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
@@ -324,9 +329,14 @@ const m38: ContentModule = {
             id: "m38-l01-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر OSPF" }], pageId: "791381s-m40-l05-p02" },
                 { id: "i2", text: [{ text: "أوامر Serial و clock rate" }], pageId: "791381s-m40-l05-p05" },
+                { id: "i3", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p05" },
               ],
           },
-          OSPF3]),
+          OSPF3,
+          {
+            id: "m38-l01-p02-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " في OSPF نعلن الشبكات الموصولة فقط، مع Wildcard و " }, { text: "area 0", style: "code" }, { text: "." }],
+          },
+        ]),
         page("791381s-m38-l01-p03", "ثلاثة راوترات — EIGRP", 3, 87, [howTo("m38-l01-p03-how", ["رقم AS نفسه على الثلاثة.", "الحرف D في show ip route يعني مسارًا من EIGRP."]),
           {
             id: "m38-l01-p03-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
@@ -365,9 +375,14 @@ const m38: ContentModule = {
             id: "m38-l01-p03-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر EIGRP" }], pageId: "791381s-m40-l05-p03" },
                 { id: "i2", text: [{ text: "أوامر Serial و clock rate" }], pageId: "791381s-m40-l05-p05" },
+                { id: "i3", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p05" },
               ],
           },
-          EIGRP3]),
+          EIGRP3,
+          {
+            id: "m38-l01-p03-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " في EIGRP رقم AS يجب أن يكون نفسه على كل الراوترات." }],
+          },
+        ]),
       ],
     },
     {
@@ -395,12 +410,26 @@ const m38: ContentModule = {
                 ["بوابة SRV1","192.168.3.1"],
               ],
           },
+            {
+              id: "m38-l02-p01-rv4", origin: "teacher-enrichment", revision: true, type: "list", variant: "ordered", title: "المهمة خطوة بخطوة", items: [
+                { id: "i1", text: [{ text: "صِل الأجهزة بـ R1، واكتب العناوين من الجدول، ثم " }, { text: "no shutdown", style: "code" }, { text: " على كل واجهة." }] },
+                { id: "i2", text: [{ text: "شغّل HTTP على SRV1، وافحص أن ping يعمل من PC1 ومن PC2." }] },
+                { id: "i3", text: [{ text: "على R1: " }, { text: "access-list 10 permit 192.168.1.0 0.0.0.255", style: "code" }, { text: "." }] },
+                { id: "i4", text: [{ text: "ادخل إلى " }, { text: "interface g0/2", style: "code" }, { text: "، واكتب " }, { text: "ip access-group 10 out", style: "code" }, { text: "." }] },
+                { id: "i5", text: [{ text: "افحص: PC1 يصل إلى SRV1، و PC2 لا يصل إليه." }] },
+              ],
+            },
           {
             id: "m38-l02-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر ACL" }], pageId: "791381s-m40-l05-p04" },
+                { id: "i2", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p05" },
               ],
           },
-          ACL_ONLY]),
+          ACL_ONLY,
+          {
+            id: "m38-l02-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " Standard قرب الهدف. وفي آخر كل قائمة منع مخفي، لذلك مُنع PC2 بلا سطر deny." }],
+          },
+        ]),
         page("791381s-m38-l02-p02", "Extended ACL — بلا ويب للطلاب", 2, 90, [howTo("m38-l02-p02-how", ["eq 80 يحدد الويب فقط.", "لا تنسَ السماح بالباقي في السطر الأخير: permit ip any any.", "Extended: قريبًا من المصدر."]),
           {
             id: "m38-l02-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
@@ -421,12 +450,26 @@ const m38: ContentModule = {
                 ["بوابة SRV1","192.168.3.1"],
               ],
           },
+            {
+              id: "m38-l02-p02-rv4", origin: "teacher-enrichment", revision: true, type: "list", variant: "ordered", title: "المهمة خطوة بخطوة", items: [
+                { id: "i1", text: [{ text: "ابنِ الشبكة، واكتب العناوين من الجدول، وشغّل HTTP على SRV1." }] },
+                { id: "i2", text: [{ text: "على R1: " }, { text: "access-list 110 deny tcp 192.168.2.0 0.0.0.255 host 192.168.3.100 eq 80", style: "code" }, { text: "." }] },
+                { id: "i3", text: [{ text: "ثم " }, { text: "access-list 110 permit ip any any", style: "code" }, { text: "." }] },
+                { id: "i4", text: [{ text: "ادخل إلى " }, { text: "interface g0/1", style: "code" }, { text: "، واكتب " }, { text: "ip access-group 110 in", style: "code" }, { text: "." }] },
+                { id: "i5", text: [{ text: "افحص: PC2 يعمل ping إلى SRV1 لكنه لا يفتح موقعه، و PC1 يفتح الموقع." }] },
+              ],
+            },
           {
             id: "m38-l02-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر ACL" }], pageId: "791381s-m40-l05-p04" },
+                { id: "i2", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p05" },
               ],
           },
-          ACL_WEB]),
+          ACL_WEB,
+          {
+            id: "m38-l02-p02-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " Extended قرب المصدر. نكتب المنع أولًا، ثم " }, { text: "permit ip any any", style: "code" }, { text: "." }],
+          },
+        ]),
       ],
     },
     {
@@ -456,13 +499,28 @@ const m38: ContentModule = {
                 ["بوابة PC1","8.8.8.1"],
               ],
           },
+            {
+              id: "m38-l03-p01-rv4", origin: "teacher-enrichment", revision: true, type: "list", variant: "ordered", title: "المهمة خطوة بخطوة", items: [
+                { id: "i1", text: [{ text: "اكتب العناوين من الجدول، و " }, { text: "clock rate 64000", style: "code" }, { text: " على R1 s0/0/0، وشغّل كل الواجهات." }] },
+                { id: "i2", text: [{ text: "على R2: " }, { text: "ip route 203.0.113.0 255.255.255.0 200.0.0.1", style: "code" }, { text: "." }] },
+                { id: "i3", text: [{ text: "على R1: " }, { text: "ip route 0.0.0.0 0.0.0.0 200.0.0.2", style: "code" }, { text: "." }] },
+                { id: "i4", text: [{ text: "على R1: " }, { text: "ip nat inside source static 192.168.1.100 203.0.113.10", style: "code" }, { text: "." }] },
+                { id: "i5", text: [{ text: "على R1: " }, { text: "ip nat inside", style: "code" }, { text: " في g0/0، و " }, { text: "ip nat outside", style: "code" }, { text: " في s0/0/0." }] },
+                { id: "i6", text: [{ text: "شغّل HTTP على SRV1، وافتح الموقع 203.0.113.10 من PC1، ثم افحص بـ " }, { text: "show ip nat translations", style: "code" }, { text: "." }] },
+              ],
+            },
           {
             id: "m38-l03-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر NAT" }], pageId: "791381s-m40-l04-p02" },
                 { id: "i2", text: [{ text: "أوامر Serial و clock rate" }], pageId: "791381s-m40-l05-p05" },
+                { id: "i3", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p06" },
               ],
           },
-          STATIC_NAT]),
+          STATIC_NAT,
+          {
+            id: "m38-l03-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " inside جهة الشبكة الداخلية، و outside جهة الإنترنت. بدون الاثنين لا يعمل NAT." }],
+          },
+        ]),
         page("791381s-m38-l03-p02", "IPv6 بين راوترين — توجيه ثابت", 2, 63, [howTo("m38-l03-p02-how", ["ipv6 unicast-routing على كل راوتر.", "\u2066ipv6 route PREFIX/LENGTH NEXT-HOP\u2069، أي الشبكة البعيدة وطولها ثم عنوان الراوتر التالي."]),
           {
             id: "m38-l03-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
@@ -485,12 +543,27 @@ const m38: ContentModule = {
                 ["بوابة PC2","2001:db8:2::1"],
               ],
           },
+            {
+              id: "m38-l03-p02-rv4", origin: "teacher-enrichment", revision: true, type: "list", variant: "ordered", title: "المهمة خطوة بخطوة", items: [
+                { id: "i1", text: [{ text: "على كل راوتر: " }, { text: "ipv6 unicast-routing", style: "code" }, { text: "." }] },
+                { id: "i2", text: [{ text: "اكتب عناوين الواجهات من الجدول بالأمر " }, { text: "ipv6 address", style: "code" }, { text: "، ثم " }, { text: "no shutdown", style: "code" }, { text: "." }] },
+                { id: "i3", text: [{ text: "اكتب عنوان كل حاسوب وبوابته." }] },
+                { id: "i4", text: [{ text: "على R1: " }, { text: "ipv6 route 2001:db8:2::/64 2001:db8:12::2", style: "code" }, { text: "." }] },
+                { id: "i5", text: [{ text: "على R2: " }, { text: "ipv6 route 2001:db8:1::/64 2001:db8:12::1", style: "code" }, { text: "." }] },
+                { id: "i6", text: [{ text: "افحص بـ ping من PC1 إلى 2001:db8:2::10." }] },
+              ],
+            },
           {
             id: "m38-l03-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر IPv6" }], pageId: "791381s-m40-l05-p05" },
+                { id: "i2", text: [{ text: "الدرس وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
               ],
           },
-          IPV6_STATIC]),
+          IPV6_STATIC,
+          {
+            id: "m38-l03-p02-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " بدون " }, { text: "ipv6 unicast-routing", style: "code" }, { text: " لا ينقل الراوتر IPv6 بين الشبكات." }],
+          },
+        ]),
       ],
     },
   ],

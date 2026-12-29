@@ -765,7 +765,7 @@ const content: ContentModule = {
               id: "m41-l04-p03-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "أي أمر أعطى هذا المخرج؟ وما العنوان 192.168.1.1؟", options: [{ id: "a", text: "ping، والعنوان هو الموقع" }, { id: "b", text: "nslookup، والعنوان هو خادم DNS" }, { id: "c", text: "arp -a، والعنوان هو الحاسوب نفسه" }, { id: "d", text: "tracert، والعنوان هو البوابة الافتراضية", correct: true }],
                 feedback: { explanation: "كل سطر راوتر في الطريق، والسطر 1 هو أقرب راوتر: البوابة. السطر 4 أجاب، إذن العلامة * في السطر 3 لا تعني أن الطريق مقطوع." } },
-              reviewPageId: "791381s-m11-l01-p02",
+              reviewPageId: "791381s-m11-l01-p03",
             },
             {
               id: "m41-l04-p03-d4", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
@@ -1284,6 +1284,44 @@ const content: ContentModule = {
               question: { kind: "multipleChoice", prompt: "أي جواب هو الأفضل لسؤال: «علّل: لماذا نفضّل VLAN على شبكة واحدة كبيرة؟»", options: [{ id: "a", text: "لأن البث يبقى داخل كل VLAN، فيقلّ الازدحام، ولا يرى قسم بيانات قسم آخر", correct: true }, { id: "b", text: "لأن VLAN شبكة افتراضية" }, { id: "c", text: "لأنها أفضل" }, { id: "d", text: "لأن السويتش يدعمها" }],
                 feedback: { explanation: "الجواب الجيد يذكر السبب والنتيجة. التعريف وحده لا يكفي." } },
               reviewPageId: "791381s-m16-l01-p01",
+            },
+          ],
+        },
+        {
+          id: "791381s-m41-l08-p04", title: "أسئلة قصيرة: عناوين وأوامر وأمان", order: 4, revision: true, source: src(11, 62),
+          blocks: [
+            {
+              id: "m41-l08-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "trueFalse", prompt: "العنوان 172.18.5.255 مع القناع \u2066/16\u2069 صالح لجهاز.", answer: true,
+                feedback: { explanation: "جزء الجهاز هو 5.255، وليس كله 255. عنوان البث هو 172.18.255.255." } },
+              reviewPageId: "791381s-m04-l01-p05",
+            },
+            {
+              id: "m41-l08-p04-q2", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "matching", prompt: "صِل كل وصف بطريقة العمل:",
+                left: [{"id":"l1","text":"نكتب enable ثم Enter"},{"id":"l2","text":"نضغط بالفأرة على زر الحفظ"},{"id":"l3","text":"نرسل الأوامر عن بُعد باتصال مشفّر"}],
+                right: [{"id":"r1","text":"GUI، نوافذ وأزرار"},{"id":"r2","text":"CLI، أوامر مكتوبة"},{"id":"r3","text":"SSH"}],
+                pairs: {"l1":"r2","l2":"r1","l3":"r3"},
+                feedback: { explanation: "CLI و GUI يغيّران إعدادات الجهاز نفسها، لكن الطريقة مختلفة." } },
+              reviewPageId: "791381s-m15-l01-p01",
+            },
+            {
+              id: "m41-l08-p04-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "برنامج ضارّ يدخل الحاسوب وينتشر بنسخ نفسه. ما اسمه؟", options: [{ id: "a", text: "Spam" }, { id: "b", text: "فيروس", correct: true }, { id: "c", text: "Phishing" }, { id: "d", text: "جدار حماية" }],
+                feedback: { explanation: "Spam رسائل دعاية لم نطلبها، و Phishing رسالة تخدعك لتعطي معلوماتك." } },
+              reviewPageId: "791381s-m13-l01-p01",
+            },
+            {
+              id: "m41-l08-p04-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "ما اسم معيار Wi-Fi؟", options: [{ id: "a", text: "802.1Q" }, { id: "b", text: "802.3" }, { id: "c", text: "802.11", correct: true }, { id: "d", text: "192.168" }],
+                feedback: { explanation: "802.1Q هو معيار الـ Tag على Trunk، و 802.3 هو Ethernet السلكي." } },
+              reviewPageId: "791381s-m20-l01-p02",
+            },
+            {
+              id: "m41-l08-p04-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "ماذا يفعل جدار الحماية (Firewall)؟", options: [{ id: "a", text: "يوزّع عناوين IP" }, { id: "b", text: "يشفّر كل البيانات" }, { id: "c", text: "يحوّل اسم الموقع إلى عنوان" }, { id: "d", text: "يسمح بالبيانات أو يمنعها حسب قواعد", correct: true }],
+                feedback: { explanation: "العناوين من DHCP، والأسماء من DNS، والتشفير من SSH أو VPN أو HTTPS." } },
+              reviewPageId: "791381s-m13-l01-p02",
             },
           ],
         },

@@ -282,6 +282,16 @@ const m16: ContentModule = {
               spans: [{ text: "إذا نسينا ربط منفذ فإنه يبقى في VLAN 1. ومنفذ Trunk العامل لا يظهر في هذه القائمة، ونراه بالأمر " }, { text: "show interfaces trunk", style: "code" }, { text: "." }],
             },
             {
+              id: "m16-l01-p05-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "VLAN Name     Status  Ports",
+                "1    default  active  Fa0/11, Fa0/12",
+                "10   MNG      active  Fa0/1, Fa0/2",
+              ].join("\n"),
+            },
+            {
+              id: "m16-l01-p05-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "هكذا نقرأ مخرج " }, { text: "show vlan brief", style: "code" }, { text: ": الرقم، ثم الاسم، ثم الحالة، ثم المنافذ التابعة." }],
+            },
+            {
               // ENRICHMENT: CLI simulation — the page's «مثال: منفذ واحد فقط» box (interface f0/1 → mode access → access vlan 10)
               // + the «للتأكد» command show vlan brief. VLAN 10 / 20 are preset with the names created on the previous page.
               // (The range box is not simulated: the simulator prints Switch(config-if)# after interface range, while the
