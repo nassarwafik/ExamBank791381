@@ -99,6 +99,11 @@ export default function LearningPageRenderer({ header, body, activity, training,
   // Undefined attributes are omitted by React, so an unthemed course renders exactly the markup it always had.
   const themeAttrs = { "data-course-theme": header.theme?.id, "data-theme-tone": header.theme?.tone };
 
+  const added = body.kind === "ready" && body.page.blocks.length > 0 && body.page.blocks.every(b => b.origin === "teacher-enrichment");
+  // CS5 (docs/enterprise-cs5-reader-cs-books.md) — `is-calm`: a page of the C# books that holds ONLY added blocks says so once, in its head; its
+  // text, code and tables are then drawn on the page itself, not each in a tinted box with the same tag. The tags stay in the document for
+  // assistive technology; a page that mixes the book with additions keeps every box.
+
   // Unit-opener pages render an intentionally distinct hero instead of the normal lesson header. The hero owns the
   // focus target (its <h2> carries the reader's title id/class); the source line is kept for traceability.
   if (body.kind === "ready" && body.page.layout === "opener") {
@@ -115,7 +120,7 @@ export default function LearningPageRenderer({ header, body, activity, training,
   }
 
   return (
-    <article className="learning-reader-page" aria-labelledby="learning-reader-page-title" {...themeAttrs}>
+    <article className={"learning-reader-page" + (added && /^899371b?$/.test(header.courseId) ? " is-calm" : "")} aria-labelledby="learning-reader-page-title" {...themeAttrs}>
       <header className="learning-reader-pagehead">
         {/* Phase L.1 — the kicker names the unit (the Reader's toolbar already names the book), the context line the lesson. */}
         <p className="learning-reader-kicker">{header.moduleTitle}</p>
@@ -129,7 +134,7 @@ export default function LearningPageRenderer({ header, body, activity, training,
             // EDU-09 — a page of an exam names the exam's kind, also when it holds only the answers to one of its items
             : header.source?.exam
               ? <span className="learning-reader-frombook"><IconBook size={14} aria-hidden="true" />{header.source.exam === "official" ? "من امتحان بجروت رسمي" : "من امتحان تجريبي — ليس بجروت رسميًّا"}</span>
-            : body.kind === "ready" && body.page.blocks.length > 0 && body.page.blocks.every(b => b.origin === "teacher-enrichment")
+            : added
               // 899371 P6 (plan §19): a page of added blocks only (e.g. a «نحلّ معًا» walkthrough) never claims to be the book
               ? <span className="learning-reader-frombook is-enrichment"><IconSparkles size={14} aria-hidden="true" />إثراء تعليمي</span>
               : <span className="learning-reader-frombook"><IconBook size={14} aria-hidden="true" />من الكتاب</span>}
@@ -218,6 +223,7 @@ function ReaderBody({ header, body, ctx }: { header: ReaderPageHeader; body: Rea
  * which remounts the questions empty. The score is this screen's state only: nothing is stored or sent from here (each
  * exercise talks to the study host itself, and the server decides any point).
  */
+const HINTED_INTRO = "أجب عن كل سؤال: إذا أخطأت يظهر لك تلميح، وبعد الإجابة الصحيحة يظهر الشرح.";
 function UnitPracticeBody({ page, ctx }: { page: ContentPage; ctx: ActivityRenderContext }) {
   const questionIds = page.blocks.filter(b => b.type === "practice").map(b => b.id);
   // Phase 8A: the Exam Library trainings of the unit (metadata-only cards) sit in their own section after the score — they
@@ -225,6 +231,8 @@ function UnitPracticeBody({ page, ctx }: { page: ContentPage; ctx: ActivityRende
   const trainings = page.blocks.filter(b => b.type === "library-training");
   const exercises = page.blocks.filter(b => b.type !== "library-training");
   const libraryHeadingId = "learning-unit-practice-library-" + page.id;
+  // CS5 — exercises with hints (not reveal mode) keep the answer hidden after a wrong one: the how-to line says what really happens
+  const hinted = !page.blocks.some(b => b.type === "practice" && b.reveal);
   const [round, setRound] = useState(0);
   const [verdicts, setVerdicts] = useState<Record<string, "right" | "wrong">>({});
   const onVerdict = useCallback((id: string, verdict: "right" | "wrong" | null) => {
@@ -243,7 +251,7 @@ function UnitPracticeBody({ page, ctx }: { page: ContentPage; ctx: ActivityRende
   const pageCtx = { ...ctx, onVerdict };
   return (
     <div className="learning-reader-blocks learning-unit-practice">
-      <p className="learning-unit-practice-intro">اختر إجابة كل سؤال: تظهر الإجابة الصحيحة بالأخضر، وإجابتك الخاطئة بالأحمر، ومعها شرح قصير.</p>
+      <p className="learning-unit-practice-intro">{hinted ? HINTED_INTRO : "اختر إجابة كل سؤال: تظهر الإجابة الصحيحة بالأخضر، وإجابتك الخاطئة بالأحمر، ومعها شرح قصير."}</p>
       {ctx.study && <StudyPageBar page={page} host={ctx.study} />}
       <div key={round} className="learning-unit-practice-items">
         {exercises.map(block => <BlockView key={block.id} block={block} ctx={pageCtx} />)}
