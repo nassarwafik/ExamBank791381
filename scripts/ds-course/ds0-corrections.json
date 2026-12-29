@@ -1,0 +1,956 @@
+[
+ {
+  "id": "m00-l01-p03-b06",
+  "why": "units 1-2 have no class interface and no lab",
+  "gone": "في كل وحدة تجد: شرحًا مختصرًا",
+  "has": "في وحدات المباني (من 3 إلى 7) تجد"
+ },
+ {
+  "id": "m00-l01-p03-b05",
+  "why": "BST search is fast only when the tree is not degenerate",
+  "gone": "والأكبر يمينًا: بحث سريع",
+  "has": "البحث سريع حين لا تميل الشجرة"
+ },
+ {
+  "id": "m01-l01-p01-c01",
+  "why": "definition excluded mutual recursion",
+  "has": "وقد تستدعي عملية أخرى تعود وتستدعيها"
+ },
+ {
+  "id": "m01-l01-p02-c01",
+  "why": "factorial precondition: F(0) never stops",
+  "has": "يتخطّى شرط التوقّف: بعده"
+ },
+ {
+  "id": "m01-l01-p02-b15",
+  "why": "link the two names of the call stack",
+  "has": "في هذا النشاط هو الراصّة المخفية نفسها"
+ },
+ {
+  "id": "m01-l02-p01-c01",
+  "why": "Gcd has two written self-calls but is linear",
+  "has": "لا التي تظهر في الكود"
+ },
+ {
+  "id": "m01-l03-p02-b09",
+  "why": "short-circuit: when || and && really wait",
+  "has": "ينتظر عودة الاستدعاء الذاتي فقط حين"
+ },
+ {
+  "id": "m01-l03-p02-b10",
+  "why": "second Exists fails on Exists(0,0)",
+  "has": "لكنّ فيها حالة خاصة أخرى"
+ },
+ {
+  "id": "m01-l03-p02-c01",
+  "why": "the corrected Check as a listing",
+  "has": "الصيغة الصحيحة للمطلوب: جميع المنازل فردية"
+ },
+ {
+  "id": "m01-l04-p01-b08",
+  "why": "divide and conquer is not limited to two parts",
+  "gone": "إلى مسألتين أصغر منها",
+  "has": "إلى مسألتين (أو أكثر) أصغر منها"
+ },
+ {
+  "id": "m01-l04-p01-c01",
+  "why": "not every divide and conquer is binary recursion",
+  "has": "المقصود الحلول التي تعالج النصفين معًا"
+ },
+ {
+  "id": "m01-l04-p01-c02",
+  "why": "Sum(A,s,e) fails on an empty array",
+  "has": "أي أنّ في المجال خلية واحدة على الأقل"
+ },
+ {
+  "id": "m01-l06-p02-b19",
+  "why": "What2 needs two cells",
+  "has": "حتى نهاية المصفوفة خليتان على الأقل"
+ },
+ {
+  "id": "m01-l06-p02-b24",
+  "why": "F assumes a negative first and a positive last value",
+  "has": "العملية تفترض أنّ أول قيمة سالبة"
+ },
+ {
+  "id": "m01-l06-p02-b25",
+  "why": "F is wrong for {-5,2,7}, {-5,-3,0} and all-negative arrays",
+  "gone": "القيمة السالبة إشارة إلى أنّ الصفر",
+  "has": "انتبه إلى حدود هذا المقطع"
+ },
+ {
+  "id": "m01-l06-p02-b34",
+  "why": "What2 needs two cells",
+  "has": "هنا أيضًا يجب أن تكون في المصفوفة خليتان"
+ },
+ {
+  "id": "m01-l06-p02-b36",
+  "why": "part 5 needs the next unit",
+  "has": "البند 5 يحتاج إلى الوحدة التالية"
+ },
+ {
+  "id": "m01-l06-p03-b35",
+  "why": "F2 never stops on an empty array",
+  "has": "ادّعاء الدخول: في المصفوفة خلية واحدة على الأقل"
+ },
+ {
+  "id": "m01-l06-p04-b20",
+  "why": "not every divide and conquer is binary recursion",
+  "gone": "كما في كل حلول «قسّم تسد»",
+  "has": "في كل استدعاء يُنفَّذ استدعاءان ذاتيان"
+ },
+ {
+  "id": "m01-l06-p05-b15",
+  "why": "universal claim about divide and conquer is false",
+  "gone": "كل الحلول وفق منهجية «قسّم تسد»",
+  "has": "كل استدعاء لم يصل إلى شرط التوقّف ينفّذ"
+ },
+ {
+  "id": "m02-l01-p01-c01",
+  "why": "logical operators are counted (the 6 in the Fibonacci table)",
+  "has": "نعدّ أيضًا كل عملية منطقية"
+ },
+ {
+  "id": "m02-l02-p02-c01",
+  "why": "multiplying needs a constant inner count",
+  "has": "نجمع أعداد الدورات، كما في المثال التالي"
+ },
+ {
+  "id": "m02-l02-p02-c02",
+  "why": "T(n) omitted the outer loop's own work",
+  "has": "هذا المجموع لأسطر الجدول فقط"
+ },
+ {
+  "id": "m02-l03-p01-b08",
+  "why": "log n is exact only for powers of 2; n = 0 never stops",
+  "has": "المعادلة دقيقة حين يكون"
+ },
+ {
+  "id": "m02-l03-p03-b11",
+  "why": "closed form is exact only for powers of 2",
+  "has": "الصيغة النهائية دقيقة حين يكون"
+ },
+ {
+  "id": "m02-l04-p01-c01",
+  "why": "exponential algorithms do run on small input",
+  "has": "المقصود إدخال كبير. لإدخال صغير"
+ },
+ {
+  "id": "m02-l04-p01-b08",
+  "why": "5n log n is near the top of the chart at n = 50",
+  "gone": " منخفضة. الجدول التالي",
+  "has": "داخل الرسم حتى"
+ },
+ {
+  "id": "m02-l04-p01-c02",
+  "why": "sqrt(n) is not a case of linear",
+  "has": "الدرجة الجذرية ليست خطية"
+ },
+ {
+  "id": "m02-l04-p01-b14",
+  "why": "PrintPermut is O(n*n!), n! is the number of permutations",
+  "has": "والكتاب يكتفي بتسميتها درجة المضروب"
+ },
+ {
+  "id": "m02-l05-p01-c01",
+  "why": "n divides itself and is above n/2",
+  "has": "لا يوجد قاسم أكبر من"
+ },
+ {
+  "id": "m02-l05-p02-c01",
+  "why": "Fib is indexed from 1 in unit 1 and from 0 here",
+  "has": "في وحدة التراجعية بدأ الترقيم من 1"
+ },
+ {
+  "id": "m02-l05-p02-c02",
+  "why": "additions run once per branching call, not per call",
+  "has": "خمسة استدعاءات وعمليتا جمع فقط"
+ },
+ {
+  "id": "m02-l05-p02-b11",
+  "why": "the last level is n-1, so the printed sum is right",
+  "gone": "والناتج الدقيق لهذا المجموع",
+  "has": "المستوى الأخير في شجرة"
+ },
+ {
+  "id": "m02-l06-p01-b08",
+  "why": "multiplying needs a constant inner count",
+  "gone": "حلقات متداخلة: نضرب الدرجات",
+  "has": "والداخلية تدور العدد نفسه في كل دورة"
+ },
+ {
+  "id": "m02-l06-p01-b09",
+  "why": "multiplying needs a constant inner count",
+  "has": "نضرب فقط حين تدور الحلقة الداخلية العدد نفسه"
+ },
+ {
+  "id": "m02-l07-p01-b10",
+  "why": "Kiwi(0) returns 0",
+  "gone": "هي تعدّ أرقام العدد.",
+  "has": "هي تعدّ أرقام العدد حين يكون"
+ },
+ {
+  "id": "m02-l07-p02-b20",
+  "why": "2n-1 calls only for powers of 2",
+  "has": "قوّة للعدد 2)"
+ },
+ {
+  "id": "m02-l07-p03-b05",
+  "why": "Apple needs a non-empty array",
+  "has": "ادّعاء الدخول: المصفوفة غير فارغة"
+ },
+ {
+  "id": "m02-l07-p04-b20",
+  "why": "2n-1 only for powers of 2",
+  "has": "قوّة للعدد 2، وهو دائمًا أصغر من"
+ },
+ {
+  "id": "m02-l07-p04-b21",
+  "why": "2n-1 only for powers of 2",
+  "has": "قوّة للعدد 2، وهو أصغر من"
+ },
+ {
+  "id": "m02-l07-p05-b04",
+  "why": "n! is the number of permutations, not the operation count",
+  "has": "وطباعة كل تبديل تحتاج إلى"
+ },
+ {
+  "id": "m03-l01-p01-c01",
+  "has": "لا يشير إلى مؤشّر آخر"
+ },
+ {
+  "id": "m03-l03-p02-c01",
+  "has": "هذا الأمر غير ضروري هنا"
+ },
+ {
+  "id": "m03-l04-p01-c01",
+  "has": "تصير الخلية بلا مؤشّر حين"
+ },
+ {
+  "id": "m03-l05-p01-b04",
+  "why": "a reference points at a cell, not at another reference",
+  "gone": "يؤشّر إلى المؤشّر المُمرَّر كبارامتر",
+  "has": "يشير إلى الخلية التي يشير إليها المؤشّر المُمرَّر"
+ },
+ {
+  "id": "m03-l03-p02-b12",
+  "why": "unstated precondition: the operation always creates at least one cell",
+  "has": "العملية تنشئ خلية واحدة على الأقل"
+ },
+ {
+  "id": "m03-l04-p01-b04",
+  "why": "the state after step 1 was not drawn: cell 15 still points at 17 and Pos at 15",
+  "has": "وما زالت الخلية 15 تشير إلى الخلية 17 نفسها"
+ },
+ {
+  "id": "m03-l04-p01-b20",
+  "why": "after step 1 Pos still points at the deleted cell",
+  "gone": "بعد الخطوة الأولى من الحذف، ماذا يحدث للخلية",
+  "has": "ولم يعد أي مؤشّر يشير إلى الخلية المحذوفة"
+ },
+ {
+  "id": "m03-l05-p03-b08",
+  "why": "unstated precondition: Pos is not null",
+  "has": "والعملية تفترض أنّ"
+ },
+ {
+  "id": "m03-l07-p01-b18",
+  "why": "an odd list fails only when every earlier pair matched",
+  "gone": "في قائمة طولها فردي تبقى في النهاية خلية بلا زوج",
+  "has": "في قائمة طولها فردي، إذا نجحت كل الأزواج"
+ },
+ {
+  "id": "m03-l07-p03-b38",
+  "why": "a value repeated in Chain1 enters the union once",
+  "gone": "فقط القيم غير الموجودة: الترتيب",
+  "has": "، كل قيمة مرة واحدة، ثم من"
+ },
+ {
+  "id": "m03-l07-p05-b05",
+  "why": "four orders were correct programs, the key accepted one",
+  "gone": "رتّب أسطر مقطع يحسب طول السلسلة",
+  "has": "رتّب خطوات حساب مجموع قيم السلسلة"
+ },
+ {
+  "id": "m04-l02-p02-b12",
+  "why": "s3 may also be created before the first move; the exact order is only the printed one",
+  "gone": "بالترتيب الصحيح",
+  "has": "كما وردت في الكود أعلاه"
+ },
+ {
+  "id": "m04-l03-p01-c01",
+  "why": "ToString walks the whole chain, so not every operation works with the head only",
+  "has": "فتبدأ من الرأس وتمرّ على"
+ },
+ {
+  "id": "m04-l04-p03-c01",
+  "why": "the definition titled stopping condition also holds the recursive step",
+  "has": "العملية تستدعي نفسها مع راصّة أقصر"
+ },
+ {
+  "id": "m04-l05-p01-b23",
+  "why": "undisclosed destroyed input",
+  "has": "بعد الاستدعاء تبقى الراصّة الأصلية فارغة"
+ },
+ {
+  "id": "m04-l05-p01-b29",
+  "why": "undisclosed destroyed input",
+  "has": "بعد الاستدعاء تبقى الراصّة الأصلية فارغة"
+ },
+ {
+  "id": "m04-l05-p02-b11",
+  "why": "the key is true only for a text made of brackets: (a gives true, (2+3) gives false",
+  "has": "على نص كل رموزه أقواس من النوعين"
+ },
+ {
+  "id": "m04-l05-p02-b12",
+  "why": "the statement holds only for a text made of brackets",
+  "gone": "العملية تفحص إن كانت الأقواس مُتّزنة",
+  "has": "العملية تفحص نصًّا كل رموزه أقواس"
+ },
+ {
+  "id": "m04-l05-p02-b12",
+  "why": "a second difference: any other character pops a bracket",
+  "gone": "لكن لنوعين فقط من الأقواس",
+  "has": "يجب أن يحوي النص أقواسًا فقط"
+ },
+ {
+  "id": "m04-l05-p02-b18",
+  "why": "unstated precondition: Top on an empty stack fails",
+  "has": "العملية تفترض أنّ الراصّة غير فارغة"
+ },
+ {
+  "id": "m04-l05-p04-b02",
+  "why": "the page's own solutions rely on a given precondition instead of a check",
+  "has": "وإمّا أن يضمن السؤال ذلك"
+ },
+ {
+  "id": "m04-l05-p04-b19",
+  "why": "undisclosed destroyed inputs",
+  "has": "تبقى الراصّتان الأصليتان فارغتين"
+ },
+ {
+  "id": "m05-l02-p01-b20",
+  "why": "Q3 may also be created before the first move; the exact order is only the printed one",
+  "gone": "بالترتيب الصحيح",
+  "has": "كما وردت في الكود أعلاه"
+ },
+ {
+  "id": "m05-l04-p01-b10",
+  "why": "over-claim: a recursive operation reverses a queue without a stack",
+  "gone": "القلب يحتاج إلى راصّة",
+  "has": "مثل راصّة أو عملية تراجعية"
+ },
+ {
+  "id": "m05-l04-p02-b12",
+  "why": "an empty queue (even length 0) gives false",
+  "has": "حالة خاصّة: لدور فارغ تعيد العملية"
+ },
+ {
+  "id": "m05-l05-p01-b09",
+  "why": "Names returns a string, it does not print",
+  "gone": "تطبع أسماء الزبائن من الرأس",
+  "has": "تعيد نصًّا فيه أسماء الزبائن من الرأس"
+ },
+ {
+  "id": "m05-l06-p01-b01",
+  "why": "Q3 and Q4 give the same result as with a stack, and Q5 is another operation",
+  "gone": "لكن النتيجة تختلف. قارن بينهما",
+  "has": "في أي سؤال تختلف النتيجة، وفي أي سؤال تبقى كما هي"
+ },
+ {
+  "id": "m05-l06-p01-b16",
+  "why": "wrong reason: the second move is needed because the first loop emptied the queue",
+  "gone": "يكفي هنا دور مساعد واحد ونقل مرتين",
+  "has": "النقل الثاني ضروري لأنّ الحلقة الأولى أفرغت"
+ },
+ {
+  "id": "m05-l06-p01-b27",
+  "why": "undisclosed destroyed inputs",
+  "has": "يبقى الدوران الأصليان فارغين"
+ },
+ {
+  "id": "m05-l06-p02-b14",
+  "why": "undisclosed destroyed input",
+  "has": "بعد الاستدعاء يبقى الدور الأصلي فارغًا"
+ },
+ {
+  "id": "m05-l06-p02-b19",
+  "why": "unstated precondition: Head on an empty queue fails",
+  "has": "العملية تفترض أنّ الدور غير فارغ"
+ },
+ {
+  "id": "m05-l06-p03-b18",
+  "why": "comparing with the next value is a correct solution too",
+  "has": "صحيح أيضًا بدون"
+ },
+ {
+  "id": "m05-l06-p03-b19",
+  "why": "false: after Remove the next value is seen with Head",
+  "gone": "لا نستطيع رؤية القيمة التالية بعد الإخراج",
+  "has": "بعد الإخراج نفحص أنّ الدور لم يفرغ"
+ },
+ {
+  "id": "m05-l06-p04-b02",
+  "why": "the page's own solutions rely on a given precondition instead of a check",
+  "has": "وإمّا أن يضمن السؤال ذلك"
+ },
+ {
+  "id": "m05-l06-p05-b11",
+  "why": "contradiction: computing the length needs a helper structure",
+  "gone": "وبدون مبنى مساعد",
+  "has": "نحذفها بتدوير الدور"
+ },
+ {
+  "id": "m06-l01-p01-b03",
+  "why": "definition lacked the single parent and the empty tree",
+  "has": " بالضبط، فمن الجذر إلى كل خلية مسار واحد فقط"
+ },
+ {
+  "id": "m06-l04-p01-b20",
+  "why": "Inorder also ends at the root when there is no right subtree",
+  "gone": "في أي طريقة يكون جذر الشجرة",
+  "has": "آخر خلية نزورها في كل شجرة، مهما كان شكلها"
+ },
+ {
+  "id": "m06-l05-p01-b05",
+  "why": "unstated preconditions of the evaluation",
+  "has": "وأنّنا لا نقسم على صفر"
+ },
+ {
+  "id": "m06-l05-p01-b11",
+  "why": "dropping parentheses can change the meaning",
+  "has": "بدون الأقواس قد يتغيّر المعنى"
+ },
+ {
+  "id": "m06-l06-p01-b15",
+  "why": "LevelsOrderList fails on an empty tree",
+  "has": "هذه العملية أيضًا تفترض أنّ الشجرة ليست فارغة"
+ },
+ {
+  "id": "m06-l07-p01-b07",
+  "why": "unstated precondition",
+  "has": "العملية تفترض أنّ الشجرة ليست فارغة"
+ },
+ {
+  "id": "m06-l07-p01-b19",
+  "why": "input tree is changed; unstated precondition",
+  "has": "الشجرة الأصلية تتغيّر"
+ },
+ {
+  "id": "m06-l07-p01-b31",
+  "why": "glossary: insert into a stack",
+  "gone": "آخر ما دُفع (70)",
+  "has": "آخر ما أُدخل (70)"
+ },
+ {
+  "id": "m06-l07-p02-b27",
+  "why": "unstated precondition",
+  "has": "العملية تفترض أنّ الشجرة ليست فارغة"
+ },
+ {
+  "id": "m06-l07-p03-b14",
+  "why": "empty-tree behaviour not stated",
+  "has": "لشجرة فارغة المجموع 0"
+ },
+ {
+  "id": "m06-l05-p01-b06",
+  "why": "raw backticks shown inside bold: markup only, the words are unchanged",
+  "gone": "كود لفحص العملية `EvalExpressionTree`"
+ },
+ {
+  "id": "m07-l01-p01-b11",
+  "why": "values do repeat in this unit",
+  "gone": "فلا يؤثّر ذلك عليها",
+  "has": "في معظم أمثلة هذه الوحدة لا تتكرّر القيم"
+ },
+ {
+  "id": "m07-l02-p01-b10",
+  "why": "the lab refuses an equal value, the code puts it right",
+  "has": "المختبر لا يُدخل قيمة موجودة في الشجرة"
+ },
+ {
+  "id": "m07-l04-p01-c01",
+  "why": "the words or-equal contradict the stop condition",
+  "has": "لا أثر لهما هنا. إذا تساوت القيمتان"
+ },
+ {
+  "id": "m07-l04-p02-c01",
+  "why": "non-standard English term",
+  "has": "لكل خلية داخلية فيها ابنان، وكل أوراقها"
+ },
+ {
+  "id": "m07-l04-p02-c02",
+  "why": "full level defined wrongly, contradicted by the figure",
+  "has": "المقصود أنّ في المستوى أكبر عدد ممكن من الخلايا"
+ },
+ {
+  "id": "m07-l04-p02-b18",
+  "why": "glossary: receive",
+  "gone": "والاستدعاء السابع يستقبل",
+  "has": "والاستدعاء السابع يتلقّى"
+ },
+ {
+  "id": "m07-l04-p02-b19",
+  "why": "glossary: receive",
+  "gone": "، والثالث يستقبل ",
+  "has": "، والثالث يتلقّى "
+ },
+ {
+  "id": "m07-l05-p01-b14",
+  "why": "IsBST departs from the definition on equal left values",
+  "has": "يسمح بالتساوي في الجهتين، أمّا هذه العملية"
+ },
+ {
+  "id": "m07-l06-p02-b04",
+  "why": "glossary; input tree is changed",
+  "has": "العملية تغيّر الشجرة الأصلية ولا تنشئ شجرة جديدة"
+ },
+ {
+  "id": "m07-l06-p02-b15",
+  "why": "glossary: an assignment does not receive",
+  "gone": "قد يُحذف، فيجب أن يستقبل",
+  "has": "فيجب أن نحفظ الجذر الجديد"
+ },
+ {
+  "id": "m07-l07-p01-c01",
+  "why": "rebuilding needs distinct values",
+  "has": "إذا تكرّرت قيمة فلا نعرف أي نسخة منها"
+ },
+ {
+  "id": "m07-l07-p02-b05",
+  "why": "unstated preconditions of BuildTree",
+  "has": "القيم لا تتكرّر، والمصفوفتان من الشجرة نفسها"
+ },
+ {
+  "id": "m07-l08-p02-b17",
+  "why": "there are more than two reasons",
+  "gone": "يكفي سبب واحد، وهنا سببان",
+  "has": "يكفي سبب واحد، وهنا أكثر من سبب"
+ },
+ {
+  "id": "m07-l08-p03-b32",
+  "why": "the two solutions differ on equal left values",
+  "gone": "قيمتان متساويتان متجاورتان تُقبلان هنا، كما تقبلهما",
+  "has": "الحل الأول يقبل القيمة المساوية في اليمين فقط"
+ },
+ {
+  "id": "m07-l08-p05-b06",
+  "why": "insertion needs a non-empty tree; n was not introduced",
+  "gone": "أدخلنا إلى شجرة بحث فارغة",
+  "has": "قيم مختلفة مرتّبة ترتيبًا تصاعديًا"
+ },
+ {
+  "id": "m07-l08-p05-b12",
+  "why": "BuildTree needs distinct values",
+  "gone": "تعمل على أي شجرة ثنائية",
+  "has": "ثنائية قيمها لا تتكرّر، وليس على شجرة بحث فقط"
+ },
+ {
+  "id": "m08-l01-p02-b02",
+  "why": "a search tree is fast only when it is not chain-shaped",
+  "gone": "شجرة ثنائية، وللبحث السريع شجرة بحث ثنائية",
+  "has": "حين تكون الشجرة ممتلئة أو كاملة"
+ },
+ {
+  "id": "m08-l01-p02-b04",
+  "why": "recursion reverses a queue without a helper structure",
+  "gone": "لا حاجة إلى مبنى مساعد",
+  "has": "قيم دور بحلقات، بلا تراجعية"
+ },
+ {
+  "id": "m08-l02-p01-b13",
+  "why": "undisclosed destroyed stack and unstated precondition of Mix",
+  "has": "وهي تفترض أنّ الدور غير فارغ حين"
+ },
+ {
+  "id": "m08-l02-p03-b01",
+  "why": "FILO and LILO are synonyms of the right answers",
+  "gone": "FILO",
+  "has": "فليسا مبدأين لترتيب الخروج"
+ },
+ {
+  "id": "m08-l02-p03-b10",
+  "why": "a missing base case may also end in a null error: fixed to one definite case",
+  "gone": "عملية تراجعية بلا شرط توقّف صحيح",
+  "has": "أمر واحد فقط:"
+ },
+ {
+  "id": "9899271/m01-l01-p01-b04",
+  "why": "terms of the exams bridged to the course book",
+  "has": "كلمات مختلفة لنفس الشيء"
+ },
+ {
+  "id": "9899271/m02-l01-p01-b04",
+  "why": "terms bridged (shared note)",
+  "has": "كلمات مختلفة لنفس الشيء"
+ },
+ {
+  "id": "9899271/m03-l01-p01-b04",
+  "why": "terms bridged (shared note)",
+  "has": "كلمات مختلفة لنفس الشيء"
+ },
+ {
+  "id": "9899271/m01-l02-p03-b06",
+  "why": "INPUT refused the Arabic comma",
+  "has": "3، 5، 3، 9، 4"
+ },
+ {
+  "id": "9899271/m01-l02-p03-b12",
+  "why": "INPUT refused the Arabic comma",
+  "has": "1، 3، 5، 9، 4"
+ },
+ {
+  "id": "9899271/m01-l02-p03-b07",
+  "why": "What changes the original chain, not said",
+  "has": "العمليّة تغيّر السلسلة الأصليّة نفسها"
+ },
+ {
+  "id": "9899271/m01-l02-p02-b14",
+  "why": "precondition of Update not stated",
+  "has": "نعتمد على ما كُتب في السؤال: المريض"
+ },
+ {
+  "id": "9899271/m01-l02-p04-b08",
+  "why": "precondition of AllStations not stated",
+  "has": "نفترض أنّ في المصفوفة محطّة واحدة على الأقلّ"
+ },
+ {
+  "id": "9899271/m01-l02-p05-b13",
+  "why": "minus sign written after the digit in the comments",
+  "gone": "الكبرى، أو 1- إذا لم توجد",
+  "has": "الكبرى، أو سالب واحد إذا لم توجد"
+ },
+ {
+  "id": "9899271/m02-l02-p01-b09",
+  "why": "complexity asked without saying worst case",
+  "gone": "ما تعقيد العمليّة؟",
+  "has": "ما تعقيد العمليّة في أسوأ الحالات"
+ },
+ {
+  "id": "9899271/m02-l02-p01-b10",
+  "why": "INPUT refused usual spellings of the empty list",
+  "has": "القائمة الفارغة"
+ },
+ {
+  "id": "9899271/m02-l02-p03-b20",
+  "why": "variable n15a held the node 10",
+  "gone": "BinNode<int> n15a",
+  "has": "BinNode<int> n10 ="
+ },
+ {
+  "id": "9899271/m03-l02-p02-b15",
+  "why": "wrong plural",
+  "gone": "الأكبار ستكون 1، 2، 1",
+  "has": "قيم الكِبَر ستكون 1، 2، 1"
+ },
+ {
+  "id": "9899271/m03-l02-p02-b16",
+  "why": "wrong plural",
+  "gone": "من نفس النوع بأكبار مختلفة",
+  "has": "من نفس النوع وكِبَرها مختلف"
+ },
+ {
+  "id": "9899271/m03-l02-p02-b18",
+  "why": "wrong plural",
+  "gone": "والأكبار 2، 1، 3",
+  "has": "وقيم الكِبَر 2، 1، 3"
+ },
+ {
+  "id": "9899271/m03-l02-p02-b22",
+  "why": "PackAll empties the queue, not said",
+  "has": "والسؤال لا يطلب الحفاظ عليه في هذا البند"
+ },
+ {
+  "id": "9899271/m03-l02-p03-b09",
+  "why": "key not true for a node with one child",
+  "gone": "(وشجرة فارغة تُعيد 0)",
+  "has": "(الابن الناقص والشجرة الفارغة يُحسبان 0)"
+ },
+ {
+  "id": "9899271/m03-l02-p03-b15",
+  "why": "distractor arguably true",
+  "gone": "لكي تتوقّف التراجعيّة",
+  "has": "لأنّ التراجعيّة لا تتوقّف إلّا إذا أُعيد عدد سالب"
+ },
+ {
+  "id": "9899271/m04-l02-p01-b11",
+  "why": "could be read as 'must not preserve'",
+  "gone": "لا يجب الحفاظ عليه",
+  "has": "لا حاجة للحفاظ على الدَّوْر"
+ },
+ {
+  "id": "9899271/m04-l02-p01-b15",
+  "why": "header without the public the exam dictates; destroyed queue said plainly",
+  "gone": "الدَّوْر لا يُحفظ",
+  "has": "الدَّوْر يفرغ في النهاية"
+ },
+ {
+  "id": "9899271/m04-l02-p02-b06",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(1) ماذا تُعيد",
+  "has": "(أ 1) ماذا تُعيد"
+ },
+ {
+  "id": "9899271/m04-l02-p02-b07",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(2) ماذا تفعل العمليّة",
+  "has": "(أ 2) ماذا تفعل العمليّة"
+ },
+ {
+  "id": "9899271/m04-l02-p02-b08",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(3) ما هي تعقيدات العمليّة",
+  "has": "(أ 3) ما هي تعقيدات العمليّة"
+ },
+ {
+  "id": "9899271/m04-l02-p02-b12",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(1) ماذا تُعيد",
+  "has": "(ب 1) ماذا تُعيد"
+ },
+ {
+  "id": "9899271/m04-l02-p02-b13",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(2) ماذا تفعل العمليّة",
+  "has": "(ب 2) ماذا تفعل العمليّة"
+ },
+ {
+  "id": "9899271/m04-l02-p02-b14",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(3) ما هي تعقيدات العمليّة",
+  "has": "(ب 3) ما هي تعقيدات العمليّة"
+ },
+ {
+  "id": "9899271/m06-l02-p02-b06",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(1) ماذا تُعيد",
+  "has": "(أ 1) ماذا تُعيد"
+ },
+ {
+  "id": "9899271/m06-l02-p02-b08",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(2) ماذا تفعل العمليّة",
+  "has": "(أ 2) ماذا تفعل العمليّة"
+ },
+ {
+  "id": "9899271/m06-l02-p02-b09",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(3) ما هي تعقيدات العمليّة",
+  "has": "(أ 3) ما هي تعقيدات العمليّة"
+ },
+ {
+  "id": "9899271/m06-l02-p02-b13",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(1) ماذا تُعيد",
+  "has": "(ب 1) ماذا تُعيد"
+ },
+ {
+  "id": "9899271/m06-l02-p02-b14",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(2) ماذا تفعل العمليّة",
+  "has": "(ب 2) ماذا تفعل العمليّة"
+ },
+ {
+  "id": "9899271/m06-l02-p02-b15",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(3) ما هي تعقيدات العمليّة",
+  "has": "(ب 3) ما هي تعقيدات العمليّة"
+ },
+ {
+  "id": "9899271/m04-l02-p02-b13",
+  "why": "the old gloss also covered equal values, which are not counted",
+  "gone": "ليست بترتيب تصاعديّ",
+  "has": "قيمتان متساويتان لا تُعدّان"
+ },
+ {
+  "id": "9899271/m04-l02-p03-b14",
+  "why": "00 and 0 are the same int, so two options were right",
+  "gone": "والابن الأيمن 00، وتُعيد",
+  "has": "الابن الأيسر 1 والابن الأيمن 0، وتُعيد"
+ },
+ {
+  "id": "9899271/m05-l02-p01-b14",
+  "why": "right answers written with the Arabic comma or with و were rejected (accept list)",
+  "gone": "الترتيب لا يهمّ.",
+  "has": "30 ثم 7 جواب صحيح أيضًا"
+ },
+ {
+  "id": "9899271/m05-l02-p02-b07",
+  "why": "translation could be read as 'must not preserve'",
+  "gone": "لا يجب الحفاظ على السلسلة",
+  "has": "لا حاجة للحفاظ على السلسلة"
+ },
+ {
+  "id": "9899271/m05-l02-p03-b19",
+  "why": "the loop condition overflowed int above 2^30",
+  "gone": ": هكذا نحصل على أكبر قوّة",
+  "has": "ونضاعفه ما دام ضعفه أصغر من"
+ },
+ {
+  "id": "9899271/m05-l02-p03-b21",
+  "why": "infinite loop for values above 2^30",
+  "gone": "while (p * 2 < v)",
+  "has": "while (p < v - p)"
+ },
+ {
+  "id": "9899271/m06-l02-p01-b09",
+  "why": "could be read as 'must not preserve'",
+  "gone": "لا يجب الحفاظ عليه",
+  "has": "لا حاجة للحفاظ على الدَّوْر"
+ },
+ {
+  "id": "9899271/m06-l02-p01-b09",
+  "why": "one reading of the wrong option gave the right count",
+  "gone": "عدد الرموز المتكرّرة",
+  "has": "عن كل رمز يظهر أكثر من مرّة"
+ },
+ {
+  "id": "9899271/m06-l02-p01-b13",
+  "why": "header without the public the exam dictates; destroyed queue said plainly",
+  "gone": "الدَّوْر لا يُحفظ",
+  "has": "الدَّوْر يفرغ في النهاية"
+ },
+ {
+  "id": "9899271/m06-l02-p03-b05",
+  "why": "literal translation",
+  "gone": "وبنفس المقدار هي",
+  "has": "وبالطريقة نفسها هي"
+ },
+ {
+  "id": "9899271/m06-l02-p03-b12",
+  "why": "the explanation described another algorithm than the program",
+  "gone": "وعدد الانعطافات حتى الآن",
+  "has": "وتُعيد أكبر عدد انعطافات في مسار من هذه العقدة"
+ },
+ {
+  "id": "9899271/m07-l02-p01-b18",
+  "why": "changed queue said plainly; public headers",
+  "gone": "الدَّوْر لا يُحفظ",
+  "has": "الدَّوْر قد يفرغ"
+ },
+ {
+  "id": "9899271/m07-l02-p02-b09",
+  "why": "the exam states no such prohibition",
+  "gone": "ترتيب المصفوفة ممنوع تغييره",
+  "has": "يضيع ترتيب الظهور المطلوب"
+ },
+ {
+  "id": "9899271/m07-l02-p02-b12",
+  "why": "the word for a node was used for a loop on the same page",
+  "gone": "حلقة على الخلايا 0 حتى",
+  "has": "نمرّ على الخلايا 0 حتى"
+ },
+ {
+  "id": "9899271/m07-l02-p03-b09",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(1) ماذا تُعيد",
+  "has": "(أ 1) ماذا تُعيد"
+ },
+ {
+  "id": "9899271/m07-l02-p03-b10",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(2) ماذا تُعيد",
+  "has": "(أ 2) ماذا تُعيد"
+ },
+ {
+  "id": "9899271/m07-l02-p03-b11",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(3) ما هو العدد الأكبر",
+  "has": "(أ 3) ما هو العدد الأكبر"
+ },
+ {
+  "id": "9899271/m07-l02-p03-b12",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(4) ما هو العدد الأصغر",
+  "has": "(أ 4) ما هو العدد الأصغر"
+ },
+ {
+  "id": "9899271/m07-l02-p03-b13",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(5) ماذا تُعيد",
+  "has": "(أ 5) ماذا تُعيد"
+ },
+ {
+  "id": "9899271/m07-l02-p03-b19",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(1) ماذا تُعيد",
+  "has": "(ب 1) ماذا تُعيد"
+ },
+ {
+  "id": "9899271/m07-l02-p03-b21",
+  "why": "label did not say which part (A/B) of the question",
+  "gone": "(2) شجرة فيها 4 عقد",
+  "has": "(ب 2) شجرة فيها 4 عقد"
+ },
+ {
+  "id": "9899271/m07-l02-p03-b23",
+  "why": "part labels",
+  "gone": "شجرتَي البندين (3)",
+  "has": "شجرتَي البندين (أ 3)"
+ },
+ {
+  "id": "9899271/m08-l02-p02-b15",
+  "why": "false diagnosis of the distractor",
+  "gone": "الخيار الذي حُذفت فيه",
+  "has": "الخيار الثاني يحذف ثلاث أغانٍ"
+ },
+ {
+  "id": "9899271/m09-l02-p01-b13",
+  "why": "right answer with Arabic commas was marked wrong",
+  "has": "1187، 6075، 3310، 4402، 2390، 5120"
+ },
+ {
+  "id": "9899271/m09-l02-p03-b09",
+  "why": "general rule wrongly credited to the exam",
+  "gone": "كما يقول الامتحان",
+  "has": "ومن التعريف: كل شجرة"
+ },
+ {
+  "id": "9899271/m09-l02-p03-b10",
+  "why": "root is level 0 in the course",
+  "gone": "ونضع 3 عُقد في المستوى الرابع",
+  "has": "عُقد في المستوى الأخير (المستوى 3)"
+ },
+ {
+  "id": "9899271/m09-l02-p03-b13",
+  "why": "root is level 0 in the course",
+  "gone": "الجذر في المستوى الأوّل، وأبعد ورقة",
+  "has": "الجذر في المستوى 0، وأبعد ورقة"
+ },
+ {
+  "id": "9899271/m09-l02-p03-b15",
+  "why": "root is level 0 in the course",
+  "gone": "في المستوى الرابع: للعقدة",
+  "has": "في المستوى الأخير (المستوى 3): للعقدة"
+ },
+ {
+  "id": "9899271/m10-l02-p01-b17",
+  "why": "the program copies through a helper queue, it does not rotate",
+  "gone": "نُخرج كل عضو ونُعيده إلى النهاية",
+  "has": "ننقل كل أعضائه إلى دَوْر مساعد"
+ },
+ {
+  "id": "9899271/m10-l02-p01-b17",
+  "why": "the emptied input was not disclosed",
+  "has": "فارغًا، والسؤال يسمح بتغييره"
+ },
+ {
+  "id": "9899271/m10-l02-p01-b18",
+  "why": "comment contradicts the code",
+  "gone": "الدَّوْر يدور دورة كاملة",
+  "has": "ثم نُعيده، فيبقى كما كان"
+ },
+ {
+  "id": "9899271/m10-l02-p03-b14",
+  "why": "counter-example proved nothing (0 with or without early stop)",
+  "gone": "مثلًا في الشجرة الأولى",
+  "has": "لو توقّفنا في الجذر لأعدنا 0"
+ },
+ {
+  "id": "9899271/m10-l02-p03-b18",
+  "why": "zero never changes a sum",
+  "gone": "لأنّ الأعداد السالبة والصفر يمكن أن تغيّر المجموع",
+  "has": "يمكن أن تُصغّر المجموع بعد أن كبر"
+ }
+]

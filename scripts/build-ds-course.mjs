@@ -41,6 +41,30 @@ function clean(v) {
   return v;
 }
 
+// DS0 — what is ADDED to a published page or unit takes an id of its own and no number: the blocks, pages and lessons after it keep
+// their ids, so what a learner already saved under them still finds them (scripts/ds-course/stable-ids.test.ts).
+//   a block  ADD("c01", block)  → `…-pNN-c01`   (letters other than b, then two digits; unique on its page)
+//   a page   { num: 91, … }     → `…-lNN-p91`   (90–99)
+//   a lesson { num: 91, … }     → `mNN-l91`     (90–99)
+const OWN_ID = /^[ac-z]\d{2}$/;
+/** The id suffixes of siblings: `key(x)` is an own id, or undefined for a numbered sibling. */
+function numbering(list, prefix, own, where) {
+  let n = 0;
+  const ids = list.map(x => own(x) ?? prefix + pad(++n));
+  if (new Set(ids).size !== ids.length) throw new Error("two siblings share an id in " + where);
+  if (n > 89 && prefix !== "b") throw new Error("too many numbered siblings in " + where);
+  return ids;
+}
+const numOf = prefix => x => {
+  if (x.num === undefined) return undefined;
+  if (!Number.isInteger(x.num) || x.num < 90 || x.num > 99) throw new Error("an added page or lesson is numbered 90–99: " + x.num);
+  return prefix + x.num;
+};
+const ownOf = b => {
+  if (b._own !== undefined && !OWN_ID.test(b._own)) throw new Error("an added block's own id is a letter (not b) and two digits: " + b._own);
+  return b._own;
+};
+
 /** The whole course: modules with numbered ids, plus the raw blocks (authoring fields kept) for the proof test. */
 export function buildCourse(units = UNITS) {
   const modules = [], raw = [];
@@ -48,14 +72,17 @@ export function buildCourse(units = UNITS) {
     const mid = "m" + pad(u.n);
     // a unit's title is listed by the server registry and the library: plain words only (code such as Stack<T> would be reordered)
     for (const t of [u.title, u.short, u.description]) if (/[`<>]/.test(t ?? "")) throw new Error("unit " + u.n + ": no code in a unit's title / description: " + t);
+    const lids = numbering(u.lessons, "l", numOf("l"), mid);
     const lessons = u.lessons.map((l, li) => {
-      const lid = mid + "-l" + pad(li + 1);
+      const lid = mid + "-" + lids[li];
+      const pids = numbering(l.pages, "p", numOf("p"), lid);
       return {
         id: COURSE.id + "-" + lid, title: iso(l.title), order: li + 1,
         pages: l.pages.map((p, pi) => {
-          const pid = lid + "-p" + pad(pi + 1);
+          const pid = lid + "-" + pids[pi];
+          const bids = numbering(p.blocks, "b", ownOf, pid);
           const blocks = p.blocks.map((b, bi) => {
-            const id = pid + "-b" + pad(bi + 1);
+            const id = pid + "-" + bids[bi];
             raw.push({ unit: u.n, pageId: COURSE.id + "-" + pid, enrichmentPage: !p.src, block: { ...b, id } });
             return clean({ id, ...b });
           });

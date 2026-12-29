@@ -131,7 +131,28 @@ const m04: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى."
+                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى. "
+                },
+                {
+                  "text": "كلمات مختلفة لنفس الشيء:",
+                  "style": "strong"
+                },
+                {
+                  "text": " «الحلقة» أو «العقدة» في الامتحانات هي "
+                },
+                {
+                  "text": "الخلية",
+                  "style": "strong"
+                },
+                {
+                  "text": " في كتاب مبنى المعطيات، و«تعقيد زمن التشغيل» هو "
+                },
+                {
+                  "text": "درجة النجاعة",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -258,6 +279,13 @@ const m04: ContentModule = {
                   "text": " (الشجرة الثنائيّة: "
                 },
                 {
+                  "text": "GetValue",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
                   "text": "GetLeft",
                   "dir": "ltr"
                 },
@@ -266,6 +294,20 @@ const m04: ContentModule = {
                 },
                 {
                   "text": "GetRight",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetLeft",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetRight",
                   "dir": "ltr"
                 },
                 {
@@ -583,7 +625,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "الدَّوْر لا يجب الحفاظ عليه. أيّ طريقة تعدّ كل زوج مرّة واحدة بالضبط؟",
+                "prompt": "لا حاجة للحفاظ على الدَّوْر. أيّ طريقة تعدّ كل زوج مرّة واحدة بالضبط؟",
                 "options": [
                   {
                     "id": "o1",
@@ -707,7 +749,7 @@ const m04: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// ClosePairs: عدد الأزواج القريبة حسب d (الدَّوْر لا يُحفظ)\nstatic int ClosePairs(Queue<int> q, int d)\n{\n    int count = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();                 // نقارن x بكل العناصر الباقية بعده\n        Queue<int> temp = new Queue<int>();\n        while (!q.IsEmpty())\n        {\n            int y = q.Remove();\n            if (Math.Abs(x - y) <= d)\n                count++;\n            temp.Insert(y);\n        }\n        while (!temp.IsEmpty())             // نُعيد الباقين بنفس الترتيب\n            q.Insert(temp.Remove());\n    }\n    return count;\n}\n\n// بناء دَوْر الامتحان من جديد لكل استدعاء (العمليّة تُفرغ الدَّوْر)\nstatic Queue<int> Exam()\n{\n    Queue<int> q = new Queue<int>();\n    int[] values = { 8, 3, 12, 5, 9, 20, 4 };\n    foreach (int v in values)\n        q.Insert(v);\n    return q;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(\"q = \" + Exam());\n    Console.WriteLine(\"ClosePairs(q, 2) = \" + ClosePairs(Exam(), 2));\n    Console.WriteLine(\"ClosePairs(q, 0) = \" + ClosePairs(Exam(), 0));\n    Console.WriteLine(\"ClosePairs(q, 1) = \" + ClosePairs(Exam(), 1));\n}",
+              "code": "// ClosePairs: عدد الأزواج القريبة حسب d (الدَّوْر يفرغ في النهاية)\npublic static int ClosePairs(Queue<int> q, int d)\n{\n    int count = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();                 // نقارن x بكل العناصر الباقية بعده\n        Queue<int> temp = new Queue<int>();\n        while (!q.IsEmpty())\n        {\n            int y = q.Remove();\n            if (Math.Abs(x - y) <= d)\n                count++;\n            temp.Insert(y);\n        }\n        while (!temp.IsEmpty())             // نُعيد الباقين بنفس الترتيب\n            q.Insert(temp.Remove());\n    }\n    return count;\n}\n\n// بناء دَوْر الامتحان من جديد لكل استدعاء (العمليّة تُفرغ الدَّوْر)\nstatic Queue<int> Exam()\n{\n    Queue<int> q = new Queue<int>();\n    int[] values = { 8, 3, 12, 5, 9, 20, 4 };\n    foreach (int v in values)\n        q.Insert(v);\n    return q;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(\"q = \" + Exam());\n    Console.WriteLine(\"ClosePairs(q, 2) = \" + ClosePairs(Exam(), 2));\n    Console.WriteLine(\"ClosePairs(q, 0) = \" + ClosePairs(Exam(), 0));\n    Console.WriteLine(\"ClosePairs(q, 1) = \" + ClosePairs(Exam(), 1));\n}",
               "origin": "teacher-enrichment"
             }
           ]
@@ -820,7 +862,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "(1) ماذا تُعيد ⁦What(lst, 5)⁩؟",
+                "prompt": "(أ 1) ماذا تُعيد ⁦What(lst, 5)⁩؟",
                 "answer": "3",
                 "feedback": {
                   "explanation": "العمليّة تراجعيّة: تنزل حتى نهاية السلسلة، ثم تجمع وهي ترجع من النهاية إلى البداية.\n⁦What(null, 5)⁩ تُعيد 0.\nالحلقة 1: ⁦1 < 5⁩، تُعيد ⁦0 + 1 = 1⁩.\nالحلقة 5: ⁦5 < 5⁩ غير صحيح، تُعيد 1.\nالحلقة 9: لا، تُعيد 1.\nالحلقة 2: ⁦2 < 5⁩، تُعيد 2.\nالحلقة 7: لا، تُعيد 2.\nالحلقة 4: ⁦4 < 5⁩، تُعيد 3."
@@ -834,7 +876,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(2) ماذا تفعل العمليّة ⁦What(lst, x)⁩؟",
+                "prompt": "(أ 2) ماذا تفعل العمليّة ⁦What(lst, x)⁩؟",
                 "options": [
                   {
                     "id": "o1",
@@ -866,7 +908,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(3) ما هي تعقيدات العمليّة ⁦What⁩ لسلسلة فيها ⁦n⁩ حلقات؟",
+                "prompt": "(أ 3) ما هي تعقيدات العمليّة ⁦What⁩ لسلسلة فيها ⁦n⁩ حلقات؟",
                 "options": [
                   {
                     "id": "o1",
@@ -972,7 +1014,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "(1) ماذا تُعيد ⁦Guess(lst)⁩؟",
+                "prompt": "(ب 1) ماذا تُعيد ⁦Guess(lst)⁩؟",
                 "answer": "9",
                 "feedback": {
                   "explanation": "لكل حلقة تعدّ What كم حلقة بعدها قيمتها أصغر من قيمتها، و Guess تجمع ذلك لكل الحلقات.\n4: بعدها 2 و 1 أصغر منه — 2.\n7: بعدها 2 و 5 و 1 — 3.\n2: بعدها 1 — 1.\n9: بعدها 5 و 1 — 2.\n5: بعدها 1 — 1.\n1: لا شيء — 0.\nالمجموع ⁦2 + 3 + 1 + 2 + 1 + 0 = 9⁩."
@@ -986,7 +1028,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(2) ماذا تفعل العمليّة ⁦Guess⁩؟",
+                "prompt": "(ب 2) ماذا تفعل العمليّة ⁦Guess⁩؟",
                 "options": [
                   {
                     "id": "o1",
@@ -994,7 +1036,7 @@ const m04: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "ب. تُعيد عدد أزواج الحلقات التي فيها الحلقة الأبعد في السلسلة قيمتها أصغر من قيمة الحلقة الأقرب إلى البداية (أزواج «ليست بترتيب تصاعديّ»)",
+                    "text": "ب. تُعيد عدد أزواج الحلقات التي فيها الحلقة الأبعد في السلسلة قيمتها أصغر من قيمة الحلقة الأقرب إلى البداية (أزواج مقلوبة؛ قيمتان متساويتان لا تُعدّان)",
                     "correct": true
                   },
                   {
@@ -1018,7 +1060,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(3) ما هي تعقيدات العمليّة ⁦Guess⁩ لسلسلة فيها ⁦n⁩ حلقات؟",
+                "prompt": "(ب 3) ما هي تعقيدات العمليّة ⁦Guess⁩ لسلسلة فيها ⁦n⁩ حلقات؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1389,7 +1431,7 @@ const m04: ContentModule = {
                   },
                   {
                     "id": "o3",
-                    "text": "ج. الابن الأيسر 10 والابن الأيمن 00، وتُعيد ⁦true⁩"
+                    "text": "ج. الابن الأيسر 1 والابن الأيمن 0، وتُعيد ⁦true⁩"
                   },
                   {
                     "id": "o4",
