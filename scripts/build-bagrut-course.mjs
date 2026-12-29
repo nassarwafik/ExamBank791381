@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { plain } from "./bagrut-course/dsl.mjs";
+import { sourceJson } from "./ds-course/source-json.mjs";
 import { escapeMarks, isolate, isolateBlock } from "./automata-course/rtl.mjs";
 import { SYNONYM_PAGE_ID, SYNONYM_PAGE_TITLE, synonymRows, withSynonymKeywords } from "./automata-course/synonyms.mjs";
 
@@ -276,7 +277,7 @@ export async function render(courseId) {
   modules.forEach((m, i) => {
     const name = "m" + pad(UNITS[i].n);
     files[`${dir}/modules/${name}.ts`] = HEADER(COURSE, `exam «${m.title}»`)
-      + `\nimport type { ContentModule } from "../../types";\n\nconst ${name}: ContentModule = ${marks(JSON.stringify(m, null, 2))};\n\nexport default ${name};\n`;
+      + `\nimport type { ContentModule } from "../../types";\n\nconst ${name}: ContentModule = ${marks(sourceJson(m, 2, { isolates: false }))};\n\nexport default ${name};\n`;
   });
   const manifest = {
     schemaVersion: "__SCHEMA__", courseId: COURSE.id, title: COURSE.title, direction: "rtl",

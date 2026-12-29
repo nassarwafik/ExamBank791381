@@ -17,13 +17,23 @@ describe("the published ids of the two data-structure books", () => {
     it(cid + " — every published page and block is still there, under its id and with its kind", async () => {
       const now = (await idRecord(cid)) as Record<string, string>;
       const lost: string[] = [];
+      let moved = 0;
       expect(Object.keys(published[cid]).length).toBeGreaterThan(40);
       for (const [page, blocks] of Object.entries(published[cid])) {
         if (now[page] === undefined) { lost.push(page); continue; }
         const have = new Set(now[page].split(" "));
-        for (const b of blocks.split(" ")) if (!have.has(b)) lost.push(page + " " + b);
+        for (const b of blocks.split(" ")) {
+          if (have.has(b)) continue;
+          // DS4: on a question page of the exam book the open worked program became the closed «الحل» window under the SAME id, and the
+          // note / table that explained it moved inside. Neither ever held an answer of a learner. Nothing else may go.
+          const [id, kind] = b.split(":");
+          if (cid === "9899271" && kind === "code" && have.has(id + ":ds-solution")) { moved++; continue; }
+          if (cid === "9899271" && ["callout", "table"].includes(kind) && blocks.split(" ").findIndex(x => x === b) >= blocks.split(" ").findLastIndex(x => x.endsWith(":practice"))) { moved++; continue; }
+          lost.push(page + " " + b);
+        }
       }
       expect(lost).toEqual([]);
+      expect(moved).toBe(cid === "9899271" ? 67 : 0);
     }, 60000);
   }
 });

@@ -13,6 +13,17 @@ import t4 from "./t4.mjs";
 import t5 from "./t5.mjs";
 import t6 from "./t6.mjs";
 import t7 from "./t7.mjs";
+import { withPremium } from "./premium.mjs";
+import p_e2024 from "./premium/e2024.mjs";
+import p_e2025 from "./premium/e2025.mjs";
+import p_e2026 from "./premium/e2026.mjs";
+import p_t1 from "./premium/t1.mjs";
+import p_t2 from "./premium/t2.mjs";
+import p_t3 from "./premium/t3.mjs";
+import p_t4 from "./premium/t4.mjs";
+import p_t5 from "./premium/t5.mjs";
+import p_t6 from "./premium/t6.mjs";
+import p_t7 from "./premium/t7.mjs";
 
 export const COURSE = {
   id: "9899271",
@@ -25,4 +36,8 @@ export const COURSE = {
   ],
 };
 
-export const UNITS = [e2026, e2025, e2024, t1, t2, t3, t4, t5, t6, t7];
+/** Exam number → the layer of its questions (question number → entry): scripts/bagrut-course/9899271/premium.mjs. */
+export const LAYER = { 1: p_e2024, 2: p_e2025, 3: p_e2026, 4: p_t1, 5: p_t2, 6: p_t3, 7: p_t4, 8: p_t5, 9: p_t6, 10: p_t7 };
+/** The exams as authored, without the layer. */
+export const EXAMS = [e2026, e2025, e2024, t1, t2, t3, t4, t5, t6, t7];
+export const UNITS = withPremium(EXAMS, LAYER);

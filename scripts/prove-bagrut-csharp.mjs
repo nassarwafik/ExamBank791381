@@ -97,7 +97,7 @@ if (process.argv[1] && process.argv[1].endsWith("prove-bagrut-csharp.mjs")) {
   };
   for (const u of UNITS) for (const l of u.lessons) for (const p of l.pages) for (const block of p.blocks) {
     if (only && Number(only.slice(1)) !== u.n) continue;
-    const b = block._worked ?? block, where = u.title + " · " + p.title;
+    const b = block._program ?? block._worked ?? block, where = u.title + " · " + p.title;   // DS4: `_program` — a program shown in a «الحل» window keeps its authored block here
     if (block._proof) { if (at++ % part[1] === part[0]) compare(where, runProgram(block._proof.code, block._proof.stdin, tools, id), block._proof.expect); continue; }
     if (b.type !== "code" || b.origin !== "teacher-enrichment" || !("_expect" in b)) continue;
     if (at++ % part[1] !== part[0]) continue;

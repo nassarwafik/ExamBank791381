@@ -98,7 +98,7 @@
       "activities": {
         "m02-l02-p01-b07": {
           "kind": "shortInput",
-          "answer": "5"
+          "answer": "4"
         },
         "m02-l02-p01-b08": {
           "kind": "trueFalse",
@@ -112,26 +112,7 @@
         },
         "m02-l02-p01-b10": {
           "kind": "shortInput",
-          "answer": "null",
-          "accept": [
-            "قائمة فارغة",
-            "فارغة",
-            "lst3 → null",
-            "lst3->null",
-            "→ null",
-            "-> null",
-            "lst3 = null",
-            "null (قائمة فارغة)",
-            "القائمة الفارغة",
-            "قائمه فارغه",
-            "قائمة فارغه",
-            "سلسلة فارغة",
-            "السلسلة الفارغة",
-            "lst3→null",
-            "lst3 -> null",
-            "تعيد null",
-            "تُعيد null"
-          ]
+          "answer": "2"
         }
       }
     },
@@ -228,7 +209,7 @@
         },
         "m01-l02-p01-b13": {
           "kind": "shortInput",
-          "answer": "3"
+          "answer": "5"
         },
         "m01-l02-p01-b14": {
           "kind": "trueFalse",
@@ -362,7 +343,7 @@
         },
         "m01-l02-p05-b08": {
           "kind": "shortInput",
-          "answer": "7"
+          "answer": "5"
         },
         "m01-l02-p05-b09": {
           "kind": "multipleChoice",
@@ -387,7 +368,7 @@
         },
         "m04-l02-p01-b10": {
           "kind": "trueFalse",
-          "answer": false
+          "answer": true
         },
         "m04-l02-p01-b11": {
           "kind": "multipleChoice",
@@ -480,7 +461,7 @@
       "activities": {
         "m05-l02-p01-b12": {
           "kind": "trueFalse",
-          "answer": false
+          "answer": true
         },
         "m05-l02-p01-b13": {
           "kind": "trueFalse",
@@ -526,7 +507,7 @@
       "activities": {
         "m05-l02-p02-b08": {
           "kind": "shortInput",
-          "answer": "26"
+          "answer": "14"
         },
         "m05-l02-p02-b09": {
           "kind": "multipleChoice",
@@ -661,7 +642,7 @@
         },
         "m06-l02-p03-b09": {
           "kind": "shortInput",
-          "answer": "2"
+          "answer": "3"
         },
         "m06-l02-p03-b10": {
           "kind": "trueFalse",
@@ -700,7 +681,7 @@
         },
         "m07-l02-p01-b14": {
           "kind": "shortInput",
-          "answer": "4"
+          "answer": "3"
         },
         "m07-l02-p01-b15": {
           "kind": "trueFalse",
@@ -778,7 +759,7 @@
         },
         "m07-l02-p03-b21": {
           "kind": "trueFalse",
-          "answer": true
+          "answer": false
         }
       }
     },
@@ -853,7 +834,7 @@
         },
         "m08-l02-p02-b17": {
           "kind": "trueFalse",
-          "answer": true
+          "answer": false
         },
         "m08-l02-p02-b18": {
           "kind": "shortInput",
@@ -872,7 +853,7 @@
         },
         "m08-l02-p03-b13": {
           "kind": "shortInput",
-          "answer": "1"
+          "answer": "3"
         },
         "m08-l02-p03-b14": {
           "kind": "trueFalse",
@@ -903,7 +884,7 @@
         },
         "m09-l02-p01-b12": {
           "kind": "trueFalse",
-          "answer": true
+          "answer": false
         },
         "m09-l02-p01-b13": {
           "kind": "shortInput",
@@ -945,7 +926,7 @@
         },
         "m09-l02-p02-b17": {
           "kind": "trueFalse",
-          "answer": true
+          "answer": false
         }
       }
     },
@@ -954,7 +935,7 @@
       "activities": {
         "m09-l02-p03-b08": {
           "kind": "shortInput",
-          "answer": "2"
+          "answer": "1"
         },
         "m09-l02-p03-b09": {
           "kind": "trueFalse",
@@ -985,7 +966,7 @@
       "activities": {
         "m10-l02-p01-b10": {
           "kind": "shortInput",
-          "answer": "33"
+          "answer": "1"
         },
         "m10-l02-p01-b11": {
           "kind": "trueFalse",
@@ -1005,7 +986,7 @@
         },
         "m10-l02-p01-b14": {
           "kind": "trueFalse",
-          "answer": false
+          "answer": true
         }
       }
     },
@@ -1014,19 +995,19 @@
       "activities": {
         "m10-l02-p02-b10": {
           "kind": "shortInput",
-          "answer": "k",
+          "answer": "c",
           "accept": [
-            "'k'",
-            "\"k\""
+            "'c'",
+            "\"c\""
           ]
         },
         "m10-l02-p02-b11": {
           "kind": "shortInput",
-          "answer": "5"
+          "answer": "300"
         },
         "m10-l02-p02-b12": {
           "kind": "trueFalse",
-          "answer": false
+          "answer": true
         },
         "m10-l02-p02-b13": {
           "kind": "multipleChoice",
@@ -1041,7 +1022,7 @@
       "activities": {
         "m10-l02-p03-b11": {
           "kind": "shortInput",
-          "answer": "1"
+          "answer": "4"
         },
         "m10-l02-p03-b12": {
           "kind": "shortInput",

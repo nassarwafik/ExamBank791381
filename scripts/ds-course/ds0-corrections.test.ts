@@ -1,6 +1,7 @@
 // DS0 (docs/enterprise-ds-excellence.md §3) — the statements the audit found wrong in the two data-structure books stay corrected.
 // Each record of ds0-corrections.json names a block, what it said (`gone`) and what it says now (`has`). The same test was run on the
 // baseline 1e16c0bb, where every corrected statement still had its old text and every added clarification was missing (fail-first).
+// DS4: where a corrected note moved into the «الحل» window its record follows it there; three statements left the page with their text.
 // The claims behind the records were checked by running the programs with real C# (the audit's tables).
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
