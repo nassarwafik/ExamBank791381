@@ -232,7 +232,7 @@ const m04: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «تذكّر».", "«على كل سويتش»."],
-                  correctFeedback: "صحيح أنها خطأ — نكتب الأمر على كل سويتش في منافذ الربط.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — نكتب الأمر على كل سويتش في منافذ الربط.",
                   incorrectFeedback: "افحص صندوق «تذكّر»: «نكتب الأمر على كل سويتش في منافذ الربط بين السويتشات».",
                   explanation: "الصفحة التالية تشرح لماذا يجب أن يكون الطرفان Trunk.",
                 },
@@ -275,7 +275,7 @@ const m04: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «قاعدة».", "«متّفقًا من الجهتين»."],
-                  correctFeedback: "صحيح أنها خطأ — لن تمرّ VLAN بينهما.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — لن تمرّ VLAN بينهما.",
                   incorrectFeedback: "افحص صندوق «قاعدة»: «إذا كان أحد الطرفين Trunk والآخر ليس Trunk، لن تمرّ VLAN بينهما».",
                   explanation: "Trunk يجب أن يكون متّفقًا من الجهتين.",
                 },
@@ -357,7 +357,7 @@ const m04: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «تذكّر».", "«إلا إذا وصلته الحزم عبر …»."],
-                  correctFeedback: "صحيح أنها خطأ — لا يعرفها إلا عبر Trunk.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — لا يعرفها إلا عبر Trunk.",
                   incorrectFeedback: "افحص صندوق «تذكّر»: «الراوتر لا يعرف VLAN إلا إذا وصلته الحزم عبر Trunk».",
                   explanation: "رابط الراوتر يحتاج Trunk إذا كان Router on a Stick.",
                 },

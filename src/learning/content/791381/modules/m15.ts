@@ -180,7 +180,7 @@ const m15: ContentModule = {
             { id: "m15-l02-p01-cmd", type: "code", origin: "book", language: "cli", code: "> tracert google.com" },
             {
               id: "m15-l02-p01-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("أوامر هذه الوحدة تُكتب في نافذة الأوامر في الحاسوب، لا في سطر أوامر الراوتر أو السويتش. أجهزة "), L("Cisco"), T(" لا تعرف "), L("tracert"), T(" ولا "), L("ipconfig"), T("، ولها أوامر أخرى ستتعلّمها لاحقًا.")],
+              spans: [T("نكتب أوامر هذه الوحدة في نافذة الأوامر في الحاسوب. الأمر "), L("ping"), T(" يعمل أيضًا على الراوتر والسويتش، لكن أجهزة "), L("Cisco"), T(" لا تعرف "), L("tracert"), T(" ولا "), L("ipconfig"), T("، ولها أوامر أخرى ستتعلّمها لاحقًا.")],
             },
             {
               id: "m15-l02-p01-fn", type: "callout", origin: "book", kind: "important", title: "الوظيفة",
