@@ -2,7 +2,12 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { LearningActivityProps } from "./engine";
 import { PLAY_SPEEDS } from "./dsMotion";
 import { linkBetween, messageAt, readNetFlow, type NetFlowAsk, type NetFlowConfig, type NetFlowNode, type NetFlowStep } from "./netFlow";
+import { isolateLtr } from "../../ui/ltrIsland";
 import "./netLab.css";
+
+/** Commands, addresses and field names inside an Arabic sentence keep their own direction. */
+const LTR = /[A-Za-z0-9*\/](?:(?:[A-Za-z0-9*.:\/_#>=+ -]|\([a-z-]+\))*[A-Za-z0-9*#>])?/g;
+const say = (text: string) => isolateLtr(text, LTR);
 
 /**
  * NET4 (docs/enterprise-net4-simulators.md) — `simulation / net-flow / v1`, «تتبّع الرزمة»: a message moves through a drawn network one
@@ -79,16 +84,16 @@ export default function NetFlowActivity({ block, commands, emit, reducedMotion }
         {step ? <StepView key={run.at} steps={steps} at={run.at} /> : !run.asked && <p className="learning-trace-note">اضغط «التالي» لتتقدّم خطوة خطوة، أو «تشغيل» لتراها وحدها.</p>}
         {done && scenario.repair && (
           <div className="netlab-repair">
-            <p><strong>ما نراه:</strong> {scenario.repair.symptom}</p>
-            <p><strong>السبب:</strong> {scenario.repair.cause}</p>
+            <p><strong>ما نراه:</strong> {say(scenario.repair.symptom)}</p>
+            <p><strong>السبب:</strong> {say(scenario.repair.cause)}</p>
             <p><strong>التصحيح:</strong></p>
             <pre dir="ltr" tabIndex={0} aria-label="أوامر التصحيح"><code>{scenario.repair.commands.join("\n")}</code></pre>
-            <p><strong>كيف نتحقّق؟</strong> {scenario.repair.check}</p>
+            <p><strong>كيف نتحقّق؟</strong> {say(scenario.repair.check)}</p>
           </div>
         )}
       </div>
       {done && cfg.challenge && <Challenge key={commands.reset + ":" + run.scenario} ask={cfg.challenge} />}
-      <p className="netlab-limits">محاكاة تعليمية مبسّطة، وليست جهاز Cisco حقيقيًا.{cfg.limits ? " " + cfg.limits : ""}</p>
+      <p className="netlab-limits">محاكاة تعليمية مبسّطة، وليست جهاز Cisco حقيقيًا.{cfg.limits ? <> {say(cfg.limits)}</> : null}</p>
     </div>
   );
 }
@@ -106,12 +111,12 @@ function Question({ ask, chosen, onChoose, title }: { ask: NetFlowAsk; chosen: n
   return (
     <div className="learning-trace-predict" role="group" aria-label={title}>
       <p className="learning-trace-predict-line"><strong>{title}</strong></p>
-      <p className="learning-trace-predict-line">{ask.question}</p>
+      <p className="learning-trace-predict-line">{say(ask.question)}</p>
       <div className="netlab-options">
-        {ask.options.map((o, i) => <button key={i} type="button" className="learning-trace-btn" aria-pressed={chosen === i} disabled={chosen !== null} onClick={() => onChoose(i)}><bdi>{o}</bdi></button>)}
+        {ask.options.map((o, i) => <button key={i} type="button" className="learning-trace-btn" aria-pressed={chosen === i} disabled={chosen !== null} onClick={() => onChoose(i)}>{say(o)}</button>)}
       </div>
       <div aria-live="polite">
-        {chosen !== null && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}><strong>{ok ? "صحيح." : "غير صحيح."}</strong> {!ok && <>الجواب: <bdi>{ask.options[ask.answer]}</bdi>. </>}{ask.why}</p>}
+        {chosen !== null && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}><strong>{ok ? "صحيح." : "غير صحيح."}</strong> {!ok && <>الجواب: {say(ask.options[ask.answer])}. </>}{say(ask.why)}</p>}
       </div>
     </div>
   );
@@ -126,7 +131,7 @@ function StepView({ steps, at }: { steps: readonly NetFlowStep[]; at: number }) 
   const step = steps[at], { message, fields } = messageAt(steps, at);
   return (
     <div className="netlab-step">
-      <p className="learning-trace-note">{step.note}</p>
+      <p className="learning-trace-note">{say(step.note)}</p>
       {step.end && <p className={"netlab-end is-" + step.end}>{step.end === "delivered" ? "✓ وصلت" : "✕ لم تصل"}</p>}
       <div className="netlab-panels">
         {fields.length > 0 && (
@@ -171,14 +176,14 @@ function Link({ a, b, link, on }: { a: NetFlowNode; b: NetFlowNode; link: NetFlo
   const d = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / d, uy = (b.y - a.y) / d;
   /** where the line leaves the box, then a little further: the port's place, beside the line */
   const edge = Math.min(Math.abs(ux) > 0.001 ? HALF.w / Math.abs(ux) : 1e9, Math.abs(uy) > 0.001 ? HALF.h / Math.abs(uy) : 1e9);
-  const port = (n: NetFlowNode, dir: 1 | -1) => ({ x: n.x + dir * ux * (edge + 14) + (Math.abs(uy) > 0.7 ? 18 : 0), y: n.y + dir * uy * (edge + 9) + (Math.abs(uy) > 0.7 ? 4 : -5) });
+  const port = (n: NetFlowNode, dir: 1 | -1) => ({ x: n.x + dir * ux * (edge + 17) + (Math.abs(uy) > 0.7 ? 18 : 0), y: n.y + dir * uy * (edge + 9) + (Math.abs(uy) > 0.7 ? 4 : -5) });
   const pa = port(a, 1), pb = port(b, -1);
   return (
     <g>
       <line className={"netlab-link" + (link.kind ? " is-" + link.kind : "") + (on ? " is-on" : "")} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
       {link.aPort && <text className="netlab-port" x={pa.x} y={pa.y} textAnchor="middle">{link.aPort}</text>}
       {link.bPort && <text className="netlab-port" x={pb.x} y={pb.y} textAnchor="middle">{link.bPort}</text>}
-      {link.label && <text className="netlab-port is-label" x={(a.x + b.x) / 2} y={(a.y + b.y) / 2 + (Math.abs(uy) > 0.7 ? 4 : 14)} textAnchor="middle">{link.label}</text>}
+      {link.label && <text className="netlab-port is-label" x={(a.x + b.x) / 2 - (Math.abs(uy) > 0.7 ? 26 : 0)} y={(a.y + b.y) / 2 + (Math.abs(uy) > 0.7 ? 4 : 14)} textAnchor="middle">{link.label}</text>}
     </g>
   );
 }

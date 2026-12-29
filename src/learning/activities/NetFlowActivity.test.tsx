@@ -49,20 +49,28 @@ describe("the author's check of a written flow", () => {
   });
 });
 
+/** A sentence as it is read: its Latin words stand in their own <bdi>. */
+const said = (text: string) => [...document.querySelectorAll(".netlab p")].some(p => p.textContent!.includes(text));
+
 describe("the player", () => {
+  it("keeps commands and addresses in their own direction inside an Arabic sentence", () => {
+    show(copy(c => { c.scenarios[0].steps[0].note = "اكتب ip route 10.0.0.0 255.0.0.0 ثم Router(config-if)# exit (القناع /24)."; }));
+    press("التالي");
+    expect([...document.querySelectorAll(".netlab-step p bdi")].map(b => [b.getAttribute("dir"), b.textContent])).toEqual([["ltr", "ip route 10.0.0.0 255.0.0.0"], ["ltr", "Router(config-if)# exit"], ["ltr", "/24"]]);
+  });
   it("goes step by step, asks before the step, and says why", () => {
     show(CFG);
     press("التالي");
-    expect(screen.getByText("PC1 يرسل إلى البوابة.")).toBeTruthy();
+    expect(said("PC1 يرسل إلى البوابة.")).toBe(true);
     press("التالي");
     expect(screen.getByText("ما الذي يتغيّر؟")).toBeTruthy();
-    expect(screen.queryByText("الراوتر يبدّل عناوين MAC.")).toBeNull();
+    expect(said("الراوتر يبدّل عناوين MAC.")).toBe(false);
     expect((screen.getByRole("button", { name: "التالي" }) as HTMLButtonElement).disabled).toBe(true);
     press("عنوان IP");
     expect(screen.getByText("غير صحيح.")).toBeTruthy();
     expect(screen.getByText(/لكل شبكة إطار جديد/)).toBeTruthy();
     press("التالي");
-    expect(screen.getByText("الراوتر يبدّل عناوين MAC.")).toBeTruthy();
+    expect(said("الراوتر يبدّل عناوين MAC.")).toBe(true);
     expect(screen.getAllByText("تغيّر")).toHaveLength(2);
     press("التالي");
     expect(screen.getByText("✓ وصلت")).toBeTruthy();
@@ -95,14 +103,14 @@ describe("the player", () => {
     show(CFG);
     fireEvent.click(screen.getByRole("checkbox"));
     press("التالي"); press("التالي");
-    expect(screen.getByText("الراوتر يبدّل عناوين MAC.")).toBeTruthy();
+    expect(said("الراوتر يبدّل عناوين MAC.")).toBe(true);
   });
   it("a fault ends with what is seen, why, the commands and the check", () => {
     show(CFG);
     press("عطل"); press("التالي");
     expect(screen.getByText("✕ لم تصل")).toBeTruthy();
     expect(screen.getByLabelText("أوامر التصحيح").textContent).toBe("R1(config-if)# no shutdown");
-    expect(screen.getByText("نعيد ping")).toBeTruthy();
+    expect(said("نعيد ping")).toBe(true);
   });
   it("the shell's reset starts over; with reduced motion the message stands still", () => {
     const { rerender, container } = show(CFG, { reducedMotion: true });

@@ -40,7 +40,8 @@
 .netlab-table{ width:100%; border-collapse:collapse; font-size:var(--eb-fs-14); }
 .netlab-table caption{ text-align:start; padding-block:var(--eb-space-1); font-weight:var(--eb-fw-semibold); color:var(--eb-text-heading); }
 .netlab-table th, .netlab-table td{ padding:var(--eb-space-1) var(--eb-space-2); border:1px solid var(--eb-line); text-align:start; }
-.netlab-table td[dir="ltr"], .netlab-table th[dir="ltr"], .netlab-table[dir="ltr"] td{ text-align:left; font-family:var(--eb-font-mono, ui-monospace, monospace); font-size:var(--eb-fs-13); }
+.netlab-table th[dir="ltr"]{ text-align:left; font-size:var(--eb-fs-13); }
+.netlab-table td[dir="ltr"], .netlab-table[dir="ltr"] td{ text-align:left; font-family:var(--eb-font-mono, ui-monospace, monospace); font-size:var(--eb-fs-13); }
 .netlab-table .is-changed > *{ background:var(--eb-primary-050); font-weight:var(--eb-fw-bold); }
 .netlab-repair{ display:flex; flex-direction:column; gap:var(--eb-space-2); padding:var(--eb-space-3); border:1px solid var(--eb-line-2); border-inline-start:4px solid var(--eb-success); border-radius:var(--eb-r); }
 .netlab-repair pre{ margin:0; padding:var(--eb-space-2) var(--eb-space-3); overflow-x:auto; border:1px solid var(--eb-line); border-radius:var(--eb-r-sm); background:var(--eb-surface-2); font-size:var(--eb-fs-14); text-align:left; }

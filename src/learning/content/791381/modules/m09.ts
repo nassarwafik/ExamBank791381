@@ -10,6 +10,8 @@
 // (worked scenario, matching practice, inline practices with «what to check» feedback, the device simulation) are
 // origin:"teacher-enrichment". Printed page = the rendered page circle (PDF 49 → «49» … PDF 56 → «56»).
 
+import { enrich } from "../extra/enrich";
+import { NET4_A } from "../extra/net4a";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption, PracticeTableSelectCell } from "../../types";
 
 const CID = "791381";
@@ -454,4 +456,4 @@ const m09: ContentModule = {
   ],
 };
 
-export default m09;
+export default enrich(m09, NET4_A.filter(x => x.page.startsWith(m09.id + "-")));

@@ -12,6 +12,8 @@
 // "which command would you use" situations only.
 // PRINTED PAGE = the rendered page circle (PDF 93 prints «93» … PDF 97 prints «97»).
 
+import { enrich } from "../extra/enrich";
+import { NET4_A } from "../extra/net4a";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption, PracticeTableSelectCell } from "../../types";
 
 const CID = "791381";
@@ -357,4 +359,4 @@ const m15: ContentModule = {
   ],
 };
 
-export default m15;
+export default enrich(m15, NET4_A.filter(x => x.page.startsWith(m15.id + "-")));

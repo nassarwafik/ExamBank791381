@@ -16,6 +16,8 @@
 // metrics tuning — the book prints none of them. SOURCE ORDER: nothing from PDF 223+ (ACL) appears here.
 // PRINTED PAGE = page circle = PDF index (210 … 222).
 
+import { enrich } from "../extra/enrich";
+import { NET4_B } from "../extra/net4b";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption, PracticeTableSelectCell } from "../../types";
 import type { CliExerciseConfig } from "../../../cli/types";
 
@@ -985,4 +987,4 @@ const m27: ContentModule = {
   ],
 };
 
-export default m27;
+export default enrich(m27, NET4_B.filter(x => x.page.startsWith(m27.id + "-")));

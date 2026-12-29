@@ -16,6 +16,8 @@
 // appears here.
 // PRINTED PAGE = the rendered page circle = the PDF index (PDF 180 prints «180» … PDF 184 prints «184»).
 
+import { enrich } from "../extra/enrich";
+import { NET4_B } from "../extra/net4b";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption, PracticeTableSelectCell } from "../../types";
 import type { CliExerciseConfig } from "../../../cli/types";
 
@@ -455,4 +457,4 @@ const m23: ContentModule = {
   ],
 };
 
-export default m23;
+export default enrich(m23, NET4_B.filter(x => x.page.startsWith(m23.id + "-")));

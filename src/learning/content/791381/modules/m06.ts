@@ -18,6 +18,8 @@
 // `access-class`, no `show access-lists` (not on these pages), no protect-the-VTY scenarios. PRINTED PAGE = page
 // circle = PDF index for the new pages (223–226, 228, 229); the historical page keeps the skeleton's printedPage 225.
 
+import { enrich } from "../extra/enrich";
+import { NET4_B } from "../extra/net4b";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption, PracticeTableSelectCell } from "../../types";
 import type { CliExerciseConfig } from "../../../cli/types";
 
@@ -588,4 +590,4 @@ const m06: ContentModule = {
   ],
 };
 
-export default m06;
+export default enrich(m06, NET4_B.filter(x => x.page.startsWith(m06.id + "-")));

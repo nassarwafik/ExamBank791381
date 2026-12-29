@@ -17,6 +17,8 @@
 // SOURCE ORDER: nothing from PDF 180+ (Port Security, passwords, the command reference) appears here.
 // PRINTED PAGE = the rendered page circle = the PDF index (PDF 169 prints «169» … PDF 179 prints «179»).
 
+import { enrich } from "../extra/enrich";
+import { NET4_A } from "../extra/net4a";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption, PracticeTableSelectCell } from "../../types";
 import type { CliExerciseConfig } from "../../../cli/types";
 
@@ -805,4 +807,4 @@ const m22: ContentModule = {
   ],
 };
 
-export default m22;
+export default enrich(m22, NET4_A.filter(x => x.page.startsWith(m22.id + "-")));

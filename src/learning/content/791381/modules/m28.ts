@@ -19,6 +19,8 @@
 // PDF 255 names Restrict / Protect in prose but prints only `violation shutdown`, so they are taught by practice,
 // not simulated. PDF 262's Windows commands are practised in a worksheet, never typed into the Cisco simulator.
 
+import { enrich } from "../extra/enrich";
+import { NET4_A } from "../extra/net4a";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption, PracticeTableSelectCell } from "../../types";
 import type { CliExerciseConfig } from "../../../cli/types";
 
@@ -2269,4 +2271,4 @@ const m28: ContentModule = {
   ],
 };
 
-export default m28;
+export default enrich(m28, NET4_A.filter(x => x.page.startsWith(m28.id + "-")));

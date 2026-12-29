@@ -15,6 +15,8 @@
 // (Hub, Switch, Router, VLAN, STP, Broadcast, Collision Domain, 127.0.0.1, 169.254.x.x, DHCP) are LTR spans.
 // PRINTED PAGE = the rendered page circle (PDF 98 prints «98» … PDF 106 prints «106»).
 
+import { enrich } from "../extra/enrich";
+import { NET4_A } from "../extra/net4a";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption } from "../../types";
 
 const CID = "791381";
@@ -717,4 +719,4 @@ const m16: ContentModule = {
   ],
 };
 
-export default m16;
+export default enrich(m16, NET4_A.filter(x => x.page.startsWith(m16.id + "-")));
