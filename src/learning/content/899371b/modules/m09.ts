@@ -578,7 +578,7 @@ const m09: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -902,7 +902,7 @@ const m09: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "السؤال يقول: القيمة المطلقة للعنصر أصغر من ⁦x⁩ (أصغر فقط، بدون «يساوي»): ⁦Math.Abs(arr[i]) < x⁩.\n⁦arr[i] < x⁩ بدون قيمة مطلقة يصفّر أيضًا ⁦-9⁩ في المثال (لأنّ ⁦-9 < 5⁩)، وهذا خطأ.\n⁦<= x⁩ يصفّر عنصرًا قيمته المطلقة تساوي ⁦x⁩ بالضبط.\n⁦Math.Abs(arr[i] - x) < x⁩ يقيس المسافة عن ⁦x⁩، لا عن الصفر: في المثال يصفّر أيضًا 7.\n\nخطأ شائع: اختيار ⁦Math.Abs(arr[i] - x) < x⁩، لأنّ فيه قيمة مطلقة. هو يقيس المسافة عن ⁦x⁩، لا عن الصفر: في المثال يصفّر أيضًا العدد 7."
+                  "explanation": "السؤال يقول: القيمة المطلقة للعنصر أصغر من ⁦x⁩ (أصغر فقط، بدون «يساوي»): ⁦Math.Abs(arr[i]) < x⁩.\n⁦arr[i] < x⁩ بدون قيمة مطلقة يصفّر أيضًا ⁦-9⁩ في المثال (لأنّ ⁦-9 < 5⁩)، وهذا خطأ.\n⁦<= x⁩ يصفّر عنصرًا قيمته المطلقة تساوي ⁦x⁩ بالضبط.\n⁦Math.Abs(arr[i] - x) < x⁩ يقيس المسافة عن ⁦x⁩، لا عن الصفر: في المثال يصفّر أيضًا 7.\n\nخطأ شائع: تغيير الخليّة ونسيان زيادة العدّاد."
                 }
               },
               "origin": "teacher-enrichment"
@@ -916,53 +916,10 @@ const m09: ContentModule = {
                 "prompt": "للمصفوفة ⁦{-3, 7, 2, -9, 4}⁩ و ⁦x = 8⁩: ماذا تُعيد ⁦ZeroNear⁩؟",
                 "answer": "4",
                 "feedback": {
-                  "explanation": "القيم المطلقة: 3، 7، 2، 9، 4. كلّها أصغر من 8 ما عدا 9.\nتُستبدل أربعة عناصر بـ 0، فتصبح المصفوفة ⁦{0, 0, 0, -9, 0}⁩ وتُعاد 4.\n\nالإجابة في دفتر الامتحان: ⁦if (Math.Abs(arr[i]) < x) { arr[i] = 0; count++; }⁩، وبعد الحلقة ⁦return count;⁩\n\nخطأ شائع: تصفير ⁦-9⁩ لأنّه أصغر من 8. قيمته المطلقة 9، وهي أكبر من 8.\n\n### الحل المقترح: برنامج كامل\n⁦CountRises⁩: نستقبل العدد الأوّل في ⁦prev⁩، ثم حلقة من ⁦n - 1⁩ دورات: نستقبل ⁦num⁩، إذا كان ⁦num > prev⁩ نزيد العدّاد، ثم ⁦prev = num⁩. ⁦ZeroNear⁩: حلقة على المصفوفة؛ إذا ⁦Math.Abs(arr[i]) < x⁩ نضع 0 ونزيد العدّاد. في المحرّر: أدخلوا ستّة أعداد، كل عدد في سطر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// CountRises: البند أ، تستقبل الأعداد وتعدّ كم عددًا أكبر من العدد الذي قبله\nstatic int CountRises(int n)\n{\n    int count = 0;\n    int prev = int.Parse(Console.ReadLine());     // العدد الأوّل\n    for (int i = 1; i < n; i++)\n    {\n        int num = int.Parse(Console.ReadLine());\n        if (num > prev)\n            count++;\n        prev = num;                                // الحاليّ يصبح السابق\n    }\n    return count;\n}\n\n// ZeroNear: البند ب، تصفير كل عنصر قيمته المطلقة صغيرة، وإعادة عددها\nstatic int ZeroNear(int[] arr, int x)\n{\n    int count = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (Math.Abs(arr[i]) < x)\n        {\n            arr[i] = 0;\n            count++;\n        }\n    }\n    return count;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(\"أدخلوا 6 أعداد صحيحة:\");\n    Console.WriteLine(CountRises(6));                   // للمدخلات 8 10 7 7 12 15 ← 3\n\n    int[] arr = { -3, 7, 2, -9, 4 };\n    Console.WriteLine(ZeroNear(arr, 5));                // 3\n    Console.WriteLine(string.Join(\" \", arr));           // 0 7 0 -9 0\n    int[] arr2 = { -3, 7, 2, -9, 4 };\n    Console.WriteLine(ZeroNear(arr2, 8));               // 4\n    Console.WriteLine(string.Join(\" \", arr2));          // 0 0 0 -9 0\n}\n```"
+                  "explanation": "القيم المطلقة: 3، 7، 2، 9، 4. كلّها أصغر من 8 ما عدا 9.\nتُستبدل أربعة عناصر بـ 0، فتصبح المصفوفة ⁦{0, 0, 0, -9, 0}⁩ وتُعاد 4.\n\nالإجابة في دفتر الامتحان: ⁦if (Math.Abs(arr[i]) < x) { arr[i] = 0; count++; }⁩، وبعد الحلقة ⁦return count;⁩\n\nخطأ شائع: تصفير ⁦-9⁩ لأنّه أصغر من 8. قيمته المطلقة 9، وهي أكبر من 8.\n\n### الحل المقترح: برنامج كامل\n⁦CountRises⁩: نستقبل العدد الأوّل في ⁦prev⁩، ثم حلقة من ⁦n - 1⁩ دورات: نستقبل ⁦num⁩، إذا كان ⁦num > prev⁩ نزيد العدّاد، ثم ⁦prev = num⁩. ⁦ZeroNear⁩: حلقة على المصفوفة؛ إذا ⁦Math.Abs(arr[i]) < x⁩ نضع 0 ونزيد العدّاد. في المحرّر: أدخلوا ستّة أعداد، كل عدد في سطر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// CountRises: البند أ، تستقبل الأعداد وتعدّ كم عددًا أكبر من العدد الذي قبله\nstatic int CountRises(int n)\n{\n    int count = 0;\n    int prev = int.Parse(Console.ReadLine());     // العدد الأوّل\n    for (int i = 1; i < n; i++)\n    {\n        int num = int.Parse(Console.ReadLine());\n        if (num > prev)\n            count++;\n        prev = num;                                // الحاليّ يصبح السابق\n    }\n    return count;\n}\n\n// ZeroNear: البند ب، تصفير كل عنصر قيمته المطلقة صغيرة، وإعادة عددها\nstatic int ZeroNear(int[] arr, int x)\n{\n    int count = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (Math.Abs(arr[i]) < x)\n        {\n            arr[i] = 0;\n            count++;\n        }\n    }\n    return count;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(\"أدخلوا 6 أعداد صحيحة:\");\n    Console.WriteLine(CountRises(6));                   // للمدخلات 8 10 7 7 12 15 ← 3\n\n    int[] arr = { -3, 7, 2, -9, 4 };\n    Console.WriteLine(ZeroNear(arr, 5));                // 3\n    Console.WriteLine(string.Join(\" \", arr));           // 0 7 0 -9 0\n    int[] arr2 = { -3, 7, 2, -9, 4 };\n    Console.WriteLine(ZeroNear(arr2, 8));               // 4\n    Console.WriteLine(string.Join(\" \", arr2));          // 0 0 0 -9 0\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب عمليّاتك على هذه الحالات. في ⁦CountRises⁩ الأعداد بعد النقطتين هي ما يُدخله المستخدم. في الأسطر الباقية نبدأ من: ⁦a = { -6, 0, 6, 5 }⁩\nCountRises(1): 7\t0\tعدد واحد: لا يوجد ما نقارنه\nCountRises(4): 9 8 8 1\t0\tالأعداد لا تصعد أبدًا\nCountRises(3): -5 -9 -1\t1\tأعداد سالبة\nZeroNear(a, 6); string.Join(\" \", a)\t-6 0 6 0\tعنصران قيمتهما المطلقة تساوي الحدّ\nZeroNear(new int[] { 0 }, 1)\t1\tعنصر قيمته 0 من البداية: يحقّق الشرط، فيُحسب"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m09-l02-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب عمليّاتك على هذه الحالات. في ⁦CountRises⁩ الأعداد بعد النقطتين هي ما يُدخله المستخدم. في الأسطر الباقية نبدأ من: ⁦a = { -6, 0, 6, 5 }⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "CountRises(1): 7",
-                  "0",
-                  "عدد واحد: لا يوجد ما نقارنه"
-                ],
-                [
-                  "CountRises(4): 9 8 8 1",
-                  "0",
-                  "الأعداد لا تصعد أبدًا"
-                ],
-                [
-                  "CountRises(3): -5 -9 -1",
-                  "1",
-                  "أعداد سالبة"
-                ],
-                [
-                  "ZeroNear(a, 6); string.Join(\" \", a)",
-                  "-6 0 6 0",
-                  "عنصران قيمتهما المطلقة تساوي الحدّ"
-                ],
-                [
-                  "ZeroNear(new int[] { 0 }, 1)",
-                  "1",
-                  "عنصر قيمته 0 من البداية: يحقّق الشرط، فيُحسب"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m09-l02-p02-b09",
@@ -978,7 +935,7 @@ const m09: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1374,48 +1331,10 @@ const m09: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "الأحرف ⁦'0'⁩ حتى ⁦'9'⁩ متتالية في جدول الأحرف، لذلك نفحص أنّ الحرف بين ⁦'0'⁩ و ⁦'9'⁩ (مع علامتَي الاقتباس المفردتين).\n⁦c >= 0 && c <= 9⁩ بدون علامات اقتباس يقارن بالأعداد 0 و 9 وليس بالأحرف ⁦'0'⁩ و ⁦'9'⁩.\nمع ⁦||⁩ كل حرف يحقّق أحد الشرطين، فالنتيجة دائمًا صحيحة.\nحرف لا يمكن أن يساوي ⁦'0'⁩ و ⁦'9'⁩ معًا.\n\nالإجابة في دفتر الامتحان: حلقة على كل الأحرف: ⁦if (s[i] >= '0' && s[i] <= '9') return false;⁩، وبعد الحلقة ⁦return true;⁩\n\nخطأ شائع: حذف علامتَي الاقتباس حول الرقم. الحرف ⁦'0'⁩ محفوظ كالعدد 48، وليس كالعدد 0.\n\n### الحل المقترح: برنامج كامل\nالبرنامج فيه العمليّة ⁦Build⁩ من الامتحان كما هي، والعمليّة ⁦HasNoDigits⁩: نمرّ على الأحرف؛ عند أوّل رقم نعيد ⁦false⁩، وإذا انتهت الحلقة نعيد ⁦true⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// العمليّة من الامتحان\npublic static string Build(string s)\n{\n    string t = \"\";\n    int count = 0;\n    for (int i = 0; i < s.Length; i++)\n    {\n        char c = s[i];\n        if (c >= '0' && c <= '9')\n        {\n            count = count + (c - '0');    // قيمة الرقم\n        }\n        else\n        {\n            if (count > 0)\n            {\n                t = t + count;\n                count = 0;\n            }\n            t = t + c;\n        }\n    }\n    if (count > 0)\n        t = t + count;\n    return t;\n}\n\n// HasNoDigits: البند ج، صحيح إذا لم يكن في السلسلة أيّ رقم\npublic static bool HasNoDigits(string s)\n{\n    for (int i = 0; i < s.Length; i++)\n    {\n        if (s[i] >= '0' && s[i] <= '9')\n            return false;\n    }\n    return true;\n}\n\npublic static void Main()\n{\n    Console.WriteLine(Build(\"a12b03c4\"));     // a3b3c4\n    Console.WriteLine(Build(\"55x5y\"));        // 10x5y\n    Console.WriteLine(Build(\"a00b\"));         // ab\n    Console.WriteLine(HasNoDigits(\"hello\"));  // True\n    Console.WriteLine(HasNoDigits(\"a1b\"));    // False\n}\n```"
+                  "explanation": "الأحرف ⁦'0'⁩ حتى ⁦'9'⁩ متتالية في جدول الأحرف، لذلك نفحص أنّ الحرف بين ⁦'0'⁩ و ⁦'9'⁩ (مع علامتَي الاقتباس المفردتين).\n⁦c >= 0 && c <= 9⁩ بدون علامات اقتباس يقارن بالأعداد 0 و 9 وليس بالأحرف ⁦'0'⁩ و ⁦'9'⁩.\nمع ⁦||⁩ كل حرف يحقّق أحد الشرطين، فالنتيجة دائمًا صحيحة.\nحرف لا يمكن أن يساوي ⁦'0'⁩ و ⁦'9'⁩ معًا.\n\nالإجابة في دفتر الامتحان: حلقة على كل الأحرف: ⁦if (s[i] >= '0' && s[i] <= '9') return false;⁩، وبعد الحلقة ⁦return true;⁩\n\nخطأ شائع: حذف علامتَي الاقتباس حول الرقم. الحرف ⁦'0'⁩ محفوظ كالعدد 48، وليس كالعدد 0.\n\n### الحل المقترح: برنامج كامل\nالبرنامج فيه العمليّة ⁦Build⁩ من الامتحان كما هي، والعمليّة ⁦HasNoDigits⁩: نمرّ على الأحرف؛ عند أوّل رقم نعيد ⁦false⁩، وإذا انتهت الحلقة نعيد ⁦true⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// العمليّة من الامتحان\npublic static string Build(string s)\n{\n    string t = \"\";\n    int count = 0;\n    for (int i = 0; i < s.Length; i++)\n    {\n        char c = s[i];\n        if (c >= '0' && c <= '9')\n        {\n            count = count + (c - '0');    // قيمة الرقم\n        }\n        else\n        {\n            if (count > 0)\n            {\n                t = t + count;\n                count = 0;\n            }\n            t = t + c;\n        }\n    }\n    if (count > 0)\n        t = t + count;\n    return t;\n}\n\n// HasNoDigits: البند ج، صحيح إذا لم يكن في السلسلة أيّ رقم\npublic static bool HasNoDigits(string s)\n{\n    for (int i = 0; i < s.Length; i++)\n    {\n        if (s[i] >= '0' && s[i] <= '9')\n            return false;\n    }\n    return true;\n}\n\npublic static void Main()\n{\n    Console.WriteLine(Build(\"a12b03c4\"));     // a3b3c4\n    Console.WriteLine(Build(\"55x5y\"));        // 10x5y\n    Console.WriteLine(Build(\"a00b\"));         // ab\n    Console.WriteLine(HasNoDigits(\"hello\"));  // True\n    Console.WriteLine(HasNoDigits(\"a1b\"));    // False\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب عمليّتك ⁦HasNoDigits⁩ على هذه الحالات\nHasNoDigits(\"\")\tTrue\tنصّ فارغ: لا يوجد فيه أي رقم\nHasNoDigits(\"7\")\tFalse\tحرف واحد، وهو رقم\nHasNoDigits(\"room9\")\tFalse\tالرقم في آخر مكان\nHasNoDigits(\"a-b c!\")\tTrue\tأحرف ورموز ومسافة، بلا أيّ رقم"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m09-l02-p03-t03",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب عمليّتك ⁦HasNoDigits⁩ على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "HasNoDigits(\"\")",
-                  "True",
-                  "نصّ فارغ: لا يوجد فيه أي رقم"
-                ],
-                [
-                  "HasNoDigits(\"7\")",
-                  "False",
-                  "حرف واحد، وهو رقم"
-                ],
-                [
-                  "HasNoDigits(\"room9\")",
-                  "False",
-                  "الرقم في آخر مكان"
-                ],
-                [
-                  "HasNoDigits(\"a-b c!\")",
-                  "True",
-                  "رموز ومسافة: ليست أحرفًا، وليست أرقامًا أيضًا"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m09-l02-p03-b11",
@@ -1431,7 +1350,7 @@ const m09: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1757,11 +1676,11 @@ const m09: ContentModule = {
                     "text": "أ: هل الرصيد يكفي لسفرة واحدة؟ ب: تنفيذ الدفع إذا كان ممكنًا، مع تحديث صفتين، وإلّا لا يتغيّر شيء. ج: بين البطاقات التي فيها عدد كافٍ من السفرات، اسم صاحب أعلى رصيد، أو ⁦\"none\"⁩."
                   },
                   {
-                    "text": "1. ⁦CanPay⁩ هي مقارنة واحدة تُعاد مباشرة. 2. في ⁦ChargeRide⁩ افحص أوّلًا، ثم غيّر الرصيد والسفرات معًا. 3. في ⁦RichTraveler⁩ صفِّ البطاقات بشرط السفرات قبل أن تقارن الرصيد. 4. قرّر كيف تعرف في النهاية أنّك لم تجد أي بطاقة مناسبة."
+                    "text": "1. ⁦CanPay⁩ هي مقارنة واحدة تُعاد مباشرة. 2. في ⁦ChargeRide⁩ افحص أوّلًا، ثم غيّر الرصيد والسفرات معًا. 3. في ⁦RichTraveler⁩ خذ فقط البطاقات التي فيها سفرات كافية، ثم قارن الرصيد. 4. قرّر كيف تعرف في النهاية أنّك لم تجد أي بطاقة مناسبة."
                   }
                 ],
                 "why": {
-                  "text": "الفحص يسبق كل تغيير، لذلك البطاقة لا تصل أبدًا إلى رصيد سالب."
+                  "text": "عندما نفحص أوّلًا، نغيّر البطاقة فقط إذا كان الدفع ممكنًا."
                 },
                 "lesson": {
                   "text": "الوحدة 11 «الكائنات»، صفحة «كائنات مُركّبة»"
@@ -1862,7 +1781,7 @@ const m09: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "لكل البطاقات 3 سفرات أو أكثر (12، 3، 12)، إذن كلّها ملائمة.\nأعلى رصيد بينها هو 40، لبطاقة يوآف.\nفي المثال الأصليّ (⁦minRides = 10⁩) بطاقة يوآف لا تُحسب، لأنّ 3 أصغر من 10، فتفوز ميخال (27).\n\nالإجابة في دفتر الامتحان: ⁦if (cards[i].GetRides() >= minRides)⁩، وداخلها ⁦if (best == -1 || cards[i].GetBalance() > cards[best].GetBalance()) best = i;⁩\n\nخطأ شائع: البدء من ⁦best = 0⁩ كأنّ البطاقة الأولى مناسبة دائمًا. قد لا يكون فيها عدد كافٍ من السفرات.\n\n### الحل المقترح: برنامج كامل\n⁦CanPay⁩: ⁦balance >= price⁩. ⁦ChargeRide⁩: إذا ⁦CanPay(price)⁩ ننقص الرصيد ونزيد السفرات ونعيد ⁦true⁩، وإلّا نعيد ⁦false⁩. ⁦RichTraveler⁩: نحفظ مؤشّر أفضل بطاقة ملائمة حتى الآن (⁦best = -1⁩ يعني «لم نجد بعد»)، ونستبدله عند بطاقة ملائمة رصيدها أكبر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass TravelCard\n{\n    private string owner;     // اسم صاحب البطاقة\n    private double balance;   // الرصيد\n    private int rides;        // عدد السفرات\n\n    // معطاة في الامتحان في واجهة الفئة، كتبناها لكي يعمل البرنامج\n    public TravelCard(string owner, double balance, int rides)\n    {\n        this.owner = owner;\n        this.balance = balance;\n        this.rides = rides;\n    }\n    public string GetOwner() { return owner; }\n    public double GetBalance() { return balance; }\n    public int GetRides() { return rides; }\n    public void SetBalance(double balance) { this.balance = balance; }\n    public void SetRides(int rides) { this.rides = rides; }\n\n    // البند أ: هل يكفي الرصيد؟\n    public bool CanPay(double price)\n    {\n        return balance >= price;\n    }\n\n    // البند ب: دفع سفرة إذا أمكن\n    public bool ChargeRide(double price)\n    {\n        if (!CanPay(price))\n            return false;              // لا تغيير في البطاقة\n        balance = balance - price;\n        rides++;\n        return true;\n    }\n}\n\nclass Program\n{\n    // minRides: البند ج، صاحب أعلى رصيد بين البطاقات التي فيها هذا العدد من السفرات أو أكثر\n    static string RichTraveler(TravelCard[] cards, int minRides)\n    {\n        int best = -1;                     // -1: لم نجد بطاقة ملائمة بعد\n        for (int i = 0; i < cards.Length; i++)\n        {\n            if (cards[i].GetRides() >= minRides)\n            {\n                if (best == -1 || cards[i].GetBalance() > cards[best].GetBalance())\n                    best = i;\n            }\n        }\n        if (best == -1)\n            return \"none\";\n        return cards[best].GetOwner();\n    }\n\n    static void Main()\n    {\n        TravelCard[] cards = {\n            new TravelCard(\"Dana\", 18.5, 12),\n            new TravelCard(\"Yoav\", 40, 3),\n            new TravelCard(\"Michal\", 27, 12)\n        };\n        Console.WriteLine(RichTraveler(cards, 10));   // Michal\n        Console.WriteLine(RichTraveler(cards, 3));    // Yoav\n        Console.WriteLine(RichTraveler(cards, 13));   // none\n\n        Console.WriteLine(cards[0].CanPay(18.5));     // True\n        Console.WriteLine(cards[0].ChargeRide(20) + \" \" + cards[0].GetBalance() + \" \" + cards[0].GetRides());    // False 18.5 12\n        Console.WriteLine(cards[0].ChargeRide(5.5) + \" \" + cards[0].GetBalance() + \" \" + cards[0].GetRides());   // True 13 13\n    }\n}\n```"
+                  "explanation": "لكل البطاقات 3 سفرات أو أكثر (12، 3، 12)، إذن كلّها ملائمة.\nأعلى رصيد بينها هو 40، لبطاقة يوآف.\nفي المثال الأصليّ (⁦minRides = 10⁩) بطاقة يوآف لا تُحسب، لأنّ 3 أصغر من 10، فتفوز ميخال (27).\n\nالإجابة في دفتر الامتحان: ⁦if (cards[i].GetRides() >= minRides)⁩، وداخلها ⁦if (best == -1 || cards[i].GetBalance() > cards[best].GetBalance()) best = i;⁩\n\nخطأ شائع: البدء من ⁦best = 0⁩ كأنّ البطاقة الأولى مناسبة دائمًا. قد لا يكون فيها عدد كافٍ من السفرات.\n\n### الحل المقترح: برنامج كامل\n⁦CanPay⁩: ⁦balance >= price⁩. ⁦ChargeRide⁩: إذا ⁦CanPay(price)⁩ ننقص الرصيد ونزيد السفرات ونعيد ⁦true⁩، وإلّا نعيد ⁦false⁩. ⁦RichTraveler⁩: نحفظ مؤشّر أفضل بطاقة ملائمة حتى الآن (⁦best = -1⁩ يعني «لم نجد بعد»)، ونستبدله عند بطاقة ملائمة رصيدها أكبر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass TravelCard\n{\n    private string owner;     // اسم صاحب البطاقة\n    private double balance;   // الرصيد\n    private int rides;        // عدد السفرات\n\n    // معطاة في الامتحان في واجهة الفئة، كتبناها لكي يعمل البرنامج\n    public TravelCard(string owner, double balance, int rides)\n    {\n        this.owner = owner;\n        this.balance = balance;\n        this.rides = rides;\n    }\n    public string GetOwner() { return owner; }\n    public double GetBalance() { return balance; }\n    public int GetRides() { return rides; }\n    public void SetBalance(double balance) { this.balance = balance; }\n    public void SetRides(int rides) { this.rides = rides; }\n\n    // البند أ: هل يكفي الرصيد؟\n    public bool CanPay(double price)\n    {\n        return balance >= price;\n    }\n\n    // البند ب: دفع سفرة إذا أمكن\n    public bool ChargeRide(double price)\n    {\n        if (!CanPay(price))\n            return false;              // لا تغيير في البطاقة\n        balance = balance - price;\n        rides++;\n        return true;\n    }\n}\n\nclass Program\n{\n    // minRides: البند ج، صاحب أعلى رصيد بين البطاقات التي فيها هذا العدد من السفرات أو أكثر\n    static string RichTraveler(TravelCard[] cards, int minRides)\n    {\n        int best = -1;                     // -1: لم نجد بطاقة ملائمة بعد\n        for (int i = 0; i < cards.Length; i++)\n        {\n            if (cards[i].GetRides() >= minRides)\n            {\n                if (best == -1 || cards[i].GetBalance() > cards[best].GetBalance())\n                    best = i;\n            }\n        }\n        if (best == -1)\n            return \"none\";\n        return cards[best].GetOwner();\n    }\n\n    static void Main()\n    {\n        TravelCard[] cards = {\n            new TravelCard(\"Dana\", 18.5, 12),\n            new TravelCard(\"Yoav\", 40, 3),\n            new TravelCard(\"Michal\", 27, 12)\n        };\n        Console.WriteLine(RichTraveler(cards, 10));   // Michal\n        Console.WriteLine(RichTraveler(cards, 3));    // Yoav\n        Console.WriteLine(RichTraveler(cards, 13));   // none\n\n        Console.WriteLine(cards[0].CanPay(18.5));     // True\n        Console.WriteLine(cards[0].ChargeRide(20) + \" \" + cards[0].GetBalance() + \" \" + cards[0].GetRides());    // False 18.5 12\n        Console.WriteLine(cards[0].ChargeRide(5.5) + \" \" + cards[0].GetBalance() + \" \" + cards[0].GetRides());   // True 13 13\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦c = new TravelCard(\"Rami\", 7.5, 4)⁩\nc.ChargeRide(7) + \" \" + c.GetBalance() + \" \" + c.GetRides()\tTrue 0.5 5\tدفع ناجح: الصفتان تتغيّران\nc.ChargeRide(5); c.ChargeRide(5); c.GetRides()\t5\tالدفع الثاني لا ينجح، فلا تُحسب سفرة\nRichTraveler(new TravelCard[] { c, new TravelCard(\"Lama\", 0, 9) }, 5)\tLama\tالبطاقة المناسبة الوحيدة رصيدها 0\nRichTraveler(new TravelCard[] { new TravelCard(\"Lama\", 90, 1), c }, 4)\tRami\tأعلى رصيد هو في بطاقة غير مناسبة، وهي الأولى\nRichTraveler(new TravelCard[0], 0)\tnone\tمصفوفة فارغة"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1880,49 +1799,6 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m09-l03-p01-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦c = new TravelCard(\"Rami\", 7.5, 4)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "c.ChargeRide(7) + \" \" + c.GetBalance() + \" \" + c.GetRides()",
-                  "True 0.5 5",
-                  "دفع ناجح: الصفتان تتغيّران"
-                ],
-                [
-                  "c.ChargeRide(5); c.ChargeRide(5); c.GetRides()",
-                  "5",
-                  "الدفع الثاني لا ينجح، فلا تُحسب سفرة"
-                ],
-                [
-                  "RichTraveler(new TravelCard[] { c, new TravelCard(\"Lama\", 0, 9) }, 5)",
-                  "Lama",
-                  "البطاقة المناسبة الوحيدة رصيدها 0"
-                ],
-                [
-                  "RichTraveler(new TravelCard[] { new TravelCard(\"Lama\", 90, 1), c }, 4)",
-                  "Rami",
-                  "أعلى رصيد هو في بطاقة غير مناسبة، وهي الأولى"
-                ],
-                [
-                  "RichTraveler(new TravelCard[0], 0)",
-                  "none",
-                  "مصفوفة فارغة"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m09-l03-p01-b13",
               "type": "heading",
               "level": 3,
@@ -1936,7 +1812,7 @@ const m09: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2378,7 +2254,7 @@ const m09: ContentModule = {
                 "prompt": "للمصفوفة التي في الجدول: ماذا تُعيد ⁦AddRain(reports, \"Haifa\", 6)⁩؟",
                 "answer": "2",
                 "feedback": {
-                  "explanation": "نضيف 6 ملم لتقارير حيفا فقط: المطر يصبح 21 (الخليّة 0)، 6 (الخليّة 2)، 14 (الخليّة 3). تقرير إيلات لا يتغيّر.\nالآن نعدّ تقارير حيفا المتطرّفة:\nالخليّة 0: مطر 21، و⁦21 >= 20⁩ — متطرّف.\nالخليّة 2: حرارة 2، و⁦2 <= 3⁩ — متطرّف.\nالخليّة 3: حرارة 14 ومطر 14 — ليس متطرّفًا.\nتُعاد 2.\n\nالإجابة في دفتر الامتحان: ⁦if (reports[i].GetCity() == city)⁩، وداخلها ⁦reports[i].SetRain(reports[i].GetRain() + amount);⁩ ثم ⁦if (reports[i].IsExtreme()) count++;⁩\n\nخطأ شائع: الفحص قبل التحديث: التقرير في الخليّة 0 كان 15 ملم فقط، فلا يُحسب.\n\n### الحل المقترح: برنامج كامل\n⁦IsExtreme⁩: شرطان مع ⁦||⁩. ⁦LongestHeat⁩: عدّاد للتتابع الحاليّ يُصفَّر عندما ينكسر، و⁦max⁩ نحدّثه بعد كل زيادة. المقارنة بين سلاسل نصّيّة بـ ⁦==⁩. ⁦AddRain⁩: لكل تقرير للمدينة: ⁦SetRain(GetRain() + amount)⁩، ثم إذا ⁦IsExtreme()⁩ نزيد العدّاد. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass DailyReport\n{\n    private string city;   // اسم المدينة\n    private int day;       // اليوم في الشهر\n    private double temp;   // درجة الحرارة\n    private double rain;   // كمّيّة المطر بالمليمترات\n\n    // معطاة في الامتحان في واجهة الفئة، كتبناها لكي يعمل البرنامج\n    public DailyReport(string city, int day, double temp, double rain)\n    {\n        this.city = city;\n        this.day = day;\n        this.temp = temp;\n        this.rain = rain;\n    }\n    public string GetCity() { return city; }\n    public int GetDay() { return day; }\n    public double GetTemp() { return temp; }\n    public double GetRain() { return rain; }\n    public void SetRain(double rain) { this.rain = rain; }\n\n    // البند أ: طقس متطرّف؟\n    public bool IsExtreme()\n    {\n        return temp <= 3 || rain >= 20;\n    }\n}\n\nclass Program\n{\n    // البند ب: أطول تتابع متواصل من تقارير المدينة بحرارة 30 أو أكثر\n    static int LongestHeat(DailyReport[] reports, string city)\n    {\n        int current = 0, max = 0;\n        for (int i = 0; i < reports.Length; i++)\n        {\n            if (reports[i].GetCity() == city && reports[i].GetTemp() >= 30)\n            {\n                current++;\n                if (current > max)\n                    max = current;\n            }\n            else\n            {\n                current = 0;               // التتابع انكسر\n            }\n        }\n        return max;\n    }\n\n    // البند ج: إضافة مطر لتقارير المدينة، وعدّ المتطرّفة منها بعد التحديث\n    static int AddRain(DailyReport[] reports, string city, double amount)\n    {\n        int count = 0;\n        for (int i = 0; i < reports.Length; i++)\n        {\n            if (reports[i].GetCity() == city)\n            {\n                reports[i].SetRain(reports[i].GetRain() + amount);\n                if (reports[i].IsExtreme())\n                    count++;\n            }\n        }\n        return count;\n    }\n\n    static void Main()\n    {\n        // مثال الامتحان: إيلات 31، 33، 28، 32، 35، 36\n        double[] temps = { 31, 33, 28, 32, 35, 36 };\n        DailyReport[] eilat = new DailyReport[temps.Length];\n        for (int i = 0; i < temps.Length; i++)\n            eilat[i] = new DailyReport(\"Eilat\", i + 1, temps[i], 0);\n        Console.WriteLine(LongestHeat(eilat, \"Eilat\"));   // 3\n\n        DailyReport[] reports = {\n            new DailyReport(\"Haifa\", 1, 12, 15),\n            new DailyReport(\"Eilat\", 1, 35, 0),\n            new DailyReport(\"Haifa\", 2, 2, 0),\n            new DailyReport(\"Haifa\", 3, 14, 8)\n        };\n        Console.WriteLine(reports[2].IsExtreme());              // True: الحرارة درجتان\n        Console.WriteLine(AddRain(reports, \"Haifa\", 6));        // 2\n        Console.WriteLine(reports[0].GetRain() + \" \" + reports[1].GetRain() + \" \" + reports[2].GetRain() + \" \" + reports[3].GetRain());   // 21 0 6 14\n    }\n}\n```"
+                  "explanation": "نضيف 6 ملم لتقارير حيفا فقط: المطر يصبح 21 (الخليّة 0)، 6 (الخليّة 2)، 14 (الخليّة 3). تقرير إيلات لا يتغيّر.\nالآن نعدّ تقارير حيفا المتطرّفة:\nالخليّة 0: مطر 21، و⁦21 >= 20⁩ — متطرّف.\nالخليّة 2: حرارة 2، و⁦2 <= 3⁩ — متطرّف.\nالخليّة 3: حرارة 14 ومطر 14 — ليس متطرّفًا.\nتُعاد 2.\n\nالإجابة في دفتر الامتحان: ⁦if (reports[i].GetCity() == city)⁩، وداخلها ⁦reports[i].SetRain(reports[i].GetRain() + amount);⁩ ثم ⁦if (reports[i].IsExtreme()) count++;⁩\n\nخطأ شائع: الفحص قبل التحديث: التقرير في الخليّة 0 كان 15 ملم فقط، فلا يُحسب.\n\n### الحل المقترح: برنامج كامل\n⁦IsExtreme⁩: شرطان مع ⁦||⁩. ⁦LongestHeat⁩: عدّاد للتتابع الحاليّ يُصفَّر عندما ينكسر، و⁦max⁩ نحدّثه بعد كل زيادة. المقارنة بين سلاسل نصّيّة بـ ⁦==⁩. ⁦AddRain⁩: لكل تقرير للمدينة: ⁦SetRain(GetRain() + amount)⁩، ثم إذا ⁦IsExtreme()⁩ نزيد العدّاد. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass DailyReport\n{\n    private string city;   // اسم المدينة\n    private int day;       // اليوم في الشهر\n    private double temp;   // درجة الحرارة\n    private double rain;   // كمّيّة المطر بالمليمترات\n\n    // معطاة في الامتحان في واجهة الفئة، كتبناها لكي يعمل البرنامج\n    public DailyReport(string city, int day, double temp, double rain)\n    {\n        this.city = city;\n        this.day = day;\n        this.temp = temp;\n        this.rain = rain;\n    }\n    public string GetCity() { return city; }\n    public int GetDay() { return day; }\n    public double GetTemp() { return temp; }\n    public double GetRain() { return rain; }\n    public void SetRain(double rain) { this.rain = rain; }\n\n    // البند أ: طقس متطرّف؟\n    public bool IsExtreme()\n    {\n        return temp <= 3 || rain >= 20;\n    }\n}\n\nclass Program\n{\n    // البند ب: أطول تتابع متواصل من تقارير المدينة بحرارة 30 أو أكثر\n    static int LongestHeat(DailyReport[] reports, string city)\n    {\n        int current = 0, max = 0;\n        for (int i = 0; i < reports.Length; i++)\n        {\n            if (reports[i].GetCity() == city && reports[i].GetTemp() >= 30)\n            {\n                current++;\n                if (current > max)\n                    max = current;\n            }\n            else\n            {\n                current = 0;               // التتابع انكسر\n            }\n        }\n        return max;\n    }\n\n    // البند ج: إضافة مطر لتقارير المدينة، وعدّ المتطرّفة منها بعد التحديث\n    static int AddRain(DailyReport[] reports, string city, double amount)\n    {\n        int count = 0;\n        for (int i = 0; i < reports.Length; i++)\n        {\n            if (reports[i].GetCity() == city)\n            {\n                reports[i].SetRain(reports[i].GetRain() + amount);\n                if (reports[i].IsExtreme())\n                    count++;\n            }\n        }\n        return count;\n    }\n\n    static void Main()\n    {\n        // مثال الامتحان: إيلات 31، 33، 28، 32، 35، 36\n        double[] temps = { 31, 33, 28, 32, 35, 36 };\n        DailyReport[] eilat = new DailyReport[temps.Length];\n        for (int i = 0; i < temps.Length; i++)\n            eilat[i] = new DailyReport(\"Eilat\", i + 1, temps[i], 0);\n        Console.WriteLine(LongestHeat(eilat, \"Eilat\"));   // 3\n\n        DailyReport[] reports = {\n            new DailyReport(\"Haifa\", 1, 12, 15),\n            new DailyReport(\"Eilat\", 1, 35, 0),\n            new DailyReport(\"Haifa\", 2, 2, 0),\n            new DailyReport(\"Haifa\", 3, 14, 8)\n        };\n        Console.WriteLine(reports[2].IsExtreme());              // True: الحرارة درجتان\n        Console.WriteLine(AddRain(reports, \"Haifa\", 6));        // 2\n        Console.WriteLine(reports[0].GetRain() + \" \" + reports[1].GetRain() + \" \" + reports[2].GetRain() + \" \" + reports[3].GetRain());   // 21 0 6 14\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاثة تقارير (المدينة، اليوم، الحرارة، المطر): ⁦a = (Acre, 1, 10, 20)⁩، ⁦b = (Acre, 2, 31, 0)⁩، ⁦c = (Lod, 2, 40, 19.5)⁩\na.IsExtreme()\tTrue\tالمطر يساوي الحدّ بالضبط، والحرارة عاديّة\nc.IsExtreme()\tFalse\tحرّ شديد لا يدخل في التعريف، والمطر أقلّ من الحدّ بقليل\nLongestHeat(new DailyReport[] { a, c }, \"Acre\")\t0\tلا يوجد يوم حارّ لهذه المدينة\nLongestHeat(new DailyReport[] { b, c, b }, \"Acre\")\t1\tتقرير مدينة أخرى في الوسط، حسب القراءة التي اعتمدناها في الحل\nAddRain(new DailyReport[] { a, b, c }, \"Ramla\", 50)\t0\tمدينة غير موجودة في المصفوفة"
                 }
               },
               "origin": "teacher-enrichment"
@@ -2396,49 +2272,6 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m09-l03-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاثة تقارير (المدينة، اليوم، الحرارة، المطر): ⁦a = (Acre, 1, 10, 20)⁩، ⁦b = (Acre, 2, 31, 0)⁩، ⁦c = (Lod, 2, 40, 19.5)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "a.IsExtreme()",
-                  "True",
-                  "المطر يساوي الحدّ بالضبط، والحرارة عاديّة"
-                ],
-                [
-                  "c.IsExtreme()",
-                  "False",
-                  "حرّ شديد لا يدخل في التعريف، والمطر أقلّ من الحدّ بقليل"
-                ],
-                [
-                  "LongestHeat(new DailyReport[] { a, c }, \"Acre\")",
-                  "0",
-                  "لا يوجد يوم حارّ لهذه المدينة"
-                ],
-                [
-                  "LongestHeat(new DailyReport[] { b, c, b }, \"Acre\")",
-                  "1",
-                  "تقرير مدينة أخرى في الوسط، حسب القراءة التي اعتمدناها في الحل"
-                ],
-                [
-                  "AddRain(new DailyReport[] { a, b, c }, \"Ramla\", 50)",
-                  "0",
-                  "مدينة غير موجودة في المصفوفة"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m09-l03-p02-b14",
               "type": "heading",
               "level": 3,
@@ -2452,7 +2285,7 @@ const m09: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2920,53 +2753,10 @@ const m09: ContentModule = {
                 "prompt": "للمصفوفة ⁦{\"ZZ0000\", \"A11236\", \"QQ1012\"}⁩: ماذا تُعيد ⁦KeepValid⁩؟",
                 "answer": "2",
                 "feedback": {
-                  "explanation": "⁦ZZ0000⁩: 0 + 0 + 0 = 0، والرقم الأخير 0 — سليم.\n⁦A11236⁩: الحرف الثاني ⁦'1'⁩ ليس حرفًا كبيرًا — غير سليم.\n⁦QQ1012⁩: 1 + 0 + 1 = 2، والرقم الأخير 2 — سليم.\nالمصفوفة تصبح ⁦{\"ZZ0000\", \"QQ1012\", \"EMPTY\"}⁩ وتُعاد 2.\n\nالإجابة في دفتر الامتحان: ⁦if (IsCodeValid(codes[i])) { codes[pos] = codes[i]; pos++; }⁩، ثم حلقة من ⁦pos⁩ حتى النهاية تكتب ⁦\"EMPTY\"⁩، ثم ⁦return pos;⁩\n\nخطأ شائع: كتابة ⁦\"EMPTY\"⁩ في الحلقة الأولى مكان كل كود غير سليم: الأكواد السليمة لا تنتقل إلى البداية.\n\nكيف تتحقّق؟ اطبع المصفوفة بعد العمليّة. عدد الخلايا التي ليست ⁦EMPTY⁩ يجب أن يساوي العدد الذي أُعيد.\n\n### الحل المقترح: برنامج كامل\n⁦IsCodeValid⁩: نفحص الطول، ثم الحرفين الأوّلين (⁦>= 'A'⁩ و ⁦<= 'Z'⁩)، ثم الأرقام الأربعة، وفي النهاية ⁦(d1 + d2 + d3) % 10 == d4⁩. ⁦CountByPrefix⁩: ⁦IsCodeValid⁩ و ⁦code[0] == a⁩ و ⁦code[1] == b⁩. ⁦KeepValid⁩: مؤشّر ⁦pos⁩ لمكان الكتابة التالي؛ ننسخ كل كود سليم إلى ⁦codes[pos]⁩، ثم نملأ من ⁦pos⁩ حتى النهاية بـ ⁦\"EMPTY\"⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// هل الحرف رقم؟\nstatic bool IsDigit(char c)\n{\n    return c >= '0' && c <= '9';\n}\n\n// البند أ: هل الكود سليم؟\nstatic bool IsCodeValid(string code)\n{\n    if (code.Length != 6)\n        return false;\n    // الحرفان الأوّلان: أحرف إنجليزيّة كبيرة\n    for (int i = 0; i < 2; i++)\n    {\n        if (code[i] < 'A' || code[i] > 'Z')\n            return false;\n    }\n    // الأحرف الأربعة الأخيرة: أرقام\n    for (int i = 2; i < 6; i++)\n    {\n        if (!IsDigit(code[i]))\n            return false;\n    }\n    int sum = (code[2] - '0') + (code[3] - '0') + (code[4] - '0');\n    return sum % 10 == code[5] - '0';\n}\n\n// CountByPrefix: البند ب، كم كودًا سليمًا يبدأ بالحرفين المعطيين؟\nstatic int CountByPrefix(string[] codes, char a, char b)\n{\n    int count = 0;\n    for (int i = 0; i < codes.Length; i++)\n    {\n        if (IsCodeValid(codes[i]) && codes[i][0] == a && codes[i][1] == b)\n            count++;\n    }\n    return count;\n}\n\n// EMPTY: البند ج، الأكواد السليمة إلى البداية بنفس الترتيب، وفي الباقي هذه الكلمة\nstatic int KeepValid(string[] codes)\n{\n    int pos = 0;                          // مكان الكتابة التالي\n    for (int i = 0; i < codes.Length; i++)\n    {\n        if (IsCodeValid(codes[i]))\n        {\n            codes[pos] = codes[i];\n            pos++;\n        }\n    }\n    for (int i = pos; i < codes.Length; i++)\n    {\n        codes[i] = \"EMPTY\";\n    }\n    return pos;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsCodeValid(\"AB1236\") + \" \" + IsCodeValid(\"ZQ9087\") + \" \" + IsCodeValid(\"aB1236\") + \" \" + IsCodeValid(\"CD1114\"));   // True True False False\n    Console.WriteLine(IsCodeValid(\"XY9874\"));                                  // True\n\n    string[] c1 = { \"AB1236\", \"AB1113\", \"ab1236\", \"AB5550\", \"ZQ9087\" };\n    Console.WriteLine(CountByPrefix(c1, 'A', 'B'));                            // 2\n\n    string[] codes = { \"AB1236\", \"aB1236\", \"ZQ9087\", \"CD1114\" };\n    Console.WriteLine(KeepValid(codes));                                       // 2\n    Console.WriteLine(string.Join(\" \", codes));                                // AB1236 ZQ9087 EMPTY EMPTY\n\n    string[] c2 = { \"ZZ0000\", \"A11236\", \"QQ1012\" };\n    Console.WriteLine(KeepValid(c2) + \": \" + string.Join(\" \", c2));            // 2: ZZ0000 QQ1012 EMPTY\n}\n```"
+                  "explanation": "⁦ZZ0000⁩: 0 + 0 + 0 = 0، والرقم الأخير 0 — سليم.\n⁦A11236⁩: الحرف الثاني ⁦'1'⁩ ليس حرفًا كبيرًا — غير سليم.\n⁦QQ1012⁩: 1 + 0 + 1 = 2، والرقم الأخير 2 — سليم.\nالمصفوفة تصبح ⁦{\"ZZ0000\", \"QQ1012\", \"EMPTY\"}⁩ وتُعاد 2.\n\nالإجابة في دفتر الامتحان: ⁦if (IsCodeValid(codes[i])) { codes[pos] = codes[i]; pos++; }⁩، ثم حلقة من ⁦pos⁩ حتى النهاية تكتب ⁦\"EMPTY\"⁩، ثم ⁦return pos;⁩\n\nخطأ شائع: كتابة ⁦\"EMPTY\"⁩ في الحلقة الأولى مكان كل كود غير سليم: الأكواد السليمة لا تنتقل إلى البداية.\n\nكيف تتحقّق؟ اطبع المصفوفة بعد العمليّة. عدد الخلايا التي ليست ⁦EMPTY⁩ يجب أن يساوي العدد الذي أُعيد.\n\n### الحل المقترح: برنامج كامل\n⁦IsCodeValid⁩: نفحص الطول، ثم الحرفين الأوّلين (⁦>= 'A'⁩ و ⁦<= 'Z'⁩)، ثم الأرقام الأربعة، وفي النهاية ⁦(d1 + d2 + d3) % 10 == d4⁩. ⁦CountByPrefix⁩: ⁦IsCodeValid⁩ و ⁦code[0] == a⁩ و ⁦code[1] == b⁩. ⁦KeepValid⁩: مؤشّر ⁦pos⁩ لمكان الكتابة التالي؛ ننسخ كل كود سليم إلى ⁦codes[pos]⁩، ثم نملأ من ⁦pos⁩ حتى النهاية بـ ⁦\"EMPTY\"⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// هل الحرف رقم؟\nstatic bool IsDigit(char c)\n{\n    return c >= '0' && c <= '9';\n}\n\n// البند أ: هل الكود سليم؟\nstatic bool IsCodeValid(string code)\n{\n    if (code.Length != 6)\n        return false;\n    // الحرفان الأوّلان: أحرف إنجليزيّة كبيرة\n    for (int i = 0; i < 2; i++)\n    {\n        if (code[i] < 'A' || code[i] > 'Z')\n            return false;\n    }\n    // الأحرف الأربعة الأخيرة: أرقام\n    for (int i = 2; i < 6; i++)\n    {\n        if (!IsDigit(code[i]))\n            return false;\n    }\n    int sum = (code[2] - '0') + (code[3] - '0') + (code[4] - '0');\n    return sum % 10 == code[5] - '0';\n}\n\n// CountByPrefix: البند ب، كم كودًا سليمًا يبدأ بالحرفين المعطيين؟\nstatic int CountByPrefix(string[] codes, char a, char b)\n{\n    int count = 0;\n    for (int i = 0; i < codes.Length; i++)\n    {\n        if (IsCodeValid(codes[i]) && codes[i][0] == a && codes[i][1] == b)\n            count++;\n    }\n    return count;\n}\n\n// EMPTY: البند ج، الأكواد السليمة إلى البداية بنفس الترتيب، وفي الباقي هذه الكلمة\nstatic int KeepValid(string[] codes)\n{\n    int pos = 0;                          // مكان الكتابة التالي\n    for (int i = 0; i < codes.Length; i++)\n    {\n        if (IsCodeValid(codes[i]))\n        {\n            codes[pos] = codes[i];\n            pos++;\n        }\n    }\n    for (int i = pos; i < codes.Length; i++)\n    {\n        codes[i] = \"EMPTY\";\n    }\n    return pos;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsCodeValid(\"AB1236\") + \" \" + IsCodeValid(\"ZQ9087\") + \" \" + IsCodeValid(\"aB1236\") + \" \" + IsCodeValid(\"CD1114\"));   // True True False False\n    Console.WriteLine(IsCodeValid(\"XY9874\"));                                  // True\n\n    string[] c1 = { \"AB1236\", \"AB1113\", \"ab1236\", \"AB5550\", \"ZQ9087\" };\n    Console.WriteLine(CountByPrefix(c1, 'A', 'B'));                            // 2\n\n    string[] codes = { \"AB1236\", \"aB1236\", \"ZQ9087\", \"CD1114\" };\n    Console.WriteLine(KeepValid(codes));                                       // 2\n    Console.WriteLine(string.Join(\" \", codes));                                // AB1236 ZQ9087 EMPTY EMPTY\n\n    string[] c2 = { \"ZZ0000\", \"A11236\", \"QQ1012\" };\n    Console.WriteLine(KeepValid(c2) + \": \" + string.Join(\" \", c2));            // 2: ZZ0000 QQ1012 EMPTY\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في السطر الأخير نبدأ من: ⁦a = { \"AB12\", \"xx\", \"\" }⁩\nIsCodeValid(\"\")\tFalse\tنصّ فارغ: يجب ألّا يتوقّف البرنامج بخطأ\nIsCodeValid(\"AA50050\")\tFalse\tحرف زائد في النهاية\nIsCodeValid(\"AA5005\")\tTrue\tحرفان متساويان وأصفار في الوسط\nIsCodeValid(\"KL1x34\")\tFalse\tحرف بين الأرقام\nKeepValid(a) + \" \" + string.Join(\" \", a)\t0 EMPTY EMPTY EMPTY\tلا يوجد أي كود سليم"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m09-l03-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في السطر الأخير نبدأ من: ⁦a = { \"AB12\", \"xx\", \"\" }⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "IsCodeValid(\"\")",
-                  "False",
-                  "نصّ فارغ: يجب ألّا يتوقّف البرنامج بخطأ"
-                ],
-                [
-                  "IsCodeValid(\"AA50050\")",
-                  "False",
-                  "حرف زائد في النهاية"
-                ],
-                [
-                  "IsCodeValid(\"AA5005\")",
-                  "True",
-                  "حرفان متساويان وأصفار في الوسط"
-                ],
-                [
-                  "IsCodeValid(\"KL1x34\")",
-                  "False",
-                  "حرف بين الأرقام"
-                ],
-                [
-                  "KeepValid(a) + \" \" + string.Join(\" \", a)",
-                  "0 EMPTY EMPTY EMPTY",
-                  "لا يوجد أي كود سليم"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m09-l03-p03-b16",
@@ -2982,7 +2772,7 @@ const m09: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",

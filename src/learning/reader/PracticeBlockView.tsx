@@ -1,13 +1,14 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
 import { IconCheck, IconClose } from "../../icons";
 import { hintLadder, isStructuredKind, type PracticeQuestion } from "../content/types";
 import StructuredPracticeInput, { type PartVerdict } from "./StructuredPracticeInput";
 import ChoiceText from "./ChoiceText";
-import SolutionText from "./SolutionText";
-import { splitSolution } from "./solutionParts";
+import { splitSolution } from "./splitSolution";
 import { localEvaluator, revealNextHint, INITIAL_FEEDBACK_STATE, type LearningFeedbackState, type LearningResponse } from "../practice/evaluator";
 import { practiceQuestionKey } from "../study/eligibility";
 import type { StudyAttemptResponse, StudyHost, StudyReveal } from "../study/types";
+
+const SolutionText = lazy(() => import("./SolutionText"));
 
 /** A server check of one answer (L.6b): in flight, answered, or not reachable (never shown as a wrong answer). */
 type ServerCheck = { stamp: string; kind: "pending" } | { stamp: string; kind: "done"; r: StudyAttemptResponse } | { stamp: string; kind: "error" };
@@ -254,7 +255,7 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
         </div>
       )}
 
-      {(status === "right" || (status === "wrong" && reveal)) && explained.solution && <SolutionText text={explained.solution} pageId={pageId} blockId={activityId} />}
+      {(status === "right" || (status === "wrong" && reveal)) && explained.solution && <Suspense fallback={null}><SolutionText text={explained.solution} pageId={pageId} blockId={activityId} /></Suspense>}
 
       <div className="learning-reader-practice-foot">
         <p className="learning-reader-practice-hint">{reveal && question.kind === "shortInput"

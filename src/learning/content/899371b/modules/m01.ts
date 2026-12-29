@@ -689,48 +689,10 @@ const m01: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "لكي يكون count = 4 يجب أن يساوي رقم العشرات رقم الخليّة في كل الخلايا: 0 في الخليّة 0، و1 في الخليّة 1، و2 في الخليّة 2، و3 في الخليّة 3.\n⁦{5, 15, 125, 1035}⁩: أرقام العشرات 0، 1، 2، 3، إذن ⁦count = 4⁩.\n⁦{1, 2, 3, 4}⁩: فقط الخليّة 0 صحيحة، count = 1.\n⁦{10, 20, 30, 40}⁩: أرقام العشرات 1، 2، 3، 4، count = 0.\n⁦{100, 200, 300, 400}⁩: كل أرقام العشرات 0، فقط الخليّة 0 صحيحة، count = 1.\nانتبهوا: المصفوفة ⁦{0, 10, 20, 30}⁩ تعطي أيضًا count = 4، لكنها لا تصلح لأنّ 0 ليس عددًا موجبًا.\n\nخطأ شائع: كتابة 0 في الخليّة 0. السؤال يطلب أعدادًا أكبر من 0، لذلك نختر مثلًا 5.\n\n### الحل المقترح: برنامج كامل\nالبرنامج التالي يشغّل قطعة البرنامج على مصفوفة الامتحان وعلى مثالَي البندين ب و ج. غيّروا المصفوفات في المحرّر وشاهدوا كيف تتغيّر قيمة ⁦count⁩.\n```csharp\n// Count: قطعة البرنامج من الامتحان داخل عمليّة تعيد العدّاد\nstatic int Count(int[] arr)\n{\n    int count = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        int num = arr[i] / 10;      // نحذف رقم الآحاد\n        int digit = num % 10;       // رقم العشرات من العدد الأصلي\n        if (digit == i)\n            count++;\n    }\n    return count;\n}\n\nstatic void Main()\n{\n    int[] arr = { 30, 141, 324, 623, 8004, 458, 6 };\n    Console.WriteLine(\"أ: count = \" + Count(arr));\n\n    // البند ب: مثال يبقى فيه العدّاد صفرًا\n    int[] b = { 15, 5, 5, 5 };\n    Console.WriteLine(\"ب: count = \" + Count(b));\n\n    // البند ج: مثال يصبح فيه العدّاد 4\n    int[] c = { 5, 15, 125, 1035 };\n    Console.WriteLine(\"ج: count = \" + Count(c));\n}\n```"
+                  "explanation": "لكي يكون count = 4 يجب أن يساوي رقم العشرات رقم الخليّة في كل الخلايا: 0 في الخليّة 0، و1 في الخليّة 1، و2 في الخليّة 2، و3 في الخليّة 3.\n⁦{5, 15, 125, 1035}⁩: أرقام العشرات 0، 1، 2، 3، إذن ⁦count = 4⁩.\n⁦{1, 2, 3, 4}⁩: فقط الخليّة 0 صحيحة، count = 1.\n⁦{10, 20, 30, 40}⁩: أرقام العشرات 1، 2، 3، 4، count = 0.\n⁦{100, 200, 300, 400}⁩: كل أرقام العشرات 0، فقط الخليّة 0 صحيحة، count = 1.\nانتبهوا: المصفوفة ⁦{0, 10, 20, 30}⁩ تعطي أيضًا count = 4، لكنها لا تصلح لأنّ 0 ليس عددًا موجبًا.\n\nخطأ شائع: كتابة 0 في الخليّة 0. السؤال يطلب أعدادًا أكبر من 0، لذلك نختر مثلًا 5.\n\n### الحل المقترح: برنامج كامل\nالبرنامج التالي يشغّل قطعة البرنامج على مصفوفة الامتحان وعلى مثالَي البندين ب و ج. غيّروا المصفوفات في المحرّر وشاهدوا كيف تتغيّر قيمة ⁦count⁩.\n```csharp\n// Count: قطعة البرنامج من الامتحان داخل عمليّة تعيد العدّاد\nstatic int Count(int[] arr)\n{\n    int count = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        int num = arr[i] / 10;      // نحذف رقم الآحاد\n        int digit = num % 10;       // رقم العشرات من العدد الأصلي\n        if (digit == i)\n            count++;\n    }\n    return count;\n}\n\nstatic void Main()\n{\n    int[] arr = { 30, 141, 324, 623, 8004, 458, 6 };\n    Console.WriteLine(\"أ: count = \" + Count(arr));\n\n    // البند ب: مثال يبقى فيه العدّاد صفرًا\n    int[] b = { 15, 5, 5, 5 };\n    Console.WriteLine(\"ب: count = \" + Count(b));\n\n    // البند ج: مثال يصبح فيه العدّاد 4\n    int[] c = { 5, 15, 125, 1035 };\n    Console.WriteLine(\"ج: count = \" + Count(c));\n}\n```\n### جرّب برنامجك على هذه الحالات\nCount(new int[] { 7 })\t1\tخليّة واحدة: رقم العشرات في عدد من منزلة واحدة هو 0\nCount(new int[] { 100, 210, 320 })\t3\tأعداد من ثلاث منازل: المنزلة الوسطى فقط هي المهمّة\nCount(new int[] { 90, 91, 92 })\t0\tرقم العشرات كبير، ولا يساوي أي رقم خليّة\nCount(new int[0])\t0\tمصفوفة فارغة: الحلقة لا تعمل أي دورة"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l02-p01-t03",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "Count(new int[] { 7 })",
-                  "1",
-                  "خليّة واحدة: رقم العشرات في عدد من منزلة واحدة هو 0"
-                ],
-                [
-                  "Count(new int[] { 100, 210, 320 })",
-                  "3",
-                  "أعداد من ثلاث منازل: المنزلة الوسطى فقط هي المهمّة"
-                ],
-                [
-                  "Count(new int[] { 90, 91, 92 })",
-                  "0",
-                  "رقم العشرات كبير، ولا يساوي أي رقم خليّة"
-                ],
-                [
-                  "Count(new int[0])",
-                  "0",
-                  "مصفوفة فارغة: الحلقة لا تعمل أي دورة"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m01-l02-p01-b12",
@@ -746,7 +708,7 @@ const m01: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1167,48 +1129,10 @@ const m01: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "نبدأ من النهاية: الخليّة 9 تأخذ قيمة الخليّة 8، ثم الخليّة 8 تأخذ قيمة الخليّة 7، … حتى الخليّة 1 تأخذ قيمة الخليّة 0. هكذا لا نكتب فوق قيمة قبل أن ننقلها.\nالحلقة التي تبدأ من i = 1 وتتقدّم تنسخ قيمة الخليّة 0 إلى كل الخلايا (كل المصفوفة تصبح 1223).\nالحلقة التي تكتب ⁦arr[i + 1]⁩ حتى آخر خليّة تخرج من حدود المصفوفة.\nالحلقة التي تصل إلى i = 0 تقرأ ⁦arr[-1]⁩، وهذا خطأ أثناء التشغيل.\n\nالإجابة في دفتر الامتحان: حلقة بحث، ثم حلقة إزاحة تنازليّة، ثم ⁦arr[0] = password;⁩ ثم ⁦return true;⁩.\n\nخطأ شائع: كتابة ⁦return false⁩ داخل ⁦else⁩ في حلقة البحث: العمليّة تنتهي بعد فحص خليّة واحدة.\n\nكيف تتحقّق؟ نفّذ العمليّة مرّتين بنفس الكلمة. في المرّة الثانية يجب أن تعيد «خطأ» ولا تتغيّر المصفوفة.\n\n### الحل المقترح: برنامج كامل\nخطوتان: (1) نمرّ على كل الخلايا؛ إذا وجدنا كلمة السرّ نعيد ⁦false⁩ فورًا. (2) إذا لم نجدها: نحرّك الكلمات إلى اليمين من النهاية إلى البداية، نضع الكلمة الجديدة في الخليّة 0، ونعيد ⁦true⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// GetPass: كلمة سرّ جديدة تُضاف في الخليّة 0 ويُعاد صحيح؛ كلمة قديمة: يُعاد خطأ ولا تتغيّر المصفوفة\nstatic bool GetPass(int[] arr, int password)\n{\n    // 1. هل ظهرت كلمة السرّ من قبل؟\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (arr[i] == password)\n            return false;\n    }\n    // 2. نحرّك كل كلمة خليّة واحدة إلى اليمين، من النهاية إلى البداية، فتُمحى الكلمة الأقدم\n    for (int i = arr.Length - 1; i > 0; i--)\n    {\n        arr[i] = arr[i - 1];\n    }\n    // 3. كلمة السرّ الجديدة في الخليّة 0\n    arr[0] = password;\n    return true;\n}\n\nstatic void Main()\n{\n    int[] arr = { 1223, 134, 245, 300, 111, 101, 777, 900, 195, 1234 };\n    Console.WriteLine(GetPass(arr, 300));     // False\n    Console.WriteLine(GetPass(arr, 8888));    // True\n    Console.WriteLine(string.Join(\" \", arr)); // 8888 1223 134 245 300 111 101 777 900 195\n}\n```"
+                  "explanation": "نبدأ من النهاية: الخليّة 9 تأخذ قيمة الخليّة 8، ثم الخليّة 8 تأخذ قيمة الخليّة 7، … حتى الخليّة 1 تأخذ قيمة الخليّة 0. هكذا لا نكتب فوق قيمة قبل أن ننقلها.\nالحلقة التي تبدأ من i = 1 وتتقدّم تنسخ قيمة الخليّة 0 إلى كل الخلايا (كل المصفوفة تصبح 1223).\nالحلقة التي تكتب ⁦arr[i + 1]⁩ حتى آخر خليّة تخرج من حدود المصفوفة.\nالحلقة التي تصل إلى i = 0 تقرأ ⁦arr[-1]⁩، وهذا خطأ أثناء التشغيل.\n\nالإجابة في دفتر الامتحان: حلقة بحث، ثم حلقة إزاحة تنازليّة، ثم ⁦arr[0] = password;⁩ ثم ⁦return true;⁩.\n\nخطأ شائع: كتابة ⁦else return true⁩ داخل حلقة البحث: العمليّة تنتهي بعد فحص خليّة واحدة، قبل أن تفحص بقيّة الكلمات.\n\nكيف تتحقّق؟ نفّذ العمليّة مرّتين بنفس الكلمة. في المرّة الثانية يجب أن تعيد «خطأ» ولا تتغيّر المصفوفة.\n\n### الحل المقترح: برنامج كامل\nخطوتان: (1) نمرّ على كل الخلايا؛ إذا وجدنا كلمة السرّ نعيد ⁦false⁩ فورًا. (2) إذا لم نجدها: نحرّك الكلمات إلى اليمين من النهاية إلى البداية، نضع الكلمة الجديدة في الخليّة 0، ونعيد ⁦true⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// GetPass: كلمة سرّ جديدة تُضاف في الخليّة 0 ويُعاد صحيح؛ كلمة قديمة: يُعاد خطأ ولا تتغيّر المصفوفة\nstatic bool GetPass(int[] arr, int password)\n{\n    // 1. هل ظهرت كلمة السرّ من قبل؟\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (arr[i] == password)\n            return false;\n    }\n    // 2. نحرّك كل كلمة خليّة واحدة إلى اليمين، من النهاية إلى البداية، فتُمحى الكلمة الأقدم\n    for (int i = arr.Length - 1; i > 0; i--)\n    {\n        arr[i] = arr[i - 1];\n    }\n    // 3. كلمة السرّ الجديدة في الخليّة 0\n    arr[0] = password;\n    return true;\n}\n\nstatic void Main()\n{\n    int[] arr = { 1223, 134, 245, 300, 111, 101, 777, 900, 195, 1234 };\n    Console.WriteLine(GetPass(arr, 300));     // False\n    Console.WriteLine(GetPass(arr, 8888));    // True\n    Console.WriteLine(string.Join(\" \", arr)); // 8888 1223 134 245 300 111 101 777 900 195\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦a = { 5, 6, 7 }⁩\nGetPass(a, 5)\tFalse\tالقيمة في الخليّة الأولى\nGetPass(a, 9)\tTrue\tقيمة جديدة\nGetPass(a, 9); GetPass(a, 7); string.Join(\" \", a)\t7 9 5\tالقيمة 7 مُحيت في النداء الأوّل، فهي جديدة في النداء الثاني\nGetPass(a, 9); GetPass(a, 9)\tTrue False\tنفس الكلمة مرّتين"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l02-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦a = { 5, 6, 7 }⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "GetPass(a, 5)",
-                  "False",
-                  "القيمة في الخليّة الأولى"
-                ],
-                [
-                  "GetPass(a, 9)",
-                  "True",
-                  "قيمة جديدة"
-                ],
-                [
-                  "GetPass(a, 9); GetPass(a, 7); string.Join(\" \", a)",
-                  "7 9 5",
-                  "القيمة 7 مُحيت في النداء الأوّل، فهي جديدة في النداء الثاني"
-                ],
-                [
-                  "GetPass(a, 9); GetPass(a, 9)",
-                  "True False",
-                  "نفس الكلمة مرّتين"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m01-l02-p02-b13",
@@ -1224,7 +1148,7 @@ const m01: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1274,7 +1198,7 @@ const m01: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": "اقتراع مؤشّر داخل حدود المصفوفة، تبديل قيمتين، حلقة تعدّ المحاولات الصالحة فقط."
+                  "text": "اقتراع مؤشّر داخل حدود المصفوفة، تبديل قيمتين، حلقة لا نعرف عدد دوراتها مسبقًا."
                 }
               ]
             },
@@ -1375,7 +1299,7 @@ const m01: ContentModule = {
                 "kind": "program",
                 "stages": [
                   {
-                    "text": "ليست كل قرعة تُحسب. فكّر أي نوع من الحلقات يناسبك عندما لا تعرف مسبقًا كم قرعة ستنفّذ."
+                    "text": "ماذا يحدث إذا اقترعنا الخليّة نفسها مرّتين؟ فكّر أي نوع من الحلقات يناسبك عندما لا تعرف مسبقًا كم قرعة ستنفّذ."
                   },
                   {
                     "text": "عمليّة لا تعيد قيمة: تخلط المصفوفة بعد 30 تبديلًا صالحًا، ثم تطبع كل القيم، كل قيمة في سطر."
@@ -1385,7 +1309,7 @@ const m01: ContentModule = {
                   }
                 ],
                 "why": {
-                  "text": "العدّاد يزيد في مكان واحد فقط، بعد التبديل. لذلك عندما تنتهي الحلقة يكون عدد التبديلات صحيحًا دائمًا."
+                  "text": "نتوقّف حسب عدد التبديلات، لا حسب عدد الدورات."
                 },
                 "lesson": {
                   "text": "الوحدة 3 «المكتبة الرياضية»، صفحة «توليد أعداد عشوائية باستخدام Random»"
@@ -1487,38 +1411,10 @@ const m01: ContentModule = {
                 "prompt": "إذا خرج في القرعة مؤشّران متساويان، نزيد عدّاد القرعات ونكمل.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "حسب الملاحظة في السؤال، القرعة التي فيها مؤشّران متساويان لا تُحسب.\nلذلك نستعمل حلقة while ونزيد العدّاد فقط عندما i ≠ j، حتى نصل إلى 30 تبديلًا حقيقيًّا.\nحلقة for ثابتة من 30 دورة لا تكفي، لأنّ بعض الدورات قد لا تُحسب.\n\nالإجابة في دفتر الامتحان: ⁦while (count < 30)⁩، وداخلها اقتراع مؤشّرين، ثم ⁦if (i != j)⁩ وفيها التبديل و⁦count++⁩.\n\nخطأ شائع: إنشاء ⁦new Random()⁩ داخل الحلقة. يكفي كائن واحد قبلها.\n\nكيف تتحقّق؟ الناتج عشوائي، لذلك لا تقارن الترتيب. افحص أنّ كل القيم الأصليّة موجودة: المجموع قبل الخلط يساوي المجموع بعده.\n\n### الحل المقترح: برنامج كامل\nعدّاد يبدأ من 0، وحلقة ⁦while⁩ حتى يصل إلى 30. في كل دورة نقترع مؤشّرين؛ إذا كانا مختلفين نبادل ونزيد العدّاد. في النهاية نطبع الخلايا. الناتج يتغيّر في كل تشغيل لأنّه عشوائي. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// Shuffle: 30 قرعة ناجحة بمؤشّرين مختلفين، ثم طباعة الخلايا، كل قيمة في سطر\nstatic void Shuffle(int[] arr)\n{\n    Random rnd = new Random();\n    int count = 0;                      // عدد القرعات التي تُحسب\n    while (count < 30)\n    {\n        int i = rnd.Next(arr.Length);   // مؤشّر سليم: من 0 حتى آخر خليّة\n        int j = rnd.Next(arr.Length);\n        if (i != j)                     // مؤشّران متساويان: القرعة لا تُحسب\n        {\n            int temp = arr[i];\n            arr[i] = arr[j];\n            arr[j] = temp;\n            count++;\n        }\n    }\n    for (int k = 0; k < arr.Length; k++)\n    {\n        Console.WriteLine(arr[k]);\n    }\n}\n\nstatic void Main()\n{\n    int[] arr = { 1, 2, 3, 4, 5, 6, 7, 8 };\n    Shuffle(arr);\n}\n```"
+                  "explanation": "حسب الملاحظة في السؤال، القرعة التي فيها مؤشّران متساويان لا تُحسب.\nلذلك نستعمل حلقة while ونزيد العدّاد فقط عندما i ≠ j، حتى نصل إلى 30 تبديلًا حقيقيًّا.\nحلقة for ثابتة من 30 دورة لا تكفي، لأنّ بعض الدورات قد لا تُحسب.\n\nالإجابة في دفتر الامتحان: ⁦while (count < 30)⁩، وداخلها اقتراع مؤشّرين، ثم ⁦if (i != j)⁩ وفيها التبديل و⁦count++⁩.\n\nخطأ شائع: إنشاء ⁦new Random()⁩ داخل الحلقة. يكفي كائن واحد قبلها.\n\nكيف تتحقّق؟ الناتج عشوائي، لذلك لا تقارن الترتيب. افحص أنّ كل القيم الأصليّة موجودة: المجموع قبل الخلط يساوي المجموع بعده.\n\n### الحل المقترح: برنامج كامل\nعدّاد يبدأ من 0، وحلقة ⁦while⁩ حتى يصل إلى 30. في كل دورة نقترع مؤشّرين؛ إذا كانا مختلفين نبادل ونزيد العدّاد. في النهاية نطبع الخلايا. الناتج يتغيّر في كل تشغيل لأنّه عشوائي. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// Shuffle: 30 قرعة ناجحة بمؤشّرين مختلفين، ثم طباعة الخلايا، كل قيمة في سطر\nstatic void Shuffle(int[] arr)\n{\n    Random rnd = new Random();\n    int count = 0;                      // عدد القرعات التي تُحسب\n    while (count < 30)\n    {\n        int i = rnd.Next(arr.Length);   // مؤشّر سليم: من 0 حتى آخر خليّة\n        int j = rnd.Next(arr.Length);\n        if (i != j)                     // مؤشّران متساويان: القرعة لا تُحسب\n        {\n            int temp = arr[i];\n            arr[i] = arr[j];\n            arr[j] = temp;\n            count++;\n        }\n    }\n    for (int k = 0; k < arr.Length; k++)\n    {\n        Console.WriteLine(arr[k]);\n    }\n}\n\nstatic void Main()\n{\n    int[] arr = { 1, 2, 3, 4, 5, 6, 7, 8 };\n    Shuffle(arr);\n}\n```\n### جرّب برنامجك على هذه الحالات\nالناتج عشوائي. جرّب مصفوفات يمكن توقّع نتيجتها\nShuffle(new int[] { 1, 2 })\t1 ⏎ 2\tتبديل واحد يعكس الخليّتين، و30 عدد زوجي: يعود الترتيب الأصلي\nShuffle(new int[] { 4, 4, 4 })\t4 ⏎ 4 ⏎ 4\tكل القيم متساوية: الخلط لا يغيّر ما يُطبع"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l02-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "الناتج عشوائي. جرّب مصفوفات يمكن توقّع نتيجتها",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "Shuffle(new int[] { 1, 2 })",
-                  "1 ⏎ 2",
-                  "تبديل واحد يعكس الخليّتين، و30 عدد زوجي: يعود الترتيب الأصلي"
-                ],
-                [
-                  "Shuffle(new int[] { 4, 4, 4 })",
-                  "4 ⏎ 4 ⏎ 4",
-                  "كل القيم متساوية: الخلط لا يغيّر ما يُطبع"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m01-l02-p03-b09",
@@ -1534,7 +1430,7 @@ const m01: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1955,7 +1851,7 @@ const m01: ContentModule = {
                   }
                 ],
                 "why": {
-                  "text": "كِبَر المصفوفة يجب أن يُعرف قبل إنشائها، لذلك نعدّ أوّلًا ثم نملأ."
+                  "text": "كل بند يستعمل نتيجة البند الذي قبله."
                 },
                 "lesson": {
                   "text": "الوحدة 11 «الكائنات»، صفحة «كائنات مُركّبة»"
@@ -2039,48 +1935,10 @@ const m01: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "المصفوفة تحوي فقط أرقام هويّات الزبائن الذين تجاوزوا الرزمة، وعددهم هو بالضبط ما تُعيده ⁦Calculate(packages)⁩.\nلهذا يطلب السؤال الاستعانة بالعمليّة من البند ب (1).\nثم نمرّ على ⁦packages⁩، وكلّما وجدنا ⁦GetExtra() > 0⁩ نضع ⁦GetId()⁩ في الخليّة التالية الفارغة (متغيّر k يبدأ من 0).\n\nالإجابة في دفتر الامتحان: ⁦int[] ids = new int[Calculate(packages)];⁩ ثم حلقة على ⁦packages⁩، وفيها ⁦ids[k] = packages[i].GetId(); k++;⁩.\n\nخطأ شائع: كتابة ⁦ids[i]⁩ بدل ⁦ids[k]⁩: خلايا فارغة في الوسط، وخطأ خروج من الحدود عندما ⁦i⁩ يكبر.\n\nكيف تتحقّق؟ افحص مصفوفة ليس فيها أي زبون تجاوز الرزمة: يجب أن تُعاد مصفوفة بكِبَر 0 بلا خطأ.\n\n### الحل المقترح: برنامج كامل\nفي ⁦SetExtra⁩ نضيف إلى ⁦extra⁩ فقط ما زاد عن الرزمة: الدقائق الزائدة × 1 والـ Giga الزائد × 2. في ⁦Calculate⁩ نعدّ الرزم التي فيها ⁦GetExtra() > 0⁩. في ⁦Customers⁩ ننشئ مصفوفة بِكِبَر ⁦Calculate(packages)⁩ ونملؤها بمتغيّر مكان ⁦k⁩. أضفنا ⁦GetId⁩ و ⁦GetExtra⁩ لأنّ السؤال يقول إنّها موجودة. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass TourPackage\n{\n    private int id;        // رقم هويّة الزبون\n    private int price;     // سعر الرزمة\n    private int maxTime;   // دقائق المكالمة في الرزمة\n    private int maxData;   // حجم البيانات في الرزمة بالغيغا\n    private int extra;     // مبلغ الدفع مقابل التجاوز\n\n    // البند أ1: العمليّة البنائيّة\n    public TourPackage(int id, int price, int maxTime, int maxData)\n    {\n        this.id = id;\n        this.price = price;\n        this.maxTime = maxTime;\n        this.maxData = maxData;\n        this.extra = 0;\n    }\n\n    public int GetId() { return id; }\n    public int GetExtra() { return extra; }\n\n    // البند أ2: شيكل لكل دقيقة زائدة، وشيكلان لكل غيغا زائد\n    public void SetExtra(int minutes, int usage)\n    {\n        if (minutes > maxTime)\n            extra = extra + (minutes - maxTime) * 1;\n        if (usage > maxData)\n            extra = extra + (usage - maxData) * 2;\n    }\n}\n\nclass Program\n{\n    // البند ب1: كم زبونًا يجب أن يدفع مبلغًا إضافيًّا؟\n    static int Calculate(TourPackage[] packages)\n    {\n        int count = 0;\n        for (int i = 0; i < packages.Length; i++)\n        {\n            if (packages[i].GetExtra() > 0)\n                count++;\n        }\n        return count;\n    }\n\n    // البند ب2: مصفوفة هويّات الزبائن الذين تجاوزوا الرزمة\n    static int[] Customers(TourPackage[] packages)\n    {\n        int[] ids = new int[Calculate(packages)];\n        int k = 0;                       // مكان الخليّة الفارغة التالية في المصفوفة الجديدة\n        for (int i = 0; i < packages.Length; i++)\n        {\n            if (packages[i].GetExtra() > 0)\n            {\n                ids[k] = packages[i].GetId();\n                k++;\n            }\n        }\n        return ids;\n    }\n\n    static void Main()\n    {\n        TourPackage p1 = new TourPackage(111, 50, 100, 5);\n        TourPackage p2 = new TourPackage(222, 80, 300, 10);\n        TourPackage p3 = new TourPackage(333, 40, 60, 3);\n        p1.SetExtra(130, 8);    // 30 دقيقة زائدة و3 غيغا زائدة، المبلغ 36\n        p2.SetExtra(250, 9);    // لا تجاوز\n        p3.SetExtra(60, 5);     // 2 غيغا زائدة، المبلغ 4\n        TourPackage[] packages = { p1, p2, p3 };\n        Console.WriteLine(p1.GetExtra() + \" \" + p2.GetExtra() + \" \" + p3.GetExtra());\n        Console.WriteLine(Calculate(packages));\n        Console.WriteLine(string.Join(\" \", Customers(packages)));\n    }\n}\n```"
+                  "explanation": "المصفوفة تحوي فقط أرقام هويّات الزبائن الذين تجاوزوا الرزمة، وعددهم هو بالضبط ما تُعيده ⁦Calculate(packages)⁩.\nلهذا يطلب السؤال الاستعانة بالعمليّة من البند ب (1).\nثم نمرّ على ⁦packages⁩، وكلّما وجدنا ⁦GetExtra() > 0⁩ نضع ⁦GetId()⁩ في الخليّة التالية الفارغة (متغيّر k يبدأ من 0).\n\nالإجابة في دفتر الامتحان: ⁦int[] ids = new int[Calculate(packages)];⁩ ثم حلقة على ⁦packages⁩، وفيها ⁦ids[k] = packages[i].GetId(); k++;⁩.\n\nخطأ شائع: كتابة ⁦ids[i]⁩ بدل ⁦ids[k]⁩: خلايا فارغة في الوسط، وخطأ خروج من الحدود عندما ⁦i⁩ يكبر.\n\nكيف تتحقّق؟ افحص مصفوفة ليس فيها أي زبون تجاوز الرزمة: يجب أن تُعاد مصفوفة بكِبَر 0 بلا خطأ.\n\n### الحل المقترح: برنامج كامل\nفي ⁦SetExtra⁩ نضيف إلى ⁦extra⁩ فقط ما زاد عن الرزمة: الدقائق الزائدة × 1 والـ Giga الزائد × 2. في ⁦Calculate⁩ نعدّ الرزم التي فيها ⁦GetExtra() > 0⁩. في ⁦Customers⁩ ننشئ مصفوفة بِكِبَر ⁦Calculate(packages)⁩ ونملؤها بمتغيّر مكان ⁦k⁩. أضفنا ⁦GetId⁩ و ⁦GetExtra⁩ لأنّ السؤال يقول إنّها موجودة. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass TourPackage\n{\n    private int id;        // رقم هويّة الزبون\n    private int price;     // سعر الرزمة\n    private int maxTime;   // دقائق المكالمة في الرزمة\n    private int maxData;   // حجم البيانات في الرزمة بالغيغا\n    private int extra;     // مبلغ الدفع مقابل التجاوز\n\n    // البند أ1: العمليّة البنائيّة\n    public TourPackage(int id, int price, int maxTime, int maxData)\n    {\n        this.id = id;\n        this.price = price;\n        this.maxTime = maxTime;\n        this.maxData = maxData;\n        this.extra = 0;\n    }\n\n    public int GetId() { return id; }\n    public int GetExtra() { return extra; }\n\n    // البند أ2: شيكل لكل دقيقة زائدة، وشيكلان لكل غيغا زائد\n    public void SetExtra(int minutes, int usage)\n    {\n        if (minutes > maxTime)\n            extra = extra + (minutes - maxTime) * 1;\n        if (usage > maxData)\n            extra = extra + (usage - maxData) * 2;\n    }\n}\n\nclass Program\n{\n    // البند ب1: كم زبونًا يجب أن يدفع مبلغًا إضافيًّا؟\n    static int Calculate(TourPackage[] packages)\n    {\n        int count = 0;\n        for (int i = 0; i < packages.Length; i++)\n        {\n            if (packages[i].GetExtra() > 0)\n                count++;\n        }\n        return count;\n    }\n\n    // البند ب2: مصفوفة هويّات الزبائن الذين تجاوزوا الرزمة\n    static int[] Customers(TourPackage[] packages)\n    {\n        int[] ids = new int[Calculate(packages)];\n        int k = 0;                       // مكان الخليّة الفارغة التالية في المصفوفة الجديدة\n        for (int i = 0; i < packages.Length; i++)\n        {\n            if (packages[i].GetExtra() > 0)\n            {\n                ids[k] = packages[i].GetId();\n                k++;\n            }\n        }\n        return ids;\n    }\n\n    static void Main()\n    {\n        TourPackage p1 = new TourPackage(111, 50, 100, 5);\n        TourPackage p2 = new TourPackage(222, 80, 300, 10);\n        TourPackage p3 = new TourPackage(333, 40, 60, 3);\n        p1.SetExtra(130, 8);    // 30 دقيقة زائدة و3 غيغا زائدة، المبلغ 36\n        p2.SetExtra(250, 9);    // لا تجاوز\n        p3.SetExtra(60, 5);     // 2 غيغا زائدة، المبلغ 4\n        TourPackage[] packages = { p1, p2, p3 };\n        Console.WriteLine(p1.GetExtra() + \" \" + p2.GetExtra() + \" \" + p3.GetExtra());\n        Console.WriteLine(Calculate(packages));\n        Console.WriteLine(string.Join(\" \", Customers(packages)));\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦p = new TourPackage(7, 60, 200, 4)⁩\np.SetExtra(200, 4); p.GetExtra()\t0\tاستعمال يساوي الرزمة بالضبط: لا تجاوز\np.SetExtra(201, 4); p.GetExtra()\t1\tدقيقة واحدة زائدة\np.SetExtra(50, 9); p.GetExtra()\t10\tتجاوز في البيانات فقط، والدقائق أقلّ بكثير\nCustomers(new TourPackage[] { p }).Length\t0\tلا زبون تجاوز: مصفوفة فارغة، بلا خطأ"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l03-p01-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦p = new TourPackage(7, 60, 200, 4)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "p.SetExtra(200, 4); p.GetExtra()",
-                  "0",
-                  "استعمال يساوي الرزمة بالضبط: لا تجاوز"
-                ],
-                [
-                  "p.SetExtra(201, 4); p.GetExtra()",
-                  "1",
-                  "دقيقة واحدة زائدة"
-                ],
-                [
-                  "p.SetExtra(50, 9); p.GetExtra()",
-                  "10",
-                  "تجاوز في البيانات فقط، والدقائق أقلّ بكثير"
-                ],
-                [
-                  "Customers(new TourPackage[] { p }).Length",
-                  "0",
-                  "لا زبون تجاوز: مصفوفة فارغة، بلا خطأ"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m01-l03-p01-b16",
@@ -2096,7 +1954,7 @@ const m01: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2518,13 +2376,13 @@ const m01: ContentModule = {
                 "kind": "class",
                 "stages": [
                   {
-                    "text": "لمقارنة وقتين يكفي عدد واحد لكل وقت. وللبحث عن الأكبر احفظ «الأفضل حتى الآن»."
+                    "text": "جرّب بيدك 9:50 و10:05: هل تكفي مقارنة الساعة وحدها أو الدقيقة وحدها؟ وللبحث عن الأكبر احفظ «الأفضل حتى الآن»."
                   },
                   {
                     "text": "أ: عمليّة داخليّة تقارن درسين، وعمليّة خارجيّة تطبع كود آخر درس في اليوم. ب: عمليّة تجمع مدّة دروس موضوع واحد، وعمليّة تعيد الموضوع صاحب أكبر مجموع. كل عمليّة ثانية تستعمل التي قبلها."
                   },
                   {
-                    "text": "1. حوّل كل وقت إلى دقائق وقارن. 2. ابدأ بأوّل درس في المصفوفة، واستبدله عندما تجد متأخّرًا عنه. 3. اجمع بشرط على الكود. 4. لكل درس احسب مجموع موضوعه، واحفظ الأكبر وكوده معًا."
+                    "text": "1. قرّر كيف تقارن وقتين، وجرّب طريقتك على مثالين. 2. ابدأ بأوّل درس في المصفوفة، واستبدله عندما تجد متأخّرًا عنه. 3. اجمع بشرط على الكود. 4. لكل درس احسب مجموع موضوعه، واحفظ الأكبر وكوده معًا."
                   }
                 ],
                 "why": {
@@ -2663,53 +2521,10 @@ const m01: ContentModule = {
                 "prompt": "للمصفوفة نفسها: ماذا تُعيد ⁦Longest(arr)⁩؟",
                 "answer": "3",
                 "feedback": {
-                  "explanation": "الموضوع 3: 45 + 90 = 135 دقيقة.\nالموضوع 5: 30 + 45 = 75 دقيقة.\n135 أكبر، إذن تُعاد 3.\n\nخطأ شائع: حفظ أكبر مجموع بلا حفظ كود صاحبه، أو إعادة المجموع بدل الكود.\n\nكيف تتحقّق؟ جرّب مصفوفة يكون فيها أطول درس واحد لموضوع، وأكبر مجموع لموضوع آخر. العمليّة يجب أن تعيد الثاني.\n\n### الحل المقترح: برنامج كامل\nفي ⁦IsLater⁩ نقارن الوقتين بالدقائق. في ⁦Last⁩ نحفظ «الدرس الأكثر تأخّرًا حتى الآن» ونستبدله كلّما وجدنا درسًا ⁦IsLater⁩ منه. في ⁦SumDuration⁩ نجمع مدّة دروس الموضوع. في ⁦Longest⁩ نحسب ⁦SumDuration⁩ لموضوع كل درس ونحفظ الأكبر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Lesson\n{\n    private int id;         // كود الموضوع التعليمي\n    private int hh;         // ساعة البداية، من 8 حتى 17\n    private int mm;         // دقيقة البداية، من 0 حتى 59\n    private int duration;   // مدّة الدرس بالدقائق\n\n    public Lesson(int id, int hh, int mm, int duration)\n    {\n        this.id = id; this.hh = hh; this.mm = mm; this.duration = duration;\n    }\n    public int GetId() { return id; }\n    public int GetHh() { return hh; }\n    public int GetMm() { return mm; }\n    public int GetDuration() { return duration; }\n\n    // البند أ1: هل يبدأ هذا الدرس بعد الدرس الآخر؟ نحوّل كل وقت إلى دقائق منذ بداية اليوم\n    public bool IsLater(Lesson other)\n    {\n        int me = this.hh * 60 + this.mm;\n        int him = other.GetHh() * 60 + other.GetMm();\n        return me > him;\n    }\n}\n\nclass Program\n{\n    // البند أ2: يطبع كود الموضوع للدرس الذي بدأ آخِرًا\n    static void Last(Lesson[] arr)\n    {\n        Lesson last = arr[0];\n        for (int i = 1; i < arr.Length; i++)\n        {\n            if (arr[i].IsLater(last))\n                last = arr[i];\n        }\n        Console.WriteLine(last.GetId());\n    }\n\n    // البند ب1: مجموع دقائق كل دروس الموضوع\n    static int SumDuration(Lesson[] arr, int id)\n    {\n        int sum = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i].GetId() == id)\n                sum = sum + arr[i].GetDuration();\n        }\n        return sum;\n    }\n\n    // البند ب2: كود الموضوع صاحب أكبر مجموع دقائق\n    static int Longest(Lesson[] arr)\n    {\n        int bestId = arr[0].GetId();\n        int bestSum = SumDuration(arr, bestId);\n        for (int i = 1; i < arr.Length; i++)\n        {\n            int sum = SumDuration(arr, arr[i].GetId());\n            if (sum > bestSum)\n            {\n                bestSum = sum;\n                bestId = arr[i].GetId();\n            }\n        }\n        return bestId;\n    }\n\n    static void Main()\n    {\n        Lesson[] arr = {\n            new Lesson(3, 8, 0, 45),\n            new Lesson(5, 12, 0, 30),\n            new Lesson(3, 11, 15, 90),\n            new Lesson(5, 9, 30, 45)\n        };\n        Last(arr);                              // 5  (12:00)\n        Console.WriteLine(SumDuration(arr, 3)); // 135\n        Console.WriteLine(Longest(arr));        // 3\n    }\n}\n```"
+                  "explanation": "الموضوع 3: 45 + 90 = 135 دقيقة.\nالموضوع 5: 30 + 45 = 75 دقيقة.\n135 أكبر، إذن تُعاد 3.\n\nخطأ شائع: حفظ أكبر مجموع بلا حفظ كود صاحبه، أو إعادة المجموع بدل الكود.\n\nكيف تتحقّق؟ جرّب مصفوفة يكون فيها أطول درس واحد لموضوع، وأكبر مجموع لموضوع آخر. العمليّة يجب أن تعيد الثاني.\n\n### الحل المقترح: برنامج كامل\nفي ⁦IsLater⁩ نقارن الوقتين بالدقائق. في ⁦Last⁩ نحفظ «الدرس الأكثر تأخّرًا حتى الآن» ونستبدله كلّما وجدنا درسًا ⁦IsLater⁩ منه. في ⁦SumDuration⁩ نجمع مدّة دروس الموضوع. في ⁦Longest⁩ نحسب ⁦SumDuration⁩ لموضوع كل درس ونحفظ الأكبر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Lesson\n{\n    private int id;         // كود الموضوع التعليمي\n    private int hh;         // ساعة البداية، من 8 حتى 17\n    private int mm;         // دقيقة البداية، من 0 حتى 59\n    private int duration;   // مدّة الدرس بالدقائق\n\n    public Lesson(int id, int hh, int mm, int duration)\n    {\n        this.id = id; this.hh = hh; this.mm = mm; this.duration = duration;\n    }\n    public int GetId() { return id; }\n    public int GetHh() { return hh; }\n    public int GetMm() { return mm; }\n    public int GetDuration() { return duration; }\n\n    // البند أ1: هل يبدأ هذا الدرس بعد الدرس الآخر؟ نحوّل كل وقت إلى دقائق منذ بداية اليوم\n    public bool IsLater(Lesson other)\n    {\n        int me = this.hh * 60 + this.mm;\n        int him = other.GetHh() * 60 + other.GetMm();\n        return me > him;\n    }\n}\n\nclass Program\n{\n    // البند أ2: يطبع كود الموضوع للدرس الذي بدأ آخِرًا\n    static void Last(Lesson[] arr)\n    {\n        Lesson last = arr[0];\n        for (int i = 1; i < arr.Length; i++)\n        {\n            if (arr[i].IsLater(last))\n                last = arr[i];\n        }\n        Console.WriteLine(last.GetId());\n    }\n\n    // البند ب1: مجموع دقائق كل دروس الموضوع\n    static int SumDuration(Lesson[] arr, int id)\n    {\n        int sum = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i].GetId() == id)\n                sum = sum + arr[i].GetDuration();\n        }\n        return sum;\n    }\n\n    // البند ب2: كود الموضوع صاحب أكبر مجموع دقائق\n    static int Longest(Lesson[] arr)\n    {\n        int bestId = arr[0].GetId();\n        int bestSum = SumDuration(arr, bestId);\n        for (int i = 1; i < arr.Length; i++)\n        {\n            int sum = SumDuration(arr, arr[i].GetId());\n            if (sum > bestSum)\n            {\n                bestSum = sum;\n                bestId = arr[i].GetId();\n            }\n        }\n        return bestId;\n    }\n\n    static void Main()\n    {\n        Lesson[] arr = {\n            new Lesson(3, 8, 0, 45),\n            new Lesson(5, 12, 0, 30),\n            new Lesson(3, 11, 15, 90),\n            new Lesson(5, 9, 30, 45)\n        };\n        Last(arr);                              // 5  (12:00)\n        Console.WriteLine(SumDuration(arr, 3)); // 135\n        Console.WriteLine(Longest(arr));        // 3\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاثة دروس: ⁦a = (1, 9:50, 60)⁩، ⁦b = (2, 10:05, 40)⁩، ⁦c = (2, 13:00, 40)⁩\nb.IsLater(a)\tTrue\tالساعة أكبر والدقيقة أصغر\na.IsLater(a)\tFalse\tنفس الوقت: ليس «متأخّرًا»\nLongest(new Lesson[] { a, b, c })\t2\tأطول درس هو ⁦a⁩، لكن مجموع الموضوع 2 أكبر\nSumDuration(new Lesson[] { a, b, c }, 7)\t0\tموضوع غير موجود\nLast(new Lesson[] { a })\t1\tدرس واحد فقط: الحلقة لا تعمل أي دورة"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l03-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاثة دروس: ⁦a = (1, 9:50, 60)⁩، ⁦b = (2, 10:05, 40)⁩، ⁦c = (2, 13:00, 40)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "b.IsLater(a)",
-                  "True",
-                  "الساعة أكبر والدقيقة أصغر"
-                ],
-                [
-                  "a.IsLater(a)",
-                  "False",
-                  "نفس الوقت: ليس «متأخّرًا»"
-                ],
-                [
-                  "Longest(new Lesson[] { a, b, c })",
-                  "2",
-                  "أطول درس هو ⁦a⁩، لكن مجموع الموضوع 2 أكبر"
-                ],
-                [
-                  "SumDuration(new Lesson[] { a, b, c }, 7)",
-                  "0",
-                  "موضوع غير موجود"
-                ],
-                [
-                  "Last(new Lesson[] { a })",
-                  "1",
-                  "درس واحد فقط: الحلقة لا تعمل أي دورة"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m01-l03-p02-b17",
@@ -2725,7 +2540,7 @@ const m01: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -3264,53 +3079,10 @@ const m01: ContentModule = {
                 "prompt": "⁦InBoth(19, 55)⁩ تُعيد ⁦true⁩.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "المجموع العميق لـ 19: 1 + 9 = 10، ثم 1 + 0 = 1. هل 1 يظهر في 55؟ لا.\nيكفي أن يكون أحد الشرطين خطأ لكي تُعيد العمليّة false.\n\nخطأ شائع: استعمال ⁦||⁩ بدل ⁦&&⁩. السؤال يقول «وكذلك»، أي الشرطان معًا.\n\nكيف تتحقّق؟ اختر عددين يتحقّق فيهما شرط واحد فقط، مثل 19 و55، وافحص أنّ العمليّة تعيد «خطأ».\n\n### الحل المقترح: برنامج كامل\n⁦DigitSum⁩ و ⁦DigitExists⁩ معطاتان في الامتحان؛ كتبناهما هنا فقط لكي يعمل البرنامج في المحرّر. ⁦DeepSum⁩: حلقة ⁦while (num1 >= 10)⁩. ⁦IsCorrect⁩: عدّادان من 1 حتى 999999. ⁦InBoth⁩: شرطان مع ⁦&&⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// معطاة في الامتحان، ويمكن استعمالها بدون تطبيقها؛ كتبناها هنا لكي يعمل البرنامج في المحرّر\nstatic int DigitSum(int num1)\n{\n    int sum = 0;\n    while (num1 > 0)\n    {\n        sum = sum + num1 % 10;\n        num1 = num1 / 10;\n    }\n    return sum;\n}\n\nstatic bool DigitExists(int num, int digit)\n{\n    if (num == 0)\n        return digit == 0;\n    while (num > 0)\n    {\n        if (num % 10 == digit)\n            return true;\n        num = num / 10;\n    }\n    return false;\n}\n\n// البند أ1: نجمع الأرقام مرّة بعد مرّة حتى يبقى رقم واحد\nstatic int DeepSum(int num1)\n{\n    while (num1 >= 10)\n    {\n        num1 = DigitSum(num1);\n    }\n    return num1;\n}\n\n// البند أ2: من 1 حتى 999999، هل الأعداد ذات المجموع العميق الزوجي أكثر؟\nstatic bool IsCorrect()\n{\n    int even = 0, odd = 0;\n    for (int n = 1; n <= 999999; n++)\n    {\n        if (DeepSum(n) % 2 == 0)\n            even++;\n        else\n            odd++;\n    }\n    return even > odd;\n}\n\n// البند ب: المجموع العميق لكلّ عدد يظهر في العدد الآخر\nstatic bool InBoth(int num1, int num2)\n{\n    return DigitExists(num2, DeepSum(num1)) && DigitExists(num1, DeepSum(num2));\n}\n\nstatic void Main()\n{\n    Console.WriteLine(DeepSum(5) + \" \" + DeepSum(36) + \" \" + DeepSum(942378));  // 5 9 6\n    Console.WriteLine(IsCorrect());              // False\n    Console.WriteLine(InBoth(36, 942378));       // True\n    Console.WriteLine(InBoth(123, 66));          // True\n    Console.WriteLine(InBoth(19, 55));           // False\n}\n```"
+                  "explanation": "المجموع العميق لـ 19: 1 + 9 = 10، ثم 1 + 0 = 1. هل 1 يظهر في 55؟ لا.\nيكفي أن يكون أحد الشرطين خطأ لكي تُعيد العمليّة false.\n\nخطأ شائع: استعمال ⁦||⁩ بدل ⁦&&⁩. السؤال يقول «وكذلك»، أي الشرطان معًا.\n\nكيف تتحقّق؟ اختر عددين يتحقّق فيهما شرط واحد فقط، مثل 19 و55، وافحص أنّ العمليّة تعيد «خطأ».\n\n### الحل المقترح: برنامج كامل\n⁦DigitSum⁩ و ⁦DigitExists⁩ معطاتان في الامتحان؛ كتبناهما هنا فقط لكي يعمل البرنامج في المحرّر. ⁦DeepSum⁩: حلقة ⁦while (num1 >= 10)⁩. ⁦IsCorrect⁩: عدّادان من 1 حتى 999999. ⁦InBoth⁩: شرطان مع ⁦&&⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// معطاة في الامتحان، ويمكن استعمالها بدون تطبيقها؛ كتبناها هنا لكي يعمل البرنامج في المحرّر\nstatic int DigitSum(int num1)\n{\n    int sum = 0;\n    while (num1 > 0)\n    {\n        sum = sum + num1 % 10;\n        num1 = num1 / 10;\n    }\n    return sum;\n}\n\nstatic bool DigitExists(int num, int digit)\n{\n    if (num == 0)\n        return digit == 0;\n    while (num > 0)\n    {\n        if (num % 10 == digit)\n            return true;\n        num = num / 10;\n    }\n    return false;\n}\n\n// البند أ1: نجمع الأرقام مرّة بعد مرّة حتى يبقى رقم واحد\nstatic int DeepSum(int num1)\n{\n    while (num1 >= 10)\n    {\n        num1 = DigitSum(num1);\n    }\n    return num1;\n}\n\n// البند أ2: من 1 حتى 999999، هل الأعداد ذات المجموع العميق الزوجي أكثر؟\nstatic bool IsCorrect()\n{\n    int even = 0, odd = 0;\n    for (int n = 1; n <= 999999; n++)\n    {\n        if (DeepSum(n) % 2 == 0)\n            even++;\n        else\n            odd++;\n    }\n    return even > odd;\n}\n\n// البند ب: المجموع العميق لكلّ عدد يظهر في العدد الآخر\nstatic bool InBoth(int num1, int num2)\n{\n    return DigitExists(num2, DeepSum(num1)) && DigitExists(num1, DeepSum(num2));\n}\n\nstatic void Main()\n{\n    Console.WriteLine(DeepSum(5) + \" \" + DeepSum(36) + \" \" + DeepSum(942378));  // 5 9 6\n    Console.WriteLine(IsCorrect());              // False\n    Console.WriteLine(InBoth(36, 942378));       // True\n    Console.WriteLine(InBoth(123, 66));          // True\n    Console.WriteLine(InBoth(19, 55));           // False\n}\n```\n### جرّب برنامجك على هذه الحالات\nDeepSum(0)\t0\tأصغر قيمة مسموحة: الحلقة لا تعمل\nDeepSum(10)\t1\tأصغر عدد من منزلتين\nDeepSum(199)\t1\tثلاث مرّات جمع: 19، ثم 10، ثم 1\nInBoth(7, 7)\tTrue\tعددان من منزلة واحدة\nInBoth(18, 90)\tFalse\tالمجموع العميق لكل منهما 9، لكن 9 لا يظهر في 18"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m01-l03-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "DeepSum(0)",
-                  "0",
-                  "أصغر قيمة مسموحة: الحلقة لا تعمل"
-                ],
-                [
-                  "DeepSum(10)",
-                  "1",
-                  "أصغر عدد من منزلتين"
-                ],
-                [
-                  "DeepSum(199)",
-                  "1",
-                  "ثلاث مرّات جمع: 19، ثم 10، ثم 1"
-                ],
-                [
-                  "InBoth(7, 7)",
-                  "True",
-                  "عددان من منزلة واحدة"
-                ],
-                [
-                  "InBoth(18, 90)",
-                  "False",
-                  "المجموع العميق لكل منهما 9، لكن 9 لا يظهر في 18"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m01-l03-p03-b12",
@@ -3326,7 +3098,7 @@ const m01: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -4042,6 +3814,30 @@ const m01: ContentModule = {
             },
             {
               "id": "m01-l04-p06-b04",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ج. اكتب عمليّة خارجيّة "
+                },
+                {
+                  "text": "ClubTime",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تتلقّى المصفوفة ورقم نادٍ، وتعيد مجموع أزمنة عدّائيه بالثواني. د. اكتب عمليّة خارجيّة "
+                },
+                {
+                  "text": "SlowestClub",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تتلقّى المصفوفة، وتعيد رقم النادي صاحب أكبر مجموع. استعمل العمليّة من البند ج."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l04-p06-b05",
               "type": "table",
               "headers": [
                 "النادي",
@@ -4072,7 +3868,7 @@ const m01: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m01-l04-p06-b05",
+              "id": "m01-l04-p06-b06",
               "type": "practice",
               "reveal": true,
               "question": {
@@ -4087,7 +3883,7 @@ const m01: ContentModule = {
               "studyEligible": false
             },
             {
-              "id": "m01-l04-p06-b06",
+              "id": "m01-l04-p06-b07",
               "type": "practice",
               "reveal": true,
               "question": {
@@ -4113,7 +3909,37 @@ const m01: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "زمن كامل بالثواني لكل عدّاء، والأسرع هو صاحب الزمن الأصغر.\nالشرط مع ⁦&&⁩ يخطئ في 11:58 مقابل 12:03: الدقائق أقلّ، لكن الثواني أكثر.\nجمع الدقائق والثواني يخطئ أيضًا: 11 + 58 = 69 أكبر من 12 + 3 = 15.\n\n### الحل المقترح: برنامج كامل\nعمليّة مساعدة تحوّل الزمن إلى ثوانٍ. ⁦BestClub⁩ تحفظ أسرع عدّاء حتى الآن، وتعيد ناديه.\n```csharp\nclass Runner\n{\n    private int club;\n    private int min;\n    private int sec;\n\n    public Runner(int club, int min, int sec)\n    {\n        this.club = club; this.min = min; this.sec = sec;\n    }\n    public int GetClub() { return club; }\n    public int GetMin() { return min; }\n    public int GetSec() { return sec; }\n\n    public bool Faster(Runner other)\n    {\n        return min * 60 + sec < other.GetMin() * 60 + other.GetSec();\n    }\n}\n\nclass Program\n{\n    static int BestClub(Runner[] arr)\n    {\n        Runner best = arr[0];\n        for (int i = 1; i < arr.Length; i++)\n            if (arr[i].Faster(best))\n                best = arr[i];\n        return best.GetClub();\n    }\n\n    static void Main()\n    {\n        Runner[] arr = { new Runner(4, 12, 40), new Runner(7, 11, 58), new Runner(4, 12, 3), new Runner(9, 13, 1) };\n        Console.WriteLine(BestClub(arr));\n        Console.WriteLine(arr[1].Faster(arr[2]));\n    }\n}\n```"
+                  "explanation": "زمن كامل بالثواني لكل عدّاء، والأسرع هو صاحب الزمن الأصغر.\nالشرط مع ⁦&&⁩ يخطئ في 11:58 مقابل 12:03: الدقائق أقلّ، لكن الثواني أكثر.\nجمع الدقائق والثواني يخطئ أيضًا: 11 + 58 = 69 أكبر من 12 + 3 = 15."
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m01-l04-p06-b08",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "ماذا تعيد ⁦ClubTime⁩ للنادي 4 في الجدول؟",
+                "answer": "1483",
+                "feedback": {
+                  "explanation": "للنادي 4 عدّاءان: 12:40 و12:03.\n760 + 723 = 1483 ثانية."
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m01-l04-p06-b09",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "في ⁦SlowestClub⁩ يكفي أن نجد أبطأ عدّاء ونعيد ناديه.",
+                "answer": false,
+                "feedback": {
+                  "explanation": "أبطأ عدّاء من النادي 9 وزمنه 781 ثانية. لكنّ مجموع النادي 4 هو 1483.\nالمطلوب أكبر مجموع، لا أكبر زمن واحد.\n\n### الحل المقترح: برنامج كامل\nعمليّة مساعدة تحوّل الزمن إلى ثوانٍ. ⁦BestClub⁩ تحفظ أسرع عدّاء حتى الآن، وتعيد ناديه. ⁦SlowestClub⁩ تحسب لكل عدّاء مجموع ناديه، وتحفظ أكبر مجموع مع رقم النادي.\n```csharp\nclass Runner\n{\n    private int club;\n    private int min;\n    private int sec;\n\n    public Runner(int club, int min, int sec)\n    {\n        this.club = club; this.min = min; this.sec = sec;\n    }\n    public int GetClub() { return club; }\n    public int GetMin() { return min; }\n    public int GetSec() { return sec; }\n\n    public bool Faster(Runner other)\n    {\n        return min * 60 + sec < other.GetMin() * 60 + other.GetSec();\n    }\n}\n\nclass Program\n{\n    static int BestClub(Runner[] arr)\n    {\n        Runner best = arr[0];\n        for (int i = 1; i < arr.Length; i++)\n            if (arr[i].Faster(best))\n                best = arr[i];\n        return best.GetClub();\n    }\n\n    static int ClubTime(Runner[] arr, int club)\n    {\n        int total = 0;\n        for (int i = 0; i < arr.Length; i++)\n            if (arr[i].GetClub() == club)\n                total = total + arr[i].GetMin() * 60 + arr[i].GetSec();\n        return total;\n    }\n\n    static int SlowestClub(Runner[] arr)\n    {\n        int club = arr[0].GetClub(), max = ClubTime(arr, club);\n        for (int i = 1; i < arr.Length; i++)\n        {\n            int total = ClubTime(arr, arr[i].GetClub());\n            if (total > max)\n            {\n                max = total;\n                club = arr[i].GetClub();\n            }\n        }\n        return club;\n    }\n\n    static void Main()\n    {\n        Runner[] arr = { new Runner(4, 12, 40), new Runner(7, 11, 58), new Runner(4, 12, 3), new Runner(9, 13, 1) };\n        Console.WriteLine(BestClub(arr));\n        Console.WriteLine(arr[1].Faster(arr[2]));\n        Console.WriteLine(ClubTime(arr, 4) + \" \" + SlowestClub(arr));\n    }\n}\n```"
                 }
               },
               "origin": "teacher-enrichment",

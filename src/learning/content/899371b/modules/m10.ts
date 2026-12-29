@@ -607,7 +607,7 @@ const m10: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1026,53 +1026,10 @@ const m10: ContentModule = {
                 "prompt": "ماذا تُعيد ⁦CountSpecial⁩ للمصفوفة ⁦{\"apple\", \"coffee\", \"aa\", \"letters\"}⁩؟",
                 "answer": "3",
                 "feedback": {
-                  "explanation": "⁦apple⁩: طولها 5، وفيها pp — تُحسب.\n⁦coffee⁩: طولها 6، وفيها ff (وأيضًا ee) — تُحسب.\n⁦aa⁩: متجاورة، لكن طولها 2 فقط — لا تُحسب.\n⁦letters⁩: طولها 7، وفيها tt — تُحسب.\nتُعاد 3 (بالشرطين معًا: أكبر من 4، أو 4 وأكثر).\n\nالإجابة في دفتر الامتحان: ⁦if (HasDouble(arr[i]) && arr[i].Length > 4) count++;⁩\n\nخطأ شائع: عدّ ⁦aa⁩. فيها زوج، لكنّها قصيرة، والشرطان يجب أن يتحقّقا معًا.\n\n### الحل المقترح: برنامج كامل\n⁦HasDouble⁩: حلقة حتى ⁦s.Length - 1⁩، وعند أوّل زوج متطابق نعيد ⁦true⁩؛ بعد الحلقة نعيد ⁦false⁩. ⁦CountSpecial⁩: عدّاد يزيد عندما ⁦HasDouble(arr[i]) && arr[i].Length > 4⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ: هل في السلسلة زوج من الأحرف المتجاورة المتطابقة؟\nstatic bool HasDouble(string s)\n{\n    for (int i = 0; i < s.Length - 1; i++)\n    {\n        if (s[i] == s[i + 1])\n            return true;\n    }\n    return false;\n}\n\n// CountSpecial: البند ب، سلاسل متجاورة طولها أكبر من 4، كما في نصّ السؤال\nstatic int CountSpecial(string[] arr)\n{\n    int count = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (HasDouble(arr[i]) && arr[i].Length > 4)\n            count++;\n    }\n    return count;\n}\n\n// CountSpecial4: للمقارنة فقط، الشرط «طولها 4 أو أكثر» الذي يناسب مثال السؤال\nstatic int CountSpecial4(string[] arr)\n{\n    int count = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (HasDouble(arr[i]) && arr[i].Length >= 4)\n            count++;\n    }\n    return count;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(HasDouble(\"ball\") + \" \" + HasDouble(\"abcda\") + \" \" + HasDouble(\"zz\") + \" \" + HasDouble(\"banana\"));   // True False True False\n    string[] arr = { \"tree\", \"moon\", \"desk\", \"letter\", \"abc\" };\n    Console.WriteLine(CountSpecial(arr));      // 1: حسب «أكبر من 4»\n    Console.WriteLine(CountSpecial4(arr));     // 3: حسب مثال السؤال\n    string[] arr2 = { \"apple\", \"coffee\", \"aa\", \"letters\" };\n    Console.WriteLine(CountSpecial(arr2));     // 3\n}\n```"
+                  "explanation": "⁦apple⁩: طولها 5، وفيها pp — تُحسب.\n⁦coffee⁩: طولها 6، وفيها ff (وأيضًا ee) — تُحسب.\n⁦aa⁩: متجاورة، لكن طولها 2 فقط — لا تُحسب.\n⁦letters⁩: طولها 7، وفيها tt — تُحسب.\nتُعاد 3 (بالشرطين معًا: أكبر من 4، أو 4 وأكثر).\n\nالإجابة في دفتر الامتحان: ⁦if (HasDouble(arr[i]) && arr[i].Length > 4) count++;⁩\n\nخطأ شائع: عدّ ⁦aa⁩. فيها زوج، لكنّها قصيرة، والشرطان يجب أن يتحقّقا معًا.\n\n### الحل المقترح: برنامج كامل\n⁦HasDouble⁩: حلقة حتى ⁦s.Length - 1⁩، وعند أوّل زوج متطابق نعيد ⁦true⁩؛ بعد الحلقة نعيد ⁦false⁩. ⁦CountSpecial⁩: عدّاد يزيد عندما ⁦HasDouble(arr[i]) && arr[i].Length > 4⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ: هل في السلسلة زوج من الأحرف المتجاورة المتطابقة؟\nstatic bool HasDouble(string s)\n{\n    for (int i = 0; i < s.Length - 1; i++)\n    {\n        if (s[i] == s[i + 1])\n            return true;\n    }\n    return false;\n}\n\n// CountSpecial: البند ب، سلاسل متجاورة طولها أكبر من 4، كما في نصّ السؤال\nstatic int CountSpecial(string[] arr)\n{\n    int count = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (HasDouble(arr[i]) && arr[i].Length > 4)\n            count++;\n    }\n    return count;\n}\n\n// CountSpecial4: للمقارنة فقط، الشرط «طولها 4 أو أكثر» الذي يناسب مثال السؤال\nstatic int CountSpecial4(string[] arr)\n{\n    int count = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (HasDouble(arr[i]) && arr[i].Length >= 4)\n            count++;\n    }\n    return count;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(HasDouble(\"ball\") + \" \" + HasDouble(\"abcda\") + \" \" + HasDouble(\"zz\") + \" \" + HasDouble(\"banana\"));   // True False True False\n    string[] arr = { \"tree\", \"moon\", \"desk\", \"letter\", \"abc\" };\n    Console.WriteLine(CountSpecial(arr));      // 1: حسب «أكبر من 4»\n    Console.WriteLine(CountSpecial4(arr));     // 3: حسب مثال السؤال\n    string[] arr2 = { \"apple\", \"coffee\", \"aa\", \"letters\" };\n    Console.WriteLine(CountSpecial(arr2));     // 3\n}\n```\n### جرّب برنامجك على هذه الحالات\nHasDouble(\"\")\tFalse\tنصّ فارغ: لا يوجد أي زوج\nHasDouble(\"x\")\tFalse\tحرف واحد: لا يوجد أي زوج\nHasDouble(\"sunn\")\tTrue\tالزوج في آخر النصّ\nHasDouble(\"oOo\")\tFalse\tحرف كبير وحرف صغير: مختلفان في ⁦C#⁩\nCountSpecial(new string[] { \"window\", \"oo\", \"happy\" })\t1\tنصّ طويل بلا زوج، ونصّ قصير فيه زوج"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m10-l02-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "HasDouble(\"\")",
-                  "False",
-                  "نصّ فارغ: لا يوجد أي زوج"
-                ],
-                [
-                  "HasDouble(\"x\")",
-                  "False",
-                  "حرف واحد: لا يوجد أي زوج"
-                ],
-                [
-                  "HasDouble(\"sunn\")",
-                  "True",
-                  "الزوج في آخر النصّ"
-                ],
-                [
-                  "HasDouble(\"oOo\")",
-                  "False",
-                  "حرف كبير وحرف صغير: مختلفان في ⁦C#⁩"
-                ],
-                [
-                  "CountSpecial(new string[] { \"window\", \"oo\", \"happy\" })",
-                  "1",
-                  "نصّ طويل بلا زوج، ونصّ قصير فيه زوج"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m10-l02-p02-b11",
@@ -1088,7 +1045,7 @@ const m10: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1509,48 +1466,10 @@ const m10: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "بعد الحلقة، ⁦pos⁩ هو عدد العناصر التي ليست صفرًا، وهي في الخلايا 0 حتى ⁦pos - 1⁩.\nكل الخلايا من ⁦pos⁩ حتى النهاية يجب أن تصبح 0.\nالحلقة من 0 حتى ⁦pos⁩ تمحو العناصر التي نقلناها.\n⁦arr[pos] = 0⁩ أو الخليّة الأخيرة فقط يصلحان خليّة واحدة، وفي المثال يجب تصفير خليّتين.\n\nالإجابة في دفتر الامتحان: بعد الحلقة الأولى: ⁦for (int i = pos; i < arr.Length; i++) arr[i] = 0;⁩\n\nخطأ شائع: وضع حلقة التصفير داخل الحلقة الأولى: عندها تُمحى أعداد لم تُنقل بعد.\n\nكيف تتحقّق؟ عدّ الأعداد غير الصفريّة قبل العمليّة وبعدها. يجب أن يتساوى العددان.\n\n### الحل المقترح: برنامج كامل\nنترك الحلقة الأولى كما هي (تنقل العناصر التي ليست صفرًا إلى البداية بالترتيب)، ونضيف حلقة ثانية تضع 0 من ⁦pos⁩ حتى النهاية. البرنامج يشغّل العمليّة المعطاة (مع الخطأ) والعمليّة المصحَّحة على مثال السؤال. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// MoveZerosGiven: العمليّة المعطاة في السؤال، وفيها خطأ؛ للمقارنة\npublic static void MoveZerosGiven(int[] arr)\n{\n    int pos = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (arr[i] != 0)\n        {\n            arr[pos] = arr[i];\n            pos++;\n        }\n    }\n}\n\n// البند ج: العمليّة المصحَّحة\npublic static void MoveZeros(int[] arr)\n{\n    int pos = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (arr[i] != 0)\n        {\n            arr[pos] = arr[i];\n            pos++;\n        }\n    }\n    // pos: التصحيح، كل الخلايا من هذا المكان حتى النهاية تصبح 0\n    for (int i = pos; i < arr.Length; i++)\n    {\n        arr[i] = 0;\n    }\n}\n\npublic static void Main()\n{\n    int[] a = { 0, 7, 0, 2, 5 };\n    MoveZerosGiven(a);\n    Console.WriteLine(string.Join(\" \", a));   // 7 2 5 2 5: البند أ\n\n    int[] b = { 0, 7, 0, 2, 5 };\n    MoveZeros(b);\n    Console.WriteLine(string.Join(\" \", b));   // 7 2 5 0 0: البند ج\n\n    int[] c = { 3, 1, 4 };\n    MoveZerosGiven(c);\n    Console.WriteLine(string.Join(\" \", c));   // 3 1 4: بدون أصفار النتيجة صحيحة\n}\n```\n### حل آخر\nحلقة واحدة تكفي إذا بدّلنا بين الخليّتين بدل النسخ. الصفر ينتقل إلى مكان العدد، فلا تبقى قيمة قديمة.\n```csharp\npublic static void MoveZeros(int[] arr)\n{\n    int pos = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (arr[i] != 0)\n        {\n            int temp = arr[pos];\n            arr[pos] = arr[i];\n            arr[i] = temp;\n            pos++;\n        }\n    }\n}\n\npublic static void Main()\n{\n    int[] b = { 0, 7, 0, 2, 5 };\n    MoveZeros(b);\n    Console.WriteLine(string.Join(\" \", b));\n}\n```"
+                  "explanation": "بعد الحلقة، ⁦pos⁩ هو عدد العناصر التي ليست صفرًا، وهي في الخلايا 0 حتى ⁦pos - 1⁩.\nكل الخلايا من ⁦pos⁩ حتى النهاية يجب أن تصبح 0.\nالحلقة من 0 حتى ⁦pos⁩ تمحو العناصر التي نقلناها.\n⁦arr[pos] = 0⁩ أو الخليّة الأخيرة فقط يصلحان خليّة واحدة، وفي المثال يجب تصفير خليّتين.\n\nالإجابة في دفتر الامتحان: بعد الحلقة الأولى: ⁦for (int i = pos; i < arr.Length; i++) arr[i] = 0;⁩\n\nخطأ شائع: وضع حلقة التصفير داخل الحلقة الأولى: عندها تُمحى أعداد لم تُنقل بعد.\n\nكيف تتحقّق؟ عدّ الأعداد غير الصفريّة قبل العمليّة وبعدها. يجب أن يتساوى العددان.\n\n### الحل المقترح: برنامج كامل\nنترك الحلقة الأولى كما هي (تنقل العناصر التي ليست صفرًا إلى البداية بالترتيب)، ونضيف حلقة ثانية تضع 0 من ⁦pos⁩ حتى النهاية. البرنامج يشغّل العمليّة المعطاة (مع الخطأ) والعمليّة المصحَّحة على مثال السؤال. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// MoveZerosGiven: العمليّة المعطاة في السؤال، وفيها خطأ؛ للمقارنة\npublic static void MoveZerosGiven(int[] arr)\n{\n    int pos = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (arr[i] != 0)\n        {\n            arr[pos] = arr[i];\n            pos++;\n        }\n    }\n}\n\n// البند ج: العمليّة المصحَّحة\npublic static void MoveZeros(int[] arr)\n{\n    int pos = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (arr[i] != 0)\n        {\n            arr[pos] = arr[i];\n            pos++;\n        }\n    }\n    // pos: التصحيح، كل الخلايا من هذا المكان حتى النهاية تصبح 0\n    for (int i = pos; i < arr.Length; i++)\n    {\n        arr[i] = 0;\n    }\n}\n\npublic static void Main()\n{\n    int[] a = { 0, 7, 0, 2, 5 };\n    MoveZerosGiven(a);\n    Console.WriteLine(string.Join(\" \", a));   // 7 2 5 2 5: البند أ\n\n    int[] b = { 0, 7, 0, 2, 5 };\n    MoveZeros(b);\n    Console.WriteLine(string.Join(\" \", b));   // 7 2 5 0 0: البند ج\n\n    int[] c = { 3, 1, 4 };\n    MoveZerosGiven(c);\n    Console.WriteLine(string.Join(\" \", c));   // 3 1 4: بدون أصفار النتيجة صحيحة\n}\n```\n### حل آخر\nحلقة واحدة تكفي إذا بدّلنا بين الخليّتين بدل النسخ. الصفر ينتقل إلى مكان العدد، فلا تبقى قيمة قديمة.\n```csharp\npublic static void MoveZeros(int[] arr)\n{\n    int pos = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (arr[i] != 0)\n        {\n            int temp = arr[pos];\n            arr[pos] = arr[i];\n            arr[i] = temp;\n            pos++;\n        }\n    }\n}\n\npublic static void Main()\n{\n    int[] b = { 0, 7, 0, 2, 5 };\n    MoveZeros(b);\n    Console.WriteLine(string.Join(\" \", b));\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب العمليّة المصحّحة على هذه الحالات. الناتج هو المصفوفة بعد العمليّة\na = { 0, 0, 0 }; MoveZeros(a);\t0 0 0\tأصفار فقط\na = { 5 }; MoveZeros(a);\t5\tخليّة واحدة\na = { 8, 3, 0 }; MoveZeros(a);\t8 3 0\tالصفر في مكانه الصحيح من البداية\na = { 0, -2, 0, -7 }; MoveZeros(a);\t-2 -7 0 0\tالأعداد السالبة ليست أصفارًا، وترتيبها يبقى"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m10-l02-p03-t03",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب العمليّة المصحّحة على هذه الحالات. الناتج هو المصفوفة بعد العمليّة",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "MoveZeros({ 0, 0, 0 })",
-                  "0 0 0",
-                  "أصفار فقط"
-                ],
-                [
-                  "MoveZeros({ 5 })",
-                  "5",
-                  "خليّة واحدة"
-                ],
-                [
-                  "MoveZeros({ 8, 3, 0 })",
-                  "8 3 0",
-                  "الصفر في مكانه الصحيح من البداية"
-                ],
-                [
-                  "MoveZeros({ 0, -2, 0, -7 })",
-                  "-2 -7 0 0",
-                  "الأعداد السالبة ليست أصفارًا، وترتيبها يبقى"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m10-l02-p03-b11",
@@ -1566,7 +1485,7 @@ const m10: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2041,53 +1960,10 @@ const m10: ContentModule = {
                   "\"none\""
                 ],
                 "feedback": {
-                  "explanation": "40 دقيقة تحتاج 80 بالمئة. أعلى بطّاريّة هي 75، وهي لا تكفي.\nلا يوجد روبوت ملائم، فتُعاد السلسلة ⁦\"none\"⁩.\n\nالإجابة في دفتر الامتحان: بعد الحلقة: ⁦if (best == -1) return \"none\"; return robots[best].GetCode();⁩\n\nخطأ شائع: إعادة صاحب أعلى بطّاريّة (⁦R2⁩) بلا فحص هل تكفي بطّاريّته.\n\n### الحل المقترح: برنامج كامل\n⁦CanWork⁩: ⁦battery >= minutes * 2⁩. ⁦Work⁩: إذا ⁦CanWork(minutes)⁩ ننقص ⁦minutes * 2⁩ من البطّاريّة ونزيد المهامّ. ⁦BestRobot⁩: نحفظ مؤشّر أفضل روبوت ملائم (⁦best = -1⁩ يعني «لم نجد بعد»)، ونستبدله فقط عند بطّاريّة أكبر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Robot\n{\n    private string code;     // كود الروبوت\n    private int battery;     // مستوى البطّاريّة بالنسبة المئويّة\n    private int tasks;       // عدد المهامّ\n\n    // معطاة في الامتحان في واجهة الفئة، كتبناها لكي يعمل البرنامج\n    public Robot(string code, int battery, int tasks)\n    {\n        this.code = code;\n        this.battery = battery;\n        this.tasks = tasks;\n    }\n    public string GetCode() { return code; }\n    public int GetBattery() { return battery; }\n    public void SetBattery(int battery) { this.battery = battery; }\n    public int GetTasks() { return tasks; }\n    public void SetTasks(int tasks) { this.tasks = tasks; }\n\n    // البند أ: كل دقيقة تستهلك 2 بالمئة\n    public bool CanWork(int minutes)\n    {\n        return battery >= minutes * 2;\n    }\n\n    // البند ب: العمل إذا كانت البطّاريّة تكفي\n    public bool Work(int minutes)\n    {\n        if (!CanWork(minutes))\n            return false;            // لا تغيير\n        battery = battery - minutes * 2;\n        tasks++;\n        return true;\n    }\n}\n\nclass Program\n{\n    // none: البند ج، كود الروبوت الملائم صاحب أعلى بطّاريّة، الأوّل عند التساوي؛ وإن لم يوجد فهذه الكلمة\n    static string BestRobot(Robot[] robots, int minutes)\n    {\n        int best = -1;\n        for (int i = 0; i < robots.Length; i++)\n        {\n            if (robots[i].CanWork(minutes))\n            {\n                if (best == -1 || robots[i].GetBattery() > robots[best].GetBattery())\n                    best = i;\n            }\n        }\n        if (best == -1)\n            return \"none\";\n        return robots[best].GetCode();\n    }\n\n    static void Main()\n    {\n        Robot[] robots = {\n            new Robot(\"R1\", 40, 3),\n            new Robot(\"R2\", 75, 0),\n            new Robot(\"R3\", 20, 1),\n            new Robot(\"R4\", 75, 2)\n        };\n        Console.WriteLine(BestRobot(robots, 25));   // R2\n        Console.WriteLine(BestRobot(robots, 40));   // none\n\n        Console.WriteLine(new Robot(\"R9\", 30, 0).CanWork(15));                    // True\n        Console.WriteLine(robots[0].Work(15) + \" \" + robots[0].GetBattery() + \" \" + robots[0].GetTasks());   // True 10 4\n        Console.WriteLine(robots[0].Work(15) + \" \" + robots[0].GetBattery() + \" \" + robots[0].GetTasks());   // False 10 4\n    }\n}\n```"
+                  "explanation": "40 دقيقة تحتاج 80 بالمئة. أعلى بطّاريّة هي 75، وهي لا تكفي.\nلا يوجد روبوت ملائم، فتُعاد السلسلة ⁦\"none\"⁩.\n\nالإجابة في دفتر الامتحان: بعد الحلقة: ⁦if (best == -1) return \"none\"; return robots[best].GetCode();⁩\n\nخطأ شائع: إعادة صاحب أعلى بطّاريّة (⁦R2⁩) بلا فحص هل تكفي بطّاريّته.\n\n### الحل المقترح: برنامج كامل\n⁦CanWork⁩: ⁦battery >= minutes * 2⁩. ⁦Work⁩: إذا ⁦CanWork(minutes)⁩ ننقص ⁦minutes * 2⁩ من البطّاريّة ونزيد المهامّ. ⁦BestRobot⁩: نحفظ مؤشّر أفضل روبوت ملائم (⁦best = -1⁩ يعني «لم نجد بعد»)، ونستبدله فقط عند بطّاريّة أكبر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Robot\n{\n    private string code;     // كود الروبوت\n    private int battery;     // مستوى البطّاريّة بالنسبة المئويّة\n    private int tasks;       // عدد المهامّ\n\n    // معطاة في الامتحان في واجهة الفئة، كتبناها لكي يعمل البرنامج\n    public Robot(string code, int battery, int tasks)\n    {\n        this.code = code;\n        this.battery = battery;\n        this.tasks = tasks;\n    }\n    public string GetCode() { return code; }\n    public int GetBattery() { return battery; }\n    public void SetBattery(int battery) { this.battery = battery; }\n    public int GetTasks() { return tasks; }\n    public void SetTasks(int tasks) { this.tasks = tasks; }\n\n    // البند أ: كل دقيقة تستهلك 2 بالمئة\n    public bool CanWork(int minutes)\n    {\n        return battery >= minutes * 2;\n    }\n\n    // البند ب: العمل إذا كانت البطّاريّة تكفي\n    public bool Work(int minutes)\n    {\n        if (!CanWork(minutes))\n            return false;            // لا تغيير\n        battery = battery - minutes * 2;\n        tasks++;\n        return true;\n    }\n}\n\nclass Program\n{\n    // none: البند ج، كود الروبوت الملائم صاحب أعلى بطّاريّة، الأوّل عند التساوي؛ وإن لم يوجد فهذه الكلمة\n    static string BestRobot(Robot[] robots, int minutes)\n    {\n        int best = -1;\n        for (int i = 0; i < robots.Length; i++)\n        {\n            if (robots[i].CanWork(minutes))\n            {\n                if (best == -1 || robots[i].GetBattery() > robots[best].GetBattery())\n                    best = i;\n            }\n        }\n        if (best == -1)\n            return \"none\";\n        return robots[best].GetCode();\n    }\n\n    static void Main()\n    {\n        Robot[] robots = {\n            new Robot(\"R1\", 40, 3),\n            new Robot(\"R2\", 75, 0),\n            new Robot(\"R3\", 20, 1),\n            new Robot(\"R4\", 75, 2)\n        };\n        Console.WriteLine(BestRobot(robots, 25));   // R2\n        Console.WriteLine(BestRobot(robots, 40));   // none\n\n        Console.WriteLine(new Robot(\"R9\", 30, 0).CanWork(15));                    // True\n        Console.WriteLine(robots[0].Work(15) + \" \" + robots[0].GetBattery() + \" \" + robots[0].GetTasks());   // True 10 4\n        Console.WriteLine(robots[0].Work(15) + \" \" + robots[0].GetBattery() + \" \" + robots[0].GetTasks());   // False 10 4\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦r = new Robot(\"K7\", 50, 2)⁩\nr.Work(26) + \" \" + r.GetBattery() + \" \" + r.GetTasks()\tFalse 50 2\tدقيقة واحدة أكثر من الممكن: لا تغيير\nr.Work(20) + \" \" + r.Work(20) + \" \" + r.GetTasks()\tTrue False 3\tالعمل الثاني لا ينجح، ولا يُحسب مهمّة\nBestRobot(new Robot[] { new Robot(\"K9\", 90, 0), r, new Robot(\"K8\", 90, 5) }, 10)\tK9\tكل الروبوتات قادرة، واثنان لهما نفس البطّاريّة\nBestRobot(new Robot[] { new Robot(\"K5\", 12, 0), r }, 20)\tK7\tالروبوت الأوّل غير قادر\nBestRobot(new Robot[0], 1)\tnone\tمصفوفة فارغة"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m10-l03-p01-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦r = new Robot(\"K7\", 50, 2)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "r.Work(26) + \" \" + r.GetBattery() + \" \" + r.GetTasks()",
-                  "False 50 2",
-                  "دقيقة واحدة أكثر من الممكن: لا تغيير"
-                ],
-                [
-                  "r.Work(20) + \" \" + r.Work(20) + \" \" + r.GetTasks()",
-                  "True False 3",
-                  "العمل الثاني لا ينجح، ولا يُحسب مهمّة"
-                ],
-                [
-                  "BestRobot(new Robot[] { new Robot(\"K9\", 90, 0), r, new Robot(\"K8\", 90, 5) }, 10)",
-                  "K9",
-                  "كل الروبوتات قادرة، واثنان لهما نفس البطّاريّة"
-                ],
-                [
-                  "BestRobot(new Robot[] { new Robot(\"K5\", 12, 0), r }, 20)",
-                  "K7",
-                  "الروبوت الأوّل غير قادر"
-                ],
-                [
-                  "BestRobot(new Robot[0], 1)",
-                  "none",
-                  "مصفوفة فارغة"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m10-l03-p01-b13",
@@ -2103,7 +1979,7 @@ const m10: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2612,53 +2488,10 @@ const m10: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "في المصفوفة 3 مشتركين جاهزين فقط، و ⁦size = 4⁩.\nحسب السؤال: إذا لم يكن ⁦size⁩ مشتركين جاهزين على الأقلّ، تُعاد ⁦null⁩.\nلذلك نفحص أوّلًا ⁦if (CountReady(arr) < size) return null;⁩، وفقط بعدها ننشئ المصفوفة.\n⁦Omar⁩ ليس جاهزًا لأنّ عمره 15. ومصفوفة فيها خليّة فارغة ليست ما يطلبه السؤال.\n\nالإجابة في دفتر الامتحان: ⁦if (CountReady(arr) < size) return null;⁩ ثم ⁦string[] team = new string[size];⁩ ثم حلقة تملأ ⁦team[k]⁩.\n\nخطأ شائع: كتابة ⁦team[i] = arr[i].GetName()⁩: المؤشّر ⁦i⁩ يتقدّم أيضًا عند من ليس جاهزًا، فتبقى خلايا فارغة أو نخرج من الحدود.\n\nكيف تتحقّق؟ جرّب ⁦size⁩ يساوي عدد الجاهزين بالضبط، ثم ⁦size⁩ أكبر منه بواحد.\n\n### الحل المقترح: برنامج كامل\n⁦AddRun⁩: فقط إذا كان المشترك فعّالًا: نضيف، ثم إذا كانت المسافة أكبر من 60 نجعله غير فعّال. ⁦CountReady⁩: عدّاد مع ثلاثة شروط. ⁦TeamNames⁩: إذا ⁦CountReady(arr) < size⁩ نعيد ⁦null⁩؛ وإلّا ننشئ مصفوفة بِكِبَر ⁦size⁩ ونملؤها بالجاهزين بمتغيّر مكان ⁦k⁩ حتى تمتلئ. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Participant\n{\n    private string name;     // الاسم\n    private int age;         // العمر\n    private int distance;    // المسافة المتراكمة بالكيلومترات\n    private bool active;     // هل هو فعّال\n\n    // معطاة في الامتحان في واجهة الفئة، كتبناها لكي يعمل البرنامج\n    public Participant(string name, int age, int distance, bool active)\n    {\n        this.name = name;\n        this.age = age;\n        this.distance = distance;\n        this.active = active;\n    }\n    public string GetName() { return name; }\n    public int GetAge() { return age; }\n    public int GetDistance() { return distance; }\n    public void SetDistance(int distance) { this.distance = distance; }\n    public bool IsActive() { return active; }\n    public void SetActive(bool active) { this.active = active; }\n\n    // البند أ: إضافة ركض لمشترك فعّال\n    public void AddRun(int km)\n    {\n        if (active)\n        {\n            distance = distance + km;\n            if (distance > 60)\n                active = false;\n        }\n    }\n}\n\nclass Program\n{\n    // هل المشترك جاهز؟\n    static bool IsReady(Participant p)\n    {\n        return p.IsActive() && p.GetAge() >= 16 && p.GetDistance() >= 25;\n    }\n\n    // البند ب: عدد الجاهزين\n    static int CountReady(Participant[] arr)\n    {\n        int count = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (IsReady(arr[i]))\n                count++;\n        }\n        return count;\n    }\n\n    // null: البند ج، أسماء أوّل الجاهزين بالعدد المطلوب، أو هذه القيمة إذا لم يكفِ عددهم\n    static string[] TeamNames(Participant[] arr, int size)\n    {\n        if (CountReady(arr) < size)\n            return null;\n        string[] team = new string[size];\n        int k = 0;                              // k: الخليّة التالية الفارغة في مصفوفة الفريق\n        for (int i = 0; i < arr.Length && k < size; i++)\n        {\n            if (IsReady(arr[i]))\n            {\n                team[k] = arr[i].GetName();\n                k++;\n            }\n        }\n        return team;\n    }\n\n    static void Main()\n    {\n        Participant[] arr = {\n            new Participant(\"Noa\", 17, 30, true),\n            new Participant(\"Omar\", 15, 40, true),\n            new Participant(\"Amit\", 16, 25, true),\n            new Participant(\"Lina\", 18, 50, false),\n            new Participant(\"Dana\", 20, 26, true)\n        };\n        Console.WriteLine(CountReady(arr));                         // 3\n        Console.WriteLine(string.Join(\" \", TeamNames(arr, 2)));     // Noa Amit\n        Console.WriteLine(TeamNames(arr, 4) == null);               // True\n\n        Participant p = new Participant(\"Sami\", 17, 55, true);\n        p.AddRun(10);\n        Console.WriteLine(p.GetDistance() + \" \" + p.IsActive());    // 65 False\n        p.AddRun(5);\n        Console.WriteLine(p.GetDistance());                         // 65: غير فعّال، لا تغيير\n    }\n}\n```"
+                  "explanation": "في المصفوفة 3 مشتركين جاهزين فقط، و ⁦size = 4⁩.\nحسب السؤال: إذا لم يكن ⁦size⁩ مشتركين جاهزين على الأقلّ، تُعاد ⁦null⁩.\nلذلك نفحص أوّلًا ⁦if (CountReady(arr) < size) return null;⁩، وفقط بعدها ننشئ المصفوفة.\n⁦Omar⁩ ليس جاهزًا لأنّ عمره 15. ومصفوفة فيها خليّة فارغة ليست ما يطلبه السؤال.\n\nالإجابة في دفتر الامتحان: ⁦if (CountReady(arr) < size) return null;⁩ ثم ⁦string[] team = new string[size];⁩ ثم حلقة تملأ ⁦team[k]⁩.\n\nخطأ شائع: كتابة ⁦team[i] = arr[i].GetName()⁩: المؤشّر ⁦i⁩ يتقدّم أيضًا عند من ليس جاهزًا، فتبقى خلايا فارغة أو نخرج من الحدود.\n\nكيف تتحقّق؟ جرّب ⁦size⁩ يساوي عدد الجاهزين بالضبط، ثم ⁦size⁩ أكبر منه بواحد.\n\n### الحل المقترح: برنامج كامل\n⁦AddRun⁩: فقط إذا كان المشترك فعّالًا: نضيف، ثم إذا كانت المسافة أكبر من 60 نجعله غير فعّال. ⁦CountReady⁩: عدّاد مع ثلاثة شروط. ⁦TeamNames⁩: إذا ⁦CountReady(arr) < size⁩ نعيد ⁦null⁩؛ وإلّا ننشئ مصفوفة بِكِبَر ⁦size⁩ ونملؤها بالجاهزين بمتغيّر مكان ⁦k⁩ حتى تمتلئ. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Participant\n{\n    private string name;     // الاسم\n    private int age;         // العمر\n    private int distance;    // المسافة المتراكمة بالكيلومترات\n    private bool active;     // هل هو فعّال\n\n    // معطاة في الامتحان في واجهة الفئة، كتبناها لكي يعمل البرنامج\n    public Participant(string name, int age, int distance, bool active)\n    {\n        this.name = name;\n        this.age = age;\n        this.distance = distance;\n        this.active = active;\n    }\n    public string GetName() { return name; }\n    public int GetAge() { return age; }\n    public int GetDistance() { return distance; }\n    public void SetDistance(int distance) { this.distance = distance; }\n    public bool IsActive() { return active; }\n    public void SetActive(bool active) { this.active = active; }\n\n    // البند أ: إضافة ركض لمشترك فعّال\n    public void AddRun(int km)\n    {\n        if (active)\n        {\n            distance = distance + km;\n            if (distance > 60)\n                active = false;\n        }\n    }\n}\n\nclass Program\n{\n    // هل المشترك جاهز؟\n    static bool IsReady(Participant p)\n    {\n        return p.IsActive() && p.GetAge() >= 16 && p.GetDistance() >= 25;\n    }\n\n    // البند ب: عدد الجاهزين\n    static int CountReady(Participant[] arr)\n    {\n        int count = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (IsReady(arr[i]))\n                count++;\n        }\n        return count;\n    }\n\n    // null: البند ج، أسماء أوّل الجاهزين بالعدد المطلوب، أو هذه القيمة إذا لم يكفِ عددهم\n    static string[] TeamNames(Participant[] arr, int size)\n    {\n        if (CountReady(arr) < size)\n            return null;\n        string[] team = new string[size];\n        int k = 0;                              // k: الخليّة التالية الفارغة في مصفوفة الفريق\n        for (int i = 0; i < arr.Length && k < size; i++)\n        {\n            if (IsReady(arr[i]))\n            {\n                team[k] = arr[i].GetName();\n                k++;\n            }\n        }\n        return team;\n    }\n\n    static void Main()\n    {\n        Participant[] arr = {\n            new Participant(\"Noa\", 17, 30, true),\n            new Participant(\"Omar\", 15, 40, true),\n            new Participant(\"Amit\", 16, 25, true),\n            new Participant(\"Lina\", 18, 50, false),\n            new Participant(\"Dana\", 20, 26, true)\n        };\n        Console.WriteLine(CountReady(arr));                         // 3\n        Console.WriteLine(string.Join(\" \", TeamNames(arr, 2)));     // Noa Amit\n        Console.WriteLine(TeamNames(arr, 4) == null);               // True\n\n        Participant p = new Participant(\"Sami\", 17, 55, true);\n        p.AddRun(10);\n        Console.WriteLine(p.GetDistance() + \" \" + p.IsActive());    // 65 False\n        p.AddRun(5);\n        Console.WriteLine(p.GetDistance());                         // 65: غير فعّال، لا تغيير\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦p = new Participant(\"Rana\", 16, 50, true)⁩\np.AddRun(10); p.GetDistance() + \" \" + p.IsActive()\t60 True\tالوصول إلى الحدّ بالضبط\np.SetActive(false); p.AddRun(4); p.GetDistance()\t50\tمشترك غير فعّال: لا تغيير\nCountReady(new Participant[] { new Participant(\"Sari\", 30, 24, true) })\t0\tكيلومتر واحد أقلّ من المطلوب\nstring.Join(\" \", TeamNames(new Participant[] { new Participant(\"Sari\", 12, 40, true), p }, 1))\tRana\tالجاهز الوحيد ليس في الخليّة 0\nTeamNames(new Participant[] { p }, 0).Length\t0\tفريق بكِبَر 0: مصفوفة فارغة، بلا خطأ"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m10-l03-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦p = new Participant(\"Rana\", 16, 50, true)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "p.AddRun(10); p.GetDistance() + \" \" + p.IsActive()",
-                  "60 True",
-                  "الوصول إلى الحدّ بالضبط"
-                ],
-                [
-                  "p.SetActive(false); p.AddRun(4); p.GetDistance()",
-                  "50",
-                  "مشترك غير فعّال: لا تغيير"
-                ],
-                [
-                  "CountReady(new Participant[] { new Participant(\"Sari\", 30, 24, true) })",
-                  "0",
-                  "كيلومتر واحد أقلّ من المطلوب"
-                ],
-                [
-                  "string.Join(\" \", TeamNames(new Participant[] { new Participant(\"Sari\", 12, 40, true), p }, 1))",
-                  "Rana",
-                  "الجاهز الوحيد ليس في الخليّة 0"
-                ],
-                [
-                  "TeamNames(new Participant[] { p }, 0).Length",
-                  "0",
-                  "فريق بكِبَر 0: مصفوفة فارغة، بلا خطأ"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m10-l03-p02-b13",
@@ -2674,7 +2507,7 @@ const m10: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -3148,58 +2981,10 @@ const m10: ContentModule = {
                   "0, 10, 20, 0"
                 ],
                 "feedback": {
-                  "explanation": "نحدّد القفزات حسب القيم الأصليّة:\n30 (الخليّة 1): أكبر من 0 بـ 30، وأكبر من 20 بـ 10 — قفزة شاذّة.\n20 (الخليّة 2): أصغر من 30 — ليست قفزة.\nنستبدل 30 بـ ⁦(0 + 20) / 2 = 10⁩، فتصبح المصفوفة ⁦{0, 10, 20, 0}⁩.\nلو حدّدنا القفزات في نفس المصفوفة بعد التغيير، لصارت 20 «قفزة» (أكبر من 10 ومن 0 بـ 10 على الأقلّ) وتغيّرت إلى 5 — خطأ. لهذا نعمل نسخة من المصفوفة الأصليّة.\n\nالإجابة في دفتر الامتحان: نسخ ⁦arr⁩ إلى ⁦orig⁩، ثم حلقة على الخلايا الداخليّة: الشرط من ⁦orig⁩، والكتابة في ⁦arr[i]⁩.\n\nخطأ شائع: كتابة ⁦int[] orig = arr;⁩. هذا لا ينسخ المصفوفة: الاسمان يشيران إلى نفس الخلايا.\n\nكيف تتحقّق؟ بعد النسخ غيّر ⁦arr[0]⁩ واطبع ⁦orig[0]⁩. إذا تغيّر أيضًا، فلا توجد نسخة حقيقيّة.\n\n### الحل المقترح: برنامج كامل\n⁦IsCalm⁩: حلقة من ⁦from⁩ حتى ⁦to - 1⁩ تفحص كل زوج متجاور. ⁦LongestCalm⁩: طول المقطع الحاليّ يبدأ من 1؛ إذا كان الزوج هادئًا نزيده، وإلّا نعود إلى 1، ونحفظ الأطول. ⁦FixSpikes⁩: ننسخ المصفوفة إلى ⁦orig⁩، نفحص القفزات في ⁦orig⁩ ونكتب التغييرات في ⁦arr⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// IsCalm: البند أ، هل المقطع بين المكانين، شاملًا، هادئ؟\nstatic bool IsCalm(int[] arr, int from, int to)\n{\n    for (int i = from; i < to; i++)\n    {\n        if (Math.Abs(arr[i + 1] - arr[i]) > 3)\n            return false;\n    }\n    return true;\n}\n\n// البند ب: طول أطول مقطع هادئ\nstatic int LongestCalm(int[] arr)\n{\n    int current = 1, max = 1;        // مقطع طوله 1 هادئ دائمًا\n    for (int i = 1; i < arr.Length; i++)\n    {\n        if (Math.Abs(arr[i] - arr[i - 1]) <= 3)\n        {\n            current++;\n            if (current > max)\n                max = current;\n        }\n        else\n        {\n            current = 1;             // يبدأ مقطع جديد من الخليّة الحاليّة\n        }\n    }\n    return max;\n}\n\n// FixSpikes: البند ج، استبدال كل قفزة شاذّة، حسب القيم الأصليّة، بمعدّل جارَيها\nstatic void FixSpikes(int[] arr)\n{\n    int[] orig = new int[arr.Length];   // نسخة من القيم الأصليّة\n    for (int i = 0; i < arr.Length; i++)\n        orig[i] = arr[i];\n\n    for (int i = 1; i < arr.Length - 1; i++)\n    {\n        if (orig[i] - orig[i - 1] >= 10 && orig[i] - orig[i + 1] >= 10)\n            arr[i] = (orig[i - 1] + orig[i + 1]) / 2;\n    }\n}\n\nstatic void Main()\n{\n    int[] a = { 20, 22, 25, 24, 31 };\n    Console.WriteLine(IsCalm(a, 0, 3) + \" \" + IsCalm(a, 1, 4) + \" \" + IsCalm(a, 2, 3));   // True False True\n    Console.WriteLine(LongestCalm(new int[] { 10, 12, 15, 21, 23, 22, 30 }));            // 3\n    Console.WriteLine(LongestCalm(new int[] { 1, 2, 3, 4, 10, 11 }));                    // 4\n\n    int[] m = { 18, 35, 19, 20, 45, 22 };\n    FixSpikes(m);\n    Console.WriteLine(string.Join(\" \", m));        // 18 18 19 20 21 22\n    int[] z = { 0, 30, 20, 0 };\n    FixSpikes(z);\n    Console.WriteLine(string.Join(\" \", z));        // 0 10 20 0\n}\n```\n### حل آخر\nفي ⁦FixSpikes⁩ لا نحتاج نسخة كاملة. الخليّة الوحيدة التي قد تكون تغيّرت هي التي قبلنا، فيكفي متغيّر واحد ⁦prev⁩ يحفظ قيمتها الأصليّة. هنا نفترض أنّ في المصفوفة خليّة واحدة على الأقلّ.\n```csharp\nstatic void FixSpikes(int[] arr)\n{\n    int prev = arr[0];                      // القيمة الأصليّة للخليّة السابقة\n    for (int i = 1; i < arr.Length - 1; i++)\n    {\n        int cur = arr[i];                   // نحفظ الأصل قبل التغيير\n        if (cur - prev >= 10 && cur - arr[i + 1] >= 10)\n            arr[i] = (prev + arr[i + 1]) / 2;\n        prev = cur;\n    }\n}\n\nstatic void Main()\n{\n    int[] m = { 18, 35, 19, 20, 45, 22 };\n    FixSpikes(m);\n    Console.WriteLine(string.Join(\" \", m));\n    int[] z = { 0, 30, 20, 0 };\n    FixSpikes(z);\n    Console.WriteLine(string.Join(\" \", z));\n}\n```"
+                  "explanation": "نحدّد القفزات حسب القيم الأصليّة:\n30 (الخليّة 1): أكبر من 0 بـ 30، وأكبر من 20 بـ 10 — قفزة شاذّة.\n20 (الخليّة 2): أصغر من 30 — ليست قفزة.\nنستبدل 30 بـ ⁦(0 + 20) / 2 = 10⁩، فتصبح المصفوفة ⁦{0, 10, 20, 0}⁩.\nلو حدّدنا القفزات في نفس المصفوفة بعد التغيير، لصارت 20 «قفزة» (أكبر من 10 ومن 0 بـ 10 على الأقلّ) وتغيّرت إلى 5 — خطأ. لهذا نعمل نسخة من المصفوفة الأصليّة.\n\nالإجابة في دفتر الامتحان: نسخ ⁦arr⁩ إلى ⁦orig⁩، ثم حلقة على الخلايا الداخليّة: الشرط من ⁦orig⁩، والكتابة في ⁦arr[i]⁩.\n\nخطأ شائع: كتابة ⁦int[] orig = arr;⁩. هذا لا ينسخ المصفوفة: الاسمان يشيران إلى نفس الخلايا.\n\nكيف تتحقّق؟ بعد النسخ غيّر ⁦arr[0]⁩ واطبع ⁦orig[0]⁩. إذا تغيّر أيضًا، فلا توجد نسخة حقيقيّة.\n\n### الحل المقترح: برنامج كامل\n⁦IsCalm⁩: حلقة من ⁦from⁩ حتى ⁦to - 1⁩ تفحص كل زوج متجاور. ⁦LongestCalm⁩: طول المقطع الحاليّ يبدأ من 1؛ إذا كان الزوج هادئًا نزيده، وإلّا نعود إلى 1، ونحفظ الأطول. ⁦FixSpikes⁩: ننسخ المصفوفة إلى ⁦orig⁩، نفحص القفزات في ⁦orig⁩ ونكتب التغييرات في ⁦arr⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// IsCalm: البند أ، هل المقطع بين المكانين، شاملًا، هادئ؟\nstatic bool IsCalm(int[] arr, int from, int to)\n{\n    for (int i = from; i < to; i++)\n    {\n        if (Math.Abs(arr[i + 1] - arr[i]) > 3)\n            return false;\n    }\n    return true;\n}\n\n// البند ب: طول أطول مقطع هادئ\nstatic int LongestCalm(int[] arr)\n{\n    int current = 1, max = 1;        // مقطع طوله 1 هادئ دائمًا\n    for (int i = 1; i < arr.Length; i++)\n    {\n        if (Math.Abs(arr[i] - arr[i - 1]) <= 3)\n        {\n            current++;\n            if (current > max)\n                max = current;\n        }\n        else\n        {\n            current = 1;             // يبدأ مقطع جديد من الخليّة الحاليّة\n        }\n    }\n    return max;\n}\n\n// FixSpikes: البند ج، استبدال كل قفزة شاذّة، حسب القيم الأصليّة، بمعدّل جارَيها\nstatic void FixSpikes(int[] arr)\n{\n    int[] orig = new int[arr.Length];   // نسخة من القيم الأصليّة\n    for (int i = 0; i < arr.Length; i++)\n        orig[i] = arr[i];\n\n    for (int i = 1; i < arr.Length - 1; i++)\n    {\n        if (orig[i] - orig[i - 1] >= 10 && orig[i] - orig[i + 1] >= 10)\n            arr[i] = (orig[i - 1] + orig[i + 1]) / 2;\n    }\n}\n\nstatic void Main()\n{\n    int[] a = { 20, 22, 25, 24, 31 };\n    Console.WriteLine(IsCalm(a, 0, 3) + \" \" + IsCalm(a, 1, 4) + \" \" + IsCalm(a, 2, 3));   // True False True\n    Console.WriteLine(LongestCalm(new int[] { 10, 12, 15, 21, 23, 22, 30 }));            // 3\n    Console.WriteLine(LongestCalm(new int[] { 1, 2, 3, 4, 10, 11 }));                    // 4\n\n    int[] m = { 18, 35, 19, 20, 45, 22 };\n    FixSpikes(m);\n    Console.WriteLine(string.Join(\" \", m));        // 18 18 19 20 21 22\n    int[] z = { 0, 30, 20, 0 };\n    FixSpikes(z);\n    Console.WriteLine(string.Join(\" \", z));        // 0 10 20 0\n}\n```\n### حل آخر\nفي ⁦FixSpikes⁩ لا نحتاج نسخة كاملة. الخليّة الوحيدة التي قد تكون تغيّرت هي التي قبلنا، فيكفي متغيّر واحد ⁦prev⁩ يحفظ قيمتها الأصليّة. هنا نفترض أنّ في المصفوفة خليّة واحدة على الأقلّ.\n```csharp\nstatic void FixSpikes(int[] arr)\n{\n    int prev = arr[0];                      // القيمة الأصليّة للخليّة السابقة\n    for (int i = 1; i < arr.Length - 1; i++)\n    {\n        int cur = arr[i];                   // نحفظ الأصل قبل التغيير\n        if (cur - prev >= 10 && cur - arr[i + 1] >= 10)\n            arr[i] = (prev + arr[i + 1]) / 2;\n        prev = cur;\n    }\n}\n\nstatic void Main()\n{\n    int[] m = { 18, 35, 19, 20, 45, 22 };\n    FixSpikes(m);\n    Console.WriteLine(string.Join(\" \", m));\n    int[] z = { 0, 30, 20, 0 };\n    FixSpikes(z);\n    Console.WriteLine(string.Join(\" \", z));\n}\n```\n### جرّب برنامجك على هذه الحالات\nIsCalm(new int[] { 5, 50 }, 1, 1)\tTrue\tمقطع من خليّة واحدة: لا يوجد أي زوج\nIsCalm(new int[] { 30, 20 }, 0, 1)\tFalse\tهبوط كبير\nLongestCalm(new int[] { 7 })\t1\tمصفوفة من خليّة واحدة\nLongestCalm(new int[] { 1, 9, 10, 11 })\t3\tأطول مقطع يصل إلى نهاية المصفوفة\na = { 1, 50, 2, 60, 3 }; FixSpikes(a);\t1 1 2 2 3\tقفزتان بينهما خليّة واحدة\na = { 5, 40 }; FixSpikes(a);\t5 40\tلا توجد خلايا داخليّة: لا تغيير"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m10-l03-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "IsCalm(new int[] { 5, 50 }, 1, 1)",
-                  "True",
-                  "مقطع من خليّة واحدة: لا يوجد أي زوج"
-                ],
-                [
-                  "IsCalm(new int[] { 30, 20 }, 0, 1)",
-                  "False",
-                  "هبوط كبير"
-                ],
-                [
-                  "LongestCalm(new int[] { 7 })",
-                  "1",
-                  "مصفوفة من خليّة واحدة"
-                ],
-                [
-                  "LongestCalm(new int[] { 1, 9, 10, 11 })",
-                  "3",
-                  "أطول مقطع يصل إلى نهاية المصفوفة"
-                ],
-                [
-                  "FixSpikes({ 1, 50, 2, 60, 3 })",
-                  "1 1 2 2 3",
-                  "قفزتان بينهما خليّة واحدة"
-                ],
-                [
-                  "FixSpikes({ 5, 40 })",
-                  "5 40",
-                  "لا توجد خلايا داخليّة: لا تغيير"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m10-l03-p03-b14",
@@ -3215,7 +3000,7 @@ const m10: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -3328,7 +3113,7 @@ const m10: ContentModule = {
         },
         {
           "id": "899371b-m10-l04-p02",
-          "title": "تدريب على السؤال 1 — المقارنة مع خليّة تغيّرت",
+          "title": "تدريب على السؤال 1 — مقارنة خليّتين متجاورتين",
           "order": 2,
           "source": {
             "kind": "book",
@@ -3352,7 +3137,7 @@ const m10: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "تتبّع القطعة التالية. في كل دورة انسخ المصفوفة كاملة، لأنّ الدورة القادمة تقرأ خليّة تغيّرت الآن:"
+                  "text": "تتبّع القطعة التالية. في كل دورة انسخ المصفوفة كاملة:"
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3583,7 +3368,7 @@ const m10: ContentModule = {
         },
         {
           "id": "899371b-m10-l04-p04",
-          "title": "تدريب على السؤال 3 — عمليّة قلب لا تقلب شيئًا",
+          "title": "تدريب على السؤال 3 — إيجاد خطأ في عمليّة ⁦Flip⁩",
           "order": 4,
           "source": {
             "kind": "book",

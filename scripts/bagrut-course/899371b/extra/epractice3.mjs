@@ -22,9 +22,9 @@ export default {
       ["3", "5", "5", { options: ["5", "8", "13"], key: "8" }, { options: ["3", "8", "0"], key: "3" }],
     ] },
     similar: {
-      title: "المقارنة مع خليّة تغيّرت",
+      title: "مقارنة خليّتين متجاورتين",
       blocks: [
-        ASK("تتبّع القطعة التالية. في كل دورة انسخ المصفوفة كاملة، لأنّ الدورة القادمة تقرأ خليّة تغيّرت الآن:"),
+        ASK("تتبّع القطعة التالية. في كل دورة انسخ المصفوفة كاملة:"),
         CSX(`
           int[] a = { 5, 9, 4, 7, 7 };
           int c = 0;
@@ -160,10 +160,10 @@ export default {
       ["4", "1", "True", { options: ["arr[4] = 1", "arr[2] = 1", "arr[3] = 1"], key: "arr[2] = 1" }, { options: ["2", "3", "5"], key: "3" }],
     ] },
     cases: { title: "جرّب العمليّة المصحّحة على هذه الحالات. الناتج هو المصفوفة بعد العمليّة", rows: [
-      ["MoveZeros({ 0, 0, 0 })", "0 0 0", "أصفار فقط", { run: "int[] a = { 0, 0, 0 }; MoveZeros(a); Console.Write(string.Join(\" \", a));" }],
-      ["MoveZeros({ 5 })", "5", "خليّة واحدة", { run: "int[] a = { 5 }; MoveZeros(a); Console.Write(string.Join(\" \", a));" }],
-      ["MoveZeros({ 8, 3, 0 })", "8 3 0", "الصفر في مكانه الصحيح من البداية", { run: "int[] a = { 8, 3, 0 }; MoveZeros(a); Console.Write(string.Join(\" \", a));" }],
-      ["MoveZeros({ 0, -2, 0, -7 })", "-2 -7 0 0", "الأعداد السالبة ليست أصفارًا، وترتيبها يبقى", { run: "int[] a = { 0, -2, 0, -7 }; MoveZeros(a); Console.Write(string.Join(\" \", a));" }],
+      ["a = { 0, 0, 0 }; MoveZeros(a);", "0 0 0", "أصفار فقط", { run: "int[] a = { 0, 0, 0 }; MoveZeros(a); Console.Write(string.Join(\" \", a));" }],
+      ["a = { 5 }; MoveZeros(a);", "5", "خليّة واحدة", { run: "int[] a = { 5 }; MoveZeros(a); Console.Write(string.Join(\" \", a));" }],
+      ["a = { 8, 3, 0 }; MoveZeros(a);", "8 3 0", "الصفر في مكانه الصحيح من البداية", { run: "int[] a = { 8, 3, 0 }; MoveZeros(a); Console.Write(string.Join(\" \", a));" }],
+      ["a = { 0, -2, 0, -7 }; MoveZeros(a);", "-2 -7 0 0", "الأعداد السالبة ليست أصفارًا، وترتيبها يبقى", { run: "int[] a = { 0, -2, 0, -7 }; MoveZeros(a); Console.Write(string.Join(\" \", a));" }],
     ] },
     alt: { idea: "حلقة واحدة تكفي إذا **بدّلنا** بين الخليّتين بدل النسخ. الصفر ينتقل إلى مكان العدد، فلا تبقى قيمة قديمة.", code: `
       public static void MoveZeros(int[] arr)
@@ -188,7 +188,7 @@ export default {
           Console.WriteLine(string.Join(" ", b));
       }`, expect: "7 2 5 0 0" },
     similar: {
-      title: "عمليّة قلب لا تقلب شيئًا",
+      title: "إيجاد خطأ في عمليّة `Flip`",
       blocks: [
         ASK("العمليّة التالية يُفترض أن تقلب ترتيب المصفوفة: من `{1, 2, 3}` إلى `{3, 2, 1}`. فيها خطأ."),
         CSX(`
@@ -458,8 +458,8 @@ export default {
       ["IsCalm(new int[] { 30, 20 }, 0, 1)", "False", "هبوط كبير"],
       ["LongestCalm(new int[] { 7 })", "1", "مصفوفة من خليّة واحدة"],
       ["LongestCalm(new int[] { 1, 9, 10, 11 })", "3", "أطول مقطع يصل إلى نهاية المصفوفة"],
-      ["FixSpikes({ 1, 50, 2, 60, 3 })", "1 1 2 2 3", "قفزتان بينهما خليّة واحدة", { run: "int[] a = { 1, 50, 2, 60, 3 }; FixSpikes(a); Console.Write(string.Join(\" \", a));" }],
-      ["FixSpikes({ 5, 40 })", "5 40", "لا توجد خلايا داخليّة: لا تغيير", { run: "int[] a = { 5, 40 }; FixSpikes(a); Console.Write(string.Join(\" \", a));" }],
+      ["a = { 1, 50, 2, 60, 3 }; FixSpikes(a);", "1 1 2 2 3", "قفزتان بينهما خليّة واحدة", { run: "int[] a = { 1, 50, 2, 60, 3 }; FixSpikes(a); Console.Write(string.Join(\" \", a));" }],
+      ["a = { 5, 40 }; FixSpikes(a);", "5 40", "لا توجد خلايا داخليّة: لا تغيير", { run: "int[] a = { 5, 40 }; FixSpikes(a); Console.Write(string.Join(\" \", a));" }],
     ] },
     alt: { idea: "في `FixSpikes` لا نحتاج نسخة كاملة. الخليّة الوحيدة التي قد تكون تغيّرت هي التي قبلنا، فيكفي متغيّر واحد `prev` يحفظ قيمتها الأصليّة. هنا نفترض أنّ في المصفوفة خليّة واحدة على الأقلّ.", code: `
       static void FixSpikes(int[] arr)

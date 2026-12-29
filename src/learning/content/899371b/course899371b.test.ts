@@ -19,7 +19,8 @@ import { deriveManifest, LEARNING_CONTENT_SCHEMA_VERSION, type ContentBlock, typ
 import { validateLearningCourseContent } from "../validation";
 import { findLearningCourse } from "../../catalog";
 import { buildPageIndex } from "../../progress/buildPageIndex";
-import { solutionParts, splitSolution } from "../../reader/solutionParts";
+import { solutionParts } from "../../reader/solutionParts";
+import { splitSolution } from "../../reader/splitSolution";
 import { COURSE_STUDENT_TOOLS } from "../../../studentTools/courseTools";
 // @ts-expect-error — the server registry is an untyped CommonJS module; it is imported here on purpose to cross-check it.
 import * as apiRegistry from "../../../../api/src/lib/learning-materials-registry.js";

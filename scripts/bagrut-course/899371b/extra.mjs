@@ -1,7 +1,8 @@
 // CS4 (docs/enterprise-cs4-bagrut-899371b.md) — what the book adds to every question of the exams, kept apart from the exam files (extra/<exam>.mjs):
 //   • a one-line card (level, topic, skills) and «مساعدة على مراحل» before the first answer — they tell no answer and no decision;
 //   • `after`: the notebook answer, a common mistake and a way to verify, joined to ONE answer's explanation (the server sends it after that answer);
-//   • `cases`: inputs with their expected results, to try the learner's own program on (each one is run: scripts/prove-bagrut-csharp.mjs);
+//   • `cases`: inputs with their expected results, to try the learner's own program on (each one is run: scripts/prove-bagrut-csharp.mjs). They come
+//     with the worked program, because a case may decide an answer of the same page;
 //   • the worked program, its idea and the alternative one leave the page's body: they join the LAST answer's explanation, so the server sends them
 //     only after the learner answers it (the owner's instruction of 2026-12-29: no solution before its stage, in the API's answers too);
 //   • an original question like it, on a page of its own at the end of the exam (never the exam's words), and the exam's map of topics.
@@ -14,16 +15,16 @@ const pad = n => String(n).padStart(2, "0");
 const own = b => ({ _own: "t", origin: "teacher-enrichment", ...b });
 const isAnswer = b => b?.type === "practice";
 const isProgram = b => b?.type === "code" && "_expect" in b;
-export const SOLUTION_TITLE = "الحل المقترح: برنامج كامل", ALT_TITLE = "حل آخر";
-export const NOTICE = "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت **آخر سؤال فحص** في هذه الصفحة، بعد أن تجيبوا عنه.";
+export const SOLUTION_TITLE = "الحل المقترح: برنامج كامل", ALT_TITLE = "حل آخر", CASES_TITLE = "جرّب برنامجك على هذه الحالات";
+export const NOTICE = "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت **آخر سؤال فحص** في هذه الصفحة، بعد أن تجيبوا عنه.";
 
 /** A program inside an explanation: the Reader shows it as a C# panel (src/learning/reader/SolutionText.tsx). */
 const fence = code => "```csharp\n" + dedent(code) + "\n```";
 const FENCED = /```/;
 /** The text the learner gets with the last answer: the idea, the program, and another way when it is worth it. */
-function solutionText(idea, code, alt) {
+function solutionText(idea, code, alt, cases) {
   if (FENCED.test(code) || FENCED.test(alt?.code ?? "")) throw new Error("a worked program holds a fence");
-  return "\n\n### " + SOLUTION_TITLE + "\n" + idea + "\n" + fence(code) + (alt ? "\n### " + ALT_TITLE + "\n" + plain(alt.idea) + "\n" + fence(alt.code) : "");
+  return "\n\n### " + SOLUTION_TITLE + "\n" + idea + "\n" + fence(code) + (alt ? "\n### " + ALT_TITLE + "\n" + plain(alt.idea) + "\n" + fence(alt.code) : "") + (cases ? "\n### " + CASES_TITLE + "\n" + (cases.title ? plain(cases.title) + "\n" : "") + caseRows(cases).map(([call, gives, why]) => [call, gives, plain(why)].join("\t")).join("\n") : "");
 }
 /** The three parts after the worked solution of one answer. */
 export const afterText = ({ book, trap, check }) =>
@@ -53,10 +54,9 @@ function questionPage(p, e, where, traceProof) {
   const blocks = p.blocks.slice(0, -3).map((b, i) => {
     const no = "b" + pad(i + 1), add = after[no];
     if (add) { delete after[no]; if (!isAnswer(b)) throw new Error(where + ": no answer to join: " + no); b = explain(b, afterText(add)); }
-    return i === last ? explain(b, solutionText(ideaOf(note), program.code, e.alt)) : b;
+    return i === last ? explain(b, solutionText(ideaOf(note), program.code, e.alt, e.cases)) : b;
   });
   if (Object.keys(after).length) throw new Error(where + ": no such answer: " + Object.keys(after));
-  if (e.cases) blocks.push(own({ type: "table", caption: e.cases.title ? plain(e.cases.title) : "جرّب برنامجك على هذه الحالات", headers: ["التجربة", "الناتج المتوقّع", "ماذا تفحص؟"], rows: caseRows(e.cases).map(([call, gives, why]) => [call, gives, plain(why)]), columnDirs: ["ltr", "ltr", "rtl"] }));
   const trace = e.trace ? [own({ type: "practice-table", studyEligible: false, caption: plain(e.trace.title), headers: e.trace.headers, rows: e.trace.rows.map(r => r.map(c => (typeof c === "string" ? c : { kind: "select", options: c.options, key: c.key }))), columnDirs: e.trace.headers.map(() => "ltr") })] : [];
   if (Boolean(e.trace) !== Boolean(traceProof)) throw new Error(where + ": a trace table needs its proof (trace-proofs.mjs), and only it");
   if (trace[0]) trace[0]._proof = { code: traceProof, expect: e.trace.rows.map(r => r.map(c => (typeof c === "string" ? c : c.key)).join("|")).join("\n") };

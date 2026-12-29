@@ -71,7 +71,7 @@ describe("CS4 — the additions of the exam solutions of 899371", () => {
     const dir = "api/src/data/learning-content/899371b/";
     for (const f of readdirSync(dir)) {
       const text = readFileSync(dir + f, "utf8");
-      for (const banned of ["_proof", "_worked", "_alt", "_cases", "### الحل المقترح", "### حل آخر", "```"]) expect(text.includes(banned), f + " " + banned).toBe(false);
+      for (const banned of ["_proof", "_worked", "_alt", "_cases", "### الحل المقترح", "### حل آخر", "```", "جرّب برنامجك على هذه الحالات", "\\t"]) expect(text.includes(banned), f + " " + banned).toBe(false);
     }
   });
   it("every page of the teaching book it names exists, under the title it gives", () => {

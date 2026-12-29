@@ -581,7 +581,7 @@ const m04: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -912,48 +912,10 @@ const m04: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "إذا ارتفعت درجة الحرارة عن اليوم السابق — التسلسل يطول (⁦current++⁩). وإلّا يبدأ تسلسل جديد من اليوم الحاليّ، وطوله 1.\nللمصفوفة في المثال: الأولى تُعيد 4 — صحيح.\nبدون ⁦else⁩ لا يبدأ تسلسل جديد أبدًا، فنعدّ كل الارتفاعات: تُعاد 6.\nمع ⁦current = 0⁩ ننسى اليوم الحاليّ نفسه: التسلسل 23، 26، 27، 28 يُعدّ 3 فقط.\nالشرط ⁦arr[i] < arr[i - 1]⁩ يحسب أطول تسلسل انخفاض (24 ثم 23 بعد 25): تُعاد 3.\n\nالإجابة في دفتر الامتحان: ⁦if (arr[i] > arr[i - 1]) current++; else current = 1;⁩ ثم ⁦if (current > longest) longest = current;⁩\n\nخطأ شائع: تحديث ⁦longest⁩ فقط عندما ينتهي التسلسل، أي داخل ⁦else⁩. التسلسل الذي يصل إلى نهاية المصفوفة لا يُفحص.\n\nكيف تتحقّق؟ جرّب مصفوفة يكون أطول تسلسل فيها في النهاية، مثل ⁦{9, 1, 2, 3}⁩، ومصفوفة يكون فيها في البداية.\n\n### الحل المقترح: برنامج كامل\nنمرّ مرّة واحدة على المصفوفة. ⁦current⁩ يطول كلّما كانت درجة الحرارة أعلى من اليوم السابق، ويعود إلى 1 عندما تنخفض. بعد كل خطوة نحدّث ⁦longest⁩ إذا كان ⁦current⁩ أكبر منه. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// تُعيد طول أطول تسلسل ارتفاع يوميّ في درجة الحرارة\nstatic int LongestIncrease(int[] arr)\n{\n    int longest = 1;       // الأطول حتى الآن\n    int current = 1;       // طول التسلسل الحاليّ\n    for (int i = 1; i < arr.Length; i++)\n    {\n        if (arr[i] > arr[i - 1])\n            current++;     // ارتفاع: التسلسل يطول\n        else\n            current = 1;   // انخفاض: يبدأ تسلسل جديد\n        if (current > longest)\n            longest = current;\n    }\n    return longest;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(LongestIncrease(new int[] { 20, 22, 25, 24, 23, 26, 27, 28, 25 }));   // 4\n    Console.WriteLine(LongestIncrease(new int[] { 5, 6, 4, 3, 7, 8 }));                     // 3\n    Console.WriteLine(LongestIncrease(new int[] { 30, 25, 20 }));                           // 1\n}\n```"
+                  "explanation": "إذا ارتفعت درجة الحرارة عن اليوم السابق — التسلسل يطول (⁦current++⁩). وإلّا يبدأ تسلسل جديد من اليوم الحاليّ، وطوله 1.\nللمصفوفة في المثال: الأولى تُعيد 4 — صحيح.\nبدون ⁦else⁩ لا يبدأ تسلسل جديد أبدًا، فنعدّ كل الارتفاعات: تُعاد 6.\nمع ⁦current = 0⁩ ننسى اليوم الحاليّ نفسه: التسلسل 23، 26، 27، 28 يُعدّ 3 فقط.\nالشرط ⁦arr[i] < arr[i - 1]⁩ يحسب أطول تسلسل انخفاض (24 ثم 23 بعد 25): تُعاد 3.\n\nالإجابة في دفتر الامتحان: ⁦if (arr[i] > arr[i - 1]) current++; else current = 1;⁩ ثم ⁦if (current > longest) longest = current;⁩\n\nخطأ شائع: تحديث ⁦longest⁩ فقط عندما ينتهي التسلسل، أي داخل ⁦else⁩. التسلسل الذي يصل إلى نهاية المصفوفة لا يُفحص.\n\nكيف تتحقّق؟ جرّب مصفوفة يكون أطول تسلسل فيها في النهاية، مثل ⁦{9, 1, 2, 3}⁩، ومصفوفة يكون فيها في البداية.\n\n### الحل المقترح: برنامج كامل\nنمرّ مرّة واحدة على المصفوفة. ⁦current⁩ يطول كلّما كانت درجة الحرارة أعلى من اليوم السابق، ويعود إلى 1 عندما تنخفض. بعد كل خطوة نحدّث ⁦longest⁩ إذا كان ⁦current⁩ أكبر منه. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// تُعيد طول أطول تسلسل ارتفاع يوميّ في درجة الحرارة\nstatic int LongestIncrease(int[] arr)\n{\n    int longest = 1;       // الأطول حتى الآن\n    int current = 1;       // طول التسلسل الحاليّ\n    for (int i = 1; i < arr.Length; i++)\n    {\n        if (arr[i] > arr[i - 1])\n            current++;     // ارتفاع: التسلسل يطول\n        else\n            current = 1;   // انخفاض: يبدأ تسلسل جديد\n        if (current > longest)\n            longest = current;\n    }\n    return longest;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(LongestIncrease(new int[] { 20, 22, 25, 24, 23, 26, 27, 28, 25 }));   // 4\n    Console.WriteLine(LongestIncrease(new int[] { 5, 6, 4, 3, 7, 8 }));                     // 3\n    Console.WriteLine(LongestIncrease(new int[] { 30, 25, 20 }));                           // 1\n}\n```\n### جرّب برنامجك على هذه الحالات\nLongestIncrease(new int[] { 1, 2, 4, 7, 9 })\t5\tارتفاع كل يوم: التسلسل هو كل المصفوفة\nLongestIncrease(new int[] { 9, 1, 2, 3, 4 })\t4\tأطول تسلسل ينتهي في الخليّة الأخيرة\nLongestIncrease(new int[] { 1, 5, 2, 6 })\t2\tتسلسلان بنفس الطول\nLongestIncrease(new int[] { -8, -3, 0, 4, -1 })\t4\tدرجات سالبة، والتسلسل في البداية"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l02-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "LongestIncrease(new int[] { 1, 2, 4, 7, 9 })",
-                  "5",
-                  "ارتفاع كل يوم: التسلسل هو كل المصفوفة"
-                ],
-                [
-                  "LongestIncrease(new int[] { 9, 1, 2, 3, 4 })",
-                  "4",
-                  "أطول تسلسل ينتهي في الخليّة الأخيرة"
-                ],
-                [
-                  "LongestIncrease(new int[] { 1, 5, 2, 6 })",
-                  "2",
-                  "تسلسلان بنفس الطول"
-                ],
-                [
-                  "LongestIncrease(new int[] { -8, -3, 0, 4, -1 })",
-                  "4",
-                  "درجات سالبة، والتسلسل في البداية"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m04-l02-p02-b16",
@@ -969,7 +931,7 @@ const m04: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1326,53 +1288,10 @@ const m04: ContentModule = {
                 "prompt": "كم عددًا متدرّجًا يوجد من 10 حتّى 1000؟",
                 "answer": "15",
                 "feedback": {
-                  "explanation": "من رقمين: 12، 23، … 89 — ثمانية أعداد.\nمن ثلاثة أرقام: 123، 234، 345، 456، 567، 678، 789 — سبعة أعداد.\nالعدد 1000 ليس متدرّجًا.\nالمجموع: 8 + 7 = 15.\n\nخطأ شائع: إضافة 890 إلى القائمة. بعد 9 لا يوجد رقم أكبر، فآخر عدد من ثلاثة أرقام ينتهي بـ 9.\n\n### الحل المقترح: برنامج كامل\nفي ⁦IsStep⁩ نأخذ الرقم الأخير والرقم الذي عن يساره، ونفحص أنّ الفرق بينهما 1؛ ثم نحذف الرقم الأخير (⁦num / 10⁩) ونكرّر حتى يبقى رقم واحد. ⁦TheStep⁩ تمرّ على 10 حتّى ⁦n⁩ وتطبع كل عدد ⁦IsStep⁩ له ⁦true⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ: هل العدد متدرّج؟ العدد أكبر من 10 أو يساويه\nstatic bool IsStep(int num)\n{\n    while (num >= 10)\n    {\n        int last = num % 10;            // الرقم الأيمن\n        int before = (num / 10) % 10;   // الرقم الذي عن يساره\n        if (last - before != 1)\n            return false;\n        num = num / 10;                 // نحذف الرقم الأيمن\n    }\n    return true;\n}\n\n// البند ب: تطبع كل الأعداد المتدرّجة من 10 حتّى العدد المتلقّى\nstatic void TheStep(int n)\n{\n    for (int i = 10; i <= n; i++)\n    {\n        if (IsStep(i))\n            Console.WriteLine(i);\n    }\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsStep(345) + \" \" + IsStep(1234) + \" \" + IsStep(543) + \" \" + IsStep(343) + \" \" + IsStep(25));   // True True False False False\n    TheStep(130);\n}\n```"
+                  "explanation": "من رقمين: 12، 23، … 89 — ثمانية أعداد.\nمن ثلاثة أرقام: 123، 234، 345، 456، 567، 678، 789 — سبعة أعداد.\nالعدد 1000 ليس متدرّجًا.\nالمجموع: 8 + 7 = 15.\n\nخطأ شائع: إضافة 890 إلى القائمة. بعد 9 لا يوجد رقم أكبر، فآخر عدد من ثلاثة أرقام ينتهي بـ 9.\n\n### الحل المقترح: برنامج كامل\nفي ⁦IsStep⁩ نأخذ الرقم الأخير والرقم الذي عن يساره، ونفحص أنّ الفرق بينهما 1؛ ثم نحذف الرقم الأخير (⁦num / 10⁩) ونكرّر حتى يبقى رقم واحد. ⁦TheStep⁩ تمرّ على 10 حتّى ⁦n⁩ وتطبع كل عدد ⁦IsStep⁩ له ⁦true⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ: هل العدد متدرّج؟ العدد أكبر من 10 أو يساويه\nstatic bool IsStep(int num)\n{\n    while (num >= 10)\n    {\n        int last = num % 10;            // الرقم الأيمن\n        int before = (num / 10) % 10;   // الرقم الذي عن يساره\n        if (last - before != 1)\n            return false;\n        num = num / 10;                 // نحذف الرقم الأيمن\n    }\n    return true;\n}\n\n// البند ب: تطبع كل الأعداد المتدرّجة من 10 حتّى العدد المتلقّى\nstatic void TheStep(int n)\n{\n    for (int i = 10; i <= n; i++)\n    {\n        if (IsStep(i))\n            Console.WriteLine(i);\n    }\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsStep(345) + \" \" + IsStep(1234) + \" \" + IsStep(543) + \" \" + IsStep(343) + \" \" + IsStep(25));   // True True False False False\n    TheStep(130);\n}\n```\n### جرّب برنامجك على هذه الحالات\nIsStep(56789)\tTrue\tعدد طويل، وكل الأزواج مناسبة\nIsStep(122)\tFalse\tرقمان متجاوران متساويان\nIsStep(1246)\tFalse\tالزوج الأوّل مناسب، والخلل بعده\nIsStep(3457)\tFalse\tالخلل في آخر رقم فقط\nIsStep(890)\tFalse\tبعد 9 يأتي 0"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l02-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "IsStep(56789)",
-                  "True",
-                  "عدد طويل، وكل الأزواج مناسبة"
-                ],
-                [
-                  "IsStep(122)",
-                  "False",
-                  "رقمان متجاوران متساويان"
-                ],
-                [
-                  "IsStep(1246)",
-                  "False",
-                  "الزوج الأوّل مناسب، والخلل بعده"
-                ],
-                [
-                  "IsStep(3457)",
-                  "False",
-                  "الخلل في آخر رقم فقط"
-                ],
-                [
-                  "IsStep(890)",
-                  "False",
-                  "بعد 9 يأتي 0"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m04-l02-p03-b11",
@@ -1388,7 +1307,7 @@ const m04: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1978,7 +1897,7 @@ const m04: ContentModule = {
                 "prompt": "عندما تستدعي ⁦GetNamesDevices⁩ العمليّة ⁦Amount⁩، يُطبع معدّل الاستهلاك مرّة أخرى.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "⁦Amount⁩ تُعيد عددًا وتطبع المعدّل. كل استدعاء لها يطبع، حتى لو أردنا العدد فقط.\nفي البرنامج المقترح: ⁦Amount⁩ في Main تطبع 1650، ثم ⁦GetNamesDevices⁩ تستدعيها فتُطبع 1650 مرّة ثانية.\n\nخطأ شائع: الظنّ أنّ الطباعة تحدث مرّة واحدة لأنّنا نحتاج القيمة المعادة فقط. كل نداء ينفّذ كل أوامر العمليّة.\n\n### الحل المقترح: برنامج كامل\nالعمليّة البنائيّة تضع ⁦isActive = true⁩. ⁦IsHighEnergy⁩ تُعيد ⁦wattage > 1000⁩. في ⁦Amount⁩ نعدّ الأجهزة التي ⁦GetIsActive() && IsHighEnergy()⁩ ونجمع استهلاكها، ثم نطبع المجموع مقسومًا على العدد. في ⁦GetNamesDevices⁩ ننشئ مصفوفة نصوص بِكِبَر ⁦Amount(devices)⁩ ونملؤها بمؤشّر ⁦k⁩. أضفنا ⁦Get⁩ و ⁦SetIsActive⁩ لأنّ السؤال يقول إنّها موجودة. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass SmartDevice\n{\n    private string deviceName;   // اسم الجهاز\n    private int wattage;         // الاستهلاك بالواط\n    private bool isActive;       // هل يعمل الآن؟\n\n    // البند أ1: الجهاز يعمل عند إنشائه\n    public SmartDevice(string name, int watts)\n    {\n        this.deviceName = name;\n        this.wattage = watts;\n        this.isActive = true;\n    }\n    public string GetDeviceName() { return deviceName; }\n    public int GetWattage() { return wattage; }\n    public bool GetIsActive() { return isActive; }\n    public void SetIsActive(bool isActive) { this.isActive = isActive; }\n\n    // البند أ2: استهلاك أعلى من 1000 واط\n    public bool IsHighEnergy()\n    {\n        return wattage > 1000;\n    }\n}\n\nclass Program\n{\n    // البند ب1: عدد الأجهزة التي تعمل واستهلاكها عالٍ، وتطبع معدّل استهلاكها\n    static int Amount(SmartDevice[] devices)\n    {\n        int count = 0;\n        int sum = 0;\n        for (int i = 0; i < devices.Length; i++)\n        {\n            if (devices[i].GetIsActive() && devices[i].IsHighEnergy())\n            {\n                count++;\n                sum = sum + devices[i].GetWattage();\n            }\n        }\n        if (count > 0)                               // لا نقسم على 0\n            Console.WriteLine((double)sum / count);\n        return count;\n    }\n\n    // البند ب2: أسماء هذه الأجهزة في مصفوفة مملوءة\n    static string[] GetNamesDevices(SmartDevice[] devices)\n    {\n        string[] names = new string[Amount(devices)];\n        int k = 0;                                   // الخليّة الفارغة التالية\n        for (int i = 0; i < devices.Length; i++)\n        {\n            if (devices[i].GetIsActive() && devices[i].IsHighEnergy())\n            {\n                names[k] = devices[i].GetDeviceName();\n                k++;\n            }\n        }\n        return names;\n    }\n\n    static void Main()\n    {\n        SmartDevice oven = new SmartDevice(\"Oven\", 2000);\n        SmartDevice lamp = new SmartDevice(\"Lamp\", 60);\n        SmartDevice ac = new SmartDevice(\"AC\", 1500);\n        SmartDevice heater = new SmartDevice(\"Heater\", 1300);\n        SmartDevice kettle = new SmartDevice(\"Kettle\", 1000);\n        ac.SetIsActive(false);                       // المكيّف لا يعمل الآن\n        SmartDevice[] devices = { oven, lamp, ac, heater, kettle };\n        Console.WriteLine(kettle.IsHighEnergy() + \" \" + oven.IsHighEnergy());   // False True\n        Console.WriteLine(Amount(devices));                                     // يطبع 1650 ثم 2\n        Console.WriteLine(string.Join(\" \", GetNamesDevices(devices)));          // يطبع 1650 مرّة أخرى، ثم الأسماء\n    }\n}\n```"
+                  "explanation": "⁦Amount⁩ تُعيد عددًا وتطبع المعدّل. كل استدعاء لها يطبع، حتى لو أردنا العدد فقط.\nفي البرنامج المقترح: ⁦Amount⁩ في Main تطبع 1650، ثم ⁦GetNamesDevices⁩ تستدعيها فتُطبع 1650 مرّة ثانية.\n\nخطأ شائع: الظنّ أنّ الطباعة تحدث مرّة واحدة لأنّنا نحتاج القيمة المعادة فقط. كل نداء ينفّذ كل أوامر العمليّة.\n\n### الحل المقترح: برنامج كامل\nالعمليّة البنائيّة تضع ⁦isActive = true⁩. ⁦IsHighEnergy⁩ تُعيد ⁦wattage > 1000⁩. في ⁦Amount⁩ نعدّ الأجهزة التي ⁦GetIsActive() && IsHighEnergy()⁩ ونجمع استهلاكها، ثم نطبع المجموع مقسومًا على العدد. في ⁦GetNamesDevices⁩ ننشئ مصفوفة نصوص بِكِبَر ⁦Amount(devices)⁩ ونملؤها بمؤشّر ⁦k⁩. أضفنا ⁦Get⁩ و ⁦SetIsActive⁩ لأنّ السؤال يقول إنّها موجودة. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass SmartDevice\n{\n    private string deviceName;   // اسم الجهاز\n    private int wattage;         // الاستهلاك بالواط\n    private bool isActive;       // هل يعمل الآن؟\n\n    // البند أ1: الجهاز يعمل عند إنشائه\n    public SmartDevice(string name, int watts)\n    {\n        this.deviceName = name;\n        this.wattage = watts;\n        this.isActive = true;\n    }\n    public string GetDeviceName() { return deviceName; }\n    public int GetWattage() { return wattage; }\n    public bool GetIsActive() { return isActive; }\n    public void SetIsActive(bool isActive) { this.isActive = isActive; }\n\n    // البند أ2: استهلاك أعلى من 1000 واط\n    public bool IsHighEnergy()\n    {\n        return wattage > 1000;\n    }\n}\n\nclass Program\n{\n    // البند ب1: عدد الأجهزة التي تعمل واستهلاكها عالٍ، وتطبع معدّل استهلاكها\n    static int Amount(SmartDevice[] devices)\n    {\n        int count = 0;\n        int sum = 0;\n        for (int i = 0; i < devices.Length; i++)\n        {\n            if (devices[i].GetIsActive() && devices[i].IsHighEnergy())\n            {\n                count++;\n                sum = sum + devices[i].GetWattage();\n            }\n        }\n        if (count > 0)                               // لا نقسم على 0\n            Console.WriteLine((double)sum / count);\n        return count;\n    }\n\n    // البند ب2: أسماء هذه الأجهزة في مصفوفة مملوءة\n    static string[] GetNamesDevices(SmartDevice[] devices)\n    {\n        string[] names = new string[Amount(devices)];\n        int k = 0;                                   // الخليّة الفارغة التالية\n        for (int i = 0; i < devices.Length; i++)\n        {\n            if (devices[i].GetIsActive() && devices[i].IsHighEnergy())\n            {\n                names[k] = devices[i].GetDeviceName();\n                k++;\n            }\n        }\n        return names;\n    }\n\n    static void Main()\n    {\n        SmartDevice oven = new SmartDevice(\"Oven\", 2000);\n        SmartDevice lamp = new SmartDevice(\"Lamp\", 60);\n        SmartDevice ac = new SmartDevice(\"AC\", 1500);\n        SmartDevice heater = new SmartDevice(\"Heater\", 1300);\n        SmartDevice kettle = new SmartDevice(\"Kettle\", 1000);\n        ac.SetIsActive(false);                       // المكيّف لا يعمل الآن\n        SmartDevice[] devices = { oven, lamp, ac, heater, kettle };\n        Console.WriteLine(kettle.IsHighEnergy() + \" \" + oven.IsHighEnergy());   // False True\n        Console.WriteLine(Amount(devices));                                     // يطبع 1650 ثم 2\n        Console.WriteLine(string.Join(\" \", GetNamesDevices(devices)));          // يطبع 1650 مرّة أخرى، ثم الأسماء\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاثة أجهزة: ⁦a = (\"Pump\", 1001)⁩، ⁦b = (\"Iron\", 2400)⁩، ⁦c = (\"Boiler\", 3000)⁩، والجهاز ⁦c⁩ مطفأ\na.IsHighEnergy()\tTrue\tواط واحد فوق الحدّ\na.GetIsActive()\tTrue\tالقيمة التي وضعتها العمليّة البنائيّة\nAmount(new SmartDevice[] { c })\t0\tلا جهاز مناسب: لا قسمة على صفر، ولا يُطبع معدّل\nAmount(new SmartDevice[] { a, b, c })\t1700.5 ⏎ 2\tمعدّل فيه كسر، ثم القيمة المعادة\nGetNamesDevices(new SmartDevice[] { c }).Length\t0\tمصفوفة أسماء فارغة"
                 }
               },
               "origin": "teacher-enrichment"
@@ -2017,49 +1936,6 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m04-l03-p01-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاثة أجهزة: ⁦a = (\"Pump\", 1001)⁩، ⁦b = (\"Iron\", 2400)⁩، ⁦c = (\"Boiler\", 3000)⁩، والجهاز ⁦c⁩ مطفأ",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "a.IsHighEnergy()",
-                  "True",
-                  "واط واحد فوق الحدّ"
-                ],
-                [
-                  "a.GetIsActive()",
-                  "True",
-                  "القيمة التي وضعتها العمليّة البنائيّة"
-                ],
-                [
-                  "Amount(new SmartDevice[] { c })",
-                  "0",
-                  "لا جهاز مناسب: لا قسمة على صفر، ولا يُطبع معدّل"
-                ],
-                [
-                  "Amount(new SmartDevice[] { a, b, c })",
-                  "1700.5 ⏎ 2",
-                  "معدّل فيه كسر، ثم القيمة المعادة"
-                ],
-                [
-                  "GetNamesDevices(new SmartDevice[] { c }).Length",
-                  "0",
-                  "مصفوفة أسماء فارغة"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m04-l03-p01-b19",
               "type": "heading",
               "level": 3,
@@ -2073,7 +1949,7 @@ const m04: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2621,53 +2497,10 @@ const m04: ContentModule = {
                 "prompt": "للجامعة التي فيها Rami و Nour و Yara: ⁦Common(adam)⁩ تُعيد ⁦true⁩.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "Nour مسجّلة في 30، 10 — بالضبط نفس دورات Adam — 10 و 30 — والترتيب لا يهمّ.\n⁦nour.SameCourses(adam)⁩ تُعيد true، إذن ⁦Common(adam)⁩ تُعيد true.\n\nخطأ شائع: كتابة ⁦else return false⁩ داخل الحلقة: الطالب الأوّل لا يناسب، فتنتهي العمليّة قبل الوصول إلى Nour.\n\n### الحل المقترح: برنامج كامل\n⁦Mutual⁩: حلقتان متداخلتان تعدّان الأرقام المشترَكة (كل رقم يظهر مرّة واحدة في كل مصفوفة). ⁦SameCourses⁩: نفس الكِبَر و ⁦Mutual⁩ تساوي الكِبَر. ⁦Common⁩: نمرّ على ⁦arr⁩ ونُعيد ⁦true⁩ عند أوّل طالب ⁦SameCourses(student)⁩ له ⁦true⁩. أضفنا عمليّات بنائيّة و ⁦Get⁩ لكي يعمل البرنامج. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Student\n{\n    private string name;        // اسم الطالب، نصّ\n    private int id;             // رقم الهويّة\n    private int[] courseIDs;    // أرقام الدورات\n\n    public Student(string name, int id, int[] courseIDs)\n    {\n        this.name = name;\n        this.id = id;\n        this.courseIDs = courseIDs;\n    }\n    public string GetName() { return name; }\n    public int GetId() { return id; }\n    public int[] GetCourseIDs() { return courseIDs; }\n\n    // البند أ1: عدد الدورات المشترَكة\n    public int Mutual(Student other)\n    {\n        int[] otherCourses = other.GetCourseIDs();\n        int count = 0;\n        for (int i = 0; i < courseIDs.Length; i++)\n        {\n            for (int j = 0; j < otherCourses.Length; j++)\n            {\n                if (courseIDs[i] == otherCourses[j])\n                    count++;\n            }\n        }\n        return count;\n    }\n\n    // البند أ2: نفس الدورات بالضبط، والترتيب لا يهمّ\n    public bool SameCourses(Student other)\n    {\n        return courseIDs.Length == other.GetCourseIDs().Length && Mutual(other) == courseIDs.Length;\n    }\n}\n\nclass University\n{\n    private Student[] arr;\n\n    public University(Student[] arr)\n    {\n        this.arr = arr;\n    }\n\n    // البند ب: هل يوجد في الجامعة طالب له نفس دورات الطالب المتلقّى؟\n    public bool Common(Student student)\n    {\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i].SameCourses(student))\n                return true;\n        }\n        return false;\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Student rami = new Student(\"Rami\", 101, new int[] { 10, 20, 30 });\n        Student nour = new Student(\"Nour\", 102, new int[] { 30, 10 });\n        Student yara = new Student(\"Yara\", 103, new int[] { 20, 30, 10 });\n        Student adam = new Student(\"Adam\", 200, new int[] { 10, 30 });\n        Console.WriteLine(rami.Mutual(nour) + \" \" + rami.SameCourses(yara) + \" \" + rami.SameCourses(nour));   // 2 True False\n        University u1 = new University(new Student[] { rami, yara });\n        University u2 = new University(new Student[] { rami, nour, yara });\n        Console.WriteLine(u1.Common(adam) + \" \" + u2.Common(adam));   // False True\n    }\n}\n```"
+                  "explanation": "Nour مسجّلة في 30، 10 — بالضبط نفس دورات Adam — 10 و 30 — والترتيب لا يهمّ.\n⁦nour.SameCourses(adam)⁩ تُعيد true، إذن ⁦Common(adam)⁩ تُعيد true.\n\nخطأ شائع: كتابة ⁦else return false⁩ داخل الحلقة: الطالب الأوّل لا يناسب، فتنتهي العمليّة قبل الوصول إلى Nour.\n\n### الحل المقترح: برنامج كامل\n⁦Mutual⁩: حلقتان متداخلتان تعدّان الأرقام المشترَكة (كل رقم يظهر مرّة واحدة في كل مصفوفة). ⁦SameCourses⁩: نفس الكِبَر و ⁦Mutual⁩ تساوي الكِبَر. ⁦Common⁩: نمرّ على ⁦arr⁩ ونُعيد ⁦true⁩ عند أوّل طالب ⁦SameCourses(student)⁩ له ⁦true⁩. أضفنا عمليّات بنائيّة و ⁦Get⁩ لكي يعمل البرنامج. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Student\n{\n    private string name;        // اسم الطالب، نصّ\n    private int id;             // رقم الهويّة\n    private int[] courseIDs;    // أرقام الدورات\n\n    public Student(string name, int id, int[] courseIDs)\n    {\n        this.name = name;\n        this.id = id;\n        this.courseIDs = courseIDs;\n    }\n    public string GetName() { return name; }\n    public int GetId() { return id; }\n    public int[] GetCourseIDs() { return courseIDs; }\n\n    // البند أ1: عدد الدورات المشترَكة\n    public int Mutual(Student other)\n    {\n        int[] otherCourses = other.GetCourseIDs();\n        int count = 0;\n        for (int i = 0; i < courseIDs.Length; i++)\n        {\n            for (int j = 0; j < otherCourses.Length; j++)\n            {\n                if (courseIDs[i] == otherCourses[j])\n                    count++;\n            }\n        }\n        return count;\n    }\n\n    // البند أ2: نفس الدورات بالضبط، والترتيب لا يهمّ\n    public bool SameCourses(Student other)\n    {\n        return courseIDs.Length == other.GetCourseIDs().Length && Mutual(other) == courseIDs.Length;\n    }\n}\n\nclass University\n{\n    private Student[] arr;\n\n    public University(Student[] arr)\n    {\n        this.arr = arr;\n    }\n\n    // البند ب: هل يوجد في الجامعة طالب له نفس دورات الطالب المتلقّى؟\n    public bool Common(Student student)\n    {\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i].SameCourses(student))\n                return true;\n        }\n        return false;\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Student rami = new Student(\"Rami\", 101, new int[] { 10, 20, 30 });\n        Student nour = new Student(\"Nour\", 102, new int[] { 30, 10 });\n        Student yara = new Student(\"Yara\", 103, new int[] { 20, 30, 10 });\n        Student adam = new Student(\"Adam\", 200, new int[] { 10, 30 });\n        Console.WriteLine(rami.Mutual(nour) + \" \" + rami.SameCourses(yara) + \" \" + rami.SameCourses(nour));   // 2 True False\n        University u1 = new University(new Student[] { rami, yara });\n        University u2 = new University(new Student[] { rami, nour, yara });\n        Console.WriteLine(u1.Common(adam) + \" \" + u2.Common(adam));   // False True\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من أربعة طلّاب، وهذه دوراتهم: ⁦a = {7, 8, 9}⁩، ⁦b = {9, 7, 8}⁩، ⁦c = {7, 8, 5}⁩، ⁦d = {}⁩\na.SameCourses(b)\tTrue\tنفس الدورات بترتيب مختلف\na.SameCourses(c)\tFalse\tنفس العدد، ودورة واحدة مختلفة\na.Mutual(d)\t0\tطالب بلا دورات\nd.SameCourses(a)\tFalse\tالطالب الحاليّ هو الذي بلا دورات\nnew University(new Student[] { c, d, b }).Common(a)\tTrue\tالمناسب هو الأخير في المصفوفة"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l03-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من أربعة طلّاب، وهذه دوراتهم: ⁦a = {7, 8, 9}⁩، ⁦b = {9, 7, 8}⁩، ⁦c = {7, 8, 5}⁩، ⁦d = {}⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "a.SameCourses(b)",
-                  "True",
-                  "نفس الدورات بترتيب مختلف"
-                ],
-                [
-                  "a.SameCourses(c)",
-                  "False",
-                  "نفس العدد، ودورة واحدة مختلفة"
-                ],
-                [
-                  "a.Mutual(d)",
-                  "0",
-                  "طالب بلا دورات"
-                ],
-                [
-                  "d.SameCourses(a)",
-                  "False",
-                  "الطالب الحاليّ هو الذي بلا دورات"
-                ],
-                [
-                  "new University(new Student[] { c, d, b }).Common(a)",
-                  "True",
-                  "المناسب هو الأخير في المصفوفة"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m04-l03-p02-b16",
@@ -2683,7 +2516,7 @@ const m04: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -3215,53 +3048,10 @@ const m04: ContentModule = {
                 "prompt": "طول كل نصّ زيبرا هو عدد فرديّ.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "في نصّ زيبرا الرمزان يتبادلان: الأوّل، الثاني، الأوّل، الثاني، …\nإذا كان الطول زوجيًّا ينتهي النصّ بالرمز الثاني ويبدأ بالأوّل، فلا يكون متناسقًا (مثل ⁦\"abab\"⁩).\nلذلك كل نصّ زيبرا طوله فرديّ: طول ⁦\"a1a1a\"⁩ هو 5، وطول ⁦\"hihihih\"⁩ هو 7.\n\nخطأ شائع: تعميم الجملة على كل نصّ متناسق. النصّ ⁦\"abba\"⁩ متناسق وطوله زوجيّ، لكنّه ليس زيبرا.\n\n### الحل المقترح: برنامج كامل\n⁦IsPalindrom⁩: نقارن كل رمز من النصف الأوّل مع الرمز المقابل من النهاية. ⁦IsZebra⁩: (1) إذا لم يكن متناسقًا نُعيد ⁦false⁩ — هنا نستعمل البند أ. (2) نصّ من رمز واحد ليس زيبرا. (3) نحفظ الرمزين الأوّلين ⁦a⁩ و ⁦b⁩، ونمرّ على النصّ: إذا ظهر رمز يساوي جاره، أو رمز غير ⁦a⁩ و ⁦b⁩، نُعيد ⁦false⁩. بما أنّ الرمز الثاني يختلف عن الأوّل، يبقى في النصّ رمزان مختلفان بالضبط. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ: هل النصّ متناسق؟\nstatic bool IsPalindrom(string str)\n{\n    for (int i = 0; i < str.Length / 2; i++)\n    {\n        if (str[i] != str[str.Length - 1 - i])   // الرمز مقابل الرمز من النهاية\n            return false;\n    }\n    return true;\n}\n\n// البند ب: هل النصّ زيبرا؟\nstatic bool IsZebra(string str)\n{\n    if (!IsPalindrom(str))          // الشرط 1\n        return false;\n    if (str.Length < 2)             // رمز واحد فقط\n        return false;\n    char a = str[0];\n    char b = str[1];\n    for (int i = 1; i < str.Length; i++)\n    {\n        if (str[i] == str[i - 1])   // الشرط 3: رمزان متطابقان متجاوران\n            return false;\n        if (str[i] != a && str[i] != b)   // الشرط 2: رمز ثالث\n            return false;\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsPalindrom(\"12c21\") + \" \" + IsPalindrom(\"a\") + \" \" + IsPalindrom(\"aa345\") + \" \" + IsPalindrom(\"abab\"));   // True True False False\n    Console.WriteLine(IsZebra(\"12121\") + \" \" + IsZebra(\"a1a1a\") + \" \" + IsZebra(\"hihihih\"));   // True True True\n    Console.WriteLine(IsZebra(\"abab\") + \" \" + IsZebra(\"7\") + \" \" + IsZebra(\"aabaa\"));          // False False False\n    Console.WriteLine(IsZebra(\"abba\") + \" \" + IsZebra(\"xyxyx\"));                               // False True\n}\n```\n### حل آخر\nفي البند أ نبني النصّ المعكوس ونقارنه بالأصلي. في البند ب نلاحظ أنّ كل مكان زوجيّ يساوي الرمز الأوّل، وكل مكان فرديّ يساوي الرمز الثاني. لذلك يكفي أن نقارن مع ⁦str[i % 2]⁩.\n```csharp\nstatic bool IsPalindrom(string str)\n{\n    string back = \"\";\n    for (int i = 0; i < str.Length; i++)\n        back = str[i] + back;               // كل رمز جديد يدخل في البداية\n    return back == str;\n}\n\nstatic bool IsZebra(string str)\n{\n    if (!IsPalindrom(str) || str.Length < 2 || str[0] == str[1])\n        return false;\n    for (int i = 2; i < str.Length; i++)\n        if (str[i] != str[i % 2])           // الرمزان يتبادلان\n            return false;\n    return true;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsPalindrom(\"12c21\") + \" \" + IsPalindrom(\"a\") + \" \" + IsPalindrom(\"aa345\") + \" \" + IsPalindrom(\"abab\"));\n    Console.WriteLine(IsZebra(\"12121\") + \" \" + IsZebra(\"a1a1a\") + \" \" + IsZebra(\"hihihih\"));\n    Console.WriteLine(IsZebra(\"abab\") + \" \" + IsZebra(\"7\") + \" \" + IsZebra(\"aabaa\"));\n    Console.WriteLine(IsZebra(\"abba\") + \" \" + IsZebra(\"xyxyx\"));\n}\n```"
+                  "explanation": "في نصّ زيبرا الرمزان يتبادلان: الأوّل، الثاني، الأوّل، الثاني، …\nإذا كان الطول زوجيًّا ينتهي النصّ بالرمز الثاني ويبدأ بالأوّل، فلا يكون متناسقًا (مثل ⁦\"abab\"⁩).\nلذلك كل نصّ زيبرا طوله فرديّ: طول ⁦\"a1a1a\"⁩ هو 5، وطول ⁦\"hihihih\"⁩ هو 7.\n\nخطأ شائع: تعميم الجملة على كل نصّ متناسق. النصّ ⁦\"abba\"⁩ متناسق وطوله زوجيّ، لكنّه ليس زيبرا.\n\n### الحل المقترح: برنامج كامل\n⁦IsPalindrom⁩: نقارن كل رمز من النصف الأوّل مع الرمز المقابل من النهاية. ⁦IsZebra⁩: (1) إذا لم يكن متناسقًا نُعيد ⁦false⁩ — هنا نستعمل البند أ. (2) نصّ من رمز واحد ليس زيبرا. (3) نحفظ الرمزين الأوّلين ⁦a⁩ و ⁦b⁩، ونمرّ على النصّ: إذا ظهر رمز يساوي جاره، أو رمز غير ⁦a⁩ و ⁦b⁩، نُعيد ⁦false⁩. بما أنّ الرمز الثاني يختلف عن الأوّل، يبقى في النصّ رمزان مختلفان بالضبط. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ: هل النصّ متناسق؟\nstatic bool IsPalindrom(string str)\n{\n    for (int i = 0; i < str.Length / 2; i++)\n    {\n        if (str[i] != str[str.Length - 1 - i])   // الرمز مقابل الرمز من النهاية\n            return false;\n    }\n    return true;\n}\n\n// البند ب: هل النصّ زيبرا؟\nstatic bool IsZebra(string str)\n{\n    if (!IsPalindrom(str))          // الشرط 1\n        return false;\n    if (str.Length < 2)             // رمز واحد فقط\n        return false;\n    char a = str[0];\n    char b = str[1];\n    for (int i = 1; i < str.Length; i++)\n    {\n        if (str[i] == str[i - 1])   // الشرط 3: رمزان متطابقان متجاوران\n            return false;\n        if (str[i] != a && str[i] != b)   // الشرط 2: رمز ثالث\n            return false;\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsPalindrom(\"12c21\") + \" \" + IsPalindrom(\"a\") + \" \" + IsPalindrom(\"aa345\") + \" \" + IsPalindrom(\"abab\"));   // True True False False\n    Console.WriteLine(IsZebra(\"12121\") + \" \" + IsZebra(\"a1a1a\") + \" \" + IsZebra(\"hihihih\"));   // True True True\n    Console.WriteLine(IsZebra(\"abab\") + \" \" + IsZebra(\"7\") + \" \" + IsZebra(\"aabaa\"));          // False False False\n    Console.WriteLine(IsZebra(\"abba\") + \" \" + IsZebra(\"xyxyx\"));                               // False True\n}\n```\n### حل آخر\nفي البند أ نبني النصّ المعكوس ونقارنه بالأصلي. في البند ب نلاحظ أنّ كل مكان زوجيّ يساوي الرمز الأوّل، وكل مكان فرديّ يساوي الرمز الثاني. لذلك يكفي أن نقارن مع ⁦str[i % 2]⁩.\n```csharp\nstatic bool IsPalindrom(string str)\n{\n    string back = \"\";\n    for (int i = 0; i < str.Length; i++)\n        back = str[i] + back;               // كل رمز جديد يدخل في البداية\n    return back == str;\n}\n\nstatic bool IsZebra(string str)\n{\n    if (!IsPalindrom(str) || str.Length < 2 || str[0] == str[1])\n        return false;\n    for (int i = 2; i < str.Length; i++)\n        if (str[i] != str[i % 2])           // الرمزان يتبادلان\n            return false;\n    return true;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsPalindrom(\"12c21\") + \" \" + IsPalindrom(\"a\") + \" \" + IsPalindrom(\"aa345\") + \" \" + IsPalindrom(\"abab\"));\n    Console.WriteLine(IsZebra(\"12121\") + \" \" + IsZebra(\"a1a1a\") + \" \" + IsZebra(\"hihihih\"));\n    Console.WriteLine(IsZebra(\"abab\") + \" \" + IsZebra(\"7\") + \" \" + IsZebra(\"aabaa\"));\n    Console.WriteLine(IsZebra(\"abba\") + \" \" + IsZebra(\"xyxyx\"));\n}\n```\n### جرّب برنامجك على هذه الحالات\nIsPalindrom(\"abcdba\")\tFalse\tالأطراف متساوية، والخلل في الوسط\nIsPalindrom(\"Aa\")\tFalse\tالحرف الكبير والحرف الصغير رمزان مختلفان\nIsZebra(\"aba\")\tTrue\tأقصر نصّ زيبرا ممكن\nIsZebra(\"aaa\")\tFalse\tمتناسق، لكن فيه رمز واحد\nIsZebra(\"abcba\")\tFalse\tمتناسق وبلا جيران متساوين، لكن فيه ثلاثة رموز"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m04-l03-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "IsPalindrom(\"abcdba\")",
-                  "False",
-                  "الأطراف متساوية، والخلل في الوسط"
-                ],
-                [
-                  "IsPalindrom(\"Aa\")",
-                  "False",
-                  "الحرف الكبير والحرف الصغير رمزان مختلفان"
-                ],
-                [
-                  "IsZebra(\"aba\")",
-                  "True",
-                  "أقصر نصّ زيبرا ممكن"
-                ],
-                [
-                  "IsZebra(\"aaa\")",
-                  "False",
-                  "متناسق، لكن فيه رمز واحد"
-                ],
-                [
-                  "IsZebra(\"abcba\")",
-                  "False",
-                  "متناسق وبلا جيران متساوين، لكن فيه ثلاثة رموز"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m04-l03-p03-b21",
@@ -3277,7 +3067,7 @@ const m04: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -3721,7 +3511,14 @@ const m04: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": "، وتعيد كم عددًا متناوبًا يوجد بينهما، والحدّان داخل العدّ."
+                  "text": " ("
+                },
+                {
+                  "text": "from",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " يساوي 10 أو أكبر)، وتعيد كم عددًا متناوبًا يوجد بينهما، والحدّان داخل العدّ."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3999,7 +3796,7 @@ const m04: ContentModule = {
         },
         {
           "id": "899371b-m04-l04-p06",
-          "title": "تدريب على السؤال 5 — ماذا نطبخ اليوم؟",
+          "title": "تدريب على السؤال 5 — الفئة Guide (مرشد سياحيّ)",
           "order": 6,
           "source": {
             "kind": "book",
@@ -4023,42 +3820,28 @@ const m04: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "كل مكوّن طعام له رقم. الفئة "
+                  "text": "كل لغة لها رقم. الفئة "
                 },
                 {
-                  "text": "Recipe",
+                  "text": "Guide",
                   "dir": "ltr"
                 },
                 {
-                  "text": " تمثّل وصفة: "
+                  "text": " تمثّل مرشدًا سياحيًّا: "
                 },
                 {
                   "text": "name",
                   "dir": "ltr"
                 },
                 {
-                  "text": " اسم الوصفة، و"
+                  "text": " اسمه، و"
                 },
                 {
-                  "text": "needs",
+                  "text": "langs",
                   "dir": "ltr"
                 },
                 {
-                  "text": " مصفوفة أرقام المكوّنات المطلوبة. كل رقم يظهر مرّة واحدة. الفئة "
-                },
-                {
-                  "text": "Kitchen",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " تمثّل مطبخًا، ولها صفة واحدة: "
-                },
-                {
-                  "text": "items",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " مصفوفة أرقام المكوّنات الموجودة."
+                  "text": " مصفوفة أرقام اللغات التي يتكلّمها. كل رقم يظهر مرّة واحدة."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -4068,42 +3851,42 @@ const m04: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "أ. اكتب في الفئة "
+                  "text": "أ. اكتب في الفئة عمليّة داخليّة "
                 },
                 {
-                  "text": "Recipe",
+                  "text": "Covers",
                   "dir": "ltr"
                 },
                 {
-                  "text": " عمليّة داخليّة "
+                  "text": " تتلقّى مرشدًا آخر، وتعيد "
                 },
                 {
-                  "text": "Missing",
+                  "text": "true",
                   "dir": "ltr"
                 },
                 {
-                  "text": " تتلقّى مصفوفة المكوّنات الموجودة، وتعيد كم مكوّنًا "
+                  "text": " إذا كان المرشد الحاليّ يتكلّم "
                 },
                 {
-                  "text": "ينقص",
+                  "text": "كل",
                   "style": "strong"
                 },
                 {
-                  "text": " الوصفة. ب. اكتب في الفئة "
+                  "text": " لغات الآخر. ب. اكتب عمليّة خارجيّة "
                 },
                 {
-                  "text": "Kitchen",
+                  "text": "Replacements",
                   "dir": "ltr"
                 },
                 {
-                  "text": " عمليّة داخليّة "
+                  "text": " تتلقّى مصفوفة مرشدين ومرشدًا "
                 },
                 {
-                  "text": "Best",
+                  "text": "g",
                   "dir": "ltr"
                 },
                 {
-                  "text": " تتلقّى مصفوفة وصفات غير فارغة، وتعيد اسم الوصفة التي ينقصها أقلّ عدد من المكوّنات. إذا تساوت وصفتان، تعيد التي تظهر أوّلًا."
+                  "text": " موجودًا فيها. العمليّة تطبع أسماء كل المرشدين الآخرين الذين يمكن أن يحلّوا مكانه، وتعيد عددهم."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -4113,20 +3896,24 @@ const m04: ContentModule = {
               "type": "table",
               "headers": [
                 "name",
-                "needs"
+                "langs"
               ],
               "rows": [
                 [
-                  "Soup",
-                  "3, 8, 11, 12"
+                  "Rami",
+                  "1, 3, 5"
                 ],
                 [
-                  "Salad",
-                  "5, 8, 20"
+                  "Lina",
+                  "1, 5"
                 ],
                 [
-                  "Pasta",
-                  "3, 9"
+                  "Omar",
+                  "3, 5, 7"
+                ],
+                [
+                  "Dana",
+                  "8, 5, 3, 1"
                 ]
               ],
               "columnDirs": [
@@ -4141,10 +3928,10 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "في المطبخ المكوّنات ⁦{8, 3, 5, 12}⁩. كم مكوّنًا ينقص الوصفة Soup؟",
-                "answer": "1",
+                "prompt": "كم مرشدًا في الجدول يمكن أن يحلّ مكان Lina؟",
+                "answer": "2",
                 "feedback": {
-                  "explanation": "3 موجود، 8 موجود، 11 غير موجود، 12 موجود.\nينقص مكوّن واحد."
+                  "explanation": "Lina تتكلّم اللغتين 1 و5.\nRami يتكلّم الاثنتين. Omar لا يتكلّم اللغة 1. Dana تتكلّم الاثنتين.\nلا نحسب Lina نفسها. العدد 2."
                 }
               },
               "origin": "teacher-enrichment",
@@ -4156,28 +3943,28 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في ⁦Missing⁩ نبحث عن مكوّن واحد من الوصفة في كل المصفوفة ⁦items⁩. أين نزيد العدّاد ⁦count⁩؟",
+                "prompt": "متى تستطيع ⁦Covers⁩ أن تعيد ⁦true⁩؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. داخل حلقة البحث، في كل خليّة مختلفة عن المكوّن"
+                    "text": "أ. عندما نجد أوّل لغة مشتركة"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. داخل حلقة البحث، عندما نجد المكوّن"
+                    "text": "ب. عندما يكون للمصفوفتين الطول نفسه"
                   },
                   {
                     "id": "o3",
-                    "text": "ج. قبل حلقة البحث، لكل مكوّن"
+                    "text": "ج. بعد أن نفحص كل لغات المرشد الآخر ونجدها كلّها",
+                    "correct": true
                   },
                   {
                     "id": "o4",
-                    "text": "د. بعد حلقة البحث، إذا لم نجد المكوّن",
-                    "correct": true
+                    "text": "د. بعد أن نفحص كل لغات المرشد الحاليّ"
                   }
                 ],
                 "feedback": {
-                  "explanation": "لا نعرف أنّ المكوّن ناقص إلّا بعد أن نفحص كل الخلايا. لذلك القرار يأتي بعد حلقة البحث.\nالزيادة في كل خليّة مختلفة تعدّ المكوّن الواحد مرّات كثيرة.\nالزيادة عند إيجاد المكوّن تعدّ الموجود، لا الناقص.\nالزيادة قبل البحث تعدّ كل المكوّنات، حتى الموجود منها."
+                  "explanation": "المطلوب «كل اللغات»، لذلك لا نعرف الجواب «نعم» قبل نهاية الفحص. الجواب «لا» نعرفه عند أوّل لغة ناقصة.\nلغة مشتركة واحدة لا تكفي: Omar وLina يتكلّمان اللغة 5، لكنّه لا يحلّ مكانها.\nالطول لا يكفي: للمرشدين Rami وOmar ثلاث لغات، لكنّها ليست اللغات نفسها.\nالمرشد الحاليّ قد يتكلّم لغات زائدة، ولا مشكلة في ذلك."
                 }
               },
               "origin": "teacher-enrichment",
@@ -4189,10 +3976,10 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "للمطبخ نفسه والوصفات في الجدول: تعيد ⁦Best⁩ الاسم Soup.",
-                "answer": true,
+                "prompt": "إذا كان ⁦a.Covers(b)⁩ صحيحًا، فإنّ ⁦b.Covers(a)⁩ صحيح دائمًا.",
+                "answer": false,
                 "feedback": {
-                  "explanation": "Soup ينقصها 11 فقط. Salad ينقصها 20 فقط. Pasta ينقصها 9 فقط.\nفي كل وصفة ينقص مكوّن واحد، وعند التساوي نعيد الأولى في المصفوفة.\n\n### الحل المقترح: برنامج كامل\n⁦Missing⁩: لكل مكوّن نبحث بمتغيّر ⁦found⁩، ونزيد العدّاد إذا بقي خطأ. ⁦Best⁩: نحفظ أفضل وصفة حتى الآن، ونستبدلها فقط إذا وجدنا عددًا أصغر.\n```csharp\nclass Recipe\n{\n    private string name;\n    private int[] needs;\n\n    public Recipe(string name, int[] needs)\n    {\n        this.name = name;\n        this.needs = needs;\n    }\n    public string GetName() { return name; }\n\n    public int Missing(int[] items)\n    {\n        int count = 0;\n        for (int i = 0; i < needs.Length; i++)\n        {\n            bool found = false;\n            for (int j = 0; j < items.Length; j++)\n                if (needs[i] == items[j])\n                    found = true;\n            if (!found)                     // فحصنا كل الخلايا ولم نجده\n                count++;\n        }\n        return count;\n    }\n}\n\nclass Kitchen\n{\n    private int[] items;\n\n    public Kitchen(int[] items)\n    {\n        this.items = items;\n    }\n\n    public string Best(Recipe[] arr)\n    {\n        Recipe best = arr[0];\n        for (int i = 1; i < arr.Length; i++)\n            if (arr[i].Missing(items) < best.Missing(items))\n                best = arr[i];\n        return best.GetName();\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Recipe soup = new Recipe(\"Soup\", new int[] { 3, 8, 11, 12 });\n        Recipe salad = new Recipe(\"Salad\", new int[] { 5, 8, 20 });\n        Recipe pasta = new Recipe(\"Pasta\", new int[] { 3, 9 });\n        Recipe[] all = { soup, salad, pasta };\n        int[] items = { 8, 3, 5, 12 };\n        Console.WriteLine(soup.Missing(items) + \" \" + salad.Missing(items) + \" \" + pasta.Missing(items));\n        Console.WriteLine(new Kitchen(items).Best(all));\n        Console.WriteLine(new Kitchen(new int[] { 9, 3 }).Best(all));\n    }\n}\n```"
+                  "explanation": "Rami يتكلّم كل لغات Lina. لكنّ Lina لا تتكلّم اللغة 3، فلا تحلّ مكان Rami.\n\n### الحل المقترح: برنامج كامل\n⁦Speaks⁩ تفحص لغة واحدة. ⁦Covers⁩ تمرّ على لغات الآخر وتتوقّف عند أوّل لغة ناقصة. ⁦Replacements⁩ تستعمل ⁦Covers⁩ لكل مرشد غير ⁦g⁩.\n```csharp\nclass Guide\n{\n    private string name;\n    private int[] langs;\n\n    public Guide(string name, int[] langs)\n    {\n        this.name = name;\n        this.langs = langs;\n    }\n    public string GetName() { return name; }\n    public int[] GetLangs() { return langs; }\n\n    public bool Speaks(int lang)\n    {\n        for (int i = 0; i < langs.Length; i++)\n            if (langs[i] == lang)\n                return true;\n        return false;\n    }\n\n    public bool Covers(Guide other)\n    {\n        int[] need = other.GetLangs();\n        for (int i = 0; i < need.Length; i++)\n            if (!Speaks(need[i]))           // لغة ناقصة واحدة تكفي\n                return false;\n        return true;\n    }\n}\n\nclass Program\n{\n    static int Replacements(Guide[] arr, Guide g)\n    {\n        int count = 0;\n        for (int i = 0; i < arr.Length; i++)\n            if (arr[i] != g && arr[i].Covers(g))\n            {\n                Console.WriteLine(arr[i].GetName());\n                count++;\n            }\n        return count;\n    }\n\n    static void Main()\n    {\n        Guide rami = new Guide(\"Rami\", new int[] { 1, 3, 5 });\n        Guide lina = new Guide(\"Lina\", new int[] { 1, 5 });\n        Guide omar = new Guide(\"Omar\", new int[] { 3, 5, 7 });\n        Guide dana = new Guide(\"Dana\", new int[] { 8, 5, 3, 1 });\n        Guide[] all = { rami, lina, omar, dana };\n        Console.WriteLine(Replacements(all, lina));\n        Console.WriteLine(rami.Covers(lina) + \" \" + lina.Covers(rami));\n    }\n}\n```"
                 }
               },
               "origin": "teacher-enrichment",

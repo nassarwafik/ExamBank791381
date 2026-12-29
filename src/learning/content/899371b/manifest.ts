@@ -187,7 +187,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899371b-m04-l04-p06",
-              "title": "تدريب على السؤال 5 — ماذا نطبخ اليوم؟",
+              "title": "تدريب على السؤال 5 — الفئة Guide (مرشد سياحيّ)",
               "order": 6,
               "source": {
                 "kind": "book",
@@ -1161,7 +1161,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899371b-m06-l04-p05",
-              "title": "تدريب على السؤال 4 — الفئتان Song و Playlist (قائمة أغانٍ)",
+              "title": "تدريب على السؤال 4 — الفئتان Photo و Album (ألبوم صور)",
               "order": 5,
               "source": {
                 "kind": "book",
@@ -1909,7 +1909,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899371b-m10-l04-p02",
-              "title": "تدريب على السؤال 1 — المقارنة مع خليّة تغيّرت",
+              "title": "تدريب على السؤال 1 — مقارنة خليّتين متجاورتين",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -1931,7 +1931,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899371b-m10-l04-p04",
-              "title": "تدريب على السؤال 3 — عمليّة قلب لا تقلب شيئًا",
+              "title": "تدريب على السؤال 3 — إيجاد خطأ في عمليّة ⁦Flip⁩",
               "order": 4,
               "source": {
                 "kind": "book",

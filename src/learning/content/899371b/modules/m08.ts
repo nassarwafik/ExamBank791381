@@ -515,7 +515,7 @@ const m08: ContentModule = {
                 "prompt": "ما قيمة الخليّة ⁦a[5]⁩ في نهاية الدورة الثانية؟",
                 "answer": "5",
                 "feedback": {
-                  "explanation": "في الدورة الثانية ⁦p = 1⁩ و⁦a[1] = 1⁩ عدد فردي، فيُنفَّذ القسم ⁦else⁩:\n⁦a[5] = a[5] - a[1] = 6 − 1 = 5⁩، ثم ⁦q⁩ يصبح 4.\n\nخطأ شائع: كتابة الناتج في ⁦a[p]⁩ بدل ⁦a[q]⁩. اقرأ أي خليّة تقف في يسار علامة ⁦=⁩."
+                  "explanation": "في الدورة الثانية ⁦p = 1⁩ و⁦a[1] = 1⁩ عدد فردي، فيُنفَّذ القسم ⁦else⁩:\n⁦a[5] = a[5] - a[1] = 6 − 1 = 5⁩، ثم ⁦q⁩ يصبح 4.\n\nخطأ شائع: كتابة الناتج في ⁦a[p]⁩ بدل ⁦a[q]⁩. انظر أيّ خليّة مكتوبة على يسار علامة ⁦=⁩."
                 }
               },
               "origin": "teacher-enrichment"
@@ -595,7 +595,7 @@ const m08: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -911,53 +911,10 @@ const m08: ContentModule = {
                 "prompt": "يمكن أن نكتب ⁦return -1;⁩ داخل الحلقة، في القسم ⁦else⁩ من الشرط.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "لو كتبنا ⁦return -1;⁩ في ⁦else⁩ داخل الحلقة، لانتهت العمليّة عند أوّل عنصر غير قريب، ولم تفحص بقيّة العناصر.\nفي المثال (⁦x = 35⁩) العنصر 18 غير قريب، فتُعاد ⁦-1⁩ فورًا بدل 1.\nالصحيح: ⁦return -1;⁩ بعد نهاية الحلقة، أي فقط بعد أن فحصنا كل العناصر ولم نجد عنصرًا قريبًا.\n\nالإجابة في دفتر الامتحان: ⁦for⁩ على كل الخلايا، وداخلها ⁦if (Math.Abs(arr[i] - x) <= 5) return i;⁩، وبعدها ⁦return -1;⁩.\n\nخطأ شائع: كتابة ⁦else return -1;⁩. الحلقة تبدو كاملة، لكنّها تفحص خليّة واحدة فقط.\n\nكيف تتحقّق؟ جرّب مصفوفة يكون فيها العنصر القريب في الخليّة الأخيرة. إذا أعادت العمليّة ⁦-1⁩، فهي تخرج مبكّرًا.\n\n### الحل المقترح: برنامج كامل\nفي ⁦NearIndex⁩ نمرّ على الخلايا من البداية؛ أوّل خليّة فيها ⁦Math.Abs(arr[i] - x) <= 5⁩ نعيد مؤشّرها فورًا. إذا انتهت الحلقة نعيد ⁦-1⁩. في البند ب نستقبل 20 عددًا بحلقة، ثم ⁦x⁩، ونفحص ما أعادته العمليّة. في المحرّر: أدخلوا 21 عددًا، كل عدد في سطر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// NearIndex: البند أ، مؤشّر العنصر الأوّل القريب، أي الفرق المطلق 5 أو أقلّ؛ وإلّا سالب واحد\nstatic int NearIndex(int[] arr, int x)\n{\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (Math.Abs(arr[i] - x) <= 5)\n            return i;\n    }\n    return -1;\n}\n\nstatic void Main()\n{\n    // مثال الامتحان وأمثلة أسئلة الفحص\n    int[] ex = { 18, 31, 27, 44, 52 };\n    Console.WriteLine(NearIndex(ex, 35));   // 1\n    Console.WriteLine(NearIndex(ex, 50));   // 4\n    Console.WriteLine(NearIndex(ex, 10));   // -1\n\n    // البند ب: استقبال 20 عددًا ثم العدد الأخير\n    int[] arr = new int[20];\n    Console.WriteLine(\"أدخلوا 20 عددًا صحيحًا ثم العدد x:\");\n    for (int i = 0; i < arr.Length; i++)\n    {\n        arr[i] = int.Parse(Console.ReadLine());\n    }\n    int x = int.Parse(Console.ReadLine());\n    int index = NearIndex(arr, x);\n    if (index == -1)\n        Console.WriteLine(\"not found\");\n    else\n        Console.WriteLine(index);\n}\n```"
+                  "explanation": "لو كتبنا ⁦return -1;⁩ في ⁦else⁩ داخل الحلقة، لانتهت العمليّة عند أوّل عنصر غير قريب، ولم تفحص بقيّة العناصر.\nفي المثال (⁦x = 35⁩) العنصر 18 غير قريب، فتُعاد ⁦-1⁩ فورًا بدل 1.\nالصحيح: ⁦return -1;⁩ بعد نهاية الحلقة، أي فقط بعد أن فحصنا كل العناصر ولم نجد عنصرًا قريبًا.\n\nالإجابة في دفتر الامتحان: ⁦for⁩ على كل الخلايا، وداخلها ⁦if (Math.Abs(arr[i] - x) <= 5) return i;⁩، وبعدها ⁦return -1;⁩.\n\nخطأ شائع: كتابة ⁦else return -1;⁩. الحلقة تبدو كاملة، لكنّها تفحص خليّة واحدة فقط.\n\nكيف تتحقّق؟ جرّب مصفوفة يكون فيها العنصر القريب في الخليّة الأخيرة. إذا أعادت العمليّة ⁦-1⁩، فهي تخرج مبكّرًا.\n\n### الحل المقترح: برنامج كامل\nفي ⁦NearIndex⁩ نمرّ على الخلايا من البداية؛ أوّل خليّة فيها ⁦Math.Abs(arr[i] - x) <= 5⁩ نعيد مؤشّرها فورًا. إذا انتهت الحلقة نعيد ⁦-1⁩. في البند ب نستقبل 20 عددًا بحلقة، ثم ⁦x⁩، ونفحص ما أعادته العمليّة. في المحرّر: أدخلوا 21 عددًا، كل عدد في سطر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// NearIndex: البند أ، مؤشّر العنصر الأوّل القريب، أي الفرق المطلق 5 أو أقلّ؛ وإلّا سالب واحد\nstatic int NearIndex(int[] arr, int x)\n{\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (Math.Abs(arr[i] - x) <= 5)\n            return i;\n    }\n    return -1;\n}\n\nstatic void Main()\n{\n    // مثال الامتحان وأمثلة أسئلة الفحص\n    int[] ex = { 18, 31, 27, 44, 52 };\n    Console.WriteLine(NearIndex(ex, 35));   // 1\n    Console.WriteLine(NearIndex(ex, 50));   // 4\n    Console.WriteLine(NearIndex(ex, 10));   // -1\n\n    // البند ب: استقبال 20 عددًا ثم العدد الأخير\n    int[] arr = new int[20];\n    Console.WriteLine(\"أدخلوا 20 عددًا صحيحًا ثم العدد x:\");\n    for (int i = 0; i < arr.Length; i++)\n    {\n        arr[i] = int.Parse(Console.ReadLine());\n    }\n    int x = int.Parse(Console.ReadLine());\n    int index = NearIndex(arr, x);\n    if (index == -1)\n        Console.WriteLine(\"not found\");\n    else\n        Console.WriteLine(index);\n}\n```\n### جرّب برنامجك على هذه الحالات\nNearIndex(new int[] { 7 }, 2)\t0\tخليّة واحدة، والفرق يساوي الحدّ بالضبط\nNearIndex(new int[] { 20, 6, 4 }, 4)\t1\tعنصران قريبان: نريد الأوّل، حتى لو كان الثاني أقرب\nNearIndex(new int[] { 3, -8 }, -6)\t1\tأعداد سالبة\nNearIndex(new int[] { 1, 2, 3, 30 }, 33)\t3\tالعنصر القريب في الخليّة الأخيرة\nNearIndex(new int[0], 4)\t-1\tمصفوفة فارغة: الحلقة لا تعمل"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m08-l02-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "NearIndex(new int[] { 7 }, 2)",
-                  "0",
-                  "خليّة واحدة، والفرق يساوي الحدّ بالضبط"
-                ],
-                [
-                  "NearIndex(new int[] { 20, 6, 4 }, 4)",
-                  "1",
-                  "عنصران قريبان: نريد الأوّل، حتى لو كان الثاني أقرب"
-                ],
-                [
-                  "NearIndex(new int[] { 3, -8 }, -6)",
-                  "1",
-                  "أعداد سالبة"
-                ],
-                [
-                  "NearIndex(new int[] { 1, 2, 3, 30 }, 33)",
-                  "3",
-                  "العنصر القريب في الخليّة الأخيرة"
-                ],
-                [
-                  "NearIndex(new int[0], 4)",
-                  "-1",
-                  "مصفوفة فارغة: الحلقة لا تعمل"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m08-l02-p02-b09",
@@ -973,7 +930,7 @@ const m08: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1324,7 +1281,7 @@ const m08: ContentModule = {
                 "prompt": "السلسلة فيها الحرف ⁦z⁩ اثنتي عشرة مرّة متتالية (فقط). ماذا تُعيد ⁦CompressedLength⁩؟",
                 "answer": "3",
                 "feedback": {
-                  "explanation": "الترميز هو الحرف ثم طول التتابع: ⁦z12⁩.\nطول التتابع 12 يُكتب برقمين، إذن طول الترميز 1 + 2 = 3.\nلذلك لا نكتفي بإضافة 1 للطول: نعدّ أرقام طول التتابع (بحلقة نقسم فيها على 10).\n\nخطأ شائع: الظنّ أنّ العدد يأخذ دائمًا مكانًا واحدًا. عدد من منزلتين يأخذ مكانين.\n\n### الحل المقترح: برنامج كامل\nنمرّ على السلسلة ونعدّ طول التتابع الحاليّ ⁦run⁩. عندما ينتهي التتابع (الحرف الأخير، أو الحرف التالي مختلف) نضيف 1 للحرف، وإذا كان ⁦run > 1⁩ نضيف عدد أرقام ⁦run⁩، ثم نبدأ العدّ من جديد. في ⁦HasShortCode⁩ نعيد ⁦true⁩ عند أوّل كلمة طول ترميزها ⁦<= maxLen⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// CountDigits: عدد أرقام عدد موجب، مثلًا 12 فيه رقمان\nstatic int CountDigits(int num)\n{\n    int count = 0;\n    while (num > 0)\n    {\n        count++;\n        num = num / 10;\n    }\n    return count;\n}\n\n// البند أ: طول السلسلة بعد الترميز، بدون بنائها\nstatic int CompressedLength(string s)\n{\n    int length = 0;\n    int run = 1;                          // طول التتابع الحاليّ\n    for (int i = 0; i < s.Length; i++)\n    {\n        if (i == s.Length - 1 || s[i] != s[i + 1])\n        {\n            // هنا ينتهي التتابع: الحرف نفسه، وبعده طول التتابع إذا كان أكبر من 1\n            length = length + 1;\n            if (run > 1)\n                length = length + CountDigits(run);\n            run = 1;\n        }\n        else\n        {\n            run++;\n        }\n    }\n    return length;\n}\n\n// maxLen: البند ب، هل توجد كلمة طول ترميزها لا يزيد عن هذا الحدّ؟\nstatic bool HasShortCode(string[] words, int maxLen)\n{\n    for (int i = 0; i < words.Length; i++)\n    {\n        if (CompressedLength(words[i]) <= maxLen)\n            return true;\n    }\n    return false;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(CompressedLength(\"aaabbcdddd\"));     // 7\n    Console.WriteLine(CompressedLength(\"abcd\"));           // 4\n    Console.WriteLine(CompressedLength(\"xxyzzzz\"));        // 5\n    Console.WriteLine(CompressedLength(\"aabbaa\"));         // 6\n    Console.WriteLine(CompressedLength(\"zzzzzzzzzzzz\"));   // 3\n    string[] words = { \"abcd\", \"hello\" };\n    Console.WriteLine(HasShortCode(words, 3));             // False\n    Console.WriteLine(HasShortCode(words, 5));             // True\n}\n```"
+                  "explanation": "الترميز هو الحرف ثم طول التتابع: ⁦z12⁩.\nطول التتابع 12 يُكتب برقمين، إذن طول الترميز 1 + 2 = 3.\nلذلك لا نكتفي بإضافة 1 للطول: نعدّ أرقام طول التتابع (بحلقة نقسم فيها على 10).\n\nخطأ شائع: الظنّ أنّ العدد يأخذ دائمًا مكانًا واحدًا. عدد من منزلتين يأخذ مكانين.\n\n### الحل المقترح: برنامج كامل\nنمرّ على السلسلة ونعدّ طول التتابع الحاليّ ⁦run⁩. عندما ينتهي التتابع (الحرف الأخير، أو الحرف التالي مختلف) نضيف 1 للحرف، وإذا كان ⁦run > 1⁩ نضيف عدد أرقام ⁦run⁩، ثم نبدأ العدّ من جديد. في ⁦HasShortCode⁩ نعيد ⁦true⁩ عند أوّل كلمة طول ترميزها ⁦<= maxLen⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// CountDigits: عدد أرقام عدد موجب، مثلًا 12 فيه رقمان\nstatic int CountDigits(int num)\n{\n    int count = 0;\n    while (num > 0)\n    {\n        count++;\n        num = num / 10;\n    }\n    return count;\n}\n\n// البند أ: طول السلسلة بعد الترميز، بدون بنائها\nstatic int CompressedLength(string s)\n{\n    int length = 0;\n    int run = 1;                          // طول التتابع الحاليّ\n    for (int i = 0; i < s.Length; i++)\n    {\n        if (i == s.Length - 1 || s[i] != s[i + 1])\n        {\n            // هنا ينتهي التتابع: الحرف نفسه، وبعده طول التتابع إذا كان أكبر من 1\n            length = length + 1;\n            if (run > 1)\n                length = length + CountDigits(run);\n            run = 1;\n        }\n        else\n        {\n            run++;\n        }\n    }\n    return length;\n}\n\n// maxLen: البند ب، هل توجد كلمة طول ترميزها لا يزيد عن هذا الحدّ؟\nstatic bool HasShortCode(string[] words, int maxLen)\n{\n    for (int i = 0; i < words.Length; i++)\n    {\n        if (CompressedLength(words[i]) <= maxLen)\n            return true;\n    }\n    return false;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(CompressedLength(\"aaabbcdddd\"));     // 7\n    Console.WriteLine(CompressedLength(\"abcd\"));           // 4\n    Console.WriteLine(CompressedLength(\"xxyzzzz\"));        // 5\n    Console.WriteLine(CompressedLength(\"aabbaa\"));         // 6\n    Console.WriteLine(CompressedLength(\"zzzzzzzzzzzz\"));   // 3\n    string[] words = { \"abcd\", \"hello\" };\n    Console.WriteLine(HasShortCode(words, 3));             // False\n    Console.WriteLine(HasShortCode(words, 5));             // True\n}\n```\n### جرّب برنامجك على هذه الحالات\nCompressedLength(\"k\")\t1\tحرف واحد فقط\nCompressedLength(\"tt\")\t2\tتتابع واحد يصل إلى نهاية النصّ\nCompressedLength(\"aAa\")\t3\tالحرف الكبير يختلف عن الصغير\nHasShortCode(new string[] { \"abcde\", \"wwww\" }, 2)\tTrue\tالكلمة المناسبة هي الأخيرة، وطول ترميزها يساوي الحدّ\nHasShortCode(new string[0], 9)\tFalse\tمصفوفة فارغة"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1342,49 +1299,6 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m08-l02-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "CompressedLength(\"k\")",
-                  "1",
-                  "حرف واحد فقط"
-                ],
-                [
-                  "CompressedLength(\"tt\")",
-                  "2",
-                  "تتابع واحد يصل إلى نهاية النصّ"
-                ],
-                [
-                  "CompressedLength(\"aAa\")",
-                  "3",
-                  "الحرف الكبير يختلف عن الصغير"
-                ],
-                [
-                  "HasShortCode(new string[] { \"abcde\", \"wwww\" }, 2)",
-                  "True",
-                  "الكلمة المناسبة هي الأخيرة، وطول ترميزها يساوي الحدّ"
-                ],
-                [
-                  "HasShortCode(new string[0], 9)",
-                  "False",
-                  "مصفوفة فارغة"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m08-l02-p03-b11",
               "type": "heading",
               "level": 3,
@@ -1398,7 +1312,7 @@ const m08: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1777,7 +1691,7 @@ const m08: ContentModule = {
                 "prompt": "كتاب لم يُرجع ومرّ على إعارته 14 يومًا بالضبط: ⁦Fine()⁩ تُعيد 2.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "الغرامة فقط إذا مرّ أكثر من 14 يومًا. 14 ليس أكثر من 14، إذن لا يوجد تأخير و⁦Fine()⁩ تُعيد 0.\nفي اليوم الـ 15 تصبح الغرامة 2.\n\nخطأ شائع: كتابة ⁦days >= 14⁩. في هذا السؤال النتيجة بالصدفة 0، لأنّ الفرق 0، لكنّ الشرط لا يناسب كلمة «أكثر»."
+                  "explanation": "الغرامة فقط إذا مرّ أكثر من 14 يومًا. 14 ليس أكثر من 14، إذن لا يوجد تأخير و⁦Fine()⁩ تُعيد 0.\nفي اليوم الـ 15 تصبح الغرامة 2.\n\nخطأ شائع: حساب اليوم 14 كأنّه يوم تأخير. أوّل يوم تأخير هو اليوم 15."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1904,53 +1818,10 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "أعلى غرامة هي 22، ولكتابين: «رجال في الشمس» (الخليّة 2) و«موسم الهجرة» (الخليّة 4).\nحسب السؤال، عند التساوي تُعاد الأولى في المصفوفة: «رجال في الشمس».\nلذلك نستبدل «الأفضل حتى الآن» فقط عندما تكون الغرامة أكبر (⁦>⁩)، وليس ⁦>=⁩.\n⁦none⁩ تُعاد فقط إذا كانت كل الغرامات 0.\n\nخطأ شائع: استعمال ⁦>=⁩ عند المقارنة: يبقى آخر كتاب بين المتساوين بدل الأوّل.\n\nكيف تتحقّق؟ ابدأ من ⁦maxFine = 0⁩، وجرّب مصفوفة كل كتبها أُرجعت. يجب أن تُعاد ⁦none⁩ بلا شرط إضافي.\n\n### الحل المقترح: برنامج كامل\n⁦Fine⁩: إذا أُرجع الكتاب أو ⁦days <= 14⁩ نعيد 0، وإلّا ⁦(days - 14) * 2⁩. ⁦Extend⁩: شرطان مع ⁦&&⁩. ⁦TotalFine⁩: نجمع ⁦Fine()⁩ لكل الكائنات. ⁦MostLateTitle⁩: نحفظ أعلى غرامة حتى الآن (تبدأ من 0) واسم كتابها (يبدأ من ⁦\"none\"⁩)، ونستبدلهما فقط عندما نجد غرامة أكبر. كتبنا العمليّة البنائيّة وعمليّات ⁦Get⁩ و ⁦Set⁩ لكي يعمل البرنامج؛ الامتحان يقول إنّها معطاة. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass BookLoan\n{\n    private int code;          // كود الكتاب\n    private string title;      // اسم الكتاب\n    private int days;          // عدد الأيّام منذ الإعارة\n    private bool returned;     // هل أُرجع الكتاب\n\n    // معطاة في الامتحان في واجهة الفئة، كتبناها لكي يعمل البرنامج\n    public BookLoan(int code, string title, int days, bool returned)\n    {\n        this.code = code;\n        this.title = title;\n        this.days = days;\n        this.returned = returned;\n    }\n    public int GetCode() { return code; }\n    public string GetTitle() { return title; }\n    public int GetDays() { return days; }\n    public void SetDays(int days) { this.days = days; }\n    public bool GetReturned() { return returned; }\n    public void SetReturned(bool returned) { this.returned = returned; }\n\n    // البند أ: 2 شيكل عن كل يوم بعد 14 يومًا، فقط إذا لم يُرجع الكتاب\n    public int Fine()\n    {\n        if (returned || days <= 14)\n            return 0;\n        return (days - 14) * 2;\n    }\n\n    // البند ب: تمديد بين 1 و 7 أيّام لكتاب لم يُرجع\n    public bool Extend(int extraDays)\n    {\n        if (!returned && extraDays >= 1 && extraDays <= 7)\n        {\n            days = days + extraDays;\n            return true;\n        }\n        return false;\n    }\n}\n\nclass Program\n{\n    // البند ج: مجموع كل الغرامات\n    static int TotalFine(BookLoan[] loans)\n    {\n        int sum = 0;\n        for (int i = 0; i < loans.Length; i++)\n        {\n            sum = sum + loans[i].Fine();\n        }\n        return sum;\n    }\n\n    // none: البند د، اسم الكتاب صاحب أعلى غرامة، الأوّل عند التساوي؛ وإن لم توجد غرامة فهذه الكلمة\n    static string MostLateTitle(BookLoan[] loans)\n    {\n        int maxFine = 0;\n        string name = \"none\";\n        for (int i = 0; i < loans.Length; i++)\n        {\n            if (loans[i].Fine() > maxFine)      // أكبر فقط: عند التساوي يبقى الأوّل\n            {\n                maxFine = loans[i].Fine();\n                name = loans[i].GetTitle();\n            }\n        }\n        return name;\n    }\n\n    static void Main()\n    {\n        BookLoan[] loans = {\n            new BookLoan(101, \"البؤساء\", 20, false),\n            new BookLoan(102, \"الأيّام\", 30, true),\n            new BookLoan(103, \"رجال في الشمس\", 25, false),\n            new BookLoan(104, \"اللصّ والكلاب\", 10, false),\n            new BookLoan(105, \"موسم الهجرة\", 25, false)\n        };\n        Console.WriteLine(loans[0].Fine());          // 12\n        Console.WriteLine(TotalFine(loans));          // 56\n        Console.WriteLine(MostLateTitle(loans));      // رجال في الشمس\n\n        // البند ب: تمديد\n        Console.WriteLine(loans[3].Extend(5) + \" \" + loans[3].GetDays());   // True 15\n        Console.WriteLine(loans[3].Extend(8) + \" \" + loans[3].GetDays());   // False 15\n        Console.WriteLine(loans[1].Extend(3));                               // False: الكتاب أُرجع\n    }\n}\n```"
+                  "explanation": "أعلى غرامة هي 22، ولكتابين: «رجال في الشمس» (الخليّة 2) و«موسم الهجرة» (الخليّة 4).\nحسب السؤال، عند التساوي تُعاد الأولى في المصفوفة: «رجال في الشمس».\nلذلك نستبدل «الأفضل حتى الآن» فقط عندما تكون الغرامة أكبر (⁦>⁩)، وليس ⁦>=⁩.\n⁦none⁩ تُعاد فقط إذا كانت كل الغرامات 0.\n\nخطأ شائع: استعمال ⁦>=⁩ عند المقارنة: يبقى آخر كتاب بين المتساوين بدل الأوّل.\n\nكيف تتحقّق؟ ابدأ من ⁦maxFine = 0⁩، وجرّب مصفوفة كل كتبها أُرجعت. يجب أن تُعاد ⁦none⁩ بلا شرط إضافي.\n\n### الحل المقترح: برنامج كامل\n⁦Fine⁩: إذا أُرجع الكتاب أو ⁦days <= 14⁩ نعيد 0، وإلّا ⁦(days - 14) * 2⁩. ⁦Extend⁩: شرطان مع ⁦&&⁩. ⁦TotalFine⁩: نجمع ⁦Fine()⁩ لكل الكائنات. ⁦MostLateTitle⁩: نحفظ أعلى غرامة حتى الآن (تبدأ من 0) واسم كتابها (يبدأ من ⁦\"none\"⁩)، ونستبدلهما فقط عندما نجد غرامة أكبر. كتبنا العمليّة البنائيّة وعمليّات ⁦Get⁩ و ⁦Set⁩ لكي يعمل البرنامج؛ الامتحان يقول إنّها معطاة. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass BookLoan\n{\n    private int code;          // كود الكتاب\n    private string title;      // اسم الكتاب\n    private int days;          // عدد الأيّام منذ الإعارة\n    private bool returned;     // هل أُرجع الكتاب\n\n    // معطاة في الامتحان في واجهة الفئة، كتبناها لكي يعمل البرنامج\n    public BookLoan(int code, string title, int days, bool returned)\n    {\n        this.code = code;\n        this.title = title;\n        this.days = days;\n        this.returned = returned;\n    }\n    public int GetCode() { return code; }\n    public string GetTitle() { return title; }\n    public int GetDays() { return days; }\n    public void SetDays(int days) { this.days = days; }\n    public bool GetReturned() { return returned; }\n    public void SetReturned(bool returned) { this.returned = returned; }\n\n    // البند أ: 2 شيكل عن كل يوم بعد 14 يومًا، فقط إذا لم يُرجع الكتاب\n    public int Fine()\n    {\n        if (returned || days <= 14)\n            return 0;\n        return (days - 14) * 2;\n    }\n\n    // البند ب: تمديد بين 1 و 7 أيّام لكتاب لم يُرجع\n    public bool Extend(int extraDays)\n    {\n        if (!returned && extraDays >= 1 && extraDays <= 7)\n        {\n            days = days + extraDays;\n            return true;\n        }\n        return false;\n    }\n}\n\nclass Program\n{\n    // البند ج: مجموع كل الغرامات\n    static int TotalFine(BookLoan[] loans)\n    {\n        int sum = 0;\n        for (int i = 0; i < loans.Length; i++)\n        {\n            sum = sum + loans[i].Fine();\n        }\n        return sum;\n    }\n\n    // none: البند د، اسم الكتاب صاحب أعلى غرامة، الأوّل عند التساوي؛ وإن لم توجد غرامة فهذه الكلمة\n    static string MostLateTitle(BookLoan[] loans)\n    {\n        int maxFine = 0;\n        string name = \"none\";\n        for (int i = 0; i < loans.Length; i++)\n        {\n            if (loans[i].Fine() > maxFine)      // أكبر فقط: عند التساوي يبقى الأوّل\n            {\n                maxFine = loans[i].Fine();\n                name = loans[i].GetTitle();\n            }\n        }\n        return name;\n    }\n\n    static void Main()\n    {\n        BookLoan[] loans = {\n            new BookLoan(101, \"البؤساء\", 20, false),\n            new BookLoan(102, \"الأيّام\", 30, true),\n            new BookLoan(103, \"رجال في الشمس\", 25, false),\n            new BookLoan(104, \"اللصّ والكلاب\", 10, false),\n            new BookLoan(105, \"موسم الهجرة\", 25, false)\n        };\n        Console.WriteLine(loans[0].Fine());          // 12\n        Console.WriteLine(TotalFine(loans));          // 56\n        Console.WriteLine(MostLateTitle(loans));      // رجال في الشمس\n\n        // البند ب: تمديد\n        Console.WriteLine(loans[3].Extend(5) + \" \" + loans[3].GetDays());   // True 15\n        Console.WriteLine(loans[3].Extend(8) + \" \" + loans[3].GetDays());   // False 15\n        Console.WriteLine(loans[1].Extend(3));                               // False: الكتاب أُرجع\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من كتاب لم يُرجع: ⁦b = new BookLoan(7, \"Atlas\", 16, false)⁩\nb.SetReturned(true); b.Fine()\t0\tكتاب متأخّر، لكنّه أُرجع\nb.Extend(1); b.GetDays()\t17\tأصغر تمديد مسموح\nb.Extend(-3); b.GetDays()\t16\tعدد سالب: الكائن لا يتغيّر\nTotalFine(new BookLoan[0])\t0\tمصفوفة فارغة\nMostLateTitle(new BookLoan[] { new BookLoan(8, \"Map\", 3, false), b })\tAtlas\tأوّل كتاب بلا غرامة، والثاني له غرامة"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m08-l03-p01-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من كتاب لم يُرجع: ⁦b = new BookLoan(7, \"Atlas\", 16, false)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "b.SetReturned(true); b.Fine()",
-                  "0",
-                  "كتاب متأخّر، لكنّه أُرجع"
-                ],
-                [
-                  "b.Extend(1); b.GetDays()",
-                  "17",
-                  "أصغر تمديد مسموح"
-                ],
-                [
-                  "b.Extend(-3); b.GetDays()",
-                  "16",
-                  "عدد سالب: الكائن لا يتغيّر"
-                ],
-                [
-                  "TotalFine(new BookLoan[0])",
-                  "0",
-                  "مصفوفة فارغة"
-                ],
-                [
-                  "MostLateTitle(new BookLoan[] { new BookLoan(8, \"Map\", 3, false), b })",
-                  "Atlas",
-                  "أوّل كتاب بلا غرامة، والثاني له غرامة"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m08-l03-p01-b14",
@@ -1966,7 +1837,7 @@ const m08: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2572,53 +2443,10 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "النقاط ⁦level * 100 + minutes⁩ لكل مستخدم غير محظور:\nسلمى: 3 × 100 + 120 = 420. أحمد: 200. كريم: 100. رامي: 4 × 100 + 20 = 420.\nليان محظورة فلا تشارك (مع أنّ نقاطها 550).\nلسلمى ورامي نفس النقاط القصوى 420، وتُعاد الأولى في المصفوفة: سلمى.\n\nخطأ شائع: اختيار صاحب أعلى مستوى. النقاط تجمع المستوى والدقائق معًا.\n\n### الحل المقترح: برنامج كامل\n⁦AddSession⁩: أوّلًا الحالة الفاشلة (محظور أو ⁦m <= 0⁩)، ثم الإضافة، ثم ⁦if (minutes >= 300)⁩. ⁦ActiveInLevel⁩ و ⁦BlockQuiet⁩: حلقة وعدّاد؛ في ⁦BlockQuiet⁩ نستدعي ⁦SetBlocked(true)⁩. ⁦BestUser⁩: نحفظ أعلى نقاط حتى الآن (تبدأ من ⁦-1⁩) والاسم (يبدأ من ⁦\"none\"⁩)، ونستبدل فقط عند نقاط أكبر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass AppUser\n{\n    private string name;     // اسم المستخدم\n    private int level;       // المستوى\n    private int minutes;     // دقائق التعلّم في المستوى الحاليّ\n    private bool blocked;    // هل المستخدم محظور\n\n    // معطاة في الامتحان في واجهة الفئة، كتبناها لكي يعمل البرنامج\n    public AppUser(string name, int level, int minutes, bool blocked)\n    {\n        this.name = name;\n        this.level = level;\n        this.minutes = minutes;\n        this.blocked = blocked;\n    }\n    public string GetName() { return name; }\n    public int GetLevel() { return level; }\n    public void SetLevel(int level) { this.level = level; }\n    public int GetMinutes() { return minutes; }\n    public void SetMinutes(int minutes) { this.minutes = minutes; }\n    public bool GetBlocked() { return blocked; }\n    public void SetBlocked(bool blocked) { this.blocked = blocked; }\n\n    // البند أ: إضافة جلسة تعلّم\n    public bool AddSession(int m)\n    {\n        if (blocked || m <= 0)\n            return false;\n        minutes = minutes + m;\n        if (minutes >= 300)\n        {\n            level++;\n            minutes = minutes - 300;\n        }\n        return true;\n    }\n}\n\nclass Program\n{\n    // level: البند ب، كم مستخدمًا غير محظور في هذا المستوى؟\n    static int ActiveInLevel(AppUser[] users, int level)\n    {\n        int count = 0;\n        for (int i = 0; i < users.Length; i++)\n        {\n            if (!users[i].GetBlocked() && users[i].GetLevel() == level)\n                count++;\n        }\n        return count;\n    }\n\n    // البند ج: حظر المستخدمين «الهادئين» وإعادة عددهم\n    static int BlockQuiet(AppUser[] users, int minLevel)\n    {\n        int count = 0;\n        for (int i = 0; i < users.Length; i++)\n        {\n            if (!users[i].GetBlocked() && users[i].GetLevel() < minLevel && users[i].GetMinutes() == 0)\n            {\n                users[i].SetBlocked(true);\n                count++;\n            }\n        }\n        return count;\n    }\n\n    // none: البند د، اسم المستخدم غير المحظور صاحب أعلى نقاط، الأوّل عند التساوي؛ وإن لم يوجد فهذه الكلمة\n    static string BestUser(AppUser[] users)\n    {\n        int best = -1;\n        string name = \"none\";\n        for (int i = 0; i < users.Length; i++)\n        {\n            if (!users[i].GetBlocked())\n            {\n                int score = users[i].GetLevel() * 100 + users[i].GetMinutes();\n                if (score > best)\n                {\n                    best = score;\n                    name = users[i].GetName();\n                }\n            }\n        }\n        return name;\n    }\n\n    static void Main()\n    {\n        // مثال الامتحان للبند أ\n        AppUser u = new AppUser(\"دانا\", 4, 270, false);\n        Console.WriteLine(u.AddSession(45) + \" \" + u.GetLevel() + \" \" + u.GetMinutes());   // True 5 15\n        AppUser v = new AppUser(\"علي\", 2, 250, false);\n        Console.WriteLine(v.AddSession(30) + \" \" + v.GetLevel() + \" \" + v.GetMinutes());   // True 2 280\n        Console.WriteLine(v.AddSession(0) + \" \" + v.GetMinutes());                         // False 280\n\n        AppUser[] users = {\n            new AppUser(\"سلمى\", 3, 120, false),\n            new AppUser(\"أحمد\", 2, 0, false),\n            new AppUser(\"ليان\", 3, 250, true),\n            new AppUser(\"كريم\", 1, 0, false),\n            new AppUser(\"رامي\", 4, 20, false)\n        };\n        Console.WriteLine(ActiveInLevel(users, 3));   // 1\n        Console.WriteLine(BlockQuiet(users, 3));      // 2\n        Console.WriteLine(BestUser(users));           // سلمى\n    }\n}\n```"
+                  "explanation": "النقاط ⁦level * 100 + minutes⁩ لكل مستخدم غير محظور:\nسلمى: 3 × 100 + 120 = 420. أحمد: 200. كريم: 100. رامي: 4 × 100 + 20 = 420.\nليان محظورة فلا تشارك (مع أنّ نقاطها 550).\nلسلمى ورامي نفس النقاط القصوى 420، وتُعاد الأولى في المصفوفة: سلمى.\n\nخطأ شائع: اختيار صاحب أعلى مستوى. النقاط تجمع المستوى والدقائق معًا.\n\n### الحل المقترح: برنامج كامل\n⁦AddSession⁩: أوّلًا الحالة الفاشلة (محظور أو ⁦m <= 0⁩)، ثم الإضافة، ثم ⁦if (minutes >= 300)⁩. ⁦ActiveInLevel⁩ و ⁦BlockQuiet⁩: حلقة وعدّاد؛ في ⁦BlockQuiet⁩ نستدعي ⁦SetBlocked(true)⁩. ⁦BestUser⁩: نحفظ أعلى نقاط حتى الآن (تبدأ من ⁦-1⁩) والاسم (يبدأ من ⁦\"none\"⁩)، ونستبدل فقط عند نقاط أكبر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass AppUser\n{\n    private string name;     // اسم المستخدم\n    private int level;       // المستوى\n    private int minutes;     // دقائق التعلّم في المستوى الحاليّ\n    private bool blocked;    // هل المستخدم محظور\n\n    // معطاة في الامتحان في واجهة الفئة، كتبناها لكي يعمل البرنامج\n    public AppUser(string name, int level, int minutes, bool blocked)\n    {\n        this.name = name;\n        this.level = level;\n        this.minutes = minutes;\n        this.blocked = blocked;\n    }\n    public string GetName() { return name; }\n    public int GetLevel() { return level; }\n    public void SetLevel(int level) { this.level = level; }\n    public int GetMinutes() { return minutes; }\n    public void SetMinutes(int minutes) { this.minutes = minutes; }\n    public bool GetBlocked() { return blocked; }\n    public void SetBlocked(bool blocked) { this.blocked = blocked; }\n\n    // البند أ: إضافة جلسة تعلّم\n    public bool AddSession(int m)\n    {\n        if (blocked || m <= 0)\n            return false;\n        minutes = minutes + m;\n        if (minutes >= 300)\n        {\n            level++;\n            minutes = minutes - 300;\n        }\n        return true;\n    }\n}\n\nclass Program\n{\n    // level: البند ب، كم مستخدمًا غير محظور في هذا المستوى؟\n    static int ActiveInLevel(AppUser[] users, int level)\n    {\n        int count = 0;\n        for (int i = 0; i < users.Length; i++)\n        {\n            if (!users[i].GetBlocked() && users[i].GetLevel() == level)\n                count++;\n        }\n        return count;\n    }\n\n    // البند ج: حظر المستخدمين «الهادئين» وإعادة عددهم\n    static int BlockQuiet(AppUser[] users, int minLevel)\n    {\n        int count = 0;\n        for (int i = 0; i < users.Length; i++)\n        {\n            if (!users[i].GetBlocked() && users[i].GetLevel() < minLevel && users[i].GetMinutes() == 0)\n            {\n                users[i].SetBlocked(true);\n                count++;\n            }\n        }\n        return count;\n    }\n\n    // none: البند د، اسم المستخدم غير المحظور صاحب أعلى نقاط، الأوّل عند التساوي؛ وإن لم يوجد فهذه الكلمة\n    static string BestUser(AppUser[] users)\n    {\n        int best = -1;\n        string name = \"none\";\n        for (int i = 0; i < users.Length; i++)\n        {\n            if (!users[i].GetBlocked())\n            {\n                int score = users[i].GetLevel() * 100 + users[i].GetMinutes();\n                if (score > best)\n                {\n                    best = score;\n                    name = users[i].GetName();\n                }\n            }\n        }\n        return name;\n    }\n\n    static void Main()\n    {\n        // مثال الامتحان للبند أ\n        AppUser u = new AppUser(\"دانا\", 4, 270, false);\n        Console.WriteLine(u.AddSession(45) + \" \" + u.GetLevel() + \" \" + u.GetMinutes());   // True 5 15\n        AppUser v = new AppUser(\"علي\", 2, 250, false);\n        Console.WriteLine(v.AddSession(30) + \" \" + v.GetLevel() + \" \" + v.GetMinutes());   // True 2 280\n        Console.WriteLine(v.AddSession(0) + \" \" + v.GetMinutes());                         // False 280\n\n        AppUser[] users = {\n            new AppUser(\"سلمى\", 3, 120, false),\n            new AppUser(\"أحمد\", 2, 0, false),\n            new AppUser(\"ليان\", 3, 250, true),\n            new AppUser(\"كريم\", 1, 0, false),\n            new AppUser(\"رامي\", 4, 20, false)\n        };\n        Console.WriteLine(ActiveInLevel(users, 3));   // 1\n        Console.WriteLine(BlockQuiet(users, 3));      // 2\n        Console.WriteLine(BestUser(users));           // سلمى\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦u = new AppUser(\"Adam\", 1, 299, false)⁩\nu.AddSession(1); u.GetLevel() + \" \" + u.GetMinutes()\t2 0\tالوصول إلى الحدّ بالضبط\nu.AddSession(-5) + \" \" + u.GetMinutes()\tFalse 299\tعدد سالب: لا تغيير\nu.SetBlocked(true); u.AddSession(50)\tFalse\tمستخدم محظور\nu.SetBlocked(true); BestUser(new AppUser[] { u })\tnone\tكل المستخدمين محظورون\nBestUser(new AppUser[] { new AppUser(\"Hala\", 0, 0, false) })\tHala\tمستخدم وحيد نقاطه 0، وهو غير محظور"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m08-l03-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦u = new AppUser(\"Adam\", 1, 299, false)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "u.AddSession(1); u.GetLevel() + \" \" + u.GetMinutes()",
-                  "2 0",
-                  "الوصول إلى الحدّ بالضبط"
-                ],
-                [
-                  "u.AddSession(-5) + \" \" + u.GetMinutes()",
-                  "False 299",
-                  "عدد سالب: لا تغيير"
-                ],
-                [
-                  "u.SetBlocked(true); u.AddSession(50)",
-                  "False",
-                  "مستخدم محظور"
-                ],
-                [
-                  "u.SetBlocked(true); BestUser(new AppUser[] { u })",
-                  "none",
-                  "كل المستخدمين محظورون"
-                ],
-                [
-                  "BestUser(new AppUser[] { new AppUser(\"Hala\", 0, 0, false) })",
-                  "Hala",
-                  "مستخدم وحيد نقاطه 0، وهو غير محظور"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m08-l03-p02-b17",
@@ -2634,7 +2462,7 @@ const m08: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2684,7 +2512,7 @@ const m08: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": "مقارنة خليّة بجارتيها، حدود المصفوفة، بناء مصفوفة من القيم الأصليّة، تركيب عمليّات."
+                  "text": "مقارنة خليّة بجارتيها، حدود المصفوفة، بناء مصفوفة جديدة، تركيب عمليّات."
                 }
               ]
             },
@@ -3087,53 +2915,10 @@ const m08: ContentModule = {
                 "prompt": "⁦BetterAfterSmooth⁩ لمصفوفة المثال ⁦{8, 13, 10, 12, 18, 17, 17, 20, 9}⁩ تُعيد ⁦false⁩.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "في المصفوفة الأصليّة 3 قمم.\nبعد التنعيم: ⁦{8, 10, 11, 13, 15, 17, 18, 15, 9}⁩ — القمّة الوحيدة هي 18 (الخليّة 6).\n1 ليس أكبر من 3، إذن تُعاد false. التنعيم عادة يقلّل القمم.\n\nالإجابة في دفتر الامتحان: ⁦return CountPeaks(Smooth(traffic)) > CountPeaks(traffic);⁩\n\nخطأ شائع: تغيير المصفوفة الأصليّة في ⁦Smooth⁩: عندها العدّان يعملان على نفس المصفوفة.\n\n### الحل المقترح: برنامج كامل\n⁦IsPeak⁩: نتأكّد أنّ ⁦i⁩ ليست الأولى ولا الأخيرة، ثم نقارن بالجارتين. ⁦CountPeaks⁩: حلقة تعدّ ⁦IsPeak⁩. ⁦Smooth⁩: مصفوفة جديدة ⁦res⁩، ننسخ الطرفين ونحسب الداخل من المصفوفة الأصليّة. ⁦BetterAfterSmooth⁩: نقارن ⁦CountPeaks(Smooth(traffic))⁩ مع ⁦CountPeaks(traffic)⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// IsPeak: البند أ، هل الخليّة قمّة محلّيّة؟\nstatic bool IsPeak(int[] traffic, int i)\n{\n    if (i <= 0 || i >= traffic.Length - 1)\n        return false;                      // الخليّة الأولى والأخيرة ليستا قمّة\n    return traffic[i] > traffic[i - 1] && traffic[i] > traffic[i + 1];\n}\n\n// البند ب: عدد القمم المحلّيّة\nstatic int CountPeaks(int[] traffic)\n{\n    int count = 0;\n    for (int i = 0; i < traffic.Length; i++)\n    {\n        if (IsPeak(traffic, i))\n            count++;\n    }\n    return count;\n}\n\n// البند ج: مصفوفة جديدة بعد التنعيم\nstatic int[] Smooth(int[] traffic)\n{\n    int n = traffic.Length;\n    int[] res = new int[n];\n    res[0] = traffic[0];\n    res[n - 1] = traffic[n - 1];\n    for (int i = 1; i < n - 1; i++)\n    {\n        res[i] = (traffic[i - 1] + traffic[i] + traffic[i + 1]) / 3;\n    }\n    return res;\n}\n\n// البند د: هل زاد عدد القمم بعد التنعيم؟\nstatic bool BetterAfterSmooth(int[] traffic)\n{\n    return CountPeaks(Smooth(traffic)) > CountPeaks(traffic);\n}\n\nstatic void Main()\n{\n    int[] t = { 8, 13, 10, 12, 18, 17, 17, 20, 9 };\n    Console.WriteLine(CountPeaks(t));                                   // 3\n    Console.WriteLine(string.Join(\" \", Smooth(t)));                     // 8 10 11 13 15 17 18 15 9\n    Console.WriteLine(BetterAfterSmooth(t));                            // False\n    Console.WriteLine(string.Join(\" \", Smooth(new int[] { 6, 12, 15, 9, 18 })));   // 6 11 12 14 18\n    Console.WriteLine(string.Join(\" \", Smooth(new int[] { 10, 20, 5, 7 })));       // 10 11 10 7\n    // مثال تزيد فيه القمم: لا قمّة في الأصل، وبعد التنعيم توجد قمّة واحدة\n    Console.WriteLine(BetterAfterSmooth(new int[] { 1, 6, 6, 6, 1 }));  // True\n}\n```"
+                  "explanation": "في المصفوفة الأصليّة 3 قمم.\nبعد التنعيم: ⁦{8, 10, 11, 13, 15, 17, 18, 15, 9}⁩ — القمّة الوحيدة هي 18 (الخليّة 6).\n1 ليس أكبر من 3، إذن تُعاد false. التنعيم عادة يقلّل القمم.\n\nالإجابة في دفتر الامتحان: ⁦return CountPeaks(Smooth(traffic)) > CountPeaks(traffic);⁩\n\nخطأ شائع: تغيير المصفوفة الأصليّة في ⁦Smooth⁩: عندها العدّان يعملان على نفس المصفوفة.\n\n### الحل المقترح: برنامج كامل\n⁦IsPeak⁩: نتأكّد أنّ ⁦i⁩ ليست الأولى ولا الأخيرة، ثم نقارن بالجارتين. ⁦CountPeaks⁩: حلقة تعدّ ⁦IsPeak⁩. ⁦Smooth⁩: مصفوفة جديدة ⁦res⁩، ننسخ الطرفين ونحسب الداخل من المصفوفة الأصليّة. ⁦BetterAfterSmooth⁩: نقارن ⁦CountPeaks(Smooth(traffic))⁩ مع ⁦CountPeaks(traffic)⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// IsPeak: البند أ، هل الخليّة قمّة محلّيّة؟\nstatic bool IsPeak(int[] traffic, int i)\n{\n    if (i <= 0 || i >= traffic.Length - 1)\n        return false;                      // الخليّة الأولى والأخيرة ليستا قمّة\n    return traffic[i] > traffic[i - 1] && traffic[i] > traffic[i + 1];\n}\n\n// البند ب: عدد القمم المحلّيّة\nstatic int CountPeaks(int[] traffic)\n{\n    int count = 0;\n    for (int i = 0; i < traffic.Length; i++)\n    {\n        if (IsPeak(traffic, i))\n            count++;\n    }\n    return count;\n}\n\n// البند ج: مصفوفة جديدة بعد التنعيم\nstatic int[] Smooth(int[] traffic)\n{\n    int n = traffic.Length;\n    int[] res = new int[n];\n    res[0] = traffic[0];\n    res[n - 1] = traffic[n - 1];\n    for (int i = 1; i < n - 1; i++)\n    {\n        res[i] = (traffic[i - 1] + traffic[i] + traffic[i + 1]) / 3;\n    }\n    return res;\n}\n\n// البند د: هل زاد عدد القمم بعد التنعيم؟\nstatic bool BetterAfterSmooth(int[] traffic)\n{\n    return CountPeaks(Smooth(traffic)) > CountPeaks(traffic);\n}\n\nstatic void Main()\n{\n    int[] t = { 8, 13, 10, 12, 18, 17, 17, 20, 9 };\n    Console.WriteLine(CountPeaks(t));                                   // 3\n    Console.WriteLine(string.Join(\" \", Smooth(t)));                     // 8 10 11 13 15 17 18 15 9\n    Console.WriteLine(BetterAfterSmooth(t));                            // False\n    Console.WriteLine(string.Join(\" \", Smooth(new int[] { 6, 12, 15, 9, 18 })));   // 6 11 12 14 18\n    Console.WriteLine(string.Join(\" \", Smooth(new int[] { 10, 20, 5, 7 })));       // 10 11 10 7\n    // مثال تزيد فيه القمم: لا قمّة في الأصل، وبعد التنعيم توجد قمّة واحدة\n    Console.WriteLine(BetterAfterSmooth(new int[] { 1, 6, 6, 6, 1 }));  // True\n}\n```\n### جرّب برنامجك على هذه الحالات\nCountPeaks(new int[] { 2, 9, 9, 2 })\t0\tقيمتان متساويتان في الأعلى: لا توجد خليّة أكبر من جارتيها\nCountPeaks(new int[] { 1, 5, 1, 5, 1 })\t2\tقمّتان بينهما خليّة واحدة\nstring.Join(\" \", Smooth(new int[] { 4, 9 }))\t4 9\tأقصر مصفوفة مسموحة: لا خلايا داخليّة\nstring.Join(\" \", Smooth(new int[] { 0, 0, 2 }))\t0 0 2\tمعدّل أقلّ من واحد يصبح 0\nBetterAfterSmooth(new int[] { 3, 3, 3, 3 })\tFalse\tنفس عدد القمم قبل التنعيم وبعده"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m08-l03-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "CountPeaks(new int[] { 2, 9, 9, 2 })",
-                  "0",
-                  "قيمتان متساويتان في الأعلى: لا توجد خليّة أكبر من جارتيها"
-                ],
-                [
-                  "CountPeaks(new int[] { 1, 5, 1, 5, 1 })",
-                  "2",
-                  "قمّتان بينهما خليّة واحدة"
-                ],
-                [
-                  "string.Join(\" \", Smooth(new int[] { 4, 9 }))",
-                  "4 9",
-                  "أقصر مصفوفة مسموحة: لا خلايا داخليّة"
-                ],
-                [
-                  "string.Join(\" \", Smooth(new int[] { 0, 0, 2 }))",
-                  "0 0 2",
-                  "معدّل أقلّ من واحد يصبح 0"
-                ],
-                [
-                  "BetterAfterSmooth(new int[] { 3, 3, 3, 3 })",
-                  "False",
-                  "نفس عدد القمم قبل التنعيم وبعده"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m08-l03-p03-b13",
@@ -3149,7 +2934,7 @@ const m08: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",

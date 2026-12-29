@@ -208,56 +208,56 @@ export default {
       ["r.SetSubArray(new Subject[] { new Subject(\"A\", 100), new Subject(\"B\", 71) }); r.IsExcellent()", "True", "علامة منخفضة واحدة لا تمنع التفوّق: المهمّ هو المعدّل", { run: "r.SetSubArray(new Subject[] { new Subject(\"A\", 100), new Subject(\"B\", 71) }); Console.Write(r.IsExcellent());" }],
     ] },
     similar: {
-      title: "الفئتان Song و Playlist (قائمة أغانٍ)",
+      title: "الفئتان Photo و Album (ألبوم صور)",
       blocks: [
-        ASK("الفئة `Song` تمثّل أغنية: `title` اسمها، و`seconds` طولها بالثواني. الفئة `Playlist` تمثّل قائمة أغانٍ: `name` اسم القائمة، و`songs` مصفوفة من نمط `Song`، و`count` كم أغنية أُضيفت حتى الآن. الأغاني تملأ المصفوفة من الخليّة 0، وما بعدها `null`."),
-        ASK("أ. اكتب عمليّة بنائيّة في `Playlist` تتلقّى اسم القائمة وأكبر عدد أغانٍ `max`. القائمة الجديدة بلا أغانٍ. ب. اكتب عمليّة داخليّة `Add` تتلقّى أغنية. إذا وُجد مكان، تضيفها وتعيد `true`. وإلّا لا تغيّر شيئًا وتعيد `false`. ج. اكتب عمليّة داخليّة `TotalSeconds` تعيد مجموع أطوال الأغاني في القائمة."),
-        INPUT("أنشأنا قائمة فيها مكان لأغنيتين. أضفنا بالترتيب أغاني طولها 200، 180، 240 ثانية. ماذا تعيد `TotalSeconds`؟", "380", "الأغنيتان الأولى والثانية دخلتا: 200 + 180 = 380.\nالأغنية الثالثة لم تجد مكانًا، و`Add` أعادت `false`."),
-        MC("وُجد مكان في القائمة. أيّ أمرين يضيفان الأغنية `s` بشكل صحيح؟", ["`songs[count] = s; count++;`", "`count++; songs[count] = s;`", "`songs[songs.Length] = s; count++;`", "`songs[0] = s; count++;`"], 0, "`count` هو أيضًا رقم أوّل خليّة فارغة. نكتب فيها، ثم نزيده.\nإذا زدنا أوّلًا، تبقى خليّة فارغة، والأغنية الأخيرة تخرج من الحدود.\n`songs[songs.Length]` خارج حدود المصفوفة دائمًا.\n`songs[0]` يمحو الأغنية الأولى في كل إضافة."),
-        TF("حلقة الجمع في `TotalSeconds` يجب أن تعمل حتى `songs.Length`، حتى لو لم تمتلئ القائمة.", false, "الخلايا من `count` فصاعدًا قيمتها `null`.\nاستدعاء عمليّة على `null` يوقف البرنامج بخطأ. الحلقة تعمل ما دام `i < count`."),
+        ASK("الفئة `Photo` تمثّل صورة: `title` اسمها، و`size` حجمها بالميغابايت. الفئة `Album` تمثّل ألبوم صور: `name` اسم الألبوم، و`photos` مصفوفة من نمط `Photo`، و`count` كم صورة أُضيفت حتى الآن. الصور تملأ المصفوفة من الخليّة 0، وما بعدها `null`."),
+        ASK("أ. اكتب عمليّة بنائيّة في `Album` تتلقّى اسم الألبوم وأكبر عدد صور `max`. الألبوم الجديد بلا صور. ب. اكتب عمليّة داخليّة `Add` تتلقّى صورة. إذا وُجد مكان، تضيفها وتعيد `true`. وإلّا لا تغيّر شيئًا وتعيد `false`. ج. اكتب عمليّة داخليّة `TotalSize` تعيد مجموع أحجام الصور في الألبوم."),
+        INPUT("أنشأنا ألبومًا فيه مكان لصورتين. أضفنا بالترتيب صورًا حجمها 7، 4، 9 ميغابايت. ماذا تعيد `TotalSize`؟", "11", "الصورتان الأولى والثانية دخلتا: 7 + 4 = 11.\nالصورة الثالثة لم تجد مكانًا، و`Add` أعادت `false`."),
+        MC("وُجد مكان في الألبوم. أيّ أمرين يضيفان الصورة `s` بشكل صحيح؟", ["`photos[count] = s; count++;`", "`count++; photos[count] = s;`", "`photos[photos.Length] = s; count++;`", "`photos[0] = s; count++;`"], 0, "`count` هو أيضًا رقم أوّل خليّة فارغة. نكتب فيها، ثم نزيده.\nإذا زدنا أوّلًا، تبقى خليّة فارغة، والصورة الأخيرة تخرج من الحدود.\n`photos[photos.Length]` خارج حدود المصفوفة دائمًا.\n`photos[0]` يمحو الصورة الأولى في كل إضافة."),
+        TF("حلقة الجمع في `TotalSize` يجب أن تعمل حتى `photos.Length`، حتى لو لم يمتلئ الألبوم.", false, "الخلايا من `count` فصاعدًا قيمتها `null`.\nاستدعاء عمليّة على `null` يوقف البرنامج بخطأ. الحلقة تعمل ما دام `i < count`."),
       ],
-      solution: { idea: "`count` يقوم بعملين: عدد الأغاني، ومكان الإضافة التالية. لذلك كل حلقة على القائمة تتوقّف عنده.", code: `
-        class Song
+      solution: { idea: "`count` يقوم بعملين: عدد الصور، ومكان الإضافة التالية. لذلك كل حلقة على الألبوم تتوقّف عنده.", code: `
+        class Photo
         {
             private string title;
-            private int seconds;
+            private int size;
 
-            public Song(string title, int seconds)
+            public Photo(string title, int size)
             {
                 this.title = title;
-                this.seconds = seconds;
+                this.size = size;
             }
             public string GetTitle() { return title; }
-            public int GetSeconds() { return seconds; }
+            public int GetSize() { return size; }
         }
 
-        class Playlist
+        class Album
         {
             private string name;
-            private Song[] songs;
-            private int count;                 // كم أغنية أُضيفت
+            private Photo[] photos;
+            private int count;                 // كم صورة أُضيفت
 
-            public Playlist(string name, int max)
+            public Album(string name, int max)
             {
                 this.name = name;
-                songs = new Song[max];
+                photos = new Photo[max];
                 count = 0;
             }
 
-            public bool Add(Song s)
+            public bool Add(Photo s)
             {
-                if (count == songs.Length)     // لا مكان
+                if (count == photos.Length)     // لا مكان
                     return false;
-                songs[count] = s;
+                photos[count] = s;
                 count++;
                 return true;
             }
 
-            public int TotalSeconds()
+            public int TotalSize()
             {
                 int sum = 0;
                 for (int i = 0; i < count; i++)
-                    sum = sum + songs[i].GetSeconds();
+                    sum = sum + photos[i].GetSize();
                 return sum;
             }
         }
@@ -266,21 +266,21 @@ export default {
         {
             static void Main()
             {
-                Playlist p = new Playlist("Trip", 2);
-                Console.WriteLine(p.TotalSeconds());
-                Console.WriteLine(p.Add(new Song("A", 200)));
-                Console.WriteLine(p.Add(new Song("B", 180)));
-                Console.WriteLine(p.Add(new Song("C", 240)));
-                Console.WriteLine(p.TotalSeconds());
+                Album p = new Album("Trip", 2);
+                Console.WriteLine(p.TotalSize());
+                Console.WriteLine(p.Add(new Photo("A", 7)));
+                Console.WriteLine(p.Add(new Photo("B", 4)));
+                Console.WriteLine(p.Add(new Photo("C", 9)));
+                Console.WriteLine(p.TotalSize());
             }
-        }`, expect: "0\nTrue\nTrue\nFalse\n380" },
+        }`, expect: "0\nTrue\nTrue\nFalse\n11" },
     },
   },
   "l03-p02": {
     topic: "array-2d", level: 3, skills: ["حلقتان متداخلتان", "ثلاثة عدّادات", "فحص «كل» داخل سطر", "فحص «يوجد» على الأسطر"],
     hint: "في البند 2 يوجد سؤالان معًا: «كل نقطة في السطر» و«يوجد سطر». اكتب أيّ حلقة تجيب عن كل سؤال.",
     asked: "المعطى: مصفوفة ثنائيّة من نقاط ملوّنة، وعمليّات تخبرك بلون كل نقطة. البند 1: هل أعداد الألوان الثلاثة متساوية في كل المصفوفة؟ البند 2: هل يوجد سطر ليس فيه أيّ نقطة من الألوان الثلاثة؟",
-    plan: "1. في البند 1: عدّاد لكل لون، ومرور على كل الخلايا. 2. المقارنة بعد انتهاء المرور كله. 3. في البند 2: افحص كل سطر وحده، وقرّر عنه في نهايته. 4. لا تقرّر أنّه لا يوجد سطر مناسب قبل أن تفحص كل الأسطر.",
+    plan: "1. في البند 1: عدّاد لكل لون، ومرور على كل الخلايا. 2. المقارنة بعد انتهاء المرور كله. 3. في البند 2: ما الذي تعرفه بعد نقطة واحدة؟ وما الذي تعرفه بعد سطر كامل؟ 4. لا تقرّر أنّه لا يوجد سطر مناسب قبل أن تفحص كل الأسطر.",
     why: "«كل» و«يوجد» عكس بعضهما. لإثبات «يوجد» يكفي سطر واحد، ولإلغاء «كل» تكفي نقطة واحدة.",
     after: {
       b12: { trap: "عدّ النقاط «الأخرى» مع الألوان، أو طلب نفس العدد في كل سطر. الشرط على المصفوفة كلها." },
@@ -375,8 +375,8 @@ export default {
     cases: { title: "الناتج عشوائي، لكن هذه النتائج ثابتة", rows: [
       ["Generate(1).Length", "1", "أصغر قيمة مسموحة للكِبَر"],
       ["new PairOfNums(4, 40).EndStart()", "True", "عدد من رقم واحد: رقمه هو الأوّل وهو الأخير"],
-      ["Generate(200): !EndStart()", "0", "كم كائنًا من 200 لا يحقّق شرط الزوج", { run: "PairOfNums[] a = Generate(200); int bad = 0; for (int i = 0; i < a.Length; i++) if (!a[i].EndStart()) bad++; Console.Write(bad);" }],
-      ["Generate(200): num < 1 || num > 1000", "0", "كم عددًا خرج من المجال المطلوب", { run: "PairOfNums[] a = Generate(200); int bad = 0; for (int i = 0; i < a.Length; i++) { if (a[i].GetNum1() < 1 || a[i].GetNum1() > 1000) bad++; if (a[i].GetNum2() < 1 || a[i].GetNum2() > 1000) bad++; } Console.Write(bad);" }],
+      ["من 200 كائن: كم كائنًا ليس زوج «نهاية-بداية»؟", "0", "كم كائنًا من 200 لا يحقّق شرط الزوج", { run: "PairOfNums[] a = Generate(200); int bad = 0; for (int i = 0; i < a.Length; i++) if (!a[i].EndStart()) bad++; Console.Write(bad);" }],
+      ["من 200 كائن: كم عددًا أصغر من 1 أو أكبر من 1000؟", "0", "كم عددًا خرج من المجال المطلوب", { run: "PairOfNums[] a = Generate(200); int bad = 0; for (int i = 0; i < a.Length; i++) { if (a[i].GetNum1() < 1 || a[i].GetNum1() > 1000) bad++; if (a[i].GetNum2() < 1 || a[i].GetNum2() > 1000) bad++; } Console.Write(bad);" }],
     ] },
     alt: { idea: "حلقة واحدة بدل حلقتين: `i` هو عدد الخلايا التي امتلأت، ويزيد فقط عندما يكون الزوج مناسبًا.", code: `
       class PairOfNums

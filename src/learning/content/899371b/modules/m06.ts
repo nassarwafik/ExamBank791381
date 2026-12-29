@@ -752,7 +752,7 @@ const m06: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1001,7 +1001,7 @@ const m06: ContentModule = {
                 "prompt": "ثلاثة زبائن: الأوّل منتجان بالأسعار 100، 60؛ الثاني 3 منتجات بالأسعار 40، 60، 50؛ الثالث منتج واحد بسعر 20. كم زبونًا يجب أن يدفع رسوم التوصيل؟",
                 "answer": "2",
                 "feedback": {
-                  "explanation": "الأوّل: 100 + 60 = 160 — أكبر من 150، لا يدفع.\nالثاني: 150 — ليس أكبر من 150، يدفع.\nالثالث: 20 — يدفع.\nإذن 2 يدفعون.\n\nالإجابة في دفتر الامتحان: ⁦Check⁩: حلقة استقبال وجمع، ثم ⁦return sum > 150;⁩. ⁦CheckAll⁩: حلقة 850 دورة، ثم طباعة ⁦count⁩ بعدها.\n\nخطأ شائع: تعريف ⁦sum⁩ خارج ⁦Check⁩ بلا إعادته إلى 0. عندها يبدأ الزبون الثاني من مجموع الزبون الأوّل.\n\nكيف تتحقّق؟ اعكس ترتيب الزبائن الثلاثة في المُدخَل. الناتج يجب أن يبقى نفسه.\n\n### الحل المقترح: برنامج كامل\n⁦Check(n)⁩: حلقة ⁦n⁩ مرّات، نستقبل كل سعر ونجمعه، ثم ⁦return sum > 150;⁩. ⁦CheckAll⁩: حلقة على الزبائن؛ لكل زبون نستقبل ⁦n⁩ ونستدعي ⁦Check(n)⁩؛ إذا أعادت ⁦false⁩ نزيد العدّاد، وفي النهاية نطبعه. المُدخَل للتجربة: عدد المنتجات ثم الأسعار، كلٌّ في سطر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nstatic int customers = 850;   // عدد الزبائن في الامتحان، والعمليّة الرئيسيّة تغيّره للتجربة\n\n// البند 1: تستقبل أسعار المنتجات، وتُعيد صحيح إذا كان المجموع أكبر من 150، أي التوصيل مجّاني\nstatic bool Check(int n)\n{\n    double sum = 0;\n    for (int i = 0; i < n; i++)\n    {\n        double price = double.Parse(Console.ReadLine());\n        sum = sum + price;\n    }\n    return sum > 150;\n}\n\n// البند 2: تطبع عدد الزبائن الذين يدفعون رسوم التوصيل\nstatic void CheckAll()\n{\n    int count = 0;\n    for (int i = 0; i < customers; i++)\n    {\n        int n = int.Parse(Console.ReadLine());   // عدد المنتجات لهذا الزبون\n        if (!Check(n))\n            count++;\n    }\n    Console.WriteLine(count);\n}\n\nstatic void Main()\n{\n    customers = 3;     // للتجربة فقط: 3 زبائن بدل 850\n    CheckAll();        // 2\n}\n```"
+                  "explanation": "الأوّل: 100 + 60 = 160 — أكبر من 150، لا يدفع.\nالثاني: 150 — ليس أكبر من 150، يدفع.\nالثالث: 20 — يدفع.\nإذن 2 يدفعون.\n\nالإجابة في دفتر الامتحان: ⁦Check⁩: حلقة استقبال وجمع، ثم ⁦return sum > 150;⁩. ⁦CheckAll⁩: حلقة 850 دورة، ثم طباعة ⁦count⁩ بعدها.\n\nخطأ شائع: تعريف ⁦sum⁩ خارج ⁦Check⁩ بلا إعادته إلى 0. عندها يبدأ الزبون الثاني من مجموع الزبون الأوّل.\n\nكيف تتحقّق؟ اعكس ترتيب الزبائن الثلاثة في المُدخَل. الناتج يجب أن يبقى نفسه.\n\n### الحل المقترح: برنامج كامل\n⁦Check(n)⁩: حلقة ⁦n⁩ مرّات، نستقبل كل سعر ونجمعه، ثم ⁦return sum > 150;⁩. ⁦CheckAll⁩: حلقة على الزبائن؛ لكل زبون نستقبل ⁦n⁩ ونستدعي ⁦Check(n)⁩؛ إذا أعادت ⁦false⁩ نزيد العدّاد، وفي النهاية نطبعه. المُدخَل للتجربة: عدد المنتجات ثم الأسعار، كلٌّ في سطر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nstatic int customers = 850;   // عدد الزبائن في الامتحان، والعمليّة الرئيسيّة تغيّره للتجربة\n\n// البند 1: تستقبل أسعار المنتجات، وتُعيد صحيح إذا كان المجموع أكبر من 150، أي التوصيل مجّاني\nstatic bool Check(int n)\n{\n    double sum = 0;\n    for (int i = 0; i < n; i++)\n    {\n        double price = double.Parse(Console.ReadLine());\n        sum = sum + price;\n    }\n    return sum > 150;\n}\n\n// البند 2: تطبع عدد الزبائن الذين يدفعون رسوم التوصيل\nstatic void CheckAll()\n{\n    int count = 0;\n    for (int i = 0; i < customers; i++)\n    {\n        int n = int.Parse(Console.ReadLine());   // عدد المنتجات لهذا الزبون\n        if (!Check(n))\n            count++;\n    }\n    Console.WriteLine(count);\n}\n\nstatic void Main()\n{\n    customers = 3;     // للتجربة فقط: 3 زبائن بدل 850\n    CheckAll();        // 2\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه المدخلات. في كل سطر ثلاثة زبائن: عدد المنتجات ثم الأسعار\n1 ⏎ 10 ⏎ 2 ⏎ 75 ⏎ 74 ⏎ 3 ⏎ 50 ⏎ 50 ⏎ 49\t3\tكل المجاميع تحت الحدّ، ولو بشيكل واحد\n1 ⏎ 150.5 ⏎ 1 ⏎ 151 ⏎ 1 ⏎ 900\t0\tكل المجاميع فوق الحدّ، ولو بنصف شيكل\n2 ⏎ 100 ⏎ 70 ⏎ 1 ⏎ 5 ⏎ 2 ⏎ 100 ⏎ 70\t1\tزبون صغير بين زبونين كبيرين: المجموع يجب أن يبدأ من 0 لكل زبون"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1033,39 +1033,6 @@ const m06: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m06-l02-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه المدخلات. في كل سطر ثلاثة زبائن: عدد المنتجات ثم الأسعار",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "1 ⏎ 10 ⏎ 2 ⏎ 75 ⏎ 74 ⏎ 3 ⏎ 50 ⏎ 50 ⏎ 49",
-                  "3",
-                  "كل المجاميع تحت الحدّ، ولو بشيكل واحد"
-                ],
-                [
-                  "1 ⏎ 150.5 ⏎ 1 ⏎ 151 ⏎ 1 ⏎ 900",
-                  "0",
-                  "كل المجاميع فوق الحدّ، ولو بنصف شيكل"
-                ],
-                [
-                  "2 ⏎ 100 ⏎ 70 ⏎ 1 ⏎ 5 ⏎ 2 ⏎ 100 ⏎ 70",
-                  "1",
-                  "زبون صغير بين زبونين كبيرين: المجموع يجب أن يبدأ من 0 لكل زبون"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m06-l02-p02-b09",
               "type": "heading",
               "level": 3,
@@ -1079,7 +1046,7 @@ const m06: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1365,7 +1332,7 @@ const m06: ContentModule = {
                 "prompt": "مثال الطباعة في السؤال (10,20,15 بترتيب منصّة القفز، جاكوزي، ساونا) يمكن أن يحدث فعلًا.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "كل من يُسمح له بالجاكوزي (16 فما فوق) يُسمح له أيضًا بمنصّة القفز (12 فما فوق).\nلذلك عدد زوّار الجاكوزي لا يمكن أن يكون أكبر من عدد زوّار منصّة القفز، وعدد زوّار الساونا لا يمكن أن يكون أكبر من عدد زوّار الجاكوزي.\nالمثال في السؤال يُظهر فقط شكل الطباعة (أعداد مفصولة بفواصل).\n\nخطأ شائع: البحث عن أعمار تعطي هذا الناتج بدل المقارنة بين الحدود. قارن أوّلًا: من يدخل الجاكوزي، أين يدخل أيضًا؟\n\n### الحل المقترح: برنامج كامل\n⁦CheckAge⁩: مصفوفة ⁦new int[3]⁩ ونضع 1 في كل خليّة يحقّق العمر شرطها. ⁦Count⁩: ثلاثة عدّادات (مصفوفة ⁦sum⁩ بِكِبَر 3)؛ نستقبل عمرًا، وما دام يُسمح له بمرفق نضيف مصفوفته إلى العدّادات ونستقبل العمر التالي. في النهاية نطبع العدّادات مفصولة بفواصل. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند 1: 1 لكل مرفق مسموح، 0 لغير المسموح. الخلايا: 0 منصّة القفز، 1 جاكوزي، 2 ساونا\nstatic int[] CheckAge(int age)\n{\n    int[] a = new int[3];\n    if (age >= 12) a[0] = 1;\n    if (age >= 16) a[1] = 1;\n    if (age >= 18) a[2] = 1;\n    return a;\n}\n\n// البند 2: تستقبل الأعمار حتى زائر لا يُسمح له بأيّ مرفق، وتطبع عدد الزوّار لكل مرفق\nstatic void Count()\n{\n    int[] sum = new int[3];\n    int age = int.Parse(Console.ReadLine());\n    int[] a = CheckAge(age);\n    while (a[0] == 1 || a[1] == 1 || a[2] == 1)\n    {\n        for (int i = 0; i < 3; i++)\n            sum[i] = sum[i] + a[i];\n        age = int.Parse(Console.ReadLine());\n        a = CheckAge(age);\n    }\n    Console.WriteLine(sum[0] + \",\" + sum[1] + \",\" + sum[2]);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(string.Join(\", \", CheckAge(17)));   // 1, 1, 0\n    Count();                                              // المُدخَل: 20 13 17 30 15 8  ←  5,3,2\n}\n```"
+                  "explanation": "كل من يُسمح له بالجاكوزي (16 فما فوق) يُسمح له أيضًا بمنصّة القفز (12 فما فوق).\nلذلك عدد زوّار الجاكوزي لا يمكن أن يكون أكبر من عدد زوّار منصّة القفز، وعدد زوّار الساونا لا يمكن أن يكون أكبر من عدد زوّار الجاكوزي.\nالمثال في السؤال يُظهر فقط شكل الطباعة (أعداد مفصولة بفواصل).\n\nخطأ شائع: البحث عن أعمار تعطي هذا الناتج بدل المقارنة بين الحدود. قارن أوّلًا: من يدخل الجاكوزي، أين يدخل أيضًا؟\n\n### الحل المقترح: برنامج كامل\n⁦CheckAge⁩: مصفوفة ⁦new int[3]⁩ ونضع 1 في كل خليّة يحقّق العمر شرطها. ⁦Count⁩: ثلاثة عدّادات (مصفوفة ⁦sum⁩ بِكِبَر 3)؛ نستقبل عمرًا، وما دام يُسمح له بمرفق نضيف مصفوفته إلى العدّادات ونستقبل العمر التالي. في النهاية نطبع العدّادات مفصولة بفواصل. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند 1: 1 لكل مرفق مسموح، 0 لغير المسموح. الخلايا: 0 منصّة القفز، 1 جاكوزي، 2 ساونا\nstatic int[] CheckAge(int age)\n{\n    int[] a = new int[3];\n    if (age >= 12) a[0] = 1;\n    if (age >= 16) a[1] = 1;\n    if (age >= 18) a[2] = 1;\n    return a;\n}\n\n// البند 2: تستقبل الأعمار حتى زائر لا يُسمح له بأيّ مرفق، وتطبع عدد الزوّار لكل مرفق\nstatic void Count()\n{\n    int[] sum = new int[3];\n    int age = int.Parse(Console.ReadLine());\n    int[] a = CheckAge(age);\n    while (a[0] == 1 || a[1] == 1 || a[2] == 1)\n    {\n        for (int i = 0; i < 3; i++)\n            sum[i] = sum[i] + a[i];\n        age = int.Parse(Console.ReadLine());\n        a = CheckAge(age);\n    }\n    Console.WriteLine(sum[0] + \",\" + sum[1] + \",\" + sum[2]);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(string.Join(\", \", CheckAge(17)));   // 1, 1, 0\n    Count();                                              // المُدخَل: 20 13 17 30 15 8  ←  5,3,2\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب ⁦CheckAge⁩ على هذه الأعمار\nstring.Join(\", \", CheckAge(11))\t0, 0, 0\tسنة واحدة تحت أصغر حدّ\nstring.Join(\", \", CheckAge(12))\t1, 0, 0\tالحدّ نفسه داخل المجال\nstring.Join(\", \", CheckAge(15))\t1, 0, 0\tسنة واحدة تحت الحدّ الثاني\nstring.Join(\", \", CheckAge(18))\t1, 1, 1\tأصغر عمر يناسبه كل شيء"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1383,44 +1350,6 @@ const m06: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m06-l02-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب ⁦CheckAge⁩ على هذه الأعمار",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "string.Join(\", \", CheckAge(11))",
-                  "0, 0, 0",
-                  "سنة واحدة تحت أصغر حدّ"
-                ],
-                [
-                  "string.Join(\", \", CheckAge(12))",
-                  "1, 0, 0",
-                  "الحدّ نفسه داخل المجال"
-                ],
-                [
-                  "string.Join(\", \", CheckAge(15))",
-                  "1, 0, 0",
-                  "سنة واحدة تحت الحدّ الثاني"
-                ],
-                [
-                  "string.Join(\", \", CheckAge(18))",
-                  "1, 1, 1",
-                  "أصغر عمر يناسبه كل شيء"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m06-l02-p03-b11",
               "type": "heading",
               "level": 3,
@@ -1434,7 +1363,7 @@ const m06: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1925,7 +1854,7 @@ const m06: ContentModule = {
                 "prompt": "الطلّاب في الصفّ: أحمد (90، 80، 88)، سارة (85، 85)، عمر (70، 95، 80). العمليّة ⁦PrintExcellent⁩ تطبع اسمين: أحمد وسارة.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "أحمد: المعدّل 86 — متفوّق.\nسارة: 85 + 85 = 170، و 170 / 2 = 85 — متفوّقة (85 فما فوق).\nعمر: 70 + 95 + 80 = 245، و 245 / 3 ≈ 81.67 — ليس متفوّقًا.\nإذن تُطبع أحمد وسارة.\n\nالإجابة في دفتر الامتحان: حلقة على ⁦array⁩، وفيها ⁦if (array[i].IsExcellent()) Console.WriteLine(array[i].GetStuName());⁩.\n\nخطأ شائع: كتابة ⁦array[i].stuName⁩ خارج الفئة. الصفة خاصّة، والبرنامج لا يُترجَم.\n\nكيف تتحقّق؟ جرّب صفًّا ليس فيه أيّ طالب متفوّق: يجب ألّا يُطبع شيء.\n\n### الحل المقترح: برنامج كامل\nالعمليّة البنائيّة: ⁦stuName = name;⁩ و ⁦subArray = new Subject[num];⁩. ⁦IsExcellent⁩: ⁦return Average() >= 85;⁩. ⁦PrintExcellent⁩: نمرّ على المصفوفة ونطبع ⁦GetStuName()⁩ لكل طالب ⁦IsExcellent()⁩ له صحيح. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Subject\n{\n    private string subName;\n    private int grade;          // بين 0 و 100\n\n    public Subject(string subName, int grade)\n    {\n        this.subName = subName;\n        this.grade = grade;\n    }\n    public string GetSubName() { return subName; }\n    public int GetGrade() { return grade; }\n}\n\nclass ReportCard\n{\n    private string stuName;\n    private Subject[] subArray;\n\n    // البند أ: العمليّة البنائيّة — مصفوفة فارغة بِكِبَر عدد المواضيع\n    public ReportCard(string name, int num)\n    {\n        stuName = name;\n        subArray = new Subject[num];\n    }\n\n    public string GetStuName() { return stuName; }\n    public Subject[] GetSubArray() { return subArray; }\n    public void SetSubArray(Subject[] subArray) { this.subArray = subArray; }\n\n    // معطاة في الامتحان — كتبناها لكي يعمل البرنامج\n    public double Average()\n    {\n        double sum = 0;\n        for (int i = 0; i < subArray.Length; i++)\n            sum = sum + subArray[i].GetGrade();\n        return sum / subArray.Length;\n    }\n\n    // البند ب: المتفوّق معدّله 85 فما فوق\n    public bool IsExcellent()\n    {\n        return Average() >= 85;\n    }\n}\n\nclass Program\n{\n    // البند ج: تطبع أسماء الطلّاب المتفوّقين\n    static void PrintExcellent(ReportCard[] array)\n    {\n        for (int i = 0; i < array.Length; i++)\n        {\n            if (array[i].IsExcellent())\n                Console.WriteLine(array[i].GetStuName());\n        }\n    }\n\n    static void Main()\n    {\n        ReportCard r1 = new ReportCard(\"أحمد\", 3);\n        r1.SetSubArray(new Subject[] { new Subject(\"رياضيات\", 90), new Subject(\"لغة\", 80), new Subject(\"علوم\", 88) });\n        ReportCard r2 = new ReportCard(\"سارة\", 2);\n        r2.SetSubArray(new Subject[] { new Subject(\"رياضيات\", 85), new Subject(\"لغة\", 85) });\n        ReportCard r3 = new ReportCard(\"عمر\", 3);\n        r3.SetSubArray(new Subject[] { new Subject(\"رياضيات\", 70), new Subject(\"لغة\", 95), new Subject(\"علوم\", 80) });\n\n        Console.WriteLine(r1.Average());              // 86\n        PrintExcellent(new ReportCard[] { r1, r2, r3 });  // أحمد، سارة\n    }\n}\n```"
+                  "explanation": "أحمد: المعدّل 86 — متفوّق.\nسارة: 85 + 85 = 170، و 170 / 2 = 85 — متفوّقة (85 فما فوق).\nعمر: 70 + 95 + 80 = 245، و 245 / 3 ≈ 81.67 — ليس متفوّقًا.\nإذن تُطبع أحمد وسارة.\n\nالإجابة في دفتر الامتحان: حلقة على ⁦array⁩، وفيها ⁦if (array[i].IsExcellent()) Console.WriteLine(array[i].GetStuName());⁩.\n\nخطأ شائع: كتابة ⁦array[i].stuName⁩ خارج الفئة. الصفة خاصّة، والبرنامج لا يُترجَم.\n\nكيف تتحقّق؟ جرّب صفًّا ليس فيه أيّ طالب متفوّق: يجب ألّا يُطبع شيء.\n\n### الحل المقترح: برنامج كامل\nالعمليّة البنائيّة: ⁦stuName = name;⁩ و ⁦subArray = new Subject[num];⁩. ⁦IsExcellent⁩: ⁦return Average() >= 85;⁩. ⁦PrintExcellent⁩: نمرّ على المصفوفة ونطبع ⁦GetStuName()⁩ لكل طالب ⁦IsExcellent()⁩ له صحيح. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Subject\n{\n    private string subName;\n    private int grade;          // بين 0 و 100\n\n    public Subject(string subName, int grade)\n    {\n        this.subName = subName;\n        this.grade = grade;\n    }\n    public string GetSubName() { return subName; }\n    public int GetGrade() { return grade; }\n}\n\nclass ReportCard\n{\n    private string stuName;\n    private Subject[] subArray;\n\n    // البند أ: العمليّة البنائيّة — مصفوفة فارغة بِكِبَر عدد المواضيع\n    public ReportCard(string name, int num)\n    {\n        stuName = name;\n        subArray = new Subject[num];\n    }\n\n    public string GetStuName() { return stuName; }\n    public Subject[] GetSubArray() { return subArray; }\n    public void SetSubArray(Subject[] subArray) { this.subArray = subArray; }\n\n    // معطاة في الامتحان — كتبناها لكي يعمل البرنامج\n    public double Average()\n    {\n        double sum = 0;\n        for (int i = 0; i < subArray.Length; i++)\n            sum = sum + subArray[i].GetGrade();\n        return sum / subArray.Length;\n    }\n\n    // البند ب: المتفوّق معدّله 85 فما فوق\n    public bool IsExcellent()\n    {\n        return Average() >= 85;\n    }\n}\n\nclass Program\n{\n    // البند ج: تطبع أسماء الطلّاب المتفوّقين\n    static void PrintExcellent(ReportCard[] array)\n    {\n        for (int i = 0; i < array.Length; i++)\n        {\n            if (array[i].IsExcellent())\n                Console.WriteLine(array[i].GetStuName());\n        }\n    }\n\n    static void Main()\n    {\n        ReportCard r1 = new ReportCard(\"أحمد\", 3);\n        r1.SetSubArray(new Subject[] { new Subject(\"رياضيات\", 90), new Subject(\"لغة\", 80), new Subject(\"علوم\", 88) });\n        ReportCard r2 = new ReportCard(\"سارة\", 2);\n        r2.SetSubArray(new Subject[] { new Subject(\"رياضيات\", 85), new Subject(\"لغة\", 85) });\n        ReportCard r3 = new ReportCard(\"عمر\", 3);\n        r3.SetSubArray(new Subject[] { new Subject(\"رياضيات\", 70), new Subject(\"لغة\", 95), new Subject(\"علوم\", 80) });\n\n        Console.WriteLine(r1.Average());              // 86\n        PrintExcellent(new ReportCard[] { r1, r2, r3 });  // أحمد، سارة\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦r = new ReportCard(\"Nur\", 2)⁩\nr.GetSubArray().Length\t2\tالعمليّة البنائيّة أنشأت مصفوفة بالكِبَر المطلوب\nr.GetSubArray()[0] == null\tTrue\tالمصفوفة الجديدة فارغة: لا يوجد فيها كائنات بعد\nr.SetSubArray(new Subject[] { new Subject(\"A\", 85), new Subject(\"B\", 84) }); r.IsExcellent()\tFalse\tالمعدّل 84.5: لا نقرّبه إلى أعلى\nr.SetSubArray(new Subject[] { new Subject(\"A\", 100), new Subject(\"B\", 71) }); r.IsExcellent()\tTrue\tعلامة منخفضة واحدة لا تمنع التفوّق: المهمّ هو المعدّل"
                 }
               },
               "origin": "teacher-enrichment"
@@ -2006,44 +1935,6 @@ const m06: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m06-l03-p01-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦r = new ReportCard(\"Nur\", 2)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "r.GetSubArray().Length",
-                  "2",
-                  "العمليّة البنائيّة أنشأت مصفوفة بالكِبَر المطلوب"
-                ],
-                [
-                  "r.GetSubArray()[0] == null",
-                  "True",
-                  "المصفوفة الجديدة فارغة: لا يوجد فيها كائنات بعد"
-                ],
-                [
-                  "r.SetSubArray(new Subject[] { new Subject(\"A\", 85), new Subject(\"B\", 84) }); r.IsExcellent()",
-                  "False",
-                  "المعدّل 84.5: لا نقرّبه إلى أعلى"
-                ],
-                [
-                  "r.SetSubArray(new Subject[] { new Subject(\"A\", 100), new Subject(\"B\", 71) }); r.IsExcellent()",
-                  "True",
-                  "علامة منخفضة واحدة لا تمنع التفوّق: المهمّ هو المعدّل"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m06-l03-p01-b15",
               "type": "heading",
               "level": 3,
@@ -2057,7 +1948,7 @@ const m06: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2469,7 +2360,7 @@ const m06: ContentModule = {
                     "text": "المعطى: مصفوفة ثنائيّة من نقاط ملوّنة، وعمليّات تخبرك بلون كل نقطة. البند 1: هل أعداد الألوان الثلاثة متساوية في كل المصفوفة؟ البند 2: هل يوجد سطر ليس فيه أيّ نقطة من الألوان الثلاثة؟"
                   },
                   {
-                    "text": "1. في البند 1: عدّاد لكل لون، ومرور على كل الخلايا. 2. المقارنة بعد انتهاء المرور كله. 3. في البند 2: افحص كل سطر وحده، وقرّر عنه في نهايته. 4. لا تقرّر أنّه لا يوجد سطر مناسب قبل أن تفحص كل الأسطر."
+                    "text": "1. في البند 1: عدّاد لكل لون، ومرور على كل الخلايا. 2. المقارنة بعد انتهاء المرور كله. 3. في البند 2: ما الذي تعرفه بعد نقطة واحدة؟ وما الذي تعرفه بعد سطر كامل؟ 4. لا تقرّر أنّه لا يوجد سطر مناسب قبل أن تفحص كل الأسطر."
                   }
                 ],
                 "why": {
@@ -2574,7 +2465,7 @@ const m06: ContentModule = {
                   "خطأ"
                 ],
                 "feedback": {
-                  "explanation": "السطر 0: فيه نقطة حمراء — ليس كل نقاطه «أخرى».\nالسطر 1: فيه نقطة خضراء — ليس كل نقاطه «أخرى».\nلا يوجد سطر كل نقاطه «أخرى»، إذن false.\n\nخطأ شائع: الخلط بين سطر وعمود، أو الاكتفاء بنقطة واحدة «أخرى» في السطر.\n\n### الحل المقترح: برنامج كامل\n⁦IsBalanced⁩: حلقتان متداخلتان على ⁦arr.GetLength(0)⁩ و ⁦arr.GetLength(1)⁩، ثلاثة عدّادات، ثم ⁦return r == g && g == b;⁩. ⁦AllOthers⁩: لكل سطر متغيّر ⁦ok⁩؛ إذا بقي صحيحًا بعد السطر نُعيد ⁦true⁩. كتبنا ⁦IsRed⁩ وأخواتها المعطاة لكي يعمل البرنامج. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Pixel\n{\n    private int red, green, blue;   // كلٌّ من 0 حتى 255\n\n    public Pixel(int red, int green, int blue)\n    {\n        this.red = red; this.green = green; this.blue = blue;\n    }\n    // معطاة في الامتحان — كتبناها لكي يعمل البرنامج، بالألوان الصافية\n    public bool IsRed() { return red == 255 && green == 0 && blue == 0; }\n    public bool IsGreen() { return red == 0 && green == 255 && blue == 0; }\n    public bool IsBlue() { return red == 0 && green == 0 && blue == 255; }\n    public bool IsOther() { return !IsRed() && !IsGreen() && !IsBlue(); }\n}\n\nclass Structure\n{\n    private Pixel[,] arr;   // مصفوفة مربّعة\n\n    public Structure(Pixel[,] arr) { this.arr = arr; }\n\n    // البند 1: عدد الأحمر يساوي عدد الأخضر ويساوي عدد الأزرق\n    public bool IsBalanced()\n    {\n        int r = 0, g = 0, b = 0;\n        for (int i = 0; i < arr.GetLength(0); i++)\n        {\n            for (int j = 0; j < arr.GetLength(1); j++)\n            {\n                if (arr[i, j].IsRed()) r++;\n                if (arr[i, j].IsGreen()) g++;\n                if (arr[i, j].IsBlue()) b++;\n            }\n        }\n        return r == g && g == b;\n    }\n\n    // البند 2: هل يوجد سطر كل نقاطه بلون آخر؟\n    public bool AllOthers()\n    {\n        for (int i = 0; i < arr.GetLength(0); i++)\n        {\n            bool ok = true;\n            for (int j = 0; j < arr.GetLength(1); j++)\n            {\n                if (!arr[i, j].IsOther())\n                    ok = false;\n            }\n            if (ok)\n                return true;\n        }\n        return false;\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Pixel R = new Pixel(255, 0, 0), G = new Pixel(0, 255, 0), B = new Pixel(0, 0, 255), O = new Pixel(255, 255, 0);\n        Structure s1 = new Structure(new Pixel[,] { { R, G, B }, { O, O, O }, { R, B, G } });\n        Console.WriteLine(s1.IsBalanced() + \" \" + s1.AllOthers());   // True True\n        Structure s2 = new Structure(new Pixel[,] { { O, O }, { O, O } });\n        Console.WriteLine(s2.IsBalanced());                          // True\n        Structure s3 = new Structure(new Pixel[,] { { R, O }, { O, G } });\n        Console.WriteLine(s3.IsBalanced() + \" \" + s3.AllOthers());   // False False\n    }\n}\n```"
+                  "explanation": "السطر 0: فيه نقطة حمراء — ليس كل نقاطه «أخرى».\nالسطر 1: فيه نقطة خضراء — ليس كل نقاطه «أخرى».\nلا يوجد سطر كل نقاطه «أخرى»، إذن false.\n\nخطأ شائع: الخلط بين سطر وعمود، أو الاكتفاء بنقطة واحدة «أخرى» في السطر.\n\n### الحل المقترح: برنامج كامل\n⁦IsBalanced⁩: حلقتان متداخلتان على ⁦arr.GetLength(0)⁩ و ⁦arr.GetLength(1)⁩، ثلاثة عدّادات، ثم ⁦return r == g && g == b;⁩. ⁦AllOthers⁩: لكل سطر متغيّر ⁦ok⁩؛ إذا بقي صحيحًا بعد السطر نُعيد ⁦true⁩. كتبنا ⁦IsRed⁩ وأخواتها المعطاة لكي يعمل البرنامج. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Pixel\n{\n    private int red, green, blue;   // كلٌّ من 0 حتى 255\n\n    public Pixel(int red, int green, int blue)\n    {\n        this.red = red; this.green = green; this.blue = blue;\n    }\n    // معطاة في الامتحان — كتبناها لكي يعمل البرنامج، بالألوان الصافية\n    public bool IsRed() { return red == 255 && green == 0 && blue == 0; }\n    public bool IsGreen() { return red == 0 && green == 255 && blue == 0; }\n    public bool IsBlue() { return red == 0 && green == 0 && blue == 255; }\n    public bool IsOther() { return !IsRed() && !IsGreen() && !IsBlue(); }\n}\n\nclass Structure\n{\n    private Pixel[,] arr;   // مصفوفة مربّعة\n\n    public Structure(Pixel[,] arr) { this.arr = arr; }\n\n    // البند 1: عدد الأحمر يساوي عدد الأخضر ويساوي عدد الأزرق\n    public bool IsBalanced()\n    {\n        int r = 0, g = 0, b = 0;\n        for (int i = 0; i < arr.GetLength(0); i++)\n        {\n            for (int j = 0; j < arr.GetLength(1); j++)\n            {\n                if (arr[i, j].IsRed()) r++;\n                if (arr[i, j].IsGreen()) g++;\n                if (arr[i, j].IsBlue()) b++;\n            }\n        }\n        return r == g && g == b;\n    }\n\n    // البند 2: هل يوجد سطر كل نقاطه بلون آخر؟\n    public bool AllOthers()\n    {\n        for (int i = 0; i < arr.GetLength(0); i++)\n        {\n            bool ok = true;\n            for (int j = 0; j < arr.GetLength(1); j++)\n            {\n                if (!arr[i, j].IsOther())\n                    ok = false;\n            }\n            if (ok)\n                return true;\n        }\n        return false;\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Pixel R = new Pixel(255, 0, 0), G = new Pixel(0, 255, 0), B = new Pixel(0, 0, 255), O = new Pixel(255, 255, 0);\n        Structure s1 = new Structure(new Pixel[,] { { R, G, B }, { O, O, O }, { R, B, G } });\n        Console.WriteLine(s1.IsBalanced() + \" \" + s1.AllOthers());   // True True\n        Structure s2 = new Structure(new Pixel[,] { { O, O }, { O, O } });\n        Console.WriteLine(s2.IsBalanced());                          // True\n        Structure s3 = new Structure(new Pixel[,] { { R, O }, { O, G } });\n        Console.WriteLine(s3.IsBalanced() + \" \" + s3.AllOthers());   // False False\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. ⁦R⁩ أحمر، ⁦G⁩ أخضر، ⁦B⁩ أزرق، ⁦O⁩ لون آخر\nnew Structure(new Pixel[,] { { R } }).IsBalanced()\tFalse\tخليّة واحدة: لون واحد يظهر والباقي لا\nnew Structure(new Pixel[,] { { R, G }, { B, B } }).IsBalanced()\tFalse\tالأحمر والأخضر متساويان، لكن الأزرق أكثر\nnew Structure(new Pixel[,] { { O } }).AllOthers()\tTrue\tأصغر مصفوفة ممكنة\nnew Structure(new Pixel[,] { { R, O }, { O, O } }).AllOthers()\tTrue\tالسطر المناسب هو الأخير\nnew Structure(new Pixel[,] { { O, R }, { O, G } }).AllOthers()\tFalse\tعمود كامل من لون آخر، وليس سطرًا"
                 }
               },
               "origin": "teacher-enrichment"
@@ -2599,49 +2490,6 @@ const m06: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m06-l03-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. ⁦R⁩ أحمر، ⁦G⁩ أخضر، ⁦B⁩ أزرق، ⁦O⁩ لون آخر",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "new Structure(new Pixel[,] { { R } }).IsBalanced()",
-                  "False",
-                  "خليّة واحدة: لون واحد يظهر والباقي لا"
-                ],
-                [
-                  "new Structure(new Pixel[,] { { R, G }, { B, B } }).IsBalanced()",
-                  "False",
-                  "الأحمر والأخضر متساويان، لكن الأزرق أكثر"
-                ],
-                [
-                  "new Structure(new Pixel[,] { { O } }).AllOthers()",
-                  "True",
-                  "أصغر مصفوفة ممكنة"
-                ],
-                [
-                  "new Structure(new Pixel[,] { { R, O }, { O, O } }).AllOthers()",
-                  "True",
-                  "السطر المناسب هو الأخير"
-                ],
-                [
-                  "new Structure(new Pixel[,] { { O, R }, { O, G } }).AllOthers()",
-                  "False",
-                  "عمود كامل من لون آخر، وليس سطرًا"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m06-l03-p02-b17",
               "type": "heading",
               "level": 3,
@@ -2655,7 +2503,7 @@ const m06: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -3051,48 +2899,10 @@ const m06: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "يجب أن نقترع مرّة واحدة على الأقلّ، ونكرّر حتى يخرج زوج «نهاية-بداية» — هذا بالضبط ⁦do … while (!p.EndStart())⁩.\nترك الخليّة فارغة أو الانتقال إلى الخليّة التالية يخالف «لكل خليّة … تستمرّ حتى يُحصل على زوج».\n⁦while (p.EndStart())⁩ عكس الشرط: يكرّر عندما يكون الزوج صحيحًا.\n\nالإجابة في دفتر الامتحان: ⁦for⁩ على الخلايا، وفيها ⁦do { p = new PairOfNums(rnd.Next(1, 1001), rnd.Next(1, 1001)); } while (!p.EndStart());⁩ ثم ⁦arr[i] = p;⁩.\n\nخطأ شائع: اقتراع العددين قبل ⁦do⁩ فقط. عندها الزوج لا يتغيّر داخل الحلقة، وإذا لم يكن مناسبًا لا تنتهي الحلقة.\n\nكيف تتحقّق؟ بعد الاستدعاء مرّ على المصفوفة واستدعِ ⁦EndStart()⁩ لكل كائن. كل النتائج يجب أن تكون ⁦True⁩.\n\n### الحل المقترح: برنامج كامل\nلكل خليّة: حلقة ⁦do … while⁩ تقترع عددين بـ ⁦rnd.Next(1, 1001)⁩ وتنشئ منهما ⁦PairOfNums⁩، حتى تُعيد ⁦EndStart()⁩ القيمة ⁦true⁩. ثم نضع الكائن في الخليّة. كتبنا ⁦EndStart⁩ المعطاة لكي يعمل البرنامج: الرقم الأوّل — نقسم على 10 حتى يبقى رقم واحد؛ الرقم الأخير — ⁦% 10⁩. ناتج البرنامج يتغيّر في كل تشغيل لأنّه عشوائي. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass PairOfNums\n{\n    private int num1;\n    private int num2;\n\n    public PairOfNums(int num1, int num2)\n    {\n        this.num1 = num1;\n        this.num2 = num2;\n    }\n    public int GetNum1() { return num1; }\n    public int GetNum2() { return num2; }\n\n    // مساعدة: الرقم الأوّل في العدد\n    private static int First(int n)\n    {\n        while (n >= 10)\n            n = n / 10;\n        return n;\n    }\n\n    // معطاة في الامتحان — كتبناها لكي يعمل البرنامج\n    public bool EndStart()\n    {\n        return First(num1) == num2 % 10 || First(num2) == num1 % 10;\n    }\n}\n\nclass Program\n{\n    // العمليّة المطلوبة: مصفوفة، في كل خليّة زوج نهاية وبداية مقترَع\n    public static PairOfNums[] Generate(int n)\n    {\n        Random rnd = new Random();\n        PairOfNums[] arr = new PairOfNums[n];\n        for (int i = 0; i < n; i++)\n        {\n            PairOfNums p;\n            do\n            {\n                p = new PairOfNums(rnd.Next(1, 1001), rnd.Next(1, 1001));\n            } while (!p.EndStart());\n            arr[i] = p;\n        }\n        return arr;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(new PairOfNums(3090, 6783).EndStart());   // True\n        Console.WriteLine(new PairOfNums(21, 13).EndStart());       // True\n        Console.WriteLine(new PairOfNums(12, 34).EndStart());       // False\n        PairOfNums[] arr = Generate(5);\n        for (int i = 0; i < arr.Length; i++)\n            Console.WriteLine(arr[i].GetNum1() + \" \" + arr[i].GetNum2());\n    }\n}\n```\n### حل آخر\nحلقة واحدة بدل حلقتين: ⁦i⁩ هو عدد الخلايا التي امتلأت، ويزيد فقط عندما يكون الزوج مناسبًا.\n```csharp\nclass PairOfNums\n{\n    private int num1;\n    private int num2;\n\n    public PairOfNums(int num1, int num2)\n    {\n        this.num1 = num1;\n        this.num2 = num2;\n    }\n    private static int First(int n)\n    {\n        while (n >= 10)\n            n = n / 10;\n        return n;\n    }\n    public bool EndStart()\n    {\n        return First(num1) == num2 % 10 || First(num2) == num1 % 10;\n    }\n}\n\nclass Program\n{\n    public static PairOfNums[] Generate(int n)\n    {\n        Random rnd = new Random();\n        PairOfNums[] arr = new PairOfNums[n];\n        int i = 0;\n        while (i < n)\n        {\n            PairOfNums p = new PairOfNums(rnd.Next(1, 1001), rnd.Next(1, 1001));\n            if (p.EndStart())\n            {\n                arr[i] = p;\n                i++;             // ننتقل إلى الخليّة التالية فقط بعد زوج مناسب\n            }\n        }\n        return arr;\n    }\n\n    static void Main()\n    {\n        PairOfNums[] arr = Generate(50);\n        int good = 0;\n        for (int i = 0; i < arr.Length; i++)\n            if (arr[i].EndStart())\n                good++;\n        Console.WriteLine(good);  // كل الأزواج الخمسين مناسبة\n    }\n}\n```"
+                  "explanation": "يجب أن نقترع مرّة واحدة على الأقلّ، ونكرّر حتى يخرج زوج «نهاية-بداية» — هذا بالضبط ⁦do … while (!p.EndStart())⁩.\nترك الخليّة فارغة أو الانتقال إلى الخليّة التالية يخالف «لكل خليّة … تستمرّ حتى يُحصل على زوج».\n⁦while (p.EndStart())⁩ عكس الشرط: يكرّر عندما يكون الزوج صحيحًا.\n\nالإجابة في دفتر الامتحان: ⁦for⁩ على الخلايا، وفيها ⁦do { p = new PairOfNums(rnd.Next(1, 1001), rnd.Next(1, 1001)); } while (!p.EndStart());⁩ ثم ⁦arr[i] = p;⁩.\n\nخطأ شائع: اقتراع العددين قبل ⁦do⁩ فقط. عندها الزوج لا يتغيّر داخل الحلقة، وإذا لم يكن مناسبًا لا تنتهي الحلقة.\n\nكيف تتحقّق؟ بعد الاستدعاء مرّ على المصفوفة واستدعِ ⁦EndStart()⁩ لكل كائن. كل النتائج يجب أن تكون ⁦True⁩.\n\n### الحل المقترح: برنامج كامل\nلكل خليّة: حلقة ⁦do … while⁩ تقترع عددين بـ ⁦rnd.Next(1, 1001)⁩ وتنشئ منهما ⁦PairOfNums⁩، حتى تُعيد ⁦EndStart()⁩ القيمة ⁦true⁩. ثم نضع الكائن في الخليّة. كتبنا ⁦EndStart⁩ المعطاة لكي يعمل البرنامج: الرقم الأوّل — نقسم على 10 حتى يبقى رقم واحد؛ الرقم الأخير — ⁦% 10⁩. ناتج البرنامج يتغيّر في كل تشغيل لأنّه عشوائي. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass PairOfNums\n{\n    private int num1;\n    private int num2;\n\n    public PairOfNums(int num1, int num2)\n    {\n        this.num1 = num1;\n        this.num2 = num2;\n    }\n    public int GetNum1() { return num1; }\n    public int GetNum2() { return num2; }\n\n    // مساعدة: الرقم الأوّل في العدد\n    private static int First(int n)\n    {\n        while (n >= 10)\n            n = n / 10;\n        return n;\n    }\n\n    // معطاة في الامتحان — كتبناها لكي يعمل البرنامج\n    public bool EndStart()\n    {\n        return First(num1) == num2 % 10 || First(num2) == num1 % 10;\n    }\n}\n\nclass Program\n{\n    // العمليّة المطلوبة: مصفوفة، في كل خليّة زوج نهاية وبداية مقترَع\n    public static PairOfNums[] Generate(int n)\n    {\n        Random rnd = new Random();\n        PairOfNums[] arr = new PairOfNums[n];\n        for (int i = 0; i < n; i++)\n        {\n            PairOfNums p;\n            do\n            {\n                p = new PairOfNums(rnd.Next(1, 1001), rnd.Next(1, 1001));\n            } while (!p.EndStart());\n            arr[i] = p;\n        }\n        return arr;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(new PairOfNums(3090, 6783).EndStart());   // True\n        Console.WriteLine(new PairOfNums(21, 13).EndStart());       // True\n        Console.WriteLine(new PairOfNums(12, 34).EndStart());       // False\n        PairOfNums[] arr = Generate(5);\n        for (int i = 0; i < arr.Length; i++)\n            Console.WriteLine(arr[i].GetNum1() + \" \" + arr[i].GetNum2());\n    }\n}\n```\n### حل آخر\nحلقة واحدة بدل حلقتين: ⁦i⁩ هو عدد الخلايا التي امتلأت، ويزيد فقط عندما يكون الزوج مناسبًا.\n```csharp\nclass PairOfNums\n{\n    private int num1;\n    private int num2;\n\n    public PairOfNums(int num1, int num2)\n    {\n        this.num1 = num1;\n        this.num2 = num2;\n    }\n    private static int First(int n)\n    {\n        while (n >= 10)\n            n = n / 10;\n        return n;\n    }\n    public bool EndStart()\n    {\n        return First(num1) == num2 % 10 || First(num2) == num1 % 10;\n    }\n}\n\nclass Program\n{\n    public static PairOfNums[] Generate(int n)\n    {\n        Random rnd = new Random();\n        PairOfNums[] arr = new PairOfNums[n];\n        int i = 0;\n        while (i < n)\n        {\n            PairOfNums p = new PairOfNums(rnd.Next(1, 1001), rnd.Next(1, 1001));\n            if (p.EndStart())\n            {\n                arr[i] = p;\n                i++;             // ننتقل إلى الخليّة التالية فقط بعد زوج مناسب\n            }\n        }\n        return arr;\n    }\n\n    static void Main()\n    {\n        PairOfNums[] arr = Generate(50);\n        int good = 0;\n        for (int i = 0; i < arr.Length; i++)\n            if (arr[i].EndStart())\n                good++;\n        Console.WriteLine(good);  // كل الأزواج الخمسين مناسبة\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nالناتج عشوائي، لكن هذه النتائج ثابتة\nGenerate(1).Length\t1\tأصغر قيمة مسموحة للكِبَر\nnew PairOfNums(4, 40).EndStart()\tTrue\tعدد من رقم واحد: رقمه هو الأوّل وهو الأخير\nمن 200 كائن: كم كائنًا ليس زوج «نهاية-بداية»؟\t0\tكم كائنًا من 200 لا يحقّق شرط الزوج\nمن 200 كائن: كم عددًا أصغر من 1 أو أكبر من 1000؟\t0\tكم عددًا خرج من المجال المطلوب"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m06-l03-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "الناتج عشوائي، لكن هذه النتائج ثابتة",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "Generate(1).Length",
-                  "1",
-                  "أصغر قيمة مسموحة للكِبَر"
-                ],
-                [
-                  "new PairOfNums(4, 40).EndStart()",
-                  "True",
-                  "عدد من رقم واحد: رقمه هو الأوّل وهو الأخير"
-                ],
-                [
-                  "Generate(200): !EndStart()",
-                  "0",
-                  "كم كائنًا من 200 لا يحقّق شرط الزوج"
-                ],
-                [
-                  "Generate(200): num < 1 || num > 1000",
-                  "0",
-                  "كم عددًا خرج من المجال المطلوب"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m06-l03-p03-b16",
@@ -3108,7 +2918,7 @@ const m06: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -3648,7 +3458,7 @@ const m06: ContentModule = {
         },
         {
           "id": "899371b-m06-l04-p05",
-          "title": "تدريب على السؤال 4 — الفئتان Song و Playlist (قائمة أغانٍ)",
+          "title": "تدريب على السؤال 4 — الفئتان Photo و Album (ألبوم صور)",
           "order": 5,
           "source": {
             "kind": "book",
@@ -3675,11 +3485,11 @@ const m06: ContentModule = {
                   "text": "الفئة "
                 },
                 {
-                  "text": "Song",
+                  "text": "Photo",
                   "dir": "ltr"
                 },
                 {
-                  "text": " تمثّل أغنية: "
+                  "text": " تمثّل صورة: "
                 },
                 {
                   "text": "title",
@@ -3689,35 +3499,35 @@ const m06: ContentModule = {
                   "text": " اسمها، و"
                 },
                 {
-                  "text": "seconds",
+                  "text": "size",
                   "dir": "ltr"
                 },
                 {
-                  "text": " طولها بالثواني. الفئة "
+                  "text": " حجمها بالميغابايت. الفئة "
                 },
                 {
-                  "text": "Playlist",
+                  "text": "Album",
                   "dir": "ltr"
                 },
                 {
-                  "text": " تمثّل قائمة أغانٍ: "
+                  "text": " تمثّل ألبوم صور: "
                 },
                 {
                   "text": "name",
                   "dir": "ltr"
                 },
                 {
-                  "text": " اسم القائمة، و"
+                  "text": " اسم الألبوم، و"
                 },
                 {
-                  "text": "songs",
+                  "text": "photos",
                   "dir": "ltr"
                 },
                 {
                   "text": " مصفوفة من نمط "
                 },
                 {
-                  "text": "Song",
+                  "text": "Photo",
                   "dir": "ltr"
                 },
                 {
@@ -3728,7 +3538,7 @@ const m06: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " كم أغنية أُضيفت حتى الآن. الأغاني تملأ المصفوفة من الخليّة 0، وما بعدها "
+                  "text": " كم صورة أُضيفت حتى الآن. الصور تملأ المصفوفة من الخليّة 0، وما بعدها "
                 },
                 {
                   "text": "null",
@@ -3748,25 +3558,25 @@ const m06: ContentModule = {
                   "text": "أ. اكتب عمليّة بنائيّة في "
                 },
                 {
-                  "text": "Playlist",
+                  "text": "Album",
                   "dir": "ltr"
                 },
                 {
-                  "text": " تتلقّى اسم القائمة وأكبر عدد أغانٍ "
+                  "text": " تتلقّى اسم الألبوم وأكبر عدد صور "
                 },
                 {
                   "text": "max",
                   "dir": "ltr"
                 },
                 {
-                  "text": ". القائمة الجديدة بلا أغانٍ. ب. اكتب عمليّة داخليّة "
+                  "text": ". الألبوم الجديد بلا صور. ب. اكتب عمليّة داخليّة "
                 },
                 {
                   "text": "Add",
                   "dir": "ltr"
                 },
                 {
-                  "text": " تتلقّى أغنية. إذا وُجد مكان، تضيفها وتعيد "
+                  "text": " تتلقّى صورة. إذا وُجد مكان، تضيفها وتعيد "
                 },
                 {
                   "text": "true",
@@ -3783,11 +3593,11 @@ const m06: ContentModule = {
                   "text": ". ج. اكتب عمليّة داخليّة "
                 },
                 {
-                  "text": "TotalSeconds",
+                  "text": "TotalSize",
                   "dir": "ltr"
                 },
                 {
-                  "text": " تعيد مجموع أطوال الأغاني في القائمة."
+                  "text": " تعيد مجموع أحجام الصور في الألبوم."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3798,10 +3608,10 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "أنشأنا قائمة فيها مكان لأغنيتين. أضفنا بالترتيب أغاني طولها 200، 180، 240 ثانية. ماذا تعيد ⁦TotalSeconds⁩؟",
-                "answer": "380",
+                "prompt": "أنشأنا ألبومًا فيه مكان لصورتين. أضفنا بالترتيب صورًا حجمها 7، 4، 9 ميغابايت. ماذا تعيد ⁦TotalSize⁩؟",
+                "answer": "11",
                 "feedback": {
-                  "explanation": "الأغنيتان الأولى والثانية دخلتا: 200 + 180 = 380.\nالأغنية الثالثة لم تجد مكانًا، و⁦Add⁩ أعادت ⁦false⁩."
+                  "explanation": "الصورتان الأولى والثانية دخلتا: 7 + 4 = 11.\nالصورة الثالثة لم تجد مكانًا، و⁦Add⁩ أعادت ⁦false⁩."
                 }
               },
               "origin": "teacher-enrichment",
@@ -3813,28 +3623,28 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "وُجد مكان في القائمة. أيّ أمرين يضيفان الأغنية ⁦s⁩ بشكل صحيح؟",
+                "prompt": "وُجد مكان في الألبوم. أيّ أمرين يضيفان الصورة ⁦s⁩ بشكل صحيح؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. ⁦songs[count] = s; count++;⁩",
+                    "text": "أ. ⁦photos[count] = s; count++;⁩",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "ب. ⁦count++; songs[count] = s;⁩"
+                    "text": "ب. ⁦count++; photos[count] = s;⁩"
                   },
                   {
                     "id": "o3",
-                    "text": "ج. ⁦songs[songs.Length] = s; count++;⁩"
+                    "text": "ج. ⁦photos[photos.Length] = s; count++;⁩"
                   },
                   {
                     "id": "o4",
-                    "text": "د. ⁦songs[0] = s; count++;⁩"
+                    "text": "د. ⁦photos[0] = s; count++;⁩"
                   }
                 ],
                 "feedback": {
-                  "explanation": "⁦count⁩ هو أيضًا رقم أوّل خليّة فارغة. نكتب فيها، ثم نزيده.\nإذا زدنا أوّلًا، تبقى خليّة فارغة، والأغنية الأخيرة تخرج من الحدود.\n⁦songs[songs.Length]⁩ خارج حدود المصفوفة دائمًا.\n⁦songs[0]⁩ يمحو الأغنية الأولى في كل إضافة."
+                  "explanation": "⁦count⁩ هو أيضًا رقم أوّل خليّة فارغة. نكتب فيها، ثم نزيده.\nإذا زدنا أوّلًا، تبقى خليّة فارغة، والصورة الأخيرة تخرج من الحدود.\n⁦photos[photos.Length]⁩ خارج حدود المصفوفة دائمًا.\n⁦photos[0]⁩ يمحو الصورة الأولى في كل إضافة."
                 }
               },
               "origin": "teacher-enrichment",
@@ -3846,10 +3656,10 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "حلقة الجمع في ⁦TotalSeconds⁩ يجب أن تعمل حتى ⁦songs.Length⁩، حتى لو لم تمتلئ القائمة.",
+                "prompt": "حلقة الجمع في ⁦TotalSize⁩ يجب أن تعمل حتى ⁦photos.Length⁩، حتى لو لم يمتلئ الألبوم.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "الخلايا من ⁦count⁩ فصاعدًا قيمتها ⁦null⁩.\nاستدعاء عمليّة على ⁦null⁩ يوقف البرنامج بخطأ. الحلقة تعمل ما دام ⁦i < count⁩.\n\n### الحل المقترح: برنامج كامل\n⁦count⁩ يقوم بعملين: عدد الأغاني، ومكان الإضافة التالية. لذلك كل حلقة على القائمة تتوقّف عنده.\n```csharp\nclass Song\n{\n    private string title;\n    private int seconds;\n\n    public Song(string title, int seconds)\n    {\n        this.title = title;\n        this.seconds = seconds;\n    }\n    public string GetTitle() { return title; }\n    public int GetSeconds() { return seconds; }\n}\n\nclass Playlist\n{\n    private string name;\n    private Song[] songs;\n    private int count;                 // كم أغنية أُضيفت\n\n    public Playlist(string name, int max)\n    {\n        this.name = name;\n        songs = new Song[max];\n        count = 0;\n    }\n\n    public bool Add(Song s)\n    {\n        if (count == songs.Length)     // لا مكان\n            return false;\n        songs[count] = s;\n        count++;\n        return true;\n    }\n\n    public int TotalSeconds()\n    {\n        int sum = 0;\n        for (int i = 0; i < count; i++)\n            sum = sum + songs[i].GetSeconds();\n        return sum;\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Playlist p = new Playlist(\"Trip\", 2);\n        Console.WriteLine(p.TotalSeconds());\n        Console.WriteLine(p.Add(new Song(\"A\", 200)));\n        Console.WriteLine(p.Add(new Song(\"B\", 180)));\n        Console.WriteLine(p.Add(new Song(\"C\", 240)));\n        Console.WriteLine(p.TotalSeconds());\n    }\n}\n```"
+                  "explanation": "الخلايا من ⁦count⁩ فصاعدًا قيمتها ⁦null⁩.\nاستدعاء عمليّة على ⁦null⁩ يوقف البرنامج بخطأ. الحلقة تعمل ما دام ⁦i < count⁩.\n\n### الحل المقترح: برنامج كامل\n⁦count⁩ يقوم بعملين: عدد الصور، ومكان الإضافة التالية. لذلك كل حلقة على الألبوم تتوقّف عنده.\n```csharp\nclass Photo\n{\n    private string title;\n    private int size;\n\n    public Photo(string title, int size)\n    {\n        this.title = title;\n        this.size = size;\n    }\n    public string GetTitle() { return title; }\n    public int GetSize() { return size; }\n}\n\nclass Album\n{\n    private string name;\n    private Photo[] photos;\n    private int count;                 // كم صورة أُضيفت\n\n    public Album(string name, int max)\n    {\n        this.name = name;\n        photos = new Photo[max];\n        count = 0;\n    }\n\n    public bool Add(Photo s)\n    {\n        if (count == photos.Length)     // لا مكان\n            return false;\n        photos[count] = s;\n        count++;\n        return true;\n    }\n\n    public int TotalSize()\n    {\n        int sum = 0;\n        for (int i = 0; i < count; i++)\n            sum = sum + photos[i].GetSize();\n        return sum;\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Album p = new Album(\"Trip\", 2);\n        Console.WriteLine(p.TotalSize());\n        Console.WriteLine(p.Add(new Photo(\"A\", 7)));\n        Console.WriteLine(p.Add(new Photo(\"B\", 4)));\n        Console.WriteLine(p.Add(new Photo(\"C\", 9)));\n        Console.WriteLine(p.TotalSize());\n    }\n}\n```"
                 }
               },
               "origin": "teacher-enrichment",

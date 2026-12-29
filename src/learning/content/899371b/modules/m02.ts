@@ -596,7 +596,7 @@ const m02: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -981,53 +981,10 @@ const m02: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "يجب أن تدخل في القسم الأوّل كل الأعداد الموجبة ومعها 0، أي ⁦arr[i] >= 0⁩.\nمع ⁦arr[i] > 0⁩ لا يُنسخ 0 في أيّ حلقة، فتبقى الخليّة الأخيرة في temp بقيمتها الأولى 0، والنتيجة ⁦7, 61, 4, 33, -2, -5, -1, 0⁩ — خطأ.\n⁦arr[i] < 0⁩ ينسخ السالبة مرّتين ولا ينسخ الموجبة.\n⁦arr[i] != 0⁩ ينسخ السالبة أيضًا في القسم الأوّل. ثم تُنسخ السالبة مرّة ثانية، فيخرج ⁦k⁩ من حدود ⁦temp⁩ ويتوقّف البرنامج.\n\nالإجابة في دفتر الامتحان: مروران ينسخان إلى ⁦temp⁩ بمؤشّر واحد ⁦k⁩: الأوّل بالشرط ⁦arr[i] >= 0⁩، والثاني بالشرط ⁦arr[i] < 0⁩. بعدهما حلقة فيها ⁦arr[i] = temp[i];⁩\n\nخطأ شائع: كتابة ⁦arr = temp;⁩ في النهاية. هذا يغيّر المتغيّر داخل العمليّة فقط، والمصفوفة الأصليّة لا تتغيّر.\n\n### الحل المقترح: برنامج كامل\nمصفوفة مساعدة ⁦temp⁩ بنفس الكِبَر ومؤشّر ⁦k⁩ للخليّة الفارغة التالية. حلقة أولى تنسخ الأعداد ⁦>= 0⁩ بالترتيب، وحلقة ثانية تنسخ الأعداد السالبة بالترتيب، ثم ننسخ ⁦temp⁩ إلى ⁦arr⁩ (العمليّة من نمط ⁦void⁩ وتغيّر المصفوفة نفسها). اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// تنقل الأعداد غير السالبة إلى البداية والسالبة إلى النهاية، مع الحفاظ على الترتيب\nstatic void Arrange(int[] arr)\n{\n    int[] temp = new int[arr.Length];\n    int k = 0;                              // temp: الخليّة الفارغة التالية فيها\n    for (int i = 0; i < arr.Length; i++)    // 1) الأعداد الموجبة و 0\n    {\n        if (arr[i] >= 0)\n        {\n            temp[k] = arr[i];\n            k++;\n        }\n    }\n    for (int i = 0; i < arr.Length; i++)    // 2) الأعداد السالبة\n    {\n        if (arr[i] < 0)\n        {\n            temp[k] = arr[i];\n            k++;\n        }\n    }\n    for (int i = 0; i < arr.Length; i++)    // 3. ننسخ النتيجة إلى المصفوفة الأصليّة\n    {\n        arr[i] = temp[i];\n    }\n}\n\nstatic void Main()\n{\n    int[] arr = { 7, -2, -5, 61, 4, -1, 0, 33 };\n    Arrange(arr);\n    Console.WriteLine(string.Join(\" \", arr));   // 7 61 4 0 33 -2 -5 -1\n\n    int[] b = { -3, 5, -1, 0, 2 };\n    Arrange(b);\n    Console.WriteLine(string.Join(\" \", b));     // 5 0 2 -3 -1\n}\n```"
+                  "explanation": "يجب أن تدخل في القسم الأوّل كل الأعداد الموجبة ومعها 0، أي ⁦arr[i] >= 0⁩.\nمع ⁦arr[i] > 0⁩ لا يُنسخ 0 في أيّ حلقة، فتبقى الخليّة الأخيرة في temp بقيمتها الأولى 0، والنتيجة ⁦7, 61, 4, 33, -2, -5, -1, 0⁩ — خطأ.\n⁦arr[i] < 0⁩ ينسخ السالبة مرّتين ولا ينسخ الموجبة.\n⁦arr[i] != 0⁩ ينسخ السالبة أيضًا في القسم الأوّل. ثم تُنسخ السالبة مرّة ثانية، فيخرج ⁦k⁩ من حدود ⁦temp⁩ ويتوقّف البرنامج.\n\nالإجابة في دفتر الامتحان: مروران ينسخان إلى ⁦temp⁩ بمؤشّر واحد ⁦k⁩: الأوّل بالشرط ⁦arr[i] >= 0⁩، والثاني بالشرط ⁦arr[i] < 0⁩. بعدهما حلقة فيها ⁦arr[i] = temp[i];⁩\n\nخطأ شائع: كتابة ⁦arr = temp;⁩ في النهاية. هذا يغيّر المتغيّر داخل العمليّة فقط، والمصفوفة الأصليّة لا تتغيّر.\n\n### الحل المقترح: برنامج كامل\nمصفوفة مساعدة ⁦temp⁩ بنفس الكِبَر ومؤشّر ⁦k⁩ للخليّة الفارغة التالية. حلقة أولى تنسخ الأعداد ⁦>= 0⁩ بالترتيب، وحلقة ثانية تنسخ الأعداد السالبة بالترتيب، ثم ننسخ ⁦temp⁩ إلى ⁦arr⁩ (العمليّة من نمط ⁦void⁩ وتغيّر المصفوفة نفسها). اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// تنقل الأعداد غير السالبة إلى البداية والسالبة إلى النهاية، مع الحفاظ على الترتيب\nstatic void Arrange(int[] arr)\n{\n    int[] temp = new int[arr.Length];\n    int k = 0;                              // temp: الخليّة الفارغة التالية فيها\n    for (int i = 0; i < arr.Length; i++)    // 1) الأعداد الموجبة و 0\n    {\n        if (arr[i] >= 0)\n        {\n            temp[k] = arr[i];\n            k++;\n        }\n    }\n    for (int i = 0; i < arr.Length; i++)    // 2) الأعداد السالبة\n    {\n        if (arr[i] < 0)\n        {\n            temp[k] = arr[i];\n            k++;\n        }\n    }\n    for (int i = 0; i < arr.Length; i++)    // 3. ننسخ النتيجة إلى المصفوفة الأصليّة\n    {\n        arr[i] = temp[i];\n    }\n}\n\nstatic void Main()\n{\n    int[] arr = { 7, -2, -5, 61, 4, -1, 0, 33 };\n    Arrange(arr);\n    Console.WriteLine(string.Join(\" \", arr));   // 7 61 4 0 33 -2 -5 -1\n\n    int[] b = { -3, 5, -1, 0, 2 };\n    Arrange(b);\n    Console.WriteLine(string.Join(\" \", b));     // 5 0 2 -3 -1\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. العمود الأوّل هو محتوى ⁦a⁩ قبل ⁦Arrange(a)⁩، والثاني محتواها بعد العمليّة\n{ -1, -2, -3 }\t-1 -2 -3\tكل الأعداد سالبة: لا شيء يتحرّك\n{ 9, 2, 5 }\t9 2 5\tكل الأعداد موجبة وليست مرتّبة: الترتيب يبقى\n{ -7, 8 }\t8 -7\tأصغر مصفوفة يحدث فيها نقل\n{ -4, 6, -4, 6 }\t6 6 -4 -4\tقيم تتكرّر: لا تضيع أي نسخة\n{ 5 }\t5\tخليّة واحدة"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m02-l02-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. العمود الأوّل هو محتوى ⁦a⁩ قبل ⁦Arrange(a)⁩، والثاني محتواها بعد العمليّة",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "{ -1, -2, -3 }",
-                  "-1 -2 -3",
-                  "كل الأعداد سالبة: لا شيء يتحرّك"
-                ],
-                [
-                  "{ 9, 2, 5 }",
-                  "9 2 5",
-                  "كل الأعداد موجبة وليست مرتّبة: الترتيب يبقى"
-                ],
-                [
-                  "{ -7, 8 }",
-                  "8 -7",
-                  "أصغر مصفوفة يحدث فيها نقل"
-                ],
-                [
-                  "{ -4, 6, -4, 6 }",
-                  "6 6 -4 -4",
-                  "قيم تتكرّر: لا تضيع أي نسخة"
-                ],
-                [
-                  "{ 5 }",
-                  "5",
-                  "خليّة واحدة"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m02-l02-p02-b14",
@@ -1043,7 +1000,7 @@ const m02: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1397,53 +1354,10 @@ const m02: ContentModule = {
                 "prompt": "كم عددًا تطبع ⁦TheNarc(1000)⁩؟",
                 "answer": "13",
                 "feedback": {
-                  "explanation": "الأعداد من رقم واحد: 1 حتّى 9 — تسعة أعداد.\nومن 10 حتّى 1000 يوجد أربعة أعداد نرجسيّة: 153، 370، 371، 407.\nالمجموع: 9 + 4 = 13. (شغّلوا البرنامج وشاهدوا القائمة.)\n\nالإجابة في دفتر الامتحان: في البند أ: حلقة تعدّ الأرقام، حلقة تجمع القوى، ثم ⁦return sum == num;⁩. في البند ب: حلقة من 1 حتى ⁦n⁩، وفيها ⁦if (IsNarc(i)) Console.WriteLine(i);⁩\n\nخطأ شائع: نسيان إعادة ⁦t = num⁩ قبل الحلقة الثانية: ⁦t⁩ صفر، والحلقة لا تعمل، والمجموع يبقى صفرًا.\n\nكيف تتحقّق؟ اطبع ⁦len⁩ و⁦sum⁩ للعدد 407. يجب أن ترى 3 و407.\n\n### الحل المقترح: برنامج كامل\nفي ⁦IsNarc⁩ حلقتان: الأولى تعدّ أرقام العدد (الطول)، والثانية تأخذ كل رقم (⁦t % 10⁩)، ترفعه بأُسّ الطول بحلقة ضرب صغيرة، وتجمع. في النهاية نقارن المجموع بالعدد. ⁦TheNarc⁩ تمرّ على 1 حتّى ⁦n⁩ وتطبع كل عدد ⁦IsNarc⁩ له ⁦true⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ: هل العدد نرجسيّ؟\nstatic bool IsNarc(int num)\n{\n    // 1. عدد الأرقام في العدد\n    int len = 0;\n    int t = num;\n    while (t > 0)\n    {\n        len++;\n        t = t / 10;\n    }\n    // 2. مجموع الأرقام، كل رقم بأُسّ الطول\n    int sum = 0;\n    t = num;\n    while (t > 0)\n    {\n        int digit = t % 10;\n        int power = 1;\n        for (int k = 0; k < len; k++)\n        {\n            power = power * digit;\n        }\n        sum = sum + power;\n        t = t / 10;\n    }\n    return sum == num;\n}\n\n// البند ب: تطبع كل الأعداد النرجسيّة من 1 حتّى العدد المتلقّى\nstatic void TheNarc(int n)\n{\n    for (int i = 1; i <= n; i++)\n    {\n        if (IsNarc(i))\n            Console.WriteLine(i);\n    }\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsNarc(407) + \" \" + IsNarc(58) + \" \" + IsNarc(153));   // True False True\n    TheNarc(1000);\n}\n```"
+                  "explanation": "الأعداد من رقم واحد: 1 حتّى 9 — تسعة أعداد.\nومن 10 حتّى 1000 يوجد أربعة أعداد نرجسيّة: 153، 370، 371، 407.\nالمجموع: 9 + 4 = 13. (شغّلوا البرنامج وشاهدوا القائمة.)\n\nالإجابة في دفتر الامتحان: في البند أ: حلقة تعدّ الأرقام، حلقة تجمع القوى، ثم ⁦return sum == num;⁩. في البند ب: حلقة من 1 حتى ⁦n⁩، وفيها ⁦if (IsNarc(i)) Console.WriteLine(i);⁩\n\nخطأ شائع: نسيان إعادة ⁦t = num⁩ قبل الحلقة الثانية: ⁦t⁩ صفر، والحلقة لا تعمل، والمجموع يبقى صفرًا.\n\nكيف تتحقّق؟ اطبع ⁦len⁩ و⁦sum⁩ للعدد 407. يجب أن ترى 3 و407.\n\n### الحل المقترح: برنامج كامل\nفي ⁦IsNarc⁩ حلقتان: الأولى تعدّ أرقام العدد (الطول)، والثانية تأخذ كل رقم (⁦t % 10⁩)، ترفعه بأُسّ الطول بحلقة ضرب صغيرة، وتجمع. في النهاية نقارن المجموع بالعدد. ⁦TheNarc⁩ تمرّ على 1 حتّى ⁦n⁩ وتطبع كل عدد ⁦IsNarc⁩ له ⁦true⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ: هل العدد نرجسيّ؟\nstatic bool IsNarc(int num)\n{\n    // 1. عدد الأرقام في العدد\n    int len = 0;\n    int t = num;\n    while (t > 0)\n    {\n        len++;\n        t = t / 10;\n    }\n    // 2. مجموع الأرقام، كل رقم بأُسّ الطول\n    int sum = 0;\n    t = num;\n    while (t > 0)\n    {\n        int digit = t % 10;\n        int power = 1;\n        for (int k = 0; k < len; k++)\n        {\n            power = power * digit;\n        }\n        sum = sum + power;\n        t = t / 10;\n    }\n    return sum == num;\n}\n\n// البند ب: تطبع كل الأعداد النرجسيّة من 1 حتّى العدد المتلقّى\nstatic void TheNarc(int n)\n{\n    for (int i = 1; i <= n; i++)\n    {\n        if (IsNarc(i))\n            Console.WriteLine(i);\n    }\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsNarc(407) + \" \" + IsNarc(58) + \" \" + IsNarc(153));   // True False True\n    TheNarc(1000);\n}\n```\n### جرّب برنامجك على هذه الحالات\nIsNarc(10)\tFalse\tأصغر عدد من رقمين، وفيه صفر\nIsNarc(100)\tFalse\tالطول 3، والمجموع 1 فقط\nIsNarc(1634)\tTrue\tأربعة أرقام: الأسّ يتغيّر مع الطول\nIsNarc(1635)\tFalse\tالعدد التالي: تغيير رقم واحد يفسد المساواة\nTheNarc(1)\t1\tأصغر قيمة مسموحة للحدّ"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m02-l02-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "IsNarc(10)",
-                  "False",
-                  "أصغر عدد من رقمين، وفيه صفر"
-                ],
-                [
-                  "IsNarc(100)",
-                  "False",
-                  "الطول 3، والمجموع 1 فقط"
-                ],
-                [
-                  "IsNarc(1634)",
-                  "True",
-                  "أربعة أرقام: الأسّ يتغيّر مع الطول"
-                ],
-                [
-                  "IsNarc(1635)",
-                  "False",
-                  "العدد التالي: تغيير رقم واحد يفسد المساواة"
-                ],
-                [
-                  "TheNarc(1)",
-                  "1",
-                  "أصغر قيمة مسموحة للحدّ"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m02-l02-p03-b11",
@@ -1459,7 +1373,7 @@ const m02: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2131,48 +2045,10 @@ const m02: ContentModule = {
                   "1،2،4"
                 ],
                 "feedback": {
-                  "explanation": "نقارن لكل يوم من 1 حتّى 6: ذهاب مقابل إياب.\nاليوم 1: 20 مقابل 0 — يُطبع.\nاليوم 2: 10 مقابل 0 — يُطبع.\nاليوم 3: 0 مقابل 0 — لا (ليس أكبر).\nاليوم 4: 30 مقابل 13 — يُطبع.\nاليومان 5، 6: 0 مقابل 0 — لا.\nالمطبوع: 1، 2، 4.\n\nالإجابة في دفتر الامتحان: حلقة ⁦day⁩ من 1 حتى 6، وفيها: ⁦if (DayReport(arr, day, true) > DayReport(arr, day, false)) Console.WriteLine(day);⁩\n\nخطأ شائع: مرور على المصفوفة وطباعة يوم كل توصيل ذهاب. نفس اليوم قد يُطبع مرّتين، والمقارنة لا تتمّ على المجموع.\n\nكيف تتحقّق؟ اجمع ⁦DayReport⁩ لكل الأيّام وللنوعين. النتيجة يجب أن تساوي مجموع الطلّاب في كل المصفوفة، وهنا 73.\n\n### الحل المقترح: برنامج كامل\nالعمليّة البنائيّة (2) تضع ⁦Aviv⁩ و ⁦false⁩ و 4، وتفحص ⁦num⁩ بشرط ⁦num >= 1 && num <= 50⁩. في ⁦DayReport⁩ نجمع ⁦num⁩ للتوصيلات التي يومها ⁦day⁩ ونوعها يساوي ⁦forward⁩. في ⁦MoreForward⁩ حلقة على الأيّام 1 حتّى 6، ولكل يوم نقارن ⁦DayReport(arr, day, true)⁩ مع ⁦DayReport(arr, day, false)⁩. أضفنا عمليّات ⁦Get⁩ لأنّ السؤال يقول إنّها موجودة. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Transport\n{\n    private string name;      // اسم البلدة\n    private bool toSchool;    // صحيح يعني توصيل ذهاب، وخطأ يعني توصيل إياب\n    private int num;          // عدد الطلّاب، من 1 حتى 50\n    private int day;          // اليوم في الأسبوع، 1 هو الأحد و 6 هو الجمعة\n\n    // البند أ1: توصيل ذهاب\n    public Transport(string name, int num, int day)\n    {\n        this.name = name;\n        this.toSchool = true;\n        this.num = num;\n        this.day = day;\n    }\n\n    // Aviv: البند أ2، توصيل إياب يوم الأربعاء، أي اليوم 4\n    public Transport(int num)\n    {\n        this.name = \"Aviv\";\n        this.toSchool = false;\n        this.day = 4;\n        if (num >= 1 && num <= 50)\n            this.num = num;\n        else\n            this.num = 1;         // عدد غير سليم: الصفة تتلقّى 1\n    }\n\n    public string GetName() { return name; }\n    public bool GetToSchool() { return toSchool; }\n    public int GetNum() { return num; }\n    public int GetDay() { return day; }\n}\n\nclass Program\n{\n    // البند ب1: مجموع الطلّاب في توصيلات النوع المطلوب في اليوم المطلوب\n    static int DayReport(Transport[] arr, int day, bool forward)\n    {\n        int sum = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i].GetDay() == day && arr[i].GetToSchool() == forward)\n                sum = sum + arr[i].GetNum();\n        }\n        return sum;\n    }\n\n    // البند ب2: الأيّام التي فيها طلّاب الذهاب أكثر من طلّاب الإياب\n    static void MoreForward(Transport[] arr)\n    {\n        for (int day = 1; day <= 6; day++)\n        {\n            if (DayReport(arr, day, true) > DayReport(arr, day, false))\n                Console.WriteLine(day);\n        }\n    }\n\n    static void Main()\n    {\n        Transport t1 = new Transport(\"Aviv\", 20, 1);\n        Transport t2 = new Transport(\"Hadar\", 10, 2);\n        Transport t3 = new Transport(\"Aviv\", 30, 4);\n        Transport t4 = new Transport(12);\n        Transport t5 = new Transport(70);     // عدد غير سليم\n        Transport[] arr = { t1, t2, t3, t4, t5 };\n        Console.WriteLine(t4.GetName() + \" \" + t4.GetToSchool() + \" \" + t4.GetNum() + \" \" + t4.GetDay());\n        Console.WriteLine(t5.GetNum());\n        Console.WriteLine(DayReport(arr, 4, true) + \" \" + DayReport(arr, 4, false));\n        MoreForward(arr);\n    }\n}\n```"
+                  "explanation": "نقارن لكل يوم من 1 حتّى 6: ذهاب مقابل إياب.\nاليوم 1: 20 مقابل 0 — يُطبع.\nاليوم 2: 10 مقابل 0 — يُطبع.\nاليوم 3: 0 مقابل 0 — لا (ليس أكبر).\nاليوم 4: 30 مقابل 13 — يُطبع.\nاليومان 5، 6: 0 مقابل 0 — لا.\nالمطبوع: 1، 2، 4.\n\nالإجابة في دفتر الامتحان: حلقة ⁦day⁩ من 1 حتى 6، وفيها: ⁦if (DayReport(arr, day, true) > DayReport(arr, day, false)) Console.WriteLine(day);⁩\n\nخطأ شائع: مرور على المصفوفة وطباعة يوم كل توصيل ذهاب. نفس اليوم قد يُطبع مرّتين، والمقارنة لا تتمّ على المجموع.\n\nكيف تتحقّق؟ اجمع ⁦DayReport⁩ لكل الأيّام وللنوعين. النتيجة يجب أن تساوي مجموع الطلّاب في كل المصفوفة، وهنا 73.\n\n### الحل المقترح: برنامج كامل\nالعمليّة البنائيّة (2) تضع ⁦Aviv⁩ و ⁦false⁩ و 4، وتفحص ⁦num⁩ بشرط ⁦num >= 1 && num <= 50⁩. في ⁦DayReport⁩ نجمع ⁦num⁩ للتوصيلات التي يومها ⁦day⁩ ونوعها يساوي ⁦forward⁩. في ⁦MoreForward⁩ حلقة على الأيّام 1 حتّى 6، ولكل يوم نقارن ⁦DayReport(arr, day, true)⁩ مع ⁦DayReport(arr, day, false)⁩. أضفنا عمليّات ⁦Get⁩ لأنّ السؤال يقول إنّها موجودة. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Transport\n{\n    private string name;      // اسم البلدة\n    private bool toSchool;    // صحيح يعني توصيل ذهاب، وخطأ يعني توصيل إياب\n    private int num;          // عدد الطلّاب، من 1 حتى 50\n    private int day;          // اليوم في الأسبوع، 1 هو الأحد و 6 هو الجمعة\n\n    // البند أ1: توصيل ذهاب\n    public Transport(string name, int num, int day)\n    {\n        this.name = name;\n        this.toSchool = true;\n        this.num = num;\n        this.day = day;\n    }\n\n    // Aviv: البند أ2، توصيل إياب يوم الأربعاء، أي اليوم 4\n    public Transport(int num)\n    {\n        this.name = \"Aviv\";\n        this.toSchool = false;\n        this.day = 4;\n        if (num >= 1 && num <= 50)\n            this.num = num;\n        else\n            this.num = 1;         // عدد غير سليم: الصفة تتلقّى 1\n    }\n\n    public string GetName() { return name; }\n    public bool GetToSchool() { return toSchool; }\n    public int GetNum() { return num; }\n    public int GetDay() { return day; }\n}\n\nclass Program\n{\n    // البند ب1: مجموع الطلّاب في توصيلات النوع المطلوب في اليوم المطلوب\n    static int DayReport(Transport[] arr, int day, bool forward)\n    {\n        int sum = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i].GetDay() == day && arr[i].GetToSchool() == forward)\n                sum = sum + arr[i].GetNum();\n        }\n        return sum;\n    }\n\n    // البند ب2: الأيّام التي فيها طلّاب الذهاب أكثر من طلّاب الإياب\n    static void MoreForward(Transport[] arr)\n    {\n        for (int day = 1; day <= 6; day++)\n        {\n            if (DayReport(arr, day, true) > DayReport(arr, day, false))\n                Console.WriteLine(day);\n        }\n    }\n\n    static void Main()\n    {\n        Transport t1 = new Transport(\"Aviv\", 20, 1);\n        Transport t2 = new Transport(\"Hadar\", 10, 2);\n        Transport t3 = new Transport(\"Aviv\", 30, 4);\n        Transport t4 = new Transport(12);\n        Transport t5 = new Transport(70);     // عدد غير سليم\n        Transport[] arr = { t1, t2, t3, t4, t5 };\n        Console.WriteLine(t4.GetName() + \" \" + t4.GetToSchool() + \" \" + t4.GetNum() + \" \" + t4.GetDay());\n        Console.WriteLine(t5.GetNum());\n        Console.WriteLine(DayReport(arr, 4, true) + \" \" + DayReport(arr, 4, false));\n        MoreForward(arr);\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاثة توصيلات: ⁦a = new Transport(\"Hadar\", 12, 4)⁩، ⁦b = new Transport(12)⁩، ⁦c = new Transport(\"Hadar\", 5, 6)⁩\nnew Transport(50).GetNum()\t50\tأكبر عدد سليم\nnew Transport(0).GetNum()\t1\tأقلّ من المجال بواحد\nDayReport(new Transport[] { a, b, c }, 5, true)\t0\tيوم بلا توصيلات\nMoreForward(new Transport[] { a, b, c })\t6\tفي يوم واحد المجموعان متساويان، واليوم الأخير في الأسبوع محسوب"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m02-l03-p01-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاثة توصيلات: ⁦a = new Transport(\"Hadar\", 12, 4)⁩، ⁦b = new Transport(12)⁩، ⁦c = new Transport(\"Hadar\", 5, 6)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "new Transport(50).GetNum()",
-                  "50",
-                  "أكبر عدد سليم"
-                ],
-                [
-                  "new Transport(0).GetNum()",
-                  "1",
-                  "أقلّ من المجال بواحد"
-                ],
-                [
-                  "DayReport(new Transport[] { a, b, c }, 5, true)",
-                  "0",
-                  "يوم بلا توصيلات"
-                ],
-                [
-                  "MoreForward(new Transport[] { a, b, c })",
-                  "6",
-                  "في يوم واحد المجموعان متساويان، واليوم الأخير في الأسبوع محسوب"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m02-l03-p01-b20",
@@ -2188,7 +2064,7 @@ const m02: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2672,53 +2548,10 @@ const m02: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "نبحث عن مستخدم واحد على الأقلّ: إذا وجدناه نُعيد true فورًا، و⁦return false⁩ تأتي فقط بعد الحلقة.\nالقطعة مع ⁦else return false⁩ تفحص المستخدم الأوّل فقط: مع Sami تُعيد false لأنّ Dana لها 2، مع أنّ Omar له 1.\nالشرط ⁦>= 1⁩ يعني «صديق واحد على الأقلّ» وليس «بالضبط واحد»: مع Rami تُعيد true، والصحيح false.\nجمع كل الأصدقاء المشترَكين خطأ: مع Sami المجموع 2 + 1 + 1 = 4، فتُعاد false، والصحيح true.\n\nالإجابة في دفتر الامتحان: حلقة على ⁦users⁩ وفيها ⁦if (users[i].Mutual(other) == 1) return true;⁩، وبعد الحلقة ⁦return false;⁩\n\nخطأ شائع: كتابة ⁦other.Mutual(users)⁩. العمليّة ⁦Mutual⁩ تتلقّى مستخدمًا واحدًا، لا مصفوفة.\n\nكيف تتحقّق؟ جرّب شبكة يكون فيها المستخدم المناسب في الخليّة الأخيرة. إذا حصلت على «خطأ»، فالعمليّة تعود مبكّرًا جدًّا.\n\n### الحل المقترح: برنامج كامل\nفي ⁦Mutual⁩ حلقتان متداخلتان: لكل صديق في ⁦friends⁩ نبحث عنه في ⁦other.GetFriends()⁩ ونعدّ. بما أنّ كل رقم يظهر مرّة واحدة فقط في كل مصفوفة، لا يُعدّ صديق مرّتين. في ⁦ExactOne⁩ نمرّ على ⁦users⁩ ونُعيد ⁦true⁩ عند أوّل مستخدم ⁦Mutual⁩ له مع ⁦other⁩ تساوي 1. أضفنا عمليّة بنائيّة وعمليّات ⁦Get⁩ لكي يعمل البرنامج. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass User\n{\n    private string name;      // اسم المستخدم\n    private int id;           // رقم الهويّة\n    private int[] friends;    // أرقام هويّة الأصدقاء\n\n    public User(string name, int id, int[] friends)\n    {\n        this.name = name;\n        this.id = id;\n        this.friends = friends;\n    }\n    public string GetName() { return name; }\n    public int GetId() { return id; }\n    public int[] GetFriends() { return friends; }\n\n    // البند أ: عدد الأصدقاء المشترَكين مع المستخدم الآخر\n    public int Mutual(User other)\n    {\n        int[] otherFriends = other.GetFriends();\n        int count = 0;\n        for (int i = 0; i < friends.Length; i++)\n        {\n            for (int j = 0; j < otherFriends.Length; j++)\n            {\n                if (friends[i] == otherFriends[j])\n                    count++;\n            }\n        }\n        return count;\n    }\n}\n\nclass SocialNetwork\n{\n    private User[] users;\n\n    public SocialNetwork(User[] users)\n    {\n        this.users = users;\n    }\n\n    // البند ب: هل يوجد مستخدم له مع المستخدم الآخر صديق مشترَك واحد بالضبط؟\n    public bool ExactOne(User other)\n    {\n        for (int i = 0; i < users.Length; i++)\n        {\n            if (users[i].Mutual(other) == 1)\n                return true;\n        }\n        return false;\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        User dana = new User(\"Dana\", 1, new int[] { 2, 3, 4, 5 });\n        User omar = new User(\"Omar\", 2, new int[] { 1, 3 });\n        User lina = new User(\"Lina\", 3, new int[] { 1, 2, 6 });\n        SocialNetwork net = new SocialNetwork(new User[] { dana, omar, lina });\n\n        User sami = new User(\"Sami\", 9, new int[] { 3, 4, 6 });\n        User rami = new User(\"Rami\", 8, new int[] { 1, 2, 3 });\n        Console.WriteLine(dana.Mutual(sami) + \" \" + omar.Mutual(sami) + \" \" + lina.Mutual(sami));   // 2 1 1\n        Console.WriteLine(net.ExactOne(sami));   // True\n        Console.WriteLine(dana.Mutual(rami) + \" \" + omar.Mutual(rami) + \" \" + lina.Mutual(rami));   // 2 2 2\n        Console.WriteLine(net.ExactOne(rami));   // False\n    }\n}\n```"
+                  "explanation": "نبحث عن مستخدم واحد على الأقلّ: إذا وجدناه نُعيد true فورًا، و⁦return false⁩ تأتي فقط بعد الحلقة.\nالقطعة مع ⁦else return false⁩ تفحص المستخدم الأوّل فقط: مع Sami تُعيد false لأنّ Dana لها 2، مع أنّ Omar له 1.\nالشرط ⁦>= 1⁩ يعني «صديق واحد على الأقلّ» وليس «بالضبط واحد»: مع Rami تُعيد true، والصحيح false.\nجمع كل الأصدقاء المشترَكين خطأ: مع Sami المجموع 2 + 1 + 1 = 4، فتُعاد false، والصحيح true.\n\nالإجابة في دفتر الامتحان: حلقة على ⁦users⁩ وفيها ⁦if (users[i].Mutual(other) == 1) return true;⁩، وبعد الحلقة ⁦return false;⁩\n\nخطأ شائع: كتابة ⁦other.Mutual(users)⁩. العمليّة ⁦Mutual⁩ تتلقّى مستخدمًا واحدًا، لا مصفوفة.\n\nكيف تتحقّق؟ جرّب شبكة يكون فيها المستخدم المناسب في الخليّة الأخيرة. إذا حصلت على «خطأ»، فالعمليّة تعود مبكّرًا جدًّا.\n\n### الحل المقترح: برنامج كامل\nفي ⁦Mutual⁩ حلقتان متداخلتان: لكل صديق في ⁦friends⁩ نبحث عنه في ⁦other.GetFriends()⁩ ونعدّ. بما أنّ كل رقم يظهر مرّة واحدة فقط في كل مصفوفة، لا يُعدّ صديق مرّتين. في ⁦ExactOne⁩ نمرّ على ⁦users⁩ ونُعيد ⁦true⁩ عند أوّل مستخدم ⁦Mutual⁩ له مع ⁦other⁩ تساوي 1. أضفنا عمليّة بنائيّة وعمليّات ⁦Get⁩ لكي يعمل البرنامج. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass User\n{\n    private string name;      // اسم المستخدم\n    private int id;           // رقم الهويّة\n    private int[] friends;    // أرقام هويّة الأصدقاء\n\n    public User(string name, int id, int[] friends)\n    {\n        this.name = name;\n        this.id = id;\n        this.friends = friends;\n    }\n    public string GetName() { return name; }\n    public int GetId() { return id; }\n    public int[] GetFriends() { return friends; }\n\n    // البند أ: عدد الأصدقاء المشترَكين مع المستخدم الآخر\n    public int Mutual(User other)\n    {\n        int[] otherFriends = other.GetFriends();\n        int count = 0;\n        for (int i = 0; i < friends.Length; i++)\n        {\n            for (int j = 0; j < otherFriends.Length; j++)\n            {\n                if (friends[i] == otherFriends[j])\n                    count++;\n            }\n        }\n        return count;\n    }\n}\n\nclass SocialNetwork\n{\n    private User[] users;\n\n    public SocialNetwork(User[] users)\n    {\n        this.users = users;\n    }\n\n    // البند ب: هل يوجد مستخدم له مع المستخدم الآخر صديق مشترَك واحد بالضبط؟\n    public bool ExactOne(User other)\n    {\n        for (int i = 0; i < users.Length; i++)\n        {\n            if (users[i].Mutual(other) == 1)\n                return true;\n        }\n        return false;\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        User dana = new User(\"Dana\", 1, new int[] { 2, 3, 4, 5 });\n        User omar = new User(\"Omar\", 2, new int[] { 1, 3 });\n        User lina = new User(\"Lina\", 3, new int[] { 1, 2, 6 });\n        SocialNetwork net = new SocialNetwork(new User[] { dana, omar, lina });\n\n        User sami = new User(\"Sami\", 9, new int[] { 3, 4, 6 });\n        User rami = new User(\"Rami\", 8, new int[] { 1, 2, 3 });\n        Console.WriteLine(dana.Mutual(sami) + \" \" + omar.Mutual(sami) + \" \" + lina.Mutual(sami));   // 2 1 1\n        Console.WriteLine(net.ExactOne(sami));   // True\n        Console.WriteLine(dana.Mutual(rami) + \" \" + omar.Mutual(rami) + \" \" + lina.Mutual(rami));   // 2 2 2\n        Console.WriteLine(net.ExactOne(rami));   // False\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. الأصدقاء: ⁦a⁩ له 5 و6 و7، ⁦b⁩ له 8 و9، ⁦c⁩ له 4 و3 و5، ⁦d⁩ بلا أصدقاء\na.Mutual(b)\t0\tلا يوجد صديق مشترَك\na.Mutual(c)\t1\tالصديق المشترَك في مؤشّرين مختلفين\nd.Mutual(a)\t0\tمصفوفة أصدقاء فارغة\nnew SocialNetwork(new User[] { b, d, c }).ExactOne(a)\tTrue\tالمستخدم المناسب في الخليّة الأخيرة\nnew SocialNetwork(new User[0]).ExactOne(a)\tFalse\tشبكة بلا مستخدمين"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m02-l03-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. الأصدقاء: ⁦a⁩ له 5 و6 و7، ⁦b⁩ له 8 و9، ⁦c⁩ له 4 و3 و5، ⁦d⁩ بلا أصدقاء",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "a.Mutual(b)",
-                  "0",
-                  "لا يوجد صديق مشترَك"
-                ],
-                [
-                  "a.Mutual(c)",
-                  "1",
-                  "الصديق المشترَك في مؤشّرين مختلفين"
-                ],
-                [
-                  "d.Mutual(a)",
-                  "0",
-                  "مصفوفة أصدقاء فارغة"
-                ],
-                [
-                  "new SocialNetwork(new User[] { b, d, c }).ExactOne(a)",
-                  "True",
-                  "المستخدم المناسب في الخليّة الأخيرة"
-                ],
-                [
-                  "new SocialNetwork(new User[0]).ExactOne(a)",
-                  "False",
-                  "شبكة بلا مستخدمين"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m02-l03-p02-b16",
@@ -2734,7 +2567,7 @@ const m02: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -3161,48 +2994,10 @@ const m02: ContentModule = {
                 "prompt": "⁦NoOdd()⁩ تُعيد ⁦true⁩.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "العمليّة تفحص كل الأعداد الفرديّة من 3 حتّى 999,999 بواسطة IsPerfect.\nالأعداد الكاملة في هذا المجال هي 6، 28، 496، 8128 — كلّها زوجيّة.\nلا يوجد عدد كامل فرديّ، إذن تُعاد true. (البرنامج يشغّل NoOdd ويطبع True.)\n\nالإجابة في دفتر الامتحان: ⁦for (int i = 3; i <= 999999; i = i + 2) if (IsPerfect(i)) return false;⁩ وبعد الحلقة ⁦return true;⁩\n\nخطأ شائع: عكس القيمتين: عندما نجد عددًا كاملًا فرديًّا، الفرضيّة خاطئة، إذن نعيد ⁦false⁩.\n\n### الحل المقترح: برنامج كامل\nالطريقة البسيطة لـ ⁦IsPerfect⁩ هي الحلقة من 1 حتّى ⁦num - 1⁩ (كما في سؤال الفحص)، وهي صحيحة في البند أ. لكنّ ⁦NoOdd⁩ تفحص نصف مليون عدد، والحلقة البسيطة بطيئة جدًّا هنا. لذلك نمرّ في البرنامج على القواسم فقط حتّى الجذر (⁦d * d <= num⁩): كل قاسم ⁦d⁩ يأتي مع شريكه ⁦num / d⁩ (مثلًا للعدد 28: 2 مع 14، و4 مع 7). نبدأ ⁦sum⁩ من 1 لأنّ 1 يقسم كل عدد. في ⁦NoOdd⁩ نمرّ على الأعداد الفرديّة فقط (⁦i = i + 2⁩). اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ1: هل العدد كامل؟ العدد أكبر من 2\nstatic bool IsPerfect(int num)\n{\n    int sum = 1;                         // 1 يقسم كل عدد\n    for (int d = 2; d * d <= num; d++)   // القواسم حتّى الجذر فقط\n    {\n        if (num % d == 0)\n        {\n            sum = sum + d;\n            if (d != num / d)            // الشريك؛ مرّة واحدة فقط إذا كان القاسم هو الجذر\n                sum = sum + num / d;\n        }\n    }\n    return sum == num;\n}\n\n// البند أ2: تطبع كل الأعداد الكاملة بين العددين\nstatic void ThePerfects(int low, int high)\n{\n    for (int i = low; i <= high; i++)\n    {\n        if (IsPerfect(i))\n            Console.WriteLine(i);\n    }\n}\n\n// البند ب: صحيح إذا لم يوجد عدد كامل فرديّ من 3 حتّى 999999\nstatic bool NoOdd()\n{\n    for (int i = 3; i <= 999999; i = i + 2)\n    {\n        if (IsPerfect(i))\n            return false;\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsPerfect(6) + \" \" + IsPerfect(28) + \" \" + IsPerfect(8));   // True True False\n    ThePerfects(4, 10);       // 6\n    ThePerfects(3, 500);      // 6 28 496\n    Console.WriteLine(NoOdd());   // True\n}\n```\n### حل آخر\nالحلقة البسيطة لـ ⁦IsPerfect⁩: نجرّب كل عدد أصغر من ⁦num⁩. هي أقصر وأسهل للكتابة، وصحيحة في كل البنود. عيبها السرعة: في ⁦NoOdd⁩ ستعمل وقتًا طويلًا جدًّا، لذلك هذا البرنامج يشغّل البند أ فقط.\n```csharp\nstatic bool IsPerfect(int num)\n{\n    int sum = 0;\n    for (int d = 1; d < num; d++)    // كل عدد أصغر من العدد نفسه\n    {\n        if (num % d == 0)\n            sum = sum + d;\n    }\n    return sum == num;\n}\n\nstatic void ThePerfects(int low, int high)\n{\n    for (int i = low; i <= high; i++)\n    {\n        if (IsPerfect(i))\n            Console.WriteLine(i);\n    }\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsPerfect(6) + \" \" + IsPerfect(28) + \" \" + IsPerfect(8));\n    ThePerfects(4, 10);\n    ThePerfects(3, 500);\n}\n```"
+                  "explanation": "العمليّة تفحص كل الأعداد الفرديّة من 3 حتّى 999,999 بواسطة IsPerfect.\nالأعداد الكاملة في هذا المجال هي 6، 28، 496، 8128 — كلّها زوجيّة.\nلا يوجد عدد كامل فرديّ، إذن تُعاد true. (البرنامج يشغّل NoOdd ويطبع True.)\n\nالإجابة في دفتر الامتحان: ⁦for (int i = 3; i <= 999999; i = i + 2) if (IsPerfect(i)) return false;⁩ وبعد الحلقة ⁦return true;⁩\n\nخطأ شائع: عكس القيمتين: عندما نجد عددًا كاملًا فرديًّا، الفرضيّة خاطئة، إذن نعيد ⁦false⁩.\n\n### الحل المقترح: برنامج كامل\nالطريقة البسيطة لـ ⁦IsPerfect⁩ هي الحلقة من 1 حتّى ⁦num - 1⁩ (كما في سؤال الفحص)، وهي صحيحة في البند أ. لكنّ ⁦NoOdd⁩ تفحص نصف مليون عدد، والحلقة البسيطة بطيئة جدًّا هنا. لذلك نمرّ في البرنامج على القواسم فقط حتّى الجذر (⁦d * d <= num⁩): كل قاسم ⁦d⁩ يأتي مع شريكه ⁦num / d⁩ (مثلًا للعدد 28: 2 مع 14، و4 مع 7). نبدأ ⁦sum⁩ من 1 لأنّ 1 يقسم كل عدد. في ⁦NoOdd⁩ نمرّ على الأعداد الفرديّة فقط (⁦i = i + 2⁩). اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ1: هل العدد كامل؟ العدد أكبر من 2\nstatic bool IsPerfect(int num)\n{\n    int sum = 1;                         // 1 يقسم كل عدد\n    for (int d = 2; d * d <= num; d++)   // القواسم حتّى الجذر فقط\n    {\n        if (num % d == 0)\n        {\n            sum = sum + d;\n            if (d != num / d)            // الشريك؛ مرّة واحدة فقط إذا كان القاسم هو الجذر\n                sum = sum + num / d;\n        }\n    }\n    return sum == num;\n}\n\n// البند أ2: تطبع كل الأعداد الكاملة بين العددين\nstatic void ThePerfects(int low, int high)\n{\n    for (int i = low; i <= high; i++)\n    {\n        if (IsPerfect(i))\n            Console.WriteLine(i);\n    }\n}\n\n// البند ب: صحيح إذا لم يوجد عدد كامل فرديّ من 3 حتّى 999999\nstatic bool NoOdd()\n{\n    for (int i = 3; i <= 999999; i = i + 2)\n    {\n        if (IsPerfect(i))\n            return false;\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsPerfect(6) + \" \" + IsPerfect(28) + \" \" + IsPerfect(8));   // True True False\n    ThePerfects(4, 10);       // 6\n    ThePerfects(3, 500);      // 6 28 496\n    Console.WriteLine(NoOdd());   // True\n}\n```\n### حل آخر\nالحلقة البسيطة لـ ⁦IsPerfect⁩: نجرّب كل عدد أصغر من ⁦num⁩. هي أقصر وأسهل للكتابة، وصحيحة في كل البنود. عيبها السرعة: في ⁦NoOdd⁩ ستعمل وقتًا طويلًا جدًّا، لذلك هذا البرنامج يشغّل البند أ فقط.\n```csharp\nstatic bool IsPerfect(int num)\n{\n    int sum = 0;\n    for (int d = 1; d < num; d++)    // كل عدد أصغر من العدد نفسه\n    {\n        if (num % d == 0)\n            sum = sum + d;\n    }\n    return sum == num;\n}\n\nstatic void ThePerfects(int low, int high)\n{\n    for (int i = low; i <= high; i++)\n    {\n        if (IsPerfect(i))\n            Console.WriteLine(i);\n    }\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsPerfect(6) + \" \" + IsPerfect(28) + \" \" + IsPerfect(8));\n    ThePerfects(4, 10);\n    ThePerfects(3, 500);\n}\n```\n### جرّب برنامجك على هذه الحالات\nIsPerfect(3)\tFalse\tأصغر عدد مسموح، وله قاسم واحد يُحسب\nIsPerfect(36)\tFalse\tمربّع كامل: القاسم 6 يُحسب مرّة واحدة\nIsPerfect(8128)\tTrue\tعدد أكبر من كل أمثلة السؤال\nThePerfects(6, 6)\t6\tالحدّان متساويان"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m02-l03-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "IsPerfect(3)",
-                  "False",
-                  "أصغر عدد مسموح، وله قاسم واحد يُحسب"
-                ],
-                [
-                  "IsPerfect(36)",
-                  "False",
-                  "مربّع كامل: القاسم 6 يُحسب مرّة واحدة"
-                ],
-                [
-                  "IsPerfect(8128)",
-                  "True",
-                  "عدد أكبر من كل أمثلة السؤال"
-                ],
-                [
-                  "ThePerfects(6, 6)",
-                  "6",
-                  "الحدّان متساويان"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m02-l03-p03-b13",
@@ -3218,7 +3013,7 @@ const m02: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -3478,7 +3273,7 @@ const m02: ContentModule = {
                   },
                   {
                     "id": "o3",
-                    "text": "ج. أكبر ارتفاع من خليّة إلى خليّة تأتي بعدها، أو 0 إذا لا يوجد ارتفاع",
+                    "text": "ج. أكبر ارتفاع من خليّة إلى خليّة تأتي بعدها، أو 0 إذا لم يوجد ارتفاع",
                     "correct": true
                   },
                   {

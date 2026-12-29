@@ -163,7 +163,7 @@ export default {
       title: "أرقام متناوبة: زوجيّ وفرديّ",
       blocks: [
         ASK("نسمّي عددًا «متناوبًا» إذا كان في كل رقمين متجاورين فيه رقم زوجيّ ورقم فرديّ. مثلًا 1250 متناوب: فرديّ، زوجيّ، فرديّ، زوجيّ. العدد 1370 ليس متناوبًا، لأنّ 1 و3 متجاوران وكلاهما فرديّ. الرقم 0 زوجيّ."),
-        ASK("أ. اكتب عمليّة خارجيّة `IsMixed` تتلقّى عددًا صحيحًا من 10 فما فوق، وتعيد `true` إذا كان متناوبًا. ب. اكتب عمليّة خارجيّة `CountMixed` تتلقّى عددين `from` و`to`، وتعيد كم عددًا متناوبًا يوجد بينهما، والحدّان داخل العدّ."),
+        ASK("أ. اكتب عمليّة خارجيّة `IsMixed` تتلقّى عددًا صحيحًا من 10 فما فوق، وتعيد `true` إذا كان متناوبًا. ب. اكتب عمليّة خارجيّة `CountMixed` تتلقّى عددين `from` و`to` (`from` يساوي 10 أو أكبر)، وتعيد كم عددًا متناوبًا يوجد بينهما، والحدّان داخل العدّ."),
         TF("العدد 3070 متناوب.", true, `
           3 فرديّ، 0 زوجيّ، 7 فرديّ، 0 زوجيّ.
           في كل زوج متجاور رقم من كل نوع، فالعدد متناوب.`),
@@ -335,85 +335,80 @@ export default {
       ["new University(new Student[] { c, d, b }).Common(a)", "True", "المناسب هو الأخير في المصفوفة"],
     ] },
     similar: {
-      title: "ماذا نطبخ اليوم؟",
+      title: "الفئة Guide (مرشد سياحيّ)",
       blocks: [
-        ASK("كل مكوّن طعام له رقم. الفئة `Recipe` تمثّل وصفة: `name` اسم الوصفة، و`needs` مصفوفة أرقام المكوّنات المطلوبة. كل رقم يظهر مرّة واحدة. الفئة `Kitchen` تمثّل مطبخًا، ولها صفة واحدة: `items` مصفوفة أرقام المكوّنات الموجودة."),
-        ASK("أ. اكتب في الفئة `Recipe` عمليّة داخليّة `Missing` تتلقّى مصفوفة المكوّنات الموجودة، وتعيد كم مكوّنًا **ينقص** الوصفة. ب. اكتب في الفئة `Kitchen` عمليّة داخليّة `Best` تتلقّى مصفوفة وصفات غير فارغة، وتعيد اسم الوصفة التي ينقصها أقلّ عدد من المكوّنات. إذا تساوت وصفتان، تعيد التي تظهر أوّلًا."),
-        TABLE(["name", "needs"], [["Soup", "3, 8, 11, 12"], ["Salad", "5, 8, 20"], ["Pasta", "3, 9"]], { solver: true, ltr: [0, 1] }),
-        INPUT("في المطبخ المكوّنات `{8, 3, 5, 12}`. كم مكوّنًا ينقص الوصفة Soup؟", "1", `
-          3 موجود، 8 موجود، 11 غير موجود، 12 موجود.
-          ينقص مكوّن واحد.`),
-        MC("في `Missing` نبحث عن مكوّن واحد من الوصفة في كل المصفوفة `items`. أين نزيد العدّاد `count`؟", ["داخل حلقة البحث، في كل خليّة مختلفة عن المكوّن", "داخل حلقة البحث، عندما نجد المكوّن", "قبل حلقة البحث، لكل مكوّن", "بعد حلقة البحث، إذا لم نجد المكوّن"], 3, `
-          لا نعرف أنّ المكوّن ناقص إلّا بعد أن نفحص كل الخلايا. لذلك القرار يأتي بعد حلقة البحث.
-          الزيادة في كل خليّة مختلفة تعدّ المكوّن الواحد مرّات كثيرة.
-          الزيادة عند إيجاد المكوّن تعدّ الموجود، لا الناقص.
-          الزيادة قبل البحث تعدّ كل المكوّنات، حتى الموجود منها.`),
-        TF("للمطبخ نفسه والوصفات في الجدول: تعيد `Best` الاسم Soup.", true, `
-          Soup ينقصها 11 فقط. Salad ينقصها 20 فقط. Pasta ينقصها 9 فقط.
-          في كل وصفة ينقص مكوّن واحد، وعند التساوي نعيد الأولى في المصفوفة.`),
+        ASK("كل لغة لها رقم. الفئة `Guide` تمثّل مرشدًا سياحيًّا: `name` اسمه، و`langs` مصفوفة أرقام اللغات التي يتكلّمها. كل رقم يظهر مرّة واحدة."),
+        ASK("أ. اكتب في الفئة عمليّة داخليّة `Covers` تتلقّى مرشدًا آخر، وتعيد `true` إذا كان المرشد الحاليّ يتكلّم **كل** لغات الآخر. ب. اكتب عمليّة خارجيّة `Replacements` تتلقّى مصفوفة مرشدين ومرشدًا `g` موجودًا فيها. العمليّة تطبع أسماء كل المرشدين الآخرين الذين يمكن أن يحلّوا مكانه، وتعيد عددهم."),
+        TABLE(["name", "langs"], [["Rami", "1, 3, 5"], ["Lina", "1, 5"], ["Omar", "3, 5, 7"], ["Dana", "8, 5, 3, 1"]], { solver: true, ltr: [0, 1] }),
+        INPUT("كم مرشدًا في الجدول يمكن أن يحلّ مكان Lina؟", "2", `
+          Lina تتكلّم اللغتين 1 و5.
+          Rami يتكلّم الاثنتين. Omar لا يتكلّم اللغة 1. Dana تتكلّم الاثنتين.
+          لا نحسب Lina نفسها. العدد 2.`),
+        MC("متى تستطيع `Covers` أن تعيد `true`؟", ["عندما نجد أوّل لغة مشتركة", "عندما يكون للمصفوفتين الطول نفسه", "بعد أن نفحص كل لغات المرشد الآخر ونجدها كلّها", "بعد أن نفحص كل لغات المرشد الحاليّ"], 2, `
+          المطلوب «كل اللغات»، لذلك لا نعرف الجواب «نعم» قبل نهاية الفحص. الجواب «لا» نعرفه عند أوّل لغة ناقصة.
+          لغة مشتركة واحدة لا تكفي: Omar وLina يتكلّمان اللغة 5، لكنّه لا يحلّ مكانها.
+          الطول لا يكفي: للمرشدين Rami وOmar ثلاث لغات، لكنّها ليست اللغات نفسها.
+          المرشد الحاليّ قد يتكلّم لغات زائدة، ولا مشكلة في ذلك.`),
+        TF("إذا كان `a.Covers(b)` صحيحًا، فإنّ `b.Covers(a)` صحيح دائمًا.", false, `
+          Rami يتكلّم كل لغات Lina. لكنّ Lina لا تتكلّم اللغة 3، فلا تحلّ مكان Rami.`),
       ],
-      solution: { idea: "`Missing`: لكل مكوّن نبحث بمتغيّر `found`، ونزيد العدّاد إذا بقي خطأ. `Best`: نحفظ أفضل وصفة حتى الآن، ونستبدلها فقط إذا وجدنا عددًا **أصغر**.", code: `
-        class Recipe
+      solution: { idea: "`Speaks` تفحص لغة واحدة. `Covers` تمرّ على لغات الآخر وتتوقّف عند أوّل لغة ناقصة. `Replacements` تستعمل `Covers` لكل مرشد غير `g`.", code: `
+        class Guide
         {
             private string name;
-            private int[] needs;
+            private int[] langs;
 
-            public Recipe(string name, int[] needs)
+            public Guide(string name, int[] langs)
             {
                 this.name = name;
-                this.needs = needs;
+                this.langs = langs;
             }
             public string GetName() { return name; }
+            public int[] GetLangs() { return langs; }
 
-            public int Missing(int[] items)
+            public bool Speaks(int lang)
             {
-                int count = 0;
-                for (int i = 0; i < needs.Length; i++)
-                {
-                    bool found = false;
-                    for (int j = 0; j < items.Length; j++)
-                        if (needs[i] == items[j])
-                            found = true;
-                    if (!found)                     // فحصنا كل الخلايا ولم نجده
-                        count++;
-                }
-                return count;
-            }
-        }
-
-        class Kitchen
-        {
-            private int[] items;
-
-            public Kitchen(int[] items)
-            {
-                this.items = items;
+                for (int i = 0; i < langs.Length; i++)
+                    if (langs[i] == lang)
+                        return true;
+                return false;
             }
 
-            public string Best(Recipe[] arr)
+            public bool Covers(Guide other)
             {
-                Recipe best = arr[0];
-                for (int i = 1; i < arr.Length; i++)
-                    if (arr[i].Missing(items) < best.Missing(items))
-                        best = arr[i];
-                return best.GetName();
+                int[] need = other.GetLangs();
+                for (int i = 0; i < need.Length; i++)
+                    if (!Speaks(need[i]))           // لغة ناقصة واحدة تكفي
+                        return false;
+                return true;
             }
         }
 
         class Program
         {
+            static int Replacements(Guide[] arr, Guide g)
+            {
+                int count = 0;
+                for (int i = 0; i < arr.Length; i++)
+                    if (arr[i] != g && arr[i].Covers(g))
+                    {
+                        Console.WriteLine(arr[i].GetName());
+                        count++;
+                    }
+                return count;
+            }
+
             static void Main()
             {
-                Recipe soup = new Recipe("Soup", new int[] { 3, 8, 11, 12 });
-                Recipe salad = new Recipe("Salad", new int[] { 5, 8, 20 });
-                Recipe pasta = new Recipe("Pasta", new int[] { 3, 9 });
-                Recipe[] all = { soup, salad, pasta };
-                int[] items = { 8, 3, 5, 12 };
-                Console.WriteLine(soup.Missing(items) + " " + salad.Missing(items) + " " + pasta.Missing(items));
-                Console.WriteLine(new Kitchen(items).Best(all));
-                Console.WriteLine(new Kitchen(new int[] { 9, 3 }).Best(all));
+                Guide rami = new Guide("Rami", new int[] { 1, 3, 5 });
+                Guide lina = new Guide("Lina", new int[] { 1, 5 });
+                Guide omar = new Guide("Omar", new int[] { 3, 5, 7 });
+                Guide dana = new Guide("Dana", new int[] { 8, 5, 3, 1 });
+                Guide[] all = { rami, lina, omar, dana };
+                Console.WriteLine(Replacements(all, lina));
+                Console.WriteLine(rami.Covers(lina) + " " + lina.Covers(rami));
             }
-        }`, expect: "1 1 1\nSoup\nPasta" },
+        }`, expect: "Rami\nDana\n2\nTrue False" },
     },
   },
   "l03-p03": {

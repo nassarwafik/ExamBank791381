@@ -369,7 +369,7 @@ const m03: ContentModule = {
                     "text": "أ: جدول متابعة للحلقة، ثم محتوى كل المصفوفة في النهاية. ب: مصفوفة من اختيارك بكِبَر 5، تصبح كل خلاياها أكبر من صفر بعد تنفيذ القطعة."
                   },
                   {
-                    "text": "1. ارسم جدولًا بالأعمدة ⁦i⁩ و⁦arr[i]⁩ و⁦sum⁩. 2. في كل دورة احسب قيمة الخليّة أوّلًا، ثم ⁦sum⁩. 3. بعد الجدول، قارن ⁦sum⁩ بالمصفوفة الأصليّة وابحث عن علاقة. 4. استعمل العلاقة لبناء مثال البند ب."
+                    "text": "1. ارسم جدولًا بالأعمدة ⁦i⁩ و⁦arr[i]⁩ و⁦sum⁩. 2. في كل دورة احسب قيمة الخليّة أوّلًا، ثم ⁦sum⁩. 3. بعد الجدول، جرّب مصفوفة قصيرة أخرى، ثم اكتب ما لاحظته. 4. استعمل العلاقة لبناء مثال البند ب."
                   }
                 ],
                 "why": {
@@ -606,7 +606,7 @@ const m03: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -656,7 +656,7 @@ const m03: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": "استقبال داخل حلقة، مجموع وعدّاد معًا، معدّل بقسمة حقيقيّة، شرط مركّب."
+                  "text": "استقبال داخل حلقة، مجموع وعدّاد معًا، حساب معدّل، شرط مركّب."
                 }
               ]
             },
@@ -1004,53 +1004,10 @@ const m03: ContentModule = {
                 "prompt": "رمى شخص أربعة أسهم وحاز على الدرجات 6، 6، 2، 2. الشخص نجح في اللعبة.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "المعدّل: 16 ÷ 4 = 4.0 — ليس أعلى من 5.0.\nرميتان من أربع فيهما 6 فصاعدًا — هذا النصف، وليس الأغلبيّة.\nلا توجد رمية فيها 10.\nإذن الشخص لم ينجح.\n\nالإجابة في دفتر الامتحان: ⁦return avg > 5.0 || high * 2 > num || ten;⁩\n\nخطأ شائع: كتابة ⁦&&⁩ بين الحالات. السؤال يقول «على الأقلّ واحدة»، أي ⁦||⁩.\n\nكيف تتحقّق؟ جهّز لكل حالة مثالًا تتحقّق فيه وحدها، ومثالًا لا تتحقّق فيه أي حالة. أربعة أمثلة تفحص كل الشرط.\n\n### الحل المقترح: برنامج كامل\nحلقة ⁦num⁩ مرّات، في كل دورة نستقبل درجة واحدة بـ ⁦int.Parse(Console.ReadLine())⁩. نحسب ثلاثة أشياء معًا: المجموع ⁦sum⁩، وعدد الرميات التي فيها 6 فصاعدًا ⁦high⁩، وهل ظهرت 10 (⁦ten⁩). في النهاية نُعيد ⁦true⁩ إذا تحقّق أحد الشروط الثلاثة (⁦||⁩). البرنامج يقرأ الدرجات من المدخلات: في المحرّر اكتبوا درجة في كل سطر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// Success: تستقبل الدرجات وتُعيد صحيح إذا نجح الشخص في اللعبة\nstatic bool Success(int num)\n{\n    int sum = 0;          // مجموع الدرجات\n    int high = 0;         // عدد الرميات التي فيها 6 فصاعدًا\n    bool ten = false;     // هل ظهرت رمية فيها 10؟\n    for (int i = 0; i < num; i++)\n    {\n        int grade = int.Parse(Console.ReadLine());\n        sum = sum + grade;\n        if (grade >= 6)\n            high++;\n        if (grade == 10)\n            ten = true;\n    }\n    double avg = (double)sum / num;     // قسمة حقيقيّة\n    return avg > 5.0 || high * 2 > num || ten;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Success(5));   // 5 7 9 3 3 — المعدّل 5.4\n    Console.WriteLine(Success(6));   // 7 6 1 7 8 0 — أربع من ستّ فيها 6 فصاعدًا\n    Console.WriteLine(Success(3));   // 2 10 0 — رمية فيها 10\n    Console.WriteLine(Success(4));   // 6 6 2 2 — لم ينجح\n    Console.WriteLine(Success(5));   // 5 5 5 5 5 — المعدّل 5.0 فقط\n}\n```"
+                  "explanation": "المعدّل: 16 ÷ 4 = 4.0 — ليس أعلى من 5.0.\nرميتان من أربع فيهما 6 فصاعدًا — هذا النصف، وليس الأغلبيّة.\nلا توجد رمية فيها 10.\nإذن الشخص لم ينجح.\n\nالإجابة في دفتر الامتحان: ⁦return avg > 5.0 || high * 2 > num || ten;⁩\n\nخطأ شائع: كتابة ⁦&&⁩ بين الحالات. السؤال يقول «على الأقلّ واحدة»، أي ⁦||⁩.\n\nكيف تتحقّق؟ جهّز لكل حالة مثالًا تتحقّق فيه وحدها، ومثالًا لا تتحقّق فيه أي حالة. أربعة أمثلة تفحص كل الشرط.\n\n### الحل المقترح: برنامج كامل\nحلقة ⁦num⁩ مرّات، في كل دورة نستقبل درجة واحدة بـ ⁦int.Parse(Console.ReadLine())⁩. نحسب ثلاثة أشياء معًا: المجموع ⁦sum⁩، وعدد الرميات التي فيها 6 فصاعدًا ⁦high⁩، وهل ظهرت 10 (⁦ten⁩). في النهاية نُعيد ⁦true⁩ إذا تحقّق أحد الشروط الثلاثة (⁦||⁩). البرنامج يقرأ الدرجات من المدخلات: في المحرّر اكتبوا درجة في كل سطر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// Success: تستقبل الدرجات وتُعيد صحيح إذا نجح الشخص في اللعبة\nstatic bool Success(int num)\n{\n    int sum = 0;          // مجموع الدرجات\n    int high = 0;         // عدد الرميات التي فيها 6 فصاعدًا\n    bool ten = false;     // هل ظهرت رمية فيها 10؟\n    for (int i = 0; i < num; i++)\n    {\n        int grade = int.Parse(Console.ReadLine());\n        sum = sum + grade;\n        if (grade >= 6)\n            high++;\n        if (grade == 10)\n            ten = true;\n    }\n    double avg = (double)sum / num;     // قسمة حقيقيّة\n    return avg > 5.0 || high * 2 > num || ten;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Success(5));   // 5 7 9 3 3 — المعدّل 5.4\n    Console.WriteLine(Success(6));   // 7 6 1 7 8 0 — أربع من ستّ فيها 6 فصاعدًا\n    Console.WriteLine(Success(3));   // 2 10 0 — رمية فيها 10\n    Console.WriteLine(Success(4));   // 6 6 2 2 — لم ينجح\n    Console.WriteLine(Success(5));   // 5 5 5 5 5 — المعدّل 5.0 فقط\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. بعد النقطتين تظهر الدرجات بترتيب الاستقبال\nSuccess(1): 10\tTrue\tرمية واحدة فقط، في مركز الهدف\nSuccess(1): 0\tFalse\tرمية واحدة ضائعة\nSuccess(3): 6 6 0\tTrue\tمعدّل منخفض، لكن رميتان من ثلاث جيّدتان\nSuccess(4): 9 9 2 1\tTrue\tالمجموع 21: المعدّل الحقيقيّ فيه كسر\nSuccess(2): 6 4\tFalse\tالمعدّل على الحدّ، وعدد الرميات الجيّدة على الحدّ"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l02-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. بعد النقطتين تظهر الدرجات بترتيب الاستقبال",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "Success(1): 10",
-                  "True",
-                  "رمية واحدة فقط، في مركز الهدف"
-                ],
-                [
-                  "Success(1): 0",
-                  "False",
-                  "رمية واحدة ضائعة"
-                ],
-                [
-                  "Success(3): 6 6 0",
-                  "True",
-                  "معدّل منخفض، لكن رميتان من ثلاث جيّدتان"
-                ],
-                [
-                  "Success(4): 9 9 2 1",
-                  "True",
-                  "المجموع 21: المعدّل الحقيقيّ فيه كسر"
-                ],
-                [
-                  "Success(2): 6 4",
-                  "False",
-                  "المعدّل على الحدّ، وعدد الرميات الجيّدة على الحدّ"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m03-l02-p02-b14",
@@ -1066,7 +1023,7 @@ const m03: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1414,48 +1371,10 @@ const m03: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "للعمر 35 وأربعة أولاد ويعمل في المدينة: ⁦a = 2⁩، ⁦b = 1⁩، ⁦c = 1⁩.\n⁦a * 100 + b * 10 + c⁩ = 200 + 10 + 1 = 211 — صحيح: a في المئات، b في العشرات، c في الآحاد.\n⁦a + b + c⁩ = 4 — مجموع الأرقام وليس العدد.\n⁦c * 100 + b * 10 + a⁩ = 112 — الترتيب معكوس.\n⁦a * 10 + b * 10 + c⁩ = 31.\n\nالإجابة في دفتر الامتحان: ثلاثة شروط ⁦if⁩ منفصلة، ثم: ⁦return a * 100 + b * 10 + c;⁩\n\nخطأ شائع: ربط الشروط بـ ⁦else if⁩: بعد أوّل شرط صحيح لا يُفحص الباقي، فيضيع تخفيض.\n\nكيف تتحقّق؟ جرّب ساكنًا يستحقّ كل التخفيضات، وساكنًا لا يستحقّ أيّ تخفيض. يجب أن تكون الأرقام الثلاثة متساوية في كل مثال.\n\n### الحل المقترح: برنامج كامل\nنبدأ الأرقام الثلاثة بالقيمة 2 (لا يستحقّ)، ونغيّر كل رقم إلى 1 إذا تحقّق شرطه: ⁦age >= 70⁩، ⁦num >= 3⁩، ⁦city⁩. ثم نبني العدد: ⁦a * 100 + b * 10 + c⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// Discounts: تُعيد عددًا من ثلاثة أرقام؛ الرقم 1 يستحقّ، والرقم 2 لا يستحقّ\nstatic int Discounts(int age, int num, bool city)\n{\n    int a = 2;            // رقم المئات: الأرنونا\n    int b = 2;            // رقم العشرات: رياض الأطفال\n    int c = 2;            // رقم الآحاد: صفّ السيّارة\n    if (age >= 70)\n        a = 1;\n    if (num >= 3)\n        b = 1;\n    if (city)\n        c = 1;\n    return a * 100 + b * 10 + c;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Discounts(72, 1, true));    // 121\n    Console.WriteLine(Discounts(40, 3, false));   // 212\n    Console.WriteLine(Discounts(70, 0, false));   // 122\n    Console.WriteLine(Discounts(35, 4, true));    // 211\n}\n```\n### حل آخر\nنبدأ من العدد 222، أي «لا يستحقّ شيئًا». كل تخفيض يحوّل رقمًا من 2 إلى 1، أي يطرح 1 من منزلته: 100 أو 10 أو 1. لا نحتاج متغيّرًا لكل رقم.\n```csharp\nstatic int Discounts(int age, int num, bool city)\n{\n    int code = 222;           // لا يستحقّ أي تخفيض\n    if (age >= 70)\n        code = code - 100;\n    if (num >= 3)\n        code = code - 10;\n    if (city)\n        code = code - 1;\n    return code;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Discounts(72, 1, true));\n    Console.WriteLine(Discounts(40, 3, false));\n    Console.WriteLine(Discounts(70, 0, false));\n    Console.WriteLine(Discounts(35, 4, true));\n}\n```"
+                  "explanation": "للعمر 35 وأربعة أولاد ويعمل في المدينة: ⁦a = 2⁩، ⁦b = 1⁩، ⁦c = 1⁩.\n⁦a * 100 + b * 10 + c⁩ = 200 + 10 + 1 = 211 — صحيح: a في المئات، b في العشرات، c في الآحاد.\n⁦a + b + c⁩ = 4 — مجموع الأرقام وليس العدد.\n⁦c * 100 + b * 10 + a⁩ = 112 — الترتيب معكوس.\n⁦a * 10 + b * 10 + c⁩ = 31.\n\nالإجابة في دفتر الامتحان: ثلاثة شروط ⁦if⁩ منفصلة، ثم: ⁦return a * 100 + b * 10 + c;⁩\n\nخطأ شائع: ربط الشروط بـ ⁦else if⁩: بعد أوّل شرط صحيح لا يُفحص الباقي، فيضيع تخفيض.\n\nكيف تتحقّق؟ جرّب ساكنًا يستحقّ كل التخفيضات، وساكنًا لا يستحقّ أيّ تخفيض. يجب أن تكون الأرقام الثلاثة متساوية في كل مثال.\n\n### الحل المقترح: برنامج كامل\nنبدأ الأرقام الثلاثة بالقيمة 2 (لا يستحقّ)، ونغيّر كل رقم إلى 1 إذا تحقّق شرطه: ⁦age >= 70⁩، ⁦num >= 3⁩، ⁦city⁩. ثم نبني العدد: ⁦a * 100 + b * 10 + c⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// Discounts: تُعيد عددًا من ثلاثة أرقام؛ الرقم 1 يستحقّ، والرقم 2 لا يستحقّ\nstatic int Discounts(int age, int num, bool city)\n{\n    int a = 2;            // رقم المئات: الأرنونا\n    int b = 2;            // رقم العشرات: رياض الأطفال\n    int c = 2;            // رقم الآحاد: صفّ السيّارة\n    if (age >= 70)\n        a = 1;\n    if (num >= 3)\n        b = 1;\n    if (city)\n        c = 1;\n    return a * 100 + b * 10 + c;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Discounts(72, 1, true));    // 121\n    Console.WriteLine(Discounts(40, 3, false));   // 212\n    Console.WriteLine(Discounts(70, 0, false));   // 122\n    Console.WriteLine(Discounts(35, 4, true));    // 211\n}\n```\n### حل آخر\nنبدأ من العدد 222، أي «لا يستحقّ شيئًا». كل تخفيض يحوّل رقمًا من 2 إلى 1، أي يطرح 1 من منزلته: 100 أو 10 أو 1. لا نحتاج متغيّرًا لكل رقم.\n```csharp\nstatic int Discounts(int age, int num, bool city)\n{\n    int code = 222;           // لا يستحقّ أي تخفيض\n    if (age >= 70)\n        code = code - 100;\n    if (num >= 3)\n        code = code - 10;\n    if (city)\n        code = code - 1;\n    return code;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Discounts(72, 1, true));\n    Console.WriteLine(Discounts(40, 3, false));\n    Console.WriteLine(Discounts(70, 0, false));\n    Console.WriteLine(Discounts(35, 4, true));\n}\n```\n### جرّب برنامجك على هذه الحالات\nDiscounts(69, 2, false)\t222\tالعمر وعدد الأولاد أقلّ من الحدّ بواحد\nDiscounts(70, 3, true)\t111\tالعمر وعدد الأولاد على الحدّ بالضبط\nDiscounts(90, 5, false)\t112\tتخفيضان معًا، بلا الثالث\nDiscounts(0, 0, true)\t221\tأصغر القيم: مكان العمل فقط يحدّد"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l02-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "Discounts(69, 2, false)",
-                  "222",
-                  "العمر وعدد الأولاد أقلّ من الحدّ بواحد"
-                ],
-                [
-                  "Discounts(70, 3, true)",
-                  "111",
-                  "العمر وعدد الأولاد على الحدّ بالضبط"
-                ],
-                [
-                  "Discounts(90, 5, false)",
-                  "112",
-                  "تخفيضان معًا، بلا الثالث"
-                ],
-                [
-                  "Discounts(0, 0, true)",
-                  "221",
-                  "أصغر القيم: مكان العمل فقط يحدّد"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m03-l02-p03-b13",
@@ -1471,7 +1390,7 @@ const m03: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2038,48 +1957,10 @@ const m03: ContentModule = {
                 "prompt": "لهذا السبّاح، ⁦Improving()⁩ تُعيد ⁦true⁩.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "مجموع التحسُّن 13، ومجموع التَراجُع 3.\n13 أكبر من 3، إذن تُعاد true.\n\nالإجابة في دفتر الامتحان: ⁦return Deltas(false) > Deltas(true);⁩\n\nخطأ شائع: عكس الاستدعاءين. ⁦false⁩ هي التحسّن، لأنّ اسم البارامتر ⁦isLonger⁩ معناه «الزمن أطول».\n\nكيف تتحقّق؟ التحسّن ناقص التراجع يساوي اليوم الأوّل ناقص اليوم الأخير. هنا: ⁦13 - 3 = 10⁩ وكذلك ⁦60 - 50 = 10⁩.\n\n### الحل المقترح: برنامج كامل\nفي ⁦Deltas⁩ حلقة من ⁦i = 1⁩: إذا كان ⁦isLonger⁩ هو ⁦true⁩ نجمع الفروق حيث ⁦arr[i] > arr[i - 1]⁩، وإذا كان ⁦false⁩ نجمع الفروق حيث ⁦arr[i] < arr[i - 1]⁩ (نطرح الصغير من الكبير فيكون الفرق موجبًا). ⁦Improving⁩ تستدعي ⁦Deltas(false)⁩ و ⁦Deltas(true)⁩ وتقارن. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Results\n{\n    private int[] arr;      // ثواني سباحة 50 مترًا في كل يوم\n    private string name;    // اسم السبّاح\n\n    public Results(int[] arr, string name)\n    {\n        this.arr = arr;\n        this.name = name;\n    }\n    public int[] GetArr() { return arr; }\n    public string GetName() { return name; }\n    public void SetArr(int[] arr) { this.arr = arr; }\n    public void SetName(string name) { this.name = name; }\n\n    // البند أ: صحيح يعني مجموع فروق أيّام التراجع، وخطأ يعني مجموع فروق أيّام التحسّن\n    public int Deltas(bool isLonger)\n    {\n        int sum = 0;\n        for (int i = 1; i < arr.Length; i++)\n        {\n            if (isLonger && arr[i] > arr[i - 1])         // تراجع: ثوانٍ أكثر\n                sum = sum + (arr[i] - arr[i - 1]);\n            if (!isLonger && arr[i] < arr[i - 1])        // تحسّن: ثوانٍ أقلّ\n                sum = sum + (arr[i - 1] - arr[i]);\n        }\n        return sum;\n    }\n\n    // البند ب: هل مجموع التحسّن أكبر من مجموع التراجع؟\n    public bool Improving()\n    {\n        return Deltas(false) > Deltas(true);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Results r = new Results(new int[] { 45, 52, 50, 53, 38, 38, 42 }, \"Adam\");\n        Console.WriteLine(r.Deltas(true) + \" \" + r.Deltas(false) + \" \" + r.Improving());   // 14 17 True\n        Results s = new Results(new int[] { 60, 55, 58, 50 }, \"Maya\");\n        Console.WriteLine(s.Deltas(true) + \" \" + s.Deltas(false) + \" \" + s.Improving());   // 3 13 True\n    }\n}\n```"
+                  "explanation": "مجموع التحسُّن 13، ومجموع التَراجُع 3.\n13 أكبر من 3، إذن تُعاد true.\n\nالإجابة في دفتر الامتحان: ⁦return Deltas(false) > Deltas(true);⁩\n\nخطأ شائع: عكس الاستدعاءين. ⁦false⁩ هي التحسّن، لأنّ اسم البارامتر ⁦isLonger⁩ معناه «الزمن أطول».\n\nكيف تتحقّق؟ التحسّن ناقص التراجع يساوي اليوم الأوّل ناقص اليوم الأخير. هنا: ⁦13 - 3 = 10⁩ وكذلك ⁦60 - 50 = 10⁩.\n\n### الحل المقترح: برنامج كامل\nفي ⁦Deltas⁩ حلقة من ⁦i = 1⁩: إذا كان ⁦isLonger⁩ هو ⁦true⁩ نجمع الفروق حيث ⁦arr[i] > arr[i - 1]⁩، وإذا كان ⁦false⁩ نجمع الفروق حيث ⁦arr[i] < arr[i - 1]⁩ (نطرح الصغير من الكبير فيكون الفرق موجبًا). ⁦Improving⁩ تستدعي ⁦Deltas(false)⁩ و ⁦Deltas(true)⁩ وتقارن. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Results\n{\n    private int[] arr;      // ثواني سباحة 50 مترًا في كل يوم\n    private string name;    // اسم السبّاح\n\n    public Results(int[] arr, string name)\n    {\n        this.arr = arr;\n        this.name = name;\n    }\n    public int[] GetArr() { return arr; }\n    public string GetName() { return name; }\n    public void SetArr(int[] arr) { this.arr = arr; }\n    public void SetName(string name) { this.name = name; }\n\n    // البند أ: صحيح يعني مجموع فروق أيّام التراجع، وخطأ يعني مجموع فروق أيّام التحسّن\n    public int Deltas(bool isLonger)\n    {\n        int sum = 0;\n        for (int i = 1; i < arr.Length; i++)\n        {\n            if (isLonger && arr[i] > arr[i - 1])         // تراجع: ثوانٍ أكثر\n                sum = sum + (arr[i] - arr[i - 1]);\n            if (!isLonger && arr[i] < arr[i - 1])        // تحسّن: ثوانٍ أقلّ\n                sum = sum + (arr[i - 1] - arr[i]);\n        }\n        return sum;\n    }\n\n    // البند ب: هل مجموع التحسّن أكبر من مجموع التراجع؟\n    public bool Improving()\n    {\n        return Deltas(false) > Deltas(true);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Results r = new Results(new int[] { 45, 52, 50, 53, 38, 38, 42 }, \"Adam\");\n        Console.WriteLine(r.Deltas(true) + \" \" + r.Deltas(false) + \" \" + r.Improving());   // 14 17 True\n        Results s = new Results(new int[] { 60, 55, 58, 50 }, \"Maya\");\n        Console.WriteLine(s.Deltas(true) + \" \" + s.Deltas(false) + \" \" + s.Improving());   // 3 13 True\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. المختصر ⁦{ ... }⁩ يعني كائنًا من الفئة ⁦Results⁩ فيه هذه المصفوفة\n{ 50 }: Deltas(true)\t0\tيوم واحد فقط: لا يوجد يوم قبله\n{ 60, 50, 40 }: Deltas(true)\t0\tلا يوجد أي يوم من النوع المطلوب\n{ 60, 50, 40 }: Deltas(false)\t20\tكل الأيّام من نفس النوع\n{ 40, 45, 40 }: Improving()\tFalse\tالمجموعان متساويان: 5 مقابل 5"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l03-p01-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. المختصر ⁦{ ... }⁩ يعني كائنًا من الفئة ⁦Results⁩ فيه هذه المصفوفة",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "{ 50 }: Deltas(true)",
-                  "0",
-                  "يوم واحد فقط: لا يوجد يوم قبله"
-                ],
-                [
-                  "{ 60, 50, 40 }: Deltas(true)",
-                  "0",
-                  "لا يوجد أي يوم من النوع المطلوب"
-                ],
-                [
-                  "{ 60, 50, 40 }: Deltas(false)",
-                  "20",
-                  "كل الأيّام من نفس النوع"
-                ],
-                [
-                  "{ 40, 45, 40 }: Improving()",
-                  "False",
-                  "المجموعان متساويان: 5 مقابل 5"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m03-l03-p01-b20",
@@ -2095,7 +1976,7 @@ const m03: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2533,7 +2414,7 @@ const m03: ContentModule = {
                     "text": "أ: عمليّة خارجيّة تطبع لوحة السيّارة التي دخلت قبل الجميع. ب (1): عمليّة داخليّة تعيد مدّة الوقوف بالدقائق. ب (2): عمليّة خارجيّة تعيد مجموع ما دفعه الجميع. المصفوفة ليست مرتّبة."
                   },
                   {
-                    "text": "1. احفظ السيّارة الأولى في المصفوفة كأنّها الأبكر، ومُرّ على الباقي وقارن أزمنة الدخول. 2. احسب المدّة بعمليّة معطاة واحدة. 3. لكل سيّارة احسب المدّة مرّة واحدة، وافحص هل تجاوزت الوقت المجّانيّ. 4. أضف إلى المجموع الدقائق الزائدة فقط."
+                    "text": "1. احفظ السيّارة الأولى في المصفوفة كأنّها الأبكر، ومُرّ على الباقي وقارن أزمنة الدخول. 2. احسب المدّة بعمليّة معطاة واحدة. 3. لكل سيّارة احسب المدّة مرّة واحدة، وافحص هل تجاوزت الوقت المجّانيّ. 4. انتبه: على أيّ دقائق نحسب المبلغ الإضافيّ؟"
                   }
                 ],
                 "why": {
@@ -2731,53 +2612,10 @@ const m03: ContentModule = {
                 "prompt": "ماذا تُعيد ⁦SumMoney(cars)⁩ للمصفوفة في الجدول؟",
                 "answer": "125",
                 "feedback": {
-                  "explanation": "السيّارة الأولى: 07:30 حتّى 08:45 = 75 دقيقة — أقلّ من 120، تدفع 0.\nالسيّارة الثانية: 170 دقيقة — تدفع 170 − 120 = 50.\nالسيّارة الثالثة: 07:05 حتّى 10:20 = 195 دقيقة — تدفع 195 − 120 = 75.\nالمجموع: 0 + 50 + 75 = 125 شيكلًا.\n\nخطأ شائع: جمع كل الدقائق أوّلًا، ثم طرح 120 مرّة واحدة. لكل سيّارة وقت مجّانيّ خاصّ بها.\n\nكيف تتحقّق؟ احسب الدفع لكل سيّارة وحدها على الورق. لا يجوز أن يظهر مبلغ سالب لأي سيّارة.\n\n### الحل المقترح: برنامج كامل\n⁦Before⁩ و ⁦Diff⁩ معطاتان في الامتحان (يمكن استعمالهما بدون تطبيقهما)؛ كتبناهما هنا فقط لكي يعمل البرنامج، وكتبنا العمليّة البنائيّة لـ ⁦MyTime⁩ بالترتيب (ساعة، دقيقة). ⁦First⁩: نحفظ السيّارة الأولى حتى الآن ونستبدلها إذا دخلت سيّارة ⁦Before⁩ منها. ⁦Total⁩: الفرق بين زمن الدخول وزمن الخروج بواسطة ⁦Diff⁩. ⁦SumMoney⁩: لكل سيّارة نأخذ ⁦Total()⁩ ونضيف ⁦Total() - 120⁩ إذا زاد عن 120. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass MyTime\n{\n    private int myMinute;   // 0–59\n    private int myHour;     // 7–23\n\n    public MyTime(int myHour, int myMinute)\n    {\n        this.myHour = myHour;\n        this.myMinute = myMinute;\n    }\n    public int GetMyMinute() { return myMinute; }\n    public int GetMyHour() { return myHour; }\n\n    // Before: معطاة في الامتحان؛ هل الزمن الحاليّ قبل الزمن الآخر؟\n    public bool Before(MyTime other)\n    {\n        return this.myHour * 60 + this.myMinute < other.GetMyHour() * 60 + other.GetMyMinute();\n    }\n\n    // Diff: معطاة في الامتحان؛ الفرق بالدقائق بالقيمة المطلقة\n    public int Diff(MyTime other)\n    {\n        int d = (this.myHour * 60 + this.myMinute) - (other.GetMyHour() * 60 + other.GetMyMinute());\n        if (d < 0)\n            d = -d;\n        return d;\n    }\n}\n\nclass Parking\n{\n    private string id;          // رقم لوحة الترخيص\n    private MyTime inTime;      // in: اسمها في الامتحان، وهي كلمة محجوزة في لغة البرمجة\n    private MyTime outTime;     // out: اسمها في الامتحان، وهي كلمة محجوزة في لغة البرمجة\n\n    public Parking(string id, MyTime inTime, MyTime outTime)\n    {\n        this.id = id;\n        this.inTime = inTime;\n        this.outTime = outTime;\n    }\n    public string GetId() { return id; }\n    public MyTime GetIn() { return inTime; }\n    public MyTime GetOut() { return outTime; }\n\n    // البند ب1: عدد دقائق الوقوف\n    public int Total()\n    {\n        return inTime.Diff(outTime);\n    }\n}\n\nclass Program\n{\n    // البند أ: تطبع رقم لوحة السيّارة التي دخلت أوّلًا\n    static void First(Parking[] cars)\n    {\n        Parking first = cars[0];\n        for (int i = 1; i < cars.Length; i++)\n        {\n            if (cars[i].GetIn().Before(first.GetIn()))\n                first = cars[i];\n        }\n        Console.WriteLine(first.GetId());\n    }\n\n    // البند ب2: المبلغ الكلّيّ؛ أوّل 120 دقيقة مجّانًا، ثم شيكل لكل دقيقة\n    static int SumMoney(Parking[] cars)\n    {\n        int sum = 0;\n        for (int i = 0; i < cars.Length; i++)\n        {\n            int minutes = cars[i].Total();\n            if (minutes > 120)\n                sum = sum + (minutes - 120);\n        }\n        return sum;\n    }\n\n    static void Main()\n    {\n        Parking[] cars = {\n            new Parking(\"12-345-67\", new MyTime(7, 30), new MyTime(8, 45)),\n            new Parking(\"23-456-78\", new MyTime(8, 10), new MyTime(11, 0)),\n            new Parking(\"34-567-89\", new MyTime(7, 5), new MyTime(10, 20))\n        };\n        First(cars);                                                                // 34-567-89\n        Console.WriteLine(cars[0].Total() + \" \" + cars[1].Total() + \" \" + cars[2].Total());   // 75 170 195\n        Console.WriteLine(SumMoney(cars));                                          // 125\n    }\n}\n```"
+                  "explanation": "السيّارة الأولى: 07:30 حتّى 08:45 = 75 دقيقة — أقلّ من 120، تدفع 0.\nالسيّارة الثانية: 170 دقيقة — تدفع 170 − 120 = 50.\nالسيّارة الثالثة: 07:05 حتّى 10:20 = 195 دقيقة — تدفع 195 − 120 = 75.\nالمجموع: 0 + 50 + 75 = 125 شيكلًا.\n\nخطأ شائع: جمع كل الدقائق أوّلًا، ثم طرح 120 مرّة واحدة. لكل سيّارة وقت مجّانيّ خاصّ بها.\n\nكيف تتحقّق؟ احسب الدفع لكل سيّارة وحدها على الورق. لا يجوز أن يظهر مبلغ سالب لأي سيّارة.\n\n### الحل المقترح: برنامج كامل\n⁦Before⁩ و ⁦Diff⁩ معطاتان في الامتحان (يمكن استعمالهما بدون تطبيقهما)؛ كتبناهما هنا فقط لكي يعمل البرنامج، وكتبنا العمليّة البنائيّة لـ ⁦MyTime⁩ بالترتيب (ساعة، دقيقة). ⁦First⁩: نحفظ السيّارة الأولى حتى الآن ونستبدلها إذا دخلت سيّارة ⁦Before⁩ منها. ⁦Total⁩: الفرق بين زمن الدخول وزمن الخروج بواسطة ⁦Diff⁩. ⁦SumMoney⁩: لكل سيّارة نأخذ ⁦Total()⁩ ونضيف ⁦Total() - 120⁩ إذا زاد عن 120. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass MyTime\n{\n    private int myMinute;   // 0–59\n    private int myHour;     // 7–23\n\n    public MyTime(int myHour, int myMinute)\n    {\n        this.myHour = myHour;\n        this.myMinute = myMinute;\n    }\n    public int GetMyMinute() { return myMinute; }\n    public int GetMyHour() { return myHour; }\n\n    // Before: معطاة في الامتحان؛ هل الزمن الحاليّ قبل الزمن الآخر؟\n    public bool Before(MyTime other)\n    {\n        return this.myHour * 60 + this.myMinute < other.GetMyHour() * 60 + other.GetMyMinute();\n    }\n\n    // Diff: معطاة في الامتحان؛ الفرق بالدقائق بالقيمة المطلقة\n    public int Diff(MyTime other)\n    {\n        int d = (this.myHour * 60 + this.myMinute) - (other.GetMyHour() * 60 + other.GetMyMinute());\n        if (d < 0)\n            d = -d;\n        return d;\n    }\n}\n\nclass Parking\n{\n    private string id;          // رقم لوحة الترخيص\n    private MyTime inTime;      // in: اسمها في الامتحان، وهي كلمة محجوزة في لغة البرمجة\n    private MyTime outTime;     // out: اسمها في الامتحان، وهي كلمة محجوزة في لغة البرمجة\n\n    public Parking(string id, MyTime inTime, MyTime outTime)\n    {\n        this.id = id;\n        this.inTime = inTime;\n        this.outTime = outTime;\n    }\n    public string GetId() { return id; }\n    public MyTime GetIn() { return inTime; }\n    public MyTime GetOut() { return outTime; }\n\n    // البند ب1: عدد دقائق الوقوف\n    public int Total()\n    {\n        return inTime.Diff(outTime);\n    }\n}\n\nclass Program\n{\n    // البند أ: تطبع رقم لوحة السيّارة التي دخلت أوّلًا\n    static void First(Parking[] cars)\n    {\n        Parking first = cars[0];\n        for (int i = 1; i < cars.Length; i++)\n        {\n            if (cars[i].GetIn().Before(first.GetIn()))\n                first = cars[i];\n        }\n        Console.WriteLine(first.GetId());\n    }\n\n    // البند ب2: المبلغ الكلّيّ؛ أوّل 120 دقيقة مجّانًا، ثم شيكل لكل دقيقة\n    static int SumMoney(Parking[] cars)\n    {\n        int sum = 0;\n        for (int i = 0; i < cars.Length; i++)\n        {\n            int minutes = cars[i].Total();\n            if (minutes > 120)\n                sum = sum + (minutes - 120);\n        }\n        return sum;\n    }\n\n    static void Main()\n    {\n        Parking[] cars = {\n            new Parking(\"12-345-67\", new MyTime(7, 30), new MyTime(8, 45)),\n            new Parking(\"23-456-78\", new MyTime(8, 10), new MyTime(11, 0)),\n            new Parking(\"34-567-89\", new MyTime(7, 5), new MyTime(10, 20))\n        };\n        First(cars);                                                                // 34-567-89\n        Console.WriteLine(cars[0].Total() + \" \" + cars[1].Total() + \" \" + cars[2].Total());   // 75 170 195\n        Console.WriteLine(SumMoney(cars));                                          // 125\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاث سيّارات: ⁦A⁩ من 09:00 حتى 11:00، و⁦B⁩ من 08:59 حتى 11:00، و⁦C⁩ من 09:58 حتى 10:02\nc.Total()\t4\tالساعة تغيّرت، لكن الوقوف أقصر من ساعة\nSumMoney(new Parking[] { a })\t0\t120 دقيقة بالضبط\nSumMoney(new Parking[] { a, b })\t1\tدقيقة واحدة زائدة في سيّارة واحدة\nFirst(new Parking[] { a, c, b })\tB\tالأبكر في الخليّة الأخيرة، والفرق دقيقة واحدة\nFirst(new Parking[] { a })\tA\tسيّارة واحدة في الموقف"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l03-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاث سيّارات: ⁦A⁩ من 09:00 حتى 11:00، و⁦B⁩ من 08:59 حتى 11:00، و⁦C⁩ من 09:58 حتى 10:02",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "c.Total()",
-                  "4",
-                  "الساعة تغيّرت، لكن الوقوف أقصر من ساعة"
-                ],
-                [
-                  "SumMoney(new Parking[] { a })",
-                  "0",
-                  "120 دقيقة بالضبط"
-                ],
-                [
-                  "SumMoney(new Parking[] { a, b })",
-                  "1",
-                  "دقيقة واحدة زائدة في سيّارة واحدة"
-                ],
-                [
-                  "First(new Parking[] { a, c, b })",
-                  "B",
-                  "الأبكر في الخليّة الأخيرة، والفرق دقيقة واحدة"
-                ],
-                [
-                  "First(new Parking[] { a })",
-                  "A",
-                  "سيّارة واحدة في الموقف"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m03-l03-p02-b25",
@@ -2793,7 +2631,7 @@ const m03: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -3164,53 +3002,10 @@ const m03: ContentModule = {
                 "prompt": "ماذا تُعيد ⁦OriginalText(\"olleH\", arr)⁩ عندما ⁦arr = {4, 3, 2, 1, 0}⁩؟",
                 "answer": "Hello",
                 "feedback": {
-                  "explanation": "الرمز o إلى الخليّة 4، وl إلى 3، وl إلى 2، وe إلى 1، وH إلى 0.\nبالترتيب من الخليّة 0: H، e، l، l، o — أي Hello.\n\nخطأ شائع: الاكتفاء بهذا المثال لفحص برنامجك. هنا تنجح أيضًا الكتابة المعكوسة ⁦result[i] = str[arr[i]]⁩. افحص دائمًا مثال الكلمة ⁦World⁩.\n\n### الحل المقترح: برنامج كامل\nننشئ مصفوفة رموز ⁦result⁩ بِكِبَر النصّ. لكل ⁦i⁩: الرمز ⁦str[i]⁩ مكانه الأصليّ هو ⁦arr[i]⁩، فنكتب ⁦result[arr[i]] = str[i]⁩. في النهاية نحوّل المصفوفة إلى نصّ بـ ⁦new string(result)⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند ب: تُعيد النصّ الأصليّ من النصّ المشفّر ومصفوفة فكّ التشفير\nstatic string OriginalText(string str, int[] arr)\n{\n    char[] result = new char[str.Length];\n    for (int i = 0; i < str.Length; i++)\n    {\n        result[arr[i]] = str[i];      // الرمز يعود إلى مكانه الأصليّ\n    }\n    return new string(result);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(OriginalText(\"rdoWl\", new int[] { 2, 4, 1, 0, 3 }));   // World\n    // dyutS: البند أ، مصفوفة فكّ التشفير\n    Console.WriteLine(OriginalText(\"dyutS\", new int[] { 3, 4, 2, 1, 0 }));   // Study\n    Console.WriteLine(OriginalText(\"olleH\", new int[] { 4, 3, 2, 1, 0 }));   // Hello\n}\n```"
+                  "explanation": "الرمز o إلى الخليّة 4، وl إلى 3، وl إلى 2، وe إلى 1، وH إلى 0.\nبالترتيب من الخليّة 0: H، e، l، l، o — أي Hello.\n\nخطأ شائع: الاكتفاء بهذا المثال لفحص برنامجك. هنا تنجح أيضًا الكتابة المعكوسة ⁦result[i] = str[arr[i]]⁩. افحص دائمًا مثال الكلمة ⁦World⁩.\n\n### الحل المقترح: برنامج كامل\nننشئ مصفوفة رموز ⁦result⁩ بِكِبَر النصّ. لكل ⁦i⁩: الرمز ⁦str[i]⁩ مكانه الأصليّ هو ⁦arr[i]⁩، فنكتب ⁦result[arr[i]] = str[i]⁩. في النهاية نحوّل المصفوفة إلى نصّ بـ ⁦new string(result)⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند ب: تُعيد النصّ الأصليّ من النصّ المشفّر ومصفوفة فكّ التشفير\nstatic string OriginalText(string str, int[] arr)\n{\n    char[] result = new char[str.Length];\n    for (int i = 0; i < str.Length; i++)\n    {\n        result[arr[i]] = str[i];      // الرمز يعود إلى مكانه الأصليّ\n    }\n    return new string(result);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(OriginalText(\"rdoWl\", new int[] { 2, 4, 1, 0, 3 }));   // World\n    // dyutS: البند أ، مصفوفة فكّ التشفير\n    Console.WriteLine(OriginalText(\"dyutS\", new int[] { 3, 4, 2, 1, 0 }));   // Study\n    Console.WriteLine(OriginalText(\"olleH\", new int[] { 4, 3, 2, 1, 0 }));   // Hello\n}\n```\n### جرّب برنامجك على هذه الحالات\nOriginalText(\"\", new int[0]).Length\t0\tنصّ فارغ: طول النتيجة صفر\nOriginalText(\"A\", new int[] { 0 })\tA\tرمز واحد\nOriginalText(\"Stop\", new int[] { 0, 1, 2, 3 })\tStop\tكل رمز بقي في مكانه\nOriginalText(\"tac\", new int[] { 2, 0, 1 })\tact\tالرموز تدور: جهة القراءة وجهة الكتابة مهمّتان\nOriginalText(\"llaB\", new int[] { 2, 3, 1, 0 })\tBall\tرمز يظهر مرّتين"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m03-l03-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "OriginalText(\"\", new int[0]).Length",
-                  "0",
-                  "نصّ فارغ: طول النتيجة صفر"
-                ],
-                [
-                  "OriginalText(\"A\", new int[] { 0 })",
-                  "A",
-                  "رمز واحد"
-                ],
-                [
-                  "OriginalText(\"Stop\", new int[] { 0, 1, 2, 3 })",
-                  "Stop",
-                  "كل رمز بقي في مكانه"
-                ],
-                [
-                  "OriginalText(\"tac\", new int[] { 2, 0, 1 })",
-                  "act",
-                  "الرموز تدور: جهة القراءة وجهة الكتابة مهمّتان"
-                ],
-                [
-                  "OriginalText(\"llaB\", new int[] { 2, 3, 1, 0 })",
-                  "Ball",
-                  "رمز يظهر مرّتين"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m03-l03-p03-b11",
@@ -3226,7 +3021,7 @@ const m03: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",

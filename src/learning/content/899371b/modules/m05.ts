@@ -459,48 +459,10 @@ const m05: ContentModule = {
                 "prompt": "لكي نطبع أكبر ⁦k⁩ أعداد، يجوز أن نرتّب المصفوفة الأصليّة ⁦arr⁩ نفسها، ولا حاجة لنسخة.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "السؤال لا يمنع تغيير المصفوفة، فالحل الذي يرتّب ⁦arr⁩ نفسها صحيح.\nلكن من الأفضل أن نعمل على نسخة، لكي لا تتغيّر المصفوفة الأصليّة لمن استدعى العمليّة. هكذا فعلنا في الحل المقترح.\n\nخطأ شائع: كتابة ⁦int[] copy = arr;⁩ والظنّ أنّها نسخة. هذا السطر لا ينشئ مصفوفة جديدة: الاسمان يدلّان على نفس المصفوفة، وترتيب واحدة يرتّب الأخرى.\n\nكيف تتحقّق؟ اطبع ⁦numbers⁩ بعد النداء. إذا بقي ترتيبها الأصلي، فالنسخة حقيقيّة.\n\n### الحل المقترح: برنامج كامل\nننسخ المصفوفة، نرتّب النسخة من الأكبر إلى الأصغر (بطريقة الفقاعة)، ثم نطبع الخلايا الـ ⁦k⁩ الأولى. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// GetLargestNumbers: تطبع أكبر الأعداد في المصفوفة، من الأكبر إلى الأصغر\nstatic void GetLargestNumbers(int[] arr, int k)\n{\n    // 1) نسخة من المصفوفة، لكي لا نغيّر المصفوفة الأصليّة\n    int[] copy = new int[arr.Length];\n    for (int i = 0; i < arr.Length; i++)\n        copy[i] = arr[i];\n\n    // 2) ترتيب الفقاعة من الأكبر إلى الأصغر\n    for (int i = 0; i < copy.Length - 1; i++)\n    {\n        for (int j = 0; j < copy.Length - 1 - i; j++)\n        {\n            if (copy[j] < copy[j + 1])\n            {\n                int temp = copy[j];\n                copy[j] = copy[j + 1];\n                copy[j + 1] = temp;\n            }\n        }\n    }\n\n    // 3) نطبع الخلايا الأولى، بعددها المطلوب\n    for (int i = 0; i < k; i++)\n        Console.WriteLine(copy[i]);\n}\n\nstatic void Main()\n{\n    int[] numbers = { 3, 1, 5, 12, 2, 11, 7 };\n    int k = 3;\n    GetLargestNumbers(numbers, k);      // 12 11 7\n    Console.WriteLine(\"---\");\n    GetLargestNumbers(numbers, 5);      // 12 11 7 5 3\n}\n```\n### حل آخر\nلا حاجة لترتيب كل المصفوفة. نكرّر ⁦k⁩ مرّات: نجد أكبر عدد من الخليّة ⁦i⁩ حتى النهاية، ننقله إلى الخليّة ⁦i⁩، ونطبعه. عندما ⁦k⁩ صغير نقوم بعمل أقلّ.\n```csharp\nstatic void GetLargestNumbers(int[] arr, int k)\n{\n    int[] copy = new int[arr.Length];\n    for (int i = 0; i < arr.Length; i++)\n        copy[i] = arr[i];\n\n    for (int i = 0; i < k; i++)\n    {\n        int place = i;                       // مكان الأكبر بين الخلايا التي بقيت\n        for (int j = i + 1; j < copy.Length; j++)\n            if (copy[j] > copy[place])\n                place = j;\n        int temp = copy[i];\n        copy[i] = copy[place];\n        copy[place] = temp;\n        Console.WriteLine(copy[i]);\n    }\n}\n\nstatic void Main()\n{\n    int[] numbers = { 3, 1, 5, 12, 2, 11, 7 };\n    int k = 3;\n    GetLargestNumbers(numbers, k);\n    Console.WriteLine(\"---\");\n    GetLargestNumbers(numbers, 5);\n}\n```"
+                  "explanation": "السؤال لا يمنع تغيير المصفوفة، فالحل الذي يرتّب ⁦arr⁩ نفسها صحيح.\nلكن من الأفضل أن نعمل على نسخة، لكي لا تتغيّر المصفوفة الأصليّة لمن استدعى العمليّة. هكذا فعلنا في الحل المقترح.\n\nخطأ شائع: كتابة ⁦int[] copy = arr;⁩ والظنّ أنّها نسخة. هذا السطر لا ينشئ مصفوفة جديدة: الاسمان يدلّان على نفس المصفوفة، وترتيب واحدة يرتّب الأخرى.\n\nكيف تتحقّق؟ اطبع ⁦numbers⁩ بعد النداء. إذا بقي ترتيبها الأصلي، فالنسخة حقيقيّة.\n\n### الحل المقترح: برنامج كامل\nننسخ المصفوفة، نرتّب النسخة من الأكبر إلى الأصغر (بطريقة الفقاعة)، ثم نطبع الخلايا الـ ⁦k⁩ الأولى. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// GetLargestNumbers: تطبع أكبر الأعداد في المصفوفة، من الأكبر إلى الأصغر\nstatic void GetLargestNumbers(int[] arr, int k)\n{\n    // 1) نسخة من المصفوفة، لكي لا نغيّر المصفوفة الأصليّة\n    int[] copy = new int[arr.Length];\n    for (int i = 0; i < arr.Length; i++)\n        copy[i] = arr[i];\n\n    // 2) ترتيب الفقاعة من الأكبر إلى الأصغر\n    for (int i = 0; i < copy.Length - 1; i++)\n    {\n        for (int j = 0; j < copy.Length - 1 - i; j++)\n        {\n            if (copy[j] < copy[j + 1])\n            {\n                int temp = copy[j];\n                copy[j] = copy[j + 1];\n                copy[j + 1] = temp;\n            }\n        }\n    }\n\n    // 3) نطبع الخلايا الأولى، بعددها المطلوب\n    for (int i = 0; i < k; i++)\n        Console.WriteLine(copy[i]);\n}\n\nstatic void Main()\n{\n    int[] numbers = { 3, 1, 5, 12, 2, 11, 7 };\n    int k = 3;\n    GetLargestNumbers(numbers, k);      // 12 11 7\n    Console.WriteLine(\"---\");\n    GetLargestNumbers(numbers, 5);      // 12 11 7 5 3\n}\n```\n### حل آخر\nلا حاجة لترتيب كل المصفوفة. نكرّر ⁦k⁩ مرّات: نجد أكبر عدد من الخليّة ⁦i⁩ حتى النهاية، ننقله إلى الخليّة ⁦i⁩، ونطبعه. عندما ⁦k⁩ صغير نقوم بعمل أقلّ.\n```csharp\nstatic void GetLargestNumbers(int[] arr, int k)\n{\n    int[] copy = new int[arr.Length];\n    for (int i = 0; i < arr.Length; i++)\n        copy[i] = arr[i];\n\n    for (int i = 0; i < k; i++)\n    {\n        int place = i;                       // مكان الأكبر بين الخلايا التي بقيت\n        for (int j = i + 1; j < copy.Length; j++)\n            if (copy[j] > copy[place])\n                place = j;\n        int temp = copy[i];\n        copy[i] = copy[place];\n        copy[place] = temp;\n        Console.WriteLine(copy[i]);\n    }\n}\n\nstatic void Main()\n{\n    int[] numbers = { 3, 1, 5, 12, 2, 11, 7 };\n    int k = 3;\n    GetLargestNumbers(numbers, k);\n    Console.WriteLine(\"---\");\n    GetLargestNumbers(numbers, 5);\n}\n```\n### جرّب برنامجك على هذه الحالات\nGetLargestNumbers(new int[] { 5, 9, 9, 2 }, 2)\t9 ⏎ 9\tالأكبر يظهر مرّتين: نطبعه مرّتين\nGetLargestNumbers(new int[] { -4, -1, -9 }, 1)\t-1\tكل الأعداد سالبة\nGetLargestNumbers(new int[] { 6, 8, 7 }, 3)\t8 ⏎ 7 ⏎ 6\t⁦k⁩ يساوي طول المصفوفة: نطبع كل الأعداد\nGetLargestNumbers(new int[] { 8 }, 1)\t8\tخليّة واحدة: لا يوجد ما نرتّبه"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m05-l02-p01-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "GetLargestNumbers(new int[] { 5, 9, 9, 2 }, 2)",
-                  "9 ⏎ 9",
-                  "الأكبر يظهر مرّتين: نطبعه مرّتين"
-                ],
-                [
-                  "GetLargestNumbers(new int[] { -4, -1, -9 }, 1)",
-                  "-1",
-                  "كل الأعداد سالبة"
-                ],
-                [
-                  "GetLargestNumbers(new int[] { 6, 8, 7 }, 3)",
-                  "8 ⏎ 7 ⏎ 6",
-                  "⁦k⁩ يساوي طول المصفوفة: نطبع كل الأعداد"
-                ],
-                [
-                  "GetLargestNumbers(new int[] { 8 }, 1)",
-                  "8",
-                  "خليّة واحدة: لا يوجد ما نرتّبه"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m05-l02-p01-b10",
@@ -516,7 +478,7 @@ const m05: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -956,7 +918,7 @@ const m05: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1284,7 +1246,7 @@ const m05: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "حسب البند ب: إذا كان العمر أقلّ من 14 تُعيد العمليّة ⁦-1⁩.\nلذلك نفحص العمر قبل أن نستدعي ⁦Discount⁩ — فلا نسأل المستخدم أسئلة بلا فائدة.\n\nالإجابة في دفتر الامتحان: ⁦if (age < 14) return -1;⁩ ثم ⁦return price * (100 - Discount(age)) / 100;⁩\n\nخطأ شائع: استدعاء ⁦Discount⁩ قبل فحص العمر: المستخدم يجيب عن أسئلة لا حاجة لها.\n\nكيف تتحقّق؟ نفّذ ⁦CalculateFinalPrice(12, 10)⁩. يجب أن تظهر النتيجة بلا أي سؤال على الشاشة.\n\n### الحل المقترح: برنامج كامل\nفي ⁦Discount⁩ نفحص الشروط بالترتيب: العمر (14–18 أو فوق 70) ← 100، ثم نسأل: جنديّ؟ ← 100، طالب جامعيّ؟ ← 70، عامل؟ ← نسأل عن الراتب: أقلّ من 7000 ← 60، أقلّ من 15000 ← 40. وإلّا ← 10. في ⁦CalculateFinalPrice⁩ نُعيد ⁦-1⁩ للعمر الأقلّ من 14، وإلّا نحسب الأجرة بعد الخصم. الإجابات على الأسئلة: 1 = نعم، 0 = لا. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ: تُعيد نسبة الخصم، وتسأل المستخدم عن المسافر\nstatic int Discount(int age)\n{\n    if (age < 14)\n        return 0;                          // لا يحقّ له السفر؛ البند ب يعالج هذه الحالة\n    if ((age >= 14 && age <= 18) || age > 70)\n        return 100;                        // لا يدفع\n\n    Console.WriteLine(\"هل أنت جندي؟ (1 = نعم، 0 = لا)\");\n    int soldier = int.Parse(Console.ReadLine());\n    if (soldier == 1)\n        return 100;\n\n    Console.WriteLine(\"هل أنت طالب جامعي؟ (1 = نعم، 0 = لا)\");\n    int student = int.Parse(Console.ReadLine());\n    if (student == 1)\n        return 70;                         // يدفع 30 بالمئة\n\n    Console.WriteLine(\"هل أنت عامل؟ (1 = نعم، 0 = لا)\");\n    int worker = int.Parse(Console.ReadLine());\n    if (worker == 1)\n    {\n        Console.WriteLine(\"ما راتبك؟\");\n        int salary = int.Parse(Console.ReadLine());\n        if (salary < 7000)\n            return 60;                     // يدفع 40 بالمئة\n        if (salary < 15000)\n            return 40;                     // يدفع 60 بالمئة\n    }\n    return 10;                             // كل مسافر آخر\n}\n\n// البند ب: سالب واحد لمن عمره أقلّ من 14، وإلّا الأجرة بعد الخصم\nstatic double CalculateFinalPrice(int age, double price)\n{\n    if (age < 14)\n        return -1;\n    return price * (100 - Discount(age)) / 100;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(CalculateFinalPrice(16, 10));   // 0، بلا أسئلة\n    Console.WriteLine(CalculateFinalPrice(12, 10));   // -1\n    Console.WriteLine(CalculateFinalPrice(25, 10));   // طالب جامعي: 3\n    Console.WriteLine(CalculateFinalPrice(40, 20));   // عامل، راتب 5000: 8\n}\n```"
+                  "explanation": "حسب البند ب: إذا كان العمر أقلّ من 14 تُعيد العمليّة ⁦-1⁩.\nلذلك نفحص العمر قبل أن نستدعي ⁦Discount⁩ — فلا نسأل المستخدم أسئلة بلا فائدة.\n\nالإجابة في دفتر الامتحان: ⁦if (age < 14) return -1;⁩ ثم ⁦return price * (100 - Discount(age)) / 100;⁩\n\nخطأ شائع: استدعاء ⁦Discount⁩ قبل فحص العمر: المستخدم يجيب عن أسئلة لا حاجة لها.\n\nكيف تتحقّق؟ نفّذ ⁦CalculateFinalPrice(12, 10)⁩. يجب أن تظهر النتيجة بلا أي سؤال على الشاشة.\n\n### الحل المقترح: برنامج كامل\nفي ⁦Discount⁩ نفحص الشروط بالترتيب: العمر (14–18 أو فوق 70) ← 100، ثم نسأل: جنديّ؟ ← 100، طالب جامعيّ؟ ← 70، عامل؟ ← نسأل عن الراتب: أقلّ من 7000 ← 60، أقلّ من 15000 ← 40. وإلّا ← 10. في ⁦CalculateFinalPrice⁩ نُعيد ⁦-1⁩ للعمر الأقلّ من 14، وإلّا نحسب الأجرة بعد الخصم. الإجابات على الأسئلة: 1 = نعم، 0 = لا. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ: تُعيد نسبة الخصم، وتسأل المستخدم عن المسافر\nstatic int Discount(int age)\n{\n    if (age < 14)\n        return 0;                          // لا يحقّ له السفر؛ البند ب يعالج هذه الحالة\n    if ((age >= 14 && age <= 18) || age > 70)\n        return 100;                        // لا يدفع\n\n    Console.WriteLine(\"هل أنت جندي؟ (1 = نعم، 0 = لا)\");\n    int soldier = int.Parse(Console.ReadLine());\n    if (soldier == 1)\n        return 100;\n\n    Console.WriteLine(\"هل أنت طالب جامعي؟ (1 = نعم، 0 = لا)\");\n    int student = int.Parse(Console.ReadLine());\n    if (student == 1)\n        return 70;                         // يدفع 30 بالمئة\n\n    Console.WriteLine(\"هل أنت عامل؟ (1 = نعم، 0 = لا)\");\n    int worker = int.Parse(Console.ReadLine());\n    if (worker == 1)\n    {\n        Console.WriteLine(\"ما راتبك؟\");\n        int salary = int.Parse(Console.ReadLine());\n        if (salary < 7000)\n            return 60;                     // يدفع 40 بالمئة\n        if (salary < 15000)\n            return 40;                     // يدفع 60 بالمئة\n    }\n    return 10;                             // كل مسافر آخر\n}\n\n// البند ب: سالب واحد لمن عمره أقلّ من 14، وإلّا الأجرة بعد الخصم\nstatic double CalculateFinalPrice(int age, double price)\n{\n    if (age < 14)\n        return -1;\n    return price * (100 - Discount(age)) / 100;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(CalculateFinalPrice(16, 10));   // 0، بلا أسئلة\n    Console.WriteLine(CalculateFinalPrice(12, 10));   // -1\n    Console.WriteLine(CalculateFinalPrice(25, 10));   // طالب جامعي: 3\n    Console.WriteLine(CalculateFinalPrice(40, 20));   // عامل، راتب 5000: 8\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. بعد النقطتين تجد إجابات المستخدم بالترتيب (1 = نعم، 0 = لا). الناتج هو القيمة المعادة فقط، بلا نصّ الأسئلة\nCalculateFinalPrice(14, 25)\t0\tبداية المجال المجّانيّ\nCalculateFinalPrice(71, 25)\t0\tالعمر فوق 70\nCalculateFinalPrice(13, 25)\t-1\tسنة واحدة تحت العمر المسموح\nDiscount(70): 0, 0, 0\t10\tالعمر 70 بالضبط ليس فوق 70، ولا يحقّق أي شرط آخر\nDiscount(30): 0, 0, 1, 7000\t40\tراتب عند الحدّ، كما اعتمدنا في الحل"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1323,49 +1285,6 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l02-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. بعد النقطتين تجد إجابات المستخدم بالترتيب (1 = نعم، 0 = لا). الناتج هو القيمة المعادة فقط، بلا نصّ الأسئلة",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "CalculateFinalPrice(14, 25)",
-                  "0",
-                  "بداية المجال المجّانيّ"
-                ],
-                [
-                  "CalculateFinalPrice(71, 25)",
-                  "0",
-                  "العمر فوق 70"
-                ],
-                [
-                  "CalculateFinalPrice(13, 25)",
-                  "-1",
-                  "سنة واحدة تحت العمر المسموح"
-                ],
-                [
-                  "Discount(70): 0, 0, 0",
-                  "10",
-                  "العمر 70 بالضبط ليس فوق 70، ولا يحقّق أي شرط آخر"
-                ],
-                [
-                  "Discount(30): 0, 0, 1, 7000",
-                  "40",
-                  "راتب عند الحدّ، كما اعتمدنا في الحل"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m05-l02-p03-b16",
               "type": "heading",
               "level": 3,
@@ -1379,7 +1298,7 @@ const m05: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1922,7 +1841,7 @@ const m05: ContentModule = {
                 "prompt": "صورة مصفوفة ألوانها ⁦{1, 1, 0}⁩ (والكائن بُني مع ⁦isBlk = false⁩): ⁦ChangeColor⁩ تُعيد ⁦true⁩.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "isBlk = false، فالمصفوفة تبقى كما هي: 1، 1، 0.\nيوجد اثنان 1 (أسود) وواحد 0 (أبيض) — الأسود أكثر.\nالعمليّة تُسوِّد كل الصورة (⁦Blk⁩) وتُعيد true.\n\nالإجابة في دفتر الامتحان: عدّ الآحاد والأصفار، ثم: إذا كان الأسود أكثر ⁦color.Blk(); return true;⁩ وإلّا ⁦color.White(); return false;⁩\n\nخطأ شائع: المقارنة داخل حلقة العدّ. القرار يُتّخذ قبل أن نعدّ كل الخلايا.\n\nكيف تتحقّق؟ اطبع مصفوفة الألوان بعد ⁦ChangeColor⁩: يجب أن تكون كل الخلايا متساوية، كلّها 0 أو كلّها 1.\n\n### الحل المقترح: برنامج كامل\nالعمليّة البنائيّة: إذا كان ⁦isBlk⁩ صحيحًا ننشئ مصفوفة جديدة ونضع في كل خليّة ⁦1 - a[i]⁩. ⁦White⁩: كل خليّة فيها 1 نعكسها بـ ⁦Not⁩. ⁦ChangeColor⁩: نعدّ الآحاد والأصفار في ⁦color.GetArr()⁩؛ إذا كانت الآحاد أكثر نستدعي ⁦Blk⁩ ونُعيد ⁦true⁩، وإلّا ⁦White⁩ ونُعيد ⁦false⁩. ⁦PrintWhite⁩: نطبع اسم كل صورة أعادت ⁦ChangeColor⁩ لها ⁦false⁩. كتبنا ⁦Not⁩ و ⁦Blk⁩ المعطاتين لكي يعمل البرنامج. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Color\n{\n    private bool isBlk;    // أسود صحيح، أبيض خطأ\n    private int[] arr;     // مصفوفة الألوان: 0 أبيض، 1 أسود\n\n    // البند أ: العمليّة البنائيّة\n    public Color(bool isBlk, int[] a)\n    {\n        this.isBlk = isBlk;\n        if (isBlk)\n        {\n            // نعكس كل خليّة في مصفوفة جديدة\n            this.arr = new int[a.Length];\n            for (int i = 0; i < a.Length; i++)\n                this.arr[i] = 1 - a[i];\n        }\n        else\n        {\n            this.arr = a;\n        }\n    }\n\n    public bool GetIsBlk() { return isBlk; }\n    public int[] GetArr() { return arr; }\n\n    // معطاة في الامتحان: تعكس لونًا واحدًا\n    public int Not(int c)\n    {\n        if (c == 1)\n            return 0;\n        return 1;\n    }\n\n    // معطاة في الامتحان: كل الألوان أسود\n    public void Blk()\n    {\n        for (int i = 0; i < arr.Length; i++)\n            arr[i] = 1;\n    }\n\n    // White: البند ب، كل الألوان أبيض، مع استعمال عمليّة العكس\n    public void White()\n    {\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i] == 1)\n                arr[i] = Not(arr[i]);\n        }\n    }\n}\n\nclass Picture\n{\n    private string picName;\n    private Color color;\n\n    public Picture(string picName, Color color)\n    {\n        this.picName = picName;\n        this.color = color;\n    }\n    public string GetPicName() { return picName; }\n    public Color GetColor() { return color; }\n\n    // البند ج: الأسود أكثر ← كلها أسود وتُعاد صحيح؛ الأبيض أكثر ← كلها أبيض وتُعاد خطأ\n    public bool ChangeColor()\n    {\n        int[] a = color.GetArr();\n        int black = 0, white = 0;\n        for (int i = 0; i < a.Length; i++)\n        {\n            if (a[i] == 1)\n                black++;\n            else\n                white++;\n        }\n        if (black > white)\n        {\n            color.Blk();\n            return true;\n        }\n        color.White();\n        return false;\n    }\n}\n\nclass Program\n{\n    // البند د: تطبع أسماء الصور التي تغيّرت إلى الأبيض\n    static void PrintWhite(Picture[] pictures)\n    {\n        for (int i = 0; i < pictures.Length; i++)\n        {\n            if (!pictures[i].ChangeColor())\n                Console.WriteLine(pictures[i].GetPicName());\n        }\n    }\n\n    static void Main()\n    {\n        Color c = new Color(true, new int[] { 1, 0, 0, 1, 1 });\n        Console.WriteLine(string.Join(\", \", c.GetArr()));   // 0, 1, 1, 0, 0\n\n        Picture[] pictures = {\n            new Picture(\"البحر\", new Color(false, new int[] { 1, 1, 0 })),\n            new Picture(\"السماء\", new Color(false, new int[] { 0, 0, 1, 0 })),\n            new Picture(\"الليل\", new Color(true, new int[] { 0, 0, 0, 1, 0 }))\n        };\n        PrintWhite(pictures);                                // السماء\n        Console.WriteLine(string.Join(\", \", pictures[1].GetColor().GetArr()));  // 0, 0, 0, 0\n    }\n}\n```"
+                  "explanation": "isBlk = false، فالمصفوفة تبقى كما هي: 1، 1، 0.\nيوجد اثنان 1 (أسود) وواحد 0 (أبيض) — الأسود أكثر.\nالعمليّة تُسوِّد كل الصورة (⁦Blk⁩) وتُعيد true.\n\nالإجابة في دفتر الامتحان: عدّ الآحاد والأصفار، ثم: إذا كان الأسود أكثر ⁦color.Blk(); return true;⁩ وإلّا ⁦color.White(); return false;⁩\n\nخطأ شائع: المقارنة داخل حلقة العدّ. القرار يُتّخذ قبل أن نعدّ كل الخلايا.\n\nكيف تتحقّق؟ اطبع مصفوفة الألوان بعد ⁦ChangeColor⁩: يجب أن تكون كل الخلايا متساوية، كلّها 0 أو كلّها 1.\n\n### الحل المقترح: برنامج كامل\nالعمليّة البنائيّة: إذا كان ⁦isBlk⁩ صحيحًا ننشئ مصفوفة جديدة ونضع في كل خليّة ⁦1 - a[i]⁩. ⁦White⁩: كل خليّة فيها 1 نعكسها بـ ⁦Not⁩. ⁦ChangeColor⁩: نعدّ الآحاد والأصفار في ⁦color.GetArr()⁩؛ إذا كانت الآحاد أكثر نستدعي ⁦Blk⁩ ونُعيد ⁦true⁩، وإلّا ⁦White⁩ ونُعيد ⁦false⁩. ⁦PrintWhite⁩: نطبع اسم كل صورة أعادت ⁦ChangeColor⁩ لها ⁦false⁩. كتبنا ⁦Not⁩ و ⁦Blk⁩ المعطاتين لكي يعمل البرنامج. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Color\n{\n    private bool isBlk;    // أسود صحيح، أبيض خطأ\n    private int[] arr;     // مصفوفة الألوان: 0 أبيض، 1 أسود\n\n    // البند أ: العمليّة البنائيّة\n    public Color(bool isBlk, int[] a)\n    {\n        this.isBlk = isBlk;\n        if (isBlk)\n        {\n            // نعكس كل خليّة في مصفوفة جديدة\n            this.arr = new int[a.Length];\n            for (int i = 0; i < a.Length; i++)\n                this.arr[i] = 1 - a[i];\n        }\n        else\n        {\n            this.arr = a;\n        }\n    }\n\n    public bool GetIsBlk() { return isBlk; }\n    public int[] GetArr() { return arr; }\n\n    // معطاة في الامتحان: تعكس لونًا واحدًا\n    public int Not(int c)\n    {\n        if (c == 1)\n            return 0;\n        return 1;\n    }\n\n    // معطاة في الامتحان: كل الألوان أسود\n    public void Blk()\n    {\n        for (int i = 0; i < arr.Length; i++)\n            arr[i] = 1;\n    }\n\n    // White: البند ب، كل الألوان أبيض، مع استعمال عمليّة العكس\n    public void White()\n    {\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i] == 1)\n                arr[i] = Not(arr[i]);\n        }\n    }\n}\n\nclass Picture\n{\n    private string picName;\n    private Color color;\n\n    public Picture(string picName, Color color)\n    {\n        this.picName = picName;\n        this.color = color;\n    }\n    public string GetPicName() { return picName; }\n    public Color GetColor() { return color; }\n\n    // البند ج: الأسود أكثر ← كلها أسود وتُعاد صحيح؛ الأبيض أكثر ← كلها أبيض وتُعاد خطأ\n    public bool ChangeColor()\n    {\n        int[] a = color.GetArr();\n        int black = 0, white = 0;\n        for (int i = 0; i < a.Length; i++)\n        {\n            if (a[i] == 1)\n                black++;\n            else\n                white++;\n        }\n        if (black > white)\n        {\n            color.Blk();\n            return true;\n        }\n        color.White();\n        return false;\n    }\n}\n\nclass Program\n{\n    // البند د: تطبع أسماء الصور التي تغيّرت إلى الأبيض\n    static void PrintWhite(Picture[] pictures)\n    {\n        for (int i = 0; i < pictures.Length; i++)\n        {\n            if (!pictures[i].ChangeColor())\n                Console.WriteLine(pictures[i].GetPicName());\n        }\n    }\n\n    static void Main()\n    {\n        Color c = new Color(true, new int[] { 1, 0, 0, 1, 1 });\n        Console.WriteLine(string.Join(\", \", c.GetArr()));   // 0, 1, 1, 0, 0\n\n        Picture[] pictures = {\n            new Picture(\"البحر\", new Color(false, new int[] { 1, 1, 0 })),\n            new Picture(\"السماء\", new Color(false, new int[] { 0, 0, 1, 0 })),\n            new Picture(\"الليل\", new Color(true, new int[] { 0, 0, 0, 1, 0 }))\n        };\n        PrintWhite(pictures);                                // السماء\n        Console.WriteLine(string.Join(\", \", pictures[1].GetColor().GetArr()));  // 0, 0, 0, 0\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦c = new Color(false, {1, 0, 0})⁩\nstring.Join(\" \", c.GetArr())\t1 0 0\tالقيمة البوليانيّة خطأ: لا عكس\nstring.Join(\" \", new Color(true, new int[] { 0, 0 }).GetArr())\t1 1\tكل الخلايا بيضاء، وكلّها تنعكس\nc.White(); string.Join(\" \", c.GetArr())\t0 0 0\tالخلايا البيضاء تبقى بيضاء\nnew Picture(\"P\", new Color(true, new int[] { 1, 1, 0 })).ChangeColor()\tFalse\tالعدّ يتمّ على الألوان بعد العكس، لا قبله\nnew Picture(\"P\", c).ChangeColor(); string.Join(\" \", c.GetArr())\t0 0 0\tالصورة تغيّر الكائن نفسه الذي تلقّته"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1982,49 +1901,6 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l03-p01-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦c = new Color(false, {1, 0, 0})⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "string.Join(\" \", c.GetArr())",
-                  "1 0 0",
-                  "القيمة البوليانيّة خطأ: لا عكس"
-                ],
-                [
-                  "string.Join(\" \", new Color(true, new int[] { 0, 0 }).GetArr())",
-                  "1 1",
-                  "كل الخلايا بيضاء، وكلّها تنعكس"
-                ],
-                [
-                  "c.White(); string.Join(\" \", c.GetArr())",
-                  "0 0 0",
-                  "الخلايا البيضاء تبقى بيضاء"
-                ],
-                [
-                  "new Picture(\"P\", new Color(true, new int[] { 1, 1, 0 })).ChangeColor()",
-                  "False",
-                  "العدّ يتمّ على الألوان بعد العكس، لا قبله"
-                ],
-                [
-                  "new Picture(\"P\", c).ChangeColor(); string.Join(\" \", c.GetArr())",
-                  "0 0 0",
-                  "الصورة تغيّر الكائن نفسه الذي تلقّته"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m05-l03-p01-b18",
               "type": "heading",
               "level": 3,
@@ -2038,7 +1914,7 @@ const m05: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2509,7 +2385,7 @@ const m05: ContentModule = {
                 "prompt": "للقوارب نفسها وطول الرصيف 400 متر: ماذا تُعيد ⁦ReAvailable⁩؟ (رقم القارب في المصفوفة الجديدة، كما في البند ج)",
                 "answer": "3",
                 "feedback": {
-                  "explanation": "نُخرج القوارب التي isOk لها false: القارب 2 سرعته 2 × 1.852 = 3.704 ≤ 5، فيخرج. بقيّة القوارب: 18.52، 14.816، 9.26 — كلها فوق 5.\nالمصفوفة بعد التقليص: أطوال 100، 120، 200.\n100 ≤ 400، ثم 220 ≤ 400، ثم 420 وهذا أكبر من 400 — القارب الثالث في المصفوفة الجديدة.\n⁦Available⁩ على المصفوفة الجديدة تُعيد 3.\n\nالإجابة في دفتر الامتحان: حلقة عدّ على ⁦isOk()⁩، ثم مصفوفة ⁦good⁩ بهذا الكِبَر، ثم حلقة تملؤها بمؤشّر ⁦k⁩، ثم ⁦return Available(good, len);⁩\n\nخطأ شائع: إعادة رقم القارب في المصفوفة الأصليّة. بعد التقليص تتغيّر الأرقام: القارب 4 أصبح في الخليّة 2.\n\n### الحل المقترح: برنامج كامل\n⁦Convert⁩: ⁦fullSpeed * 1.852⁩. ⁦isOk⁩: ⁦Convert() > 5⁩. ⁦Available⁩: نجمع أطوال القوارب واحدًا بعد واحد؛ عندما يتجاوز المجموع طول الرصيف نُعيد ⁦i + 1⁩. ⁦ReAvailable⁩: نعدّ القوارب السليمة، ننشئ مصفوفة جديدة بهذا الكِبَر وننسخ إليها القوارب السليمة، ثم نُعيد ⁦Available⁩ على المصفوفة الجديدة. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Boat\n{\n    private double len;         // طول القارب بالأمتار\n    private double fullSpeed;   // السرعة القصوى بالعُقد\n\n    public Boat(double len, double fullSpeed)\n    {\n        this.len = len;\n        this.fullSpeed = fullSpeed;\n    }\n    public double GetLen() { return len; }\n    public double GetFullSpeed() { return fullSpeed; }\n\n    // البند أ: السرعة بالكيلومتر في الساعة\n    public double Convert()\n    {\n        return fullSpeed * 1.852;\n    }\n\n    // البند ب: القارب يدخل البحر فقط إذا كانت سرعته فوق 5 كم في الساعة\n    public bool isOk()\n    {\n        return Convert() > 5;\n    }\n}\n\nclass Program\n{\n    // البند ج: رقم القارب الذي ابتداءً منه لا مكان في الرصيف، وسالب واحد إذا دخلت كلها\n    static int Available(Boat[] arr, double len)\n    {\n        double sum = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            sum = sum + arr[i].GetLen();\n            if (sum > len)\n                return i + 1;      // رقم القارب هو رقم الخليّة زائد 1\n        }\n        return -1;\n    }\n\n    // ReAvailable: البند د، نُخرج القوارب التي لا تستطيع دخول البحر، ثم نستعمل عمليّة البند ج\n    static int ReAvailable(Boat[] arr, double len)\n    {\n        int count = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i].isOk())\n                count++;\n        }\n        Boat[] good = new Boat[count];\n        int k = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i].isOk())\n            {\n                good[k] = arr[i];\n                k++;\n            }\n        }\n        return Available(good, len);\n    }\n\n    static void Main()\n    {\n        Boat[] boats = {\n            new Boat(100, 10),\n            new Boat(150, 2),\n            new Boat(120, 8),\n            new Boat(200, 5)\n        };\n        Console.WriteLine(boats[0].Convert());        // 18.52\n        Console.WriteLine(new Boat(50, 2.5).isOk());  // False\n        Console.WriteLine(Available(boats, 400));     // 4\n        Console.WriteLine(ReAvailable(boats, 400));   // 3\n    }\n}\n```"
+                  "explanation": "نُخرج القوارب التي isOk لها false: القارب 2 سرعته 2 × 1.852 = 3.704 ≤ 5، فيخرج. بقيّة القوارب: 18.52، 14.816، 9.26 — كلها فوق 5.\nالمصفوفة بعد التقليص: أطوال 100، 120، 200.\n100 ≤ 400، ثم 220 ≤ 400، ثم 420 وهذا أكبر من 400 — القارب الثالث في المصفوفة الجديدة.\n⁦Available⁩ على المصفوفة الجديدة تُعيد 3.\n\nالإجابة في دفتر الامتحان: حلقة عدّ على ⁦isOk()⁩، ثم مصفوفة ⁦good⁩ بهذا الكِبَر، ثم حلقة تملؤها بمؤشّر ⁦k⁩، ثم ⁦return Available(good, len);⁩\n\nخطأ شائع: إعادة رقم القارب في المصفوفة الأصليّة. بعد التقليص تتغيّر الأرقام: القارب 4 أصبح في الخليّة 2.\n\n### الحل المقترح: برنامج كامل\n⁦Convert⁩: ⁦fullSpeed * 1.852⁩. ⁦isOk⁩: ⁦Convert() > 5⁩. ⁦Available⁩: نجمع أطوال القوارب واحدًا بعد واحد؛ عندما يتجاوز المجموع طول الرصيف نُعيد ⁦i + 1⁩. ⁦ReAvailable⁩: نعدّ القوارب السليمة، ننشئ مصفوفة جديدة بهذا الكِبَر وننسخ إليها القوارب السليمة، ثم نُعيد ⁦Available⁩ على المصفوفة الجديدة. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Boat\n{\n    private double len;         // طول القارب بالأمتار\n    private double fullSpeed;   // السرعة القصوى بالعُقد\n\n    public Boat(double len, double fullSpeed)\n    {\n        this.len = len;\n        this.fullSpeed = fullSpeed;\n    }\n    public double GetLen() { return len; }\n    public double GetFullSpeed() { return fullSpeed; }\n\n    // البند أ: السرعة بالكيلومتر في الساعة\n    public double Convert()\n    {\n        return fullSpeed * 1.852;\n    }\n\n    // البند ب: القارب يدخل البحر فقط إذا كانت سرعته فوق 5 كم في الساعة\n    public bool isOk()\n    {\n        return Convert() > 5;\n    }\n}\n\nclass Program\n{\n    // البند ج: رقم القارب الذي ابتداءً منه لا مكان في الرصيف، وسالب واحد إذا دخلت كلها\n    static int Available(Boat[] arr, double len)\n    {\n        double sum = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            sum = sum + arr[i].GetLen();\n            if (sum > len)\n                return i + 1;      // رقم القارب هو رقم الخليّة زائد 1\n        }\n        return -1;\n    }\n\n    // ReAvailable: البند د، نُخرج القوارب التي لا تستطيع دخول البحر، ثم نستعمل عمليّة البند ج\n    static int ReAvailable(Boat[] arr, double len)\n    {\n        int count = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i].isOk())\n                count++;\n        }\n        Boat[] good = new Boat[count];\n        int k = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i].isOk())\n            {\n                good[k] = arr[i];\n                k++;\n            }\n        }\n        return Available(good, len);\n    }\n\n    static void Main()\n    {\n        Boat[] boats = {\n            new Boat(100, 10),\n            new Boat(150, 2),\n            new Boat(120, 8),\n            new Boat(200, 5)\n        };\n        Console.WriteLine(boats[0].Convert());        // 18.52\n        Console.WriteLine(new Boat(50, 2.5).isOk());  // False\n        Console.WriteLine(Available(boats, 400));     // 4\n        Console.WriteLine(ReAvailable(boats, 400));   // 3\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاثة قوارب: ⁦a = (30, 20)⁩، ⁦b = (70, 1)⁩، ⁦c = (50, 9)⁩\nnew Boat(40, 2.7).isOk()\tTrue\tسرعة فوق الحدّ بقليل جدًّا بعد التحويل\nAvailable(new Boat[] { a, b }, 100)\t-1\tالمجموع يساوي طول الرصيف بالضبط: الكل يدخل\nAvailable(new Boat[] { b, a, c }, 60)\t1\tالقارب الأوّل وحده أطول من الرصيف\nReAvailable(new Boat[] { b, a, c }, 60)\t2\tبعد خروج ⁦b⁩ يدخل ⁦a⁩، ولا يتّسع المكان للذي بعده\nReAvailable(new Boat[] { b }, 60)\t-1\tكل القوارب تخرج للصيانة: مصفوفة فارغة"
                 }
               },
               "origin": "teacher-enrichment"
@@ -2555,49 +2431,6 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l03-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاثة قوارب: ⁦a = (30, 20)⁩، ⁦b = (70, 1)⁩، ⁦c = (50, 9)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "new Boat(40, 2.7).isOk()",
-                  "True",
-                  "سرعة فوق الحدّ بقليل جدًّا بعد التحويل"
-                ],
-                [
-                  "Available(new Boat[] { a, b }, 100)",
-                  "-1",
-                  "المجموع يساوي طول الرصيف بالضبط: الكل يدخل"
-                ],
-                [
-                  "Available(new Boat[] { b, a, c }, 60)",
-                  "1",
-                  "القارب الأوّل وحده أطول من الرصيف"
-                ],
-                [
-                  "ReAvailable(new Boat[] { b, a, c }, 60)",
-                  "2",
-                  "بعد خروج ⁦b⁩ يدخل ⁦a⁩، ولا يتّسع المكان للذي بعده"
-                ],
-                [
-                  "ReAvailable(new Boat[] { b }, 60)",
-                  "-1",
-                  "كل القوارب تخرج للصيانة: مصفوفة فارغة"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m05-l03-p02-b19",
               "type": "heading",
               "level": 3,
@@ -2611,7 +2444,7 @@ const m05: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2654,7 +2487,7 @@ const m05: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": "منازل العدد: ⁦% 10⁩ و⁦/ 10⁩. "
+                  "text": "فئة فيها مصفوفة كائنات. "
                 },
                 {
                   "text": "المهارات: ",
@@ -3058,40 +2891,40 @@ const m05: ContentModule = {
                 "interactive": true
               },
               "config": {
-                "kind": "method",
+                "kind": "class",
                 "stages": [
                   {
-                    "text": "في البند أ جرّب بيدك كائنين فيهما رقم متكرّر. الفحص الذي تختاره يجب أن ينتبه لعدد مرّات الظهور."
+                    "text": "ابدأ بأمثلة على ورقة: كائنان متطابقان، وكائنان غير متطابقين. ابحث عن فحص يفرّق بينهما."
                   },
                   {
                     "text": "أ. عمليّة داخليّة تفحص هل في كائنين نفس الأرقام بأي ترتيب. ب. عمليّة خارجيّة تبني كائنًا من عدد فيه ثلاثة أرقام، وتعيد كم كائنًا في المصفوفة مطابق له. ج. عمليّة تقسّم عددًا طويلًا إلى ثلاثيّات، وتفحص أنّ كل ثلاثيّة موجودة في المصفوفة."
                   },
                   {
-                    "text": "1. لكل رقم ممكن قارن كم مرّة يظهر في كل كائن. 2. في البند ب استخرج المئات والعشرات والآحاد، وابنِ الكائن، ثم عدّ. 3. في البند ج: حلقة تأخذ ثلاثيّة من نهاية العدد وتحذفها. 4. لكل ثلاثيّة استعمل البند ب، وفكّر أي نتيجة تكفي للرفض."
+                    "text": "1. اختر طريقة للمقارنة بلا ترتيب، وجرّبها على أمثلتك. 2. في البند ب استخرج المئات والعشرات والآحاد، وابنِ الكائن، ثم عدّ. 3. في البند ج: حلقة تأخذ ثلاثيّة من نهاية العدد وتحذفها. 4. لكل ثلاثيّة استعمل البند ب، وفكّر أي نتيجة تكفي للرفض."
                   }
                 ],
                 "why": {
                   "text": "البند ج لا يحتاج أن يعرف كيف نقارن كائنين. هو يسأل البند ب فقط، والبند ب يسأل البند أ."
                 },
                 "lesson": {
-                  "text": "الوحدة 3 «المكتبة الرياضية»، صفحة «نحلّ معًا: لوحة المنازل»"
+                  "text": "الوحدة 11 «الكائنات»، صفحة «كائنات مُركّبة»"
                 },
                 "path": [
                   {
                     "label": "المفهوم",
-                    "text": "الوحدة 3 «المكتبة الرياضية»، صفحة «نحلّ معًا: لوحة المنازل»"
+                    "text": "الوحدة 11 «الكائنات»، صفحة «كائنات مُركّبة»"
                   },
                   {
                     "label": "قبله",
-                    "text": "الوحدة 2 «العوامل والتعابير المنطقية»، صفحة «أمثلة توضيحية»"
+                    "text": "الوحدة 9 «المصفوفات»، صفحة «ما هي المصفوفة؟»"
                   },
                   {
                     "label": "مثال محلول",
-                    "text": "الوحدة 6 «جملة التكرار while»، صفحة «نحلّ معًا: مجموع المنازل الزوجية»"
+                    "text": "الوحدة 11 «الكائنات»، صفحة «نحلّ معًا: مصفوفة كائنات لا تنشئ الكائنات»"
                   },
                   {
                     "label": "تدريب",
-                    "text": "الوحدة 6 «جملة التكرار while»، صفحة «تدريبات الوحدة (1 من 2)»"
+                    "text": "الوحدة 11 «الكائنات»، صفحة «تدريبات الوحدة (2 من 2)»"
                   }
                 ],
                 "book": "أسس علم الحاسوب 899371"
@@ -3172,7 +3005,7 @@ const m05: ContentModule = {
                   "خطأ"
                 ],
                 "feedback": {
-                  "explanation": "نقسّم: 456 ثم 123.\n456: هل يوجد كائن أرقامه 4، 5، 6؟ لا (الكائن 5 هو 7، 5، 6). إذن ⁦CountTripples(456, arr) = 0⁩.\nيكفي أن لا تظهر ثلاثيّة واحدة لكي تُعاد false.\n\nالإجابة في دفتر الامتحان: ⁦while (num > 0)⁩، وداخلها: ⁦if (CountTripples(num % 1000, arr) == 0) return false; num = num / 1000;⁩، وبعدها ⁦return true;⁩\n\nخطأ شائع: كتابة ⁦return true⁩ داخل الحلقة عندما نجد ثلاثيّة واحدة. يجب أن تكون كل الثلاثيّات موجودة.\n\n### الحل المقترح: برنامج كامل\n⁦IsSame⁩: لكل رقم من 0 حتى 9 نقارن كم مرّة يظهر في الكائن الحاليّ وكم مرّة في ⁦t⁩ (عمليّة مساعدة ⁦Count⁩). ⁦CountTripples⁩: نبني ⁦Tripple⁩ من أرقام العدد (⁦num / 100⁩، ⁦num / 10 % 10⁩، ⁦num % 10⁩) ونعدّ الكائنات المطابقة. ⁦IsExistAndTheSame⁩: نأخذ كل مرّة ⁦num % 1000⁩؛ إذا كانت ⁦CountTripples⁩ لها 0 نُعيد ⁦false⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Tripple\n{\n    private int x, y, z;   // أرقام بين 0 و 9\n\n    public Tripple(int x, int y, int z)\n    {\n        this.x = x; this.y = y; this.z = z;\n    }\n    public int GetX() { return x; }\n    public int GetY() { return y; }\n    public int GetZ() { return z; }\n\n    // مساعدة: كم مرّة يظهر الرقم في الكائن\n    private int Count(int d)\n    {\n        int c = 0;\n        if (x == d) c++;\n        if (y == d) c++;\n        if (z == d) c++;\n        return c;\n    }\n\n    // البند أ: نفس الأرقام بلا أهمّيّة للترتيب\n    public bool IsSame(Tripple t)\n    {\n        for (int d = 0; d <= 9; d++)\n        {\n            if (this.Count(d) != t.Count(d))\n                return false;\n        }\n        return true;\n    }\n}\n\nclass Program\n{\n    // البند ب: كم كائنًا في المصفوفة مطابق للعدد، وهو من ثلاثة أرقام\n    static int CountTripples(int num, Tripple[] arr)\n    {\n        Tripple t = new Tripple(num / 100, num / 10 % 10, num % 10);\n        int count = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i].IsSame(t))\n                count++;\n        }\n        return count;\n    }\n\n    // البند ج: كل ثلاثيّة في العدد تظهر في المصفوفة مرّة على الأقلّ؟\n    static bool IsExistAndTheSame(Tripple[] arr, int num)\n    {\n        while (num > 0)\n        {\n            int part = num % 1000;     // الثلاثيّة الأخيرة\n            if (CountTripples(part, arr) == 0)\n                return false;\n            num = num / 1000;          // نحذفها\n        }\n        return true;\n    }\n\n    static void Main()\n    {\n        Tripple[] arr = {\n            new Tripple(3, 1, 2), new Tripple(0, 6, 3), new Tripple(5, 2, 0), new Tripple(2, 4, 3),\n            new Tripple(7, 5, 6), new Tripple(4, 2, 1), new Tripple(0, 8, 8)\n        };\n        Console.WriteLine(new Tripple(3, 7, 2).IsSame(new Tripple(2, 7, 3)));   // True\n        Console.WriteLine(new Tripple(1, 1, 2).IsSame(new Tripple(1, 2, 2)));   // False\n        Console.WriteLine(CountTripples(880, arr));                             // 1\n        Console.WriteLine(IsExistAndTheSame(arr, 123432567));                   // True\n        Console.WriteLine(IsExistAndTheSame(arr, 123456));                      // False\n    }\n}\n```\n### حل آخر\nفي البند أ يمكن كتابة كل الترتيبات الممكنة. ثلاثة أرقام لها ستّة ترتيبات، ويكفي أن يناسب واحد منها. الطريقة طويلة، لكنّها بلا حلقات.\n```csharp\nclass Tripple\n{\n    private int x, y, z;\n\n    public Tripple(int x, int y, int z)\n    {\n        this.x = x; this.y = y; this.z = z;\n    }\n\n    // هل قيم الكائن هي بالضبط الأرقام الثلاثة، بهذا الترتيب؟\n    public bool Is(int a, int b, int c)\n    {\n        return x == a && y == b && z == c;\n    }\n\n    public bool IsSame(Tripple t)\n    {\n        return t.Is(x, y, z) || t.Is(x, z, y) || t.Is(y, x, z)\n            || t.Is(y, z, x) || t.Is(z, x, y) || t.Is(z, y, x);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine(new Tripple(3, 7, 2).IsSame(new Tripple(2, 7, 3)));\n        Console.WriteLine(new Tripple(1, 1, 2).IsSame(new Tripple(1, 2, 2)));\n    }\n}\n```"
+                  "explanation": "نقسّم: 456 ثم 123.\n456: هل يوجد كائن أرقامه 4، 5، 6؟ لا (الكائن 5 هو 7، 5، 6). إذن ⁦CountTripples(456, arr) = 0⁩.\nيكفي أن لا تظهر ثلاثيّة واحدة لكي تُعاد false.\n\nالإجابة في دفتر الامتحان: ⁦while (num > 0)⁩، وداخلها: ⁦if (CountTripples(num % 1000, arr) == 0) return false; num = num / 1000;⁩، وبعدها ⁦return true;⁩\n\nخطأ شائع: كتابة ⁦return true⁩ داخل الحلقة عندما نجد ثلاثيّة واحدة. يجب أن تكون كل الثلاثيّات موجودة.\n\n### الحل المقترح: برنامج كامل\n⁦IsSame⁩: لكل رقم من 0 حتى 9 نقارن كم مرّة يظهر في الكائن الحاليّ وكم مرّة في ⁦t⁩ (عمليّة مساعدة ⁦Count⁩). ⁦CountTripples⁩: نبني ⁦Tripple⁩ من أرقام العدد (⁦num / 100⁩، ⁦num / 10 % 10⁩، ⁦num % 10⁩) ونعدّ الكائنات المطابقة. ⁦IsExistAndTheSame⁩: نأخذ كل مرّة ⁦num % 1000⁩؛ إذا كانت ⁦CountTripples⁩ لها 0 نُعيد ⁦false⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Tripple\n{\n    private int x, y, z;   // أرقام بين 0 و 9\n\n    public Tripple(int x, int y, int z)\n    {\n        this.x = x; this.y = y; this.z = z;\n    }\n    public int GetX() { return x; }\n    public int GetY() { return y; }\n    public int GetZ() { return z; }\n\n    // مساعدة: كم مرّة يظهر الرقم في الكائن\n    private int Count(int d)\n    {\n        int c = 0;\n        if (x == d) c++;\n        if (y == d) c++;\n        if (z == d) c++;\n        return c;\n    }\n\n    // البند أ: نفس الأرقام بلا أهمّيّة للترتيب\n    public bool IsSame(Tripple t)\n    {\n        for (int d = 0; d <= 9; d++)\n        {\n            if (this.Count(d) != t.Count(d))\n                return false;\n        }\n        return true;\n    }\n}\n\nclass Program\n{\n    // البند ب: كم كائنًا في المصفوفة مطابق للعدد، وهو من ثلاثة أرقام\n    static int CountTripples(int num, Tripple[] arr)\n    {\n        Tripple t = new Tripple(num / 100, num / 10 % 10, num % 10);\n        int count = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i].IsSame(t))\n                count++;\n        }\n        return count;\n    }\n\n    // البند ج: كل ثلاثيّة في العدد تظهر في المصفوفة مرّة على الأقلّ؟\n    static bool IsExistAndTheSame(Tripple[] arr, int num)\n    {\n        while (num > 0)\n        {\n            int part = num % 1000;     // الثلاثيّة الأخيرة\n            if (CountTripples(part, arr) == 0)\n                return false;\n            num = num / 1000;          // نحذفها\n        }\n        return true;\n    }\n\n    static void Main()\n    {\n        Tripple[] arr = {\n            new Tripple(3, 1, 2), new Tripple(0, 6, 3), new Tripple(5, 2, 0), new Tripple(2, 4, 3),\n            new Tripple(7, 5, 6), new Tripple(4, 2, 1), new Tripple(0, 8, 8)\n        };\n        Console.WriteLine(new Tripple(3, 7, 2).IsSame(new Tripple(2, 7, 3)));   // True\n        Console.WriteLine(new Tripple(1, 1, 2).IsSame(new Tripple(1, 2, 2)));   // False\n        Console.WriteLine(CountTripples(880, arr));                             // 1\n        Console.WriteLine(IsExistAndTheSame(arr, 123432567));                   // True\n        Console.WriteLine(IsExistAndTheSame(arr, 123456));                      // False\n    }\n}\n```\n### حل آخر\nفي البند أ يمكن كتابة كل الترتيبات الممكنة. ثلاثة أرقام لها ستّة ترتيبات، ويكفي أن يناسب واحد منها. الطريقة طويلة، لكنّها بلا حلقات.\n```csharp\nclass Tripple\n{\n    private int x, y, z;\n\n    public Tripple(int x, int y, int z)\n    {\n        this.x = x; this.y = y; this.z = z;\n    }\n\n    // هل قيم الكائن هي بالضبط الأرقام الثلاثة، بهذا الترتيب؟\n    public bool Is(int a, int b, int c)\n    {\n        return x == a && y == b && z == c;\n    }\n\n    public bool IsSame(Tripple t)\n    {\n        return t.Is(x, y, z) || t.Is(x, z, y) || t.Is(y, x, z)\n            || t.Is(y, z, x) || t.Is(z, x, y) || t.Is(z, y, x);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine(new Tripple(3, 7, 2).IsSame(new Tripple(2, 7, 3)));\n        Console.WriteLine(new Tripple(1, 1, 2).IsSame(new Tripple(1, 2, 2)));\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاثة كائنات في ⁦arr⁩: ⁦(2, 1, 0)⁩، ⁦(7, 7, 7)⁩، ⁦(0, 1, 2)⁩\nnew Tripple(3, 3, 5).IsSame(new Tripple(5, 3, 3))\tTrue\tرقم متكرّر، والترتيب مختلف\nnew Tripple(0, 0, 0).IsSame(new Tripple(0, 0, 1))\tFalse\tأرقام متشابهة، والأخير مختلف\nCountTripples(120, arr)\t2\tكائنان مطابقان بترتيبين مختلفين\nCountTripples(770, arr)\t0\tليس في المصفوفة كائن أرقامه 7 و7 و0\nIsExistAndTheSame(arr, 777012)\tTrue\tثلاثيّة تبدأ بالرقم 0"
                 }
               },
               "origin": "teacher-enrichment"
@@ -3204,49 +3037,6 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l03-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ثلاثة كائنات في ⁦arr⁩: ⁦(2, 1, 0)⁩، ⁦(7, 7, 7)⁩، ⁦(0, 1, 2)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "new Tripple(3, 3, 5).IsSame(new Tripple(5, 3, 3))",
-                  "True",
-                  "رقم متكرّر، والترتيب مختلف"
-                ],
-                [
-                  "new Tripple(0, 0, 0).IsSame(new Tripple(0, 0, 1))",
-                  "False",
-                  "أرقام متشابهة، والأخير مختلف"
-                ],
-                [
-                  "CountTripples(120, arr)",
-                  "2",
-                  "كائنان مطابقان بترتيبين مختلفين"
-                ],
-                [
-                  "CountTripples(770, arr)",
-                  "0",
-                  "ليس في المصفوفة كائن أرقامه 7 و7 و0"
-                ],
-                [
-                  "IsExistAndTheSame(arr, 777012)",
-                  "True",
-                  "ثلاثيّة تبدأ بالرقم 0"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m05-l03-p03-b19",
               "type": "heading",
               "level": 3,
@@ -3260,7 +3050,7 @@ const m05: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -3351,9 +3141,9 @@ const m05: ContentModule = {
                 [
                   "السؤال 6",
                   "الفئة Tripple (الثلاثيّة)",
-                  "منازل العدد: ⁦% 10⁩ و⁦/ 10⁩",
+                  "فئة فيها مصفوفة كائنات",
                   "متقدّم",
-                  "الوحدة 3 «المكتبة الرياضية»، صفحة «نحلّ معًا: لوحة المنازل»"
+                  "الوحدة 11 «الكائنات»، صفحة «كائنات مُركّبة»"
                 ]
               ],
               "origin": "teacher-enrichment",

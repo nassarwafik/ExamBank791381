@@ -194,7 +194,7 @@ const m07: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": "تتبّع حلقة ⁦while⁩، وصف عمل عمليّة بادّعاء دخول وخروج، نجاعة: فحص بدل حلقة."
+                  "text": "تتبّع حلقة ⁦while⁩، وصف عمل عمليّة بادّعاء دخول وخروج، نجاعة."
                 }
               ]
             },
@@ -597,7 +597,7 @@ const m07: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -647,7 +647,7 @@ const m07: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": "فحص خليّة مع جارتيها، حدود الحلقة، شرط مركّب، تعليل «لا يمكن»."
+                  "text": "فحص خليّة مع جارتيها، حدود الحلقة، شرط مركّب، تعليل قرار: نعم أو لا."
                 }
               ]
             },
@@ -928,53 +928,10 @@ const m07: ContentModule = {
                 "prompt": "البند د: توجد مصفوفة فيها 4 قيم تُعيد لها العمليّة 2.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "في مصفوفة من 4 خلايا، يمكن أن يكون الوادي فقط في الخليّة 1 أو الخليّة 2 (الطرفان لا يُحسبان).\nلكي يكون واديان يجب أن تكون الخليّتان 1 و 2 سالبتين.\nلكنّ الوادي في الخليّة 1 يحتاج أن تكون الخليّة 2 موجبة — تناقض.\nإذن لا يمكن: في مصفوفة من 4 قيم يوجد وادٍ واحد على الأكثر.\n\nالإجابة في دفتر الامتحان: لا. في أربع خلايا فقط الخليّتان 1 و2 يمكن أن تكونا واديًا. هما متجاورتان، والوادي يحتاج جارًا موجبًا، فلا يمكن أن تكونا سالبتين معًا.\n\nخطأ شائع: إعطاء مثال واحد لا ينجح. مثال واحد لا يثبت «لا يمكن»، بل نحتاج سببًا عامًّا.\n\nكيف تتحقّق؟ اكتب كل إمكانيّات الإشارة للخليّتين 1 و2 (أربع إمكانيّات)، وافحص كم واديًا على الأكثر في كل واحدة.\n\n### الحل المقترح: برنامج كامل\nعدّاد، وحلقة من الخليّة 1 حتى الخليّة قبل الأخيرة. نزيد العدّاد عندما ⁦a[i] < 0⁩ و ⁦a[i - 1] > 0⁩ و ⁦a[i + 1] > 0⁩. ادّعاء الدخول: مصفوفة أعداد صحيحة. ادّعاء الخروج: تُعيد عدد «الوديان» فيها. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ: عدد الوديان — قيمة سالبة بين قيمتين موجبتين\nstatic int NumberOfValleys(int[] a)\n{\n    int count = 0;\n    for (int i = 1; i < a.Length - 1; i++)\n    {\n        if (a[i] < 0 && a[i - 1] > 0 && a[i + 1] > 0)\n            count++;\n    }\n    return count;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(NumberOfValleys(new int[] { 42, -5, 27 }));          // 1\n    Console.WriteLine(NumberOfValleys(new int[] { 3, -1, 4, -1, 5 }));     // البند ب: 2\n    Console.WriteLine(NumberOfValleys(new int[] { 5, -2, -3, 4, -1 }));    // البند ج: 0\n    Console.WriteLine(NumberOfValleys(new int[] { 1, -1, -1, 1 }));        // 4 قيم: 0\n}\n```"
+                  "explanation": "في مصفوفة من 4 خلايا، يمكن أن يكون الوادي فقط في الخليّة 1 أو الخليّة 2 (الطرفان لا يُحسبان).\nلكي يكون واديان يجب أن تكون الخليّتان 1 و 2 سالبتين.\nلكنّ الوادي في الخليّة 1 يحتاج أن تكون الخليّة 2 موجبة — تناقض.\nإذن لا يمكن: في مصفوفة من 4 قيم يوجد وادٍ واحد على الأكثر.\n\nالإجابة في دفتر الامتحان: لا. في أربع خلايا فقط الخليّتان 1 و2 يمكن أن تكونا واديًا. هما متجاورتان، والوادي يحتاج جارًا موجبًا، فلا يمكن أن تكونا سالبتين معًا.\n\nخطأ شائع: إعطاء مثال واحد لا ينجح. مثال واحد لا يثبت «لا يمكن»، بل نحتاج سببًا عامًّا.\n\nكيف تتحقّق؟ اكتب كل إمكانيّات الإشارة للخليّتين 1 و2 (أربع إمكانيّات)، وافحص كم واديًا على الأكثر في كل واحدة.\n\n### الحل المقترح: برنامج كامل\nعدّاد، وحلقة من الخليّة 1 حتى الخليّة قبل الأخيرة. نزيد العدّاد عندما ⁦a[i] < 0⁩ و ⁦a[i - 1] > 0⁩ و ⁦a[i + 1] > 0⁩. ادّعاء الدخول: مصفوفة أعداد صحيحة. ادّعاء الخروج: تُعيد عدد «الوديان» فيها. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند أ: عدد الوديان — قيمة سالبة بين قيمتين موجبتين\nstatic int NumberOfValleys(int[] a)\n{\n    int count = 0;\n    for (int i = 1; i < a.Length - 1; i++)\n    {\n        if (a[i] < 0 && a[i - 1] > 0 && a[i + 1] > 0)\n            count++;\n    }\n    return count;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(NumberOfValleys(new int[] { 42, -5, 27 }));          // 1\n    Console.WriteLine(NumberOfValleys(new int[] { 3, -1, 4, -1, 5 }));     // البند ب: 2\n    Console.WriteLine(NumberOfValleys(new int[] { 5, -2, -3, 4, -1 }));    // البند ج: 0\n    Console.WriteLine(NumberOfValleys(new int[] { 1, -1, -1, 1 }));        // 4 قيم: 0\n}\n```\n### جرّب برنامجك على هذه الحالات\nNumberOfValleys(new int[0])\t0\tمصفوفة فارغة، بلا خطأ\nNumberOfValleys(new int[] { -6 })\t0\tخليّة واحدة: لا يوجد جيران\nNumberOfValleys(new int[] { -3, 4, 6 })\t0\tقيمة سالبة في طرف المصفوفة\nNumberOfValleys(new int[] { 6, 0, 6 })\t0\tالصفر ليس قيمة سالبة\nNumberOfValleys(new int[] { 7, 8, 3, -4, 2, 0 })\t1\tوادٍ واحد في وسط مصفوفة أطول"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m07-l02-p02-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "NumberOfValleys(new int[0])",
-                  "0",
-                  "مصفوفة فارغة، بلا خطأ"
-                ],
-                [
-                  "NumberOfValleys(new int[] { -6 })",
-                  "0",
-                  "خليّة واحدة: لا يوجد جيران"
-                ],
-                [
-                  "NumberOfValleys(new int[] { -3, 4, 6 })",
-                  "0",
-                  "قيمة سالبة في طرف المصفوفة"
-                ],
-                [
-                  "NumberOfValleys(new int[] { 6, 0, 6 })",
-                  "0",
-                  "الصفر ليس قيمة سالبة"
-                ],
-                [
-                  "NumberOfValleys(new int[] { 7, 8, 3, -4, 2, 0 })",
-                  "1",
-                  "وادٍ واحد في وسط مصفوفة أطول"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m07-l02-p02-b11",
@@ -990,7 +947,7 @@ const m07: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1353,7 +1310,7 @@ const m07: ContentModule = {
                 "prompt": "ثلاثة سائقين: أحمد 3 مقاطع، سارة 8 مقاطع، لينا 6 مقاطع. ما المعدّل الذي تُعيده العمليّة؟",
                 "answer": "120",
                 "feedback": {
-                  "explanation": "أحمد: 3 × 30 = 90.\nسارة: 8 × 20 − 10 = 150.\nلينا: 6 × 20 = 120.\nالمجموع: 90 + 150 + 120 = 360. المعدّل: 360 / 3 = 120.\nوتطبع العمليّة أيضًا أنّ سائقًا واحدًا (سارة) سافر 8 مقاطع أو أكثر.\n\nالإجابة في دفتر الامتحان: ⁦return (double)sum / drivers;⁩ بعد الحلقة، ومع سطر الطباعة للعدّاد قبلها.\n\nخطأ شائع: حساب المعدّل داخل الحلقة، أو قسمة عددين صحيحين. هنا الناتج صحيح بالصدفة، لأنّ 360 يقبل القسمة على 3.\n\nكيف تتحقّق؟ جرّب سائقين مجموعهم لا يقبل القسمة على عددهم، وافحص أنّ الكسر يظهر.\n\n### الحل المقترح: برنامج كامل\nعمليّة مساعدة ⁦Price(x)⁩ تحسب سعر سائق واحد. في ⁦TollRoad⁩: حلقة على السائقين؛ نستقبل الاسم وعدد المقاطع، نطبع الاسم والسعر، نجمع السعر، ونعدّ من سافر 8 مقاطع أو أكثر. بعد الحلقة نطبع العدد ونُعيد ⁦sum / drivers⁩. المُدخَل للتجربة: الاسم ثم عدد المقاطع، كلٌّ في سطر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// Price: سعر سائق واحد حسب عدد المقاطع\nstatic int Price(int x)\n{\n    if (x >= 8)\n        return 20 * x - 10;     // 8 مقاطع أو أكثر: 20 للمقطع وخصم 10\n    if (x > 5)\n        return 20 * x;          // أكثر من 5: 20 للمقطع\n    return 30 * x;              // حتى 5: 30 للمقطع\n}\n\n// ادّعاء الدخول: عدد السائقين، أكبر من 0\n// ادّعاء الخروج: تطبع لكل سائق اسمه وسعره، وعدد من سافر 8 مقاطع أو أكثر، وتُعيد معدّل الدفع\nstatic double TollRoad(int drivers)\n{\n    int sum = 0, count8 = 0;\n    for (int i = 0; i < drivers; i++)\n    {\n        string name = Console.ReadLine();\n        int x = int.Parse(Console.ReadLine());\n        int price = Price(x);\n        Console.WriteLine(name + \" \" + price);     // 1) الاسم والمبلغ\n        sum = sum + price;\n        if (x >= 8)\n            count8++;\n    }\n    Console.WriteLine(\"8 مقاطع أو أكثر: \" + count8);   // 2)\n    return (double)sum / drivers;                  // 3) المعدّل\n}\n\nstatic void Main()\n{\n    double avg = TollRoad(3);\n    Console.WriteLine(\"المعدّل: \" + avg);\n}\n```"
+                  "explanation": "أحمد: 3 × 30 = 90.\nسارة: 8 × 20 − 10 = 150.\nلينا: 6 × 20 = 120.\nالمجموع: 90 + 150 + 120 = 360. المعدّل: 360 / 3 = 120.\nوتطبع العمليّة أيضًا أنّ سائقًا واحدًا (سارة) سافر 8 مقاطع أو أكثر.\n\nالإجابة في دفتر الامتحان: ⁦return (double)sum / drivers;⁩ بعد الحلقة، ومع سطر الطباعة للعدّاد قبلها.\n\nخطأ شائع: حساب المعدّل داخل الحلقة، أو قسمة عددين صحيحين. هنا الناتج صحيح بالصدفة، لأنّ 360 يقبل القسمة على 3.\n\nكيف تتحقّق؟ جرّب سائقين مجموعهم لا يقبل القسمة على عددهم، وافحص أنّ الكسر يظهر.\n\n### الحل المقترح: برنامج كامل\nعمليّة مساعدة ⁦Price(x)⁩ تحسب سعر سائق واحد. في ⁦TollRoad⁩: حلقة على السائقين؛ نستقبل الاسم وعدد المقاطع، نطبع الاسم والسعر، نجمع السعر، ونعدّ من سافر 8 مقاطع أو أكثر. بعد الحلقة نطبع العدد ونُعيد ⁦sum / drivers⁩. المُدخَل للتجربة: الاسم ثم عدد المقاطع، كلٌّ في سطر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// Price: سعر سائق واحد حسب عدد المقاطع\nstatic int Price(int x)\n{\n    if (x >= 8)\n        return 20 * x - 10;     // 8 مقاطع أو أكثر: 20 للمقطع وخصم 10\n    if (x > 5)\n        return 20 * x;          // أكثر من 5: 20 للمقطع\n    return 30 * x;              // حتى 5: 30 للمقطع\n}\n\n// ادّعاء الدخول: عدد السائقين، أكبر من 0\n// ادّعاء الخروج: تطبع لكل سائق اسمه وسعره، وعدد من سافر 8 مقاطع أو أكثر، وتُعيد معدّل الدفع\nstatic double TollRoad(int drivers)\n{\n    int sum = 0, count8 = 0;\n    for (int i = 0; i < drivers; i++)\n    {\n        string name = Console.ReadLine();\n        int x = int.Parse(Console.ReadLine());\n        int price = Price(x);\n        Console.WriteLine(name + \" \" + price);     // 1) الاسم والمبلغ\n        sum = sum + price;\n        if (x >= 8)\n            count8++;\n    }\n    Console.WriteLine(\"8 مقاطع أو أكثر: \" + count8);   // 2)\n    return (double)sum / drivers;                  // 3) المعدّل\n}\n\nstatic void Main()\n{\n    double avg = TollRoad(3);\n    Console.WriteLine(\"المعدّل: \" + avg);\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. ⁦Price⁩ عمليّة مساعدة تحسب سعر سائق واحد\nPrice(1)\t30\tأصغر سفر\nPrice(7)\t140\tآخر عدد مقاطع بلا خصم\nPrice(20)\t390\tسفر طويل: الخصم مرّة واحدة فقط\nTollRoad(3)\t66.66666666666667\tالمعدّل المعاد عندما سافر السائقون 1 و1 و7 مقاطع: يجب أن يبقى الكسر"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1378,44 +1335,6 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p03-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. ⁦Price⁩ عمليّة مساعدة تحسب سعر سائق واحد",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "Price(1)",
-                  "30",
-                  "أصغر سفر"
-                ],
-                [
-                  "Price(7)",
-                  "140",
-                  "آخر عدد مقاطع بلا خصم"
-                ],
-                [
-                  "Price(20)",
-                  "390",
-                  "سفر طويل: الخصم مرّة واحدة فقط"
-                ],
-                [
-                  "TollRoad(3)",
-                  "66.66666666666667",
-                  "المعدّل المعاد عندما سافر السائقون 1 و1 و7 مقاطع: يجب أن يبقى الكسر"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m07-l02-p03-b14",
               "type": "heading",
               "level": 3,
@@ -1429,7 +1348,7 @@ const m07: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -1822,7 +1741,7 @@ const m07: ContentModule = {
                 "prompt": "رحلة فيها ⁦maxNum = 15⁩ و ⁦num = 15⁩: العمليّة ⁦FreePlaces()⁩ تُعيد ⁦true⁩.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "15 مسجّلًا من 15 — الرحلة ممتلئة.\n⁦15 < 15⁩ غير صحيح، إذن false.\n\nخطأ شائع: الظنّ أنّ آخر شخص يترك مكانًا. عندما يتساوى العددان لا يوجد مكان لشخص آخر."
+                  "explanation": "15 مسجّلًا من 15 — الرحلة ممتلئة.\n⁦15 < 15⁩ غير صحيح، إذن false.\n\nخطأ شائع: كتابة ⁦num <= maxNum⁩. عندما يتساوى العددان لا يوجد مكان لشخص آخر."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1887,7 +1806,7 @@ const m07: ContentModule = {
                 "prompt": "للرحلات في الجدول: ما مدّة الرحلة التي يطبعها البند د (بالدقائق)؟",
                 "answer": "60",
                 "feedback": {
-                  "explanation": "المدد: 90، 60، 120. الأقصر 60 دقيقة (الرحلة 2).\nنحفظ «الأقصر حتى الآن» ونستبدله كلّما وجدنا رحلة ⁦GetHowLong()⁩ لها أصغر، ثم نطبع ⁦ToString()⁩ له.\n\nالإجابة في دفتر الامتحان: ⁦Trip shortest = trips[0];⁩ ثم حلقة من الخليّة 1، ثم ⁦Console.WriteLine(shortest.ToString());⁩.\n\nخطأ شائع: البدء من ⁦min = 0⁩. لا توجد رحلة أقصر من 0، فلا تتبدّل القيمة أبدًا.\n\nكيف تتحقّق؟ ضع الرحلة الأقصر مرّة في أوّل المصفوفة ومرّة في آخرها. يجب أن تُطبع في الحالتين.\n\n### الحل المقترح: برنامج كامل\n⁦FreePlaces⁩: ⁦return num < maxNum;⁩. ⁦CreateTrips(n)⁩: مصفوفة بِكِبَر ⁦n⁩، ولكل خليّة نستقبل ثلاثة أعداد ونبني ⁦new Trip(...)⁩. ⁦CountFree⁩: نعدّ الرحلات التي ⁦FreePlaces()⁩ لها صحيح. ⁦PrintShortest⁩: نبحث عن الرحلة ذات أصغر مدّة ونطبع ⁦ToString()⁩. المُدخَل للتجربة: لكل رحلة المدّة، العدد الأقصى، عدد المسجّلين — كلٌّ في سطر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Trip\n{\n    private int how_long;   // طول الرحلة بالدقائق\n    private int maxNum;     // العدد الأقصى في المجموعة\n    private int num;        // عدد المسجّلين\n\n    public Trip(int how_long, int maxNum, int num)\n    {\n        this.how_long = how_long;\n        this.maxNum = maxNum;\n        this.num = num;\n    }\n    public int GetHowLong() { return how_long; }\n    public int GetMaxNum() { return maxNum; }\n    public int GetNum() { return num; }\n\n    // البند أ: هل في الرحلة أماكن شاغرة؟\n    public bool FreePlaces()\n    {\n        return num < maxNum;\n    }\n\n    public override string ToString()\n    {\n        return \"مدة الرحلة: \" + how_long + \" دقيقة، الحد الأقصى: \" + maxNum + \"، المسجلون: \" + num;\n    }\n}\n\nclass Program\n{\n    // البند ب: تبني مصفوفة رحلات من مُدخَلات المستخدم\n    static Trip[] CreateTrips(int n)\n    {\n        Trip[] trips = new Trip[n];\n        for (int i = 0; i < n; i++)\n        {\n            Console.WriteLine(\"الرحلة \" + (i + 1) + \": المدة، الحد الأقصى، عدد المسجلين\");\n            int how_long = int.Parse(Console.ReadLine());\n            int maxNum = int.Parse(Console.ReadLine());\n            int num = int.Parse(Console.ReadLine());\n            trips[i] = new Trip(how_long, maxNum, num);\n        }\n        return trips;\n    }\n\n    // البند ج: عدد الرحلات التي فيها أماكن شاغرة\n    static int CountFree(Trip[] trips)\n    {\n        int count = 0;\n        for (int i = 0; i < trips.Length; i++)\n        {\n            if (trips[i].FreePlaces())\n                count++;\n        }\n        return count;\n    }\n\n    // البند د: تطبع معطيات الرحلة الأقصر\n    static void PrintShortest(Trip[] trips)\n    {\n        Trip shortest = trips[0];\n        for (int i = 1; i < trips.Length; i++)\n        {\n            if (trips[i].GetHowLong() < shortest.GetHowLong())\n                shortest = trips[i];\n        }\n        Console.WriteLine(shortest.ToString());\n    }\n\n    static void Main()\n    {\n        Trip[] trips = CreateTrips(3);\n        Console.WriteLine(CountFree(trips));   // 2\n        PrintShortest(trips);                  // الرحلة 60 دقيقة\n    }\n}\n```"
+                  "explanation": "المدد: 90، 60، 120. الأقصر 60 دقيقة (الرحلة 2).\nنحفظ «الأقصر حتى الآن» ونستبدله كلّما وجدنا رحلة ⁦GetHowLong()⁩ لها أصغر، ثم نطبع ⁦ToString()⁩ له.\n\nالإجابة في دفتر الامتحان: ⁦Trip shortest = trips[0];⁩ ثم حلقة من الخليّة 1، ثم ⁦Console.WriteLine(shortest.ToString());⁩.\n\nخطأ شائع: البدء من ⁦min = 0⁩. لا توجد رحلة أقصر من 0، فلا تتبدّل القيمة أبدًا.\n\nكيف تتحقّق؟ ضع الرحلة الأقصر مرّة في أوّل المصفوفة ومرّة في آخرها. يجب أن تُطبع في الحالتين.\n\n### الحل المقترح: برنامج كامل\n⁦FreePlaces⁩: ⁦return num < maxNum;⁩. ⁦CreateTrips(n)⁩: مصفوفة بِكِبَر ⁦n⁩، ولكل خليّة نستقبل ثلاثة أعداد ونبني ⁦new Trip(...)⁩. ⁦CountFree⁩: نعدّ الرحلات التي ⁦FreePlaces()⁩ لها صحيح. ⁦PrintShortest⁩: نبحث عن الرحلة ذات أصغر مدّة ونطبع ⁦ToString()⁩. المُدخَل للتجربة: لكل رحلة المدّة، العدد الأقصى، عدد المسجّلين — كلٌّ في سطر. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Trip\n{\n    private int how_long;   // طول الرحلة بالدقائق\n    private int maxNum;     // العدد الأقصى في المجموعة\n    private int num;        // عدد المسجّلين\n\n    public Trip(int how_long, int maxNum, int num)\n    {\n        this.how_long = how_long;\n        this.maxNum = maxNum;\n        this.num = num;\n    }\n    public int GetHowLong() { return how_long; }\n    public int GetMaxNum() { return maxNum; }\n    public int GetNum() { return num; }\n\n    // البند أ: هل في الرحلة أماكن شاغرة؟\n    public bool FreePlaces()\n    {\n        return num < maxNum;\n    }\n\n    public override string ToString()\n    {\n        return \"مدة الرحلة: \" + how_long + \" دقيقة، الحد الأقصى: \" + maxNum + \"، المسجلون: \" + num;\n    }\n}\n\nclass Program\n{\n    // البند ب: تبني مصفوفة رحلات من مُدخَلات المستخدم\n    static Trip[] CreateTrips(int n)\n    {\n        Trip[] trips = new Trip[n];\n        for (int i = 0; i < n; i++)\n        {\n            Console.WriteLine(\"الرحلة \" + (i + 1) + \": المدة، الحد الأقصى، عدد المسجلين\");\n            int how_long = int.Parse(Console.ReadLine());\n            int maxNum = int.Parse(Console.ReadLine());\n            int num = int.Parse(Console.ReadLine());\n            trips[i] = new Trip(how_long, maxNum, num);\n        }\n        return trips;\n    }\n\n    // البند ج: عدد الرحلات التي فيها أماكن شاغرة\n    static int CountFree(Trip[] trips)\n    {\n        int count = 0;\n        for (int i = 0; i < trips.Length; i++)\n        {\n            if (trips[i].FreePlaces())\n                count++;\n        }\n        return count;\n    }\n\n    // البند د: تطبع معطيات الرحلة الأقصر\n    static void PrintShortest(Trip[] trips)\n    {\n        Trip shortest = trips[0];\n        for (int i = 1; i < trips.Length; i++)\n        {\n            if (trips[i].GetHowLong() < shortest.GetHowLong())\n                shortest = trips[i];\n        }\n        Console.WriteLine(shortest.ToString());\n    }\n\n    static void Main()\n    {\n        Trip[] trips = CreateTrips(3);\n        Console.WriteLine(CountFree(trips));   // 2\n        PrintShortest(trips);                  // الرحلة 60 دقيقة\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦a = new Trip(90, 10, 9)⁩، ⁦b = new Trip(45, 8, 8)⁩، ⁦c = new Trip(45, 20, 0)⁩\na.FreePlaces()\tTrue\tبقي مكان واحد بالضبط\nc.FreePlaces()\tTrue\tلم يسجّل أحد بعد\nCountFree(new Trip[0])\t0\tشهر بلا رحلات، بلا خطأ\nCreateTrips(0).Length\t0\tعدد الرحلات 0: لا يُستقبل شيء\nPrintShortest(new Trip[] { a, b, c })\tمدة الرحلة: 45 دقيقة، الحد الأقصى: 8، المسجلون: 8\tرحلتان بنفس المدّة: في الحل المقترح تُطبع الأولى. نصّ الطباعة قد يختلف عندك"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1954,49 +1873,6 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p04-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من: ⁦a = new Trip(90, 10, 9)⁩، ⁦b = new Trip(45, 8, 8)⁩، ⁦c = new Trip(45, 20, 0)⁩",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "a.FreePlaces()",
-                  "True",
-                  "بقي مكان واحد بالضبط"
-                ],
-                [
-                  "c.FreePlaces()",
-                  "True",
-                  "لم يسجّل أحد بعد"
-                ],
-                [
-                  "CountFree(new Trip[0])",
-                  "0",
-                  "شهر بلا رحلات، بلا خطأ"
-                ],
-                [
-                  "CreateTrips(0).Length",
-                  "0",
-                  "عدد الرحلات 0: لا يُستقبل شيء"
-                ],
-                [
-                  "PrintShortest(new Trip[] { a, b, c })",
-                  "مدة الرحلة: 45 دقيقة، الحد الأقصى: 8، المسجلون: 8",
-                  "رحلتان بنفس المدّة: في الحل المقترح تُطبع الأولى"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m07-l02-p04-b17",
               "type": "heading",
               "level": 3,
@@ -2010,7 +1886,7 @@ const m07: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2318,7 +2194,7 @@ const m07: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "⁦rnd.Next(a, b)⁩ يعطي من a حتى b − 1. لكي يدخل 5000 نكتب ⁦rnd.Next(5, 5001)⁩.\n⁦rnd.Next(5, 5000)⁩ لا يعطي 5000 أبدًا.\n⁦rnd.Next(5000) + 5⁩ يعطي من 5 حتى 5004.\n⁦rnd.Next(4, 5001)⁩ قد يعطي 4.\n\nالإجابة في دفتر الامتحان: ⁦arr[i] = rnd.Next(5, 5001);⁩\n\nخطأ شائع: وضع العدّ داخل حلقة الملء. الخلايا التالية ما زالت 0، فيكون المجموع الأيمن خطأ.\n\n### الحل المقترح: برنامج كامل\n⁦IsJunction⁩: حلقة تجمع الخلايا من 0 حتى ⁦k - 1⁩، وحلقة تجمع من ⁦k + 1⁩ حتى النهاية، ثم نقارن. ⁦BuildArray⁩: مصفوفة بِكِبَر 100، نملؤها بـ ⁦rnd.Next(5, 5001)⁩، ثم نعدّ الخلايا التي ⁦IsJunction⁩ لها صحيح ونطبع العدد ونُعيد المصفوفة. ناتج البند 2 يتغيّر في كل تشغيل لأنّه عشوائي. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند 1: هل العنصر في الخليّة المعطاة عنصر مِفصَل؟\nstatic bool IsJunction(int[] numArr, int k)\n{\n    int left = 0, right = 0;\n    for (int i = 0; i < k; i++)\n        left = left + numArr[i];\n    for (int i = k + 1; i < numArr.Length; i++)\n        right = right + numArr[i];\n    return left == right;\n}\n\n// البند 2: مصفوفة 100 عدد عشوائي بين 5 و 5000، تطبع عدد العناصر المِفصَليّة وتُعيد المصفوفة\nstatic int[] BuildArray()\n{\n    Random rnd = new Random();\n    int[] arr = new int[100];\n    for (int i = 0; i < arr.Length; i++)\n        arr[i] = rnd.Next(5, 5001);\n    int count = 0;\n    for (int k = 0; k < arr.Length; k++)\n    {\n        if (IsJunction(arr, k))\n            count++;\n    }\n    Console.WriteLine(count);\n    return arr;\n}\n\nstatic void Main()\n{\n    int[] example = { 300, 12, 1, 5, 80, 233 };\n    Console.WriteLine(IsJunction(example, 3));                  // True\n    Console.WriteLine(IsJunction(example, 2));                  // False\n    Console.WriteLine(IsJunction(new int[] { 1, 2, 3, 3 }, 2)); // True\n    int[] arr = BuildArray();                                   // عدد عشوائي\n}\n```\n### حل آخر\nعدّ كل العناصر المِفصَليّة بلا جمع جديد لكل خليّة. نحسب المجموع الكلّيّ مرّة واحدة. ما على يمين الخليّة هو الكلّيّ ناقص ما قبلها وناقص الخليّة نفسها. لمئة خليّة نحتاج مرورين فقط بدل مئة مرور.\n```csharp\nstatic int CountJunctions(int[] arr)\n{\n    int total = 0;\n    for (int i = 0; i < arr.Length; i++)\n        total = total + arr[i];\n    int left = 0, count = 0;\n    for (int k = 0; k < arr.Length; k++)\n    {\n        int right = total - left - arr[k];\n        if (left == right)\n            count++;\n        left = left + arr[k];      // الخليّة الحاليّة تصبح قبل الخليّة التالية\n    }\n    return count;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(CountJunctions(new int[] { 300, 12, 1, 5, 80, 233 }));\n    Console.WriteLine(CountJunctions(new int[] { 1, 2, 3, 3 }));\n    Console.WriteLine(CountJunctions(new int[] { 5, 9 }));\n}\n```"
+                  "explanation": "⁦rnd.Next(a, b)⁩ يعطي من a حتى b − 1. لكي يدخل 5000 نكتب ⁦rnd.Next(5, 5001)⁩.\n⁦rnd.Next(5, 5000)⁩ لا يعطي 5000 أبدًا.\n⁦rnd.Next(5000) + 5⁩ يعطي من 5 حتى 5004.\n⁦rnd.Next(4, 5001)⁩ قد يعطي 4.\n\nالإجابة في دفتر الامتحان: ⁦arr[i] = rnd.Next(5, 5001);⁩\n\nخطأ شائع: وضع العدّ داخل حلقة الملء. الخلايا التالية ما زالت 0، فيكون المجموع الأيمن خطأ.\n\n### الحل المقترح: برنامج كامل\n⁦IsJunction⁩: حلقة تجمع الخلايا من 0 حتى ⁦k - 1⁩، وحلقة تجمع من ⁦k + 1⁩ حتى النهاية، ثم نقارن. ⁦BuildArray⁩: مصفوفة بِكِبَر 100، نملؤها بـ ⁦rnd.Next(5, 5001)⁩، ثم نعدّ الخلايا التي ⁦IsJunction⁩ لها صحيح ونطبع العدد ونُعيد المصفوفة. ناتج البند 2 يتغيّر في كل تشغيل لأنّه عشوائي. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\n// البند 1: هل العنصر في الخليّة المعطاة عنصر مِفصَل؟\nstatic bool IsJunction(int[] numArr, int k)\n{\n    int left = 0, right = 0;\n    for (int i = 0; i < k; i++)\n        left = left + numArr[i];\n    for (int i = k + 1; i < numArr.Length; i++)\n        right = right + numArr[i];\n    return left == right;\n}\n\n// البند 2: مصفوفة 100 عدد عشوائي بين 5 و 5000، تطبع عدد العناصر المِفصَليّة وتُعيد المصفوفة\nstatic int[] BuildArray()\n{\n    Random rnd = new Random();\n    int[] arr = new int[100];\n    for (int i = 0; i < arr.Length; i++)\n        arr[i] = rnd.Next(5, 5001);\n    int count = 0;\n    for (int k = 0; k < arr.Length; k++)\n    {\n        if (IsJunction(arr, k))\n            count++;\n    }\n    Console.WriteLine(count);\n    return arr;\n}\n\nstatic void Main()\n{\n    int[] example = { 300, 12, 1, 5, 80, 233 };\n    Console.WriteLine(IsJunction(example, 3));                  // True\n    Console.WriteLine(IsJunction(example, 2));                  // False\n    Console.WriteLine(IsJunction(new int[] { 1, 2, 3, 3 }, 2)); // True\n    int[] arr = BuildArray();                                   // عدد عشوائي\n}\n```\n### حل آخر\nعدّ كل العناصر المِفصَليّة بلا جمع جديد لكل خليّة. نحسب المجموع الكلّيّ مرّة واحدة. ما على يمين الخليّة هو الكلّيّ ناقص ما قبلها وناقص الخليّة نفسها. لمئة خليّة نحتاج مرورين فقط بدل مئة مرور.\n```csharp\nstatic int CountJunctions(int[] arr)\n{\n    int total = 0;\n    for (int i = 0; i < arr.Length; i++)\n        total = total + arr[i];\n    int left = 0, count = 0;\n    for (int k = 0; k < arr.Length; k++)\n    {\n        int right = total - left - arr[k];\n        if (left == right)\n            count++;\n        left = left + arr[k];      // الخليّة الحاليّة تصبح قبل الخليّة التالية\n    }\n    return count;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(CountJunctions(new int[] { 300, 12, 1, 5, 80, 233 }));\n    Console.WriteLine(CountJunctions(new int[] { 1, 2, 3, 3 }));\n    Console.WriteLine(CountJunctions(new int[] { 5, 9 }));\n}\n```\n### جرّب برنامجك على هذه الحالات\nIsJunction(new int[] { 7 }, 0)\tTrue\tخليّة واحدة: المجموعان 0\nIsJunction(new int[] { 5, 9 }, 0)\tFalse\tالخليّة الأولى: لا يوجد شيء قبلها\nIsJunction(new int[] { -2, 2, 9 }, 2)\tTrue\tالخليّة الأخيرة، وقبلها عددان مجموعهما 0\nIsJunction(new int[] { 4, 100, 4 }, 1)\tTrue\tقيمة العنصر نفسه لا تؤثّر\nBuildArray().Length\t100\tكِبَر المصفوفة المعادة"
                 }
               },
               "origin": "teacher-enrichment"
@@ -2357,49 +2233,6 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p05-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "IsJunction(new int[] { 7 }, 0)",
-                  "True",
-                  "خليّة واحدة: المجموعان 0"
-                ],
-                [
-                  "IsJunction(new int[] { 5, 9 }, 0)",
-                  "False",
-                  "الخليّة الأولى: لا يوجد شيء قبلها"
-                ],
-                [
-                  "IsJunction(new int[] { -2, 2, 9 }, 2)",
-                  "True",
-                  "الخليّة الأخيرة، وقبلها عددان مجموعهما 0"
-                ],
-                [
-                  "IsJunction(new int[] { 4, 100, 4 }, 1)",
-                  "True",
-                  "قيمة العنصر نفسه لا تؤثّر"
-                ],
-                [
-                  "BuildArray().Length",
-                  "100",
-                  "كِبَر المصفوفة المعادة"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
-            },
-            {
               "id": "m07-l02-p05-b11",
               "type": "heading",
               "level": 3,
@@ -2413,7 +2246,7 @@ const m07: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
@@ -2681,7 +2514,7 @@ const m07: ContentModule = {
                     "text": "أ: عمليّة داخليّة تعيد عدد الفترات وتطبع الغرامة. الفترة: ثلاثة أيّام متتالية فأكثر فوق الحدّ. ب: عمليّة خارجيّة تقارن عدد الفترات في كائنين، بواسطة العمليّة من البند أ."
                   },
                   {
-                    "text": "1. مرّ على الأيّام بالترتيب. 2. ميّز بين يوم فيه تجاوز ويوم بلا تجاوز: ماذا يفعل كل واحد بالعدّادين؟ 3. اسأل ماذا يحدث إذا انتهى التتابع مع آخر يوم. 4. احسب الغرامة مرّة واحدة في النهاية، ثم أعد العدد."
+                    "text": "1. مرّ على الأيّام بالترتيب. 2. ميّز بين يوم فيه تجاوز ويوم بلا تجاوز: ماذا يفعل كل واحد بالعدّادين؟ 3. جرّب بيدك مصفوفة من عندك، حتى آخر يوم. 4. احسب الغرامة مرّة واحدة في النهاية، ثم أعد العدد."
                   }
                 ],
                 "why": {
@@ -2783,53 +2616,10 @@ const m07: ContentModule = {
                 "prompt": "مصفوفة فيها 16 يومًا بقيمة 20، ثم 4 أيّام أخيرة بقيمة 30. ماذا تُعيد ⁦Irregular_Period()⁩؟",
                 "answer": "1",
                 "feedback": {
-                  "explanation": "الأيّام 17–20: 4 أيّام متتالية فوق 25 — فترة واحدة.\nالفترة تنتهي مع نهاية المصفوفة، لذلك نحتاج الفحص بعد الحلقة لكي تُحسب.\nالغرامة: 50,000.\n\nالإجابة في دفتر الامتحان: بعد الحلقة: ⁦if (run >= 3) periods++;⁩. البند ب: ⁦return a.Irregular_Period() == b.Irregular_Period();⁩.\n\nخطأ شائع: فحص البرنامج فقط على المثال من السؤال. في المثال اليوم الأخير بلا تجاوز، فلا يظهر الخطأ.\n\nكيف تتحقّق؟ انقل الأيّام الأربعة إلى بداية المصفوفة. العدد يجب أن يبقى نفسه.\n\n### الحل المقترح: برنامج كامل\n⁦Irregular_Period⁩: عدّاد أيّام متتالية ⁦run⁩ وعدّاد فترات ⁦periods⁩. يوم فوق 25 ← ⁦run++⁩؛ يوم آخر ← إذا كان ⁦run >= 3⁩ نزيد ⁦periods⁩، ثم ⁦run = 0⁩. بعد الحلقة فحص أخير. نطبع ⁦periods * 50000⁩ ونُعيد ⁦periods⁩. ⁦IsEqual⁩: ⁦return a.Irregular_Period() == b.Irregular_Period();⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Air_Quality\n{\n    private int[] arr;   // قياسات 20 يومًا\n\n    public Air_Quality(int[] arr) { this.arr = arr; }\n    public int[] GetArr() { return arr; }\n\n    // البند أ: عدد فترات التجاوز، أي 3 أيّام متتالية فأكثر فوق 25، وتطبع الغرامة\n    public int Irregular_Period()\n    {\n        int periods = 0, run = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i] > 25)\n                run++;\n            else\n            {\n                if (run >= 3)\n                    periods++;\n                run = 0;\n            }\n        }\n        if (run >= 3)          // فترة تنتهي في آخر يوم\n            periods++;\n        Console.WriteLine(\"على المصنع أن يدفع غرامة: \" + periods * 50000 + \" شيكل\");\n        return periods;\n    }\n}\n\nclass Program\n{\n    // البند ب: هل عدد فترات التجاوز متساوٍ؟\n    static bool IsEqual(Air_Quality a, Air_Quality b)\n    {\n        return a.Irregular_Period() == b.Irregular_Period();\n    }\n\n    static void Main()\n    {\n        Air_Quality q1 = new Air_Quality(new int[] { 22, 21, 27, 26, 24, 26, 27, 29, 17, 21, 26, 28, 26, 32, 24, 40, 23, 25, 22, 24 });\n        Console.WriteLine(q1.Irregular_Period());   // 2\n        Air_Quality q2 = new Air_Quality(new int[] { 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 30, 30, 30, 30 });\n        Console.WriteLine(IsEqual(q1, q2));         // False\n    }\n}\n```"
+                  "explanation": "الأيّام 17–20: 4 أيّام متتالية فوق 25 — فترة واحدة.\nالفترة تنتهي مع نهاية المصفوفة، لذلك نحتاج الفحص بعد الحلقة لكي تُحسب.\nالغرامة: 50,000.\n\nالإجابة في دفتر الامتحان: بعد الحلقة: ⁦if (run >= 3) periods++;⁩. البند ب: ⁦return a.Irregular_Period() == b.Irregular_Period();⁩.\n\nخطأ شائع: فحص البرنامج فقط على المثال من السؤال. في المثال اليوم الأخير بلا تجاوز، فلا يظهر الخطأ.\n\nكيف تتحقّق؟ انقل الأيّام الأربعة إلى بداية المصفوفة. العدد يجب أن يبقى نفسه.\n\n### الحل المقترح: برنامج كامل\n⁦Irregular_Period⁩: عدّاد أيّام متتالية ⁦run⁩ وعدّاد فترات ⁦periods⁩. يوم فوق 25 ← ⁦run++⁩؛ يوم آخر ← إذا كان ⁦run >= 3⁩ نزيد ⁦periods⁩، ثم ⁦run = 0⁩. بعد الحلقة فحص أخير. نطبع ⁦periods * 50000⁩ ونُعيد ⁦periods⁩. ⁦IsEqual⁩: ⁦return a.Irregular_Period() == b.Irregular_Period();⁩. اكتبوا حلّكم أولًا في «محرّر ⁦C#⁩» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر ⁦C#⁩» لتشغيله وتغييره.\n```csharp\nclass Air_Quality\n{\n    private int[] arr;   // قياسات 20 يومًا\n\n    public Air_Quality(int[] arr) { this.arr = arr; }\n    public int[] GetArr() { return arr; }\n\n    // البند أ: عدد فترات التجاوز، أي 3 أيّام متتالية فأكثر فوق 25، وتطبع الغرامة\n    public int Irregular_Period()\n    {\n        int periods = 0, run = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            if (arr[i] > 25)\n                run++;\n            else\n            {\n                if (run >= 3)\n                    periods++;\n                run = 0;\n            }\n        }\n        if (run >= 3)          // فترة تنتهي في آخر يوم\n            periods++;\n        Console.WriteLine(\"على المصنع أن يدفع غرامة: \" + periods * 50000 + \" شيكل\");\n        return periods;\n    }\n}\n\nclass Program\n{\n    // البند ب: هل عدد فترات التجاوز متساوٍ؟\n    static bool IsEqual(Air_Quality a, Air_Quality b)\n    {\n        return a.Irregular_Period() == b.Irregular_Period();\n    }\n\n    static void Main()\n    {\n        Air_Quality q1 = new Air_Quality(new int[] { 22, 21, 27, 26, 24, 26, 27, 29, 17, 21, 26, 28, 26, 32, 24, 40, 23, 25, 22, 24 });\n        Console.WriteLine(q1.Irregular_Period());   // 2\n        Air_Quality q2 = new Air_Quality(new int[] { 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 30, 30, 30, 30 });\n        Console.WriteLine(IsEqual(q1, q2));         // False\n    }\n}\n```\n### جرّب برنامجك على هذه الحالات\nجرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ⁦d = new int[20]⁩ و⁦q = new Air_Quality(d)⁩. هنا القيمة المعادة فقط، بلا سطر الغرامة\nq.Irregular_Period()\t0\tلا يوجد أيّ تجاوز\nd[0] = 26; d[1] = 26; d[2] = 26; q.Irregular_Period()\t1\tثلاثة أيّام بالضبط، في بداية المصفوفة\nd[4] = 90; d[5] = 90; d[7] = 90; q.Irregular_Period()\t0\tثلاثة أيّام تجاوز، لكنّها ليست متتالية\nfor (int i = 1; i <= 7; i++) d[i] = 30; d[4] = 10; q.Irregular_Period()\t2\tفترتان بينهما يوم عاديّ واحد\nIsEqual(q, q)\tTrue\tكائن مع نفسه"
                 }
               },
               "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m07-l02-p06-t02",
-              "origin": "teacher-enrichment",
-              "type": "table",
-              "caption": "جرّب برنامجك على هذه الحالات. في كل سطر نبدأ من ⁦d = new int[20]⁩ و⁦q = new Air_Quality(d)⁩. هنا القيمة المعادة فقط، بلا سطر الغرامة",
-              "headers": [
-                "التجربة",
-                "الناتج المتوقّع",
-                "ماذا تفحص؟"
-              ],
-              "rows": [
-                [
-                  "q.Irregular_Period()",
-                  "0",
-                  "لا يوجد أيّ تجاوز"
-                ],
-                [
-                  "d[0] = 26; d[1] = 26; d[2] = 26; q.Irregular_Period()",
-                  "1",
-                  "ثلاثة أيّام بالضبط، في بداية المصفوفة"
-                ],
-                [
-                  "d[4] = 90; d[5] = 90; d[7] = 90; q.Irregular_Period()",
-                  "0",
-                  "ثلاثة أيّام تجاوز، لكنّها ليست متتالية"
-                ],
-                [
-                  "for (int i = 1; i <= 7; i++) d[i] = 30; d[4] = 10; q.Irregular_Period()",
-                  "2",
-                  "فترتان بينهما يوم عاديّ واحد"
-                ],
-                [
-                  "IsEqual(q, q)",
-                  "True",
-                  "كائن مع نفسه"
-                ]
-              ],
-              "columnDirs": [
-                "ltr",
-                "ltr",
-                "rtl"
-              ]
             },
             {
               "id": "m07-l02-p06-b15",
@@ -2845,7 +2635,7 @@ const m07: ContentModule = {
               "title": "كيف ترى الحل؟",
               "spans": [
                 {
-                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل يظهران تحت "
+                  "text": "اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه. فكرة الحل والبرنامج الكامل وحالات للتجربة تظهر تحت "
                 },
                 {
                   "text": "آخر سؤال فحص",
