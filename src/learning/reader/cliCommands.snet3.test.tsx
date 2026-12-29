@@ -3,6 +3,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import CodeBlockView from "./CodeBlockView";
+import { readFileSync } from "node:fs";
 import { commandsOnly, isCommandListing } from "./cliCommands";
 import m40 from "../content/791381s/modules/m40";
 import type { CodeBlock } from "../content/types";
@@ -49,11 +50,21 @@ describe("«نسخ الأوامر»", () => {
   it("the output of a command, or a listing with a word left out, is not offered as commands", () => {
     expect(isCommandListing("R1# show ip route\nC 10.0.0.0/8 is directly connected")).toBe(false);
     expect(isCommandListing("Switch(config)# ____ f0/1")).toBe(false);
+    expect(isCommandListing("① R1# configure terminal\n! the name\n\n\u2066R1(config)# hostname R2\u2069")).toBe(true);
     expect(pages.every(p => p.blocks.every(b => b.type !== "code" || isCommandListing(b.code)))).toBe(true);
   });
   it("a listing of the book has no button", () => {
     render(<CodeBlockView block={block("R1# show ip route", "book")} />);
     expect(screen.queryByRole("button")).toBeNull();
+  });
+});
+
+describe("the phone wrap", () => {
+  it("is for the CLI listings of a revision page alone: a C# listing keeps its line numbers level", () => {
+    const css = readFileSync("src/learning/reader/reader.css", "utf8");
+    const rules = css.split("\n").filter(l => l.includes("max-width:600px") && l.includes("pre-wrap"));
+    expect(rules).toHaveLength(1);
+    expect(rules[0]).toContain(".is-revision .is-enrichment.kind-code code.lang-cli{");
   });
 });
 

@@ -628,31 +628,31 @@ const content: ContentModule = {
           blocks: [
             {
               id: "m41-l05-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "ordering", prompt: "رتّب خطوات DHCP الأربع:", items: [{"id":"i2","text":"Offer"},{"id":"i1","text":"Discover"},{"id":"i4","text":"Acknowledge"},{"id":"i3","text":"Request"}], order: ["i1","i2","i3","i4"],
+              question: { kind: "ordering", prompt: "رتّب خطوات DHCP الأربع:", items: [{"id":"i1","text":"Offer"},{"id":"i2","text":"Discover"},{"id":"i3","text":"Acknowledge"},{"id":"i4","text":"Request"}], order: ["i2","i1","i4","i3"],
                 feedback: { explanation: "نتذكّرها بكلمة DORA." } },
               reviewPageId: "791381s-m22-l01-p02",
             },
             {
               id: "m41-l05-p01-q2", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "ordering", prompt: "رتّب المصافحة الثلاثية في TCP:", items: [{"id":"i2","text":"SYN-ACK"},{"id":"i1","text":"SYN"},{"id":"i3","text":"ACK"}], order: ["i1","i2","i3"],
+              question: { kind: "ordering", prompt: "رتّب المصافحة الثلاثية في TCP:", items: [{"id":"i1","text":"SYN-ACK"},{"id":"i2","text":"SYN"},{"id":"i3","text":"ACK"}], order: ["i2","i1","i3"],
                 feedback: { explanation: "الجهاز يطلب، والخادم يوافق، والجهاز يؤكّد." } },
               reviewPageId: "791381s-m14-l01-p02",
             },
             {
               id: "m41-l05-p01-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "ordering", prompt: "رتّب أسماء البيانات عند الإرسال، من الأعلى إلى الأسفل:", items: [{"id":"i2","text":"Segment"},{"id":"i5","text":"Bits"},{"id":"i3","text":"Packet"},{"id":"i1","text":"Data"},{"id":"i4","text":"Frame"}], order: ["i1","i2","i3","i4","i5"],
+              question: { kind: "ordering", prompt: "رتّب أسماء البيانات عند الإرسال، من الأعلى إلى الأسفل:", items: [{"id":"i1","text":"Segment"},{"id":"i2","text":"Bits"},{"id":"i3","text":"Packet"},{"id":"i4","text":"Data"},{"id":"i5","text":"Frame"}], order: ["i4","i1","i3","i5","i2"],
                 feedback: { explanation: "في كل طبقة تُضاف معلومات جديدة: منافذ، ثم عناوين IP، ثم عناوين MAC، ثم إشارات." } },
               reviewPageId: "791381s-m14-l01-p01",
             },
             {
               id: "m41-l05-p01-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "ordering", prompt: "رتّب طبقات OSI من 7 إلى 1:", items: [{"id":"i2","text":"Presentation"},{"id":"i5","text":"Network"},{"id":"i1","text":"Application"},{"id":"i4","text":"Transport"},{"id":"i7","text":"Physical"},{"id":"i3","text":"Session"},{"id":"i6","text":"Data Link"}], order: ["i1","i2","i3","i4","i5","i6","i7"],
+              question: { kind: "ordering", prompt: "رتّب طبقات OSI من 7 إلى 1:", items: [{"id":"i1","text":"Presentation"},{"id":"i2","text":"Network"},{"id":"i3","text":"Application"},{"id":"i4","text":"Transport"},{"id":"i5","text":"Physical"},{"id":"i6","text":"Session"},{"id":"i7","text":"Data Link"}], order: ["i3","i1","i6","i4","i2","i7","i5"],
                 feedback: { explanation: "الأقرب إلى المستخدم Application، والأقرب إلى الكابل Physical." } },
               reviewPageId: "791381s-m09-l01-p01",
             },
             {
               id: "m41-l05-p01-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "ordering", prompt: "الاتصال بالإنترنت لا يعمل. رتّب الفحص من الأقرب إلى الأبعد:", items: [{"id":"i2","text":"ping إلى البوابة"},{"id":"i1","text":"ipconfig: هل يوجد عنوان؟"},{"id":"i4","text":"nslookup لاسم موقع"},{"id":"i3","text":"ping 8.8.8.8"}], order: ["i1","i2","i3","i4"],
+              question: { kind: "ordering", prompt: "الاتصال بالإنترنت لا يعمل. رتّب الفحص من الأقرب إلى الأبعد:", items: [{"id":"i1","text":"ping إلى البوابة"},{"id":"i2","text":"ipconfig: هل يوجد عنوان؟"},{"id":"i3","text":"nslookup لاسم موقع"},{"id":"i4","text":"ping 8.8.8.8"}], order: ["i2","i1","i4","i3"],
                 feedback: { explanation: "نبدأ من جهازنا، ثم الراوتر، ثم الإنترنت، ثم DNS." } },
               reviewPageId: "791381s-m11-l01-p01",
             },

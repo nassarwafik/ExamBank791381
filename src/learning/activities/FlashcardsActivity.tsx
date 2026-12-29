@@ -41,18 +41,21 @@ function Deck({ cards, id, emit }: { cards: Card[]; id: string; emit: LearningAc
   return (
     <div className="learning-cards">
       <p className="learning-cards-count">عرفت {known} من {cards.length}</p>
-      {queue.length > 0 ? <>
-        <div className="learning-cards-card" ref={card} tabIndex={-1} role="group" aria-label="البطاقة" aria-live="polite">
+      {/* one mounted region: the answer and the end of the deck are announced in it, and the focus never falls out of the block */}
+      <div className="learning-cards-card" ref={card} tabIndex={-1} role="group" aria-label="البطاقة" aria-live="polite">
+        {queue.length > 0 ? <>
           <p className="learning-cards-front" dir="auto">{cards[queue[0]].front}</p>
           {turned && <p className="learning-cards-back" dir="auto">{cards[queue[0]].back}</p>}
-        </div>
+        </> : <p>{again.size === 0 ? "ممتاز! عرفت كل البطاقات من أول مرة." : "أنهيت البطاقات. راجع هذه مرة أخرى غدًا:"}</p>}
+      </div>
+      {queue.length > 0 && (
         <div className="learning-cards-actions">
           {turned ? <>
             <button type="button" className="learning-automaton-btn" onClick={() => answer(true)}>عرفتها</button>
             <button type="button" className="learning-automaton-btn" onClick={() => answer(false)}>أعدها لاحقًا</button>
           </> : <button type="button" className="learning-automaton-btn is-primary" onClick={() => { setTurned(true); card.current?.focus(); }}>أظهر الجواب</button>}
         </div>
-      </> : <p role="status">{again.size === 0 ? "ممتاز! عرفت كل البطاقات من أول مرة." : "أنهيت البطاقات. راجع هذه مرة أخرى غدًا:"}</p>}
+      )}
       {(all || (queue.length === 0 && again.size > 0)) && (
         <dl className="learning-cards-list">
           {cards.map((c, i) => (all || again.has(i)) && <div key={i}><dt dir="auto">{c.front}</dt><dd dir="auto">{c.back}</dd></div>)}
