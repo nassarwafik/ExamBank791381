@@ -355,7 +355,7 @@ const m25: ContentModule = {
                 kind: "multipleChoice", prompt: "ماذا يفعل الأمر encapsulation dot1Q 10؟",
                 options: [opt("m25-l01-p04-q1-a", "يحدّد رقم VLAN للواجهة الفرعية", true), opt("m25-l01-p04-q1-b", "يعطي الواجهة عنوان IP"), opt("m25-l01-p04-q1-c", "ينشئ الواجهة الفرعية")],
                 feedback: {
-                  hints: ["الصف الثاني في جدول الأوامر.", "dot1Q هو بروتوكول وسم VLAN."],
+                  hints: ["الصف الثاني في جدول الأوامر.", "dot1Q هو البروتوكول الذي يضع علامة VLAN."],
                   correctFeedback: "صحيح — يحدّد رقم VLAN.",
                   incorrectFeedback: "افحص الصف: «يحدّد رقم VLAN».",
                   explanation: "interface ينشئ الواجهة الفرعية، و encapsulation dot1Q يربطها بالـ VLAN، و ip address يعطيها العنوان.",
