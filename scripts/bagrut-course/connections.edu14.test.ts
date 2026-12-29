@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 // @ts-expect-error — plain ESM authoring tools, untyped on purpose.
 import { HELP, LESSONS } from "./899271b/help.mjs";
 // @ts-expect-error — plain ESM authoring tools, untyped on purpose.
-import { CLOSER, IN_TEXT, PAGE_TITLES, PATHS, SUBJECT, pathOf } from "./899271b/connections.mjs";
+import { CLOSER, IN_TEXT, NO_SIMULATOR, PAGE_TITLES, PATHS, SUBJECT, pathOf } from "./899271b/connections.mjs";
 import { readStagedHelp } from "../../src/learning/activities/stagedHelp";
 
 type Page = { id: string; title: string; blocks: { type: string; guidedType?: string; config?: object }[] };
@@ -20,6 +20,12 @@ const rowOf = (id: string) => paths[subject[id] ?? help[id][0]].map((at, i) => c
 const words = (id: string) => bare(JSON.stringify(teach.get(id)!.blocks));
 /** The words of the question itself, without its help. */
 const asks = (id: string) => bare(JSON.stringify(exam.find(p => p.id === "899271b-" + id)!.blocks.filter(b => b.guidedType !== "staged-help")));
+/** EDU-17 Review Fix 2 — the named exceptions to «the simulator runs the kind of machine the language needs»: the language needs counting,
+ * but the next item asks whether it is regular, so the help names no simulator at all (and no «تحتاج إلى عدّ»). */
+const HOLD: Record<string, string> = {
+  "m02-l02-p01": "7 ب يسأل هل L1 نظاميّة (المفتاح: لا)، ويطلب آلتها: محاكي أوتومات الراصّة يقول الجواب، ومحاكي الأوتومات المنتهي يقول عكسه",
+  "m03-l04-p02": "9 ب (2) يسأل هل L نظاميّة (المفتاح: لا): محاكي أوتومات الراصّة يقول الجواب، ومحاكي الأوتومات المنتهي يقول عكسه",
+};
 const LABELS = ["المفهوم", "يلزمك قبل السؤال", "مثال محلول", "جرّب المحاكي", "تدرّب على سؤال مشابه"];
 /** EDU-17 RF1 — does the set {word | condition} need counting? The powers of the word, and the clauses of its condition. */
 const POWER: Record<string, string> = { "ⁿ": "n", "ᵐ": "m", "ᵏ": "k", "ᶻ": "z", "ₖ": "k", "ⁱ": "i", "ʲ": "j" };
@@ -40,7 +46,7 @@ describe("EDU-14 — from an exam question to the teaching book", () => {
     expect(asked).toHaveLength(87);
     for (const p of asked) {
       const id = p.id.replace("899271b-", ""), path = readStagedHelp(p.blocks.find(b => b.guidedType === "staged-help") as never)!.path;
-      expect(path.map(r => r.label), id).toEqual(LABELS.map((l, i) => (i === 2 && inText.has(rowOf(id)[2]) ? "مثال" : l)));
+      expect(path.map(r => r.label), id).toEqual(LABELS.map((l, i) => (i === 2 && inText.has(rowOf(id)[2]) ? "مثال" : l)).filter((_, i) => i !== 3 || !(id in HOLD)));
       expect(path.map(r => r.label + " " + bare(r.text)), id).toEqual((pathOf(id, help[id][0]) as { label: string; text: string }[]).map(r => r.label + " " + bare(r.text)));
     }
   });
@@ -121,10 +127,37 @@ describe("EDU-14 — from an exam question to the teaching book", () => {
       ["{ aⁿ bᵐ cᵏ |  •  n%2 = 0 :  m = n ,  k%2 = 0 ,  n > 0 }", true], ["{ aⁿ b aᵐ | m < 30 ,  n ≥ m }", false],
       ["{ aᶻ w₁ w₂ … wₖ dᵏ⁺¹ | z%2 = 1 ,  wᵢ ∈ L1 ,  k > 0 }", true], ["{ aⁿbᵐ | n, m ≥ 1 }", false], ["{ aⁿ bᵏ aᵏ c²ⁿ | n, k ≥ 1 }", true]] as const)
       expect(needsCounting(set), set).toBe(yes);
-    const words = Object.keys(help).filter(id => ["words", "wordscf"].includes(subject[id] ?? help[id][0]));
+    const words = Object.keys(help).filter(id => ["words", "wordscf"].includes(subject[id] ?? help[id][0]) && !(id in HOLD));
+    // the named exceptions: a counting language, the neutral subject `words`, and no simulator in the help
+    expect(Object.keys(NO_SIMULATOR as Record<string, string>).sort()).toEqual(Object.keys(HOLD).sort());
+    for (const id of Object.keys(HOLD)) {
+      expect(counting(id), id).toBe(true);
+      expect(subject[id] ?? help[id][0], id).toBe("words");
+      expect((pathOf(id, help[id][0]) as { label: string }[]).map(r => r.label), id).not.toContain("جرّب المحاكي");
+    }
     expect(words.filter(id => (subject[id] === "wordscf") !== counting(id) || !sim(rowOf(id)[3]).includes(counting(id) ? "PDA" : "DFA"))
       .map(id => id + (counting(id) ? " needs counting" : " is regular") + " → " + rowOf(id)[3])).toEqual([]);
-    expect(words.filter(counting).length).toBeGreaterThanOrEqual(9);
+    expect(words.filter(counting).length).toBeGreaterThanOrEqual(7);
+  });
+  // EDU-17 Review Fix 2 — the help of an item must not decide the next item: «هل L نظاميّة؟» after «اكتبوا الكلمة الأقصر في L»
+  it("the help before an item that asks whether a language is regular does not tell the class", () => {
+    const decides = /نظاميّة أم لا|هل (?:هي |اللغة )?(?:L\d? )?نظاميّة|إذا كانت اللغة [^.]*نظاميّة[^.]*غير نظاميّة/;
+    const lessonsOf = new Map<string, Page[]>();
+    for (const p of exam) { const key = p.id.slice(0, -4); lessonsOf.set(key, [...(lessonsOf.get(key) ?? []), p]); }
+    const own = (p: Page) => bare(p.title + JSON.stringify(p.blocks.filter(b => b.guidedType !== "staged-help" && !/-g\d\d$/.test((b as { id?: string }).id ?? ""))));
+    const told: string[] = [], before: string[] = [];
+    for (const pages of lessonsOf.values()) pages.forEach((p, i) => {
+      if (!decides.test(own(p))) return;
+      const q = pages.slice(0, i).findLast(x => x.blocks.some(b => b.guidedType === "staged-help"));
+      if (!q || decides.test(own(q))) return;   // an item that decides too has help about both sides (the rule above)
+      const id = q.id.replace("899271b-", ""), staged = readStagedHelp(q.blocks.find(b => b.guidedType === "staged-help") as never)!;
+      before.push(id);
+      const text = bare(JSON.stringify(staged));
+      if (staged.path.some(r => r.label === "جرّب المحاكي")) told.push(id + " a simulator");
+      for (const w of text.match(/تحتاج إلى عدّ|مكدّس|راصّة|منتظمة|نظاميّة|منتهٍ|منته(?:ي|ية)/g) ?? []) told.push(id + " " + w);
+    });
+    expect(before.sort()).toEqual(Object.keys(HOLD).sort());
+    expect(told).toEqual([]);
   });
   it("one page is the worked example of more than eight questions only for a reason written here", () => {
     const WHY: Record<string, string> = {

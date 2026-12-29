@@ -13,7 +13,7 @@ export const GIVENS = {
   "m01-l03-p02": [2, 3], "m01-l03-p03": [2, 3], "m01-l03-p04": [2, 3], "m01-l03-p05": [2, 3],   // the six languages
   "m02-l03-p02": [2, 3, 4, 5], "m02-l03-p03": [2, 3, 4, 5],                     // L1, L2, L3 = L1 ∩ L2
   "m03-l03-p02": [1, 2],                                                       // L1, L2, L3
-  "m03-l04-p03": [2, 3, 4, 5, 6],                                              // the four conditions of L
+  "m03-l04-p03": [1, 2],                                                       // L of item ب (Review Fix 2: see ITEM_STEM)
   "m04-l02-p02": [2],                                                          // the two claims
   "m05-l02-p02": [2, 3],                                                       // L1, L2, L3
   "m06-l04-p02": [1, 2], "m06-l04-p03": [1, 2], "m06-l04-p04": [1, 2],          // the Turing machine and its drawing
@@ -31,6 +31,10 @@ export const GIVENS = {
   "m08-l03-p02": [1, 2], "m08-l03-p03": [1, 2],                                 // L
 };
 
+/** EDU-17 Review Fix 2 — a page of an item whose givens are not on the question's first page: the exam says «لا علاقة بينهما», and item ب
+ * opens with a language of its own. Its reminder copies the stem of its own item (the numbers in GIVENS are of that page). */
+export const ITEM_STEM = { "m03-l04-p03": "m03-l04-p02" };
+
 const pad = n => String(n).padStart(2, "0");
 /** The blocks of a page with the number each is published under (a block of its own, `_own` / `_net`, takes none; see build-bagrut-course.mjs). */
 const numbered = blocks => {
@@ -45,7 +49,9 @@ export function withGivens(units) {
     if (!want) return p;
     if (pi === 0) throw new Error("the givens are on this page already: " + id);
     used.add(id);
-    const first = numbered(l.pages[0].blocks);
+    const from = ITEM_STEM[id] ? l.pages.findIndex((_, k) => "m" + pad(u.n) + "-l" + pad(li + 1) + "-p" + pad(k + 1) === ITEM_STEM[id]) : 0;
+    if (from < 0 || from >= pi) throw new Error("the stem of an item comes before it, in its lesson: " + id + " ← " + ITEM_STEM[id]);
+    const first = numbered(l.pages[from].blocks);
     const copies = want.map(no => {
       const { block: b, next } = first.find(x => x.no === no) ?? {};
       if (!b || b.origin !== "book" || !["text", "code", "diagram", "table"].includes(b.type)) throw new Error("not a given of the exam: " + id + " b" + pad(no));
@@ -59,7 +65,10 @@ export function withGivens(units) {
       const { _teacher, ...given } = b;
       return { ...given, _own: "g" };
     });
-    const item = l.title.includes(": ") ? l.title.slice(l.title.indexOf(": ") + 2) : "السؤال";
+    const question = l.title.includes(": ") ? l.title.slice(l.title.indexOf(": ") + 2) : "السؤال";
+    const band = from ? (first[0]?.block?.spans?.[0]?.text ?? "").match(/^([أ-ي])\.$/)?.[1] : undefined;
+    if (from && !band) throw new Error("an item's stem opens with its letter: " + ITEM_STEM[id]);
+    const item = band ? "البند " + band + " من " + question : question;
     const head = { _own: "g", type: "callout", origin: "teacher-enrichment", kind: "remember", title: "تذكير بالمعطى",
       spans: [{ text: "المعطى من بداية " + item + "، كما في الامتحان:" }] };
     return { ...p, blocks: [head, ...copies, ...p.blocks] };

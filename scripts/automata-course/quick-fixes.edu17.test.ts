@@ -148,6 +148,15 @@ describe("EDU-17 §5 — every question page shows its givens", () => {
   const lessons = lessonsOf("899271b").filter(l => l.title.includes("السؤال"));
   const visible = (p: Page) => p.blocks.filter(b => b.guidedType !== "staged-help");
   const flat = (x: unknown) => bare(JSON.stringify(x)).replace(/\\n/g, " ").replace(/[₀-₉]/g, d => String(d.charCodeAt(0) - 0x2080));
+  const textOf = (b: Block | undefined) => { const t = b as { code?: string; spans?: { text: string }[] } | undefined; return t ? bare(t.code ?? (t.spans ?? []).map(x => x.text).join("")).trim() : undefined; };
+  /** Review Fix 2 — the page that states an item's givens. When the exam says the items are unrelated («لا علاقة بينهما»), an item
+   * that opens with its letter («ب.») has a stem of its own: the pages after it take their givens from it. Otherwise the first page. */
+  const opensItem = (p: Page) => /^[بجده]\. /.test(textOf(p.blocks.find(b => b.origin === "book" && b.type === "text" && /-b\d\d$/.test(b.id))) ?? "");
+  const stemOf = (l: Lesson, i: number) => {
+    if (!bare(JSON.stringify(l.pages[0].blocks)).includes("لا علاقة بين")) return l.pages[0];
+    return l.pages.slice(1, i).findLast(opensItem) ?? l.pages[0];
+  };
+  const givensPage = (id: string) => { for (const l of lessons) { const i = l.pages.findIndex(p => p.id === "899271b-" + id); if (i > 0) return { l, i, p: l.pages[i], stem: stemOf(l, i) }; } throw new Error(id); };
   const defined = (blocks: Block[]) => new Set(flat(blocks.filter(b => b.origin === "book" || /-g\d\d$/.test(b.id))).match(/\bL\d*(?= *=)/g) ?? []);
   it("a page that names a language of its question defines it there, and a page on a drawn machine shows the machine", () => {
     const missing: string[] = [];
@@ -165,25 +174,38 @@ describe("EDU-17 §5 — every question page shows its givens", () => {
     expect(Object.keys(GIVENS)).toHaveLength(34);
   });
   it("a reminder copies the givens whole: no gap, no condition of a list left out, nothing announced by «:» or said again with «أي» left out (Review Fix 1)", () => {
-    const firstOf = new Map(lessons.flatMap(l => l.pages.map(p => [p.id, l.pages[0]] as const)));
     for (const [id, nos] of Object.entries(GIVENS as Record<string, number[]>)) {
-      const first = firstOf.get("899271b-" + id)!;
-      const text = (n: number) => { const b = first.blocks.find(x => x.id.endsWith("-b" + String(n).padStart(2, "0"))); const t = b as { code?: string; spans?: { text: string }[] } | undefined;
-        return t ? bare(t.code ?? (t.spans ?? []).map(x => x.text).join("")).trim() : undefined; };
+      const { stem } = givensPage(id);
+      const text = (n: number) => textOf(stem.blocks.find(x => x.id.endsWith("-b" + String(n).padStart(2, "0"))));
       nos.forEach((n, k) => {
         if (k) expect(n, id + " no gap").toBe(nos[k - 1] + 1);
         if (/:$/.test(text(n) ?? "")) expect(nos, id + " b" + n + " announces the next block").toContain(n + 1);
         if (/^أي[:،]/.test(text(n + 1) ?? "")) expect(nos, id + " b" + (n + 1) + " says b" + n + " in words").toContain(n + 1);
         if (/^•/.test(text(n) ?? "")) for (const m of [n - 1, n + 1]) if (/^•/.test(text(m) ?? "")) expect(nos, id + " list b" + m).toContain(m);
       });
-      const page = lessons.flatMap(l => l.pages).find(p => p.id === "899271b-" + id)!;
+      const { p: page } = givensPage(id);
       expect(page.blocks.filter(b => /-g\d\d$/.test(b.id)).length - 1, id + " one copy per given").toBe(nos.length);
     }
   });
+  it("a page's givens come from the stem of its own item, never from another item's (Review Fix 2)", () => {
+    const wrong: string[] = [];
+    let ownStems = 0;
+    for (const id of Object.keys(GIVENS)) {
+      const { l, i, p, stem } = givensPage(id);
+      if (stem !== l.pages[0]) ownStems++;
+      // a page that opens an unrelated item has its stem on itself: it needs no reminder
+      if (stem !== l.pages[0] || bare(JSON.stringify(l.pages[0].blocks)).includes("لا علاقة بين")) expect(opensItem(p), id + " opens an item").toBe(false);
+      const mine = p.blocks.filter(b => /-g\d\d$/.test(b.id)).slice(1);
+      const from = mine.map(b => { const { id: _g, ...copy } = b; return l.pages.slice(0, i).find(q => q.blocks.some(x => { const { id: _x, ...rest } = x; return JSON.stringify(rest) === JSON.stringify(copy); })); });
+      if (from.some(q => q !== stem)) wrong.push(id + " copies " + [...new Set(from.map(q => q?.id.slice(8)))].join(",") + ", its item's stem is " + stem.id.slice(8));
+      if (stem !== l.pages[0] && !textOf(p.blocks[0])!.includes("البند " + textOf(stem.blocks.find(b => b.origin === "book"))!.slice(0, 1))) wrong.push(id + " does not say which item");
+    }
+    expect(wrong).toEqual([]);
+    expect(ownStems).toBeGreaterThanOrEqual(1);
+  });
   it("the reminder opens the page, says where it comes from, and copies the exam letter for letter", () => {
-    const all = new Map(lessons.flatMap(l => l.pages.map((p, i) => [p.id, { p, first: l.pages[0], i }] as const)));
     for (const [id] of Object.entries(GIVENS as Record<string, number[]>)) {
-      const { p, first, i } = all.get("899271b-" + id)!;
+      const { p, stem: first, i } = givensPage(id);
       expect(i, id).toBeGreaterThan(0);
       const mine = p.blocks.filter(b => /-g\d\d$/.test(b.id));
       expect(p.blocks.slice(0, mine.length), id).toEqual(mine);
