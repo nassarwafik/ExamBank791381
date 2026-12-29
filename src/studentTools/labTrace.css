@@ -199,6 +199,7 @@
 .ds-player{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; }
 .ds-player-bar.learning-trace-controls{ display:grid; }
 .ds-player-options{ font-size:var(--eb-fs-14); }
+.ds-player-options select{ min-block-size:44px; }
 .ds-player-ask{ background:var(--eb-surface); }
 .ds-player-options-list{ display:grid; gap:var(--eb-space-2); inline-size:100%; }
 .ds-player-line{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-1) var(--eb-space-3); inline-size:100%; border-radius:var(--eb-r); text-align:start; }
