@@ -140,6 +140,8 @@ export const INVENTORY = Object.freeze([
   e("bank", "platform/messages/read-state/", "json", SOT, "low", "cas", true, [L + "message-read-state.js"], "مؤشرات قراءة الرسائل", { evidence: "read-state/" }),
   e("bank", "platform/messages/send-keys/", "json", OPS, "low", "mixed", true, [L + "message-send-key.js"], "مفاتيح منع تكرار إرسال الرسالة"),
   e("bank", "platform/messages/purge/", "json", OPS, "medium", "overwrite", false, [L + "student-messaging-purge.js"], "سجلات حذف رسائل الطلاب المحذوفين الجارية"),
+  // PR-15: a lost record leaves a deleted student's identity number and name in the stored documents, so it is never ignorable.
+  e("bank", "platform/privacy/deleted-students/", "json", SOT, "high", "mixed", true, [L + "deleted-student-identity.js"], "سجلات إزالة هوية الطلاب المحذوفين الجارية (بلا اسم ولا رقم هوية)"),
   e("bank", "platform/notifications/", "json", SOT, "medium", "mixed", true, [L + "notification-events.js"], "إشعارات الصف والطالب وحالة قراءتها"),
   e("bank", "platform/push/students/", "json", SOT, "low", "cas", true, [L + "push-subscriptions.js"], "اشتراكات الإشعارات على أجهزة الطالب"),
   e("bank", "platform/push/endpoints/", "json", SOT, "low", "cas", true, [L + "push-subscriptions.js"], "مالك كل عنوان إشعار"),

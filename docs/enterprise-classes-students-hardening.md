@@ -123,8 +123,9 @@ check (Chromium, mocked API) found the school-year bidi and phone-header defects
 - **Scale:** every roster read still scans all user documents and all submission names; the profile reads one submission
   per assignment platform-wide. Per-teacher / per-class indexes and pagination are a separate architecture phase.
 - **Pending-grading guard** is a check-then-act: an attempt started between the check and the move is not covered.
-- **Hard delete** still leaves submissions (with denormalized student name / code) behind; a retention / cascade
-  policy is an owner decision.
+- **Hard delete** still leaves submissions behind (the marks are kept). Since PR-15 (owner decision ق10, 2026-12-27) the
+  student's identity number and name are removed from them, from live game entries and from class feed events, with a
+  written retention (`docs/enterprise-pr15-deleted-student-data.md`). Students deleted before PR-15 are not migrated.
 - **Class create** has no idempotency key (a double submit within one render tick creates two classes).
 - **Password hashing** uses Node's default scrypt cost (N=16384); raising it needs a migration-free rehash-on-login plan.
 - **Shared legacy data:** production should set `LEGACY_DATA_OWNER` so pre-tenancy classes are not shared by every teacher.

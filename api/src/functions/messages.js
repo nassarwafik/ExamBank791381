@@ -81,6 +81,8 @@ const MSG = {
 const { tenantOf, classAccessible, studentAccessible } = require("../lib/teacher-tenancy");
 // Messages M.4 — finishes pending purges of deleted students' messaging data (one bounded step per poll).
 const { drainStudentPurges } = require("../lib/student-messaging-purge");
+// PR-15 — and a deleted student's identity removal from the documents that keep the marks (docs/enterprise-pr15-deleted-student-data.md).
+const { drainIdentityRemovals } = require("../lib/deleted-student-identity");
 
 async function loadStudent(container, studentId, dl) {
   if (!isSafeId(studentId)) return null;
@@ -178,6 +180,7 @@ async function handle(request, deps = {}, obs = null) {
       if (kind === "unread-summary") {
         // Best-effort and bounded; never affects the summary (a failure leaves the purge pending for a later poll).
         try { await (deps.drainStudentPurges || drainStudentPurges)(container, deps); } catch { /* stays pending */ }
+        try { await (deps.drainIdentityRemovals || drainIdentityRemovals)(container, deps); } catch { /* stays pending */ }
         if (classId) {
           const classroom = await loadClass(container, classId, dl);
           if (!classroom) return notFound(MSG.classNotFound);
