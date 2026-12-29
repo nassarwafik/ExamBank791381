@@ -231,3 +231,29 @@ were already shown.
 - In the global scope the class documents are now read in the first stage, before the submission downloads start. With a warm cache
   this read is a listing only. Cold, it overlaps the assignment read and the submission listing. The time tables above include it.
 - Per-instance cache, freshness window and the limits of the shared cache: unchanged from Phase A.
+
+## Phase H1-1 — the seven teacher reads of every user document through the ETag-verified cache
+
+Design record: `docs/enterprise-h1-1-teacher-reads-cache.md` (part of PF-06, owner decision ق8). Assignment results and its reminders,
+assignment progress and item analysis read the user documents (and progress its class documents) through the shared ETag-verified
+cache, with `listJsonCached` (`api/src/lib/classes-students-read-cache.js`): listJson's exact contract, the same cache and bound as the
+roster. Progress and the roster also read their published-assignment scan (taken when the per-class index is not authoritative)
+through it. The user documents stay the authority of membership (`class-membership.js`); every request still lists the prefix.
+
+Guard: `api/tests/read-cost-teacher-reads-h11.test.js` (`H11_PRINT=<file>` writes the table). Teacher A: one class of 10 students, one
+published assignment, 9 submissions, and a moved student with a result there; each other teacher: 10 students, 1 assignment, 10
+submissions. Downloads per request:
+
+| Route (teacher A) | Warm at 10 / 100 / 500 other users, before | After | Cold at 10 / 100 / 500 (unchanged) | Listings (unchanged) |
+|---|---|---|---|---:|
+| `GET /api/assignment-results` | 34 / 124 / 524 | 13 / 13 / 13 | 34 / 124 / 524 | 1 |
+| `POST /api/assignment-results` `remindStudents` | 35 / 125 / 525 | 14 / 14 / 14 | 34 / 124 / 524 | 2 |
+| `GET /api/assignment-progress` | 37 / 145 / 625 | 11 / 11 / 11 | 37 / 145 / 625 | 4 |
+| `GET /api/manage-students?classId=…` | 7 / 16 / 56 | 5 / 5 / 5 | 39 / 147 / 627 | 5 |
+| `GET /api/assignment-item-analysis` | 33 / 123 / 523 | 12 / 12 / 12 | 33 / 123 / 523 | 1 |
+| `POST /api/manage-classrooms` `archive` (+ `unarchive`) | 4 / 4 / 4 | 4 / 4 / 4 | 36 / 135 / 575 | 6 |
+| `POST /api/manage-classrooms` `reconcileRoster` | 3 / 3 / 3 | 3 / 3 / 3 | 24 / 114 / 514 | 1 |
+
+A warm open is now constant in the number of other teachers on all seven routes (0 user documents downloaded again). The cold term
+(+1 per other user) and the whole-prefix listing remain: H1-3 / H1-4 (the member index, the owner's decision) remove them. Answers are
+byte-identical to the uncached read (SHA-256), cold, warm and after every change the guard makes.
