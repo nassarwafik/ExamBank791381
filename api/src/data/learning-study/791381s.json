@@ -6680,7 +6680,13 @@
           "answer": "configure terminal",
           "accept": [
             "conf t",
-            "config t"
+            "config t",
+            "configure t",
+            "conf term",
+            "config term",
+            "configure term",
+            "conf terminal",
+            "config terminal"
           ]
         }
       }

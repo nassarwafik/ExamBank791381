@@ -115,7 +115,7 @@
   padding: var(--eb-space-2); border: 1px solid var(--th-line); border-radius: var(--eb-r-lg);
 }
 
-/* ── 6. Printed boxes: one colour + one icon per family («تذكّر» «انتبه» «مثال» «الفكرة» «قاعدة» «لاحظ» «خطأ شائع» …) ────── */
+/* ── 6. Printed boxes: one colour + one icon per family («تذكّر» «انتبه» «مثال» «الفكرة» «قاعدة» «لاحظ» «انتبه» …) ────── */
 .learning-reader-page[data-course-theme="booklet"] .learning-reader-callout[data-callout-tone] {
   border-color: color-mix(in srgb, var(--co-tone) 30%, var(--eb-surface)); border-inline-start: 5px solid var(--co-tone); background: var(--co-soft);
 }
@@ -145,7 +145,7 @@
 /* The «تدريبات تفاعلية» badge of an added exercise page keeps its own (enrichment) colour inside the booklet skin. */
 .learning-reader-page[data-course-theme="booklet"] .learning-reader-frombook.is-enrichment { background: var(--eb-success-bg); color: var(--eb-success-tx); }
 
-/* SNET2 — a revision page is drawn calm (no box per block), so its one note («خطأ شائع») keeps a coloured edge to be found at a glance. */
+/* SNET2 — a revision page is drawn calm (no box per block), so its one note («انتبه») keeps a coloured edge to be found at a glance. */
 .learning-reader-page[data-course-theme="booklet"].is-revision .learning-reader-block.kind-callout {
   padding: var(--eb-space-3) var(--eb-space-4);
   border-inline-start: 4px solid var(--eb-book-crimson); border-radius: var(--eb-radius-sm, 8px);

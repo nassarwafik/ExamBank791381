@@ -35,7 +35,7 @@ const content: ContentModule = {
               id: "m39-l01-p01-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " حواسيب مختبر المدرسة = LAN. فروع بنك في عدة مدن = WAN." }],
             },
             {
-              id: "m39-l01-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " الإنترنت شبكة WAN ضخمة. أما Wi-Fi فهو طريقة اتصال داخل LAN، وليس الإنترنت نفسه." }],
+              id: "m39-l01-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " الإنترنت شبكة WAN ضخمة. أما Wi-Fi فهو طريقة اتصال داخل LAN، وليس الإنترنت نفسه." }],
             },
             {
               id: "m39-l01-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -66,7 +66,7 @@ const content: ContentModule = {
               id: "m39-l01-p02-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " 200 = 128+64+8، أي " }, { text: "11001000", style: "code" }, { text: "، وفي Hex تصبح " }, { text: "C8", style: "code" }, { text: "." }],
             },
             {
-              id: "m39-l01-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " عند التحويل من ثنائي إلى Hex نقسم إلى مجموعات من 4 " }, { text: "من اليمين", style: "strong" }, { text: "، ونكمل بأصفار من اليسار." }],
+              id: "m39-l01-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " عند التحويل من ثنائي إلى Hex نقسم إلى مجموعات من 4 " }, { text: "من اليمين", style: "strong" }, { text: "، ونكمل بأصفار من اليسار." }],
             },
             {
               id: "m39-l01-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -97,13 +97,13 @@ const content: ContentModule = {
               id: "m39-l01-p03-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " 172.20.5.1 خاص، و 172.40.5.1 عام." }],
             },
             {
-              id: "m39-l01-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " عنوان الشبكة وعنوان البث لا يُعطيان لجهاز. مع القناع " }, { text: "/24", style: "code" }, { text: " هما اللذان ينتهيان بـ 0 و 255." }],
+              id: "m39-l01-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " عنوان الشبكة وعنوان البث لا يُعطيان لجهاز. مع القناع " }, { text: "/24", style: "code" }, { text: " هما اللذان ينتهيان بـ 0 و 255." }],
             },
             {
               id: "m39-l01-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "أي عنوان من هذه خاص؟", options: [{ id: "a", text: "172.32.1.1" }, { id: "b", text: "192.169.1.1" }, { id: "c", text: "11.0.0.1" }, { id: "d", text: "172.31.1.1", correct: true }],
                 feedback: { explanation: "المجال الخاص الثاني من 172.16 حتى 172.31. لذلك 172.31.1.1 خاص و 172.32.1.1 عام." } },
-              reviewPageId: "791381s-m03-l01-p04",
+              reviewPageId: "791381s-m03-l01-p05",
             },
           ],
         },
@@ -128,13 +128,13 @@ const content: ContentModule = {
               id: "m39-l01-p04-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " في 192.168.5.40/24: الشبكة 192.168.5.0، البث 192.168.5.255، والأجهزة من 1 إلى 254." }],
             },
             {
-              id: "m39-l01-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " لا تكتب عنوان الشبكة أو البث كعنوان جهاز، ولا تكتب بوابة من شبكة أخرى." }],
+              id: "m39-l01-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " لا تكتب عنوان الشبكة أو البث كعنوان جهاز، ولا تكتب بوابة من شبكة أخرى." }],
             },
             {
               id: "m39-l01-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "حاسوب عنوانه 192.168.5.40/24. أي بوابة مناسبة له؟", options: [{ id: "a", text: "192.168.5.1", correct: true }, { id: "b", text: "192.168.4.1" }, { id: "c", text: "192.168.5.255" }, { id: "d", text: "192.168.5.0" }],
                 feedback: { explanation: "البوابة في نفس الشبكة 192.168.5.0، وليست عنوان الشبكة ولا عنوان البث." } },
-              reviewPageId: "791381s-m04-l01-p03",
+              reviewPageId: "791381s-m04-l01-p07",
             },
           ],
         },
@@ -163,13 +163,13 @@ const content: ContentModule = {
               id: "m39-l02-p01-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " حاسوبان في 192.168.1.0/24 يكفيهما سويتش. للوصول إلى 192.168.2.0/24 نحتاج راوترًا." }],
             },
             {
-              id: "m39-l02-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " السويتش العادي لا يوصل بين شبكتين مختلفتين، حتى لو كان الكابل موصولًا." }],
+              id: "m39-l02-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " السويتش العادي لا يوصل بين شبكتين مختلفتين، حتى لو كان الكابل موصولًا." }],
             },
             {
               id: "m39-l02-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "أي جهاز يقرأ عنوان IP ليختار الطريق؟", options: [{ id: "a", text: "Hub" }, { id: "b", text: "Switch عادي" }, { id: "c", text: "Router", correct: true }, { id: "d", text: "كابل" }],
                 feedback: { explanation: "الراوتر يعمل في الطبقة 3 ويقرّر حسب عنوان IP الهدف." } },
-              reviewPageId: "791381s-m05-l01-p02",
+              reviewPageId: "791381s-m05-l01-p03",
             },
           ],
         },
@@ -187,25 +187,26 @@ const content: ContentModule = {
                 { id: "i1", text: [{ text: "Bus: كابل رئيسي واحد. إذا انقطع توقّفت الشبكة." }] },
                 { id: "i2", text: [{ text: "Ring: دائرة. انقطاع واحد قد يوقف الجميع." }] },
                 { id: "i3", text: [{ text: "Star: كل جهاز إلى سويتش. انقطاع كابل يوقف جهازًا واحدًا، وهذا الشكل الأكثر استعمالًا." }] },
-                { id: "i4", text: [{ text: "Mesh: طرق كثيرة بين الأجهزة، فهو الأكثر أمانًا من الانقطاع والأغلى." }] },
+                { id: "i4", text: [{ text: "Tree: مستويات فوق بعضها. Hybrid: دمج أكثر من شكل." }] },
+                { id: "i5", text: [{ text: "Mesh: طرق كثيرة بين الأجهزة، فهو الأكثر أمانًا من الانقطاع والأغلى." }] },
               ],
             },
             {
               id: "m39-l02-p02-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " مختبر حواسيب موصول بسويتش واحد = Star." }],
             },
             {
-              id: "m39-l02-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " في Star نقطة الضعف هي الجهاز المركزي: إذا تعطّل السويتش توقّف الجميع." }],
+              id: "m39-l02-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " في Star نقطة الضعف هي الجهاز المركزي: إذا تعطّل السويتش توقّف الجميع." }],
             },
             {
               id: "m39-l02-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "في شبكة Star انقطع كابل حاسوب واحد. من يتوقّف؟", options: [{ id: "a", text: "هذا الحاسوب فقط", correct: true }, { id: "b", text: "كل الشبكة" }, { id: "c", text: "نصف الشبكة" }, { id: "d", text: "السويتش" }],
                 feedback: { explanation: "لكل جهاز كابل خاص إلى السويتش، فلا يتأثّر الباقي." } },
-              reviewPageId: "791381s-m06-l01-p02",
+              reviewPageId: "791381s-m06-l01-p03",
             },
           ],
         },
         {
-          id: "791381s-m39-l02-p03", title: "الكوابل وعنوان MAC", order: 3, revision: true, source: src(23, 24),
+          id: "791381s-m39-l02-p03", title: "الكوابل وعنوان MAC", order: 3, revision: true, source: src(23, 25),
           blocks: [
             {
               id: "m39-l02-p03-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "التعريف:", style: "strong" }, { text: " عنوان MAC عنوان بطاقة الشبكة. طوله 48 بت ويُكتب 12 رمز Hex." }],
@@ -224,7 +225,7 @@ const content: ContentModule = {
               id: "m39-l02-p03-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " في " }, { text: "00:1A:2B:3C:4D:5E", style: "code" }, { text: " الشركة هي " }, { text: "00:1A:2B", style: "code" }, { text: "." }],
             },
             {
-              id: "m39-l02-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " الحاسوب والراوتر من نفس المجموعة، لذلك التوصيل المباشر بينهما بكابل Cross." }],
+              id: "m39-l02-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " الحاسوب والراوتر من نفس المجموعة، لذلك التوصيل المباشر بينهما بكابل Cross." }],
             },
             {
               id: "m39-l02-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -255,7 +256,7 @@ const content: ContentModule = {
               id: "m39-l02-p04-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " في 10.0.0.0/8 عنوان البث 10.255.255.255." }],
             },
             {
-              id: "m39-l02-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " سرعة الإنترنت بالبت (Mb)، وحجم الملف بالبايت (MB). بينهما ضرب أو قسمة على 8." }],
+              id: "m39-l02-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " سرعة الإنترنت بالبت (Mb)، وحجم الملف بالبايت (MB). من بايت إلى بت نضرب في 8، ومن بت إلى بايت نقسم على 8." }],
             },
             {
               id: "m39-l02-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -290,7 +291,7 @@ const content: ContentModule = {
               id: "m39-l03-p01-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " تنزيل ملف بـ TCP، ومكالمة صوتية مباشرة بـ UDP." }],
             },
             {
-              id: "m39-l03-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " الطبقات العليا الثلاث في OSI (5 و 6 و 7) تقابل طبقة واحدة في TCP/IP هي Application." }],
+              id: "m39-l03-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " الطبقات العليا الثلاث في OSI (5 و 6 و 7) تقابل طبقة واحدة في TCP/IP هي Application." }],
             },
             {
               id: "m39-l03-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -321,7 +322,7 @@ const content: ContentModule = {
               id: "m39-l03-p02-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " كتبت اسم موقع ولم يفتح، لكن عنوانه الرقمي يفتح: المشكلة في DNS." }],
             },
             {
-              id: "m39-l03-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " لا تخلط: DNS يعطي عنوان " }, { text: "الموقع", style: "strong" }, { text: "، و DHCP يعطي عنوان " }, { text: "جهازك", style: "strong" }, { text: "." }],
+              id: "m39-l03-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " لا تخلط: DNS يعطي عنوان " }, { text: "الموقع", style: "strong" }, { text: "، و DHCP يعطي عنوان " }, { text: "جهازك", style: "strong" }, { text: "." }],
             },
             {
               id: "m39-l03-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -362,13 +363,13 @@ const content: ContentModule = {
               id: "m39-l03-p03-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " البوابة تردّ و 8.8.8.8 لا يردّ: العطل بعد البوابة." }],
             },
             {
-              id: "m39-l03-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " " }, { text: "Request timed out", style: "code" }, { text: " لا يعني دائمًا أن الجهاز مطفأ. قد يمنع جدار الحماية الردّ." }],
+              id: "m39-l03-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " " }, { text: "Request timed out", style: "code" }, { text: " لا يعني دائمًا أن الجهاز مطفأ. قد يمنع جدار الحماية الردّ." }],
             },
             {
               id: "m39-l03-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "ping 8.8.8.8 ناجح، لكن فتح الموقع باسمه فاشل. ماذا تفحص؟", options: [{ id: "a", text: "الكابل" }, { id: "b", text: "DNS بالأمر nslookup", correct: true }, { id: "c", text: "عنوان MAC" }, { id: "d", text: "القناع" }],
                 feedback: { explanation: "الاتصال بالإنترنت يعمل. المشكلة في تحويل الاسم إلى عنوان، أي DNS." } },
-              reviewPageId: "791381s-m11-l01-p01",
+              reviewPageId: "791381s-m11-l01-p04",
             },
           ],
         },
@@ -394,7 +395,7 @@ const content: ContentModule = {
               id: "m39-l03-p04-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " راوتر بواجهتين، على كل واجهة سويتش فيه 4 حواسيب: مجالا بث." }],
             },
             {
-              id: "m39-l03-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " VLAN أيضًا تقسم مجال البث: كل VLAN مجال بث وحدها." }],
+              id: "m39-l03-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " VLAN أيضًا تقسم مجال البث: كل VLAN مجال بث وحدها." }],
             },
             {
               id: "m39-l03-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -425,7 +426,7 @@ const content: ContentModule = {
               id: "m39-l03-p05-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " رسالة «حسابك سيُغلق، اضغط هنا» = Phishing." }],
             },
             {
-              id: "m39-l03-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " القفل في المتصفّح يعني أن الاتصال مشفّر. لا يعني أن الموقع صادق." }],
+              id: "m39-l03-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " القفل في المتصفّح يعني أن الاتصال مشفّر. لا يعني أن الموقع صادق." }],
             },
             {
               id: "m39-l03-p05-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -436,7 +437,7 @@ const content: ContentModule = {
           ],
         },
         {
-          id: "791381s-m39-l03-p06", title: "التغليف والمصافحة الثلاثية", order: 6, revision: true, source: src(39, 40),
+          id: "791381s-m39-l03-p06", title: "التغليف والمصافحة الثلاثية", order: 6, revision: true, source: src(39, 41),
           blocks: [
             {
               id: "m39-l03-p06-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "التعريف:", style: "strong" }, { text: " التغليف: كل طبقة تضيف معلوماتها إلى البيانات. المصافحة: ثلاث رسائل تفتح اتصال TCP." }],
@@ -455,7 +456,7 @@ const content: ContentModule = {
               id: "m39-l03-p06-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " المتصفّح يرسل SYN إلى الخادم على المنفذ 443 قبل طلب الصفحة." }],
             },
             {
-              id: "m39-l03-p06-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " UDP ليس له مصافحة. يرسل مباشرة." }],
+              id: "m39-l03-p06-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " UDP ليس له مصافحة. يرسل مباشرة." }],
             },
             {
               id: "m39-l03-p06-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -499,11 +500,11 @@ const content: ContentModule = {
               id: "m39-l04-p01-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " نكتب " }, { text: "vlan 10", style: "code" }, { text: " في " }, { text: "Switch(config)#", style: "code" }, { text: "، و " }, { text: "show vlan brief", style: "code" }, { text: " في " }, { text: "Switch#", style: "code" }, { text: "." }],
             },
             {
-              id: "m39-l04-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " الاسم الكامل FastEthernet0/1 قد يختلف في جهازك (مثل g0/1). افحص الأسماء بـ " }, { text: "show ip interface brief", style: "code" }, { text: "." }],
+              id: "m39-l04-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " الاسم الكامل FastEthernet0/1 قد يختلف في جهازك (مثل g0/1). افحص الأسماء بـ " }, { text: "show ip interface brief", style: "code" }, { text: "." }],
             },
             {
               id: "m39-l04-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "ما الأمر الذي ينقلنا من \u2066Switch#\u2069 إلى \u2066Switch(config)#\u2069؟", answer: "configure terminal", accept: ["conf t","config t"],
+              question: { kind: "shortInput", prompt: "ما الأمر الذي ينقلنا من \u2066Switch#\u2069 إلى \u2066Switch(config)#\u2069؟", answer: "configure terminal", accept: ["conf t","config t","configure t","conf term","config term","configure term","conf terminal","config terminal"],
                 feedback: { explanation: "configure terminal يفتح وضع الإعدادات العامة، ويمكن اختصاره conf t." } },
               reviewPageId: "791381s-m15-l01-p02",
             },
@@ -540,7 +541,7 @@ const content: ContentModule = {
               id: "m39-l04-p02-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " الإدارة في VLAN 10 والشبكة 192.168.10.0/24، والمحاسبة في VLAN 20 والشبكة 192.168.20.0/24." }],
             },
             {
-              id: "m39-l04-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " إنشاء VLAN لا يكفي. إذا نسينا " }, { text: "switchport access vlan", style: "code" }, { text: " يبقى المنفذ في VLAN 1." }],
+              id: "m39-l04-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " إنشاء VLAN لا يكفي. إذا نسينا " }, { text: "switchport access vlan", style: "code" }, { text: " يبقى المنفذ في VLAN 1." }],
             },
             {
               id: "m39-l04-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -578,7 +579,7 @@ const content: ContentModule = {
               id: "m39-l04-p03-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " إطار من VLAN 10 على Trunk يحمل Tag 10. إطار Native 99 يمرّ بلا Tag." }],
             },
             {
-              id: "m39-l04-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " يجب أن يكون رقم Native " }, { text: "نفسه", style: "strong" }, { text: " على طرفي الكابل، وإلا تظهر رسالة Native VLAN mismatch." }],
+              id: "m39-l04-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " يجب أن يكون رقم Native " }, { text: "نفسه", style: "strong" }, { text: " على طرفي الكابل، وإلا تظهر رسالة Native VLAN mismatch." }],
             },
             {
               id: "m39-l04-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -615,7 +616,7 @@ const content: ContentModule = {
               id: "m39-l04-p04-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " أضفنا " }, { text: "vlan 30", style: "code" }, { text: " على SW1 (Server)، فظهرت على SW2 (Client)." }],
             },
             {
-              id: "m39-l04-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " VTP ينقل أسماء وأرقام VLAN فقط. ربط المنافذ بـ VLAN نكتبه على كل سويتش وحده." }],
+              id: "m39-l04-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " VTP ينقل أسماء وأرقام VLAN فقط. ربط المنافذ بـ VLAN نكتبه على كل سويتش وحده." }],
             },
             {
               id: "m39-l04-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -648,20 +649,20 @@ const content: ContentModule = {
                 "Router(config-if)# exit",
                 "Router(config)# interface g0/0.10",
                 "Router(config-subif)# encapsulation dot1Q 10",
-                "Router(config-subif)# ip address 192.168.10.1 255.255.255.0",
+                "Router(config-subif)# ip address 192.168.10.254 255.255.255.0",
               ].join("\n"),
             },
             {
-              id: "m39-l04-p05-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " حاسوب في VLAN 10 بوابته 192.168.10.1، وحاسوب في VLAN 20 بوابته 192.168.20.1." }],
+              id: "m39-l04-p05-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " حاسوب في VLAN 10 بوابته 192.168.10.254، وحاسوب في VLAN 20 بوابته 192.168.20.254." }],
             },
             {
-              id: "m39-l04-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " ننسى " }, { text: "no shutdown", style: "code" }, { text: " على الواجهة الأصلية g0/0، فتبقى كل الواجهات الفرعية متوقّفة." }],
+              id: "m39-l04-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " ننسى " }, { text: "no shutdown", style: "code" }, { text: " على الواجهة الأصلية g0/0، فتبقى كل الواجهات الفرعية متوقّفة." }],
             },
             {
               id: "m39-l04-p05-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "الواجهة g0/0.20 تخدم VLAN 20. ما الأمر الصحيح بداخلها؟", options: [{ id: "a", text: "switchport access vlan 20" }, { id: "b", text: "vlan 20" }, { id: "c", text: "encapsulation dot1Q 20", correct: true }, { id: "d", text: "switchport mode trunk" }],
                 feedback: { explanation: "على الراوتر نكتب encapsulation dot1Q ورقم الـ VLAN. أوامر switchport للسويتش." } },
-              reviewPageId: "791381s-m19-l01-p05",
+              reviewPageId: "791381s-m19-l01-p06",
             },
           ],
         },
@@ -690,7 +691,7 @@ const content: ContentModule = {
               id: "m39-l05-p01-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " خادم موقع المدرسة في DMZ، وقاعدة العلامات في الشبكة الداخلية." }],
             },
             {
-              id: "m39-l05-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " إخفاء SSID ليس حماية. الحماية من WPA2 أو WPA3 مع كلمة مرور قوية." }],
+              id: "m39-l05-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " إخفاء SSID ليس حماية. الحماية من WPA2 أو WPA3 مع كلمة مرور قوية." }],
             },
             {
               id: "m39-l05-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -720,7 +721,7 @@ const content: ContentModule = {
               id: "m39-l05-p02-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " " }, { text: "2001:0db8:0000:0000:0000:0000:0000:0001", style: "code" }, { text: " يصبح " }, { text: "2001:db8::1", style: "code" }, { text: "." }],
             },
             {
-              id: "m39-l05-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " لا نحذف الأصفار من نهاية المجموعة: " }, { text: "0700", style: "code" }, { text: " تصبح " }, { text: "700", style: "code" }, { text: " وليس " }, { text: "7", style: "code" }, { text: "." }],
+              id: "m39-l05-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " لا نحذف الأصفار من نهاية المجموعة: " }, { text: "0700", style: "code" }, { text: " تصبح " }, { text: "700", style: "code" }, { text: " وليس " }, { text: "7", style: "code" }, { text: "." }],
             },
             {
               id: "m39-l05-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -760,7 +761,7 @@ const content: ContentModule = {
               id: "m39-l05-p03-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " مع هذه الأوامر، أول حاسوب يأخذ 192.168.1.11." }],
             },
             {
-              id: "m39-l05-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " في " }, { text: "network", style: "code" }, { text: " نكتب عنوان " }, { text: "الشبكة", style: "strong" }, { text: " 192.168.1.0، لا عنوان الراوتر." }],
+              id: "m39-l05-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " في " }, { text: "network", style: "code" }, { text: " نكتب عنوان " }, { text: "الشبكة", style: "strong" }, { text: " 192.168.1.0، لا عنوان الراوتر." }],
             },
             {
               id: "m39-l05-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -800,13 +801,13 @@ const content: ContentModule = {
               id: "m39-l05-p04-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " " }, { text: "maximum 2", style: "code" }, { text: " وجهاز ثالث يحاول الاتصال: مخالفة." }],
             },
             {
-              id: "m39-l05-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " كتابة " }, { text: "maximum", style: "code" }, { text: " و " }, { text: "sticky", style: "code" }, { text: " بدون الأمر " }, { text: "switchport port-security", style: "code" }, { text: " لا تشغّل الحماية." }],
+              id: "m39-l05-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " كتابة " }, { text: "maximum", style: "code" }, { text: " و " }, { text: "sticky", style: "code" }, { text: " بدون الأمر " }, { text: "switchport port-security", style: "code" }, { text: " لا تشغّل الحماية." }],
             },
             {
               id: "m39-l05-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "نريد منع الجهاز الغريب وتسجيل المخالفة، والمنفذ يبقى يعمل. ماذا نختار؟", options: [{ id: "a", text: "protect" }, { id: "b", text: "shutdown" }, { id: "c", text: "sticky" }, { id: "d", text: "restrict", correct: true }],
                 feedback: { explanation: "restrict يمنع ويزيد عدّاد المخالفات. protect يمنع بلا تسجيل، و shutdown يغلق المنفذ." } },
-              reviewPageId: "791381s-m23-l01-p03",
+              reviewPageId: "791381s-m35-l01-p05",
             },
           ],
         },
@@ -845,13 +846,13 @@ const content: ContentModule = {
               id: "m39-l05-p05-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " بعد إطفاء الجهاز اختفت الإعدادات: نسينا الحفظ." }],
             },
             {
-              id: "m39-l05-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " " }, { text: "service password-encryption", style: "code" }, { text: " تشفير ضعيف يخفي الكلمة عن النظر فقط." }],
+              id: "m39-l05-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " " }, { text: "service password-encryption", style: "code" }, { text: " تشفير ضعيف يخفي الكلمة عن النظر فقط." }],
             },
             {
               id: "m39-l05-p05-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "كتبنا password cisco على Console، لكن الجهاز لا يطلب كلمة مرور. ماذا نسينا؟", options: [{ id: "a", text: "enable" }, { id: "b", text: "no shutdown" }, { id: "c", text: "exit" }, { id: "d", text: "login", correct: true }],
                 feedback: { explanation: "login هو الأمر الذي يطلب كلمة المرور عند الدخول." } },
-              reviewPageId: "791381s-m24-l01-p04",
+              reviewPageId: "791381s-m24-l01-p03",
             },
           ],
         },
@@ -886,13 +887,13 @@ const content: ContentModule = {
               id: "m39-l05-p06-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " في " }, { text: "show ip interface brief", style: "code" }, { text: " نريد أن نرى " }, { text: "up", style: "code" }, { text: " و " }, { text: "up", style: "code" }, { text: "." }],
             },
             {
-              id: "m39-l05-p06-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " " }, { text: "administratively down", style: "code" }, { text: " يعني أننا نسينا " }, { text: "no shutdown", style: "code" }, { text: "." }],
+              id: "m39-l05-p06-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " " }, { text: "administratively down", style: "code" }, { text: " يعني أننا نسينا " }, { text: "no shutdown", style: "code" }, { text: "." }],
             },
             {
               id: "m39-l05-p06-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "ما الأمر الذي يشغّل واجهة راوتر مغلقة؟", answer: "no shutdown", accept: ["no shut"],
                 feedback: { explanation: "الأمر shutdown يغلق، وكلمة no قبله تلغيه." } },
-              reviewPageId: "791381s-m25-l01-p02",
+              reviewPageId: "791381s-m25-l01-p01",
             },
           ],
         },
@@ -921,7 +922,7 @@ const content: ContentModule = {
               id: "m39-l06-p01-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " بنك يوصل فروعه في الناصرة وحيفا: WAN." }],
             },
             {
-              id: "m39-l06-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " كتابك يسمّي HDLC «أحدث». في الواقع هو قديم وما زال مستعملًا. في الامتحان اعتمد تقسيم الكتاب." }],
+              id: "m39-l06-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " كتابك يسمّي HDLC «أحدث». في الواقع هو قديم وما زال مستعملًا. في الامتحان اعتمد تقسيم الكتاب." }],
             },
             {
               id: "m39-l06-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -957,7 +958,7 @@ const content: ContentModule = {
               id: "m39-l06-p02-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " OSPF و EIGRP يعرفان نفس الشبكة: يدخل الجدول مسار EIGRP لأن 90 أصغر من 110." }],
             },
             {
-              id: "m39-l06-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " يجب أن نكتب المسار في " }, { text: "الاتجاهين", style: "strong" }, { text: ". بدون طريق للعودة يفشل ping." }],
+              id: "m39-l06-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " يجب أن نكتب المسار في " }, { text: "الاتجاهين", style: "strong" }, { text: ". بدون طريق للعودة يفشل ping." }],
             },
             {
               id: "m39-l06-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -994,18 +995,18 @@ const content: ContentModule = {
               id: "m39-l06-p03-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " القناع 255.255.255.252 يصبح Wildcard بقيمة 0.0.0.3." }],
             },
             {
-              id: "m39-l06-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " لا نعلن شبكة الراوتر الآخر. كل راوتر يعلن شبكاته هو." }],
+              id: "m39-l06-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " لا نعلن شبكة الراوتر الآخر. كل راوتر يعلن شبكاته هو." }],
             },
             {
               id: "m39-l06-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "ما الـ Wildcard للقناع 255.255.255.0؟", answer: "0.0.0.255",
                 feedback: { explanation: "نطرح كل قسم من 255: 0 ثم 0 ثم 0 ثم 255." } },
-              reviewPageId: "791381s-m28-l01-p03",
+              reviewPageId: "791381s-m28-l01-p04",
             },
           ],
         },
         {
-          id: "791381s-m39-l06-p04", title: "بروتوكول EIGRP وجدول التوجيه", order: 4, revision: true, source: src(87, 89),
+          id: "791381s-m39-l06-p04", title: "بروتوكول EIGRP وجدول التوجيه", order: 4, revision: true, source: src(87, 90),
           blocks: [
             {
               id: "m39-l06-p04-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "التعريف:", style: "strong" }, { text: " EIGRP بروتوكول توجيه من Cisco. مقياسه من سرعة الخط (Bandwidth) والتأخير (Delay)." }],
@@ -1032,7 +1033,7 @@ const content: ContentModule = {
               id: "m39-l06-p04-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " " }, { text: "O 192.168.2.0/24 [110/20] via 10.0.0.2", style: "code" }, { text: " يعني: تعلّمناه من OSPF، والقيمة 110 هي AD، و 20 هي Metric." }],
             },
             {
-              id: "m39-l06-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " E ليس رمز EIGRP. رمزه D." }],
+              id: "m39-l06-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " E ليس رمز EIGRP. رمزه D." }],
             },
             {
               id: "m39-l06-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1043,7 +1044,7 @@ const content: ContentModule = {
           ],
         },
         {
-          id: "791381s-m39-l06-p05", title: "قوائم التحكم ACL", order: 5, revision: true, source: src(90, 92),
+          id: "791381s-m39-l06-p05", title: "قوائم التحكم ACL", order: 5, revision: true, source: src(90, 93),
           blocks: [
             {
               id: "m39-l06-p05-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "التعريف:", style: "strong" }, { text: " ACL قائمة أسطر " }, { text: "permit", style: "code" }, { text: " و " }, { text: "deny", style: "code" }, { text: " على واجهة الراوتر." }],
@@ -1068,16 +1069,16 @@ const content: ContentModule = {
               ].join("\n"),
             },
             {
-              id: "m39-l06-p05-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " " }, { text: "access-list 100 deny tcp 192.168.2.0 0.0.0.255 any eq 80", style: "code" }, { text: " يمنع الويب فقط، وبعده " }, { text: "access-list 100 permit ip any any", style: "code" }, { text: "." }],
+              id: "m39-l06-p05-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " " }, { text: "access-list 100 deny tcp 192.168.2.0 0.0.0.255 any eq 80", style: "code" }, { text: " يمنع HTTP فقط (HTTPS على المنفذ 443 يبقى مسموحًا)، وبعده " }, { text: "access-list 100 permit ip any any", style: "code" }, { text: "." }],
             },
             {
-              id: "m39-l06-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " " }, { text: "permit any", style: "code" }, { text: " للنوع Standard. في Extended نكتب " }, { text: "permit ip any any", style: "code" }, { text: "." }],
+              id: "m39-l06-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " " }, { text: "permit any", style: "code" }, { text: " للنوع Standard. في Extended نكتب " }, { text: "permit ip any any", style: "code" }, { text: "." }],
             },
             {
               id: "m39-l06-p05-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "قائمة فيها سطر deny واحد فقط، ومربوطة بالواجهة. ماذا يحدث لباقي الشبكات؟", options: [{ id: "a", text: "تمرّ كلها" }, { id: "b", text: "تُمنع كلها", correct: true }, { id: "c", text: "تمرّ نصفها" }, { id: "d", text: "يتوقّف الراوتر" }],
                 feedback: { explanation: "السطر المخفي في النهاية يمنع كل ما لم نسمح به. نضيف permit any." } },
-              reviewPageId: "791381s-m30-l01-p03",
+              reviewPageId: "791381s-m30-l01-p04",
             },
           ],
         },
@@ -1109,13 +1110,13 @@ const content: ContentModule = {
               alt: "مخطط يعرض الأجهزة Hub و Switch و Router و Access Point و Modem مع وظيفة كل جهاز والطبقة التي يعمل فيها.",
             },
             {
-              id: "m39-l07-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " السويتش لا يعرف مكان الجهاز في البداية. عندها يرسل إلى كل المنافذ ما عدا منفذ الدخول." }],
+              id: "m39-l07-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " السويتش لا يعرف مكان الجهاز في البداية. عندها يرسل إلى كل المنافذ ما عدا منفذ الدخول." }],
             },
             {
               id: "m39-l07-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "سويتش بلا VLAN فيه 24 منفذًا، وكل منفذ عليه حاسوب. كم مجال تصادم؟", answer: "24",
                 feedback: { explanation: "كل منفذ في السويتش مجال تصادم مستقل. لكن مجال البث واحد." } },
-              reviewPageId: "791381s-m05-l01-p03",
+              reviewPageId: "791381s-m12-l01-p01",
             },
           ],
         },
@@ -1141,7 +1142,7 @@ const content: ContentModule = {
               alt: "لوحتان: في لوحة TCP تذهب البيانات ثم يعود تأكيد الوصول، وفي لوحة UDP تنطلق الرسائل بسرعة في اتجاه واحد بلا تأكيد.",
             },
             {
-              id: "m39-l07-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " DNS يستعمل الاثنين: UDP للسؤال العادي، و TCP للجواب الكبير." }],
+              id: "m39-l07-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " DNS يستعمل الاثنين: UDP للسؤال العادي، و TCP للجواب الكبير." }],
             },
             {
               id: "m39-l07-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1175,12 +1176,12 @@ const content: ContentModule = {
               alt: "مخطط يقارن عنوان IPv4 المكوّن من 4 مقاطع رقمية بعنوان IPv6 المكوّن من 8 مجموعات.",
             },
             {
-              id: "m39-l07-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " لا نكتب " }, { text: "::", style: "code" }, { text: " مرتين في عنوان واحد، لأننا لن نعرف كم مجموعة أصفار في كل مكان." }],
+              id: "m39-l07-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " لا نكتب " }, { text: "::", style: "code" }, { text: " مرتين في عنوان واحد، لأننا لن نعرف كم مجموعة أصفار في كل مكان." }],
             },
             {
               id: "m39-l07-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "أي عنوان مكتوب بشكل صحيح؟", options: [{ id: "a", text: "2001:db8::1::5" }, { id: "b", text: "2001:db8:1" }, { id: "c", text: "2001:db8::15", correct: true }, { id: "d", text: "2001:dg8::1" }],
-                feedback: { explanation: "الأول فيه \u2066::\u2069 مرتين، والثالث فيه 3 مجموعات فقط، والرابع فيه الحرف g وهو ليس رمز Hex." } },
+                feedback: { explanation: "العنوان 2001:db8::1::5 فيه \u2066::\u2069 مرتين، والعنوان 2001:db8:1 فيه 3 مجموعات فقط، والعنوان 2001:dg8::1 فيه الحرف g وهو ليس رمز Hex." } },
               reviewPageId: "791381s-m21-l01-p01",
             },
           ],
@@ -1216,7 +1217,7 @@ const content: ContentModule = {
               alt: "رسم يبيّن ثلاثة أجهزة بعناوين خاصة داخل شبكة محلية متصلة عبر راوتر بالإنترنت.",
             },
             {
-              id: "m39-l07-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " «خاص» لا يعني «ثابت». طابعة البيت قد يكون عنوانها خاصًا وثابتًا، وهاتفك خاصًا ومتغيّرًا." }],
+              id: "m39-l07-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " «خاص» لا يعني «ثابت». طابعة البيت قد يكون عنوانها خاصًا وثابتًا، وهاتفك خاصًا ومتغيّرًا." }],
             },
             {
               id: "m39-l07-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1251,7 +1252,7 @@ const content: ContentModule = {
               alt: "سويتشان بينهما كابل Trunk واحد تمرّ فيه حزم VLAN 10 و VLAN 20 معًا، وتحت كل سويتش جهاز موصول بمنفذ Access ينتمي إلى VLAN واحدة.",
             },
             {
-              id: "m39-l07-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " منفذ Trunk العامل لا يظهر في " }, { text: "show vlan brief", style: "code" }, { text: ". هذا طبيعي، نبحث عنه في " }, { text: "show interfaces trunk", style: "code" }, { text: "." }],
+              id: "m39-l07-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " منفذ Trunk العامل لا يظهر في " }, { text: "show vlan brief", style: "code" }, { text: ". هذا طبيعي، نبحث عنه في " }, { text: "show interfaces trunk", style: "code" }, { text: "." }],
             },
             {
               id: "m39-l07-p05-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1285,7 +1286,7 @@ const content: ContentModule = {
               alt: "سويتشان بينهما Trunk تعبره حزمة عليها Tag 10 وحزمة عليها Tag 20 وحزمة Native 99 بلا Tag، وتحت أحدهما حاسوب على منفذ Access يرسل بلا Tag.",
             },
             {
-              id: "m39-l07-p06-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " إذا كانت Native 99 على طرف و 1 على الطرف الآخر، تختلط الشبكتان ويظهر تحذير." }],
+              id: "m39-l07-p06-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " إذا كانت Native 99 على طرف و 1 على الطرف الآخر، تختلط الشبكتان ويظهر تحذير." }],
             },
             {
               id: "m39-l07-p06-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1305,7 +1306,7 @@ const content: ContentModule = {
               id: "m39-l07-p07-tb1", origin: "teacher-enrichment", type: "table", caption: "مقارنة OSPF و EIGRP", headers: ["وجه المقارنة","OSPF","EIGRP"],
               columnDirs: ["rtl","rtl","rtl"],
               rows: [
-                ["النوع","Link-State","Distance Vector متطوّر"],
+                ["النوع","Link-State","Distance Vector متطوّر (ويسمّى أيضًا Hybrid)"],
                 ["المصدر","معيار مفتوح لكل الشركات","من Cisco"],
                 ["المقياس","Cost حسب السرعة","السرعة (Bandwidth) والتأخير (Delay)"],
                 ["قيمة AD","110","90"],
@@ -1320,7 +1321,7 @@ const content: ContentModule = {
               alt: "مخطط يميّز سؤالين: Metric يختار أفضل طريق داخل البروتوكول، و AD يختار بين البروتوكولات: Connected 0 ثم Static 1 ثم EIGRP 90 ثم OSPF 110 ثم RIP 120.",
             },
             {
-              id: "m39-l07-p07-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " كتابك يذكر EIGRP مثالًا على التحديثات الدورية. في الواقع RIP يرسل دوريًا، و EIGRP يرسل عند التغيير فقط." }],
+              id: "m39-l07-p07-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " كتابك يذكر EIGRP مثالًا على التحديثات الدورية. في الواقع RIP يرسل دوريًا، و EIGRP يرسل عند التغيير فقط." }],
             },
             {
               id: "m39-l07-p07-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1331,7 +1332,7 @@ const content: ContentModule = {
           ],
         },
         {
-          id: "791381s-m39-l07-p08", title: "قائمتا Standard و Extended", order: 8, revision: true, source: src(90, 92),
+          id: "791381s-m39-l07-p08", title: "قائمتا Standard و Extended", order: 8, revision: true, source: src(90, 93),
           blocks: [
             {
               id: "m39-l07-p08-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "السؤال الذي يميّزهما:", style: "strong" }, { text: " هل نمنع " }, { text: "من", style: "strong" }, { text: " فقط، أم نمنع أيضًا " }, { text: "إلى أين", style: "strong" }, { text: " و" }, { text: "ماذا", style: "strong" }, { text: "؟" }],
@@ -1352,7 +1353,7 @@ const content: ContentModule = {
               alt: "رسم متحرّك: حزمة مسموحة تعبر واجهة الراوتر وتكمل طريقها، وحزمة ممنوعة تتوقّف عند الواجهة.",
             },
             {
-              id: "m39-l07-p08-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " إذا وضعنا Standard قرب المصدر، نمنع الجهاز من كل الشبكات، لا من الهدف وحده." }],
+              id: "m39-l07-p08-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " إذا وضعنا Standard قرب المصدر، نمنع الجهاز من كل الشبكات، لا من الهدف وحده." }],
             },
             {
               id: "m39-l07-p08-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1384,7 +1385,7 @@ const content: ContentModule = {
               alt: "مخطط يعرض NAT لتحويل العنوان الخاص إلى عام، و PAT لعدة أجهزة بعنوان عام واحد بالمنافذ، ومنفصلًا عنهما APIPA عند فشل DHCP.",
             },
             {
-              id: "m39-l07-p09-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " APIPA ليس تحويلًا. هو عنوان مؤقت يبدأ بـ 169.254 عندما لا يجيب خادم DHCP." }],
+              id: "m39-l07-p09-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " APIPA ليس تحويلًا. هو عنوان مؤقت يبدأ بـ 169.254 عندما لا يجيب خادم DHCP." }],
             },
             {
               id: "m39-l07-p09-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1417,7 +1418,7 @@ const content: ContentModule = {
               alt: "لوحتان: في لوحة SSH قناة مشفّرة لا يمكن قراءتها، وفي لوحة Telnet قناة مكشوفة يمكن قراءتها.",
             },
             {
-              id: "m39-l07-p10-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " " }, { text: "service password-encryption", style: "code" }, { text: " لا يحمي Telnet. الكلمة تمرّ في الكابل مكشوفة." }],
+              id: "m39-l07-p10-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " " }, { text: "service password-encryption", style: "code" }, { text: " لا يحمي Telnet. الكلمة تمرّ في الكابل مكشوفة." }],
             },
             {
               id: "m39-l07-p10-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1444,7 +1445,7 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m39-l07-p11-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " كلمة مرور ضعيفة تضعف WPA2 كثيرًا. استعمل 12 رمزًا أو أكثر." }],
+              id: "m39-l07-p11-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " كلمة مرور ضعيفة تضعف WPA2 كثيرًا. استعمل 12 رمزًا أو أكثر." }],
             },
             {
               id: "m39-l07-p11-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1477,13 +1478,13 @@ const content: ContentModule = {
               alt: "رسم يعرض وظيفة كل خدمة: DNS يحوّل الاسم إلى عنوان، و HTTP ينقل صفحة الويب، و DHCP يعطي الجهاز عنوانًا.",
             },
             {
-              id: "m39-l07-p12-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " خادم DHCP هو الذي يخبر الجهاز بعنوان خادم DNS. لذلك خطأ في إعداد DHCP قد يظهر كمشكلة DNS." }],
+              id: "m39-l07-p12-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " خادم DHCP هو الذي يخبر الجهاز بعنوان خادم DNS. لذلك خطأ في إعداد DHCP قد يظهر كمشكلة DNS." }],
             },
             {
               id: "m39-l07-p12-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "حاسوب عنوانه 169.254.10.3 ولا يصل إلى شيء. أي خدمة نفحص أولًا؟", options: [{ id: "a", text: "DNS" }, { id: "b", text: "DHCP", correct: true }, { id: "c", text: "HTTP" }, { id: "d", text: "SMTP" }],
                 feedback: { explanation: "العنوان الذي يبدأ بـ 169.254 يعني أن الجهاز لم يحصل على جواب من خادم DHCP." } },
-              reviewPageId: "791381s-m22-l01-p01",
+              reviewPageId: "791381s-m22-l01-p04",
             },
           ],
         },
@@ -1553,7 +1554,7 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m39-l08-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " " }, { text: "ping", style: "code" }, { text: " ليس له منفذ، لأنه يستعمل ICMP في الطبقة 3 ولا يستعمل TCP أو UDP." }],
+              id: "m39-l08-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " " }, { text: "ping", style: "code" }, { text: " ليس له منفذ، لأنه يستعمل ICMP في الطبقة 3 ولا يستعمل TCP أو UDP." }],
             },
             {
               id: "m39-l08-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1598,7 +1599,7 @@ const content: ContentModule = {
               id: "m39-l08-p03-t2", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال محلول:", style: "strong" }, { text: " 192.168.1.100/27. القفزة 32، والشبكات تبدأ بـ 0 ثم 32 ثم 64 ثم 96 ثم 128. الرقم 100 يقع بعد 96، إذن الشبكة 192.168.1.96، والبث 192.168.1.127، والأجهزة من 97 إلى 126." }],
             },
             {
-              id: "m39-l08-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " عدد " }, { text: "العناوين", style: "strong" }, { text: " في " }, { text: "/27", style: "code" }, { text: " هو 32، وعدد " }, { text: "الأجهزة", style: "strong" }, { text: " 30. لا تنسَ طرح 2." }],
+              id: "m39-l08-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " عدد " }, { text: "العناوين", style: "strong" }, { text: " في " }, { text: "/27", style: "code" }, { text: " هو 32، وعدد " }, { text: "الأجهزة", style: "strong" }, { text: " 30. لا تنسَ طرح 2." }],
             },
             {
               id: "m39-l08-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1628,11 +1629,12 @@ const content: ContentModule = {
                 ["169.254.0.0 /16","APIPA: لم يجب خادم DHCP"],
                 ["224.0.0.0 حتى 239.255.255.255","Multicast، لا يُعطى لجهاز"],
                 ["255.255.255.255","بث إلى كل أجهزة الشبكة المحلية"],
+                ["0.0.0.0","لا يوجد عنوان: الجهاز لم يأخذ عنوانًا بعد"],
                 ["0.0.0.0 /0","كل الشبكات (المسار الافتراضي)"],
               ],
             },
             {
-              id: "m39-l08-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " مجال B الخاص ينتهي عند 172.31. العنوان 172.32.0.1 عام." }],
+              id: "m39-l08-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " مجال B الخاص ينتهي عند 172.31. العنوان 172.32.0.1 عام." }],
             },
             {
               id: "m39-l08-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1661,6 +1663,7 @@ const content: ContentModule = {
                 ["/26","255.255.255.192","0.0.0.63"],
                 ["/27","255.255.255.224","0.0.0.31"],
                 ["/28","255.255.255.240","0.0.0.15"],
+                ["/29","255.255.255.248","0.0.0.7"],
                 ["/30","255.255.255.252","0.0.0.3"],
                 ["/32","255.255.255.255","0.0.0.0"],
               ],
@@ -1727,7 +1730,7 @@ const content: ContentModule = {
           id: "791381s-m39-l08-p07", title: "بطاقة: أوامر التوجيه", order: 7, revision: true, source: src(82, 89),
           blocks: [
             {
-              id: "m39-l08-p07-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "ثلاث طرق لنفس الهدف: أن يعرف R1 الشبكة البعيدة 192.168.2.0/24." }],
+              id: "m39-l08-p07-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "أربع طرق حتى يصل R1 إلى الشبكة البعيدة 192.168.2.0/24." }],
             },
             {
               id: "m39-l08-p07-tb1", origin: "teacher-enrichment", type: "table", caption: "أوامر التوجيه على R1", headers: ["الطريقة","الأوامر"],
@@ -1759,7 +1762,7 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m39-l08-p07-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "خطأ شائع:", style: "strong" }, { text: " في Static نكتب الشبكة " }, { text: "البعيدة", style: "strong" }, { text: ". في OSPF و EIGRP نكتب الشبكات " }, { text: "الموصولة", style: "strong" }, { text: " بنا." }],
+              id: "m39-l08-p07-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " في Static نكتب الشبكة " }, { text: "البعيدة", style: "strong" }, { text: ". في OSPF و EIGRP نكتب الشبكات " }, { text: "الموصولة", style: "strong" }, { text: " بنا." }],
             },
             {
               id: "m39-l08-p07-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
