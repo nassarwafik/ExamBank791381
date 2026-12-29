@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Cell, End, Frame, Group, Line, Msg, Txt } from "../../kit";
+import { Box, Cell, End, Frame, Group, Wire, Msg, Txt } from "../../kit";
 
 /**
  * «Unicast / Multicast / Broadcast» (Book 791381, PDF 67) — the three ways a message is addressed: Unicast to ONE
@@ -21,13 +21,13 @@ export default function MessageTypes({ reducedMotion, ...svg }: LearningVisualPr
         const top = i * 152, y = top + 88, ty = (t: number) => top + 43 + t * 30;
         return (
           <g key={r.key} data-row={r.key}>
-            {i > 0 && <Line c="divider" x1={4} y1={top - 6} x2={376} y2={top - 6} />}
+            {i > 0 && <Wire c="divider" x1={4} y1={top - 6} x2={376} y2={top - 6} />}
             <Txt c="row-label" x={8} y={top + 18} textAnchor="start" s={17}>{r.key}</Txt>
             <Txt x={372} y={top + 18} textAnchor="end" s={15}>{r.ar}</Txt>
-            <Line x1={SX} y1={y} x2={SW} y2={y} />
+            <Wire x1={SX} y1={y} x2={SW} y2={y} />
             {[0, 1, 2, 3].map(t => {
               const on = r.hit.includes(t);
-              return <Line key={t} c={"link" + (on ? " is-strong" : "")} x1={SW} y1={y} x2={DX} y2={ty(t)} strokeDasharray={on ? undefined : "4 5"} style={on ? undefined : { stroke: "var(--eb-muted)" }} />;
+              return <Wire key={t} c={"link" + (on ? " is-strong" : "")} x1={SW} y1={y} x2={DX} y2={ty(t)} strokeDasharray={on ? undefined : "4 5"} style={on ? undefined : { stroke: "var(--eb-muted)" }} />;
             })}
             {/* ONE packet per REACHED destination (never to a non-member) */}
             {r.hit.map(t => (reducedMotion

@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Cell, Frame, Line, Mid, Tip } from "../../kit";
+import { Box, Cell, Frame, Wire, Mid, Tip } from "../../kit";
 
 /**
  * «تقنيات WAN القديمة» (Book 791381, PDF 208) — the page's two older technologies between two remote sites: Frame
@@ -19,7 +19,7 @@ const unit = (x: number, y: number, label: string, cls: string) => (
 );
 const link = (y: number, units: string[], cls: string) => (
   <>
-    <Line x1={80} y1={y + 15} x2={270} y2={y + 15} />
+    <Wire x1={80} y1={y + 15} x2={270} y2={y + 15} />
     <Tip x={279} y={y + 15} />
     {box(14, y, 66, "موقع 1")}
     {box(280, y, 66, "موقع 2")}

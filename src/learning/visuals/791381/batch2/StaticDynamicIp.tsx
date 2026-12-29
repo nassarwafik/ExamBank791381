@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Frame, Group, Line, Link, Mid, Msg, Show, Txt } from "../../kit";
+import { Base, Box, Frame, Group, Wire, Link, Mid, Msg, Show, Txt } from "../../kit";
 
 /**
  * «Static IP و Dynamic IP» (Book 791381, PDF 33) — a static address is set by hand and stays fixed; a dynamic address is
@@ -16,7 +16,7 @@ export default function StaticDynamicIp({ reducedMotion, ...svg }: LearningVisua
   ));
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 216">
-      <Line c="divider" x1={188} y1={8} x2={188} y2={208} />
+      <Wire c="divider" x1={188} y1={8} x2={188} y2={208} />
       {/* Static side: one device, its address pinned by hand */}
       <Base c="row-label" x={92} y={22} s={16}>Static</Base>
       <Base c="caption-svg" x={92} y={42} s={13}>ثابت، نضبطه يدويًا</Base>

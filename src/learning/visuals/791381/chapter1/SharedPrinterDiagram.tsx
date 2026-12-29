@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Line, Link, Mid } from "../../kit";
+import { Base, Box, Cell, Frame, Wire, Link, Mid } from "../../kit";
 
 /**
  * «حسنات الشبكة» (Book 791381, PDF 10) — the book's own example: several computers SHARE one printer over the
@@ -13,7 +13,7 @@ const PRINTER = { x: 322, y: 120 };
 export default function SharedPrinterDiagram({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 240">
-      {PCS.map((y, i) => <Line key={"pl" + i} x1={60} y1={y} x2={MID.x} y2={MID.y} />)}
+      {PCS.map((y, i) => <Wire key={"pl" + i} x1={60} y1={y} x2={MID.x} y2={MID.y} />)}
       <Link d={`M ${MID.x} ${MID.y} H 272 m -9 -6 l 9 6 l -9 6`} />
       {/* print-job pulses (motion), under the boxes */}
       {!reducedMotion && PCS.map((y, i) => (

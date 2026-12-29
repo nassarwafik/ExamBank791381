@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Frame, Line, Link, Txt } from "../../kit";
+import { Base, Box, Frame, Wire, Link, Txt } from "../../kit";
 
 /**
  * «الكوابل: UTP و STP» (Book 791381, PDF 62) — the ONLY cables this page teaches are the twisted-pair pair: UTP with
@@ -23,7 +23,7 @@ export default function UtpVsStp({ reducedMotion, ...svg }: LearningVisualProps)
         {/* the twisted pair (two intertwined wires) */}
         {[0, 1].map(k => <Link key={k} d={wire(k)} style={{ strokeWidth: 3.5, stroke: k ? "var(--eb-info-tx)" : "var(--eb-success-tx)" }} />)}
         {/* external interference, and how far it gets */}
-        <Line c="divider" x1={cx} y1={32} x2={cx} y2={stop - 12} style={{ stroke: "var(--eb-danger)" }} />
+        <Wire c="divider" x1={cx} y1={32} x2={cx} y2={stop - 12} style={{ stroke: "var(--eb-danger)" }} />
         {!reducedMotion
           ? <g>{bolt}<animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.6;1" calcMode="linear" path={`M ${cx} 46 L ${cx} ${stop}`} /></g>
           : <g transform={`translate(${cx} ${stop})`}>{bolt}</g>}

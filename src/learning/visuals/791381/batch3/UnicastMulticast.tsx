@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Group, Line, Mid, Msg } from "../../kit";
+import { Base, Box, Cell, Frame, Group, Wire, Mid, Msg } from "../../kit";
 
 /**
  * «Unicast و Multicast» (Book 791381, PDF 68) — the page's worked contrast: browsing a site is Unicast (one source →
@@ -18,7 +18,7 @@ export default function UnicastMulticast({ reducedMotion, ...svg }: LearningVisu
         <Base c="caption-svg" x={ox + 89} y={38} s={14}>{eg}</Base>
         {TY.map((ty, t) => {
           const on = targets.includes(t);
-          return <Line key={t} c={"link" + (on ? " is-strong" : "")} x1={sx} y1={sy} x2={tx} y2={ty} strokeDasharray={on ? undefined : "4 5"} style={on ? undefined : { stroke: "var(--eb-muted)" }} />;
+          return <Wire key={t} c={"link" + (on ? " is-strong" : "")} x1={sx} y1={sy} x2={tx} y2={ty} strokeDasharray={on ? undefined : "4 5"} style={on ? undefined : { stroke: "var(--eb-muted)" }} />;
         })}
         {/* one packet per SELECTED target (never to the excluded member) */}
         {targets.map(t => (reducedMotion
@@ -45,7 +45,7 @@ export default function UnicastMulticast({ reducedMotion, ...svg }: LearningVisu
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 184">
       {panel(5, "Unicast", "تصفّح موقع", [1], "unicast")}
-      <Line c="divider" x1={190} y1={8} x2={190} y2={178} />
+      <Wire c="divider" x1={190} y1={8} x2={190} y2={178} />
       {panel(197, "Multicast", "بث فيديو لمشتركين", [0, 2], "multicast")}
     </Frame>
   );

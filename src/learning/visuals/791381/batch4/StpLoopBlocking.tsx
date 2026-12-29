@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Group, Line, Msg, Stroke } from "../../kit";
+import { Base, Box, Cell, Frame, Group, Wire, Msg, Stroke } from "../../kit";
 
 /**
  * «بروتوكول STP» (Book 791381, PDF 102) — three switches (SW1·SW2·SW3) wired with redundant links would form a LOOP;
@@ -15,10 +15,10 @@ export default function StpLoopBlocking({ reducedMotion, ...svg }: LearningVisua
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
       {/* the active links */}
-      {[SW2, SW3].map(p => <Line key={p.x} x1={SW1.x} y1={SW1.y} x2={p.x} y2={p.y} style={{ strokeWidth: 3.5 }} />)}
+      {[SW2, SW3].map(p => <Wire key={p.x} x1={SW1.x} y1={SW1.y} x2={p.x} y2={p.y} style={{ strokeWidth: 3.5 }} />)}
       <Base c="caption-svg" x={190} y={112} s={14}>الطريق الفعّال</Base>
       {/* the redundant link STP disables */}
-      <Line data-blocked="1" c="divider" x1={SW2.x} y1={SW2.y} x2={SW3.x} y2={SW3.y} style={{ stroke: "var(--eb-danger)", strokeWidth: 3 }} />
+      <Wire data-blocked="1" c="divider" x1={SW2.x} y1={SW2.y} x2={SW3.x} y2={SW3.y} style={{ stroke: "var(--eb-danger)", strokeWidth: 3 }} />
       <g data-blockmark="1">
         <circle className="eb-visual-pin" cx={190} cy={SW2.y} r={15} />
         <Stroke d={`M 184 ${SW2.y - 6} l 12 12 M 196 ${SW2.y - 6} l -12 12`} style={{ stroke: "var(--eb-surface)", strokeWidth: 3.5 }} />

@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Group, Line, Mid, Show, Title } from "../../kit";
+import { Base, Box, Cell, Frame, Group, Wire, Mid, Show, Title } from "../../kit";
 
 /**
  * «ACL» (Book 791381, PDF 223; PDF 257) — an ACL at a router interface is a gate: BOTH lanes meet it; the first device's packet is
@@ -20,7 +20,7 @@ export default function AclGate({ reducedMotion, ...svg }: LearningVisualProps) 
       </g>
       <g data-decision="deny">
         <Base x={122} y={146} s={12.5} style={{ fill: NO }}>Deny ✕</Base>
-        <Line c="link" x1={88} y1={124} x2={156} y2={124} strokeDasharray="5 4" style={{ stroke: NO, strokeWidth: 2.5 }} />
+        <Wire c="link" x1={88} y1={124} x2={156} y2={124} strokeDasharray="5 4" style={{ stroke: NO, strokeWidth: 2.5 }} />
         <Cell c="node" x={8} y={109} w={80} h={30} r={5} style={{ stroke: NO }} s={12}>الجهاز الثاني</Cell>
       </g>
       {/* the gate cuts both lanes at the interface, just before the router */}

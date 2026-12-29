@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, End, Fade, Frame, Line, Mid, Start, Tip } from "../../kit";
+import { Box, End, Fade, Frame, Wire, Mid, Start, Tip } from "../../kit";
 
 /**
  * «سيناريو تكاملي: فتح موقع» (Book 791381, PDF 261) — the four stages in the printed order, from top to bottom with
@@ -20,7 +20,7 @@ export default function WebOpeningJourney({ reducedMotion, ...svg }: LearningVis
         return (
           <g key={title} data-stage={title} opacity={reducedMotion ? 1 : 0}>
             {!reducedMotion && <Fade id={`j${i}`} from="0" to="1" dur="0.6s" begin={i === 0 ? "0.3s" : `j${i - 1}.end`} fill="freeze" />}
-            {i > 0 && <Line x1={180} y1={y - 16} x2={180} y2={y - 9} />}
+            {i > 0 && <Wire x1={180} y1={y - 16} x2={180} y2={y - 9} />}
             {i > 0 && <Tip x={180} y={y - 1} deg={90} />}
             <Box c={"seg " + (i % 2 ? "is-v6" : "is-v4")} x={4} y={y} w={352} h={46} />
             <circle className="eb-visual-router" cx={27} cy={y + 23} r={14} />

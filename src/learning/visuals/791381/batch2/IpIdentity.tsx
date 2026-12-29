@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Frame, Group, Line, Mid, Msg } from "../../kit";
+import { Box, Frame, Group, Wire, Mid, Msg } from "../../kit";
 
 /**
  * «ما هو عنوان IP؟» (Book 791381, PDF 25) — an IP is a unique address for each device, like a house address: without
@@ -16,9 +16,9 @@ const HUB = { x: 170, y: 112 }, DX = 254;   // DX = left edge of the devices
 export default function IpIdentity({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 224">
-      <Line x1={100} y1={HUB.y} x2={HUB.x} y2={HUB.y} />
+      <Wire x1={100} y1={HUB.y} x2={HUB.x} y2={HUB.y} />
       {DEVICES.map((d, i) => (
-        <Line key={i} c={"link" + (d.target ? " is-strong" : "")} x1={HUB.x} y1={HUB.y} x2={DX} y2={d.y} strokeDasharray={d.target ? undefined : "4 5"} style={d.target ? undefined : { stroke: "var(--eb-muted)" }} />
+        <Wire key={i} c={"link" + (d.target ? " is-strong" : "")} x1={HUB.x} y1={HUB.y} x2={DX} y2={d.y} strokeDasharray={d.target ? undefined : "4 5"} style={d.target ? undefined : { stroke: "var(--eb-muted)" }} />
       ))}
       {!reducedMotion ? (
         <Group c="packet">

@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Fade, Frame, Line, Mid, Start, Title, Txt } from "../../kit";
+import { Base, Box, Cell, Fade, Frame, Wire, Mid, Start, Title, Txt } from "../../kit";
 
 /**
  * «ربط المنافذ مع VLAN» / «توضيح Access Ports» / «إعداد Untagged / Access» (Book 791381, PDF 131, 132, 138) — an access
@@ -30,7 +30,7 @@ export default function AccessPortToVlan({ reducedMotion, ...svg }: LearningVisu
         <Box c="zone" x={242} y={38} w={126} h={150} r={12} />
         <Base c="zone-label" x={305} y={56} s={13}>VLAN 10</Base>
       </g>
-      <Line x1={305} y1={92} x2={305} y2={124} />
+      <Wire x1={305} y1={92} x2={305} y2={124} />
       <Cell c="switch-box" x={265} y={64} w={80} h={28} r={6} t="node-label is-inverse">Switch</Cell>
       <Start c="token" x={312} y={108}>F0/1</Start>
       <g data-device="1">

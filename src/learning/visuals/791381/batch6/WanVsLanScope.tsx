@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Line, Link, Title } from "../../kit";
+import { Base, Box, Cell, Frame, Wire, Link, Title } from "../../kit";
 
 /**
  * «الشبكة الواسعة WAN» (Book 791381, PDF 207) — scope contrast: a LAN is inside one building and owned by the organisation; a WAN
@@ -36,7 +36,7 @@ export default function WanVsLanScope(svg: LearningVisualProps) {
         <Base x={261} y={73}>مدن أو دول أو قارات</Base>
         <Base c="caption-svg" x={184} y={100}>مدينة أولى</Base>
         <Base c="caption-svg" x={324} y={100}>مدينة ثانية</Base>
-        <Line x1={212} y1={124} x2={284} y2={124} strokeDasharray="6 4" />
+        <Wire x1={212} y1={124} x2={284} y2={124} strokeDasharray="6 4" />
         {BOX(158, 110, 54, "الفرع")}
         {BOX(280, 110, 86, "المقر الرئيسي")}
         <Base x={261} y={162}>الربط عبر خطوط</Base>

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { LearningVisualProps } from "../../types";
-import { Box, Cell, Frame, Group, Line, Link, Mid, Msg, Stroke, Txt } from "../../kit";
+import { Box, Cell, Frame, Group, Wire, Link, Mid, Msg, Stroke, Txt } from "../../kit";
 
 /**
  * «Phishing / Spoofing» (Book 791381, PDF 111) — book-level concepts only. Phishing: a fake-looking message or site
@@ -35,7 +35,7 @@ export default function PhishingVsSpoofing({ reducedMotion, ...svg }: LearningVi
           <Mid x={70} y={80} s={15}>رسالة مزيّفة</Mid>
         </g>
       ))}
-      <Line c="divider" x1={4} y1={106} x2={376} y2={106} />
+      <Wire c="divider" x1={4} y1={106} x2={376} y2={106} />
       {/* ── Spoofing — the sender wears a forged identity ── */}
       {row(112, "Spoofing", "تزييف الهوية لتبدو من جهة موثوقة", "المستقبِل", (
         <g>
