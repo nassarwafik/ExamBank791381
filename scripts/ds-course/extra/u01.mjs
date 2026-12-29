@@ -37,12 +37,6 @@ public static void PrintTo(int n)
     Console.Write(n + " ");
     PrintTo(n - 1);
 }`;
-const SUM_TO = `
-public static int SumTo(int n)
-{
-    if (n == 0) return 0;
-    return n + SumTo(n - 1);
-}`;
 const BOTH = `
 public static int Both(int n)
 {
