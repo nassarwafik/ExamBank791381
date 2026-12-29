@@ -70,8 +70,9 @@ describe("791381s m42 — exam preparation", () => {
       const found = [...t.text.map(s => s.text).join("").matchAll(/«([^»]+)»/g)].map(m => m[1]);
       expect(found.length, t.id).toBeGreaterThan(0);
       for (const f of found) expect(lessonTitles.has(f), t.id + " " + f).toBe(true);
-      if (!t.note!.startsWith("أسئلة: ")) continue;
-      for (const q of t.note!.slice("أسئلة: ".length).split(" · ")) { named++; expect(questions.has(q), t.id + " " + q).toBe(true); }
+      const asked = [...questions].filter(q => t.text.some(s => s.text.includes("[" + q + "]")));
+      expect(asked.length, t.id).toBe(t.text.map(s => s.text).join("").split("[بجروت").length - 1 + t.text.map(s => s.text).join("").split("[امتحان").length - 1);
+      named += asked.length;
     }
     expect(named).toBeGreaterThanOrEqual(50);
   });

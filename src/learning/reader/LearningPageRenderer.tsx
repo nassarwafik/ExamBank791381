@@ -360,7 +360,7 @@ function ListView({ block, bookPages }: { block: ListBlock; bookPages?: Activity
               {it.term && <span className="learning-reader-list-term">{it.term}</span>}
               <span className="learning-reader-list-text" dir={block.dir}><RichTextRenderer spans={it.text} /></span>
               {it.note && <span className="learning-reader-list-note">{it.note}</span>}
-              {it.pageId && bookPages?.title(it.pageId) && <button type="button" className="learning-reader-practice-reviewlink" onClick={() => bookPages.open(it.pageId!)}>افتح: {bookPages.title(it.pageId)}</button>}
+              {it.pageId && bookPages?.title(it.pageId) && <button type="button" className="learning-reader-practice-reviewlink" aria-label={"افتح الصفحة: " + bookPages.title(it.pageId)} onClick={() => bookPages.open(it.pageId!)}>افتح الصفحة</button>}
             </div>
           </li>
         ))}

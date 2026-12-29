@@ -19,7 +19,7 @@ const show = (pageId: string, open = vi.fn()) => {
 describe("a list item that opens a page", () => {
   it("shows the page's title and opens it", () => {
     const open = show("c-m01-l01-p02");
-    fireEvent.click(screen.getByRole("button", { name: "افتح: المنافذ" }));
+    fireEvent.click(screen.getByRole("button", { name: "افتح الصفحة: المنافذ" }));
     expect(open).toHaveBeenCalledWith("c-m01-l01-p02");
   });
   it("shows no button for a page the book does not have", () => {

@@ -533,7 +533,7 @@ export function activityDescriptor(block: ActivityBlock): ActivityDescriptor {
 // ────────────────────────────────────────────────────────────────────────────
 
 /** One item of a `list` block: an optional bold `term` (label) + structured `text`, never raw HTML. */
-/** `pageId` (SNET5): a page of the SAME course the item opens, checked by the validator; the Reader shows its title as a button. */
+/** `pageId` (SNET5): a page of the SAME course the item opens, checked by the validator; the Reader shows a button that names it. */
 export interface ListItem { id: string; term?: string; text: RichText; note?: string; pageId?: string }
 /**
  * A generic labelled/feature LIST — a titled set of items each with an optional term + a short body. It replaces
