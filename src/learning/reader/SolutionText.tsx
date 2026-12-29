@@ -13,12 +13,9 @@ export default function SolutionText({ text, pageId, blockId }: { text: string; 
       {parts.map((p, i) => {
         if (p.kind === "title") return <h4 key={i}>{p.text}</h4>;
         if (p.kind === "cases") return (
-          <div key={i} className="learning-reader-tablewrap">
-            <table className="learning-reader-table">
-              <thead><tr><th scope="col">التجربة</th><th scope="col">الناتج المتوقّع</th><th scope="col">ماذا تفحص؟</th></tr></thead>
-              <tbody>{p.rows.map((r, k) => <tr key={k}>{r.map((c, n) => <td key={n} dir={n < 2 ? (/[\u0621-\u064A]/.test(c) ? "auto" : "ltr") : undefined}>{c}</td>)}</tr>)}</tbody>
-            </table>
-          </div>
+          <ul key={i} className="learning-reader-cases">
+            {p.rows.map(([call, gives, why], k) => <li key={k}><code dir="ltr">{call}</code><span>الناتج المتوقّع: <bdi>{gives}</bdi></span><span>{why}</span></li>)}
+          </ul>
         );
         if (p.kind === "text") return <p key={i}>{p.text}</p>;
         const id = blockId + "-s" + parts.slice(0, i + 1).filter(x => x.kind === "code").length;

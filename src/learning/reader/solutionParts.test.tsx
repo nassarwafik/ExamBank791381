@@ -20,12 +20,12 @@ describe("CS4 — the worked solution of an explanation", () => {
       { kind: "title", text: "حل آخر" }, { kind: "text", text: "فكرة ثانية." }, { kind: "code", text: "int c;" }]);
     expect(solutionParts("```csharp\nint z;")).toEqual([{ kind: "code", text: "int z;" }]);
   });
-  it("lines of cases become one table: what to try, what it gives, what it tests", () => {
+  it("lines of cases become one list: what to try, what it gives, what it tests", () => {
     const text = SOLUTION + "\n### جرّب برنامجك على هذه الحالات\nنبدأ من `a`.\nF(0)\t0\tالصفر\nF(-2)\t-2\tعدد سالب";
     expect(solutionParts(text).slice(-2)).toEqual([{ kind: "text", text: "نبدأ من `a`." }, { kind: "cases", rows: [["F(0)", "0", "الصفر"], ["F(-2)", "-2", "عدد سالب"]] }]);
     const { container } = render(<SolutionText text={text} pageId="p" blockId="b" />);
-    expect([...container.querySelectorAll("tbody tr")].map(r => [...r.querySelectorAll("td")].map(c => c.textContent))).toEqual([["F(0)", "0", "الصفر"], ["F(-2)", "-2", "عدد سالب"]]);
-    expect(container.querySelector("tbody td")!.getAttribute("dir")).toBe("ltr");
+    expect([...container.querySelectorAll(".learning-reader-cases li")].map(c => c.textContent)).toEqual(["F(0)الناتج المتوقّع: 0الصفر", "F(-2)الناتج المتوقّع: -2عدد سالب"]);
+    expect(container.querySelector(".learning-reader-cases code")!.getAttribute("dir")).toBe("ltr");
   });
   it("shows a named region with its headings and left-to-right code", () => {
     const { container } = render(<SolutionText text={SOLUTION} pageId="p" blockId="b" />);
