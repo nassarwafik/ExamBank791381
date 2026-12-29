@@ -1,0 +1,271 @@
+"use strict";
+// Phase H1-2 (docs/enterprise-h1-2-index-safety-framework.md §5) — the FAULT AND RACE SCENARIO RUNNER of the index-safety framework.
+//
+// It replays a sequence of writer operations through an INDEX ADAPTER (the index under test: the reference model of this phase,
+// H1-3's real index later) over the in-memory container, one STORAGE STEP at a time:
+//
+//   • every storage call an operation makes (a read, a conditional write, a delete, a lock, an unlock, and each item or page of a
+//     listing) waits at a GATE; the runner releases one gated call at a time, so the writer's own steps and the index-update steps of
+//     several operations interleave in an order the schedule chooses — sequential, round robin, a seeded random order, or explicit
+//     phases that force one race;
+//   • a FAULT PLAN injects storage failures at chosen calls: a failed write, read or listing step (503), a lost response (the write is
+//     stored but the caller sees a time-out), an ETag conflict (a concurrent writer touched the blob just before a conditional write)
+//     and, by matching every write after the k-th one of an operation, a partial batch. A lock and an unlock are gated but NEVER
+//     faulted (lease refusal, expiry and a crash that keeps a lease are H1-3's: design record §13);
+//   • after EVERY step the comparator (api/src/lib/index-safety/membership-index-comparator.js) checks the candidate index against the
+//     ground truth of a full scan of the stored documents — the oracle reads the store directly, never through a gate or a fault.
+//
+// An adapter is { apply(container, op) → Promise, rebuild(container) → Promise, loadCandidate(memory) → candidate }. The runner knows
+// nothing about the index layout. Everything is deterministic: the same world, operations, schedule and faults give the same report.
+const { AsyncLocalStorage } = require("node:async_hooks");
+const { computeMembershipTruth, compareMembershipIndex } = require("../../../src/lib/index-safety/membership-index-comparator.js");
+const { USER_PREFIX, CLASS_PREFIX, createRng } = require("./world.js");
+
+function storageError(statusCode, code) {
+  const e = new Error(code);
+  e.statusCode = statusCode;
+  e.code = code;
+  return e;
+}
+
+/** setImmediate runs after every pending microtask: the in-memory container does no I/O, so every operation is then at a gate or done. */
+async function settle(rounds = 3) { for (let i = 0; i < rounds; i++) await new Promise(resolve => setImmediate(resolve)); }
+
+/**
+ * A fault plan. Each spec: { type, kind: "read" | "write" | "delete" | "list", prefix?, op?, nth? (1-based, among the calls it matches),
+ * times? (default 1; Infinity = every later match), rate? (a seeded probability instead of nth) }.
+ * Types: "fail" (503 before the call), "lostResponse" (the call happens, then a 500 time-out), "etagConflict" (a conditional write
+ * meets a blob a concurrent writer has just touched → 412 from the store itself). A listing step is named "list:<prefix>".
+ */
+function createFaultPlan(specs = [], seed = 1) {
+  const rng = createRng(seed);
+  const state = specs.map(spec => ({ spec, seen: 0, fired: 0 }));
+  const injected = [];
+  return {
+    injected,
+    take(opId, desc) {
+      for (const s of state) {
+        const { spec } = s;
+        if (spec.kind && spec.kind !== desc.kind) continue;
+        if (spec.prefix && !String(desc.name).startsWith(spec.prefix)) continue;
+        if (spec.op && spec.op !== opId) continue;
+        s.seen++;
+        const times = spec.times === undefined ? 1 : spec.times;
+        if (s.fired >= times) continue;
+        const hit = spec.rate !== undefined ? rng.next() < spec.rate : s.seen >= (spec.nth || 1);
+        if (!hit) continue;
+        s.fired++;
+        injected.push({ op: opId, kind: desc.kind, name: desc.name, type: spec.type });
+        return spec.type;
+      }
+      return null;
+    }
+  };
+}
+
+async function performWithFault(type, desc, perform, memory) {
+  if (!type) return perform();
+  if (type === "fail") throw storageError(503, "ServerBusy");
+  if (type === "lostResponse") { await perform(); throw storageError(500, "OperationTimedOut"); }
+  if (type === "etagConflict") {
+    const entry = memory.store.get(desc.name);
+    if (!entry) throw storageError(412, "ConditionNotMet");
+    memory.store.set(desc.name, { ...entry, etag: entry.etag + "-touched" });   // the same bytes under a new ETag: a concurrent write
+    return perform();
+  }
+  throw new Error("unknown fault type " + type);
+}
+
+/** The gate and the gated container: the same surface as the in-memory container, every call one scheduled step. */
+function createGatedStorage(memory, faults) {
+  const als = new AsyncLocalStorage();
+  const pending = [];
+  const base = memory.container;
+  async function step(desc, perform) {
+    const ctx = als.getStore();
+    if (!ctx) return perform();                                   // outside an operation (a rebuild between scenarios): not gated
+    const item = { opId: ctx.opId, desc, fault: null, release: null };
+    await new Promise(resolve => { item.release = resolve; pending.push(item); });
+    item.fault = desc.kind === "lock" || desc.kind === "unlock" ? null : faults.take(ctx.opId, desc);
+    return performWithFault(item.fault, desc, perform, memory);
+  }
+  const container = {
+    getBlobClient(name) {
+      const client = base.getBlobClient(name);
+      return {
+        download: () => step({ kind: "read", name }, () => client.download()),
+        getProperties: () => step({ kind: "read", name }, () => client.getProperties()),
+        deleteIfExists: options => step({ kind: "delete", name }, () => client.deleteIfExists(options)),
+        getBlobLeaseClient() {
+          const lease = client.getBlobLeaseClient();
+          return { acquireLease: () => step({ kind: "lock", name }, () => lease.acquireLease()), releaseLease: () => step({ kind: "unlock", name }, () => lease.releaseLease()) };
+        }
+      };
+    },
+    getBlockBlobClient(name) {
+      const client = base.getBlockBlobClient(name);
+      return { upload: (body, length, options) => step({ kind: "write", name }, () => client.upload(body, length, options)) };
+    },
+    // A listing: each listed item (for await) and each page (byPage) is one gated, faultable step, so a writer can create or delete a
+    // blob between two of them — a paged listing is not a snapshot — and a 503 can stop it part-way.
+    listBlobsFlat(options) {
+      const inner = base.listBlobsFlat(options);
+      const name = "list:" + String((options && options.prefix) || "");
+      return {
+        async *[Symbol.asyncIterator]() {
+          const it = inner[Symbol.asyncIterator]();
+          for (;;) { const r = await step({ kind: "list", name }, () => it.next()); if (r.done) return; yield r.value; }
+        },
+        byPage(pageOptions) {
+          const pages = inner.byPage(pageOptions);
+          return { next: () => step({ kind: "list", name }, () => pages.next()), [Symbol.asyncIterator]() { return this; } };
+        }
+      };
+    }
+  };
+  return { container, pending, runOp: (opId, fn) => als.run({ opId }, fn) };
+}
+
+/** The oracle: the full scan of the stored documents (parsed once per ETag) and the adapter's candidate, compared. */
+function createChecker(memory, adapter) {
+  const cache = new Map();
+  function records(prefix) {
+    const out = [];
+    for (const [name, entry] of memory.store) {
+      if (!name.startsWith(prefix) || !name.endsWith(".json")) continue;
+      let kept = cache.get(name);
+      if (!kept || kept.etag !== entry.etag) {
+        const id = name.slice(prefix.length, -".json".length);
+        let rec;
+        try { rec = { name, id, doc: JSON.parse(entry.content.toString("utf8")) }; } catch { rec = { name, id, unreadable: "unparseable JSON" }; }
+        kept = { etag: entry.etag, rec };
+        cache.set(name, kept);
+      }
+      out.push(kept.rec);
+    }
+    return out;
+  }
+  return () => compareMembershipIndex(computeMembershipTruth({ users: records(USER_PREFIX), classes: records(CLASS_PREFIX) }), adapter.loadCandidate(memory));
+}
+
+/** The order in which pending calls are released. */
+function createPicker(schedule, ops) {
+  const order = ops.map(op => op.id);
+  const position = id => order.indexOf(id);
+  let last = -1;
+  const roundRobin = list => {
+    const sorted = [...list].sort((a, b) => position(a.opId) - position(b.opId));
+    const next = sorted.find(p => position(p.opId) > last) || sorted[0];
+    last = position(next.opId);
+    return next;
+  };
+  if (schedule.kind === "seeded") { const rng = createRng(schedule.seed); return { pick: list => list[rng.int(list.length)], after: () => {} }; }
+  if (schedule.kind === "phases") {
+    // [{ op, until?: { kind, name } }] — prefer the phase's operation; the phase ends after that operation's step `until` (for example
+    // the write of its user document), or when it finished. A preferred operation that is blocked (a lock) lets the others run.
+    let phase = 0;
+    return {
+      pick: list => {
+        const current = schedule.phases[phase];
+        const want = current && list.find(p => p.opId === current.op);
+        return want || roundRobin(list);
+      },
+      after: (item, finished) => {
+        const current = schedule.phases[phase];
+        if (current && current.until && item.opId === current.op && item.desc.kind === current.until.kind && item.desc.name === current.until.name) phase++;
+        while (schedule.phases[phase] && finished.has(schedule.phases[phase].op)) phase++;
+      }
+    };
+  }
+  return { pick: roundRobin, after: () => {} };
+}
+
+/**
+ * Runs one scenario → a JSON-ready report. `ops` are the adapter's operations ({ id, type, … }); { type: "corrupt", name } is an
+ * external event the runner applies itself (a stored entry overwritten with bytes that are not JSON). `schedule`: { kind:
+ * "sequential" } (default), { kind: "roundRobin" }, { kind: "seeded", seed, concurrency }, { kind: "phases", phases }.
+ * `expect`: "ok" (default) asserts nothing itself — the caller reads `everyStepOk`, `firstViolation`, `final`.
+ */
+async function runScenario({ name, memory, adapter, ops, schedule = { kind: "sequential" }, faults = [], faultSeed = 1, maxSteps = 200000 }) {
+  const plan = createFaultPlan(faults, faultSeed);
+  const gated = createGatedStorage(memory, plan);
+  const check = createChecker(memory, adapter);
+  const picker = createPicker(schedule, ops);
+  const capacity = schedule.kind === "sequential" ? 1 : schedule.kind === "seeded" ? (schedule.concurrency || 3) : Infinity;
+  const queue = [...ops], live = new Set(), finished = new Set(), outcomes = {};
+  const summary = { steps: 0, okSteps: 0, exactSteps: 0, maxFalseNegatives: 0, maxFalsePositives: 0 };
+  const stepLog = [];
+  let firstViolation = null;
+  const observe = (at, report) => {
+    summary.steps++;
+    if (report.ok) summary.okSteps++;
+    if (report.exact) summary.exactSteps++;
+    summary.maxFalseNegatives = Math.max(summary.maxFalseNegatives, report.counts.falseNegatives);
+    summary.maxFalsePositives = Math.max(summary.maxFalsePositives, report.counts.falsePositives);
+    stepLog.push({ ...at, ok: report.ok, exact: report.exact, falseNegatives: report.counts.falseNegatives, falsePositives: report.counts.falsePositives, violations: report.counts.violations });
+    if (!report.ok && !firstViolation) firstViolation = { at, report };
+  };
+  const start = op => {
+    live.add(op.id);
+    gated.runOp(op.id, () => adapter.apply(gated.container, op)).then(
+      result => { outcomes[op.id] = { type: op.type, outcome: "applied", ...(result || {}) }; },
+      error => { outcomes[op.id] = { type: op.type, outcome: "failed", error: String((error && (error.code || error.name)) || "Error") }; }
+    ).finally(() => { live.delete(op.id); finished.add(op.id); });
+  };
+  const fill = () => {
+    while (queue.length && live.size < capacity) {
+      const op = queue.shift();
+      if (op.type === "corrupt") {
+        const entry = memory.store.get(op.name);
+        if (entry) memory.store.set(op.name, { ...entry, content: Buffer.from("{\"schemaVersion\":1,\"memberIds\":[", "utf8"), etag: entry.etag + "-corrupt" });
+        outcomes[op.id] = { type: op.type, outcome: entry ? "applied" : "failed" };
+        finished.add(op.id);
+        observe({ op: op.id, kind: "corrupt", name: op.name }, check());
+        continue;
+      }
+      start(op);
+    }
+  };
+  observe({ op: null, kind: "start", name: "" }, check());
+  fill();
+  await settle();
+  let stalled = 0;
+  while (summary.steps < maxSteps) {
+    if (!gated.pending.length) {
+      if (!live.size && !queue.length) break;
+      if (!live.size) { fill(); await settle(); continue; }
+      await settle();
+      if (!gated.pending.length && ++stalled > 50) throw new Error("scenario " + name + ": every live operation is blocked (deadlock)");
+      continue;
+    }
+    stalled = 0;
+    const item = picker.pick(gated.pending);
+    gated.pending.splice(gated.pending.indexOf(item), 1);
+    item.release();
+    await settle();
+    observe({ op: item.opId, kind: item.desc.kind, name: item.desc.name, fault: item.fault }, check());
+    picker.after(item, finished);
+    fill();
+    await settle();
+  }
+  const final = check();
+  return {
+    scenario: name,
+    everyStepOk: summary.okSteps === summary.steps,
+    summary,
+    firstViolation,
+    final,
+    steps: stepLog,
+    outcomes,
+    injected: plan.injected
+  };
+}
+
+/**
+ * The container to use OUTSIDE a scenario (a bootstrap or a repair between scenarios): every call passes straight through, from a
+ * test file. (The storage-names guard of the root suite records only what api/src code writes; the index layout of these tests is
+ * not part of the protection inventory, so it must never be written by an api/src frame on the raw in-memory container.)
+ */
+function plainContainer(memory) { return createGatedStorage(memory, createFaultPlan([])).container; }
+
+module.exports = { runScenario, createFaultPlan, createGatedStorage, createChecker, plainContainer, settle, storageError };
