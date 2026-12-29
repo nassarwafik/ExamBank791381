@@ -4,7 +4,7 @@ const {lockAnswers,finishRevisionAttempt,closeRequest}=require("../lib/tutoring-
 const {withObservability}=require("../lib/observability");
 const { requireTeacherSession } = require("../lib/teacher-session");
 const { requireCapability } = require("../lib/access/require-capability");   // Tadris+ P3-B
-const {getContainer,downloadJsonOrNull,listJson,mutateJsonWithRetry,StorageConflictError,mapConcurrent,getReadConcurrency}=require("../lib/platform-storage");
+const {getContainer,downloadJsonOrNull,mutateJsonWithRetry,StorageConflictError,mapConcurrent,getReadConcurrency}=require("../lib/platform-storage");
 // Phase 21G.0 — teacher tenancy: results of an assignment belong to the teacher of its class.
 const {tenantOf,classAccessible}=require("../lib/teacher-tenancy");
 const {recordAuditEvent}=require("../lib/audit-log");
@@ -23,6 +23,9 @@ const {syncAssessmentMedal}=require("../lib/achievement-feed");
 // Tadris+ P11-A — the gradebook population is the class's members INCLUDING the students the owner added to it (a shared class).
 // Tadris+ P11-B — «remindStudents» reaches them too (the notification center now serves shared classes).
 const {isStudentInClass}=require("../lib/class-membership");
+// Phase H1-1 (PF-06) — the class's member list still comes from EVERY user document, listed on every request; an unchanged document is
+// read from the shared ETag-verified cache instead of downloaded again (docs/enterprise-h1-1-teacher-reads-cache.md).
+const {listJsonCached}=require("../lib/classes-students-read-cache");
 // Phase 17C — a teacher-ended attempt records the official coding grading intent in the same CAS and dispatches after it.
 const {planCodingGrading,dispatchPlannedGrading,autoGradingPending,codingGradingStatus,teacherCodingSummary}=require("../lib/coding/official-grading");
 // Phase 17D-A — a server-derived AGGREGATE coding grading status per attempt ({pending,retryable,stale} counts, only while something
@@ -81,7 +84,7 @@ async function loadTarget(dl,c,id,studentId){
 }
 // `deps` is an optional dependency-injection seam for unit tests (production passes nothing).
 async function handler(request,deps={},obs=null){
- const gradeFn=deps.gradeExam||gradeExam,authFn=requireTeacherSession,getC=deps.getContainer||getContainer,dl=deps.downloadJsonOrNull||downloadJsonOrNull,ls=deps.listJson||listJson,mut=deps.mutateJsonWithRetry||mutateJsonWithRetry,rec=deps.recordAuditEvent||recordAuditEvent;
+ const gradeFn=deps.gradeExam||gradeExam,authFn=requireTeacherSession,getC=deps.getContainer||getContainer,dl=deps.downloadJsonOrNull||downloadJsonOrNull,ls=deps.listJson||listJsonCached,mut=deps.mutateJsonWithRetry||mutateJsonWithRetry,rec=deps.recordAuditEvent||recordAuditEvent;
  try{const auth=await authFn(request, deps);if(!auth.ok)return auth.response;const capabilityDenial=await requireCapability(auth, "assignment-results.js", request.method==="GET"?"GET":"*", deps, obs);if(capabilityDenial)return capabilityDenial;const c=getC();
   if(request.method==="GET"){
    const u=new URL(request.url),id=String(u.searchParams.get("assignmentId")||"");if(!id)return {status:400,jsonBody:{ok:false,error:"assignmentId is required."}};const a=await dl(c,AP+id+".json");if(!a||!(await classAccessible(n=>dl(c,n),a.classId,tenantOf(auth.user))))return {status:404,jsonBody:{ok:false,error:"الواجب غير موجود."}};
