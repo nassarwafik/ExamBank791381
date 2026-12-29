@@ -115,7 +115,7 @@ export default function LearningPageRenderer({ header, body, activity, training,
   }
 
   return (
-    <article className="learning-reader-page" aria-labelledby="learning-reader-page-title" {...themeAttrs}>
+    <article className={"learning-reader-page" + (isCalmPage(header.courseId, body) ? " is-calm" : "")} aria-labelledby="learning-reader-page-title" {...themeAttrs}>
       <header className="learning-reader-pagehead">
         {/* Phase L.1 — the kicker names the unit (the Reader's toolbar already names the book), the context line the lesson. */}
         <p className="learning-reader-kicker">{header.moduleTitle}</p>
@@ -141,6 +141,14 @@ export default function LearningPageRenderer({ header, body, activity, training,
       </div>
     </article>
   );
+}
+
+/** CS5 (docs/enterprise-cs5-reader-cs-books.md) — a page of the C# books that holds ONLY added blocks says so once, in its head («إثراء
+ *  تعليمي» / «تدريبات تفاعلية»): its text, code and tables are then drawn on the page itself, not each in a tinted box with the same tag.
+ *  The tags stay in the document for assistive technology; a page that mixes the book with additions keeps every box. */
+const CALM_COURSES: ReadonlySet<string> = new Set(["899371", "899371b"]);
+function isCalmPage(courseId: string, body: ReaderPageBody): boolean {
+  return CALM_COURSES.has(courseId) && body.kind === "ready" && body.page.blocks.length > 0 && body.page.blocks.every(b => b.origin === "teacher-enrichment");
 }
 
 /** Phase L.1 — the source reference (PDF pages, printed page) is traceability, not reading: it stays one click away under
