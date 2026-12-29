@@ -77,7 +77,7 @@
 }
 
 /* DS5: the shared small button is 34 px where the pointer is a mouse; on a touch tablet these stay a full target */
-@media (pointer: coarse) { .learning-activity .learning-activity-ctl { min-height: 44px; } }
+@media (pointer: coarse) { .learning-activity .learning-activity-ctl { min-height: 44px; } .learning-activity .eb-button { min-height: 44px; } }
 
 .learning-activity-expand {
   min-height: 44px;
