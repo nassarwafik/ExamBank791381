@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
-import { sanitizeExamForStudent, sanitizeQuestionForStudent, sanitizePartForStudent, sanitizeOptionForStudent, sanitizeFieldForStudent, projectExamMetadataForStudent } from "../src/lib/student-exam-sanitize.js";
+import { sanitizeExamForStudent, sanitizeQuestionForStudent, sanitizePartForStudent, sanitizeOptionForStudent, sanitizeFieldForStudent, projectExamMetadataForStudent, isStudentHiddenKey } from "../src/lib/student-exam-sanitize.js";
 
 // SAN1 (docs/enterprise-san1-student-copy-allowlist.md) — the student copy keeps only what the student views need, on every node
 // level: question, compound part, option, field, field option, section, image, the exam root and its metadata, and the content of a
@@ -12,7 +12,8 @@ const { corpusEntries, byteHash, DELIVERIES, repo } = require_("./helpers/studen
 
 // Teacher-side keys outside `answer`, in common spellings.
 const HIDDEN_KEYS = ["feedback", "hints", "accepted", "acceptedAnswers", "accepted_answers", "acceptableAnswers", "correctFeedback", "incorrectFeedback",
-  "explanation", "Explanation", "rationale", "explain", "correctAnswer", "correct_answer", "teacherAnswer", "answerText", "solutionSteps", "markingScheme", "modelAnswer"];
+  "explanation", "Explanation", "rationale", "explain", "correctAnswer", "correct_answer", "teacherAnswer", "answerText", "solutionSteps", "markingScheme", "modelAnswer",
+  "acceptableValues", "markingNotes"];
 // The value shapes they come in: plain text, a list of alternatives, an object whose own keys look innocent.
 const SHAPES = { text: m => m, list: m => [m, m + "-ALT"], object: m => ({ text: m, items: [m] }) };
 
@@ -36,6 +37,16 @@ const LEVELS = {
   "part option": (k, v) => structured([compound({}, { [k]: v })]),
   "section": (k, v) => structured([mcq()], { [k]: v }),
   "exam root": (k, v) => ({ ...structured([mcq()]), [k]: v }),
+  // RF1: under an innocent name at the exam root, in the section's allow-listed keys, in a table's rows, a CLI block and a word bank.
+  "exam root (nested)": (k, v) => ({ ...structured([mcq()]), appendix: { q1: { [k]: v } } }),
+  "section (allowed key, nested)": (k, v) => structured([mcq()], { gradingPolicy: { [k]: v } }),
+  "section (unknown object)": (k, v) => structured([mcq()], { notes: { [k]: v, text: "x" } }),
+  "table rows": (k, v) => structured([{ examQuestionId: "t1", presentationType: "tableFill", text: "أكمل", marks: 2, tableHeaders: [{ text: "h", [k]: v }],
+    tableRows: [{ cells: ["1", ""], [k]: v }], fields: [{ id: "c1", row: 0, column: 1 }], answer: {} }]),
+  "legacy CLI / word bank": (k, v) => flat([mcq({ cli: { prompt: "$", [k]: v }, wordBank: [{ word: "w", [k]: v }] })]),
+  "option value (object)": (k, v) => structured([mcq({}, { value: { v: "a", [k]: v }, label: { t: "A", [k]: v } })]),
+  "field placement (object)": (k, v) => structured([fieldsQ({ row: { [k]: v }, statement: { [k]: v } })]),
+  "nested compound part": (k, v) => structured([compound({ parts: [{ id: "pp", type: "shortAnswer", text: "فرعي", marks: 1, [k]: v, options: [{ text: "o", [k]: v }] }] })]),
   "type config item": (k, v) => structured([{ examQuestionId: "m1", presentationType: "matrix", questionTypeVersion: 1, text: "م", marks: 2,
     matrix: { rows: [{ id: "r1", label: "x", [k]: v }], columns: [{ id: "c1", label: "y" }] }, answer: { correctColumnByRow: { r1: "c1" } } }]),
   "question image": (k, v) => structured([mcq({ image: { exists: true, visible: true, assets: [{ dataUrl: "data:image/png;base64,AA==", [k]: v }], [k]: v } })])
@@ -48,7 +59,7 @@ describe("SAN1 — no teacher-side key reaches the student copy, at any node lev
         it(level + " · " + key + " · " + shape, () => {
           const marker = "SAN1-LEAK-" + key;
           const exam = build(key, value(marker));
-          for (const options of [undefined, { activityContext: "training" }]) {
+          for (const options of Object.values(DELIVERIES)) {   // exam, training and the parametric attempt every started exam runs with
             const text = JSON.stringify(sanitizeExamForStudent(exam, options));
             expect(text).not.toContain(marker);
           }
@@ -91,6 +102,41 @@ describe("SAN1 — no teacher-side key reaches the student copy, at any node lev
     expect(JSON.stringify(sanitizeQuestionForStudent({ examQuestionId: "q", presentationType: "shortAnswer", text: "t", marks: 1, acceptedAnswers: ["SAN1-D6"] }))).not.toContain("SAN1-D6");
     expect(sanitizeOptionForStudent("plain")).toBe("plain"); expect(sanitizeFieldForStudent(null)).toBe(null);
   });
+
+  it("an allow-listed option / field key keeps only a plain value: an object or a list there is dropped (RF1)", () => {
+    expect(sanitizeOptionForStudent({ text: "a", value: { v: "a" }, label: ["SAN1-D7"], order: 1, number: null })).toEqual({ text: "a", order: 1, number: null });
+    expect(sanitizeFieldForStudent({ id: "f", row: { r: 0 }, column: [1], statement: "s", options: "SAN1-D8" })).toEqual({ id: "f", statement: "s" });
+  });
+
+  it("a section keeps its allow-listed keys with the shapes the renderers read, and nothing else (RF1)", () => {
+    const sec = sanitizeExamForStudent({ examId: "e", title: "t", sections: [{ id: "s1", title: "S", instructions: "i", gradingPolicy: "all", maxMarks: 4, requiredAnswers: null,
+      answerUnit: "part", order: 1, weight: 2, sectionId: "x", notes: { text: "SAN1-C1" }, extra: "SAN1-C2", questions: [mcq()] },
+    { id: 2, title: { text: "SAN1-C3" }, gradingPolicy: ["SAN1-C4"], answerUnit: "SAN1-C5", maxMarks: "SAN1-C6", questions: [] }] }).sections;
+    expect(Object.keys(sec[0])).toEqual(["id", "title", "instructions", "gradingPolicy", "maxMarks", "requiredAnswers", "answerUnit", "order", "weight", "sectionId", "questions"]);
+    expect(sec[1]).toEqual({ id: 2, questions: [] });
+    expect(JSON.stringify(sec)).not.toMatch(/SAN1-C\d/);
+  });
+
+  it("an image and its assets keep only the media fields the renderers read (RF1)", () => {
+    const q = sanitizeQuestionForStudent(mcq({ image: { exists: true, visible: true, origin: "uploaded", note: "SAN1-I1", caption: { text: "SAN1-I2" },
+      assets: [{ id: "a", origin: "bank", blobName: "b.png", contentType: "image/png", dataUrl: "data:image/png;base64,AA==", alt: "SAN1-I3", meta: { text: "SAN1-I4" } }] } }));
+    expect(q.image).toEqual({ exists: true, visible: true, origin: "uploaded", assets: [{ id: "a", origin: "bank", blobName: "b.png", contentType: "image/png", dataUrl: "data:image/png;base64,AA==" }] });
+  });
+
+  it("the exam root is an allow-list: unknown keys and the authoring residue of a flat exam never reach a student (RF1, F3)", () => {
+    const exam = { ...flat([mcq()]), originalRequest: "SAN1-R1", plan: { topics: ["SAN1-R2"] }, summary: { topics: { x: 1 }, note: "SAN1-R3" }, warnings: ["SAN1-R4"],
+      keyTable: { q1: "SAN1-R5" }, notes: "SAN1-R6", presentationTheme: { x: "SAN1-R7" }, status: "final", totalMarks: 2, revisionHistory: ["SAN1-R8"] };
+    const out = sanitizeExamForStudent(exam);
+    expect(Object.keys(out)).toEqual(["examId", "title", "schemaVersion", "questions", "status", "totalMarks", "revisionHistory"]);
+    expect(out.revisionHistory).toEqual([]);
+    expect(JSON.stringify(out)).not.toMatch(/SAN1-R\d/);
+    expect(sanitizeExamForStudent({ ...flat([]), presentationTheme: "cards" }).presentationTheme).toBe("cards");
+  });
+
+  it("the student-copy policy names the five extra families on top of the secret-key policy, any spelling", () => {
+    for (const k of ["feedbackText", "Accepted", "acceptable_values", "EXPLAIN", "marking-notes", "correct", "hint", "key"]) expect(isStudentHiddenKey(k), k).toBe(true);
+    for (const k of ["text", "label", "options", "presentation", "title", "notes", "teacherName".slice(7)]) expect(isStudentHiddenKey(k), k).toBe(false);
+  });
 });
 
 describe("SAN1 — exam metadata: an allow-list on the pre-start / paused screen, the student-copy policy in the started exam", () => {
@@ -113,9 +159,11 @@ describe("SAN1 — exam metadata: an allow-list on the pre-start / paused screen
 
   it("the started exam drops provenance, authoring history and every teacher-side key; other display metadata keeps its earlier contract", () => {
     const out = sanitizeExamForStudent(assignment().examSnapshot);
-    expect(out.metadata).toEqual({ ...kept, teacherName: "SAN1-M6", notes: { text: "SAN1-M7" }, semester: 2 });
-    for (const m of ["SAN1-M1", "SAN1-M2", "SAN1-M3", "SAN1-M4", "SAN1-M5"]) expect(JSON.stringify(out)).not.toContain(m);
-    expect(JSON.stringify(sanitizeExamForStudent({ ...structured([mcq()]), metadata: { feedback: "SAN1-M9", note: { explanation: "SAN1-M10", ok: 1 } } }).metadata)).toBe(JSON.stringify({ note: { ok: 1 } }));
+    expect(out.metadata).toEqual({ ...kept, teacherName: "SAN1-M6", semester: 2 });   // RF1: a non-header key keeps a plain value only
+    for (const m of ["SAN1-M1", "SAN1-M2", "SAN1-M3", "SAN1-M4", "SAN1-M5", "SAN1-M7"]) expect(JSON.stringify(out)).not.toContain(m);
+    expect(sanitizeExamForStudent({ ...structured([mcq()]), metadata: { feedback: "SAN1-M9", note: { explanation: "SAN1-M10", ok: 1 }, presentationNote: "يظهر", flag: true } }).metadata)
+      .toEqual({ presentationNote: "يظهر", flag: true });
+    expect(sanitizeExamForStudent({ ...structured([mcq()]), metadata: { school: { answer: "SAN1-M11" }, teacherName: ["SAN1-M12"], subject: "حاسوب" } }).metadata).toEqual({ subject: "حاسوب" });
     expect("metadata" in sanitizeExamForStudent(structured([mcq()]))).toBe(false);
   });
 
@@ -158,6 +206,15 @@ describe("SAN1 — the assistant's similarity walker never reads `accepted` or `
     for (const m of ["SAN1-W1", "SAN1-W2", "SAN1-W3", "SAN1-W4"]) expect(copy).toContain(m);
     const stem = stemOfQuestion(question, "training");
     expect(stem).toContain("نص السؤال"); expect(stem).toContain("الخطوة العامة");
+    expect(stem).not.toMatch(/SAN1-W\d/);
+  });
+
+  it("the walker shares the student-copy policy: feedback / marking / explain text inside an approved activity config is never compared (RF1)", () => {
+    const q = { ...question, activity: { ...activity, config: { feedbackText: { text: "SAN1-W7" }, markingNotes: { text: "SAN1-W8" }, explain: { text: "SAN1-W9" },
+      acceptableValues: { text: "SAN1-W10" }, steps: [{ title: "الخطوة العامة" }] } } };
+    for (const k of ["feedbackText", "markingNotes", "explain", "acceptableValues"]) expect(notRead(k), k).toBe(true);
+    const stem = stemOfQuestion(q, "training");
+    expect(stem).toContain("الخطوة العامة");
     expect(stem).not.toMatch(/SAN1-W\d/);
   });
 
