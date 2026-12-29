@@ -1,5 +1,5 @@
 // إثراء الوحدة 7 — نجاعة عمليات شجرة البحث، بناء شجرة قصيرة، الحذف الصعب، إعادة بناء شجرة عادية، والملخّص (ليس من الكتاب).
-import { XP, XH, XTABLE, XNOTE, XTIP, XREM, XLIST, XOL, XCS, TRACE, FIG, GROWTH, MC, SHORT, ORDER, CLASSIFY, ADD, proved, treeOf } from "../dsl.mjs";
+import { XP, XH, XTABLE, XNOTE, XREM, XLIST, XOL, XCS, TRACE, FIG, GROWTH, MC, SHORT, ORDER, CLASSIFY, ADD, proved, treeOf } from "../dsl.mjs";
 import { COPY_TREE } from "./u06.mjs";
 
 const print = call => "\nConsole.Write(" + call + ");";
