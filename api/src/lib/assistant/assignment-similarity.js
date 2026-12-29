@@ -44,7 +44,7 @@ const { studentClasses, openClasses, CLOCK_MARGIN_MS, MIN_TRUSTED_NOW_MS, MAX_TR
 const { prepareQuestion, prepareUnit, unitMatches, normalizedLengthWithin } = require("./similarity-text");
 const { isSecretConfigKey } = require("../secret-key-policy");
 // RF3: the student's own projection — pure (no storage, no network); its closure is pinned by api/tests/assistant-guard-h73.test.js
-const { sanitizeExamForStudent, sanitizeQuestionForStudent } = require("../student-exam-sanitize");
+const { sanitizeExamForStudent, sanitizeQuestionForStudent, isStudentHiddenKey } = require("../student-exam-sanitize");
 
 const SIMILAR_CODE = "ASSISTANT_SIMILAR_TO_ASSIGNMENT";
 const UNKNOWN_CODE = "ASSISTANT_UNAVAILABLE";
@@ -85,11 +85,12 @@ const MAX_DEPTH = 16;
 const NEVER_SHOWN_KEYS = new Set(["hiddenTests", "comparator", "gradingMode", "compileErrorPolicy", "scoringPolicy", "pattern", "patterns", "regex", "regexes", "acceptedPatterns", "gradingPattern", "id", "ids", "testId", "questionId", "weight", "weights"]);
 /**
  * RF2 — the key side, NEVER read (owner decision 2026-12-28): the answer object and every answer key, solution, explanation, hint, note
- * and feedback, by name — besides every key the student sanitizer's secret-key policy names (isSecretConfigKey: the answer, correct,
- * solution, hint, teacher, scoring, grading, rationale, explanation, expected and rubric families, case and separators ignored).
+ * and feedback, by name — besides every key the student sanitizer's student-copy policy names (isStudentHiddenKey: the secret-key
+ * policy's answer, correct, solution, hint, teacher, scoring, grading, rationale, explanation, expected and rubric families, plus the
+ * feedback, accepted, acceptable, explain and marking families, case and separators ignored) — the same policy as the student copy.
  */
 const KEY_SIDE_KEYS = new Set(["answer", "answers", "explanation", "rationale", "solution", "solutions", "modelAnswer", "referenceSolutions", "referenceSolution", "expectedAnswer", "expectedOutput", "correctText", "answerKey", "hint", "hints", "teacherNote", "feedback", "workedSolution", "accepted", "targetState", "solutionReplay", "codingGrading", "gradingKey", "answerHash", "rubric", "rubricAwards", "aiInstruction", "history", "redoStack"]);
-const notRead = key => NEVER_SHOWN_KEYS.has(key) || KEY_SIDE_KEYS.has(key) || isSecretConfigKey(key);
+const notRead = key => NEVER_SHOWN_KEYS.has(key) || KEY_SIDE_KEYS.has(key) || isSecretConfigKey(key) || isStudentHiddenKey(key);
 
 /** The keys whose strings are the task as the student sees it (the question, its options and parts, its code). */
 const STEM_KEYS = new Set(["text", "prompt", "stem", "question", "instructions", "content", "code", "label", "title", "template", "starterCode", "caption", "options", "choices", "items"]);
