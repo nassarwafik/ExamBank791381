@@ -3,12 +3,13 @@ import { IconCheck, IconClose } from "../../icons";
 import { hintLadder, isStructuredKind, type PracticeQuestion } from "../content/types";
 import StructuredPracticeInput, { type PartVerdict } from "./StructuredPracticeInput";
 import ChoiceText from "./ChoiceText";
+import { lazyWithRetry } from "../../lazyWithRetry";
 import { splitSolution } from "./splitSolution";
 import { localEvaluator, revealNextHint, INITIAL_FEEDBACK_STATE, type LearningFeedbackState, type LearningResponse } from "../practice/evaluator";
 import { practiceQuestionKey } from "../study/eligibility";
 import type { StudyAttemptResponse, StudyHost, StudyReveal } from "../study/types";
 
-const SolutionText = lazy(() => import("./SolutionText"));
+const SolutionText = lazy(lazyWithRetry(() => import("./SolutionText"), "reader-solution"));
 
 /** A server check of one answer (L.6b): in flight, answered, or not reachable (never shown as a wrong answer). */
 type ServerCheck = { stamp: string; kind: "pending" } | { stamp: string; kind: "done"; r: StudyAttemptResponse } | { stamp: string; kind: "error" };
