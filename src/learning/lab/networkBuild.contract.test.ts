@@ -36,10 +36,14 @@ const keyOf = (b: SimulationBlock) => networkBuildKey(b) as Extract<StudyActivit
 const answer = (config: unknown, actions: unknown[] = []) => ({ kind: "network-build", config, actions });
 const EMPTY = { v: 2, devices: [], links: [] };
 
+/** Extra practice of the NET programme (docs/enterprise-net5-practice.md): judged by the server like the others, but it earns no study points. */
+const EXTRA_PRACTICE = ["m08-l03-p01-x04", "m09-l03-p01-x01", "m10-l02-p01-x04"];
+
 describe("every authored «ابنِ الشبكة» exercise is valid and proven by the real judge", () => {
   it("the exercises of 791381 (m29, m30), 791381s (m37, m38) and the Bagrut book 791381b (BGB3), all checked on the server; all of them study activities (791381 / 791381s: owner decision 2026-11-26; 791381b: owner decision 2026-12-14, §12.10)", async () => {
     const builds = await allBuilds();
-    expect(builds.map(b => b.id)).toEqual(["m29-l01-p01-build-lan", "m29-l01-p02-build-vlan", "m29-l02-p01-build-router", "m29-l02-p02-build-roas", "m29-l03-p01-build-dhcp", "m29-l03-p02-build-wifi", "m29-l03-p03-build-web",
+    expect(builds.map(b => b.id).filter(id => EXTRA_PRACTICE.includes(id)).sort()).toEqual(EXTRA_PRACTICE);
+    expect(builds.map(b => b.id).filter(id => !EXTRA_PRACTICE.includes(id))).toEqual(["m29-l01-p01-build-lan", "m29-l01-p02-build-vlan", "m29-l02-p01-build-router", "m29-l02-p02-build-roas", "m29-l03-p01-build-dhcp", "m29-l03-p02-build-wifi", "m29-l03-p03-build-web",
       // 791381 m30 (owner decision 2026-11-26): eight LAB-mode exercises (WAN, routing, ACL, NAT, IPv6)
       "m30-l01-p01-build-static", "m30-l01-p02-build-rip", "m30-l01-p03-build-ospf", "m30-l01-p04-build-eigrp", "m30-l02-p01-build-acl-standard", "m30-l02-p02-build-acl-extended", "m30-l03-p01-build-pat", "m30-l03-p02-build-ipv6",
       // 791381s m37 (owner decision 2026-11-26): seven more, a step deeper
@@ -57,8 +61,9 @@ describe("every authored «ابنِ الشبكة» exercise is valid and proven 
       "m10-l02-p07-b02", "m10-l03-p02-b02", "m10-l03-p03-b02", "m10-l03-p07-b02", "m11-l03-p01-b04", "m11-l03-p05-b02", "m11-l03-p06-b05", "m11-l03-p08-b02"]);
     for (const b of builds) {
       expect(checkActivityOf(b), b.id).not.toBeNull();
-      expect(studyActivityOf(b), b.id).not.toBeNull();
-      expect(checkActivityOf(b)?.study, b.id).toBe(true);
+      const extra = EXTRA_PRACTICE.includes(b.id);
+      expect(studyActivityOf(b) === null, b.id).toBe(extra);
+      expect(checkActivityOf(b)?.study, b.id).toBe(!extra);
     }
   });
   it("the empty network reaches no goal; the authored solution reaches every goal", async () => {

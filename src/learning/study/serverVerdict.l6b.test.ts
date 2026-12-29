@@ -10,6 +10,9 @@ import { practiceQuestionKey, practiceTableKey, type StudyActivityKey } from "./
 // @ts-expect-error — the API handler and fixture are untyped CommonJS modules, used here on purpose to run the real server.
 import { handler } from "../../../api/src/functions/learning-study.js";
 import { createMemoryContainer } from "../../../api/tests/fixtures/memory-container.js";
+import { EXTRAS } from "../content/791381/extra";
+/** Practice the NET programme added (docs/enterprise-net5-practice.md): judged by the server, never a study point — so the study counts below stay as they were. */
+const ADDED = EXTRAS.flatMap(x => x.blocks).filter(b => b.type === "practice" || b.type === "practice-table" || (b.type === "simulation" && b.simulationType === "network-build"));
 
 const C = "791381";
 type Checkable = { pageId: string; moduleId: string; block: ContentBlock; key: StudyActivityKey };
@@ -69,11 +72,12 @@ function server(visible: string[]) {
 describe("L.6b — the server's verdict and feedback for every exercise of the book", () => {
   it("every checkable block (479): wrong → the wrong message + hints; right → the right message + explanation; self-checks answered, never recorded", async () => {
     const all = await checkables();
-    expect(all).toHaveLength(479);
+    const added = ADDED.filter(b => b.type !== "simulation").length;
+    expect(all).toHaveLength(479 + added);
     const { ctx, attempt } = server([...COURSE_CONTENT_MODULE_IDS[C]]);
     let selfChecks = 0;
     for (const a of all) {
-      const fb = a.block.type === "practice" ? a.block.question.feedback : undefined;
+      const fb = a.block.type === "practice" ? a.block.question.feedback : a.block.type === "practice-table" ? a.block.feedback : undefined;
       const no = await attempt({ pageId: a.pageId, activityId: a.block.id, response: wrong(a.key) });
       expect(no.status, a.block.id).toBe(200);
       expect(no.jsonBody.correct, a.block.id).toBe(false);
@@ -87,7 +91,7 @@ describe("L.6b — the server's verdict and feedback for every exercise of the b
       expect(ok.jsonBody.study, a.block.id).toBe(!selfCheck);
       if (selfCheck) { selfChecks++; expect(ok.jsonBody.persisted).toBe(false); }
     }
-    expect(selfChecks).toBe(4);
+    expect(selfChecks).toBe(4 + added);
     const stored = (ctx as { getJson: (n: string) => { pages: Record<string, { completed: Record<string, string> }> } }).getJson("platform/learning-study/u1.json");
     expect(Object.values(stored.pages).reduce((n, p) => n + Object.keys(p.completed).length, 0)).toBe(475);   // the study activities only
   }, 60000);
