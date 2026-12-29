@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { trackerGet, trackerPost, remindStudents } from "./api";
 import { fmtDate, stagesByGroup } from "./helpers";
 import { STAGE_STATUS_ORDER, STAGE_STATUS_TONE, STAGE_STATUS_CLASS, stageStatusLabel, normalizeStageStatus, toneForTrack } from "./teacherPresentation";
@@ -141,7 +141,7 @@ function boardOf(detail: StudentDetail, studentId: string, name: string): Board 
 
 export default function ProjectStudentDetail({ token, projectCode, classId, studentId, tracks, onBack, onChanged, onReadyChanged, evaluationFocusSeq = 0, evaluationQueue = null, onEvaluationQueueMove, onEvaluationComplete, onEvaluationQueueFinish, onEvaluationQueueReturnToTerminal, siblings = null, onOpenSibling }: Props) {
   const [detail, setDetail] = useState<StudentDetail | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);                               // a selection is loaded as soon as it is shown
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   // Tadris+ P8-B1b — without projects.tracker.manage (every write of /api/project-tracker) the profile is read only, exactly as an
@@ -163,8 +163,7 @@ export default function ProjectStudentDetail({ token, projectCode, classId, stud
   const noteRef = useRef<HTMLTextAreaElement | null>(null);
   // The selection every queued write belongs to; a write or response for another selection is dropped.
   const contextKey = projectCode + "|" + classId + "|" + studentId;
-  const contextRef = useRef(contextKey);
-  contextRef.current = contextKey;
+  const contextRef = useRef(contextKey);                                       // follows `contextKey` once a selection is committed (below)
   const queue = useRef<Promise<void>>(Promise.resolve());
   const pendingRef = useRef<Set<string>>(new Set());
   // Stale-selection guard: only the LATEST requested (project, class, student) may populate the view — a slow
@@ -173,15 +172,19 @@ export default function ProjectStudentDetail({ token, projectCode, classId, stud
   // Phase 9E — the focus request: which stage's score input to focus once it is rendered, and which drill seq was
   // already consumed (a seq is applied once; the same seq never re-focuses, a new seq for the same student does).
   const [focusStageId, setFocusStageId] = useState("");
-  const appliedFocusSeq = useRef(0);
-  // The (project, class, student) `detail` was actually fetched for. Between a selection change and the effect that
-  // resets the view, React renders once with the NEW ids and the OLD detail; every 9E/9F decision below therefore
-  // requires `loadedContextKey === contextKey`, so a previous student's evaluation can never be read as the current one.
+  const [appliedFocusSeq, setAppliedFocusSeq] = useState(0);
+  // The (project, class, student) `detail` was actually fetched for. On a selection change the component body first runs
+  // once with the NEW ids and the OLD detail (that pass resets the view below and is never committed); every 9E/9F decision
+  // below therefore requires `loadedContextKey === contextKey`, so a previous student's evaluation can never be read as the current one.
   const [loadedContextKey, setLoadedContextKey] = useState("");
 
-  async function load() {
-    const seq = ++requestSeq.current, requestedContextKey = contextKey;
+  // «إعادة المحاولة» and the re-read after a save; a new selection starts in the loading state already (below).
+  function load() {
     setLoading(true); setError("");
+    return fetchDetail();
+  }
+  async function fetchDetail() {
+    const seq = ++requestSeq.current, requestedContextKey = contextKey;
     try {
       const r = await trackerGet<StudentDetail>(token, projectCode, "student", { classId, studentId });
       if (seq !== requestSeq.current || requestedContextKey !== contextRef.current) return;
@@ -190,14 +193,23 @@ export default function ProjectStudentDetail({ token, projectCode, classId, stud
     finally { if (seq === requestSeq.current) setLoading(false); }
   }
   // A new (project, class, student) starts clean: no detail, no dialog, no drafts, no row errors, no queued busy state.
-  function resetSelection() {
+  // The state is reset while rendering the new selection, so the previous selection's view is never committed for it;
+  // the refs follow when that selection is committed, before any event handler or effect of it can run.
+  const [selection, setSelection] = useState({ projectCode, classId, studentId });
+  if (selection.projectCode !== projectCode || selection.classId !== classId || selection.studentId !== studentId) {
+    setSelection({ projectCode, classId, studentId });
     setDetail(null); setLoadedContextKey(""); setDetailsFor(""); setHistory(null); setScoreDrafts({}); setDoneDrafts({}); setNoteDrafts({}); setRowErrors({}); setPending({}); setNotice(""); setError("");
+    setLoading(true);                                                          // its profile is requested by the effect below
     setFocusStageId("");                                                       // a pending focus never carries over to another selection
-    pendingRef.current = new Set();
-    setSaving(false); savingRef.current = false;                               // a bulk save of the previous selection no longer holds this one's fields
+    setSaving(false);                                                          // a bulk save of the previous selection no longer holds this one's fields
   }
+  useLayoutEffect(() => {
+    contextRef.current = contextKey;
+    pendingRef.current = new Set();
+    savingRef.current = false;
+  }, [contextKey]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { resetSelection(); void load(); }, [classId, studentId, projectCode]);
+  useEffect(() => { void fetchDetail(); }, [classId, studentId, projectCode]);
   useEffect(() => { headingRef.current?.focus(); }, [studentId]);
 
   const focusMode = evaluationFocusSeq > 0;
@@ -213,13 +225,12 @@ export default function ProjectStudentDetail({ token, projectCode, classId, stud
   // Phase 9E — apply the drill seq ONCE, only after THIS selection's detail arrived (`detail` is set solely by the
   // latest request, so a stale student response can never aim the focus at the new student). Read-only profiles have
   // no input to focus; a fully graded project has nothing to focus (the banner says so).
-  useEffect(() => {
-    if (!focusMode || evaluationFocusSeq === appliedFocusSeq.current || !detail || !detailIsCurrent) return;
-    appliedFocusSeq.current = evaluationFocusSeq;                              // consumed ONLY against this selection's own detail
+  // Decided while rendering, so the stage's track and the focus request are part of the same commit.
+  if (focusMode && evaluationFocusSeq !== appliedFocusSeq && detail && detailIsCurrent) {
+    setAppliedFocusSeq(evaluationFocusSeq);                                    // consumed ONLY against this selection's own detail
     const stage = firstUngraded(evaluation);
     if (stage && !(detail.readOnly || locked)) focusStage(stage);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [evaluationFocusSeq, detail, detailIsCurrent]);
+  }
   // Phase 9F — tell the session owner when the SERVER says this student is fully graded (after load or after a save);
   // reported at most once per selection, never triggers navigation (the teacher moves on by pressing the CTA).
   const completeReported = useRef("");
