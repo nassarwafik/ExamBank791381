@@ -8,6 +8,7 @@
 //   prove: the claim is run on the machine above the check · by: the answer is computed here, apart from the authored key.
 import { MC, SHORT, CLASSIFY, MATCH, ORDER } from "./dsl.mjs";
 import { f2020 } from "./worked.mjs";
+import { cat, lang, inRLL } from "./words-ops.mjs";
 
 const count = (w, x) => [...w].filter(c => c === x).length;
 const rev = w => [...w].reverse().join("");
@@ -139,6 +140,12 @@ export const CHECKS = {
   "m07-l01-p01": mc("L = {ab, aab}. ما هي R(L)؟", ["{ab, aab}", "{ba, aba}", "*{ba, baa}"], "نعكس كل كلمة وحدها: ab تصبح ba، و aab تصبح baa. لا نعكس ترتيب الكلمات في المجموعة.",
     { hints: ["اقرأ كل كلمة من اليمين إلى اليسار."], by: () => "{" + ["ab", "aab"].map(rev).join(", ") + "}" }),
   "m07-l01-p02": mc("ما الكلمة (ab)²؟", ["*abab", "aabb", "abba"], "نكرّر الكلمة كلها: ab ثم ab. أما aabb فهي a²b²، وهي كلمة أخرى.", { hints: ["القوة على القوسين، لا على كل رمز وحده."], by: () => pow("ab", 2) }),
+  // EDU-17 — the two worked examples at the level of words (words-ops.mjs)
+  "m07-l04-p03": short("L3 = {b, ba} و L4 = {ε, a}. كم كلمة في L3 · L4؟", "3", "الأزواج: b · ε = b، و b · a = ba، و ba · ε = ba، و ba · a = baa. الكلمة ba ظهرت مرتين، فالناتج {b, ba, baa}: ثلاث كلمات.",
+    { hints: ["اكتب الأزواج الأربعة بالترتيب، ثم احذف التكرار."], by: () => String(cat(lang(["b", "ba"]), lang(["", "a"])).length) }),
+  "m07-l04-p04": sort("L = {aⁿbᵐ | n ≥ 1, m ≥ 1}. صنّف الكلمات: هل هي في R(L) · L؟", ["في R(L) · L", "ليست في R(L) · L"], [["bbaab", 0], ["baaab", 0], ["bab", 1], ["aabb", 1], ["baa", 1]],
+    "الكلمة في R(L) · L تبدأ بـ b، ثم كتلة a فيها حرفان على الأقل، ثم تنتهي بـ b. bbaab تنقسم bba | ab، و baaab تنقسم ba | aab. أما bab ففي وسطها a واحدة، و aabb تبدأ بـ a، و baa لا تنتهي بـ b.",
+    { hints: ["جرّب كل مكان للقسمة: هل الجزء الأول b ثم a، والثاني a ثم b؟"], by: () => ["bbaab", "baaab", "bab", "aabb", "baa"].map(w => (inRLL(w) ? 0 : 1)) }),
   "m07-l02-p01": mc("أي مثال يدحض الادعاء: «كل لغة جزئية من لغة منتظمة هي منتظمة»؟", ["{ab} ⊆ {aⁿbᵐ | n, m ≥ 1}", "*{aⁿbⁿ | n ≥ 1} ⊆ {aⁿbᵐ | n, m ≥ 1}", "{aⁿbⁿ | n ≥ 1} ⊆ {aⁿbⁿ | n ≥ 0}"], "المثال المضاد يحقّق الفرض ويخالف النتيجة: اللغة الكبيرة منتظمة والجزئية غير منتظمة. في الأول الاثنتان منتظمتان، وفي الثالث اللغة الكبيرة نفسها غير منتظمة.",
     { hints: ["المثال يحتاج شرطين: لغة كبيرة منتظمة، ولغة جزئية غير منتظمة."] }),
   "m07-l02-p02": mc("لماذا q0new حالة قبول في أوتومات الاتحاد أعلاه؟", ["*لأن ε في L2، فهي في الاتحاد", "لأن حالة البداية الجديدة هي دائمًا حالة قبول", "لأن ε في L1"], "طول ε هو 0 وهو زوجي، إذن ε في L2. لو لم تكن ε في أي من اللغتين لما كانت q0new حالة قبول.",

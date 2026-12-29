@@ -22,7 +22,7 @@ type Page = { id: string; title: string; blocks: Block[] };
 const pagesOf = (course: string): Page[] => fs.readdirSync(path.join(DATA, "learning-content", course)).filter(f => /-m\d+\.json$/.test(f)).sort()
   .flatMap(f => json(`learning-content/${course}/${f}`).lessons.flatMap((l: { pages: Page[] }) => l.pages));
 const BOOK = pagesOf("899271"), EXAMS = pagesOf("899271b");
-const bare = (s: string) => s.replace(/[\u2066\u2069]/g, "");
+const bare = (s: string) => s.replace(/[\u2066\u2069]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");   // EDU-17: a short run keeps its spaces from breaking (U+00A0, and U+2060 after «|» and «-»)
 const page = (id: string) => [...BOOK, ...EXAMS].find(p => p.id === id)!;
 /** All the text of a page as one string, spans joined, without the marks. */
 const textOf = (v: unknown): string => {
@@ -74,13 +74,13 @@ describe("notation is shown in its own order", () => {
     const left = TEXTS.filter(([, s]) => /[\u0600-\u06ff]/.test(s) && /(?:^|[\s«(])[<>≤≥⊆⊂⊇⊃⊢⊣](?=$|[\s»).،,:؛])/.test(outside(s)) && !/\{[^}]*\|/.test(s));
     expect(left.map(([at, s]) => at + " «" + s.slice(0, 80) + "»")).toEqual([]);
     expect(isolate("تكتب <، فالأوّل أصغر")).toBe("تكتب \u2066<\u2069، فالأوّل أصغر");
-    expect(isolate("المخرَج: ├ ∆ 1 >.")).toBe("المخرَج: \u2066├ ∆ 1 >\u2069.");
+    expect(isolate("المخرَج: ├ ∆ 1 >.")).toBe("المخرَج: \u2066├\u00a0∆\u00a01\u00a0>\u2069.");   // EDU-17: a short run does not break
     expect(isolate("الإشارة ⊆ تعني مجموعة جزئية")).toBe("الإشارة \u2066⊆\u2069 تعني مجموعة جزئية");
     expect(isolate("في الامتحان علامة البداية مكتوبة ⊣، وفي محاكي الكتاب ├.")).toBe("في الامتحان علامة البداية مكتوبة \u2066⊣\u2069، وفي محاكي الكتاب ├.");   // the independent review
     expect(isolate("علامة البداية في الامتحان (⊢) هي ├")).toBe("علامة البداية في الامتحان (\u2066⊢\u2069) هي ├");
     expect(isolate("نكتب ≤ أو ≥ هنا")).toBe("نكتب \u2066≤\u2069 أو \u2066≥\u2069 هنا");
     expect(isolate("أحمد ∈ {أحمد، سامي}")).toBe("أحمد ∈ {أحمد، سامي}");
-    expect(isolate("إذا كان n < 3 نتوقّف")).toBe("إذا كان \u2066n < 3\u2069 نتوقّف");
+    expect(isolate("إذا كان n < 3 نتوقّف")).toBe("إذا كان \u2066n\u00a0<\u00a03\u2069 نتوقّف");
   });
   it("the marks are balanced, never nested, and never hold the Arabic word of a stack operation", () => {
     for (const [at, s] of TEXTS) {
