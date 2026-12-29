@@ -41,6 +41,10 @@ import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readDocxBody, readZipEntry } from "./lib/docx-source.mjs";
+import { addSupport } from "./899371-support/blocks.mjs";
+import SUPPORT from "./899371-support/index.mjs";
+import { NOTES } from "./899371-support/notes.mjs";
+import { plain, spans as richSpans } from "./web-course/dsl.mjs";
 import { readSolve, starterProgram } from "./lib/solve-899371.mjs";
 import { questionSegment } from "./build-899371-enrichment-worklist.mjs";
 
@@ -301,7 +305,7 @@ const dedent = lines => {
 };
 
 // ── conversion ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-export function convert(body, practice = readPractice(), guided = readGuided(), clarifications = readClarifications(), traceRuns = readTraceRuns(), scenes = readScenes(), solve = readSolvePlacement()) {
+export function convert(body, practice = readPractice(), guided = readGuided(), clarifications = readClarifications(), traceRuns = readTraceRuns(), scenes = readScenes(), solve = readSolvePlacement(), support = SUPPORT, notes = NOTES) {
   const log = [], applied = [];
   const item = i => { const it = body[i]; if (!it) throw new Error("no source item " + i); return it; };
   const corrected = (it) => {
@@ -365,8 +369,10 @@ export function convert(body, practice = readPractice(), guided = readGuided(), 
   const unused = Object.keys(practice).filter(k => !STRUCTURE.some(m => `m${String(m.n).padStart(2, "0")}` === k));
   if (unused.length) throw new Error("practice files for no chapter: " + unused.join(", "));
   addClarifications(modules, clarifications);
+  addNotes(modules, notes);
   addScenes(modules, scenes);
   addSolveBlocks(modules, solve);
+  addSupport(modules, support);   // CS1 + CS3: «قبل أن تبدأ الوحدة», the graded examples, «تدريبات متدرّجة», «مراجعة الوحدة»
   const unusedGuided = Object.keys(guided).filter(k => !STRUCTURE.some(m => `m${String(m.n).padStart(2, "0")}` === k && m.lessons.some(l => l.kind === "summary")));
   if (unusedGuided.length) throw new Error("walkthrough files for no chapter summary: " + unusedGuided.join(", "));
   if (applied.length !== CORRECTIONS.length) throw new Error("a correction did not apply: " + CORRECTIONS.filter(c => !applied.includes(c)).map(c => c.finding).join(", "));
@@ -589,6 +595,16 @@ function addClarifications(modules, clarifications) {
     const at = page.blocks.findIndex(b => b.id === c.after);
     if (page.blocks[at].origin !== "book") throw new Error(c.finding + ": " + c.after + " is not a book block");
     page.blocks.splice(at + 1, 0, ...clarificationBlocks(c));
+  }
+}
+
+/** CS1: a note next to a wrong or misleading place of the book (scripts/899371-support/notes.mjs): the same callout, with an id of its own. */
+function addNotes(modules, notes) {
+  for (const [after, md] of Object.entries(notes)) {
+    const page = modules.flatMap(m => m.lessons.flatMap(l => l.pages)).find(p => p.blocks.some(b => b.id === after && b.origin === "book"));
+    if (!page) throw new Error("CS1 note: no book block " + after);
+    plain(md);
+    page.blocks.splice(page.blocks.findIndex(b => b.id === after) + 1, 0, { id: after + "-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: CLARIFICATION_TITLE, spans: richSpans(md).map(s => (s.dir === "ltr" && !s.style ? { ...s, style: "code" } : s)) });
   }
 }
 

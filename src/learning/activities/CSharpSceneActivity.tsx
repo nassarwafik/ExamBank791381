@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { LearningActivityProps } from "./engine";
+import { SPEEDS } from "./tracePredict";
 import { readSceneConfig, changed, type Anchor, type Item } from "./csharpScene";
 
 /**
@@ -12,7 +13,6 @@ import { readSceneConfig, changed, type Anchor, type Item } from "./csharpScene"
  * itself is one image with the scene's description, so the panel is understood without seeing it. In a sentence, `…` marks code: it is
  * shown left to right in its own isolate, so «`Math.Sqrt(16)` يسأل…» never reorders. No network, no persistence.
  */
-const STEP_MS = 1800;
 const AR = /[؀-ۿ]/;
 const CELL = 32;
 
@@ -161,13 +161,14 @@ export default function CSharpSceneActivity({ block, commands, emit, reducedMoti
   const [state, setState] = useState({ at: 0, playing: false, epoch: 0 });
   const live = state.epoch === commands.reset ? state : { at: 0, playing: false, epoch: commands.reset };
   const total = cfg?.frames.length ?? 0;
+  const [speed, setSpeed] = useState(1);
 
-  // «شغّل» walks forward one step per STEP_MS and stops at the last step; the state changes only in the timer callback.
+  // «شغّل» walks forward one step per tick of the chosen speed and stops at the last step; the state changes only in the timer callback.
   useEffect(() => {
     if (!live.playing || live.at >= total - 1) return;
-    const t = window.setTimeout(() => setState({ at: live.at + 1, playing: live.at + 1 < total - 1, epoch: live.epoch }), STEP_MS);
+    const t = window.setTimeout(() => setState({ at: live.at + 1, playing: live.at + 1 < total - 1, epoch: live.epoch }), SPEEDS[speed].ms);
     return () => window.clearTimeout(t);
-  }, [live.playing, live.at, live.epoch, total]);
+  }, [live.playing, live.at, live.epoch, total, speed]);
 
   if (!cfg) return <p className="learning-trace-empty" role="note">هذا النشاط التفاعلي غير متوفر حاليًا.</p>;
 
@@ -203,6 +204,9 @@ export default function CSharpSceneActivity({ block, commands, emit, reducedMoti
         <button type="button" className="learning-trace-btn" onClick={() => go(at - 1)} disabled={at === 0}>السابق</button>
         <button type="button" className="learning-trace-btn" onClick={() => go(at + 1)} disabled={at === total - 1}>التالي</button>
         <span className="learning-trace-counter">الخطوة <span dir="ltr">{at + 1} / {total}</span></span>
+        <label className="learning-trace-speed"><span>السرعة</span>
+          <select value={speed} onChange={e => setSpeed(Number(e.target.value))}>{SPEEDS.map((s, i) => <option key={s.name} value={i}>{s.name}</option>)}</select>
+        </label>
       </div>
     </div>
   );

@@ -53,11 +53,11 @@ async function exercises() {
 }
 
 describe("899371 P4 — «تدريبات الوحدة»", () => {
-  it("each of chapters 1–11 ends with «تدريبات الوحدة»: 10 exercises of ≥ 4 kinds on two practice pages, enrichment only", async () => {
+  it("each of chapters 1–11 ends its published lessons with «تدريبات الوحدة»: 10 exercises of ≥ 4 kinds on two practice pages, enrichment only", async () => {
     const mods = await modules();
     expect(Object.keys(authored).sort()).toEqual(CHAPTERS);
     for (const m of mods) {
-      const last = m.lessons.at(-1)!;
+      const last = m.lessons.at(-3)!;   // CS1: two support lessons come after it
       if (!CHAPTERS.includes(m.id.slice(-3))) { expect(m.lessons.some(l => l.title === "تدريبات الوحدة"), m.id).toBe(false); continue; }
       expect(last.title, m.id).toBe("تدريبات الوحدة");
       expect(last.pages.map(p => [p.layout, p.title, p.source?.sourceNote])).toEqual([1, 2].map(k => ["practice", `تدريبات الوحدة (${k} من 2)`, PRACTICE_NOTE]));
@@ -67,7 +67,7 @@ describe("899371 P4 — «تدريبات الوحدة»", () => {
       expect(qs, m.id).toHaveLength(10);
       expect(new Set(qs.map(q => q.question.kind)).size, m.id).toBeGreaterThanOrEqual(4);
       // the exercises come after every book lesson of the chapter
-      expect(m.lessons.slice(0, -1).every(l => l.pages.every(p => p.source?.sourceNote !== PRACTICE_NOTE))).toBe(true);
+      expect(m.lessons.filter(l => l !== last).every(l => l.pages.every(p => p.source?.sourceNote !== PRACTICE_NOTE))).toBe(true);
     }
   }, 30000);
 

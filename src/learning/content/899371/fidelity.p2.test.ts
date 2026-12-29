@@ -24,6 +24,8 @@ import type { ContentBlock, ContentModule } from "../types";
 import { readDocxBody, readZipEntry } from "../../../../scripts/lib/docx-source.mjs";
 // @ts-expect-error — plain ESM tools shared with the converter; untyped on purpose.
 import { convert, CORRECTIONS, FIGURES, SOURCE_FILE, PRACTICE_NOTE, GUIDED_NOTE } from "../../../../scripts/convert-899371.mjs";
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { SUPPORT_NOTE } from "../../../../scripts/899371-support/blocks.mjs";
 
 const CID = "899371";
 const SOURCE_SHA256 = "22ef25cd0c811be565d23472335d5cbaefa9253f52f29a25f3dfb124d5e97d3f";
@@ -51,7 +53,7 @@ async function modules(): Promise<ContentModule[]> {
   return out;
 }
 /** A page of the book (every page but the added exercises «تدريبات الوحدة» and walkthroughs «نحلّ معًا»). */
-const isBookPage = (p: { source?: { sourceNote?: string } }) => p.source?.sourceNote !== PRACTICE_NOTE && p.source?.sourceNote !== GUIDED_NOTE;
+const isBookPage = (p: { source?: { sourceNote?: string } }) => p.source?.sourceNote !== PRACTICE_NOTE && p.source?.sourceNote !== GUIDED_NOTE && p.source?.sourceNote !== SUPPORT_NOTE;
 const bookBlocks = (mods: ContentModule[]) => mods.flatMap(m => m.lessons.flatMap(l => l.pages.filter(isBookPage).flatMap(p => p.blocks)));
 const rangeOf = (note: string | undefined) => {
   const m = /^¶(\d+)(?:–(\d+))?$/.exec(note ?? "");

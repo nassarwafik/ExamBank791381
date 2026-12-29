@@ -86,7 +86,7 @@ describe("CS-B4 — a simulator that hands a program to the editor is a place of
       return count;
     };
     expect(accepted(DS)).toEqual({ "code/csharp": INV.csharp, "simulation/ds-trace": INV.traces, "guided/ds-solution": INV.tracedSolutions, "simulation/ds-lab": INV.labs });
-    expect(accepted(CS)).toEqual({ "code/csharp": 424, "simulation/csharp-trace": 22 });
+    expect(accepted(CS)).toEqual({ "code/csharp": 693, "simulation/csharp-trace": 22 });
     // what stays out, by kind: every drawing, scene and reveal; the solution windows without a trace
     const refused = book => { const count = {}; for (const [key, block] of blocksOf(book)) if (csharpExampleModule(book, modulesOf(book), key) === null && /^(simulation|guided|animation|interactive-diagram)\//.test(kindOf(block))) count[kindOf(block)] = (count[kindOf(block)] ?? 0) + 1; return count; };
     const dsOut = refused(DS), csOut = refused(CS);

@@ -81,6 +81,9 @@ const SKIPPED_BLOCKS = new Set(["practice", "practice-table", "exam-item", "libr
  *   • the rest of a solution section, and the answer an exercise statement shows before its labelled trace or checklist
  *     (solutionBlocks);
  *   • a whole page titled as the solution of a numbered question (SOLUTION_PAGE_LABELS).
+ * A REVISION page (`revision: true`, src/learning/content/types.ts) is not a source either: it is added material that restates what
+ * another page of the course teaches, and the assistant points to the page that teaches it. A revision BLOCK (a question's level card,
+ * its staged help) is skipped the same way.
  * An «مثال للحل» block (example, mode "practice") is an exercise STATEMENT by its type (src/learning/content/types.ts): it is
  * indexed — its title, prompt and parts (steps), never a result or an explanation. So is a SOLVED QUESTION. A solved example
  * (example, mode "solved") is a WORKED EXAMPLE of the lesson only when its title names it one (WORKED_EXAMPLE_LABELS: «مثال»,
@@ -298,7 +301,7 @@ function pagePassages(page, tally) {
     // A block that keeps its question and loses its solution: the text before «✅ الحل:», a solved question's statement.
     const text = reason === "inlineSolution" ? clean(blockText(b).slice(0, solutionCut(blockText(b))))
       : reason === "solvedQuestion" ? solvedQuestionText(b) : reason ? "" : blockText(b);
-    if (!text || typeof b.id !== "string") continue;
+    if (!text || typeof b.id !== "string" || b.revision === true) continue;
     const statement = isExerciseStatement(b) || reason === "solvedQuestion";
     if (text.length > MAX_PASSAGE_CHARS) {
       flush();
@@ -362,7 +365,7 @@ function buildIndex(moduleBodies) {
     modules.set(key, stats);
     for (const lesson of module.lessons) {
       for (const page of (lesson && Array.isArray(lesson.pages) ? lesson.pages : [])) {
-        if (!page || typeof page.id !== "string") continue;
+        if (!page || typeof page.id !== "string" || page.revision === true) continue;
         const titleTf = counts(terms([page.title, ...(Array.isArray(page.keywords) ? page.keywords : [])].filter(t => typeof t === "string").join(" ")));
         const titleLength = sum(titleTf);
         for (const p of pagePassages(page)) {

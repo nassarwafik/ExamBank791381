@@ -5,10 +5,10 @@
 //   • the committed files are exactly what scripts/build-bagrut-course.mjs produces from the authored exams (no hand edit);
 //   • the manifest is the one derived from the bodies; the whole course passes the content validator;
 //   • the owner's rules: the exam is «book» (sourced to the exam PDF page); every check is the teacher's, in REVEAL mode with its worked
-//     solution; a multiple-choice question has exactly one right option; every question page can be answered AND ends with a worked
-//     C# program (a whole program, with `Main`) that the student opens in the C# editor;
-//   • what the browser is given: no option flag, answer, accepted spelling or solution of a check in a served body (the worked programs
-//     ARE served: a program to read and try, not a key); the check index shows a written answer exactly as authored.
+//     solution; a multiple-choice question has exactly one right option; every question page can be answered AND ends with where
+//     the worked C# program (a whole program, with `Main`, that the student opens in the C# editor) appears;
+//   • what the browser is given: no option flag, answer, accepted spelling or solution of a check in a served body — since CS4 (docs/enterprise-cs4-bagrut-899371b.md) not
+//     even the worked program of a question, which the server sends with the explanation of the page's last check; the check index shows a written answer exactly as authored.
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, existsSync, statSync } from "fs";
 import { fileURLToPath } from "url";
@@ -19,6 +19,8 @@ import { deriveManifest, LEARNING_CONTENT_SCHEMA_VERSION, type ContentBlock, typ
 import { validateLearningCourseContent } from "../validation";
 import { findLearningCourse } from "../../catalog";
 import { buildPageIndex } from "../../progress/buildPageIndex";
+import { solutionParts } from "../../reader/solutionParts";
+import { splitSolution } from "../../reader/splitSolution";
 import { COURSE_STUDENT_TOOLS } from "../../../studentTools/courseTools";
 // @ts-expect-error — the server registry is an untyped CommonJS module; it is imported here on purpose to cross-check it.
 import * as apiRegistry from "../../../../api/src/lib/learning-materials-registry.js";
@@ -35,9 +37,7 @@ async function loadAll(): Promise<ContentModule[]> {
 }
 const pagesOf = (mods: ContentModule[]) => mods.flatMap(m => m.lessons.flatMap(l => l.pages));
 type Practice = Extract<ContentBlock, { type: "practice" }>;
-type Code = Extract<ContentBlock, { type: "code" }>;
 const practicesOf = (mods: ContentModule[]) => pagesOf(mods).flatMap(p => p.blocks).filter((b): b is Practice => b.type === "practice");
-const isProgram = (b: ContentBlock): b is Code => b.type === "code" && b.origin === "teacher-enrichment";
 
 describe("899371b — identity and registration", () => {
   it("is a catalog course with its card: the owner's name for it", () => {
@@ -85,7 +85,7 @@ describe("899371b — the bodies", () => {
   });
   it("the exam is the book (its words, tables, listings, drawings); the checks, notes, headings, worked programs and added tables are the teacher's", async () => {
     const mods = await loadAll();
-    const BOOK = ["text", "table", "code", "diagram"], TEACHER = ["practice", "callout", "heading", "code", "table"];
+    const BOOK = ["text", "table", "code", "diagram"], TEACHER = ["practice", "callout", "heading", "code", "table", "text", "guided", "practice-table"];
     for (const p of pagesOf(mods)) {
       expect(p.source.sourceId, p.id).toBe(CID);
       expect(p.source.pdfPageStart, p.id).toBeGreaterThan(0);
@@ -112,15 +112,19 @@ describe("899371b — the bodies", () => {
     }
     expect(assumptions).toBe(20);
   });
-  it("every question page can be answered at once, and ends with a whole worked program to try in the C# editor", async () => {
+  it("every question page can be answered at once, and its last check ends with a whole worked program to try in the C# editor (CS4)", async () => {
+    let questions = 0;
     for (const p of pagesOf(await loadAll())) {
       if (!p.title.startsWith("السؤال")) continue;
-      expect(p.blocks.some(b => b.type === "practice"), p.id + " " + p.title).toBe(true);
-      const programs = p.blocks.filter(isProgram);
+      questions++;
+      const last = p.blocks.filter((b): b is Practice => b.type === "practice").at(-1)!;
+      expect(last, p.id + " " + p.title).toBeTruthy();
+      const programs = solutionParts(splitSolution(last.question.feedback!.explanation!).solution).flatMap(x => (x.kind === "code" ? [x.text] : []));
       expect(programs.length, p.id).toBeGreaterThan(0);
-      for (const c of programs) expect(c.code, c.id).toMatch(/static void Main\(\)/);
-      expect(isProgram(p.blocks[p.blocks.length - 1]), p.id + ": the worked program closes the page").toBe(true);
+      for (const c of programs) expect(c, p.id).toMatch(/static void Main\(\)/);
+      expect(p.blocks.at(-1), p.id + ": the page closes with where the solution appears").toMatchObject({ type: "callout", title: "كيف ترى الحل؟" });
     }
+    expect(questions).toBe(60);
   });
   const EXAMS: [string, string, string, number][] = [   // module, title, batch, the question numbers the exam must have (1..n)
     ["m04", "بجروت صيف 2026 — موعد بديل", "b1", 6], ["m02", "بجروت صيف 2025", "b1", 6], ["m01", "بجروت صيف 2024", "b1", 6], ["m03", "بجروت صيف 2023", "b1", 6],
@@ -148,6 +152,19 @@ describe("899371b — the bodies", () => {
   });
 });
 
+describe("899371b — an explanation never answers a later question of its page", () => {
+  it("a tracing page gives its whole trace with the later answer that depends on it, and loses none of it", async () => {
+    const said = (await loadAll()).flatMap(m => m.lessons.flatMap(l => l.pages.flatMap(p => p.blocks))).filter((b): b is Practice => b.type === "practice");
+    const of = (id: string) => splitSolution(said.find(b => b.id === id)!.question.feedback!.explanation!).text;
+    for (const [early, late, trace] of [["m01-l02-p01-b06", "m01-l02-p01-b07", "i = 5: 458"], ["m02-l02-p01-b06", "m02-l02-p01-b07", "i = 2: "], ["m03-l02-p01-b07", "m03-l02-p01-b08", "i = 6: "],
+      ["m04-l02-p01-b06", "m04-l02-p01-b08", "i = 2: "], ["m06-l02-p01-b08", "m06-l02-p01-b09", "i = 6: "], ["m08-l02-p01-b05", "m08-l02-p01-b10", "الدورة 2: "]]) {
+      expect(of(early), early).not.toContain(trace);
+      expect(of(late), late).toContain("التتبّع كاملًا:");
+      expect(of(late), late).toContain(trace);
+    }
+  });
+});
+
 describe("899371b — what the browser and the server are given", () => {
   it("a served body carries no right option, answer, accepted spelling or solution of a check — every check is judged by the server", async () => {
     for (const m of manifest.modules) {
@@ -156,9 +173,13 @@ describe("899371b — what the browser and the server are given", () => {
       for (const banned of ['"correct"', '"answer"', '"accept"', '"feedback"', '"explanation"', '"_expect"', '"_stdin"']) expect(text.includes(banned), m.id + " " + banned).toBe(false);
       const blocks = (served.lessons as { pages: { blocks: { type: string; serverCheck?: boolean; reveal?: boolean; origin?: string; code?: string }[] }[] }[]).flatMap(l => l.pages.flatMap(p => p.blocks));
       for (const b of blocks.filter(x => x.type === "practice")) { expect(b.serverCheck).toBe(true); expect(b.reveal).toBe(true); }
-      // the worked programs are served as they are (a program to read and run, not a key)
-      const authored = (await loadBundledModuleContent(CID, m.id)).lessons.flatMap(l => l.pages.flatMap(p => p.blocks)).filter(isProgram).map(b => b.code);
-      expect(blocks.filter(b => b.type === "code" && b.origin === "teacher-enrichment").map(b => b.code)).toEqual(authored);
+      // CS4: a worked program is an answer: none is served before the last check of its page is answered (a code block with a `Main` is always
+      // the exam's own listing, or a listing to read in a similar question)
+      const worked = (await loadBundledModuleContent(CID, m.id)).lessons.flatMap(l => l.pages.flatMap(p => p.blocks)).filter((b): b is Practice => b.type === "practice")
+        .flatMap(b => solutionParts(splitSolution(b.question.feedback!.explanation!).solution)).flatMap(x => (x.kind === "code" ? [x.text] : []));
+      expect(worked.length, m.id).toBeGreaterThanOrEqual(6);
+      const shown = new Set(blocks.filter(b => b.type === "code").map(b => b.code));
+      for (const c of worked) { expect(shown.has(c), m.id).toBe(false); expect(text.includes(JSON.stringify(c).slice(1, -1)), m.id).toBe(false); }
     }
   });
   it("the check index shows every written answer exactly as authored, and keeps its other spellings", async () => {
