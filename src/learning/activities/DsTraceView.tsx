@@ -6,7 +6,7 @@ import { ChainDrawing, GridDrawing, MapDrawing, Marked, PlaceValueDrawing, Queue
 import { freshOf, motionOf } from "./dsMotion";
 import { chainGone, frameLeft, motionSentences, stepScene, tweenTag, tweensOf } from "./dsTransitions";
 import { glideLine, useStepTweens } from "./useStepTweens";
-import { treeWalkOf } from "./dsWalk";
+import { callsOf, treeWalkOf } from "./dsWalk";
 import { conditionOf } from "../../studentTools/traceInsights";
 
 /**
@@ -156,9 +156,8 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
       </li>
     );
   };
-  /** Another call of the same method has variables of its own: it has no value «before» (course: `flow`; the visual run: the frame's `call`). */
-  const sameCall = (frame: number) => prev?.frames[frame]?.name === step.frames[frame]?.name && prev?.frames[frame]?.call === step.frames[frame]?.call
-    && cfg.flow?.calls[at - 1]?.[frame] === cfg.flow?.calls[at]?.[frame];
+  /** Another call of the same method has variables of its own: it has no value «before» */
+  const sameCall = (frame: number) => at > 0 && prev?.frames[frame]?.name === step.frames[frame]?.name && callsOf(cfg)[at - 1][frame] === callsOf(cfg)[at][frame];
   const was = (frame: number, name: string) => (sameCall(frame) ? prev?.frames[frame]?.vars.find(p => p[0] === name)?.[1] : undefined);
   const drawings = scene.stacks.length + scene.queues.length + scene.chains.length + scene.trees.length + rows.length + maps.length
     + extra.grids.length + extra.texts.length + extra.places.length;
