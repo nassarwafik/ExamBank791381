@@ -583,13 +583,13 @@ const m01: ContentModule = {
         "prompt": "ماذا يحدث لو حذفنا من العملية \u2066F\u2069 السطرين \u2066if (n == 1)\u2069 و \u2066return 0;\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "تعيد العملية 0 دائمًا"
-         },
-         {
           "id": "o2",
           "text": "تستدعي العملية نفسها بلا توقّف: تراجعية لانهائية",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "تعيد العملية 0 دائمًا"
          },
          {
           "id": "o3",
@@ -3781,17 +3781,17 @@ const m01: ContentModule = {
           "text": "1، كما كان"
          },
          {
-          "id": "o2",
-          "text": "0، مع أنّ العدد 0 مكوّن من منزلة واحدة",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "لا يعيد شيئًا: تراجعية لانهائية"
          },
          {
           "id": "o4",
           "text": "خطأ في التشغيل بسبب \u20660 / 10\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "0، مع أنّ العدد 0 مكوّن من منزلة واحدة",
+          "correct": true
          }
         ],
         "feedback": {
@@ -6225,17 +6225,17 @@ const m01: ContentModule = {
           "text": "\u2066m = 4\u2069، وينقسم إلى \u2066Sum(A, 3, 4)\u2069 و \u2066Sum(A, 5, 4)\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066m = 3\u2069، وينقسم إلى \u2066Sum(A, 3, 3)\u2069 و \u2066Sum(A, 4, 4)\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "\u2066m = 3\u2069، وينقسم إلى \u2066Sum(A, 0, 3)\u2069 و \u2066Sum(A, 4, 4)\u2069"
          },
          {
           "id": "o4",
           "text": "لا ينقسم: تحقّق شرط التوقّف"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066m = 3\u2069، وينقسم إلى \u2066Sum(A, 3, 3)\u2069 و \u2066Sum(A, 4, 4)\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -6868,13 +6868,13 @@ const m01: ContentModule = {
           "text": "تُعاد \u2066True\u2069 بعد استدعاء واحد"
          },
          {
-          "id": "o2",
-          "text": "تُعاد \u2066True\u2069 بعد ثلاثة استدعاءات"
-         },
-         {
           "id": "o3",
           "text": "تُعاد \u2066False\u2069 في الاستدعاء الثاني، عند النص \u2066\"bc\"\u2069",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "تُعاد \u2066True\u2069 بعد ثلاثة استدعاءات"
          },
          {
           "id": "o4",
@@ -7595,17 +7595,17 @@ const m01: ContentModule = {
           "text": "6 مرات"
          },
          {
-          "id": "o2",
-          "text": "7 مرات",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "12 مرة"
          },
          {
           "id": "o4",
           "text": "مرة واحدة"
+         },
+         {
+          "id": "o2",
+          "text": "7 مرات",
+          "correct": true
          }
         ],
         "feedback": {
@@ -8554,17 +8554,17 @@ const m01: ContentModule = {
           "text": "\u2066False\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066True\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "يتوقّف البرنامج بخطأ"
          },
          {
           "id": "o4",
           "text": "لا تتوقّف الاستدعاءات"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066True\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -8998,17 +8998,17 @@ const m01: ContentModule = {
         "prompt": "العملية أعلاه يجب أن تعدّ منازل عدد أكبر من 0. الاستدعاء \u2066CountDigits(507)\u2069 يعيد 1. ما الخطأ؟",
         "options": [
          {
+          "id": "o3",
+          "text": "القيمة العائدة من الاستدعاء الذاتي تضيع",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "شرط التوقّف خاطئ"
          },
          {
           "id": "o2",
           "text": "يجب أن نكتب \u2066count--\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "القيمة العائدة من الاستدعاء الذاتي تضيع",
-          "correct": true
          },
          {
           "id": "o4",
@@ -9045,17 +9045,17 @@ const m01: ContentModule = {
           "text": "نستدعيها مع \u2066i + 1\u2069"
          },
          {
+          "id": "o4",
+          "text": "نكتب \u2066i >= A.Length\u2069 في شرط التوقّف",
+          "correct": true
+         },
+         {
           "id": "o2",
           "text": "نعيد 1 بدل 0 في شرط التوقّف"
          },
          {
           "id": "o3",
           "text": "نبدأ من \u2066i = 1\u2069"
-         },
-         {
-          "id": "o4",
-          "text": "نكتب \u2066i >= A.Length\u2069 في شرط التوقّف",
-          "correct": true
          }
         ],
         "feedback": {
@@ -9094,6 +9094,18 @@ const m01: ContentModule = {
       "بحث"
      ],
      "blocks": [
+      {
+       "id": "m01-l95-p91-d90",
+       "type": "callout",
+       "kind": "warning",
+       "title": "بأي شيء تبدأ؟",
+       "spans": [
+        {
+         "text": "التمارين هنا للكتابة من الصفر. إذا لم تكن واثقًا بعد، فابدأ بدرس «أسئلة وتمارين» الذي يأتي بعد البنك: فيه أسئلة تتبّع محلولة. ثم ارجع إلى هنا، وتقدّم من المستوى الأسهل إلى مستوى البجروت."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
       {
        "id": "m01-l95-p91-b01",
        "type": "callout",
@@ -9184,13 +9196,42 @@ const m01: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. نقرأ القيم فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
        "id": "m01-l95-p91-b06",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(CountEven(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // قيمة واحدة فردية {7}\n        int[] A = { 7 };\n        Console.Write(CountEven(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // {0, -4}: صفر وعدد سالب\n        int[] A = { 0, -4 };\n        Console.Write(CountEven(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b08",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -9426,14 +9467,14 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p91-b07",
+       "id": "m01-l95-p91-b09",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — أصغر قيمة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p91-b08",
+       "id": "m01-l95-p91-b10",
        "type": "text",
        "spans": [
         {
@@ -9457,7 +9498,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p91-b09",
+       "id": "m01-l95-p91-b11",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -9465,7 +9506,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p91-b10",
+       "id": "m01-l95-p91-b12",
        "type": "table",
        "headers": [
         "",
@@ -9482,13 +9523,42 @@ const m01: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p91-b11",
+       "id": "m01-l95-p91-b13",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b14",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // قيمة واحدة {5}\n        int[] A = { 5 };\n        Console.Write(MinFrom(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // كل القيم متساوية {3, 3, 3}\n        int[] A = { 3, 3, 3 };\n        Console.Write(MinFrom(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n    {   // الأصغر في النهاية {4, 1, -6}\n        int[] A = { 4, 1, -6 };\n        Console.Write(MinFrom(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -6\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b15",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -9682,14 +9752,14 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p91-b12",
+       "id": "m01-l95-p91-b16",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — أين توجد القيمة؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p91-b13",
+       "id": "m01-l95-p91-b17",
        "type": "text",
        "spans": [
         {
@@ -9720,7 +9790,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p91-b14",
+       "id": "m01-l95-p91-b18",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -9728,7 +9798,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p91-b15",
+       "id": "m01-l95-p91-b19",
        "type": "table",
        "headers": [
         "",
@@ -9745,13 +9815,42 @@ const m01: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p91-b16",
+       "id": "m01-l95-p91-b20",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b21",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(IndexOf(A, 5, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n    {   // القيمة غير موجودة: 5 في {4, 9}\n        int[] A = { 4, 9 };\n        Console.Write(IndexOf(A, 5, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n    {   // القيمة في الخلية الأخيرة: 2 في {4, 9, 2}\n        int[] A = { 4, 9, 2 };\n        Console.Write(IndexOf(A, 2, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b22",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -9953,13 +10052,42 @@ const m01: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
        "id": "m01-l95-p92-b05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(Average(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // قيمة واحدة {6}\n        int[] A = { 6 };\n        Console.Write(Average(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   6\n    }\n    {   // {1, 2}: معدّل غير صحيح\n        int[] A = { 1, 2 };\n        Console.Write(Average(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1.5\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b07",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10163,14 +10291,14 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b06",
+       "id": "m01-l95-p92-b08",
        "type": "heading",
        "level": 3,
        "text": "متوسط — هل الإشارات متناوبة؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b07",
+       "id": "m01-l95-p92-b09",
        "type": "text",
        "spans": [
         {
@@ -10201,7 +10329,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b08",
+       "id": "m01-l95-p92-b10",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10209,7 +10337,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b09",
+       "id": "m01-l95-p92-b11",
        "type": "table",
        "headers": [
         "",
@@ -10226,13 +10354,42 @@ const m01: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. الصفر ليس موجبًا ولا سالبًا: إذا كان لأحد الجارين القيمة 0 فالجواب \u2066false\u2069."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. الصفر ليس موجبًا ولا سالبًا: إذا كان لأحد الجارين القيمة 0 فالجواب \u2066false\u2069."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b10",
+       "id": "m01-l95-p92-b12",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b13",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(Alternates(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // قيمة واحدة {-4}\n        int[] A = { -4 };\n        Console.Write(Alternates(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // {5, 0, 5}: فيها صفر\n        int[] A = { 5, 0, 5 };\n        Console.Write(Alternates(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b14",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10409,14 +10566,14 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b11",
+       "id": "m01-l95-p92-b15",
        "type": "heading",
        "level": 3,
        "text": "متوسط — إضافة رمز بعد رمز",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b12",
+       "id": "m01-l95-p92-b16",
        "type": "text",
        "spans": [
         {
@@ -10468,7 +10625,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b13",
+       "id": "m01-l95-p92-b17",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10476,7 +10633,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b14",
+       "id": "m01-l95-p92-b18",
        "type": "table",
        "headers": [
         "",
@@ -10493,13 +10650,42 @@ const m01: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تبني نصًّا جديدًا."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تبني نصًّا جديدًا."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b15",
+       "id": "m01-l95-p92-b19",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b20",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // نص فارغ\n        Console.Write(AddAfter(\"\", 'a', '*') + \"|\");\n        Console.WriteLine();\n        // المتوقّع:\n        //   |\n    }\n    {   // xyz: الرمز a غير موجود\n        Console.Write(AddAfter(\"xyz\", 'a', '*'));\n        Console.WriteLine();\n        // المتوقّع:\n        //   xyz\n    }\n    {   // aa: كل الرموز متساوية\n        Console.Write(AddAfter(\"aa\", 'a', '*'));\n        Console.WriteLine();\n        // المتوقّع:\n        //   a*a*\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b21",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10694,14 +10880,14 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b16",
+       "id": "m01-l95-p92-b22",
        "type": "heading",
        "level": 3,
        "text": "متوسط — عكس منازل عدد",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b17",
+       "id": "m01-l95-p92-b23",
        "type": "text",
        "spans": [
         {
@@ -10725,7 +10911,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b18",
+       "id": "m01-l95-p92-b24",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10733,7 +10919,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b19",
+       "id": "m01-l95-p92-b25",
        "type": "table",
        "headers": [
         "",
@@ -10750,13 +10936,42 @@ const m01: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. المعطى عدد، والعملية تعمل على نسخة منه."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. المعطى عدد، والعملية تعمل على نسخة منه."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p92-b20",
+       "id": "m01-l95-p92-b26",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b27",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // n = 0\n        Console.Write(ReverseNum(0, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // منزلة واحدة: 8\n        Console.Write(ReverseNum(8, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   8\n    }\n    {   // n = 120: الصفر يصير في اليسار ولا يظهر\n        Console.Write(ReverseNum(120, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   21\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b28",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11060,13 +11275,42 @@ const m01: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تبني نصًّا جديدًا."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تبني نصًّا جديدًا."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
        "id": "m01-l95-p93-b06",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // نصّان فارغان\n        Console.Write(Merge(\"\", \"\") + \"|\");\n        Console.WriteLine();\n        // المتوقّع:\n        //   |\n    }\n    {   // a فارغ و b هو xy\n        Console.Write(Merge(\"\", \"xy\"));\n        Console.WriteLine();\n        // المتوقّع:\n        //   xy\n    }\n    {   // رموز متساوية: aa و a\n        Console.Write(Merge(\"aa\", \"a\"));\n        Console.WriteLine();\n        // المتوقّع:\n        //   aaa\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b08",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11233,14 +11477,14 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b07",
+       "id": "m01-l95-p93-b09",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — بحث يقسم المجال",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b08",
+       "id": "m01-l95-p93-b10",
        "type": "text",
        "spans": [
         {
@@ -11271,7 +11515,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b09",
+       "id": "m01-l95-p93-b11",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -11279,7 +11523,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b10",
+       "id": "m01-l95-p93-b12",
        "type": "table",
        "headers": [
         "",
@@ -11296,13 +11540,42 @@ const m01: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b11",
+       "id": "m01-l95-p93-b13",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b14",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // مصفوفة فارغة: Find(A, 3, 0, -1)\n        int[] A = new int[0];\n        Console.Write(Find(A, 3, 0, -1));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n    {   // القيمة في الخلية الأولى: 2 في {2, 5, 8}\n        int[] A = { 2, 5, 8 };\n        Console.Write(Find(A, 2, 0, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // القيمة غير موجودة: 6 في {2, 5, 8}\n        int[] A = { 2, 5, 8 };\n        Console.Write(Find(A, 6, 0, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b15",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11456,14 +11729,14 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b12",
+       "id": "m01-l95-p93-b16",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — أعداد صاعدة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b13",
+       "id": "m01-l95-p93-b17",
        "type": "text",
        "spans": [
         {
@@ -11494,7 +11767,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b14",
+       "id": "m01-l95-p93-b18",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -11502,7 +11775,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b15",
+       "id": "m01-l95-p93-b19",
        "type": "table",
        "headers": [
         "",
@@ -11519,13 +11792,42 @@ const m01: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b16",
+       "id": "m01-l95-p93-b20",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b21",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(CountRising(A, 0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // منزلتان متساويتان: IsRising(1339)\n        Console.Write(IsRising(1339));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // IsRising(0)\n        Console.Write(IsRising(0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b22",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11866,14 +12168,14 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b17",
+       "id": "m01-l95-p93-b23",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — تتبّع: ماذا تفعل العملية؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b18",
+       "id": "m01-l95-p93-b24",
        "type": "text",
        "spans": [
         {
@@ -11897,7 +12199,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b19",
+       "id": "m01-l95-p93-b25",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -11905,7 +12207,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b20",
+       "id": "m01-l95-p93-b26",
        "type": "practice",
        "question": {
         "kind": "shortInput",
@@ -11922,7 +12224,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b21",
+       "id": "m01-l95-p93-b27",
        "type": "practice",
        "question": {
         "kind": "shortInput",
@@ -11938,7 +12240,7 @@ const m01: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m01-l95-p93-b22",
+       "id": "m01-l95-p93-b28",
        "type": "practice",
        "reveal": true,
        "question": {
@@ -11950,17 +12252,17 @@ const m01: ContentModule = {
           "text": "عندما تكون المصفوفة مرتّبة"
          },
          {
+          "id": "o4",
+          "text": "عندما تُقرأ المصفوفة من الجهتين بالقيم نفسها",
+          "correct": true
+         },
+         {
           "id": "o2",
           "text": "عندما تكون كل القيم متساوية فقط"
          },
          {
           "id": "o3",
           "text": "عندما لا توجد في المصفوفة قيمة تتكرّر"
-         },
-         {
-          "id": "o4",
-          "text": "عندما تُقرأ المصفوفة من الجهتين بالقيم نفسها",
-          "correct": true
          }
         ],
         "feedback": {
@@ -13648,17 +13950,17 @@ const m01: ContentModule = {
           "text": "\u2066bdfhj\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066bdfhjbdfhj\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "\u2066ACEGIACEGI\u2069"
          },
          {
           "id": "o4",
           "text": "\u2066AbCdEfGhIjAbCdEfGhIj\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066bdfhjbdfhj\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -13680,17 +13982,17 @@ const m01: ContentModule = {
           "text": "تعيد أول \u2066n\u2069 رموز من النص \u2066str\u2069"
          },
          {
-          "id": "o2",
-          "text": "تعيد \u2066newStr\u2069 وبعده الحروف الصغيرة الموجودة بين أول \u2066n\u2069 رموز من \u2066str\u2069، بترتيبها",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "تعيد عدد الحروف الصغيرة في أول \u2066n\u2069 رموز من \u2066str\u2069"
          },
          {
           "id": "o4",
           "text": "تعيد النص \u2066str\u2069 بعد حذف أول \u2066n\u2069 رموز منه"
+         },
+         {
+          "id": "o2",
+          "text": "تعيد \u2066newStr\u2069 وبعده الحروف الصغيرة الموجودة بين أول \u2066n\u2069 رموز من \u2066str\u2069، بترتيبها",
+          "correct": true
          }
         ],
         "feedback": {
@@ -14168,17 +14470,17 @@ const m01: ContentModule = {
           "text": "تعيد باقي قسمة \u2066a\u2069 على \u2066b\u2069"
          },
          {
-          "id": "o2",
-          "text": "تعيد أكبر قاسم مشترك للعددين \u2066a\u2069 و \u2066b\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "تعيد الأصغر بين \u2066a\u2069 و \u2066b\u2069"
          },
          {
           "id": "o4",
           "text": "تعيد عدد مرات قسمة \u2066a\u2069 على \u2066b\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "تعيد أكبر قاسم مشترك للعددين \u2066a\u2069 و \u2066b\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -14539,13 +14841,13 @@ const m01: ContentModule = {
           "text": "\u2066Pos is 0\u2069"
          },
          {
+          "id": "o4",
+          "text": "\u2066Pos is between 4 and 5\u2069"
+         },
+         {
           "id": "o3",
           "text": "\u2066Pos is between 3 and 4\u2069",
           "correct": true
-         },
-         {
-          "id": "o4",
-          "text": "\u2066Pos is between 4 and 5\u2069"
          }
         ],
         "feedback": {
@@ -14571,13 +14873,13 @@ const m01: ContentModule = {
           "text": "تعيد عدد القيم السالبة في المصفوفة"
          },
          {
+          "id": "o4",
+          "text": "تعيد مجموع القيم بين الخليتين \u2066a\u2069 و \u2066b\u2069"
+         },
+         {
           "id": "o3",
           "text": "تبحث في مصفوفة مرتّبة عن مكان الانتقال من القيم السالبة إلى الموجبة: تعيد رقم خلية الصفر، أو تعيد بإشارة سالبة رقم الخلية التي قبل الانتقال",
           "correct": true
-         },
-         {
-          "id": "o4",
-          "text": "تعيد مجموع القيم بين الخليتين \u2066a\u2069 و \u2066b\u2069"
          }
         ],
         "feedback": {
@@ -15075,13 +15377,13 @@ const m01: ContentModule = {
           "text": "تعيد حاصل ضرب \u2066m\u2069 في \u2066n\u2069"
          },
          {
+          "id": "o3",
+          "text": "تعيد مربّع العدد \u2066m\u2069"
+         },
+         {
           "id": "o2",
           "text": "تعيد \u2066m\u2069 مرفوعًا للقوّة \u2066n\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "تعيد مربّع العدد \u2066m\u2069"
          },
          {
           "id": "o4",
@@ -15557,17 +15859,17 @@ const m01: ContentModule = {
           "text": "\u2066{8,7,5,4,3,1}\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066{1,3,4,5,7,8}\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "\u2066{5,1,7,3,4,8}\u2069"
          },
          {
           "id": "o4",
           "text": "\u2066{5,1,8,3,4,7}\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066{1,3,4,5,7,8}\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -18544,17 +18846,17 @@ const m01: ContentModule = {
           "text": "يجعل العملية أسرع"
          },
          {
-          "id": "o2",
-          "text": "يحدّد الحالة البسيطة التي تُعاد فيها قيمة دون استدعاء ذاتي، فتتوقّف الاستدعاءات",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "يمنع استدعاء العملية من \u2066Main\u2069"
          },
          {
           "id": "o4",
           "text": "يحفظ الأوامر المؤجّلة"
+         },
+         {
+          "id": "o2",
+          "text": "يحدّد الحالة البسيطة التي تُعاد فيها قيمة دون استدعاء ذاتي، فتتوقّف الاستدعاءات",
+          "correct": true
          }
         ],
         "feedback": {

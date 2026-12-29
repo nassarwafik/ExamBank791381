@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { RichText } from "../content/types";
 import { chainLabelKey, chainLayout, queueLayout, rowArrowKey, rowLayout, stackLayout, textW, treeLayout, type RowMark } from "./dsLayout";
 
@@ -6,7 +6,7 @@ import { chainLabelKey, chainLayout, queueLayout, rowArrowKey, rowLayout, stackL
  * DS-A1 (docs/enterprise-data-structures-course.md) — the SVG drawings of the course's structures, shared by the trace, the lab
  * and the figure: a stack (the head on top), a queue (the head on the left, like ToString), a chain of cells with its arrows and
  * a binary tree. Left-to-right like the code beside them. Each drawing is one `role="img"` with a sentence saying what it shows;
- * the drawing never shrinks below 72% of its size (its box scrolls instead). No timers, no state.
+ * the drawing never shrinks below 78% of its size: its box scrolls instead, and says so (DS6). No timers.
  * Visual lab V4 (docs/enterprise-csharp-visual-lab-plan.md §12): an OPTIONAL `motion` / `fresh` marks what just entered or left, as
  * classes (is-enter / is-leave) that only the lab's player animates (src/studentTools/labTrace.css). The course never passes them.
  * CE4a (docs/enterprise-csharp-editor-review-ce.md §4): the geometry of the stack, the queue, the row and the chain is computed by
@@ -19,13 +19,35 @@ export type DrawMotion = { enter?: boolean; leaving?: string };
 const MIN_SCALE = 0.78;   // DS5: 0.72 left words under 11 px on a phone; at 0.85 drawings that fit a desktop page began to scroll
 export type DrawLabel = { name: string; top?: boolean };
 
-function Canvas({ w, h, label, children }: { w: number; h: number; label: string; children: ReactNode }) {
+/** DS6: a drawing wider than its frame says so in words, and opens on its `focus` (a tree: on its root), so a phone never shows half a
+ *  tree as if it were whole. */
+function Canvas({ w, h, label, focus, children }: { w: number; h: number; label: string; focus?: number; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let wide = false;
+    const look = () => {
+      const now = el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0;
+      if (now && !wide && focus !== undefined) el.scrollLeft = (focus / w) * el.scrollWidth - el.clientWidth / 2;
+      wide = now; setMore(now);
+    };
+    look();
+    if (typeof ResizeObserver === "undefined") return;
+    const watch = new ResizeObserver(look);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [w, focus]);
   return (
-    <div className="learning-ds-canvas" dir="ltr">
-      <svg className="learning-ds-svg" viewBox={`0 0 ${w} ${h}`} width={w} height={h} style={{ minWidth: Math.round(w * MIN_SCALE) }} role="img" aria-label={label}>
-        {children}
-      </svg>
-    </div>
+    <>
+      <div ref={box} className="learning-ds-canvas" dir="ltr">
+        <svg className="learning-ds-svg" viewBox={`0 0 ${w} ${h}`} width={w} height={h} style={{ minWidth: Math.round(w * MIN_SCALE) }} role="img" aria-label={label}>
+          {children}
+        </svg>
+      </div>
+      {more && <p className="learning-ds-more" dir="rtl" aria-hidden="true">↔ الرسم أعرض من الشاشة: اسحبه لترى باقيه.</p>}
+    </>
   );
 }
 /** A line with an arrowhead at (x2, y2). Drawn by hand: no <marker>, so no element id is repeated across the page's drawings. */
@@ -293,7 +315,7 @@ export function TreeDrawing({ cells, onPick, picked, levels, tag }: { cells: Tre
     return "الخلية " + c.v + ": " + [l ? "ابنها الأيسر " + l.v : "", r ? "ابنها الأيمن " + r.v : ""].filter(Boolean).join("، ");
   }).join("؛ ");
   return (
-    <Canvas w={Math.max(w, 90)} h={Math.max(h, 70)} label={say}>
+    <Canvas w={Math.max(w, 90)} h={Math.max(h, 70)} label={say} focus={root && at(root).cx}>
       {!cells.length && <text className="learning-ds-null" x={16} y={36}>null</text>}
       {levels && Array.from({ length: rows }, (_, d) => <text key={d} className="learning-ds-tag" x={4} y={top + d * DY + 4}>{"المستوى " + d}</text>)}
       {cells.map(c => {

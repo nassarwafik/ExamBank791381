@@ -708,13 +708,13 @@ const m08: ContentModule = {
           "text": "ندوّر الدور قبل الإرجاع بعدد قيمه"
          },
          {
-          "id": "o2",
-          "text": "نُخرج رأس الراصّة ثم نعيده"
-         },
-         {
           "id": "o3",
           "text": "نكرّر الذهاب والإياب مرة ثانية",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "نُخرج رأس الراصّة ثم نعيده"
          },
          {
           "id": "o4",
@@ -1606,13 +1606,13 @@ const m08: ContentModule = {
         "prompt": "العملية أعلاه تجمع القيم حتى نصل إلى 0. متى تفشل؟",
         "options": [
          {
-          "id": "o1",
-          "text": "حين يكون الرأس 0 منذ البداية"
-         },
-         {
           "id": "o2",
           "text": "حين لا يوجد 0 في الراصّة",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "حين يكون الرأس 0 منذ البداية"
          },
          {
           "id": "o3",
@@ -1658,6 +1658,18 @@ const m08: ContentModule = {
       "سلسلة ودور"
      ],
      "blocks": [
+      {
+       "id": "m08-l95-p91-d90",
+       "type": "callout",
+       "kind": "warning",
+       "title": "بأي شيء تبدأ؟",
+       "spans": [
+        {
+         "text": "التمارين هنا للكتابة من الصفر. إذا لم تكن واثقًا بعد، فابدأ بدرس «أسئلة وتمارين» الذي يأتي بعد البنك: فيه أسئلة تتبّع محلولة. ثم ارجع إلى هنا، وتقدّم من المستوى الأسهل إلى مستوى البجروت."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
       {
        "id": "m08-l95-p91-b01",
        "type": "heading",
@@ -1722,7 +1734,7 @@ const m08: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. السلسلة لا تتغيّر. الراصّة والدور يُملآن."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. السلسلة لا تتغيّر. الراصّة والدور يُملآن."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -1779,6 +1791,35 @@ const m08: ContentModule = {
       },
       {
        "id": "m08-l95-p91-b06",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> chain = null;\n        Stack<int> s = new Stack<int>();\n        Queue<int> q = new Queue<int>();\n        Split(chain, s, q);\n        Console.WriteLine(s);\n        Console.Write(q);\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n        //   []\n    }\n    {   // خلية واحدة: [6]\n        Node<int> chain = new Node<int>(6);\n        Stack<int> s = new Stack<int>();\n        Queue<int> q = new Queue<int>();\n        Split(chain, s, q);\n        Console.WriteLine(s);\n        Console.Write(q);\n        Console.WriteLine();\n        // المتوقّع:\n        //   [6]\n        //   []\n    }\n    {   // كلها فردية: [7,7,5]\n        Node<int> chain = new Node<int>(7, new Node<int>(7, new Node<int>(5)));\n        Stack<int> s = new Stack<int>();\n        Queue<int> q = new Queue<int>();\n        Split(chain, s, q);\n        Console.WriteLine(s);\n        Console.Write(q);\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n        //   [7,7,5]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b08",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -1897,14 +1938,14 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b07",
+       "id": "m08-l95-p91-b09",
        "type": "heading",
        "level": 3,
        "text": "متوسط — هل في الراصّة والسلسلة القيم نفسها؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b08",
+       "id": "m08-l95-p91-b10",
        "type": "text",
        "spans": [
         {
@@ -1928,7 +1969,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b09",
+       "id": "m08-l95-p91-b11",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -1936,7 +1977,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b10",
+       "id": "m08-l95-p91-b12",
        "type": "table",
        "headers": [
         "",
@@ -1953,13 +1994,13 @@ const m08: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. الراصّة أيضًا، حتى إذا كان الجواب \u2066false\u2069."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. الراصّة أيضًا، حتى إذا كان الجواب \u2066false\u2069."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b11",
+       "id": "m08-l95-p91-b13",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -2001,7 +2042,36 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b12",
+       "id": "m08-l95-p91-b14",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // كلتاهما فارغة\n        Stack<int> s = new Stack<int>();\n        Node<int> chain = null;\n        Console.WriteLine(SameContent(s, chain));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n        //   []\n    }\n    {   // الراصّة [5] والسلسلة فارغة\n        Stack<int> s = new Stack<int>();\n        s.Push(5);\n        Node<int> chain = null;\n        Console.WriteLine(SameContent(s, chain));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n        //   [5]\n    }\n    {   // السلسلة أطول: [1,2] و [1,2,3]\n        Stack<int> s = new Stack<int>();\n        s.Push(2);\n        s.Push(1);\n        Node<int> chain = new Node<int>(1, new Node<int>(2, new Node<int>(3)));\n        Console.WriteLine(SameContent(s, chain));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n        //   [1,2]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p91-b16",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -2204,7 +2274,7 @@ const m08: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. الدور المساعد نبنيه نحن، فلا بأس أن يفرغ."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. الدور المساعد نبنيه نحن، فلا بأس أن يفرغ."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -2257,6 +2327,35 @@ const m08: ContentModule = {
       },
       {
        "id": "m08-l95-p92-b06",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(LeavesSorted(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // خلية واحدة\n        BinNode<int> bt = new BinNode<int>(5);\n        Console.Write(LeavesSorted(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // جذر وابناه: 9 ثم 4\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(9), 1, new BinNode<int>(4));\n        Console.Write(LeavesSorted(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b08",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -2368,14 +2467,14 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b07",
+       "id": "m08-l95-p92-b09",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — أكبر قيمة في كل مستوى",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b08",
+       "id": "m08-l95-p92-b10",
        "type": "text",
        "spans": [
         {
@@ -2392,7 +2491,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b09",
+       "id": "m08-l95-p92-b11",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -2400,7 +2499,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b10",
+       "id": "m08-l95-p92-b12",
        "type": "table",
        "headers": [
         "",
@@ -2417,13 +2516,13 @@ const m08: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. نقرأ الشجرة فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ الشجرة فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b11",
+       "id": "m08-l95-p92-b13",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -2473,7 +2572,36 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b12",
+       "id": "m08-l95-p92-b14",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Node<int> res = MaxOfLevels(bt);\n        Console.Write(Show(res));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // خلية واحدة: 4\n        BinNode<int> bt = new BinNode<int>(4);\n        Node<int> res = MaxOfLevels(bt);\n        Console.Write(Show(res));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [4]\n    }\n    {   // قيم سالبة: الجذر -5 وابناه -9 و -2\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(-9), -5, new BinNode<int>(-2));\n        Node<int> res = MaxOfLevels(bt);\n        Console.Write(Show(res));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [-5,-2]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p92-b16",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -2768,7 +2896,7 @@ const m08: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. السلسلة وكل الراصّات فيها."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. السلسلة وكل الراصّات فيها."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -2817,6 +2945,35 @@ const m08: ContentModule = {
       },
       {
        "id": "m08-l95-p93-b07",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b08",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Console.Write(Heaviest(null) == null);\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // رفّ واحد فارغ\n        Stack<int> s1 = new Stack<int>();\n        Node<Stack<int>> chain = new Node<Stack<int>>(s1);\n        Stack<int> h = Heaviest(chain);\n        Console.Write(h);\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // تساوٍ: [5,1] و [6]\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(1);\n        s1.Push(5);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(6);\n        Node<Stack<int>> chain = new Node<Stack<int>>(s1, new Node<Stack<int>>(s2));\n        Stack<int> h = Heaviest(chain);\n        Console.Write(h);\n        Console.WriteLine();\n        // المتوقّع:\n        //   [5,1]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b09",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -2972,14 +3129,14 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b08",
+       "id": "m08-l95-p93-b10",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — المسار من الجذر إلى خلية",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b09",
+       "id": "m08-l95-p93-b11",
        "type": "text",
        "spans": [
         {
@@ -3038,7 +3195,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b10",
+       "id": "m08-l95-p93-b12",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -3046,7 +3203,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b11",
+       "id": "m08-l95-p93-b13",
        "type": "table",
        "headers": [
         "",
@@ -3063,13 +3220,13 @@ const m08: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. الشجرة لا تتغيّر. الراصّة تُملأ."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. الشجرة لا تتغيّر. الراصّة تُملأ."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b12",
+       "id": "m08-l95-p93-b14",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -3124,7 +3281,36 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b13",
+       "id": "m08-l95-p93-b15",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b16",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // شجرة فارغة، x = 4\n        BinNode<int> bt = null;\n        Stack<int> s = new Stack<int>();\n        Console.WriteLine(PathTo(bt, 4, s));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n        //   []\n    }\n    {   // خلية واحدة 4، x = 4\n        BinNode<int> bt = new BinNode<int>(4);\n        Stack<int> s = new Stack<int>();\n        Console.WriteLine(PathTo(bt, 4, s));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n        //   [4]\n    }\n    {   // x هو الجذر: الشجرة التي في الرسم، x = 8\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, new BinNode<int>(6)), 8, new BinNode<int>(null, 5, new BinNode<int>(7)));\n        Stack<int> s = new Stack<int>();\n        Console.WriteLine(PathTo(bt, 8, s));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n        //   [8]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m08-l95-p93-b17",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -3482,13 +3668,13 @@ const m08: ContentModule = {
         "prompt": "معطاة السلسلة \u206613 → 15 → 17 → null\u2069. كيف تبدو الراصّة التي تعيدها \u2066ToStack(chain)\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[13,15,17]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[17,15,13]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[13,15,17]\u2069"
          },
          {
           "id": "o3",
@@ -3618,13 +3804,13 @@ const m08: ContentModule = {
           "text": "\u206613 15 17\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u206617\u2069"
+         },
+         {
           "id": "o2",
           "text": "\u206617 15 13\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u206617\u2069"
          },
          {
           "id": "o4",
@@ -4067,13 +4253,13 @@ const m08: ContentModule = {
           "text": "\u2066[30,50,70]\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u2066[50,30,70]\u2069"
+         },
+         {
           "id": "o2",
           "text": "\u2066[70,50,30]\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[50,30,70]\u2069"
          },
          {
           "id": "o4",
@@ -4578,13 +4764,13 @@ const m08: ContentModule = {
           "text": "\u2066[2,6,1,5,7,8]\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u2066[1,5,7,8,2,6]\u2069"
+         },
+         {
           "id": "o2",
           "text": "\u2066[1,2,5,6,7,8]\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[1,5,7,8,2,6]\u2069"
          },
          {
           "id": "o4",
@@ -4824,13 +5010,13 @@ const m08: ContentModule = {
           "text": "\u2066O(log n)\u2069"
          },
          {
+          "id": "o4",
+          "text": "\u2066O(n²)\u2069"
+         },
+         {
           "id": "o3",
           "text": "\u2066O(n)\u2069",
           "correct": true
-         },
-         {
-          "id": "o4",
-          "text": "\u2066O(n²)\u2069"
          }
         ],
         "feedback": {
@@ -4904,13 +5090,13 @@ const m08: ContentModule = {
           "text": "تعيد 0"
          },
          {
+          "id": "o3",
+          "text": "تتوقّف بعد 100 استدعاء دائمًا"
+         },
+         {
           "id": "o2",
           "text": "تستمرّ الاستدعاءات حتى يمتلئ مكدّس الاستدعاءات ويتوقّف البرنامج بخطأ",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "تتوقّف بعد 100 استدعاء دائمًا"
          },
          {
           "id": "o4",
@@ -4936,13 +5122,13 @@ const m08: ContentModule = {
           "text": "يُعرَّف بطريقة تخزينه في الذاكرة"
          },
          {
+          "id": "o3",
+          "text": "لا يمكن برمجته بلغة \u2066C#\u2069"
+         },
+         {
           "id": "o2",
           "text": "يُعرَّف بواجهة استعماله، ويمكن برمجته بأكثر من طريقة",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "لا يمكن برمجته بلغة \u2066C#\u2069"
          },
          {
           "id": "o4",

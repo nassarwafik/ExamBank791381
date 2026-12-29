@@ -1023,7 +1023,7 @@ const m01: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1071,7 +1071,7 @@ const m01: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -1107,6 +1107,35 @@ const m01: ContentModule = {
             },
             {
               "id": "m01-l02-p01-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p01-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(CountPeaks(q));\n        // المتوقّع:\n        //   0\n    }\n    {   // قيمتان: [5,1]\n        Queue<int> q = new Queue<int>();\n        q.Insert(5);\n        q.Insert(1);\n        Console.WriteLine(CountPeaks(q));\n        // المتوقّع:\n        //   0\n    }\n    {   // قيم متساوية: [3,3,3]\n        Queue<int> q = new Queue<int>();\n        q.Insert(3);\n        q.Insert(3);\n        q.Insert(3);\n        Console.WriteLine(CountPeaks(q));\n        // المتوقّع:\n        //   0\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p01-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -2045,7 +2074,7 @@ const m01: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2196,6 +2225,35 @@ const m01: ContentModule = {
             },
             {
               "id": "m01-l02-p02-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p02-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // Delay(4, 3) وبعد الملف 4 ملف واحد فقط\n        Printer pr = new Printer();\n        pr.Add(new PrintJob(1));\n        pr.Add(new PrintJob(2));\n        pr.Add(new PrintJob(3));\n        pr.Add(new PrintJob(4));\n        pr.Add(new PrintJob(5));\n        pr.Delay(4, 3);\n        Console.WriteLine(pr);\n        // المتوقّع:\n        //   [1,2,3,5,4]\n    }\n    {   // الملف هو الأخير: Delay(5, 1)\n        Printer pr = new Printer();\n        pr.Add(new PrintJob(1));\n        pr.Add(new PrintJob(2));\n        pr.Add(new PrintJob(3));\n        pr.Add(new PrintJob(4));\n        pr.Add(new PrintJob(5));\n        pr.Delay(5, 1);\n        Console.WriteLine(pr);\n        // المتوقّع:\n        //   [1,2,3,4,5]\n    }\n    {   // الملف غير موجود: Delay(9, 2)\n        Printer pr = new Printer();\n        pr.Add(new PrintJob(1));\n        pr.Add(new PrintJob(2));\n        pr.Add(new PrintJob(3));\n        pr.Delay(9, 2);\n        Console.WriteLine(pr);\n        // المتوقّع:\n        //   [1,2,3]\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p02-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -3317,7 +3375,7 @@ const m01: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3444,6 +3502,35 @@ const m01: ContentModule = {
             },
             {
               "id": "m01-l02-p03-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p03-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // سلسلة تصاعدية: 1, 2, 3\n        Node<int> lst = new Node<int>(1, new Node<int>(2, new Node<int>(3)));\n        Console.WriteLine(Show(Riddle(lst)));\n        // المتوقّع:\n        //   3 → null\n    }\n    {   // سلسلة تنازلية: 3, 2, 1\n        Node<int> lst = new Node<int>(3, new Node<int>(2, new Node<int>(1)));\n        Console.WriteLine(Show(Riddle(lst)));\n        // المتوقّع:\n        //   3 → 2 → 1 → null\n    }\n    {   // قيمة أكبر ليست مجاورة: 5, 3, 8\n        Node<int> lst = new Node<int>(5, new Node<int>(3, new Node<int>(8)));\n        Console.WriteLine(Show(Riddle(lst)));\n        // المتوقّع:\n        //   8 → null\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p03-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -4305,7 +4392,7 @@ const m01: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -4416,7 +4503,7 @@ const m01: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -4449,6 +4536,35 @@ const m01: ContentModule = {
             },
             {
               "id": "m01-l02-p04-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p04-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // متجر واحد: 4, 2\n        Shop[] shops = { new Shop(new int[] { 4, 2 }) };\n        Node<int> result = OnlyOnce(shops);\n        Node<int> p = result;\n        while (p != null)\n        {\n            Console.Write(p.GetValue() + \" \");\n            p = p.GetNext();\n        }\n        Console.WriteLine(result == null);\n        // المتوقّع:\n        //   2 4 False\n    }\n    {   // متجران يبيعان المنتجات نفسها\n        Shop[] shops = { new Shop(new int[] { 1, 2 }), new Shop(new int[] { 2, 1 }) };\n        Node<int> result = OnlyOnce(shops);\n        Node<int> p = result;\n        while (p != null)\n        {\n            Console.Write(p.GetValue() + \" \");\n            p = p.GetNext();\n        }\n        Console.WriteLine(result == null);\n        // المتوقّع:\n        //   True\n    }\n    {   // لا منتج مشترك: 1 و 2\n        Shop[] shops = { new Shop(new int[] { 1 }), new Shop(new int[] { 2 }) };\n        Node<int> result = OnlyOnce(shops);\n        Node<int> p = result;\n        while (p != null)\n        {\n            Console.Write(p.GetValue() + \" \");\n            p = p.GetNext();\n        }\n        Console.WriteLine(result == null);\n        // المتوقّع:\n        //   2 1 False\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p04-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -5338,7 +5454,7 @@ const m01: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -5400,7 +5516,7 @@ const m01: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -5445,6 +5561,35 @@ const m01: ContentModule = {
             },
             {
               "id": "m01-l02-p05-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p05-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // صفران متجاوران: 0, 0\n        Node<int> lst = new Node<int>(0, new Node<int>(0));\n        Console.WriteLine(LongestOpen(lst));\n        // المتوقّع:\n        //   0\n    }\n    {   // صفر واحد: 3, 0, 8\n        Node<int> lst = new Node<int>(3, new Node<int>(0, new Node<int>(8)));\n        Console.WriteLine(LongestOpen(lst));\n        // المتوقّع:\n        //   -1\n    }\n    {   // سلسلة فارغة\n        Node<int> lst = null;\n        Console.WriteLine(LongestOpen(lst));\n        // المتوقّع:\n        //   -1\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l02-p05-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,

@@ -1,0 +1,71 @@
+# DS6 — final validation of 899271d and 9899271
+
+Books: **899271d** «مبنى المعطيات» and **9899271** (shown as exam 899271, «حلول امتحانات بجروت»). Phase DS6 of the DS-EXCELLENCE
+mission, stacked after DS0, DS2, DS1, DS3, DS4 and DS5. No id changed: pages, lessons, questions and options keep theirs.
+
+## 1. Two independent reviews
+
+Each book was read, run and scored by a reviewer that had not written it and was not given the authors' own scores. Head reviewed:
+`435404da` (DS5).
+
+| Axis (weight) | 899271d | 9899271 |
+|---|---|---|
+| Scientific accuracy (20) | 9.3 | 9.7 |
+| Pedagogy (15) | 8.8 | 9.2 |
+| Examples and explanations (15) | 9.2 | 9.4 |
+| Exercises and feedback (15) | 8.7 | 9.2 |
+| Visuals and simulation (10) | 9.1 | 8.8 |
+| Bagrut readiness (10) | 8.8 | 9.3 |
+| UI/UX and accessibility (10) | 8.5 | 8.8 |
+| Performance and reliability (5) | 8.5 | 9.2 |
+| **Weighted** | **8.9** | **9.3** |
+
+Baseline (DS0, main `1e16c0bb`): 7.9 and 7.3. Neither review found a blocker. Neither book is claimed to be at the target of 9.7:
+no teacher, no student and no real device has tested them (section 5).
+
+## 2. What the reviews found, and what was done
+
+| Finding | Done |
+|---|---|
+| 9899271: a tree cut on a phone, with no sign | A drawing wider than its frame opens on its root and says «الرسم أعرض من الشاشة: اسحبه لترى باقيه» (`DsDraw.tsx`) |
+| 899271d: the right option is the second one in more than half the questions | `placeAnswer` in the generator: 59 / 65 / 74 / 54. An option keeps its own id, so no answer key changed. Numbers in order and options that speak of the others stay |
+| 899271d: nothing checks the program a learner WROTE | Before the solution, a ready `Main` with up to three edge cases and what each prints: 79 of 82 exercises, and the similar questions of 9899271. Each was run with the solution, in C# |
+| 899271d: two rules for equal values in a search tree | One rule, said where the condition is first read: equal goes right; the in-order method says what it cannot see |
+| 899271d: a complete tree defined too strictly | The exact definition stands right after the book's sentence |
+| 899271d: a misprint of the book is corrected only after its code | The warning now stands before the code. The book's text itself is kept, as the owner asked |
+| 899271d: a trace's long line is cut | The line wraps and keeps its indentation |
+| 899271d: the graph's program uses a method taught a page later; `**` seen in two descriptions; «سلسلة» for a run of values; the odd line «يعود كما كان» | Reworded |
+| 9899271: `? :` in worked programs, «1-» in comments, a third level «صعب», a clumsy statement, a production note, no second way in three questions | Fixed; three alternatives added, run in C# |
+
+### Not changed, on purpose
+- **The bank stands before «أسئلة وتمارين».** The reviewer asked for the opposite order. «تدريبات الوحدة» is the unit's last page by a
+  contract older than this mission (`course899271d.test.ts`), so the order stays and the bank's first page says where to begin.
+- **The chip «إثراء تعليمي» on every added block** comes from the shared reader, which other books use.
+- **An option of question 3 of exam 2026** keeps its words in brackets: without them the option would be wrong for a node with one child (DS0).
+- **Notes about the book's misprints** stay in the pages: they say why our text differs from the printed one.
+
+## 3. Checks
+
+| Check | Result |
+|---|---|
+| `npm run prove:ds-course` | 1,153 programs in real C#, and 407 in their editor form |
+| `node scripts/bagrut-course/9899271/check.mjs` | 431 statements, 399 programs, all agree |
+| `node scripts/prove-bagrut-csharp.mjs 9899271` | 32 worked programs, 0 failed |
+| `build-ds-course.mjs --check`, `build-bagrut-course.mjs 9899271 --check` | up to date |
+| Assistant index | 2,813 passages, 2,317,301 text bytes of 2,325,000; the budget is not raised and other books' passages are the same |
+| Lint, types, build, full suite, browser | in the pull request, for its exact head |
+
+Fail-first: the tree test of `dsWide.ds6.test.tsx` and the place test of `final.ds6.test.ts` fail on DS5 (`435404da`).
+
+## 4. Shared files
+
+`DsDraw.tsx`, `DsTraceView.tsx` and `activities.css` also serve the C# visual lab. Their change is what section 2 says.
+
+## 5. What is still open
+
+- No teacher of the subject has reviewed the two books, no student has worked through them, and no phone or screen reader was used:
+  the browser checks are an emulated screen. The level «مستوى البجروت» is the book's own estimate.
+- The assistant's index is one budget for all books and has little room left. Raising it is the owner's decision.
+- Points of 9899271 that only the exam's PDF can settle: wording in `m02-l02-p02-b01`, `m03-l02-p02-b01`, `m03-l02-p02-b12` and
+  `m10-l02-p03`, the arrows of `m10-l01-p01-b08`, «لا يجب الحفاظ على» (kept as transcribed), and a doubled «(1)» in question 2 of
+  mock exams 1 and 3.

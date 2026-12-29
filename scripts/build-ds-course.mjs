@@ -9,6 +9,7 @@
 // «إثراء» for an added page), drops the authoring-only fields (`_prog`, `_prove` …) and writes TypeScript modules in the same
 // JSON-literal style as the other generated courses. course899271d.test.ts runs `render()` and compares it with the files.
 import { sourceJson } from "./ds-course/source-json.mjs";
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -102,6 +103,26 @@ function withExtra(u) {
   return { ...u, lessons };
 }
 
+/**
+ * DS6 — where the right option of a multiple-choice question stands. The authors wrote it second more than half the time; here each
+ * question's options are turned so that the right one stands at the place its id picks. An option keeps its OWN id, so the answer key and
+ * anything saved stay as they were. Left as written: numbers in order, options that speak of others («كل ما سبق»), and a question
+ * whose explanation names an option by its place.
+ */
+const PLACED = /كل ما سبق|ما ذُكر|لا شيء مما|كلتا|كلاهما|الخيار|الإجابة (?:الأولى|الثانية|الثالثة|الرابعة)/;
+const NUMERIC = /^[\s\u2066-\u2069\d.,\-−]+$/;
+export function placeAnswer(b) {
+  const q = b.question;
+  if (b.type !== "practice" || q?.kind !== "multipleChoice") return b;
+  const right = q.options.findIndex(o => o.correct);
+  if (right < 0 || q.options.filter(o => o.correct).length !== 1 || q.options.every(o => NUMERIC.test(o.text))) return b;
+  if (PLACED.test([q.prompt, ...q.options.map(o => o.text), JSON.stringify(q.feedback ?? "")].join("\n"))) return b;
+  const to = createHash("sha256").update(b.id).digest()[0] % q.options.length;
+  const options = [...q.options], [one] = options.splice(right, 1);
+  options.splice(to, 0, one);
+  return { ...b, question: { ...q, options } };
+}
+
 /** The whole course: modules with numbered ids, plus the raw blocks (authoring fields kept) for the proof test. */
 export function buildCourse(authored = UNITS) {
   const units = authored.map(withExtra);
@@ -121,8 +142,9 @@ export function buildCourse(authored = UNITS) {
           const bids = numbering(p.blocks, "b", ownOf, pid);
           const blocks = p.blocks.map((b, bi) => {
             const id = pid + "-" + bids[bi];
-            raw.push({ unit: u.n, pageId: COURSE.id + "-" + pid, enrichmentPage: !p.src, block: { ...b, id } });
-            return clean({ id, ...b });
+            const placed = placeAnswer({ id, ...b });
+            raw.push({ unit: u.n, pageId: COURSE.id + "-" + pid, enrichmentPage: !p.src, block: placed });
+            return clean(placed);
           });
           return {
             id: COURSE.id + "-" + pid, title: iso(p.title), order: pi + 1, source: sourceOf(p.src, u.src),

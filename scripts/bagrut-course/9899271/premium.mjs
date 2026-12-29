@@ -9,7 +9,7 @@
 import { XTABLE, XH, XNOTE, SOLUTION } from "../../ds-course/dsl.mjs";
 import { UNITS as DS_UNITS } from "./lessons-of-ds.mjs";
 
-export const LEVELS = ["متوسط", "متقدّم", "صعب"];
+export const LEVELS = ["متوسط", "متقدّم"];
 const own = b => ({ ...b, _own: "h" });
 const isSolutionHead = b => b?.type === "heading" && b.text === "الحل المقترح: برنامج كامل";
 const isIdea = b => b?.type === "callout" && ["فكرة الحل", "جرّبوا بأنفسكم"].includes(b.title);
@@ -50,7 +50,7 @@ function page(u, p, x) {
     });
     blocks.push({ ...w, config: { ...w.config, runs: true }, _program: b });
   });
-  blocks.push(...[XH("سؤال مشابه من إعداد الكتاب", 2), XNOTE("ليس سؤال بجروت", "كتبنا هذا السؤال للتدريب على الفكرة نفسها."), ...x.similar].map(own));
+  blocks.push(...[XH("سؤال مشابه من إعداد الكتاب", 2), XNOTE("ليس سؤال بجروت", "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."), ...x.similar].map(own));
   return { ...p, blocks };
 }
 

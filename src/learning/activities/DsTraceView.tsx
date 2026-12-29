@@ -198,7 +198,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
         </section>
       )}
       <div className="learning-trace-grid">
-        <ol ref={codeRef} className="learning-trace-code" dir="ltr" tabIndex={0} aria-label="البرنامج">
+        <ol ref={codeRef} className="learning-trace-code is-whole" dir="ltr" tabIndex={0} aria-label="البرنامج">
           {cfg.lines.map((l, i) => {
             const current = i + 1 === step.line;
             // CE10b: a program of several files is listed file by file, each line with its number IN its file (none: a line the join added)
@@ -212,7 +212,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
                   <button type="button" className={"learning-trace-lineno is-toggle" + (breakpoints?.has(i + 1) ? " is-break" : "")} aria-pressed={!!breakpoints?.has(i + 1)}
                     aria-label={"نقطة توقّف على " + (at.file ? lineWords(place, i + 1) : "السطر " + (i + 1))} onClick={() => onToggleBreakpoint(i + 1)}>{no}</button>
                 ) : <span className="learning-trace-lineno" aria-hidden="true">{no ?? ""}</span>}
-                <code className="learning-trace-linecode">{codeLine(l)}</code>
+                <code className="learning-trace-linecode" style={{ marginInlineStart: l.length - l.trimStart().length + "ch" }}>{codeLine(l.trimStart())}</code>
                 {current && motion && <span className="lab-pc" aria-hidden="true" />}
                 {current && <span className="learning-trace-sr">(السطر الذي نُفّذ الآن)</span>}
               </li>];

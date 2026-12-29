@@ -62,6 +62,47 @@ export default {
       "حساب المعدّل بحسب عدد القياسات: كل محطة تُعدّ مرة واحدة، فنقسم على عدد المحطات.",
       "استعمال دَوْر الفجوات مرة ثانية بعد أن أفرغناه في حساب المجموع: يجب أن نحفظ الكائنات في دَوْر آخر.",
     ],
+    alternative: {
+      why: "ننقل القياسات مرة واحدة إلى دَوْر `all` ونعدّها، ثم نعمل عليه وحده. في كل دورة نُخرج عددًا معروفًا من القياسات: قياس لمحطة أخرى يعود فورًا إلى النهاية، وقياس لنفس المحطة لا يعود. النجاعة هي نفسها: `O(n·k)`.",
+      lib: READING,
+      code: `
+        public static Queue<Reading> TempGapsRotate(Queue<Reading> q)
+        {
+            Queue<Reading> all = new Queue<Reading>();
+            int n = 0;
+            while (!q.IsEmpty())
+            {
+                all.Insert(q.Remove());
+                n++;
+            }
+            Queue<Reading> result = new Queue<Reading>();
+            while (n > 0)
+            {
+                Reading first = all.Remove();
+                int st = first.GetStation();
+                int min = first.GetTemp(), max = first.GetTemp();
+                int left = 0;
+                for (int i = 1; i < n; i++)
+                {
+                    Reading r = all.Remove();
+                    if (r.GetStation() == st)
+                    {
+                        if (r.GetTemp() < min) min = r.GetTemp();
+                        if (r.GetTemp() > max) max = r.GetTemp();
+                    }
+                    else
+                    {
+                        all.Insert(r);
+                        left++;
+                    }
+                }
+                n = left;
+                result.Insert(new Reading(st, max - min));
+            }
+            return result;
+        }`,
+      run: gaps(DAY).replace("TempGaps(q)", "TempGapsRotate(q)"), out: "[(7, 0),(12, 7),(30, 11)]",
+    },
     similar: EXERCISE({
       level: "مستوى البجروت", title: "درّاجات تحتاج إلى صيانة",
       ask: "في الدَّوْر `q` كائنات من الفئة `Ride`. كل كائن هو رحلة: رقم الدرّاجة `bike` والمسافة `km`. نفس الدرّاجة قد تظهر في رحلات كثيرة، في أماكن مختلفة. اكتب عملية تُعيد دَوْرًا جديدًا فيه أرقام الدرّاجات التي مجموع مسافاتها أكبر من `limit`، كل رقم مرة واحدة. يجب أن يعود الدَّوْر `q` كما كان. لا تستعمل مصفوفة أو قائمة.",

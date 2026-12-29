@@ -486,15 +486,15 @@
     "899271d-m01-l95-p93": {
       "moduleId": "899271d-m01",
       "activities": {
-        "m01-l95-p93-b20": {
+        "m01-l95-p93-b26": {
           "kind": "shortInput",
           "answer": "2"
         },
-        "m01-l95-p93-b21": {
+        "m01-l95-p93-b27": {
           "kind": "shortInput",
           "answer": "4"
         },
-        "m01-l95-p93-b22": {
+        "m01-l95-p93-b28": {
           "kind": "multipleChoice",
           "correct": [
             "o4"
@@ -1061,17 +1061,17 @@
     "899271d-m02-l95-p93": {
       "moduleId": "899271d-m02",
       "activities": {
-        "m02-l95-p93-b20": {
+        "m02-l95-p93-b26": {
           "kind": "shortInput",
           "answer": "13"
         },
-        "m02-l95-p93-b21": {
+        "m02-l95-p93-b27": {
           "kind": "multipleChoice",
           "correct": [
             "o4"
           ]
         },
-        "m02-l95-p93-b22": {
+        "m02-l95-p93-b28": {
           "kind": "multipleChoice",
           "correct": [
             "o1"
@@ -1612,7 +1612,7 @@
     "899271d-m03-l95-p92": {
       "moduleId": "899271d-m03",
       "activities": {
-        "m03-l95-p92-b19": {
+        "m03-l95-p92-b23": {
           "kind": "shortInput",
           "answer": "4 7 2 2 4"
         }
@@ -2022,17 +2022,17 @@
     "899271d-m04-l95-p94": {
       "moduleId": "899271d-m04",
       "activities": {
-        "m04-l95-p94-b15": {
+        "m04-l95-p94-b19": {
           "kind": "shortInput",
           "answer": "3"
         },
-        "m04-l95-p94-b16": {
+        "m04-l95-p94-b20": {
           "kind": "multipleChoice",
           "correct": [
             "o1"
           ]
         },
-        "m04-l95-p94-b17": {
+        "m04-l95-p94-b21": {
           "kind": "multipleChoice",
           "correct": [
             "o2"
@@ -2486,11 +2486,11 @@
     "899271d-m05-l95-p94": {
       "moduleId": "899271d-m05",
       "activities": {
-        "m05-l95-p94-b16": {
+        "m05-l95-p94-b20": {
           "kind": "shortInput",
           "answer": "[3,5,-4,-1]"
         },
-        "m05-l95-p94-b17": {
+        "m05-l95-p94-b21": {
           "kind": "multipleChoice",
           "correct": [
             "o4"
@@ -3007,7 +3007,7 @@
     "899271d-m06-l95-p91": {
       "moduleId": "899271d-m06",
       "activities": {
-        "m06-l95-p91-b23": {
+        "m06-l95-p91-b29": {
           "kind": "multipleChoice",
           "correct": [
             "o3"
@@ -3018,11 +3018,11 @@
     "899271d-m06-l95-p95": {
       "moduleId": "899271d-m06",
       "activities": {
-        "m06-l95-p95-b17": {
+        "m06-l95-p95-b21": {
           "kind": "shortInput",
           "answer": "4"
         },
-        "m06-l95-p95-b18": {
+        "m06-l95-p95-b22": {
           "kind": "multipleChoice",
           "correct": [
             "o3"
@@ -3503,11 +3503,11 @@
     "899271d-m07-l95-p91": {
       "moduleId": "899271d-m07",
       "activities": {
-        "m07-l95-p91-b17": {
+        "m07-l95-p91-b21": {
           "kind": "shortInput",
           "answer": "50"
         },
-        "m07-l95-p91-b18": {
+        "m07-l95-p91-b22": {
           "kind": "multipleChoice",
           "correct": [
             "o3"
@@ -3518,7 +3518,7 @@
     "899271d-m07-l95-p94": {
       "moduleId": "899271d-m07",
       "activities": {
-        "m07-l95-p94-b18": {
+        "m07-l95-p94-b22": {
           "kind": "multipleChoice",
           "correct": [
             "o3"

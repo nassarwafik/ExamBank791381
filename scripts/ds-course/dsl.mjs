@@ -417,9 +417,27 @@ export function EXERCISE({ level, title, ask, signature, input, output, keep, ke
     enr({ type: "heading", level: 3, text: iso(level + " — " + title), _bank: { level } }),
     XP(ask),
     XCS(signature),
-    XTABLE(["", "التفصيل"], [["المعطى", input], ["المطلوب", output], ["هل يجب أن يبقى المبنى الأصلي؟", (keep ? "نعم، يجب أن يعود كما كان." : "لا، يجوز أن يتغيّر.") + (keepNote ? " " + keepNote : "")]]),
+    XTABLE(["", "التفصيل"], [["المعطى", input], ["المطلوب", output], ["هل يجب أن يبقى المبنى الأصلي؟", (keep ? "نعم، يجب أن يكون بعد العملية كما كان قبلها." : "لا، يجوز أن يتغيّر.") + (keepNote ? " " + keepNote : "")]]),
     ...(panels.length ? [FIG(figure, panels)] : []),
+    ...checkProgram(title, sol),
     SOLUTION({ title: "حل: " + title, ...sol }),
+  ];
+}
+/**
+ * DS6 — the learner checks the program they WROTE: a ready `Main` with up to three of the edge cases and the output each must print. It
+ * shows calls and expected outputs, never the solution, and it is run here with the solution, so what it promises is what comes out.
+ */
+function checkProgram(title, sol) {
+  const cases = sol.tests.filter(t => (t.code ?? sol.code) === sol.code && !t.lib && !t.allowError).slice(0, 3);
+  if (!cases.length || !sol.code) return [];
+  const body = cases.map(t => "{   // " + t.given.replace(/[`*]/g, "") + "\n" + indent4(dedent(t.run) + (/Console\.Write\([^;]*\);\s*$/.test(t.run) ? "\nConsole.WriteLine();" : "")) + "\n" + "    // المتوقّع:\n" + t.out.trim().split("\n").map(l => "    //   " + l).join("\n") + "\n}").join("\n");
+  const out = cases.map(t => t.out.trim()).join("\n");
+  const prog = program({ code: sol.code, run: body, lib: sol.lib, quiet: sol.quiet }), got = execute(prog, 6000).out;
+  const lines = s => bare(s).split("\n").map(l => l.trim()).filter(Boolean).join("\n");
+  if (lines(got) !== lines(out)) throw new Error("EXERCISE «" + title + "»: the check program prints " + JSON.stringify(got) + ", not " + JSON.stringify(out));
+  return [
+    XP("**افحص حلّك:** افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل `Main`، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."),
+    { ...XCS("static void Main()\n{\n" + indent4(body) + "\n}"), _prove: { type: "output", prog, out: got, loose: true } },
   ];
 }
 /** The blocks of a page of the bank, checked to go from the easiest level to the hardest. */

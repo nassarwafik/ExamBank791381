@@ -349,8 +349,9 @@ export default {
                     return IsSparseK(root.GetLeft(), k) && IsSparseK(root.GetRight(), k);
                 if (k == 0)                                        // ابن وحيد ولم يبقَ رصيد
                     return false;
-                BinNode<int> child = root.HasLeft() ? root.GetLeft() : root.GetRight();
-                return IsSparseK(child, k - 1);
+                if (root.HasLeft())
+                    return IsSparseK(root.GetLeft(), k - 1);
+                return IsSparseK(root.GetRight(), k - 1);
             }
 
             // للفحص: عدد العُقد، عدد المستويات، وعدد العُقد التي لها ابن وحيد
@@ -369,7 +370,9 @@ export default {
             static int Singles(BinNode<int> t)
             {
                 if (t == null) return 0;
-                int me = (t.HasLeft() != t.HasRight()) ? 1 : 0;
+                int me = 0;
+                if (t.HasLeft() != t.HasRight())
+                    me = 1;
                 return me + Singles(t.GetLeft()) + Singles(t.GetRight());
             }
 

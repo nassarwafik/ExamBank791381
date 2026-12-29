@@ -189,6 +189,27 @@ export default {
       "في `Guess` مقارنة الحلقة بكل السلسلة، لا بما بعدها فقط: `What` تبدأ من `lst.GetNext()`.",
       "شرح العملية سطرًا سطرًا («إذا كانت null تُعيد 0…»). المطلوب جملة واحدة: ماذا تعني القيمة التي تُعيدها؟",
     ],
+    alternative: {
+      why: "العمليتان نفسهما بحلقات بدل التراجعية. حلقة خارجية تقف على خلية، وحلقة داخلية تعدّ القيم الأصغر منها في ما بعدها. النتيجة هي نفسها والنجاعة هي نفسها `O(n²)`، لكن الاستدعاءات لا تتراكم.",
+      code: `
+        public static int GuessLoops(Node<int> lst)
+        {
+            int count = 0;
+            while (lst != null)
+            {
+                Node<int> pos = lst.GetNext();
+                while (pos != null)
+                {
+                    if (pos.GetValue() < lst.GetValue())
+                        count++;
+                    pos = pos.GetNext();
+                }
+                lst = lst.GetNext();
+            }
+            return count;
+        }`,
+      run: chainOf("lst", "int", LIST) + "\nConsole.WriteLine(GuessLoops(lst));", out: "9",
+    },
     similar: EXERCISE({
       level: "مستوى البجروت", title: "العملية السرّية وأطوال الأبراج", figure: "المثال",
       ask: "في السلسلة أطوال أبراج تقف في صف واحد. أمامك العمليتان `Top` و `Secret`. (1) ماذا يطبع السطر `Console.WriteLine(Secret(lst))` للسلسلة التي في الرسم؟ اعرض التتبّع. (2) اشرح في جملة واحدة ماذا تُعيد `Secret`. (3) اكتب عملية `NoRecursion` بلا تراجعية، تُعيد دائمًا نفس ما تُعيده `Secret`.",

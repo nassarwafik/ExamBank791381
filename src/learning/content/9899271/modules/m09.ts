@@ -1006,7 +1006,7 @@ const m09: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1140,6 +1140,35 @@ const m09: ContentModule = {
             },
             {
               "id": "m09-l02-p01-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // دَوْر فارغ\n        Queue<Booking> q = new Queue<Booking>();\n        Console.WriteLine(AddBooking(q, new Booking(9, 11)));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   True\n        //   [9-11]\n    }\n    {   // التداخل مع الحجز الأخير فقط: 16-18\n        Queue<Booking> q = new Queue<Booking>();\n        q.Insert(new Booking(8, 10));\n        q.Insert(new Booking(12, 13));\n        q.Insert(new Booking(15, 17));\n        Console.WriteLine(AddBooking(q, new Booking(16, 18)));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   False\n        //   [8-10,12-13,15-17]\n    }\n    {   // الحجز الجديد هو الأخير: 17-19\n        Queue<Booking> q = new Queue<Booking>();\n        q.Insert(new Booking(8, 10));\n        q.Insert(new Booking(15, 17));\n        Console.WriteLine(AddBooking(q, new Booking(17, 19)));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   True\n        //   [8-10,15-17,17-19]\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p01-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -2246,7 +2275,7 @@ const m09: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2365,6 +2394,35 @@ const m09: ContentModule = {
             },
             {
               "id": "m09-l02-p02-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // حرف واحد: a، k = 1\n        Node<char> a = new Node<char>('a');\n        Console.WriteLine(FixText(a, 1));\n        Print(a);\n        // المتوقّع:\n        //   0\n        //   a\n    }\n    {   // كل الأحرف متساوية: zzzz، k = 1\n        Node<char> a = new Node<char>('z', new Node<char>('z', new Node<char>('z', new Node<char>('z'))));\n        Console.WriteLine(FixText(a, 1));\n        Print(a);\n        // المتوقّع:\n        //   3\n        //   z\n    }\n    {   // الحرف يعود في مكان آخر: aabaa، k = 2\n        Node<char> a = new Node<char>('a', new Node<char>('a', new Node<char>('b', new Node<char>('a', new Node<char>('a')))));\n        Console.WriteLine(FixText(a, 2));\n        Print(a);\n        // المتوقّع:\n        //   0\n        //   aabaa\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p02-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -3142,7 +3200,7 @@ const m09: ContentModule = {
                 "interactive": true
               },
               "config": {
-                "code": "// ب: هل في كل مسار من الجذر إلى ورقة على الأكثر k عُقد لها ابن وحيد؟\npublic static bool IsSparseK(BinNode<int> root, int k)\n{\n    if (!root.HasLeft() && !root.HasRight())          // ورقة\n        return true;\n    if (root.HasLeft() && root.HasRight())            // ابنان: لا نستهلك من k\n        return IsSparseK(root.GetLeft(), k) && IsSparseK(root.GetRight(), k);\n    if (k == 0)                                        // ابن وحيد ولم يبقَ رصيد\n        return false;\n    BinNode<int> child = root.HasLeft() ? root.GetLeft() : root.GetRight();\n    return IsSparseK(child, k - 1);\n}\n\n// للفحص: عدد العُقد، عدد المستويات، وعدد العُقد التي لها ابن وحيد\nstatic int Count(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Count(t.GetLeft()) + Count(t.GetRight());\n}\n\nstatic int Levels(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Math.Max(Levels(t.GetLeft()), Levels(t.GetRight()));\n}\n\nstatic int Singles(BinNode<int> t)\n{\n    if (t == null) return 0;\n    int me = (t.HasLeft() != t.HasRight()) ? 1 : 0;\n    return me + Singles(t.GetLeft()) + Singles(t.GetRight());\n}\n\nstatic void Main()\n{\n    // شجرة المثال (العُقد مرقّمة 1–7)\n    BinNode<int> n5 = new BinNode<int>(null, 5, new BinNode<int>(7));\n    BinNode<int> n4 = new BinNode<int>(n5, 4, new BinNode<int>(6));\n    BinNode<int> n3 = new BinNode<int>(n4, 3, null);\n    BinNode<int> ex = new BinNode<int>(new BinNode<int>(2), 1, n3);\n    Console.WriteLine(\"شجرة المثال: عُقد = \" + Count(ex) + \", ابن وحيد = \" + Singles(ex));\n    for (int k = 0; k <= 3; k++)\n        Console.WriteLine(\"IsSparseK(ex, \" + k + \") = \" + IsSparseK(ex, k));\n\n    // أ: شجرة 1-متناثرة مقترحة\n    BinNode<int> n2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(8), 4, null), 2, new BinNode<int>(5));\n    BinNode<int> m3 = new BinNode<int>(new BinNode<int>(null, 6, new BinNode<int>(9)), 3,\n                                       new BinNode<int>(new BinNode<int>(10), 7, null));\n    BinNode<int> a = new BinNode<int>(n2, 1, m3);\n    Console.WriteLine(\"الشجرة المقترحة: عُقد = \" + Count(a) + \", مستويات = \" + Levels(a) + \", ابن وحيد = \" + Singles(a));\n    Console.WriteLine(\"IsSparseK(a, 1) = \" + IsSparseK(a, 1));\n    Console.WriteLine(\"IsSparseK(a, 0) = \" + IsSparseK(a, 0));\n}",
+                "code": "// ب: هل في كل مسار من الجذر إلى ورقة على الأكثر k عُقد لها ابن وحيد؟\npublic static bool IsSparseK(BinNode<int> root, int k)\n{\n    if (!root.HasLeft() && !root.HasRight())          // ورقة\n        return true;\n    if (root.HasLeft() && root.HasRight())            // ابنان: لا نستهلك من k\n        return IsSparseK(root.GetLeft(), k) && IsSparseK(root.GetRight(), k);\n    if (k == 0)                                        // ابن وحيد ولم يبقَ رصيد\n        return false;\n    if (root.HasLeft())\n        return IsSparseK(root.GetLeft(), k - 1);\n    return IsSparseK(root.GetRight(), k - 1);\n}\n\n// للفحص: عدد العُقد، عدد المستويات، وعدد العُقد التي لها ابن وحيد\nstatic int Count(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Count(t.GetLeft()) + Count(t.GetRight());\n}\n\nstatic int Levels(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Math.Max(Levels(t.GetLeft()), Levels(t.GetRight()));\n}\n\nstatic int Singles(BinNode<int> t)\n{\n    if (t == null) return 0;\n    int me = 0;\n    if (t.HasLeft() != t.HasRight())\n        me = 1;\n    return me + Singles(t.GetLeft()) + Singles(t.GetRight());\n}\n\nstatic void Main()\n{\n    // شجرة المثال (العُقد مرقّمة 1–7)\n    BinNode<int> n5 = new BinNode<int>(null, 5, new BinNode<int>(7));\n    BinNode<int> n4 = new BinNode<int>(n5, 4, new BinNode<int>(6));\n    BinNode<int> n3 = new BinNode<int>(n4, 3, null);\n    BinNode<int> ex = new BinNode<int>(new BinNode<int>(2), 1, n3);\n    Console.WriteLine(\"شجرة المثال: عُقد = \" + Count(ex) + \", ابن وحيد = \" + Singles(ex));\n    for (int k = 0; k <= 3; k++)\n        Console.WriteLine(\"IsSparseK(ex, \" + k + \") = \" + IsSparseK(ex, k));\n\n    // أ: شجرة 1-متناثرة مقترحة\n    BinNode<int> n2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(8), 4, null), 2, new BinNode<int>(5));\n    BinNode<int> m3 = new BinNode<int>(new BinNode<int>(null, 6, new BinNode<int>(9)), 3,\n                                       new BinNode<int>(new BinNode<int>(10), 7, null));\n    BinNode<int> a = new BinNode<int>(n2, 1, m3);\n    Console.WriteLine(\"الشجرة المقترحة: عُقد = \" + Count(a) + \", مستويات = \" + Levels(a) + \", ابن وحيد = \" + Singles(a));\n    Console.WriteLine(\"IsSparseK(a, 1) = \" + IsSparseK(a, 1));\n    Console.WriteLine(\"IsSparseK(a, 0) = \" + IsSparseK(a, 0));\n}",
                 "checklist": [
                   "في شجرتك للبند أ 10 عُقد بالضبط.",
                   "في الشجرة 4 مستويات على الأكثر: الجذر، وثلاثة مستويات تحته.",
@@ -3151,8 +3209,8 @@ const m09: ContentModule = {
                   "في البند ب توجد حالات منفصلة: ورقة، ابنان، ابن وحيد."
                 ],
                 "trace": {
-                  "code": "// ب: هل في كل مسار من الجذر إلى ورقة على الأكثر k عُقد لها ابن وحيد؟\npublic static bool IsSparseK(BinNode<int> root, int k)\n{\n    if (!root.HasLeft() && !root.HasRight())          // ورقة\n        return true;\n    if (root.HasLeft() && root.HasRight())            // ابنان: لا نستهلك من k\n        return IsSparseK(root.GetLeft(), k) && IsSparseK(root.GetRight(), k);\n    if (k == 0)                                        // ابن وحيد ولم يبقَ رصيد\n        return false;\n    BinNode<int> child = root.HasLeft() ? root.GetLeft() : root.GetRight();\n    return IsSparseK(child, k - 1);\n}\n\n// للفحص: عدد العُقد، عدد المستويات، وعدد العُقد التي لها ابن وحيد\nstatic int Count(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Count(t.GetLeft()) + Count(t.GetRight());\n}\n\nstatic int Levels(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Math.Max(Levels(t.GetLeft()), Levels(t.GetRight()));\n}\n\nstatic int Singles(BinNode<int> t)\n{\n    if (t == null) return 0;\n    int me = (t.HasLeft() != t.HasRight()) ? 1 : 0;\n    return me + Singles(t.GetLeft()) + Singles(t.GetRight());\n}",
-                  "program": "// ب: هل في كل مسار من الجذر إلى ورقة على الأكثر k عُقد لها ابن وحيد؟\npublic static bool IsSparseK(BinNode<int> root, int k)\n{\n    if (!root.HasLeft() && !root.HasRight())          // ورقة\n        return true;\n    if (root.HasLeft() && root.HasRight())            // ابنان: لا نستهلك من k\n        return IsSparseK(root.GetLeft(), k) && IsSparseK(root.GetRight(), k);\n    if (k == 0)                                        // ابن وحيد ولم يبقَ رصيد\n        return false;\n    BinNode<int> child = root.HasLeft() ? root.GetLeft() : root.GetRight();\n    return IsSparseK(child, k - 1);\n}\n\n// للفحص: عدد العُقد، عدد المستويات، وعدد العُقد التي لها ابن وحيد\nstatic int Count(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Count(t.GetLeft()) + Count(t.GetRight());\n}\n\nstatic int Levels(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Math.Max(Levels(t.GetLeft()), Levels(t.GetRight()));\n}\n\nstatic int Singles(BinNode<int> t)\n{\n    if (t == null) return 0;\n    int me = (t.HasLeft() != t.HasRight()) ? 1 : 0;\n    return me + Singles(t.GetLeft()) + Singles(t.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> root = new BinNode<int>(new BinNode<int>(2), 1, new BinNode<int>(new BinNode<int>(new BinNode<int>(null, 5, new BinNode<int>(7)), 4, new BinNode<int>(6)), 3, null));\n    Console.WriteLine(IsSparseK(root, 1));\n}",
+                  "code": "// ب: هل في كل مسار من الجذر إلى ورقة على الأكثر k عُقد لها ابن وحيد؟\npublic static bool IsSparseK(BinNode<int> root, int k)\n{\n    if (!root.HasLeft() && !root.HasRight())          // ورقة\n        return true;\n    if (root.HasLeft() && root.HasRight())            // ابنان: لا نستهلك من k\n        return IsSparseK(root.GetLeft(), k) && IsSparseK(root.GetRight(), k);\n    if (k == 0)                                        // ابن وحيد ولم يبقَ رصيد\n        return false;\n    if (root.HasLeft())\n        return IsSparseK(root.GetLeft(), k - 1);\n    return IsSparseK(root.GetRight(), k - 1);\n}\n\n// للفحص: عدد العُقد، عدد المستويات، وعدد العُقد التي لها ابن وحيد\nstatic int Count(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Count(t.GetLeft()) + Count(t.GetRight());\n}\n\nstatic int Levels(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Math.Max(Levels(t.GetLeft()), Levels(t.GetRight()));\n}\n\nstatic int Singles(BinNode<int> t)\n{\n    if (t == null) return 0;\n    int me = 0;\n    if (t.HasLeft() != t.HasRight())\n        me = 1;\n    return me + Singles(t.GetLeft()) + Singles(t.GetRight());\n}",
+                  "program": "// ب: هل في كل مسار من الجذر إلى ورقة على الأكثر k عُقد لها ابن وحيد؟\npublic static bool IsSparseK(BinNode<int> root, int k)\n{\n    if (!root.HasLeft() && !root.HasRight())          // ورقة\n        return true;\n    if (root.HasLeft() && root.HasRight())            // ابنان: لا نستهلك من k\n        return IsSparseK(root.GetLeft(), k) && IsSparseK(root.GetRight(), k);\n    if (k == 0)                                        // ابن وحيد ولم يبقَ رصيد\n        return false;\n    if (root.HasLeft())\n        return IsSparseK(root.GetLeft(), k - 1);\n    return IsSparseK(root.GetRight(), k - 1);\n}\n\n// للفحص: عدد العُقد، عدد المستويات، وعدد العُقد التي لها ابن وحيد\nstatic int Count(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Count(t.GetLeft()) + Count(t.GetRight());\n}\n\nstatic int Levels(BinNode<int> t)\n{\n    if (t == null) return 0;\n    return 1 + Math.Max(Levels(t.GetLeft()), Levels(t.GetRight()));\n}\n\nstatic int Singles(BinNode<int> t)\n{\n    if (t == null) return 0;\n    int me = 0;\n    if (t.HasLeft() != t.HasRight())\n        me = 1;\n    return me + Singles(t.GetLeft()) + Singles(t.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> root = new BinNode<int>(new BinNode<int>(2), 1, new BinNode<int>(new BinNode<int>(new BinNode<int>(null, 5, new BinNode<int>(7)), 4, new BinNode<int>(6)), 3, null));\n    Console.WriteLine(IsSparseK(root, 1));\n}",
                   "given": "شجرة المثال، مع `k = 1`.",
                   "out": "False\n",
                   "flow": {
@@ -3251,17 +3309,17 @@ const m09: ContentModule = {
 {"l":4,"n":"الشرط \`!root.HasLeft() && !root.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
 {"l":6,"n":"الشرط \`root.HasLeft() && root.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
 {"l":8,"n":"الشرط \`k == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
-{"l":10,"n":"\`child\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}],["child",{"t":"ref","id":5}]]}]},
-{"l":2,"n":"تبدأ العملية \`IsSparseK\` مع \`root\` = الخلية التي قيمتها \`4\`، \`k = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}],["child",{"t":"ref","id":5}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":5}],["k",{"t":"v","s":"0"}]]}]},
+{"l":10,"n":"الشرط \`root.HasLeft()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":2,"n":"تبدأ العملية \`IsSparseK\` مع \`root\` = الخلية التي قيمتها \`4\`، \`k = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":5}],["k",{"t":"v","s":"0"}]]}]},
 {"l":4,"n":"الشرط \`!root.HasLeft() && !root.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
 {"l":6,"n":"الشرط \`root.HasLeft() && root.HasRight()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
-{"l":2,"n":"تبدأ العملية \`IsSparseK\` مع \`root\` = الخلية التي قيمتها \`5\`، \`k = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}],["child",{"t":"ref","id":5}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":5}],["k",{"t":"v","s":"0"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":3}],["k",{"t":"v","s":"0"}]]}]},
+{"l":2,"n":"تبدأ العملية \`IsSparseK\` مع \`root\` = الخلية التي قيمتها \`5\`، \`k = 0\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":5}],["k",{"t":"v","s":"0"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":3}],["k",{"t":"v","s":"0"}]]}]},
 {"l":4,"n":"الشرط \`!root.HasLeft() && !root.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
 {"l":6,"n":"الشرط \`root.HasLeft() && root.HasRight()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
 {"l":8,"n":"الشرط \`k == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
 {"l":9,"n":"العملية \`IsSparseK\` تُعيد \`false\`.","o":0},
-{"l":7,"n":"العملية \`IsSparseK\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}],["child",{"t":"ref","id":5}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":5}],["k",{"t":"v","s":"0"}]]}]},
-{"l":11,"n":"العملية \`IsSparseK\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}],["child",{"t":"ref","id":5}]]}]},
+{"l":7,"n":"العملية \`IsSparseK\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":5}],["k",{"t":"v","s":"0"}]]}]},
+{"l":11,"n":"العملية \`IsSparseK\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":6}],["k",{"t":"v","s":"1"}]]}]},
 {"l":7,"n":"العملية \`IsSparseK\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]},{"name":"IsSparseK","vars":[["root",{"t":"ref","id":7}],["k",{"t":"v","s":"1"}]]}]},
 {"l":0,"n":"نطبع: \`False\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["root",{"t":"ref","id":7}]]}]}
 ]`)
@@ -3362,7 +3420,7 @@ const m09: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3424,7 +3482,7 @@ const m09: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -3472,6 +3530,35 @@ const m09: ContentModule = {
             },
             {
               "id": "m09-l02-p03-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // محطة واحدة سهلة: 4، k = 0\n        BinNode<int> t = new BinNode<int>(4);\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   True\n    }\n    {   // محطة واحدة صعبة: 9، k = 0\n        BinNode<int> t = new BinNode<int>(9);\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   False\n    }\n    {   // الجذر 1 وابن أيمن فقط قيمته 8، k = 0: الجهة الفارغة ليست مسارًا\n        BinNode<int> t = new BinNode<int>(null, 1, new BinNode<int>(8));\n        Console.WriteLine(HasEasyPath(t, 0));\n        // المتوقّع:\n        //   False\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,

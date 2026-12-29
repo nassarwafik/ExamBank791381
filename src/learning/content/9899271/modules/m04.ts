@@ -831,7 +831,7 @@ const m04: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -935,6 +935,35 @@ const m04: ContentModule = {
             },
             {
               "id": "m04-l02-p01-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l02-p01-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // لا يوجد زوج مسموح: [70,90]، max = 100\n        Queue<int> q = new Queue<int>();\n        q.Insert(70);\n        q.Insert(90);\n        Console.WriteLine(BestLoad(q, 100));\n        // المتوقّع:\n        //   -1\n    }\n    {   // المجموع يساوي max: [40,60,55]\n        Queue<int> q = new Queue<int>();\n        q.Insert(40);\n        q.Insert(60);\n        q.Insert(55);\n        Console.WriteLine(BestLoad(q, 100));\n        // المتوقّع:\n        //   100\n    }\n    {   // طردان بالوزن نفسه: [30,30]، max = 60\n        Queue<int> q = new Queue<int>();\n        q.Insert(30);\n        q.Insert(30);\n        Console.WriteLine(BestLoad(q, 60));\n        // المتوقّع:\n        //   60\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l02-p01-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -1866,6 +1895,10 @@ const m04: ContentModule = {
                   "في `Guess` مقارنة الحلقة بكل السلسلة، لا بما بعدها فقط: `What` تبدأ من `lst.GetNext()`.",
                   "شرح العملية سطرًا سطرًا («إذا كانت null تُعيد 0…»). المطلوب جملة واحدة: ماذا تعني القيمة التي تُعيدها؟"
                 ],
+                "alternative": {
+                  "why": "العمليتان نفسهما بحلقات بدل التراجعية. حلقة خارجية تقف على خلية، وحلقة داخلية تعدّ القيم الأصغر منها في ما بعدها. النتيجة هي نفسها والنجاعة هي نفسها `O(n²)`، لكن الاستدعاءات لا تتراكم.",
+                  "code": "public static int GuessLoops(Node<int> lst)\n{\n    int count = 0;\n    while (lst != null)\n    {\n        Node<int> pos = lst.GetNext();\n        while (pos != null)\n        {\n            if (pos.GetValue() < lst.GetValue())\n                count++;\n            pos = pos.GetNext();\n        }\n        lst = lst.GetNext();\n    }\n    return count;\n}"
+                },
                 "runs": true
               },
               "fallback": {
@@ -1887,7 +1920,7 @@ const m04: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1977,7 +2010,7 @@ const m04: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -2019,6 +2052,35 @@ const m04: ContentModule = {
             },
             {
               "id": "m04-l02-p02-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l02-p02-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> lst = null;\n        Console.WriteLine(Secret(lst));\n        Console.WriteLine(NoRecursion(lst));\n        // المتوقّع:\n        //   0\n        //   0\n    }\n    {   // أطوال متساوية: 5 → 5 → 5\n        Node<int> lst = new Node<int>(5, new Node<int>(5, new Node<int>(5)));\n        Console.WriteLine(Secret(lst));\n        Console.WriteLine(NoRecursion(lst));\n        // المتوقّع:\n        //   3\n        //   3\n    }\n    {   // ترتيب تصاعدي: 1 → 2 → 3\n        Node<int> lst = new Node<int>(1, new Node<int>(2, new Node<int>(3)));\n        Console.WriteLine(Secret(lst));\n        Console.WriteLine(NoRecursion(lst));\n        // المتوقّع:\n        //   1\n        //   1\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l02-p02-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -3147,7 +3209,7 @@ const m04: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3263,6 +3325,35 @@ const m04: ContentModule = {
             },
             {
               "id": "m04-l02-p03-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l02-p03-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // تكفي شاحنة واحدة: 4 صناديق، max = 4\n        BinNode<int> tr = new BinNode<int>(4);\n        Console.WriteLine(Trucks(tr, 4));\n        Console.WriteLine(tr.HasLeft());\n        // المتوقّع:\n        //   1\n        //   False\n    }\n    {   // صندوق واحد في كل شاحنة: 5 صناديق، max = 1\n        BinNode<int> tr = new BinNode<int>(5);\n        Console.WriteLine(Trucks(tr, 1));\n        // المتوقّع:\n        //   5\n    }\n    {   // 10 صناديق، max = 4: القسمة وحدها تعطي 3\n        BinNode<int> tr = new BinNode<int>(10);\n        Console.WriteLine(Trucks(tr, 4));\n        // المتوقّع:\n        //   4\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m04-l02-p03-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,

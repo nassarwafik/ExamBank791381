@@ -1207,7 +1207,7 @@ const m03: ContentModule = {
                 "mistakes": [
                   "إنشاء حلقة لكل ظهور للرقم: الرقم 3 يظهر في السلسلة مرتين بدل حلقة واحدة فيها `count = 2`.",
                   "إضافة أرقام لم تظهر في العدد، مع `count = 0`: السؤال يطلب فقط الأرقام الموجودة.",
-                  "تنفيذ `num / 10` قبل قراءة `num % 10`: الرقم الأخير يضيع ولا يُعدّ.",
+                  "تنفيذ `num = num / 10` قبل قراءة `num % 10`: الرقم الأخير يضيع ولا يُعدّ.",
                   "في `BuildMaxNum` كتابة كل رقم مرة واحدة وإهمال `count`: للعدد 303 يخرج 30 بدل 330."
                 ],
                 "alternative": {
@@ -1235,7 +1235,7 @@ const m03: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1311,7 +1311,7 @@ const m03: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -1357,6 +1357,35 @@ const m03: ContentModule = {
             },
             {
               "id": "m03-l02-p01-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // كل القيم متساوية: 4, 4, 4\n        Node<int> lst = new Node<int>(4, new Node<int>(4, new Node<int>(4)));\n        Console.WriteLine(ShowRuns(Compress(lst)));\n        // المتوقّع:\n        //   (4,3) → null\n    }\n    {   // كل القيم مختلفة: 1, 2\n        Node<int> lst = new Node<int>(1, new Node<int>(2));\n        Console.WriteLine(ShowRuns(Compress(lst)));\n        // المتوقّع:\n        //   (1,1) → (2,1) → null\n    }\n    {   // سلسلة فارغة\n        Node<int> lst = null;\n        Console.WriteLine(ShowRuns(Compress(lst)));\n        // المتوقّع:\n        //   null\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -2103,7 +2132,7 @@ const m03: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "إذا أخرجنا المكعّب ثم أدخلناه إلى نهاية الدَّوْر، يتغيّر ترتيب الدَّوْر — وهذا ممنوع (الترتيب الأصليّ يُحفَظ).\nمكعّب يبقى في متغيّر داخل العمليّة يضيع عند نهايتها، ودَوْر أخرجنا حدوده لا يرجع وحده كما كان.\nHead تسمح لنا بأن نرى رأس الدَّوْر بدون أن نُخرجه. Add لا تغيّر العلبة إذا أعادت false، فلا ضرر في المحاولة.\nهكذا: ⁦while (!q.IsEmpty() && b.Add(q.Head())) q.Remove();⁩"
+                  "explanation": "إذا أخرجنا المكعّب ثم أدخلناه إلى نهاية الدَّوْر، يتغيّر ترتيب الدَّوْر — وهذا ممنوع (الترتيب الأصليّ يُحفَظ).\nمكعّب يبقى في متغيّر داخل العمليّة يضيع عند نهايتها، ودَوْر أخرجنا حدوده لا يرجع وحده كما كان.\nHead تسمح لنا بأن نرى رأس الدَّوْر بدون أن نُخرجه. Add لا تغيّر العلبة إذا أعادت false، فلا ضرر في المحاولة.\nما دامت ⁦Add⁩ تُعيد true نُخرج الرأس ونجرّب الرأس التالي."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2445,7 +2474,7 @@ const m03: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2567,6 +2596,35 @@ const m03: ContentModule = {
             },
             {
               "id": "m03-l02-p02-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // كل السيارات أطول من 10: [11,15]\n        Queue<int> q = new Queue<int>();\n        q.Insert(11);\n        q.Insert(15);\n        Console.WriteLine(CrossAll(q));\n        // المتوقّع:\n        //   2\n        //   []\n    }\n    {   // عبّارة تمتلئ بالضبط: [6,4,1]\n        Queue<int> q = new Queue<int>();\n        q.Insert(6);\n        q.Insert(4);\n        q.Insert(1);\n        Console.WriteLine(CrossAll(q));\n        // المتوقّع:\n        //   0\n        //   [6+4,1]\n    }\n    {   // سيارة طولها 10 بالضبط\n        Queue<int> q = new Queue<int>();\n        q.Insert(10);\n        Console.WriteLine(CrossAll(q));\n        // المتوقّع:\n        //   0\n        //   [10]\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -3535,7 +3593,7 @@ const m03: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه بمستوى أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -3632,7 +3690,7 @@ const m03: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -3682,6 +3740,35 @@ const m03: ContentModule = {
             },
             {
               "id": "m03-l02-p03-h12",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p03-h13",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    {   // كل القيم متساوية: جذر 6 وابناه 6 و 6\n        BinNode<int> root = new BinNode<int>(new BinNode<int>(6), 6, new BinNode<int>(6));\n        Console.WriteLine(Mystery(root, 0));\n        // المتوقّع:\n        //   1\n    }\n    {   // القيم تكبر في كل طريق: 1، وتحته 2 و 3\n        BinNode<int> root = new BinNode<int>(new BinNode<int>(2), 1, new BinNode<int>(3));\n        Console.WriteLine(Mystery(root, 0));\n        // المتوقّع:\n        //   3\n    }\n    {   // شجرة فارغة\n        BinNode<int> root = null;\n        Console.WriteLine(Mystery(root, 0));\n        // المتوقّع:\n        //   0\n    }\n}",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p03-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,

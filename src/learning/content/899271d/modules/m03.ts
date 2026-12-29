@@ -586,17 +586,17 @@ const m03: ContentModule = {
           "text": "100 مؤشّر: واحد لكل خلية"
          },
          {
-          "id": "o2",
-          "text": "مؤشّر واحد إلى الخلية الأولى",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "مؤشّران: إلى الأولى وإلى الأخيرة"
          },
          {
           "id": "o4",
           "text": "لا نحتاج إلى أي مؤشّر"
+         },
+         {
+          "id": "o2",
+          "text": "مؤشّر واحد إلى الخلية الأولى",
+          "correct": true
          }
         ],
         "feedback": {
@@ -1056,13 +1056,13 @@ const m03: ContentModule = {
         "prompt": "لماذا نستعمل المؤشّر المساعد \u2066Last\u2069 ولا نقدّم \u2066Head\u2069 نفسه؟",
         "options": [
          {
-          "id": "o1",
-          "text": "لأنّ \u2066Head\u2069 لا يملك العملية \u2066SetNext\u2069"
-         },
-         {
           "id": "o2",
           "text": "لأنّ السلسلة تُعرف برأسها: لو تقدّم \u2066Head\u2069 لضاعت الخلايا الأولى",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "لأنّ \u2066Head\u2069 لا يملك العملية \u2066SetNext\u2069"
          },
          {
           "id": "o3",
@@ -1563,11 +1563,6 @@ const m03: ContentModule = {
         "prompt": "معطاة السلسلة \u2066Head = [4,9,2]\u2069. ماذا يطبع مقطع المجموع؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066Sum = 15\u2069",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "\u2066Sum = 3\u2069"
          },
@@ -1578,6 +1573,11 @@ const m03: ContentModule = {
          {
           "id": "o4",
           "text": "\u2066Sum = 0\u2069"
+         },
+         {
+          "id": "o1",
+          "text": "\u2066Sum = 15\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -1599,13 +1599,13 @@ const m03: ContentModule = {
           "text": "تُطبع الخلية الأولى مرة واحدة فقط"
          },
          {
+          "id": "o3",
+          "text": "خطأ في الترجمة"
+         },
+         {
           "id": "o2",
           "text": "حلقة لانهائية: \u2066Pos\u2069 يبقى على الخلية الأولى ولا يصير \u2066null\u2069 أبدًا",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "خطأ في الترجمة"
          },
          {
           "id": "o4",
@@ -1635,13 +1635,13 @@ const m03: ContentModule = {
         "prompt": "طالب كتب شرط الحلقة \u2066Pos.HasNext()\u2069 كما في المقطع أعلاه. ماذا يُطبع للسلسلة \u2066[13,15,17]\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u206613 15 17\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u206613 15\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u206613 15 17\u2069"
          },
          {
           "id": "o3",
@@ -2018,13 +2018,13 @@ const m03: ContentModule = {
           "text": "\u2066[13,15,17]\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u2066[50,15,17]\u2069"
+         },
+         {
           "id": "o2",
           "text": "\u2066[13,50,17]\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[50,15,17]\u2069"
          },
          {
           "id": "o4",
@@ -2884,6 +2884,32 @@ const m03: ContentModule = {
        "origin": "book"
       },
       {
+       "id": "m03-l04-p01-d04",
+       "type": "callout",
+       "kind": "warning",
+       "title": "انتبه قبل أن تقرأ الكود",
+       "spans": [
+        {
+         "text": "ننقل الكود كما هو مطبوع في الكتاب، وفيه خطأ مطبعي في السطر الأخير. بعد حذف ناجح يجب أن تعيد العملية "
+        },
+        {
+         "text": "true",
+         "dir": "ltr"
+        },
+        {
+         "text": ": اقرأ السطر الأخير "
+        },
+        {
+         "text": "return true;",
+         "dir": "ltr"
+        },
+        {
+         "text": " وانسخه هكذا."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m03-l04-p01-b11",
        "type": "code",
        "language": "csharp",
@@ -2937,7 +2963,7 @@ const m03: ContentModule = {
        "simulationType": "ds-trace",
        "version": 1,
        "title": "\u2066DeleteNode\u2069 تحذف 17 من \u2066[13,15,17,19]\u2069 (بعد التصحيح)",
-       "description": "الحلقة تتوقّف حين يكون \u2066Pos\u2069 على الخلية **السابقة** للخلية المطلوبة.",
+       "description": "الحلقة تتوقّف حين يكون \u2066Pos\u2069 على الخلية السابقة للخلية المطلوبة.",
        "capabilities": {
         "fullscreen": true,
         "reset": true,
@@ -3109,7 +3135,7 @@ const m03: ContentModule = {
        "simulationType": "ds-lab",
        "version": 1,
        "title": "جرّب: احذف خلية",
-       "description": "اضغط على الخلية **السابقة** للخلية التي تريد حذفها فيشير إليها \u2066p\u2069، ثم اضغط «احذف التي بعد p». المؤشّر \u2066p\u2069 يقوم هنا بدور \u2066Previous\u2069.",
+       "description": "اضغط على الخلية السابقة للخلية التي تريد حذفها فيشير إليها \u2066p\u2069، ثم اضغط «احذف التي بعد p». المؤشّر \u2066p\u2069 يقوم هنا بدور \u2066Previous\u2069.",
        "capabilities": {
         "fullscreen": true,
         "reset": true,
@@ -3149,13 +3175,13 @@ const m03: ContentModule = {
         "prompt": "معطاة السلسلة \u2066Head = [4,8,6,1]\u2069. كيف تبدو بعد تنفيذ الأمر أعلاه؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[8,6,1]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[4,6,1]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[8,6,1]\u2069"
          },
          {
           "id": "o3",
@@ -3236,13 +3262,13 @@ const m03: ContentModule = {
           "text": "تبقى في السلسلة لكنها مخفيّة"
          },
          {
-          "id": "o2",
-          "text": "يجب أن نحذفها نحن بأمر خاص"
-         },
-         {
           "id": "o3",
           "text": "تحرّرها لغة \u2066C#\u2069 تلقائيًا (\u2066Garbage Collection\u2069)",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "يجب أن نحذفها نحن بأمر خاص"
          },
          {
           "id": "o4",
@@ -3743,17 +3769,17 @@ const m03: ContentModule = {
         "prompt": "في سلسلة من نمط \u2066Node<Point>\u2069، ما نمط القيمة التي تعيدها \u2066Pos.GetValue()\u2069؟",
         "options": [
          {
+          "id": "o3",
+          "text": "\u2066Point\u2069",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "\u2066int\u2069"
          },
          {
           "id": "o2",
           "text": "\u2066Node<Point>\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "\u2066Point\u2069",
-          "correct": true
          },
          {
           "id": "o4",
@@ -3814,7 +3840,7 @@ const m03: ContentModule = {
        "simulationType": "ds-trace",
        "version": 1,
        "title": "\u2066GetLastPos\u2069 على السلسلة \u2066[2,4,6]\u2069",
-       "description": "قارن مع قالب التمشيط: هناك تنتهي الحلقة و \u2066Pos\u2069 يساوي \u2066null\u2069، وهنا تنتهي والمؤشّر **على** الخلية الأخيرة.",
+       "description": "قارن مع قالب التمشيط: هناك تنتهي الحلقة و \u2066Pos\u2069 يساوي \u2066null\u2069، وهنا تنتهي والمؤشّر على الخلية الأخيرة.",
        "capabilities": {
         "fullscreen": true,
         "reset": true,
@@ -4146,11 +4172,6 @@ const m03: ContentModule = {
         "prompt": "ماذا يطبع السطر الأخير من كود فحص \u2066GetPrevious\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066GetPrevious() succeeded\u2069",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "\u2066GetPrevious() failed\u2069"
          },
@@ -4161,6 +4182,11 @@ const m03: ContentModule = {
          {
           "id": "o4",
           "text": "خطأ في التشغيل"
+         },
+         {
+          "id": "o1",
+          "text": "\u2066GetPrevious() succeeded\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -4186,13 +4212,13 @@ const m03: ContentModule = {
           "text": "مؤشّرًا إلى الخلية الأخيرة"
          },
          {
+          "id": "o4",
+          "text": "خطأ في التشغيل"
+         },
+         {
           "id": "o3",
           "text": "\u2066null\u2069: لا خلية قبل الرأس",
           "correct": true
-         },
-         {
-          "id": "o4",
-          "text": "خطأ في التشغيل"
          }
         ],
         "feedback": {
@@ -4222,13 +4248,13 @@ const m03: ContentModule = {
           "text": "\u2066[1,8,2,4]\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066[8,1,2,4]\u2069"
-         },
-         {
           "id": "o3",
           "text": "\u2066[2,4,8,1]\u2069",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[8,1,2,4]\u2069"
          },
          {
           "id": "o4",
@@ -4787,13 +4813,13 @@ const m03: ContentModule = {
           "text": "\u2066[2,5,4,6]\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u2066[5,2,4,6]\u2069"
+         },
+         {
           "id": "o2",
           "text": "\u2066[2,4,5,6]\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[5,2,4,6]\u2069"
          },
          {
           "id": "o4",
@@ -4827,17 +4853,17 @@ const m03: ContentModule = {
           "text": "الإدخال صحيح كما في \u2066AddAfter\u2069"
          },
          {
-          "id": "o2",
-          "text": "الخلية الجديدة تشير إلى نفسها، وبقية السلسلة تضيع",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "الخلية الجديدة تدخل قبل \u2066Pos\u2069"
          },
          {
           "id": "o4",
           "text": "خطأ في الترجمة"
+         },
+         {
+          "id": "o2",
+          "text": "الخلية الجديدة تشير إلى نفسها، وبقية السلسلة تضيع",
+          "correct": true
          }
         ],
         "feedback": {
@@ -4855,13 +4881,13 @@ const m03: ContentModule = {
         "prompt": "ما درجة نجاعة العملية \u2066AddAfter\u2069 لسلسلة فيها \u2066n\u2069 خلايا؟",
         "options": [
          {
+          "id": "o2",
+          "text": "\u2066O(n)\u2069: يجب تمشيط السلسلة"
+         },
+         {
           "id": "o1",
           "text": "\u2066O(1)\u2069: أمران فقط، بلا تمشيط",
           "correct": true
-         },
-         {
-          "id": "o2",
-          "text": "\u2066O(n)\u2069: يجب تمشيط السلسلة"
          },
          {
           "id": "o3",
@@ -5487,13 +5513,13 @@ const m03: ContentModule = {
         "prompt": "ماذا يحدث لو حذفنا من \u2066GetLength\u2069 السطرين \u2066if (Head == null)\u2069 و \u2066return 0;\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "تعيد العملية طولًا أكبر بواحد"
-         },
-         {
           "id": "o2",
           "text": "خطأ في التشغيل: عند نهاية السلسلة نستدعي \u2066GetNext()\u2069 على \u2066null\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "تعيد العملية طولًا أكبر بواحد"
          },
          {
           "id": "o3",
@@ -6212,17 +6238,17 @@ const m03: ContentModule = {
         "prompt": "نفّذنا \u2066Reverse\u2069 على السلسلة \u2066[2,5,9]\u2069، لكن حذفنا السطر \u2066Node<int> Next = Pos.GetNext();\u2069 وكتبنا في آخر الحلقة \u2066Pos = Pos.GetNext();\u2069. أي سلسلة تعيد العملية؟",
         "options": [
          {
+          "id": "o3",
+          "text": "\u2066[2]\u2069",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "\u2066[9,5,2]\u2069"
          },
          {
           "id": "o2",
           "text": "\u2066[2,5,9]\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[2]\u2069",
-          "correct": true
          },
          {
           "id": "o4",
@@ -6735,17 +6761,17 @@ const m03: ContentModule = {
           "text": "\u2066[8]\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066[5,8]\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "\u2066[5]\u2069"
          },
          {
           "id": "o4",
           "text": "خطأ في التشغيل"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[5,8]\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -7078,13 +7104,13 @@ const m03: ContentModule = {
           "text": "نكتب \u2066return true\u2069 بدل \u2066return false\u2069"
          },
          {
+          "id": "o3",
+          "text": "نكتب \u2066<\u2069 بدل \u2066>\u2069"
+         },
+         {
           "id": "o2",
           "text": "نكتب \u2066>=\u2069 بدل \u2066>\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "نكتب \u2066<\u2069 بدل \u2066>\u2069"
          },
          {
           "id": "o4",
@@ -7628,17 +7654,17 @@ const m03: ContentModule = {
           "text": "\u2066[3,8]\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066[6,3,8]\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "لا شيء: السلسلة صارت فارغة"
          },
          {
           "id": "o4",
           "text": "\u2066[8]\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[6,3,8]\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -7664,11 +7690,6 @@ const m03: ContentModule = {
         "prompt": "السلسلتان \u2066A\u2069 و \u2066B\u2069 فيهما القيم نفسها. ماذا يطبع المقطع أعلاه، ولماذا؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066False\u2069: المقارنة بين مؤشّرين إلى خليتين مختلفتين",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "\u2066True\u2069: القيم متساوية"
          },
@@ -7679,6 +7700,11 @@ const m03: ContentModule = {
          {
           "id": "o4",
           "text": "\u2066True\u2069: لأن الطولين متساويان"
+         },
+         {
+          "id": "o1",
+          "text": "\u2066False\u2069: المقارنة بين مؤشّرين إلى خليتين مختلفتين",
+          "correct": true
          }
         ],
         "feedback": {
@@ -7715,13 +7741,13 @@ const m03: ContentModule = {
           "text": "ينقصها متغيّر \u2066Pos\u2069"
          },
          {
+          "id": "o4",
+          "text": "لا خطأ: تعيد طول السلسلة"
+         },
+         {
           "id": "o3",
           "text": "السلسلة لا تقصر من استدعاء إلى آخر",
           "correct": true
-         },
-         {
-          "id": "o4",
-          "text": "لا خطأ: تعيد طول السلسلة"
          }
         ],
         "feedback": {
@@ -7757,6 +7783,18 @@ const m03: ContentModule = {
       "فحص"
      ],
      "blocks": [
+      {
+       "id": "m03-l95-p91-d90",
+       "type": "callout",
+       "kind": "warning",
+       "title": "بأي شيء تبدأ؟",
+       "spans": [
+        {
+         "text": "التمارين هنا للكتابة من الصفر. إذا لم تكن واثقًا بعد، فابدأ بدرس «أسئلة وتمارين» الذي يأتي بعد البنك: فيه أسئلة تتبّع محلولة. ثم ارجع إلى هنا، وتقدّم من المستوى الأسهل إلى مستوى البجروت."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
       {
        "id": "m03-l95-p91-b01",
        "type": "text",
@@ -7824,13 +7862,42 @@ const m03: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. نقرأ القيم فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
        "id": "m03-l95-p91-b06",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // [7]\n        Node<int> Head = new Node<int>(7);\n        Console.Write(Average(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // [3,4]\n        Node<int> Head = new Node<int>(3, new Node<int>(4));\n        Console.Write(Average(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3.5\n    }\n    {   // [-2,2]\n        Node<int> Head = new Node<int>(-2, new Node<int>(2));\n        Console.Write(Average(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b08",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -7939,14 +8006,14 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b07",
+       "id": "m03-l95-p91-b09",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — الفرق بين أكبر قيمة وأصغر قيمة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b08",
+       "id": "m03-l95-p91-b10",
        "type": "text",
        "spans": [
         {
@@ -7970,7 +8037,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b09",
+       "id": "m03-l95-p91-b11",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -7978,7 +8045,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b10",
+       "id": "m03-l95-p91-b12",
        "type": "table",
        "headers": [
         "",
@@ -7995,13 +8062,42 @@ const m03: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. نقرأ القيم فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b11",
+       "id": "m03-l95-p91-b13",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b14",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // [6]: الأكبر هو الأصغر\n        Node<int> Head = new Node<int>(6);\n        Console.Write(Gap(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [-3,-8]\n        Node<int> Head = new Node<int>(-3, new Node<int>(-8));\n        Console.Write(Gap(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // [4,4,4]\n        Node<int> Head = new Node<int>(4, new Node<int>(4, new Node<int>(4)));\n        Console.Write(Gap(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b15",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -8113,14 +8209,14 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b12",
+       "id": "m03-l95-p91-b16",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — هل كل القيم زوجية؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b13",
+       "id": "m03-l95-p91-b17",
        "type": "text",
        "spans": [
         {
@@ -8158,7 +8254,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b14",
+       "id": "m03-l95-p91-b18",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -8166,7 +8262,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b15",
+       "id": "m03-l95-p91-b19",
        "type": "table",
        "headers": [
         "",
@@ -8183,13 +8279,42 @@ const m03: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. نقرأ القيم فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b16",
+       "id": "m03-l95-p91-b20",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b21",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(AllEven(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [8]\n        Node<int> Head = new Node<int>(8);\n        Console.Write(AllEven(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [2,4,3]\n        Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(3)));\n        Console.Write(AllEven(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p91-b22",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -8393,7 +8518,7 @@ const m03: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. نقرأ القيم فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -8642,13 +8767,42 @@ const m03: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. نقرأ القيم فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
        "id": "m03-l95-p92-b11",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b12",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(IsAlternating(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [5]\n        Node<int> Head = new Node<int>(5);\n        Console.Write(IsAlternating(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [2,2]\n        Node<int> Head = new Node<int>(2, new Node<int>(2));\n        Console.Write(IsAlternating(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b13",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -8769,14 +8923,14 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b12",
+       "id": "m03-l95-p92-b14",
        "type": "heading",
        "level": 3,
        "text": "متوسط — عدّ القيم الأكبر من عدد، بالتراجعية",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b13",
+       "id": "m03-l95-p92-b15",
        "type": "text",
        "spans": [
         {
@@ -8807,7 +8961,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b14",
+       "id": "m03-l95-p92-b16",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -8815,7 +8969,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b15",
+       "id": "m03-l95-p92-b17",
        "type": "table",
        "headers": [
         "",
@@ -8832,13 +8986,42 @@ const m03: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. نقرأ القيم فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b16",
+       "id": "m03-l95-p92-b18",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b19",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(CountGreater(Head, 4));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [4,4] والعدد 4\n        Node<int> Head = new Node<int>(4, new Node<int>(4));\n        Console.Write(CountGreater(Head, 4));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [-1,-7] والعدد -5\n        Node<int> Head = new Node<int>(-1, new Node<int>(-7));\n        Console.Write(CountGreater(Head, -5));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-b20",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -9032,14 +9215,14 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b17",
+       "id": "m03-l95-p92-b21",
        "type": "heading",
        "level": 3,
        "text": "متوسط — تتبّع: ماذا تطبع \u2066Echo\u2069؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b18",
+       "id": "m03-l95-p92-b22",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -9047,7 +9230,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b19",
+       "id": "m03-l95-p92-b23",
        "type": "practice",
        "question": {
         "kind": "shortInput",
@@ -9064,7 +9247,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b20",
+       "id": "m03-l95-p92-b24",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -9774,7 +9957,7 @@ const m03: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. لذلك نبني خلية جديدة لكل قيمة، ولا نغيّر أي مؤشّر في الأصل."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. لذلك نبني خلية جديدة لكل قيمة، ولا نغيّر أي مؤشّر في الأصل."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -9825,6 +10008,35 @@ const m03: ContentModule = {
       },
       {
        "id": "m03-l95-p94-b06",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Node<int> R = EvensFirst(Head);\n        Console.Write(Show(R));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // [7]\n        Node<int> Head = new Node<int>(7);\n        Node<int> R = EvensFirst(Head);\n        Console.Write(Show(R));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [7]\n    }\n    {   // [4,6]\n        Node<int> Head = new Node<int>(4, new Node<int>(6));\n        Node<int> R = EvensFirst(Head);\n        Console.Write(Show(R));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [4,6]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b08",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -9981,14 +10193,14 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b07",
+       "id": "m03-l95-p94-b09",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — عكس أول \u2066k\u2069 خلايا",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b08",
+       "id": "m03-l95-p94-b10",
        "type": "text",
        "spans": [
         {
@@ -10019,7 +10231,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b09",
+       "id": "m03-l95-p94-b11",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10027,7 +10239,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b10",
+       "id": "m03-l95-p94-b12",
        "type": "table",
        "headers": [
         "",
@@ -10050,7 +10262,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b11",
+       "id": "m03-l95-p94-b13",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -10116,7 +10328,36 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b12",
+       "id": "m03-l95-p94-b14",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // سلسلة فارغة، k = 2\n        Node<int> Head = null;\n        Head = ReverseFirst(Head, 2);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // [6,9]، k = 1\n        Node<int> Head = new Node<int>(6, new Node<int>(9));\n        Head = ReverseFirst(Head, 1);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [6,9]\n    }\n    {   // k أكبر من الطول: [6,9]، k = 5\n        Node<int> Head = new Node<int>(6, new Node<int>(9));\n        Head = ReverseFirst(Head, 5);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [9,6]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p94-b16",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10372,7 +10613,7 @@ const m03: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. نقرأ القيم فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -10420,6 +10661,35 @@ const m03: ContentModule = {
       },
       {
        "id": "m03-l95-p95-b07",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b08",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(LongestRun(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [18]\n        Node<int> Head = new Node<int>(18);\n        Console.Write(LongestRun(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n    {   // [5,5,5]\n        Node<int> Head = new Node<int>(5, new Node<int>(5, new Node<int>(5)));\n        Console.Write(LongestRun(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b09",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10572,14 +10842,14 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b08",
+       "id": "m03-l95-p95-b10",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — خلية التوازن",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b09",
+       "id": "m03-l95-p95-b11",
        "type": "text",
        "spans": [
         {
@@ -10628,7 +10898,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b10",
+       "id": "m03-l95-p95-b12",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10636,7 +10906,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b11",
+       "id": "m03-l95-p95-b13",
        "type": "table",
        "headers": [
         "",
@@ -10653,13 +10923,13 @@ const m03: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. نقرأ القيم فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. نقرأ القيم فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b12",
+       "id": "m03-l95-p95-b14",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -10701,7 +10971,36 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b13",
+       "id": "m03-l95-p95-b15",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b16",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.Write(\"null\");\n        else\n            Console.Write(P.GetValue());\n        Console.WriteLine();\n        // المتوقّع:\n        //   null\n    }\n    {   // [7]: المجموعان 0\n        Node<int> Head = new Node<int>(7);\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.Write(\"null\");\n        else\n            Console.Write(P.GetValue());\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // [1,2]\n        Node<int> Head = new Node<int>(1, new Node<int>(2));\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.Write(\"null\");\n        else\n            Console.Write(P.GetValue());\n        Console.WriteLine();\n        // المتوقّع:\n        //   null\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p95-b17",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11756,13 +12055,13 @@ const m03: ContentModule = {
         "prompt": "كيف تبدو السلسلة \u2066Head = [4,5,10,1]\u2069 بعد الاستدعاء \u2066Change(Head)\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[8,15,20,3]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[2,15,5,3]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[8,15,20,3]\u2069"
          },
          {
           "id": "o3",
@@ -11947,13 +12246,13 @@ const m03: ContentModule = {
         "prompt": "ماذا تعيد \u2066Build(Head)\u2069 للسلسلة \u2066Head = [13,15,17]\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[13,15,17]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[17,15,13]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[13,15,17]\u2069"
          },
          {
           "id": "o3",
@@ -11979,13 +12278,13 @@ const m03: ContentModule = {
         "prompt": "وكيف تبدو السلسلة الأصلية \u2066Head\u2069 بعد الاستدعاء؟",
         "options": [
          {
+          "id": "o2",
+          "text": "\u2066[17,15,13]\u2069"
+         },
+         {
           "id": "o1",
           "text": "\u2066[13,15,17]\u2069: لم تتغيّر",
           "correct": true
-         },
-         {
-          "id": "o2",
-          "text": "\u2066[17,15,13]\u2069"
          },
          {
           "id": "o3",
@@ -12555,17 +12854,17 @@ const m03: ContentModule = {
         "prompt": "البند 2: ماذا تكون نتيجة الاستدعاء \u2066What2(Chain)\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "تعيد \u2066true\u2069 ولا تطبع شيئًا",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "تعيد \u2066false\u2069 وتطبع \u2066Node:130\u2069"
          },
          {
           "id": "o3",
           "text": "تعيد \u2066false\u2069 وتطبع \u2066Node:2\u2069"
+         },
+         {
+          "id": "o1",
+          "text": "تعيد \u2066true\u2069 ولا تطبع شيئًا",
+          "correct": true
          },
          {
           "id": "o4",
@@ -12591,13 +12890,13 @@ const m03: ContentModule = {
           "text": "\u2066[100,50,20,5]\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066[9,4,2,1]\u2069"
-         },
-         {
           "id": "o3",
           "text": "\u2066[5,3,2,1]\u2069",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[9,4,2,1]\u2069"
          },
          {
           "id": "o4",
@@ -15490,13 +15789,13 @@ const m03: ContentModule = {
           "text": "\u2066[3,5,1,7]\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u2066[3,5,6,6,1,4,7]\u2069"
+         },
+         {
           "id": "o2",
           "text": "\u2066[3,5,6,6,1,7]\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[3,5,6,6,1,4,7]\u2069"
          },
          {
           "id": "o4",
@@ -15796,13 +16095,13 @@ const m03: ContentModule = {
         "prompt": "ما قيمة المؤشّر \u2066Next\u2069 في الخلية الأخيرة من السلسلة؟",
         "options": [
          {
-          "id": "o1",
-          "text": "0"
-         },
-         {
           "id": "o2",
           "text": "\u2066null\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "0"
          },
          {
           "id": "o3",
@@ -15946,13 +16245,13 @@ const m03: ContentModule = {
         "prompt": "معطاة السلسلة \u2066Head = [1,2,3]\u2069. كيف تبدو بعد تنفيذ الأمرين أعلاه؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[1,7,2,3]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[1,7,3]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[1,7,2,3]\u2069"
          },
          {
           "id": "o3",
@@ -16159,13 +16458,13 @@ const m03: ContentModule = {
           "text": "لأنّ قيمتها تُنسخ إلى الخلية المحذوفة"
          },
          {
+          "id": "o3",
+          "text": "لأنّها تُحذف هي أيضًا"
+         },
+         {
           "id": "o2",
           "text": "لأنّ مؤشّرها \u2066Next\u2069 هو الذي يجب أن يتخطّى الخلية المحذوفة",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "لأنّها تُحذف هي أيضًا"
          },
          {
           "id": "o4",
@@ -16191,17 +16490,17 @@ const m03: ContentModule = {
           "text": "أن تكون قيمة الخلية 0"
          },
          {
-          "id": "o2",
-          "text": "أن تكون السلسلة فارغة: \u2066Head == null\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "أن يكون طول السلسلة زوجيًا"
          },
          {
           "id": "o4",
           "text": "أن نصل إلى الخلية الأولى"
+         },
+         {
+          "id": "o2",
+          "text": "أن تكون السلسلة فارغة: \u2066Head == null\u2069",
+          "correct": true
          }
         ],
         "feedback": {

@@ -604,13 +604,13 @@ const m06: ContentModule = {
           "text": "5 و3 و7"
          },
          {
+          "id": "o3",
+          "text": "3 و7 فقط"
+         },
+         {
           "id": "o2",
           "text": "1 و4 و9",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "3 و7 فقط"
          },
          {
           "id": "o4",
@@ -1202,17 +1202,17 @@ const m06: ContentModule = {
           "text": "مؤشّر واحد: \u2066Next\u2069"
          },
          {
-          "id": "o2",
-          "text": "مؤشّران: \u2066Left\u2069 و \u2066Right\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "ثلاثة مؤشّرات: \u2066Left\u2069 و \u2066Right\u2069 و \u2066Parent\u2069"
          },
          {
           "id": "o4",
           "text": "لا توجد مؤشّرات"
+         },
+         {
+          "id": "o2",
+          "text": "مؤشّران: \u2066Left\u2069 و \u2066Right\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -1600,17 +1600,17 @@ const m06: ContentModule = {
         "prompt": "أي أمر يبني شجرة جذرها 8، وللجذر ابن أيسر قيمته 2، وليس له ابن أيمن؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066new BinNode<int>(new BinNode<int>(2), 8, null)\u2069",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "\u2066new BinNode<int>(null, 8, new BinNode<int>(2))\u2069"
          },
          {
           "id": "o3",
           "text": "\u2066new BinNode<int>(8, new BinNode<int>(2), null)\u2069"
+         },
+         {
+          "id": "o1",
+          "text": "\u2066new BinNode<int>(new BinNode<int>(2), 8, null)\u2069",
+          "correct": true
          },
          {
           "id": "o4",
@@ -2298,13 +2298,13 @@ const m06: ContentModule = {
           "text": "تعيد العملية 0 دائمًا"
          },
          {
+          "id": "o4",
+          "text": "لا يتغيّر شيء"
+         },
+         {
           "id": "o3",
           "text": "خطأ في التشغيل: نصل إلى \u2066null\u2069 ونستدعي عليه \u2066GetLeft()\u2069",
           "correct": true
-         },
-         {
-          "id": "o4",
-          "text": "لا يتغيّر شيء"
          }
         ],
         "feedback": {
@@ -3869,13 +3869,13 @@ const m06: ContentModule = {
           "text": "\u2066[5,3,2,4,7]\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066[2,3,4,5,7]\u2069"
-         },
-         {
           "id": "o3",
           "text": "\u2066[2,4,3,7,5]\u2069",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[2,3,4,5,7]\u2069"
          },
          {
           "id": "o4",
@@ -3941,17 +3941,17 @@ const m06: ContentModule = {
         "prompt": "ماذا تطبع \u2066InOrder(bt)\u2069 للشجرة التي في الرسم الأخير؟ القيم مكتوبة بالترتيب من اليسار.",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[4,2,1,5,6,3]\u2069",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "\u2066[1,2,4,3,5,6]\u2069"
          },
          {
           "id": "o3",
           "text": "\u2066[4,2,6,5,3,1]\u2069"
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[4,2,1,5,6,3]\u2069",
+          "correct": true
          },
          {
           "id": "o4",
@@ -5915,13 +5915,13 @@ const m06: ContentModule = {
           "text": "\u20663.5\u2069"
          },
          {
+          "id": "o3",
+          "text": "4"
+         },
+         {
           "id": "o2",
           "text": "3",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "4"
          },
          {
           "id": "o4",
@@ -6523,13 +6523,13 @@ const m06: ContentModule = {
           "text": "\u2066[1,6]\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u2066[1,6,2]\u2069"
+         },
+         {
           "id": "o2",
           "text": "\u2066[2,1,6]\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[1,6,2]\u2069"
          },
          {
           "id": "o4",
@@ -7482,13 +7482,13 @@ const m06: ContentModule = {
           "text": "خطأ في التشغيل بعد المستوى الأول"
          },
          {
+          "id": "o4",
+          "text": "تُطبع خلايا المستوى الأخير مرتين"
+         },
+         {
           "id": "o3",
           "text": "لا نعرف بعد ذلك متى ينتهي المستوى",
           "correct": true
-         },
-         {
-          "id": "o4",
-          "text": "تُطبع خلايا المستوى الأخير مرتين"
          }
         ],
         "feedback": {
@@ -8089,6 +8089,11 @@ const m06: ContentModule = {
         "prompt": "العملية أعلاه يجب أن تفحص هل كل القيم زوجية، لكنّ فيها خطأ. ماذا تعيد لشجرة جذرها 2، ابنه الأيسر 4 وابنه الأيمن 3؟",
         "options": [
          {
+          "id": "o4",
+          "text": "\u2066True\u2069، والجواب الصحيح \u2066False\u2069",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "\u2066False\u2069، وهذا صحيح"
          },
@@ -8099,11 +8104,6 @@ const m06: ContentModule = {
          {
           "id": "o3",
           "text": "\u2066False\u2069، والجواب الصحيح \u2066True\u2069"
-         },
-         {
-          "id": "o4",
-          "text": "\u2066True\u2069، والجواب الصحيح \u2066False\u2069",
-          "correct": true
          }
         ],
         "feedback": {
@@ -8612,13 +8612,13 @@ const m06: ContentModule = {
           "text": "5"
          },
          {
+          "id": "o3",
+          "text": "13"
+         },
+         {
           "id": "o2",
           "text": "8",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "13"
          },
          {
           "id": "o4",
@@ -9054,11 +9054,6 @@ const m06: ContentModule = {
         "prompt": "استدعينا \u2066Clear(bt);\u2069 على شجرة جذرها 5. ماذا يطبع بعده الأمر \u2066Console.Write(bt.GetValue());\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "5",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "0"
          },
@@ -9069,6 +9064,11 @@ const m06: ContentModule = {
          {
           "id": "o4",
           "text": "خطأ في التشغيل، لأنّ \u2066bt\u2069 صار \u2066null\u2069"
+         },
+         {
+          "id": "o1",
+          "text": "5",
+          "correct": true
          }
         ],
         "feedback": {
@@ -9571,17 +9571,17 @@ const m06: ContentModule = {
         "prompt": "العملية يجب أن تعيد مجموع قيم المستوى \u2066k\u2069. للشجرة التي جذرها 5 وابناه 3 و7 يعيد \u2066SumLevel(bt, 1)\u2069 القيمة 0 بدل 10. ما الخطأ؟",
         "options": [
          {
+          "id": "o3",
+          "text": "لا ننقص \u2066k\u2069 عند النزول: يجب أن نكتب \u2066k - 1\u2069 في الاستدعاءين",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "الشجرة الفارغة يجب أن تعيد \u2066-1\u2069"
          },
          {
           "id": "o2",
           "text": "يجب أن نفحص \u2066k == 1\u2069 لأنّ الجذر في المستوى 1"
-         },
-         {
-          "id": "o3",
-          "text": "لا ننقص \u2066k\u2069 عند النزول: يجب أن نكتب \u2066k - 1\u2069 في الاستدعاءين",
-          "correct": true
          },
          {
           "id": "o4",
@@ -9635,13 +9635,13 @@ const m06: ContentModule = {
         "prompt": "العملية تعدّ الخلايا التي ابنها الأيسر أكبر منها. على كل شجرة غير فارغة يتوقّف البرنامج بخطأ. كيف نصحّحها؟",
         "options": [
          {
-          "id": "o1",
-          "text": "نحذف السطر \u2066if (bt == null)\u2069"
-         },
-         {
           "id": "o2",
           "text": "نكتب الشرط \u2066bt.HasLeft() && bt.GetLeft().GetValue() > bt.GetValue()\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "نحذف السطر \u2066if (bt == null)\u2069"
          },
          {
           "id": "o3",
@@ -9685,6 +9685,18 @@ const m06: ContentModule = {
       "ابن واحد"
      ],
      "blocks": [
+      {
+       "id": "m06-l95-p91-d90",
+       "type": "callout",
+       "kind": "warning",
+       "title": "بأي شيء تبدأ؟",
+       "spans": [
+        {
+         "text": "التمارين هنا للكتابة من الصفر. إذا لم تكن واثقًا بعد، فابدأ بدرس «أسئلة وتمارين» الذي يأتي بعد البنك: فيه أسئلة تتبّع محلولة. ثم ارجع إلى هنا، وتقدّم من المستوى الأسهل إلى مستوى البجروت."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
       {
        "id": "m06-l95-p91-b01",
        "type": "text",
@@ -9759,7 +9771,7 @@ const m06: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تقرأ فقط."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -9806,6 +9818,35 @@ const m06: ContentModule = {
       },
       {
        "id": "m06-l95-p91-b07",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b08",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(CountValue(bt, 4));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // القيمة غير موجودة: x = 10\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(4), 7, new BinNode<int>(2)), 4, new BinNode<int>(null, 4, new BinNode<int>(9)));\n        Console.Write(CountValue(bt, 10));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // ثلاث خلايا قيمتها كلها 6، و x = 6\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(6), 6, new BinNode<int>(6));\n        Console.Write(CountValue(bt, 6));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b09",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -9886,14 +9927,14 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b08",
+       "id": "m06-l95-p91-b10",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — أصغر ورقة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b09",
+       "id": "m06-l95-p91-b11",
        "type": "text",
        "spans": [
         {
@@ -9917,7 +9958,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b10",
+       "id": "m06-l95-p91-b12",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -9925,7 +9966,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b11",
+       "id": "m06-l95-p91-b13",
        "type": "table",
        "headers": [
         "",
@@ -9942,13 +9983,13 @@ const m06: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تقرأ فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b12",
+       "id": "m06-l95-p91-b14",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -9988,7 +10029,36 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b13",
+       "id": "m06-l95-p91-b15",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b16",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // خلية واحدة قيمتها 7\n        BinNode<int> bt = new BinNode<int>(7);\n        Console.Write(MinLeaf(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // شجرة مائلة: 1 ثم 3 ثم 9، والورقة 9\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(9), 3, null), 1, null);\n        Console.Write(MinLeaf(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   9\n    }\n    {   // الأوراق سالبة: -2 و -6\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(-2), 4, new BinNode<int>(-6));\n        Console.Write(MinLeaf(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -6\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b17",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10070,14 +10140,14 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b14",
+       "id": "m06-l95-p91-b18",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — لا أحد له ابن واحد",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b15",
+       "id": "m06-l95-p91-b19",
        "type": "text",
        "spans": [
         {
@@ -10094,7 +10164,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b16",
+       "id": "m06-l95-p91-b20",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10102,7 +10172,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b17",
+       "id": "m06-l95-p91-b21",
        "type": "table",
        "headers": [
         "",
@@ -10119,13 +10189,13 @@ const m06: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تقرأ فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b18",
+       "id": "m06-l95-p91-b22",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -10172,7 +10242,36 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b19",
+       "id": "m06-l95-p91-b23",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b24",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(NoSingleChild(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // خلية واحدة\n        BinNode<int> bt = new BinNode<int>(5);\n        Console.Write(NoSingleChild(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // جذر له ابن أيسر فقط\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, null);\n        Console.Write(NoSingleChild(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b25",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10273,14 +10372,14 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b20",
+       "id": "m06-l95-p91-b26",
        "type": "heading",
        "level": 3,
        "text": "تتبّع: من يُطبع أولًا؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b21",
+       "id": "m06-l95-p91-b27",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10288,7 +10387,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b22",
+       "id": "m06-l95-p91-b28",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -10329,7 +10428,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p91-b23",
+       "id": "m06-l95-p91-b29",
        "type": "practice",
        "reveal": true,
        "question": {
@@ -10337,17 +10436,17 @@ const m06: ContentModule = {
         "prompt": "ماذا تطبع \u2066Go(bt)\u2069 للشجرة التي في الرسم؟ القيم مكتوبة من اليسار.",
         "options": [
          {
+          "id": "o3",
+          "text": "\u2066[1,3,6,2,5,4]\u2069",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "\u2066[1,2,4,5,3,6]\u2069"
          },
          {
           "id": "o2",
           "text": "\u2066[4,5,2,6,3,1]\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[1,3,6,2,5,4]\u2069",
-          "correct": true
          },
          {
           "id": "o4",
@@ -10433,7 +10532,7 @@ const m06: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تقرأ فقط."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -10471,6 +10570,35 @@ const m06: ContentModule = {
       },
       {
        "id": "m06-l95-p92-b06",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(Average(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // خلية واحدة قيمتها 7\n        BinNode<int> bt = new BinNode<int>(7);\n        Console.Write(Average(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // القيمتان -3 و 4\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(4), -3, null);\n        Console.Write(Average(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0.5\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b08",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10566,14 +10694,14 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p92-b07",
+       "id": "m06-l95-p92-b09",
        "type": "heading",
        "level": 3,
        "text": "متوسط — تناوب زوجي وفردي",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p92-b08",
+       "id": "m06-l95-p92-b10",
        "type": "text",
        "spans": [
         {
@@ -10590,7 +10718,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p92-b09",
+       "id": "m06-l95-p92-b11",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10598,7 +10726,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p92-b10",
+       "id": "m06-l95-p92-b12",
        "type": "table",
        "headers": [
         "",
@@ -10615,13 +10743,13 @@ const m06: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تقرأ فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p92-b11",
+       "id": "m06-l95-p92-b13",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -10673,7 +10801,36 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p92-b12",
+       "id": "m06-l95-p92-b14",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(IsAlternating(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // خلية واحدة\n        BinNode<int> bt = new BinNode<int>(3);\n        Console.Write(IsAlternating(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // كل القيم 2\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(2), 2, new BinNode<int>(2));\n        Console.Write(IsAlternating(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b16",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10918,6 +11075,35 @@ const m06: ContentModule = {
       },
       {
        "id": "m06-l95-p93-b06",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        AddMissingChild(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // خلية واحدة\n        BinNode<int> bt = new BinNode<int>(5);\n        AddMissingChild(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // الجذر 5 وله ابن أيمن 9 فقط\n        BinNode<int> bt = new BinNode<int>(null, 5, new BinNode<int>(9));\n        AddMissingChild(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5(0,9)\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b08",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10991,14 +11177,14 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p93-b07",
+       "id": "m06-l95-p93-b09",
        "type": "heading",
        "level": 3,
        "text": "متوسط — حذف أوراق قيمتها \u2066x\u2069",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p93-b08",
+       "id": "m06-l95-p93-b10",
        "type": "text",
        "spans": [
         {
@@ -11029,7 +11215,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p93-b09",
+       "id": "m06-l95-p93-b11",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -11037,7 +11223,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p93-b10",
+       "id": "m06-l95-p93-b12",
        "type": "table",
        "headers": [
         "",
@@ -11060,7 +11246,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p93-b11",
+       "id": "m06-l95-p93-b13",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -11112,7 +11298,36 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p93-b12",
+       "id": "m06-l95-p93-b14",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        bt = RemoveLeavesWith(bt, 2);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // خلية واحدة قيمتها 2، و x = 2\n        BinNode<int> bt = new BinNode<int>(2);\n        bt = RemoveLeavesWith(bt, 2);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // القيمة غير موجودة: x = 100\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 2, null), 2, new BinNode<int>(new BinNode<int>(2), 7, new BinNode<int>(5)));\n        bt = RemoveLeavesWith(bt, 100);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2(2(2,-),7(2,5))\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b16",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11296,7 +11511,7 @@ const m06: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. الشجرتان لا تتغيّران، والنتيجة لا تشترك معهما في أي خلية."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. الشجرتان لا تتغيّران، والنتيجة لا تشترك معهما في أي خلية."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -11364,6 +11579,35 @@ const m06: ContentModule = {
       },
       {
        "id": "m06-l95-p94-b06",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // الشجرتان فارغتان\n        Console.Write(Show(MergeTrees(null, null)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // t1 فارغة و t2 جذرها 2 وابناه 1 و4\n        BinNode<int> t2 = new BinNode<int>(new BinNode<int>(1), 2, new BinNode<int>(4));\n        BinNode<int> t = MergeTrees(null, t2);\n        t.SetValue(50);\n        Console.Write(Show(t2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2(1,4)\n    }\n    {   // خليتان: 5 و -5\n        BinNode<int> t1 = new BinNode<int>(5);\n        BinNode<int> t2 = new BinNode<int>(-5);\n        Console.Write(Show(MergeTrees(t1, t2)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b08",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11451,14 +11695,14 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p94-b07",
+       "id": "m06-l95-p94-b09",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — هل الشجرة متوازنة؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p94-b08",
+       "id": "m06-l95-p94-b10",
        "type": "text",
        "spans": [
         {
@@ -11489,7 +11733,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p94-b09",
+       "id": "m06-l95-p94-b11",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -11497,7 +11741,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p94-b10",
+       "id": "m06-l95-p94-b12",
        "type": "table",
        "headers": [
         "",
@@ -11514,13 +11758,13 @@ const m06: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تقرأ فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p94-b11",
+       "id": "m06-l95-p94-b13",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -11580,7 +11824,36 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p94-b12",
+       "id": "m06-l95-p94-b14",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(IsBalanced(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // خليتان: جذر وابن أيسر\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, null);\n        Console.Write(IsBalanced(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // ثلاث خلايا في مسار واحد\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, null), 5, null);\n        Console.Write(IsBalanced(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b16",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11686,14 +11959,14 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p94-b13",
+       "id": "m06-l95-p94-b17",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — المستوى ذو المجموع الأكبر",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p94-b14",
+       "id": "m06-l95-p94-b18",
        "type": "text",
        "spans": [
         {
@@ -11710,7 +11983,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p94-b15",
+       "id": "m06-l95-p94-b19",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -11718,7 +11991,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p94-b16",
+       "id": "m06-l95-p94-b20",
        "type": "table",
        "headers": [
         "",
@@ -11735,13 +12008,13 @@ const m06: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. الدور يحفظ مؤشّرات إلى الخلايا، والشجرة لا تتغيّر."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. الدور يحفظ مؤشّرات إلى الخلايا، والشجرة لا تتغيّر."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p94-b17",
+       "id": "m06-l95-p94-b21",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -11780,7 +12053,36 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p94-b18",
+       "id": "m06-l95-p94-b22",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b23",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // خلية واحدة قيمتها 7\n        BinNode<int> bt = new BinNode<int>(7);\n        Console.Write(MaxLevelSum(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // كل القيم سالبة: -5 وابناه -1 و -1\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(-1), -5, new BinNode<int>(-1));\n        Console.Write(MaxLevelSum(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -2\n    }\n    {   // شجرة مائلة: 1 ثم 2 ثم 9\n        BinNode<int> bt = new BinNode<int>(null, 1, new BinNode<int>(null, 2, new BinNode<int>(9)));\n        Console.Write(MaxLevelSum(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   9\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b24",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11998,7 +12300,7 @@ const m06: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. الشجرة لا تتغيّر، والسلسلة خلاياها جديدة."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. الشجرة لا تتغيّر، والسلسلة خلاياها جديدة."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -12064,6 +12366,35 @@ const m06: ContentModule = {
       },
       {
        "id": "m06-l95-p95-b07",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b08",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(ShowChain(LeavesChain(bt)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // خلية واحدة قيمتها 8\n        BinNode<int> bt = new BinNode<int>(8);\n        Console.Write(ShowChain(LeavesChain(bt)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [8]\n    }\n    {   // شجرة مائلة: 5 ثم 3 ثم 1\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, null), 5, null);\n        Console.Write(ShowChain(LeavesChain(bt)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [1]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b09",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -12152,14 +12483,14 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p95-b08",
+       "id": "m06-l95-p95-b10",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — شجرة مجاميع",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p95-b09",
+       "id": "m06-l95-p95-b11",
        "type": "text",
        "spans": [
         {
@@ -12180,7 +12511,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p95-b10",
+       "id": "m06-l95-p95-b12",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -12188,7 +12519,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p95-b11",
+       "id": "m06-l95-p95-b13",
        "type": "table",
        "headers": [
         "",
@@ -12205,13 +12536,13 @@ const m06: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تقرأ فقط."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p95-b12",
+       "id": "m06-l95-p95-b14",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -12262,7 +12593,36 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p95-b13",
+       "id": "m06-l95-p95-b15",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+        },
+        {
+         "text": "Main",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b16",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(IsSumTree(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // الجذر 9 وله ابن أيسر 9 فقط\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(9), 9, null);\n        Console.Write(IsSumTree(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // الجذر سليم والخلل في الأسفل\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(5), 6, new BinNode<int>(5)), 16, null);\n        Console.Write(IsSumTree(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b17",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -12412,14 +12772,14 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p95-b14",
+       "id": "m06-l95-p95-b18",
        "type": "heading",
        "level": 3,
        "text": "تتبّع: مهمّة عملية مجهولة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p95-b15",
+       "id": "m06-l95-p95-b19",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -12427,7 +12787,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p95-b16",
+       "id": "m06-l95-p95-b20",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -12472,7 +12832,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p95-b17",
+       "id": "m06-l95-p95-b21",
        "type": "practice",
        "question": {
         "kind": "shortInput",
@@ -12489,7 +12849,7 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m06-l95-p95-b18",
+       "id": "m06-l95-p95-b22",
        "type": "practice",
        "reveal": true,
        "question": {
@@ -12497,17 +12857,17 @@ const m06: ContentModule = {
         "prompt": "ما مهمّة \u2066What(bt, 0)\u2069 لشجرة كل قيمها موجبة؟",
         "options": [
          {
+          "id": "o3",
+          "text": "تعدّ الخلايا التي قيمتها أكبر من قيم كل الخلايا التي فوقها",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "تعدّ الخلايا التي قيمتها أكبر من قيمة أبيها المباشر فقط"
          },
          {
           "id": "o2",
           "text": "تعدّ الخلايا التي قيمتها أكبر من الجذر"
-         },
-         {
-          "id": "o3",
-          "text": "تعدّ الخلايا التي قيمتها أكبر من قيم كل الخلايا التي فوقها",
-          "correct": true
          },
          {
           "id": "o4",
@@ -15207,13 +15567,13 @@ const m06: ContentModule = {
         "prompt": "أي خلايا تتغيّر قيمتها بعد الاستدعاء \u2066What3(bt)\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "الجذر فقط: يصير 7"
-         },
-         {
           "id": "o2",
           "text": "الابن الأيمن للجذر يصير 4، والخلية 5 التي لها ابنان (6 و3) تصير 7",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "الجذر فقط: يصير 7"
          },
          {
           "id": "o3",
@@ -15874,13 +16234,13 @@ const m06: ContentModule = {
         "prompt": "ماذا تطبع \u2066Walk(bt)\u2069 للشجرة التي في الرسم؟ القيم مكتوبة بالترتيب من اليسار.",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[5,3,7,2,4]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[5,3,2,4,7]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[5,3,7,2,4]\u2069"
          },
          {
           "id": "o3",
@@ -20436,13 +20796,13 @@ const m06: ContentModule = {
           "text": "تعيد عدد خلايا الشجرة"
          },
          {
+          "id": "o3",
+          "text": "تعيد ارتفاع الشجرة"
+         },
+         {
           "id": "o2",
           "text": "تعيد عدد الأوراق في الشجرة",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "تعيد ارتفاع الشجرة"
          },
          {
           "id": "o4",
@@ -20550,13 +20910,13 @@ const m06: ContentModule = {
           "text": "9"
          },
          {
+          "id": "o3",
+          "text": "0"
+         },
+         {
           "id": "o2",
           "text": "6",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "0"
          },
          {
           "id": "o4",
@@ -20624,13 +20984,13 @@ const m06: ContentModule = {
         "prompt": "ماذا تعيد كل واحدة من العمليات \u2066SumOfTreeValues\u2069 و \u2066NumOfTreeNodes\u2069 و \u2066Height\u2069 حين تتلقّى شجرة فارغة (\u2066null\u2069)؟",
         "options": [
          {
-          "id": "o1",
-          "text": "كلها تعيد 0"
-         },
-         {
           "id": "o2",
           "text": "الأولى 0، والثانية 0، والثالثة \u2066-1\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "كلها تعيد 0"
          },
          {
           "id": "o3",
@@ -20656,17 +21016,17 @@ const m06: ContentModule = {
         "prompt": "ما درجة نجاعة العملية \u2066PreOrder\u2069 لشجرة فيها \u2066n\u2069 خلايا؟",
         "options": [
          {
+          "id": "o3",
+          "text": "\u2066O(n)\u2069",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "\u2066O(1)\u2069"
          },
          {
           "id": "o2",
           "text": "\u2066O(log n)\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "\u2066O(n)\u2069",
-          "correct": true
          },
          {
           "id": "o4",
