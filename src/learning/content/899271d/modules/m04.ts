@@ -3434,14 +3434,21 @@ const m04: ContentModule = {
          "dir": "ltr"
         },
         {
-         "text": ". لاحظ أيضًا: في اللحظة التي تفرغ فيها الراصّة يكون في الذاكرة "
+         "text": ". لاحظ أيضًا: الاستدعاء الذي يجد الراصّة فارغة هو الاستدعاء رقم "
         },
         {
          "text": "n + 1",
          "dir": "ltr"
         },
         {
-         "text": " استدعاءات مفتوحة."
+         "text": "، وتحته في الذاكرة "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " استدعاءات تنتظر."
         }
        ],
        "origin": "teacher-enrichment"
@@ -3470,7 +3477,7 @@ const m04: ContentModule = {
       "نسخ",
       "مرجع",
       "CopyStack",
-      "وسيط"
+      "بارامتر"
      ],
      "blocks": [
       {
@@ -4839,7 +4846,7 @@ const m04: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "// خطأ\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nreturn temp;\n\n// صحيح: نقلة ثانية تعيد القيم إلى الأصل وتبني النسخة\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nwhile (!temp.IsEmpty())\n{\n    st.Push(temp.Top());\n    copy.Push(temp.Pop());\n}\nreturn copy;",
+       "code": "// خطأ\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nreturn temp;\n\n// صحيح: نقلة ثانية تعيد القيم إلى الأصل وتبني النسخة\nStack<int> copy = new Stack<int>();\nwhile (!st.IsEmpty())\n    temp.Push(st.Pop());\nwhile (!temp.IsEmpty())\n{\n    st.Push(temp.Top());\n    copy.Push(temp.Pop());\n}\nreturn copy;",
        "origin": "teacher-enrichment"
       },
       {

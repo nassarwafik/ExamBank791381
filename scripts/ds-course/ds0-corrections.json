@@ -216,14 +216,17 @@
  },
  {
   "id": "m03-l01-p01-c01",
+  "why": "a reference points at a cell, not at another reference",
   "has": "لا يشير إلى مؤشّر آخر"
  },
  {
   "id": "m03-l03-p02-c01",
+  "why": "the book's program has a statement that is not needed there",
   "has": "هذا الأمر غير ضروري هنا"
  },
  {
   "id": "m03-l04-p01-c01",
+  "why": "when a cell has no reference left",
   "has": "تصير الخلية بلا مؤشّر حين"
  },
  {

@@ -56,15 +56,34 @@ no teacher, no student and no real device has tested them (section 5).
   `m03-l04-p01` is copied as printed (the warning stands before it); two pairs of similar questions in 9899271 resemble each other;
   one trace has 112 steps.
 
+## 2b. Points of the independent reviews of PRs 1058, 1060 and 1061
+
+Each of those heads was approved; the small points are settled here, so that the approved heads stay as they were.
+
+| Point | Done |
+|---|---|
+| `m06-l06-p90-b09`: on the page's tree a forgotten `next = 0;` lost only the last newline | a tree with a fourth level, with its own program in real C# (`1 4 6` on one line) |
+| `m07-l07-p90-b14`: "two traversals" in the stem, single traversals in the options | the stem no longer says two |
+| `m08-l01-p02-b04`: another queue can reverse a queue by rotation | one move out and one move back is asked for |
+| `m04-l94-p92-b07`: `copy` not declared; `m04-l04-p90`: `n` waiting calls, not `n + 1` | corrected |
+| `m05-l95-p93-b06`: like a unit 8 exercise | the text says what differs: both queues stay |
+| three DS0 records without a reason; the DS3 record on solution windows | completed, corrected |
+
+Not changed, on purpose:
+
+- `InsertLoop` (`m07-l95-p91-b13`) stays under «مبتدئ»: the pages are ordered by level, so moving it would move published ids. The level is an estimate.
+- «لا يجب الحفاظ على» and «وبنفس المقدار» in the transcribed exams stay as transcribed (section 5).
+- A multiple-choice key that no program output decides is held by the generated-data test only: the authored source is the one place that says which option is right. The reviewers derived these keys by hand.
+
 ## 3. Checks
 
 | Check | Result |
 |---|---|
-| `npm run prove:ds-course` | 1,156 programs in real C#, and 407 in their editor form |
+| `npm run prove:ds-course` | 1,157 programs in real C#, and 407 in their editor form |
 | `node scripts/bagrut-course/9899271/check.mjs` | 427 statements, 395 programs, all agree |
 | `node scripts/prove-bagrut-csharp.mjs 9899271` | 32 worked programs, 0 failed |
 | `build-ds-course.mjs --check`, `build-bagrut-course.mjs 9899271 --check` | up to date |
-| Assistant index | 2,814 passages, 2,317,463 text bytes of 2,325,000; the budget is not raised and other books' passages are the same |
+| Assistant index | 2,819 passages, 2,323,688 text bytes of 2,325,000, with `main` at `36ae4739`; the budget is not raised and other books' passages are the same |
 | Lint, types, build, full suite, browser | in the pull request, for its exact head |
 
 Fail-first: the tree test of `dsWide.ds6.test.tsx` and the place test of `final.ds6.test.ts` fail on DS5 (`435404da`).

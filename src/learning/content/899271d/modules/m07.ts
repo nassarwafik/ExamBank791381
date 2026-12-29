@@ -8393,7 +8393,7 @@ const m07: ContentModule = {
        "reveal": true,
        "question": {
         "kind": "multipleChoice",
-        "prompt": "معطى تمشيطان لشجرة بحث قيمها لا تتكرّر. أي معطى لا يكفي لإعادة بنائها؟",
+        "prompt": "شجرة بحث قيمها لا تتكرّر. أي معطى لا يكفي لإعادة بنائها؟",
         "options": [
          {
           "id": "o4",

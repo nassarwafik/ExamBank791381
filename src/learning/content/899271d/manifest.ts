@@ -2110,7 +2110,7 @@ const manifest: LearningCourseManifest = {
                 "نسخ",
                 "مرجع",
                 "CopyStack",
-                "وسيط"
+                "بارامتر"
               ]
             },
             {
