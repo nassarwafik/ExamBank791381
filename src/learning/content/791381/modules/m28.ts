@@ -91,7 +91,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content.
-              id: "m28-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/ip-vs-mac-summary", motion: false,
               source: src(231),
               title: "مخطط: IP منطقي مقابل MAC فيزيائي",
@@ -148,7 +148,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): REUSE of the existing m08 address-classes visual (exact source match, PDF 232).
-              id: "m28-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m08/address-classes", motion: true,
               source: src(232),
               title: "مخطط: فئات العناوين A · B · C",
@@ -211,7 +211,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): REUSE of the existing m02 conversion-map visual (exact source match, PDF 233).
-              id: "m28-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m02/conversion-map", motion: true,
               source: src(233),
               title: "مخطط: التحويل بين أنظمة العدّ",
@@ -276,7 +276,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content.
-              id: "m28-l01-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l01-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/network-device-roles", motion: false,
               source: src(234),
               title: "مخطط: أجهزة الشبكة ووظائفها وطبقاتها",
@@ -350,7 +350,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content.
-              id: "m28-l01-p05-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l01-p05-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/cable-media-overview", motion: false,
               source: src(235),
               title: "مخطط: الكوابل وطرق التوصيل",
@@ -472,7 +472,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): REUSE of the existing m13 osi-seven-layers visual (exact source match, PDF 237).
-              id: "m28-l02-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l02-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m13/osi-seven-layers", motion: true,
               source: src(237),
               title: "مخطط: طبقات OSI السبع",
@@ -536,7 +536,7 @@ const m28: ContentModule = {
             {
               // ENRICHMENT (Batch 9): REUSE of the existing m21 well-known-ports visual (a source-faithful subset of the
               // page's port table — every service/port it draws is printed here; PDF 238).
-              id: "m28-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m21/well-known-ports", motion: false,
               source: src(238),
               title: "مخطط: البروتوكولات ومنافذها",
@@ -595,7 +595,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): REUSE of the existing m13 tcp-vs-udp visual (exact source match, PDF 239).
-              id: "m28-l02-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l02-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m13/tcp-vs-udp", motion: true,
               source: src(239),
               title: "مخطط: TCP مقابل UDP",
@@ -653,7 +653,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): REUSE of the existing m18 encapsulation-stack visual (exact source match, PDF 240).
-              id: "m28-l02-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l02-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m18/encapsulation-stack", motion: true,
               source: src(240),
               title: "مخطط: التغليف ووحدات البيانات",
@@ -782,7 +782,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content.
-              id: "m28-l03-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l03-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/subnetting-walkthrough", motion: true,
               source: src(242),
               title: "مخطط: مثال التجزئة 192.168.1.25/24",
@@ -848,7 +848,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content.
-              id: "m28-l03-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l03-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/wildcard-inversion", motion: true,
               source: src(243),
               title: "مخطط: قلب القناع إلى Wildcard",
@@ -909,7 +909,7 @@ const m28: ContentModule = {
             {
               // ENRICHMENT (Batch 9 controlled sync): NEW source-exact IPv6 summary (PDF 244); deferred pages are now
               // filled with their own m28 visuals rather than reusing a Batch 7 component with different examples.
-              id: "m28-l03-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l03-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/ipv6-summary", motion: false,
               source: src(244),
               title: "مخطط: IPv6 — البنية والتصغير",
@@ -1247,7 +1247,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): REUSE of the existing m16 stp-loop-blocking visual (exact source match, PDF 249).
-              id: "m28-l04-p05-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l04-p05-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/stp-loop-blocking", motion: true,
               source: src(249),
               title: "مخطط: STP يمنع الحلقات",
@@ -1310,7 +1310,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9 controlled sync): NEW source-exact Metro-Ethernet + VLAN summary (PDF 250).
-              id: "m28-l04-p06-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l04-p06-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/metro-vlan-summary", motion: false,
               source: src(250),
               title: "مخطط: Metro-Ethernet و VLAN",
@@ -1373,7 +1373,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9 controlled sync): NEW source-exact route-types summary (PDF 251).
-              id: "m28-l05-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l05-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/route-types-summary", motion: false,
               source: src(251),
               title: "مخطط: أنواع المسارات",
@@ -1447,7 +1447,7 @@ const m28: ContentModule = {
               // ENRICHMENT (Batch 9 controlled sync): the PDF252 reuse of m27/admin-distance was DROPPED because Batch 8
               // enhanced that component with Metric-vs-AD content (not on PDF252, which is AD-only). Replaced with a NEW
               // source-exact AD-only summary; the production m27/admin-distance keeps its enhanced form for PDF213.
-              id: "m28-l05-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l05-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/admin-distance-summary", motion: false,
               source: src(252),
               title: "مخطط: المسافة الإدارية AD",
@@ -1654,7 +1654,7 @@ const m28: ContentModule = {
             {
               // ENRICHMENT (Batch 9 review-fix): NEW source-exact Port Security config summary for PDF 255 (the PDF181
               // PC0/PC1 scenario reuse was not source-exact for this configuration page).
-              id: "m28-l06-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l06-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/port-security-config-summary", motion: false,
               source: src(255),
               title: "مخطط: تأمين المنفذ — خطوات الإعداد والمخالفة",
@@ -1739,7 +1739,7 @@ const m28: ContentModule = {
             {
               // ENRICHMENT (Batch 9): REUSE of the existing m24 device-access-paths visual (exact source match, PDF 256):
               // the page secures exactly the Console / VTY / Enable access paths the visual maps.
-              id: "m28-l06-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l06-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m24/device-access-paths", motion: false,
               source: src(256),
               title: "مخطط: طرق الوصول إلى الجهاز",
@@ -1831,7 +1831,7 @@ const m28: ContentModule = {
             {
               // ENRICHMENT (Batch 9): REUSE of the existing m06 acl-gate visual (exact source match, PDF 257):
               // the Standard-vs-Extended permit/deny gate and placement rule the page compares.
-              id: "m28-l06-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l06-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m06/acl-gate", motion: true,
               source: src(257),
               title: "مخطط: ACL — بوابة Permit / Deny",
@@ -1913,7 +1913,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content.
-              id: "m28-l07-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l07-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/nat-pat-apipa", motion: false,
               source: src(258),
               title: "مخطط: NAT و PAT و APIPA — مفاهيم منفصلة",
@@ -1984,7 +1984,7 @@ const m28: ContentModule = {
             {
               // ENRICHMENT (Batch 9): REUSE of the existing m22 dhcp-dora visual (exact source match, PDF 259): the four
               // DORA stages the page lists (the pool-numbers visual is a different example, so it is NOT reused here).
-              id: "m28-l07-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l07-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m22/dhcp-dora", motion: true,
               source: src(259),
               title: "مخطط: مراحل DHCP — DORA",
@@ -2056,7 +2056,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content.
-              id: "m28-l07-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l07-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/tcp-three-way-handshake", motion: true,
               source: src(260),
               title: "مخطط: مصافحة TCP الثلاثية",
@@ -2120,7 +2120,7 @@ const m28: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content.
-              id: "m28-l07-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l07-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/web-opening-journey", motion: true,
               source: src(261),
               title: "مخطط: رحلة فتح موقع",
@@ -2186,7 +2186,7 @@ const m28: ContentModule = {
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content — a CONCEPTUAL decision map
               // (not a terminal) that maps a question to its command; the page's own simulator remains the live terminal.
-              id: "m28-l07-p05-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m28-l07-p05-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m28/troubleshooting-command-map", motion: false,
               source: src(262),
               title: "مخطط: خريطة أوامر CMD و Show",

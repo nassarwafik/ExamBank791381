@@ -117,7 +117,7 @@ const m12: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m12-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m12-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m12/message-types", motion: true,
               source: src(67),
               title: "مخطط: Unicast وMulticast وBroadcast",
@@ -191,7 +191,7 @@ const m12: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m12-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m12-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m12/unicast-multicast", motion: true,
               source: src(68),
               title: "مخطط: Unicast مقابل Multicast",
@@ -579,7 +579,7 @@ const m12: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m12-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m12-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m12/storage-units", motion: true,
               source: src(72),
               title: "مخطط: سلّم وحدات التخزين",
@@ -671,7 +671,7 @@ const m12: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m12-l03-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m12-l03-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m12/message-structure", motion: true,
               source: src(73),
               title: "مخطط: مبنى رسالة Unicast",
@@ -791,7 +791,7 @@ const m12: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m12-l03-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m12-l03-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m12/broadcast-message-structure", motion: true,
               source: src(74),
               title: "مخطط: مبنى رسالة Broadcast — MAC الهدف",

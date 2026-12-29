@@ -131,7 +131,7 @@ const m08: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m08-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m08-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m08/address-classes", motion: true,
               source: src(35),
               title: "مخطط: فئات العناوين على خط الأرقام",
@@ -236,7 +236,7 @@ const m08: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m08-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m08-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m08/subnet-mask", motion: true,
               source: src(37),
               title: "مخطط: قناع الشبكة",
@@ -486,7 +486,7 @@ const m08: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m08-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m08-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m08/cidr-prefix", motion: true,
               source: src(41),
               title: "مخطط: البادئة /8 · /16 · /24 والقناع المقابل",
@@ -615,7 +615,7 @@ const m08: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m08-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m08-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m08/same-network", motion: true,
               source: src(43),
               title: "مخطط: أجهزة في نفس الشبكة",

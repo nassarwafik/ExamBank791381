@@ -92,7 +92,7 @@ const m10: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m10-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m10-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m10/p2p-direct", motion: true,
               source: src(58),
               title: "مخطط: الاتصال المباشر P2P",
@@ -151,7 +151,7 @@ const m10: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m10-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m10-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m10/bus-collision", motion: true,
               source: src(59),
               title: "مخطط: التصادم في شبكة Bus",

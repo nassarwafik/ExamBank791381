@@ -70,7 +70,7 @@ const m24: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m24-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m24-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m24/device-security-layers", motion: false,
               source: src(185),
               title: "مخطط: حماية الجهاز نفسه بكلمات المرور",
@@ -133,7 +133,7 @@ const m24: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m24-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m24-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m24/device-access-paths", motion: false,
               source: src(186),
               title: "مخطط: طرق الدخول إلى أجهزة Cisco",

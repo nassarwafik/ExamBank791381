@@ -89,7 +89,7 @@ const m07: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m07-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m07-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m07/ip-identity", motion: true,
               source: src(25),
               title: "رسم توضيحي: عنوان لكل جهاز",
@@ -121,7 +121,7 @@ const m07: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m07-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m07-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m07/ipv4-vs-ipv6", motion: true,
               source: src(26),
               title: "مخطط: مقارنة IPv4 و IPv6",
@@ -319,7 +319,7 @@ const m07: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m07-l02-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m07-l02-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m07/private-public", motion: true,
               source: src(30),
               title: "رسم توضيحي: خاص وعام",
@@ -418,7 +418,7 @@ const m07: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m07-l02-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m07-l02-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m07/static-dynamic", motion: true,
               source: src(33),
               title: "مخطط: ثابت ومتغيّر",

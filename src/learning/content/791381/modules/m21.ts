@@ -55,7 +55,7 @@ const m21: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m21-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m21-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m21/ipv6-anatomy", motion: false,
               source: src(166),
               title: "مخطط: بنية عنوان IPv6",
@@ -117,7 +117,7 @@ const m21: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m21-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m21-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m21/ipv6-compression", motion: true,
               source: src(167),
               title: "مخطط: اختصار عناوين IPv6",
@@ -204,7 +204,7 @@ const m21: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m21-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m21-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m21/well-known-ports", motion: false,
               source: src(168),
               title: "مخطط: المنافذ المهمة وأرقامها",
