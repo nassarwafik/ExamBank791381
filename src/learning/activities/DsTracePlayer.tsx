@@ -4,7 +4,7 @@ import type { DsTrace } from "./ds";
 import { changesStructures, PLAY_SPEEDS, walkMs } from "./dsMotion";
 import { lineQuestion, withCalls, type LineQuestion } from "./dsWalk";
 import { Marked } from "./DsDraw";
-import { callTreeOf } from "../../studentTools/callTree";
+import { callTreeOf, type RefName } from "../../studentTools/callTree";
 import CallTreeView from "../../studentTools/CallTreeView";
 import { traceKey } from "../../studentTools/traceInsights";
 import { usePrefersReducedMotion } from "../../ui/usePrefersReducedMotion";
@@ -22,6 +22,11 @@ import "../../studentTools/labTrace.css";
 type Speed = keyof typeof PLAY_SPEEDS;
 const SPEEDS: [Speed, string][] = [["show", "بطيء جدًا"], ["slow", "بطيء"], ["normal", "عادي"], ["fast", "سريع"]];
 type Asked = LineQuestion & { chosen?: number };
+/** In the call tree a cell is called by its value, as in the drawing and the variables; never by the recorder's number. */
+const cellName: RefName = (id, objs) => {
+  const o = objs.find(x => x.id === id);
+  return !o ? "؟" : o.k === "bin" || o.k === "node" ? "خلية " + o.v : o.k === "stack" ? "راصّة" : o.k === "queue" ? "دور" : o.type;
+};
 
 type Props = { cfg: DsTrace; epoch: number; onStep?: (step: number, of: number) => void;
   /** what goes under the player, for the run it shows now (the button «افتح في محرر C#») */ after?: (trace: DsTrace) => ReactNode };
@@ -56,14 +61,15 @@ function Player({ cfg, epoch, onStep }: { cfg: DsTrace; epoch: number; onStep?: 
   const [predict, setPredict] = useState(false);
   const [asked, setAsked] = useState<Asked | null>(null);
   const [revealed, setRevealed] = useState<ReadonlySet<number>>(new Set());
-  const [score, setScore] = useState({ right: 0, of: 0 });
+  const [answers, setAnswers] = useState<ReadonlyMap<number, boolean>>(new Map());   // by step: the first answer counts, once
+  const score = { right: [...answers.values()].filter(Boolean).length, of: answers.size };
   const [treePref, setTreePref] = useDevicePref<"on" | "off">("dsCallTree", "on", oneOf(["on", "off"] as const));
   const [walk, setWalk] = useState<DsWalk | null>(null);
   const moves = useRef(0);
   const motion = !usePrefersReducedMotion();
 
   const recursive = useMemo(() => withCalls(cfg), [cfg]);
-  const tree = useMemo(() => (recursive && treePref === "on" ? callTreeOf(recursive, at) : null), [recursive, treePref, at]);
+  const tree = useMemo(() => (recursive && treePref === "on" ? callTreeOf(recursive, at, cellName) : null), [recursive, treePref, at]);
   const isLast = at >= total - 1;
   const hidden = predict && !revealed.has(at) && changesStructures(cfg, at);
 
@@ -96,7 +102,7 @@ function Player({ cfg, epoch, onStep }: { cfg: DsTrace; epoch: number; onStep?: 
   const choose = (line: number) => {
     if (!asked || asked.chosen !== undefined) return;
     setAsked({ ...asked, chosen: line });
-    setScore(s => ({ right: s.right + (line === asked.right ? 1 : 0), of: s.of + 1 }));
+    setAnswers(m => (m.has(asked.to) ? m : new Map(m).set(asked.to, line === asked.right)));
   };
   const onKey = (e: KeyboardEvent) => {
     const k = traceKey(e, e.target);
@@ -125,13 +131,13 @@ function Player({ cfg, epoch, onStep }: { cfg: DsTrace; epoch: number; onStep?: 
         <label className="lab-trace-speed">السرعة
           <select value={speed} onChange={e => setSpeed(e.target.value as Speed)}>{SPEEDS.map(([k, name]) => <option key={k} value={k}>{name}</option>)}</select>
         </label>
-        {total > 3 && <label className="lab-trace-check"><input type="checkbox" checked={predict} onChange={e => { setPredict(e.target.checked); setAsked(null); setRevealed(new Set()); setScore({ right: 0, of: 0 }); }} /> توقّع الخطوة التالية</label>}
+        {total > 3 && <label className="lab-trace-check"><input type="checkbox" checked={predict} onChange={e => { setPredict(e.target.checked); setAsked(null); setRevealed(new Set()); setAnswers(new Map()); }} /> توقّع الخطوة التالية</label>}
         {recursive && <label className="lab-trace-check"><input type="checkbox" checked={treePref === "on"} onChange={e => setTreePref(e.target.checked ? "on" : "off")} /> شجرة الاستدعاءات</label>}
         {predict && score.of > 0 && <span className="learning-trace-counter" role="status">توقّعات صحيحة: <bdi dir="ltr">{score.right} / {score.of}</bdi></span>}
       </div>
       {asked && (
         <section className="lab-trace-guess ds-player-ask" aria-label="توقّع الخطوة التالية">
-          <p className="lab-trace-guess-ask">أي سطر ينفّذه البرنامج الآن؟</p>
+          <p className="lab-trace-guess-ask">{asked.back ? "انتهى الاستدعاء. إلى أي سطر يعود البرنامج؟" : "أي سطر ينفّذه البرنامج الآن؟"}</p>
           <div className="ds-player-options-list" role="group" aria-label="الأسطر">
             {asked.options.map(l => (
               <button key={l} type="button" className={"learning-trace-btn ds-player-line" + (asked.chosen === undefined ? "" : l === asked.right ? " is-right" : l === asked.chosen ? " is-wrong" : "")}
@@ -143,7 +149,7 @@ function Player({ cfg, epoch, onStep }: { cfg: DsTrace; epoch: number; onStep?: 
           <div role="status" aria-live="polite">
             {asked.chosen !== undefined && (
               <p className={"ds-player-verdict " + (asked.chosen === asked.right ? "is-right" : "is-wrong")}>
-                <strong>{asked.chosen === asked.right ? "✓ توقّع صحيح." : "✗ ليس هذا السطر. السطر الصحيح هو " + asked.right + "."}</strong> <Marked text={"السبب من الخطوة السابقة: " + (cfg.steps[at].note || "ننفّذ الأسطر بالترتيب.")} />
+                <strong>{asked.chosen === asked.right ? "✓ توقّع صحيح." : "✗ ليس هذا السطر. السطر الصحيح هو " + asked.right + "."}</strong> <Marked text={"السبب من الخطوة السابقة: " + (cfg.steps[at].note || "ننفّذ الأسطر بالترتيب.") + (asked.call ? " والسطر " + asked.right + " يستدعي `" + asked.call + "`، لذلك تعرض الخطوة التالية بداية هذا الاستدعاء." : "")} />
               </p>
             )}
           </div>

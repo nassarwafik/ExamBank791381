@@ -8,6 +8,8 @@ import DsTracePlayer from "./DsTracePlayer";
 import { readDsTrace, type DsTrace } from "./ds";
 import { lineQuestion, treeWalkOf, withCalls } from "./dsWalk";
 import { callTreeOf } from "../../studentTools/callTree";
+import manifest from "../content/899271d/manifest";
+import { loadBundledModuleContent } from "../content/bundledModules";
 // @ts-expect-error — plain ESM authoring tools, untyped on purpose.
 import { TRACE, treeOf } from "../../../scripts/ds-course/dsl.mjs";
 
@@ -51,6 +53,14 @@ describe("run, pause, move", () => {
     fireEvent.click(btn("الخطوة التالية")); fireEvent.click(btn("الخطوة السابقة"));
     expect(counter()).toBe(here);
   });
+  it.each(["الخطوة السابقة", "الخطوة التالية"])("«%s» while it plays stops the clock by itself", name => {
+    mount(fact);
+    fireEvent.click(btn(/تشغيل/)); tick(3_000);
+    fireEvent.click(btn(name));
+    const here = counter();
+    tick(60_000);
+    expect(counter()).toBe(here);
+  });
   it("the unmount leaves no timer behind", () => {
     const r = mount(fact);
     fireEvent.click(btn(/تشغيل/));
@@ -76,7 +86,8 @@ describe("«توقّع الخطوة التالية»", () => {
       const q = lineQuestion(t, i, i + 1);
       if (!q) continue;
       asked++;
-      expect(q.right).toBe(t.steps[i + 1].line);
+      if (q.call) expect(t.lines[q.right - 1]).toContain(q.call + "(");   // a call starts: the right line is the one that calls
+      else expect(q.right).toBe(t.steps[i + 1].line);
       expect(q.options).toContain(q.right);
       expect(new Set(q.options).size).toBe(q.options.length);
       expect(q.options.length).toBeGreaterThan(1);
@@ -92,6 +103,71 @@ describe("«توقّع الخطوة التالية»", () => {
     expect(asks.every(q => !q.options.includes(0))).toBe(true);
     expect(lineQuestion(loop, 0, 1)).toBeNull();          // Main { → the declaration: not a decision
   });
+  // Written by hand from the C# itself, never from the recorded steps: [text of the line shown, the line that runs next].
+  const HEIGHT = "public static int Height(BinNode<int> bt)\n{\n    if (bt == null)\n        return -1;\n    int left = Height(bt.GetLeft());\n    int right = Height(bt.GetRight());\n    return 1 + Math.Max(left, right);\n}";
+  const DOWNUP = "public static void DownUp(int n)\n{\n    if (n == 0)\n        return;\n    Console.Write(n);\n    DownUp(n - 1);\n    Console.Write(n);\n}";
+  const FIB = "public static int Fib(int n)\n{\n    if (n < 2)\n        return n;\n    return Fib(n - 1) + Fib(n - 2);\n}";
+  it.each([
+    ["Fact(2)", FACT, "Console.WriteLine(Fact(2));", [[3, 5], [3, 5], [3, 4], [4, 5], [5, 5]]],
+    ["DownUp(1)", DOWNUP, "DownUp(1);", [[3, 5], [3, 4], [4, 6]]],
+    ["PostOrder of one cell", POST, treeOf("bt", [5]) + "\nPostOrder(bt);", [[3, 5], [3, 4], [4, 5], [3, 4], [4, 6]]],
+    ["Height of one cell", HEIGHT, treeOf("bt", [5]) + "\nConsole.WriteLine(Height(bt));", [[3, 5], [3, 4], [4, 5], [3, 4], [4, 6]]],
+    ["Fib(2)", FIB, "Console.WriteLine(Fib(2));", [[3, 5], [3, 4], [4, 5], [3, 4], [4, 5]]],
+  ])("before a call the right line is the calling line, after it the line it returns to: %s", (_n, code, run, want) => {
+    const t = readDsTrace(make({ code, run }))!;
+    const got = t.steps.flatMap((s, i) => { const q = lineQuestion(t, i, i + 1); return q ? [[s.line, q.right]] : []; });
+    expect(got).toEqual(want);
+    for (let i = 0; i + 1 < t.steps.length; i++) expect(lineQuestion(t, i, i + 1)?.options ?? []).not.toContain(1);   // the header is no answer
+  });
+  it("the whole course: no question has a method's first line as an answer; before a call the right line names the method", async () => {
+    const HEAD = /^\s*(?:public |private |static )+[^=;]*\)\s*\{?\s*$/;
+    const traces: DsTrace[] = [];
+    const walk = (x: unknown): void => {
+      if (!x || typeof x !== "object") return;
+      const o = x as Record<string, unknown>;
+      const t = Array.isArray(o.steps) && typeof o.code === "string" ? readDsTrace(o) : null;
+      if (t) traces.push(t, ...(t.cases ?? []).map(c => c.trace)); else Object.values(o).forEach(walk);
+    };
+    for (const m of manifest.modules) walk(await loadBundledModuleContent("899271d", m.id));
+    let asked = 0, calls = 0;
+    const wrong: string[] = [];
+    for (const t of traces) for (let i = 0; i + 1 < t.steps.length; i++) {
+      const q = lineQuestion(t, i, i + 1);
+      if (!q) continue;
+      asked++;
+      const next = t.steps[i + 1];
+      if (q.options.some(l => HEAD.test(t.lines[l - 1]))) wrong.push("header offered: " + t.lines[0] + " @" + i);
+      if (HEAD.test(t.lines[next.line - 1]) !== (q.call !== undefined)) wrong.push("a call not told: " + t.lines[0] + " @" + i);
+      if (q.call) { calls++; if (!t.lines[q.right - 1].includes(q.call + "(")) wrong.push("not a calling line: " + t.lines[0] + " @" + i); }
+      else if (q.right !== next.line) wrong.push("not the next line: " + t.lines[0] + " @" + i);
+    }
+    expect(wrong).toEqual([]);
+    expect(traces.length).toBeGreaterThan(250);
+    expect(asked).toBeGreaterThan(2500);
+    expect(calls).toBeGreaterThan(300);
+  });
+  it("the student who chooses the calling line is told «صحيح», and that the next step is the call's start", () => {
+    mount(fact);
+    fireEvent.click(screen.getByRole("checkbox", { name: /توقّع/ }));
+    fireEvent.click(btn("الخطوة التالية")); fireEvent.click(btn("الخطوة التالية"));
+    const ask = screen.getByRole("region", { name: "توقّع الخطوة التالية" });
+    fireEvent.click(within(ask).getAllByRole("button").find(b => b.textContent!.startsWith("السطر 5"))!);
+    expect(ask.textContent).toContain("✓ توقّع صحيح");
+    expect(ask.textContent).toContain("والسطر 5 يستدعي");
+  });
+  it("answering the same step again does not count twice", () => {
+    mount(fact);
+    fireEvent.click(screen.getByRole("checkbox", { name: /توقّع/ }));
+    fireEvent.click(btn("الخطوة التالية"));
+    for (let k = 0; k < 2; k++) {
+      fireEvent.click(btn("الخطوة التالية"));
+      const ask = screen.getByRole("region", { name: "توقّع الخطوة التالية" });
+      fireEvent.click(within(ask).getAllByRole("button").find(b => b.textContent!.startsWith("السطر 5"))!);
+      fireEvent.click(within(ask).getByRole("button", { name: "انتقل إلى الخطوة" }));
+      if (k === 0) fireEvent.click(btn("الخطوة السابقة"));
+    }
+    expect(document.querySelector(".ds-player-options")!.textContent!.replace(/\s+/g, " ")).toContain("1 / 1");
+  });
   it("a wrong choice says which line is right and why, and only then goes on; the score counts it", () => {
     mount(fact);
     fireEvent.click(screen.getByRole("checkbox", { name: /توقّع/ }));
@@ -99,7 +175,7 @@ describe("«توقّع الخطوة التالية»", () => {
     fireEvent.click(btn("الخطوة التالية"));                // the condition decides
     const ask = screen.getByRole("region", { name: "توقّع الخطوة التالية" });
     const before = counter();
-    const right = fact.steps[2].line;
+    const right = 5;                                       // return n * Fact(n - 1);
     fireEvent.click(within(ask).getAllByRole("button").find(b => /^السطر/.test(b.textContent!) && !b.textContent!.startsWith("السطر " + right))!);
     expect(ask.textContent).toContain("السطر الصحيح هو " + right);
     expect(counter()).toBe(before);
@@ -122,6 +198,28 @@ describe("the call tree of a recursive run", () => {
     const rich = withCalls(fact)!;
     const tree = callTreeOf(rich, rich.steps.length - 1)!;
     expect([...tree.nodes.values()].map(n => [n.name, n.ret])).toEqual([["Main", undefined], ["Fact", "6"], ["Fact", "2"], ["Fact", "1"], ["Fact", "1"]]);
+  });
+  it("a tree cell is named by its value, never by the recorder's number", () => {
+    mount(post);
+    fireEvent.change(screen.getByRole("slider"), { target: { value: String(post.steps.length) } });
+    const tree = screen.getByTestId("lab-call-tree");
+    const labels = [...tree.querySelectorAll(".learning-ds-value")].map(t => t.textContent);
+    expect(labels).toEqual(["Main()", "PostOrder(خلية 5)", "PostOrder(خلية 3)", "PostOrder(null)", "PostOrder(null)", "PostOrder(خلية 7)", "PostOrder(null)", "PostOrder(null)"]);
+    expect(tree.innerHTML).not.toContain("#");
+  });
+  it("a new call has no value «before»: the sibling call's variable is not said to have been changed by it", () => {
+    const fib = readDsTrace(make({ code: "public static int Fib(int n)\n{\n    if (n < 2)\n        return n;\n    return Fib(n - 1) + Fib(n - 2);\n}", run: "Console.WriteLine(Fib(2));" }))!;
+    mount(fib);
+    const to = (i: number) => fireEvent.change(document.querySelector(".ds-player input[type=range]") ?? screen.getByRole("slider"), { target: { value: String(i + 1) } });
+    const start = fib.steps.findIndex((s, i) => i > 0 && s.line === 1 && fib.steps[i - 1].frames.length === s.frames.length);
+    expect(start).toBeGreaterThan(0);                      // Fib(0) starts right after Fib(1) returned
+    if (fib.steps.length > 12) to(start); else for (let i = 0; i < start; i++) fireEvent.click(btn("الخطوة التالية"));
+    expect(screen.queryByTestId("lab-var-was")).toBeNull();
+    cleanup();
+    mount(loop);                                           // the same call: its variable did change, and says from what
+    let said = 0;
+    for (let i = 1; i < loop.steps.length; i++) { fireEvent.click(btn("الخطوة التالية")); if (screen.queryByTestId("lab-var-was")) said++; }
+    expect(said).toBeGreaterThan(0);
   });
   it("shows beside the steps, can be hidden, and is not offered for a program without recursion", () => {
     const r = mount(fact);
@@ -162,6 +260,8 @@ describe("the walk on a tree", () => {
     const at = post.steps.findIndex((_, i) => (treeWalkOf(post, i)?.path.length ?? 0) === 2);
     fireEvent.change(screen.getByRole("slider"), { target: { value: String(at + 1) } });
     expect(screen.getByTestId("ds-tree-walk").textContent).toContain("5 → 3");
+    // on the drawing: the two cells of the path are ringed, the cell not on it is not
+    expect(document.querySelectorAll(".is-path").length).toBe(2);
   });
 });
 
