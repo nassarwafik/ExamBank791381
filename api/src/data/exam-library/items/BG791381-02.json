@@ -18,8 +18,8 @@
   "autoGradableCount": 26,
   "manualReviewCount": 0,
   "libraryVersion": 1,
-  "sourceSha": "694e163744a3a7aaa18a44d1d04046eb0bfb90e845563f6fc18a330b0298d7d9",
-  "contentHash": "996c8e98074edb1040a6b3e7d819bdc3f6ad5f7753bcdbff411bf3987f05e04b",
+  "sourceSha": "0713b75b4e063d616a2fdf371f9c7e89f0befbb563d122618b8ee4b01c788b40",
+  "contentHash": "aafb765517d0232cd15d31189d01c791431abc4b40e5111d63f1396eac72e0eb",
   "convertedAt": "2026-12-15T00:00:00.000Z",
   "source": {
     "repository": "791381b-graded",
@@ -738,7 +738,7 @@
                   "id": "img-0",
                   "origin": "uploaded",
                   "contentType": "image/png",
-                  "dataUrl": "/exam-library/assets/BG791381-02/9f151c2eb079de58.png"
+                  "dataUrl": "/exam-library/assets/BG791381-02/82a9e2543bf17a6b.png"
                 }
               ],
               "prompt": null
@@ -1150,7 +1150,7 @@
             "text": "ما الذي يتيحه NAT overload (يسمّى أيضًا PAT) في راوتر البيت؟",
             "options": [
               {
-                "text": "لكل حاسوب في البيت عنوان عامّ خاصّ به في الإنترنت"
+                "text": "يحصل كل حاسوب في البيت على عنوان عامّ منفصل في الإنترنت"
               },
               {
                 "text": "حواسيب كثيرة بعناوين خاصّة تخرج إلى الإنترنت بعنوان عامّ واحد، ويميّز الراوتر بينها برقم المنفذ"

@@ -127,6 +127,7 @@ describe("BGB-G1 — the shipped graded exams are exactly the build of the book"
         const own = q.kind === "trueFalse" ? B.statementText(q.prompt) : B.promptText(q.prompt);
         expect(node.text.startsWith((ex.lead ? ex.lead + "\n" : "") + own), at).toBe(true);
         expect(node.text, at).not.toMatch(/اضغط فراغًا|جرّب في المختبر/);
+        expect(node.text, at + ": the book's help is no part of an exam").not.toMatch(/المستوى: |المهارة: /);
         if (q.kind === "trueFalse") expect(node.text, at).not.toMatch(/(^|\n)(أ|ب|ج|د)\. /);
         if (q.kind === "multipleChoice") {
           expect(node.options.map(o => o.text), at).toEqual(q.options.map(o => B.choiceText(o.text)));

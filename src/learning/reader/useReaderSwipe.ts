@@ -13,6 +13,7 @@ const OWN_GESTURES = 'input, textarea, select, button, summary, a[href], label, 
 /** True when a touch on `target` must NOT turn the page (exported for tests). */
 export function swipeBlocked(target: EventTarget | null, root: HTMLElement | null): boolean {
   if (!(target instanceof Element) || !root) return true;
+  if (!root.contains(target)) return true;                        // a window opened from the page (a portal): its touches reach React here too
   const owner = target.closest(OWN_GESTURES);
   if (owner && root.contains(owner)) return true;                 // never an ancestor of the surface (presentation is a dialog)
   for (let el: Element | null = target; el && el !== root; el = el.parentElement) {

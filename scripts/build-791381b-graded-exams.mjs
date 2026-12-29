@@ -86,7 +86,8 @@ export function readExercises(exam, modules = buildCourse({ COURSE, UNITS }).mod
     for (const page of lesson.pages) {
       let lead = [], drawing = null;
       for (const b of page.blocks) {
-        if (b.type === "text") lead.push(textOf(b));
+        // the card of topic, level and skill (`-t01`) is help, never part of an exam's question
+        if (b.type === "text") { if (!/-t\d+$/.test(b.id)) lead.push(textOf(b)); }
         else if (b.type === "diagram" || b.type === "visual") drawing = b;
         else if (b.type === "practice" && b.question) {
           out.push({ section: lesson.title, page: page.title, pageId: page.id, id: b.id, lead: lead.join("\n"), drawing, question: b.question });
