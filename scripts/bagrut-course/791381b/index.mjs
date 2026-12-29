@@ -25,6 +25,7 @@ import { PROOFS as LAB2019 } from "./lab2019.mjs";
 import { PROOFS as LABP1 } from "./labp1.mjs";
 import { PROOFS as LABP2 } from "./labp2.mjs";
 import { withPremium } from "./premium/premium.mjs";
+import { trainUnit, withTrainingLinks } from "./premium/train/index.mjs";
 import m01 from "./premium/help-m01.mjs";
 import m02 from "./premium/help-m02.mjs";
 import m03 from "./premium/help-m03.mjs";
@@ -55,6 +56,8 @@ export const COURSE = {
     { id: "b3", label: "المبنى القديم: سبعة أسئلة ببنود (2019–2021)", units: [6, 7, 8, 9] },
     // BGB-P1 (§15): two practice exams from the bank of the nine, with every answering form of the platform and the network lab
     { id: "b4", label: "امتحانات تدريبيّة من مخزن الأسئلة: أنواع أسئلة متنوّعة", units: [10, 11] },
+    // BNET5: the book's own questions on the patterns of the nine exams, a lesson per topic
+    { id: "b5", label: "تدريب حسب النمط — من إعداد الكتاب، ليس من امتحان بجروت", units: [12] },
   ],
 };
 
@@ -65,7 +68,11 @@ const official = u => ({ ...u, exam: { kind: "official", source: "امتحان "
 const practice = u => ({ ...u, practice: true, lessons: u.lessons.map(l => ({ ...l, pages: l.pages.map(({ from, ...p }) => ({ ...p, ...(from?.startsWith("بجروت ") ? { from } : {}), own: true, revision: true, blocks: p.blocks.map(b => (b.origin === "book" ? { ...b, origin: "teacher-enrichment" } : b)) })) })) });
 // BNET4 — every drawing of an exam can be enlarged, and shown again beside the solution
 const zoomable = units => units.map(u => ({ ...u, lessons: u.lessons.map(l => ({ ...l, pages: l.pages.map(p => ({ ...p, blocks: p.blocks.map(b => (b?._fig ? { ...b, zoom: true } : b)) })) })) }));
-export const UNITS = withPremium(zoomable([...[e2026, e2025, e2024, e2023, e2022, e2021, e2021b, e2020, e2019].map(official), ...[p1, p2].map(practice)]), HELP);
+const EXAMS = [e2026, e2025, e2024, e2023, e2022, e2021, e2021b, e2020, e2019];
+// BNET5 — «تدريب حسب النمط»: its pages are the book's, like the practice exams'. Each exam question leads to the training of its topic, and back.
+const training = trainUnit(EXAMS, HELP);
+export const ALL_HELP = { ...HELP, m12: training.help };
+export const UNITS = withPremium(zoomable([...withTrainingLinks(EXAMS, HELP).map(official), ...withTrainingLinks([p1, p2], HELP).map(practice), practice(training.unit)]), ALL_HELP);
 
 /** BGB3 — the near-miss networks of the «جرّب في المختبر» exercises (lab*.mjs), judged by the course test with the real judge. */
 export const LAB_PROOFS = [...LAB2026, ...LAB2025, ...LAB2024, ...LAB2023, ...LAB2022, ...LAB2021, ...LAB2021B, ...LAB2020, ...LAB2019, ...LABP1, ...LABP2];

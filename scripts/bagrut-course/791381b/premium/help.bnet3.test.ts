@@ -23,7 +23,7 @@ const asked = pages.filter(p => p.blocks.some(b => b.type === "practice"));
 const bare = (s: string) => s.replace(/[\u2066-\u2069`]/g, "");
 // Words the check stops at that tell nothing: the question prints «VLANs», and «واحد» is in a title of the teaching book.
 // The same question asked again in another exam (2022 and 2020) may have the same help.
-const ASKED_TWICE = ["m05-l02-p10 = m08-l02-p04", "m05-l03-p08 = m08-l03-p05", "m05-l03-p04 = m08-l03-p10", "m05-l03-p09 = m08-l04-p01"].map(s => s.replace(/m\d\d/g, "791381b-$&"));
+const ASKED_TWICE = ["m05-l02-p10 = m08-l02-p04", "m05-l03-p08 = m08-l03-p05", "m05-l03-p04 = m08-l03-p10", "m05-l03-p09 = m08-l04-p01", "m05-l03-p07 = m08-l02-p04"].map(s => s.replace(/m\d\d/g, "791381b-$&"));
 const NO_LEAK = ["791381b-m03-l03-p04 vlan", "791381b-m05-l03-p04 واحد"];
 
 describe("791381b — BNET3: the staged help", () => {

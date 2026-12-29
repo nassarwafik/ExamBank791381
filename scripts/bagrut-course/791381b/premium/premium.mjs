@@ -14,10 +14,10 @@ const at = ([unit, title]) => "«" + title + "»، في وحدة «" + unit + "�
 const inTeach = id => "كتاب 791381: " + at(TEACH[id]), inSheets = id => "أوراق التلخيص 791381s: " + at(SHEETS[id]);
 
 /** The pages of the two books for a topic, in the order to use them; empty for a topic the books have no page on. */
-export function pathOf(topic) {
+export function pathOf(topic, read) {
   const [, , concept, detail, sheet, train, lab] = TOPICS[topic];
   return [
-    concept && ["افهم الفكرة", inTeach(concept)], detail && ["التفاصيل أو مثال", inTeach(detail)], sheet && ["راجع بسرعة", inSheets(sheet)],
+    (read ?? concept) && ["افهم الفكرة", inTeach(read ?? concept)], detail && detail !== read && ["التفاصيل أو مثال", inTeach(detail)], sheet && ["راجع بسرعة", inSheets(sheet)],
     train && ["تدرّب", inSheets(train)], lab && ["جرّب في المختبر", inTeach(lab)],
   ].filter(Boolean).map(([label, text]) => ({ label, text }));
 }
@@ -28,12 +28,12 @@ export const cardOf = e => ({ _own: "t", type: "text", origin: "teacher-enrichme
   { text: "المهارة: ", style: "strong" }, { text: plain(e.skill) + "." }] });
 
 export function helpBlock(e) {
-  const concept = TOPICS[e.topic][2];
+  const concept = e.read ?? TOPICS[e.topic][2];   // `read`: the page of 791381 that teaches THIS question, where the topic's first page does not
   return {
     _own: "h", type: "guided", revision: true, guidedType: "staged-help", version: 1, origin: "teacher-enrichment", title: "مساعدة على مراحل",
     steps: [{ id: "s1", text: [{ text: "تلميح" }] }], capabilities: { reset: true, interactive: true },
     config: { kind: "short", stages: [e.hint, e.asked, e.first].map(t => ({ text: plain(t) })), why: { text: plain(e.why) },
-      lesson: { text: concept ? inTeach(concept) : "دفتر الصفّ: هذا الموضوع ليس في كتاب 791381" }, path: pathOf(e.topic), book: "شبكات الاتصال 791381» أو «أوراق تلخيص شبكات الاتصال" },
+      lesson: { text: concept ? inTeach(concept) : "دفتر الصفّ: هذا الموضوع ليس في كتاب 791381" }, path: pathOf(e.topic, e.read), book: "شبكات الاتصال 791381» أو «أوراق تلخيص شبكات الاتصال" },
     fallback: { text: "المساعدة غير متوفرة الآن." },
   };
 }
@@ -50,6 +50,7 @@ export function withPremium(units, extra, { stages = true } = {}) {
       delete entries[id];
       for (const k of FIELDS) if (!e[k]) throw new Error(where + ": «" + k + "» is missing");
       if (!TOPICS[e.topic] || !LEVELS[e.level]) throw new Error(where + ": unknown topic or level");
+      if (e.read && !TEACH[e.read]) throw new Error(where + ": unknown page to read: " + e.read);
       const after = { ...e.after };
       let n = 0;
       const blocks = p.blocks.map(b => {

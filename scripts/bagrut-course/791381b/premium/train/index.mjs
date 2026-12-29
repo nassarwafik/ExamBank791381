@@ -1,0 +1,82 @@
+// BNET5 (docs/enterprise-bnet-excellence.md) — «تدريب حسب النمط» (m12): for every pattern the nine exams ask, three new questions of the book's
+// own (basic, like the exam, challenge), with other numbers and another network, each with its own help and worked solution. They are never
+// called Bagrut questions: a page names the exam question whose PATTERN it follows (`from`), and the build checks that the question exists.
+// One file per topic: export default [{ from, title, level, blocks, help }, …]. Pages are never moved or removed: a new one is added at the end
+// of its topic's lesson, because its id is its place.
+import { readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { TABLE, STEM, plain } from "../../../dsl.mjs";
+import { TOPICS, LEVELS } from "../topics.mjs";
+
+const pad = n => String(n).padStart(2, "0");
+/** The topics of the module: a lesson each, in the order a learner should meet them. */
+export const ORDER_OF_TOPICS = [
+  "topology", "media", "devices", "ethernet-mac", "os", "osi", "arp-icmp", "tcp-udp", "ports-services", "binary", "ip-class", "subnet", "ipv6",
+  "dhcp", "dns", "ping-troubleshoot", "router-cli", "passwords-ssh", "vlan", "trunk", "vtp", "stp", "port-security",
+  "routing-general", "static-route", "rip", "ospf", "eigrp", "wan", "acl", "nat", "wireless", "security",
+];
+const here = fileURLToPath(new URL(".", import.meta.url));
+export const TRAIN = Object.fromEntries(await Promise.all(readdirSync(here).filter(f => f.endsWith(".mjs") && f !== "index.mjs").map(async f => [f.slice(0, -4), (await import("./" + f)).default])));
+
+/** The exam page a `from` names («بجروت صيف 2025، السؤال 7»): its unit, place and PDF page. */
+export function examPage(units, from) {
+  const cut = from.lastIndexOf("، "), unit = units.find(u => u.title === from.slice(0, cut)), item = from.slice(cut + 2);
+  for (const [li, l] of (unit?.lessons ?? []).entries()) for (const [pi, p] of l.pages.entries()) if (p.title === item || p.title.startsWith(item + " — ")) return { id: "m" + pad(unit.n) + "-l" + pad(li + 1) + "-p" + pad(pi + 1), pdf: p.pdf, page: p };
+  throw new Error("a training question follows no exam question: " + from);
+}
+const levelOf = (exams, help, from) => { const { id } = examPage(exams, from); return help[id.slice(0, 3)]?.[id.slice(4)]?.level ?? 2; };
+export const TRAIN_UNIT = 12;
+export const trainPageId = (topic, i = 0) => "m" + TRAIN_UNIT + "-l" + pad(ORDER_OF_TOPICS.filter(t => TRAIN[t]).indexOf(topic) + 2) + "-p" + pad(i + 1);
+
+/** The training module and its help. `exams`: the nine exams' units; `help`: their help by module (it names the topic and level of every exam page). */
+export function trainUnit(exams, help) {
+  for (const t of Object.keys(TRAIN)) if (!ORDER_OF_TOPICS.includes(t)) throw new Error("training for an unknown topic: " + t);
+  const topics = ORDER_OF_TOPICS.filter(t => TRAIN[t]), entries = {};
+  const lessons = topics.map((t, li) => ({ title: TOPICS[t][0], pages: TRAIN[t].map((q, i) => {
+    const src = examPage(exams, q.from);
+    entries["l" + pad(li + 2) + "-p" + pad(i + 1)] = { topic: t, level: q.level, ...q.help };
+    const last = q.blocks.findLastIndex(b => b.type === "practice");
+    if (last < 0) throw new Error("a training page without an answer: " + q.title);
+    return { title: "تدريب " + (i + 1) + " — " + q.title, pdf: src.pdf, from: q.from, own: true, revision: true, keywords: keywordsOf(t, q.level),
+      blocks: q.blocks.map((b, k) => ({ ...b, origin: "teacher-enrichment", ...(b.type === "practice" ? { studyEligible: false } : {}), ...(k === last ? { reviewPageId: "791381b-" + src.id } : {}) })) };
+  }) }));
+  // the guide: which exam questions ask each topic, by year, and where its training is
+  const byTopic = {};
+  for (const u of exams) for (const [id, e] of Object.entries(help["m" + pad(u.n)] ?? {})) {
+    const [l, p] = id.split("-").map(x => Number(x.slice(1)) - 1), title = u.lessons[l].pages[p].title;
+    ((byTopic[e.topic] ??= new Map()).get(u.title) ?? byTopic[e.topic].set(u.title, []).get(u.title)).push({ no: title.split(" — ")[0].replace(/^السؤال /, ""), level: e.level });
+  }
+  const year = t => t.replace(/^بجروت /, "");
+  // EIGRP and RIP: no exam question is about one of them alone, so the guide names the questions they are part of
+  for (const t of topics) if (!byTopic[t]) for (const q of TRAIN[t]) {
+    const cut = q.from.lastIndexOf("، "), u = q.from.slice(0, cut), m = byTopic[t] ??= new Map();
+    m.set(u, [...(m.get(u) ?? []), { no: q.from.slice(cut + 2).replace(/^السؤال /, ""), level: levelOf(exams, help, q.from) }]);
+  }
+  const guide = topics.map(t => ({ t, exams: byTopic[t] ?? new Map() }));
+  return { help: entries, unit: {
+    n: TRAIN_UNIT, title: "تدريب حسب النمط — من إعداد الكتاب", practice: true, map: false,
+    lessons: [{ title: "دليل التدريب", pages: [
+      { title: "كيف تتدرّب؟", pdf: 1, own: true, revision: true, blocks: [
+        STEM("هذه الأسئلة **ليست من امتحان بجروت**. كتبها الكتاب على نمط أسئلة البجروت، بأرقام وشبكات جديدة."),
+        STEM("لكل موضوع ثلاثة أسئلة: تدريب 1 " + LEVELS[1] + "، وتدريب 2 مثل سؤال البجروت، وتدريب 3 " + LEVELS[3] + "."),
+        STEM("**متى تأتي إلى هنا؟** بعد سؤال بجروت أخطأت فيه، أو قبل الامتحان لموضوع ضعيف عندك. حُلّ تدريب 1. إذا نجحت فانتقل إلى 2 ثم 3. إذا أخطأت مرّتين فارجع إلى صفحة الشرح المذكورة في «مساعدة على مراحل»."),
+      ] },
+      { title: "أين يظهر كل موضوع في الامتحانات؟", pdf: 1, own: true, revision: true, blocks: [
+        TABLE(["الموضوع", "أسئلة البجروت", "المستوى فيها"], guide.map(({ t, exams: m }) => [TOPICS[t][0],
+          [...m].map(([u, qs]) => year(u) + ": " + (nos => (nos.length > 1 ? "الأسئلة " : "السؤال ") + nos.join("، "))([...new Set(qs.map(q => q.no))])).join("؛ ") || "—",
+          [...new Set([...m.values()].flat().map(q => q.level))].sort().map(x => LEVELS[x]).join("، ") || "—"]), { solver: true }),
+        STEM("المستوى تقدير الكتاب، وليس تصنيفًا رسميًّا."),
+      ] },
+    ] }, ...lessons],
+  } };
+}
+/** What the course search finds a page by, besides its title. */
+export const keywordsOf = (topic, level) => [plain(TOPICS[topic][0]), "مستوى " + LEVELS[level]];
+
+/** Each exam's question page leads to the training of its topic: the last answer without a review page takes it. */
+export const withTrainingLinks = (exams, help) => exams.map(u => ({ ...u, lessons: u.lessons.map((l, li) => ({ ...l, pages: l.pages.map((p, pi) => {
+  const e = help["m" + pad(u.n)]?.["l" + pad(li + 1) + "-p" + pad(pi + 1)];
+  if (!e) return p;
+  const last = p.blocks.findLastIndex(b => b.type === "practice");
+  return { ...p, keywords: [...keywordsOf(e.topic, e.level), plain(u.title)], blocks: TRAIN[e.topic] ? p.blocks.map((b, k) => (k === last && !b.reviewPageId ? { ...b, reviewPageId: "791381b-" + trainPageId(e.topic) } : b)) : p.blocks };
+}) })) }));
