@@ -98,6 +98,8 @@ describe("791381b — the bodies", () => {
         // BGB-P1 (§15): the question map the generator adds to «عن الامتحان», and the stem of a practice exam's question, are the solver's
         else if (b.type === "table" && b.caption === "خريطة الأسئلة") expect(b.origin, b.id).toBe("teacher-enrichment");
         else if (b.type === "text" && practiceExam) expect(b.origin, b.id).toBe("teacher-enrichment");
+        // BNET1: a practice exam is the book's own, its drawings too; a given of the exam repeated on a later page (`-gNN`) is an added block
+        else if (practiceExam || /-g\d\d$/.test(b.id)) expect(b.origin, b.id).toBe("teacher-enrichment");
         // BGB-D1: a network drawing is the solver's, and only a practice exam has one
         else if (b.type === "visual") { expect(practiceExam, b.id).toBe(true); expect(b.origin, b.id).toBe("teacher-enrichment"); }
         else expect(b.origin, b.id).toBe("book");
@@ -461,7 +463,7 @@ describe("791381b — BGB-P1: the practice exams, the exam map and the skin", ()
         const q = exam!.lessons.flatMap(l => l.pages).find(x => x.title.startsWith(item + " — "));
         expect(q, p.title + " ← " + p.from).toBeDefined();
         expect(q!.pdf, p.title).toBe(p.pdf);
-        const page = pagesOf(mods).find(x => x.title === p.title.replace(/`([^`]+)`/g, "\u2066$1\u2069") && x.source.sourceNote?.endsWith(p.from + " — " + u.title));
+        const page = pagesOf(mods).find(x => x.title === p.title.replace(/`([^`]+)`/g, "\u2066$1\u2069") && x.source.sourceNote === "سؤال تدريبي من إعداد الكتاب، على نمط: " + p.from);
         expect(page, p.title).toBeDefined();
         seen++;
       }
