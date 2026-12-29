@@ -442,6 +442,10 @@
 .learning-reader-practice-verdict .learning-reader-practice-feedback{ margin:0; font-size:var(--eb-read-fs-label); }
 .learning-reader-practice-message, .learning-reader-practice-explain{ margin:0; color:var(--eb-text); font-size:var(--eb-read-fs-card); line-height:var(--eb-read-lh); }
 .learning-reader-practice-explain{ color:var(--eb-text-secondary); white-space:pre-line; }   /* BGB1: a worked solution keeps its lines */
+/* CS4 — the worked program the server sends with the last answer: titles, text and C# panels */
+.learning-reader-solution{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; padding-block-start:var(--eb-space-2); border-block-start:1px solid var(--eb-line); }
+.learning-reader-solution h4{ margin:0; font-size:var(--eb-fs-16); color:var(--eb-text-heading); }
+.learning-reader-solution > p{ margin:0; color:var(--eb-text); font-size:var(--eb-read-fs-card); line-height:var(--eb-read-lh); white-space:pre-line; }
 .learning-reader-practice-hints{ margin:0; padding-inline-start:var(--eb-space-4); display:flex; flex-direction:column; gap:4px; color:var(--eb-text); font-size:var(--eb-read-fs-card); line-height:var(--eb-read-lh); }
 .learning-reader-practice-hintno{ margin-inline-end:var(--eb-space-1); padding:0 var(--eb-space-1); border-radius:var(--eb-r-sm); background:var(--eb-surface-2); color:var(--eb-text-secondary); font-size:var(--eb-read-fs-tag); font-weight:var(--eb-fw-semibold); }
 .learning-reader-practice-actions{ display:flex; flex-wrap:wrap; gap:var(--eb-space-1); }

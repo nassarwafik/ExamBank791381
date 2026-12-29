@@ -3,6 +3,8 @@ import { IconCheck, IconClose } from "../../icons";
 import { hintLadder, isStructuredKind, type PracticeQuestion } from "../content/types";
 import StructuredPracticeInput, { type PartVerdict } from "./StructuredPracticeInput";
 import ChoiceText from "./ChoiceText";
+import SolutionText from "./SolutionText";
+import { splitSolution } from "./solutionParts";
 import { localEvaluator, revealNextHint, INITIAL_FEEDBACK_STATE, type LearningFeedbackState, type LearningResponse } from "../practice/evaluator";
 import { practiceQuestionKey } from "../study/eligibility";
 import type { StudyAttemptResponse, StudyHost, StudyReveal } from "../study/types";
@@ -83,6 +85,7 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
     : local?.status === "correct" ? "right" : local && local.status !== "unknown" ? "wrong" : "empty";
   const message = server ? reply?.feedback?.message : local?.message;
   const explanation = server ? reply?.feedback?.explanation : question.feedback?.explanation;
+  const explained = splitSolution(explanation ?? "");   // CS4 — a worked program at its end is shown under the verdict, as a C# panel
   const ladder = reveal ? [] : server ? (reply?.feedback?.hints ?? []) : hintLadder(question.feedback);
   // Reveal mode: the right answer, known only once an answer has been judged (the server's reply, or the authored key).
   const revealed: StudyReveal | null = !reveal || (status !== "right" && status !== "wrong") ? null
@@ -240,7 +243,7 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
                 : <><IconClose size={14} aria-hidden="true" />✕ غير صحيح — حاول مرة أخرى</>}
           </p>
           {message && <p className="learning-reader-practice-message">{message}</p>}
-          {(status === "right" || reveal) && explanation && <p className="learning-reader-practice-explain"><span className="learning-reader-practice-explain-label">الشرح: </span>{explanation}</p>}
+          {(status === "right" || reveal) && explained.text && <p className="learning-reader-practice-explain"><span className="learning-reader-practice-explain-label">الشرح: </span>{explained.text}</p>}
           {status === "right" && outcome?.revealedBefore && <p className="learning-reader-study-outcome is-revealed" role="status">عُرضت الإجابة الصحيحة لهذا السؤال من قبل، لذلك لا تُحسب له نقاط قوة.</p>}
           {status === "right" && outcome && !outcome.revealedBefore && <StudyOutcome outcome={outcome} />}
           {status === "wrong" && shownHints.length > 0 && (
@@ -250,6 +253,8 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
           )}
         </div>
       )}
+
+      {(status === "right" || (status === "wrong" && reveal)) && explained.solution && <SolutionText text={explained.solution} pageId={pageId} blockId={activityId} />}
 
       <div className="learning-reader-practice-foot">
         <p className="learning-reader-practice-hint">{reveal && question.kind === "shortInput"
