@@ -139,3 +139,31 @@ describe("SAN1 — every shipped exam's student copy is unchanged (golden digest
     });
   }
 });
+
+describe("SAN1 — the assistant's similarity walker never reads `accepted` or `targetState` (H7-3b-2, KEY_SIDE_KEYS)", () => {
+  const { notRead, stemOfQuestion } = require_("../src/lib/assistant/assignment-similarity.js");
+  // An APPROVED activity (SIM-1) in a training delivery: its config is forwarded live and keeps the canonical policy, under which neither
+  // key is secret — so here the student copy still carries them, and only the walker's own key-side list keeps them out of the comparison.
+  const activity = { id: "act-1", kind: "simulation", key: "ds-trace", version: 1, title: "محاكاة",
+    config: { accepted: { text: "SAN1-W1", items: ["SAN1-W2"] }, targetState: { label: "SAN1-W3", title: "SAN1-W4" }, steps: [{ title: "الخطوة العامة" }] } };
+  const question = { examQuestionId: "q", presentationType: "shortAnswer", text: "نص السؤال", marks: 1, activity };
+
+  it("both keys are named by the walker's key-side rule", () => {
+    expect(notRead("accepted")).toBe(true);
+    expect(notRead("targetState")).toBe(true);
+  });
+
+  it("text under them is never part of the compared stem, even where the student copy keeps them", () => {
+    const copy = JSON.stringify(sanitizeQuestionForStudent(question, { activityContext: "training" }));
+    for (const m of ["SAN1-W1", "SAN1-W2", "SAN1-W3", "SAN1-W4"]) expect(copy).toContain(m);
+    const stem = stemOfQuestion(question, "training");
+    expect(stem).toContain("نص السؤال"); expect(stem).toContain("الخطوة العامة");
+    expect(stem).not.toMatch(/SAN1-W\d/);
+  });
+
+  it("on a question node they never reach the walker at all: the student copy drops them first", () => {
+    const node = { examQuestionId: "q2", presentationType: "shortAnswer", text: "سؤال آخر", marks: 1, accepted: { text: "SAN1-W5" }, targetState: { label: "SAN1-W6" } };
+    expect(JSON.stringify(sanitizeQuestionForStudent(node))).not.toMatch(/SAN1-W\d/);
+    expect(stemOfQuestion(node)).toBe("سؤال آخر");
+  });
+});
