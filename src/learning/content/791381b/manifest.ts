@@ -7190,7 +7190,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "791381b-m12-l26-p01",
-              "title": "تدريب 1 — أجزاء الأمر ip route",
+              "title": "تدريب 1 — معنى كل جزء في أمر التوجيه",
               "order": 1,
               "source": {
                 "kind": "book",
