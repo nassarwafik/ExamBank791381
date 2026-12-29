@@ -19,8 +19,6 @@
 // addresses) are LTR spans; no arrow glyphs. SOURCE LEVEL: no real terminal, no invented output, no commands beyond
 // the printed ones (no `no shutdown` on the router, no `show`, no VTP here — that is m19's section).
 
-import { enrich } from "../extra/enrich";
-import { NET4_B } from "../extra/net4b";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption, PracticeTableSelectCell } from "../../types";
 
 const CID = "791381";
@@ -876,4 +874,4 @@ const m04: ContentModule = {
   ],
 };
 
-export default enrich(m04, NET4_B.filter(x => x.page.startsWith(m04.id + "-")));
+export default m04;

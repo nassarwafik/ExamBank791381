@@ -17,8 +17,6 @@
 // and network commands (PDF 93+) never appear here; HTTP / FTP / SMTP are printed as bare example names (PDF 80, 85).
 // PRINTED PAGE = the rendered page circle (PDF 77 prints «77» … PDF 86 prints «86»).
 
-import { enrich } from "../extra/enrich";
-import { NET4_A } from "../extra/net4a";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption, PracticeTableSelectCell } from "../../types";
 
 const CID = "791381";
@@ -782,4 +780,4 @@ const m13: ContentModule = {
   ],
 };
 
-export default enrich(m13, NET4_A.filter(x => x.page.startsWith(m13.id + "-")));
+export default m13;

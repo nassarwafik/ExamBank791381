@@ -23,8 +23,6 @@
 // access-port binding, the SVI address, the gateway idea and Native / Tagged / Untagged with their commands —
 // no real terminal, no invented command output, nothing beyond these pages is added.
 
-import { enrich } from "../extra/enrich";
-import { NET4_B } from "../extra/net4b";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption, PracticeTableSelectCell } from "../../types";
 
 const CID = "791381";
@@ -1413,4 +1411,4 @@ const m03: ContentModule = {
   ],
 };
 
-export default enrich(m03, NET4_B.filter(x => x.page.startsWith(m03.id + "-")));
+export default m03;

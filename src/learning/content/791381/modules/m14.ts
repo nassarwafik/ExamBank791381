@@ -15,8 +15,6 @@
 // Localhost, APIPA (PDF 98+) and the security part (PDF 107+) never appear here.
 // PRINTED PAGE = the rendered page circle (PDF 87 prints «87» … PDF 92 prints «92»).
 
-import { enrich } from "../extra/enrich";
-import { NET4_A } from "../extra/net4a";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption, PracticeTableSelectCell } from "../../types";
 
 const CID = "791381";
@@ -500,4 +498,4 @@ const m14: ContentModule = {
   ],
 };
 
-export default enrich(m14, NET4_A.filter(x => x.page.startsWith(m14.id + "-")));
+export default m14;

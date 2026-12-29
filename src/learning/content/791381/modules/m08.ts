@@ -17,8 +17,6 @@
 // PRINTED PAGE: recorded from the rendered page circle (PDF 35 → «35», … PDF 45 → «45»). PDF 34 (opener) and
 // PDF 46 (batch summary) print no page number.
 
-import { enrich } from "../extra/enrich";
-import { NET4_A } from "../extra/net4a";
 import type { ContentModule, ContentSource, InlineSpan, PracticeTableSelectCell, PracticeOption } from "../../types";
 
 const CID = "791381";
@@ -824,4 +822,4 @@ const m08: ContentModule = {
   ],
 };
 
-export default enrich(m08, NET4_A.filter(x => x.page.startsWith(m08.id + "-")));
+export default m08;

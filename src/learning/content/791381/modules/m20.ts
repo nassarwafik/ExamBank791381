@@ -16,8 +16,6 @@
 // SOURCE ORDER: nothing from PDF 166+ (IPv6, ports, DHCP) or PDF 180+ (Port Security, passwords) appears here.
 // PRINTED PAGE = the rendered page circle = the PDF index (PDF 159 prints «159» … PDF 165 prints «165»).
 
-import { enrich } from "../extra/enrich";
-import { NET4_A } from "../extra/net4a";
 import type { ContentModule, ContentSource, InlineSpan, PracticeOption, PracticeTableSelectCell } from "../../types";
 
 const CID = "791381";
@@ -551,4 +549,4 @@ const m20: ContentModule = {
   ],
 };
 
-export default enrich(m20, NET4_A.filter(x => x.page.startsWith(m20.id + "-")));
+export default m20;
