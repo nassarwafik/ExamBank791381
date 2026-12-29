@@ -119,9 +119,9 @@ describe("899371b — the bodies", () => {
       questions++;
       const last = p.blocks.filter((b): b is Practice => b.type === "practice").at(-1)!;
       expect(last, p.id + " " + p.title).toBeTruthy();
-      const programs = solutionParts(splitSolution(last.question.feedback!.explanation!).solution).filter(x => x.kind === "code");
+      const programs = solutionParts(splitSolution(last.question.feedback!.explanation!).solution).flatMap(x => (x.kind === "code" ? [x.text] : []));
       expect(programs.length, p.id).toBeGreaterThan(0);
-      for (const c of programs) expect(c.text, p.id).toMatch(/static void Main\(\)/);
+      for (const c of programs) expect(c, p.id).toMatch(/static void Main\(\)/);
       expect(p.blocks.at(-1), p.id + ": the page closes with where the solution appears").toMatchObject({ type: "callout", title: "كيف ترى الحل؟" });
     }
     expect(questions).toBe(60);
