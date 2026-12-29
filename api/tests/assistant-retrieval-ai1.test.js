@@ -350,6 +350,18 @@ describe("AI1 isolation — API-only, no provider, no route, no client path", ()
 // RF1 — OWNER DECISION (2026-12-26): solution content is excluded from the assistant's index. «مثال للحل» answers, «الحل» windows and
 // the published solutions of assignment / exam questions are not searched; explanations, worked examples that are not solutions and
 // exercise statements are. The student still opens the solution in the reader; the assistant explains and points to the place.
+describe("AI1 — a revision page is not a source", () => {
+  it("a page marked `revision: true` gives no passage, and the lesson page that teaches the concept is still found", () => {
+    const lesson = page("P1", "الحلقة", [text("a", "الحلقة تكرّر الجسم ما دام الشرط صحيحًا")]);
+    lesson.blocks.push({ ...text("card", "المستوى: مبتدئ"), revision: true });   // a study aid on the page: skipped alone
+    expect(pagePassages(lesson).map(p => p.text)).toEqual(["الحلقة تكرّر الجسم ما دام الشرط صحيحًا"]);
+    const review = { ...page("P2", "خلاصة الحلقة", [text("b", "الحلقة تكرّر الجسم. خلاصة الحلقة")]), revision: true };
+    const index = pages => buildIndex([{ courseId: "C", moduleId: "M", module: { id: "M", title: "وحدة", lessons: [{ id: "L", title: "درس", pages }] } }]);
+    expect(index([lesson, review]).passages.map(p => p.pageId)).toEqual(["P1"]);
+    expect(index([lesson, { ...review, revision: undefined }]).passages.map(p => p.pageId)).toEqual(["P1", "P2"]);
+  });
+});
+
 describe("AI1 RF1 — solution content is never indexed (owner decision 2026-12-26)", () => {
   const code = (id, c) => ({ id, type: "code", code: c });
   const heading = (id, t) => ({ id, type: "heading", text: t });

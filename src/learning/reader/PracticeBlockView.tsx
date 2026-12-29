@@ -1,11 +1,15 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
 import { IconCheck, IconClose } from "../../icons";
 import { hintLadder, isStructuredKind, type PracticeQuestion } from "../content/types";
 import StructuredPracticeInput, { type PartVerdict } from "./StructuredPracticeInput";
 import ChoiceText from "./ChoiceText";
+import { lazyWithRetry } from "../../lazyWithRetry";
+import { splitSolution } from "./splitSolution";
 import { localEvaluator, revealNextHint, INITIAL_FEEDBACK_STATE, type LearningFeedbackState, type LearningResponse } from "../practice/evaluator";
 import { practiceQuestionKey } from "../study/eligibility";
 import type { StudyAttemptResponse, StudyHost, StudyReveal } from "../study/types";
+
+const SolutionText = lazy(lazyWithRetry(() => import("./SolutionText"), "reader-solution"));
 
 /** A server check of one answer (L.6b): in flight, answered, or not reachable (never shown as a wrong answer). */
 type ServerCheck = { stamp: string; kind: "pending" } | { stamp: string; kind: "done"; r: StudyAttemptResponse } | { stamp: string; kind: "error" };
@@ -83,6 +87,7 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
     : local?.status === "correct" ? "right" : local && local.status !== "unknown" ? "wrong" : "empty";
   const message = server ? reply?.feedback?.message : local?.message;
   const explanation = server ? reply?.feedback?.explanation : question.feedback?.explanation;
+  const explained = splitSolution(explanation ?? "");   // CS4 — a worked program at its end is shown under the verdict, as a C# panel
   const ladder = reveal ? [] : server ? (reply?.feedback?.hints ?? []) : hintLadder(question.feedback);
   // Reveal mode: the right answer, known only once an answer has been judged (the server's reply, or the authored key).
   const revealed: StudyReveal | null = !reveal || (status !== "right" && status !== "wrong") ? null
@@ -240,16 +245,16 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
                 : <><IconClose size={14} aria-hidden="true" />✕ غير صحيح — حاول مرة أخرى</>}
           </p>
           {message && <p className="learning-reader-practice-message">{message}</p>}
-          {(status === "right" || reveal) && explanation && <p className="learning-reader-practice-explain"><span className="learning-reader-practice-explain-label">الشرح: </span>{explanation}</p>}
+          {(status === "right" || reveal) && explained.text && <p className="learning-reader-practice-explain"><span className="learning-reader-practice-explain-label">الشرح: </span>{explained.text}</p>}
           {status === "right" && outcome?.revealedBefore && <p className="learning-reader-study-outcome is-revealed" role="status">عُرضت الإجابة الصحيحة لهذا السؤال من قبل، لذلك لا تُحسب له نقاط قوة.</p>}
           {status === "right" && outcome && !outcome.revealedBefore && <StudyOutcome outcome={outcome} />}
           {status === "wrong" && shownHints.length > 0 && (
-            <ol className="learning-reader-practice-hints" aria-label="التلميحات">
-              {shownHints.map((h, i) => <li key={i}><span className="learning-reader-practice-hintno">تلميح {i + 1}</span>{h}</li>)}
-            </ol>
+            <Hints items={shownHints} />
           )}
         </div>
       )}
+
+      {(status === "right" || (status === "wrong" && reveal)) && explained.solution && <Suspense fallback={null}><SolutionText text={explained.solution} pageId={pageId} blockId={activityId} /></Suspense>}
 
       <div className="learning-reader-practice-foot">
         <p className="learning-reader-practice-hint">{reveal && question.kind === "shortInput"
@@ -270,6 +275,11 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
       </div>
     </div>
   );
+}
+
+/** The hint ladder, as every exercise shows it (a question here, a table in PracticeTableView). */
+export function Hints({ items }: { items: string[] }) {
+  return <ol className="learning-reader-practice-hints" aria-label="التلميحات">{items.map((h, i) => <li key={i}><span className="learning-reader-practice-hintno">تلميح {i + 1}</span>{h}</li>)}</ol>;
 }
 
 /** The SERVER's study outcome for a right answer — one quiet, truthful line, never colour-only, never animated:
