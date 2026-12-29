@@ -3,7 +3,7 @@ const {app}=require("@azure/functions");
 const {normalizeDraftAnswers}=require("../lib/draft-answers");
 const {withObservability}=require("../lib/observability");
 const {requireActiveStudentSession}=require("../lib/student-auth");
-const {getContainer,downloadJsonOrNull,mutateJsonWithRetry,StorageConflictError}=require("../lib/platform-storage");
+const {getContainer,downloadJsonOrNull,downloadJsonWithEtagOrNull,blobEtagOrNull,mutateJsonWithRetry,StorageConflictError}=require("../lib/platform-storage");
 const {gradeExam,parametricGenerationContext,attemptGenerationContext}=require("../lib/assignment-grading");
 const {syncAssessmentMedal}=require("../lib/achievement-feed");
 const {normalizeClassStatus}=require("../lib/class-lifecycle");
@@ -118,11 +118,15 @@ const {studentAssignmentAccess}=require("../lib/student-class-access");   // Tad
 // implementations are used). It does not change runtime behavior.
 async function handler(request,deps={},obs=null){
  const ras=deps.requireActiveStudentSession||requireActiveStudentSession,dl=deps.downloadJsonOrNull||downloadJsonOrNull,mut=deps.mutateJsonWithRetry||mutateJsonWithRetry,gradeFn=deps.gradeExam||gradeExam,recFn=deps.recordAchievementIfEligible||syncAssessmentMedal,wl=deps.withAssignmentLock||withAssignmentLock;
+ // Phase H4-3 — the request's ONE read of the assignment also keeps its ETag. A test that injects its own `downloadJsonOrNull` (no
+ // ETag) keeps exactly the former path: no ETag, so the save's in-mutation check downloads the document again, as before H4-3.
+ const dlTagged=deps.downloadJsonWithEtagOrNull||(deps.downloadJsonOrNull?async(cc,n)=>({value:await dl(cc,n),etag:null}):downloadJsonWithEtagOrNull),etagOf=deps.blobEtagOrNull||blobEtagOrNull;
  try{const id=String(request.params?.assignmentId||"");if(!id)return {status:400,jsonBody:{ok:false,error:"assignmentId is required."}};const sess=await ras(request,deps);if(!sess.ok)return sess.response;const c=sess.container,student=sess.student;
   // QA-18 — membership needs a REAL class on both sides: a student and an assignment that BOTH lack a classId never match.
   // Tadris+ P11-A — the assignment must belong to a class of the student's (home or shared); ITS class decides «archived», and the
   // submission is stamped with that class (`member`), never with the student's home class.
-  const access=await studentAssignmentAccess(student,n=>dl(c,n),()=>dl(c,AP+id+".json"));
+  let assignmentEtag=null;
+  const access=await studentAssignmentAccess(student,n=>dl(c,n),async()=>{const r=await dlTagged(c,AP+id+".json");assignmentEtag=(r&&r.etag)||null;return r?r.value:null});
   if(access.denied==="archived")return {status:403,jsonBody:{ok:false,error:"هذا الصف مؤرشف وانتهت السنة الدراسية."}};
   if(access.denied)return {status:404,jsonBody:{ok:false,error:"الواجب غير متاح."}};
   const a=access.assignment,member={...student,classId:access.classId};const name=SP+id+"/"+student.userId+".json";
@@ -156,6 +160,16 @@ async function handler(request,deps={},obs=null){
   const legacyUntimed=normalizeDurationMinutes(a.durationMinutes)===0&&attemptModelVersion(a)<2;
   const needLock=action==="startAttempt"||stateCreating||(legacyUntimed&&(action==="saveDraft"||action==="submit"));
   const maybeLock=fn=>needLock?wl(c,id,fn):fn();
+  // Phase H4-3 (docs/enterprise-h4-3-save-single-read.md) — the Roadmap #7 race guard of the save, without downloading the assignment a
+  // second time. It runs at the same instant as the former re-read (inside the mutation: after the lock, when taken, and after the
+  // submission's own read; again on every retry) and asks storage for the assignment's CURRENT ETag. The same ETag as the request's read
+  // means the same bytes (every write gives a new ETag), so that read's "published" still holds now. Any other answer is decided exactly
+  // as before: missing → refused; changed (unpublished, archived, edited, deleted and re-created) or no ETag known → the document is
+  // downloaded again and must be published. Nothing is cached between requests.
+  const assignmentStillPublished=async()=>{
+   if(assignmentEtag){const now=await etagOf(c,AP+id+".json");if(now===null)return false;if(now===assignmentEtag)return a.status==="published"}
+   const fa=await dl(c,AP+id+".json");return !!fa&&fa.status==="published";
+  };
 
   // ── startAttempt — server stamps startedAt (+ endsAt for TIMED). Works for TIMED and UNTIMED v2
   // assignments (startRejection gates which). IDEMPOTENT: a live active attempt is returned unchanged
@@ -231,9 +245,9 @@ async function handler(request,deps={},obs=null){
    let savedAt="",finalState=null,savedRevision=0;
    try{
     await maybeLock(()=>mut(c,name,async current=>{
-     // Roadmap #7 race guard: re-read the assignment from storage inside the mutation and require
-     // "published" before committing ANY write, in case it was archived after this request loaded it.
-     const fa=await dl(c,AP+id+".json");if(!fa||fa.status!=="published"){const err=new Error("الواجب غير متاح حاليًا.");err.httpStatus=403;throw err}
+     // Roadmap #7 race guard: check the assignment in storage inside the mutation and require
+     // "published" before committing ANY write, in case it was archived after this request loaded it (H4-3: by its ETag, above).
+     if(!await assignmentStillPublished()){const err=new Error("الواجب غير متاح حاليًا.");err.httpStatus=403;throw err}
      const doc=current||defaultSubmission(id,member);
      if(isModernAttempt(a,doc)&&!attemptIdentityOk(doc,b)){const err=new Error("تم بدء محاولة جديدة لهذا الواجب. حدّث الصفحة.");err.httpStatus=409;throw err}
      if(!attemptEpochOk(a,doc,b)){const err=new Error("تغيّرت حالة المحاولة (حفظ مؤقت أو استئناف). حدّث الصفحة.");err.httpStatus=409;throw err}

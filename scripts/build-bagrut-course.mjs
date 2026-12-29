@@ -91,13 +91,13 @@ export function buildCourse({ COURSE, UNITS }) {
           // BGB-D1 — a network drawing added to a published page takes an id of its own (`-dNN`) and no block number: the blocks after
           // it keep their ids, so what a learner already saved under them (a lab's draft on the device, an answer) still finds them
           // EDU-10 — «اكتب تعليلك أولًا» likewise (`_own: "w"` → `-wNN`)
-          // EDU-17 — and the reminder of the givens (`-gNN`)
-          const drawings = [], own = { w: 0, h: 0, g: 0 };   // EDU-11 — the staged help too (`-hNN`)
+          // EDU-17 — and the reminder of the givens (`-gNN`); CS4 — a card, a trace table (`-tNN`)
+          const drawings = [], own = { w: 0, h: 0, g: 0, t: 0 };   // EDU-11 — the staged help too (`-hNN`)
           const blocks = merged.map(b => (b && b._teacher !== undefined && b.type === undefined ? null : b)).map((b, bi) => {
             if (b === null) return null;
             if (b._net === true) { drawings.push(b); const { _net, ...d } = b; return clean({ id: pid + "-d" + pad(drawings.length), ...d }); }
             if (own[b._own] !== undefined) return clean({ id: pid + "-" + b._own + pad(++own[b._own]), ...b });
-            const id = pid + "-b" + pad(bi + 1 - drawings.length - own.w - own.h - own.g);
+            const id = pid + "-b" + pad(bi + 1 - drawings.length - own.w - own.h - own.g - own.t);
             if (b._fig) {
               if (!/^[a-f0-9]{16}$/.test(b._fig)) throw new Error("a drawing names its image by sha256-16: " + b._fig);
               if (!existsSync(join(imageDir(COURSE.id), b._fig + ".png"))) throw new Error("missing image " + b._fig + ".png for " + COURSE.id);
@@ -124,7 +124,7 @@ export function buildCourse({ COURSE, UNITS }) {
           // EDU-17 — a course that asks for it (`COURSE.synonyms`, 899271b) is found by the teaching book's name of a term too
           const keywords = COURSE.synonyms ? withSynonymKeywords(plain(p.title)) : [];
           return {
-            id: COURSE.id + "-" + pid, title: plain(p.title), order: pi + 1,
+            id: COURSE.id + "-" + pid, title: plain(p.title), order: pi + 1, ...(p.revision ? { revision: true } : {}),
             source: { kind: "book", sourceId: COURSE.id, pdfPageStart: p.pdf, ...(COURSE.examSources ? examSource(u, p, blocks) : { sourceNote: COURSE.sourceNote + " — " + note }) },
             ...(keywords.length ? { keywords } : {}), blocks,
           };
@@ -132,7 +132,7 @@ export function buildCourse({ COURSE, UNITS }) {
       };
     });
     if (COURSE.examMap) addExamMap(lessons);
-    if (COURSE.examSources) addSourceMap(u, lessons);
+    if (COURSE.examSources && COURSE.examSources !== "pages") addSourceMap(u, lessons);   // CS4 — "pages": the source of every page only, no map
     if (COURSE.synonyms) addSynonyms(lessons);
     modules.push({ id: COURSE.id + "-" + mid, title: plain(u.title), ...(u.short ? { shortTitle: plain(u.short) } : {}), ...(u.description ? { description: plain(u.description) } : {}), order: ui + 1, lessons });
   });

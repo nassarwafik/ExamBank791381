@@ -1,8 +1,9 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import type { LearningActivityProps } from "./engine";
 import { readTraceConfig, type Val } from "./csharpTrace";
 import { editorProgram, placeOf } from "../../studentTools/csharpEditorHandoff";
 import TraceToEditor from "./TraceToEditor";
+import { askFor, isRight, SPEEDS, type Ask } from "./tracePredict";
 
 /**
  * 899371 P6 (docs/enterprise-899371-learning-plan.md §19) — `simulation / csharp-trace / v1`: a C# program STEP BY STEP.
@@ -14,8 +15,12 @@ import TraceToEditor from "./TraceToEditor";
  *     an arrow to its object;
  *   • the expressions this step evaluated («b > max» → True), the objects with their fields, and everything printed so far;
  *   • one short sentence saying what happened.
- * Every step is DATA recorded by running the very program shown (scripts/trace-899371.mjs); nothing here interprets C#. No timers,
- * no animation, no network, no persistence: «السابق» / «التالي» move one step; the shell's reset returns to the first step.
+ * Every step is DATA recorded by running the very program shown (scripts/trace-899371.mjs); nothing here interprets C#. No network, no
+ * persistence: «السابق» / «التالي» move one step; the shell's reset returns to the first step.
+ *
+ * CS2 (docs/enterprise-cs2-visuals-899371.md) — two choices of the learner, both off at first: «تشغيل تلقائي» walks forward by itself at one of
+ * three speeds until it is paused, moved by hand or at the end (no such button under reduced motion); «توقّع قبل التنفيذ» asks, before a
+ * step is shown, for the value it gives (tracePredict.ts), then shows the step and says whether the prediction was right. Never a mark.
  * An unreadable config shows a short note instead of guessing.
  *
  * CS-B1 (docs/enterprise-csharp-simulator-to-editor-csb.md; owner request 2026-12-11) — «افتح في محرر C#» under the simulator, where the
@@ -57,10 +62,48 @@ function Value({ v, label }: { v: Val; label: string }): ReactNode {
   return <span className={"learning-trace-box" + (v.t === "ref" ? " is-ref" : "")}>{cell(v)}</span>;
 }
 
-export default function CSharpTraceActivity({ block, commands, emit, pageId }: LearningActivityProps) {
+type Said = { ask: Ask; said: string; right: boolean };
+/** The question before a hidden step: the line that runs next, then a value to type or a choice of two. */
+function Predict({ ask, code, onAnswer, onSkip }: { ask: Ask; code: string; onAnswer: (said: string) => void; onSkip: () => void }) {
+  const [said, setSaid] = useState("");
+  const id = useId();
+  const submit = (e: FormEvent) => { e.preventDefault(); if (said.trim()) onAnswer(said); };
+  return (
+    <form className="learning-trace-predict" onSubmit={submit}>
+      <p className="learning-trace-predict-line">السطر التالي (<span dir="ltr">{ask.line}</span>): <code dir="ltr">{code.trim()}</code></p>
+      {ask.kind === "truth" ? (
+        <div className="learning-trace-predict-row" role="group" aria-labelledby={id}>
+          <span id={id}>ما نتيجة <code dir="ltr">{ask.expr}</code> ؟</span>
+          {["True", "False"].map(v => <button key={v} type="button" className="learning-trace-btn" dir="ltr" onClick={() => onAnswer(v)}>{v}</button>)}
+          <button type="button" className="learning-trace-btn" onClick={onSkip}>أظهر الخطوة</button>
+        </div>
+      ) : (
+        <div className="learning-trace-predict-row">
+          <label htmlFor={id}>{ask.kind === "value" ? <>كم تصبح قيمة <code dir="ltr">{ask.name}</code> ؟</> : "ماذا يُطبع الآن؟"}</label>
+          <input id={id} className="learning-trace-predict-input" dir="ltr" autoComplete="off" spellCheck={false} value={said} onChange={e => setSaid(e.target.value)} />
+          <button type="submit" className="learning-trace-btn is-next" disabled={!said.trim()}>تحقّق</button>
+          <button type="button" className="learning-trace-btn" onClick={onSkip}>أظهر الخطوة</button>
+        </div>
+      )}
+    </form>
+  );
+}
+
+const START = { at: 0, playing: false, asking: null as Ask | null, said: null as Said | null, right: 0, asked: 0 };
+export default function CSharpTraceActivity({ block, commands, emit, pageId, reducedMotion }: LearningActivityProps) {
   const cfg = useMemo(() => readTraceConfig(block.config), [block.config]);
-  const [state, setState] = useState({ at: 0, epoch: 0 });
-  const at = state.epoch === commands.reset ? state.at : 0;
+  const [state, setState] = useState({ ...START, epoch: 0 });
+  const live = state.epoch === commands.reset ? state : { ...START, epoch: commands.reset };
+  const { at } = live;
+  const [predict, setPredict] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const steps = cfg?.steps.length ?? 0;
+  // «تشغيل تلقائي»: one step per tick, stopped at the last one; any step of the learner's own ends it
+  useEffect(() => {
+    if (!live.playing || at >= steps - 1) return;
+    const t = window.setTimeout(() => setState({ ...live, at: at + 1, playing: at + 1 < steps - 1 }), SPEEDS[speed].ms);
+    return () => window.clearTimeout(t);
+  });
 
   if (!cfg) return <p className="learning-trace-empty" role="note">هذا النشاط التفاعلي غير متوفر حاليًا.</p>;
 
@@ -69,9 +112,20 @@ export default function CSharpTraceActivity({ block, commands, emit, pageId }: L
   const prev = at > 0 ? cfg.steps[at - 1] : undefined;
   const go = (n: number) => {
     const next = Math.max(0, Math.min(total - 1, n));
-    setState({ at: next, epoch: commands.reset });
+    setState({ ...live, at: next, playing: false, asking: null, said: null });
     emit({ type: "interaction", activityId: block.id, name: "trace-step", detail: { step: next + 1, of: total } });
   };
+  const forward = () => {
+    const ask = predict && at < total - 1 ? askFor(cfg, step, cfg.steps[at + 1]) : null;
+    if (ask) setState({ ...live, playing: false, asking: ask, said: null }); else go(at + 1);
+  };
+  const answer = (said: string) => {
+    if (!live.asking) return;
+    const right = isRight(live.asking, said);
+    setState({ ...live, at: at + 1, asking: null, said: { ask: live.asking, said: said.trim(), right }, right: live.right + (right ? 1 : 0), asked: live.asked + 1 });
+    emit({ type: "interaction", activityId: block.id, name: "trace-predict", detail: { step: at + 2, of: total } });
+  };
+  const play = () => setState({ ...live, at: !live.playing && at >= total - 1 ? 0 : at, playing: !live.playing, asking: null, said: null });
   const before = (frame: number, name: string) => prev?.frames[frame]?.name === step.frames[frame]?.name ? prev?.frames[frame]?.vars.find(p => p[0] === name)?.[1] : undefined;
   const frames = step.frames.map((f, i) => ({ f, i })).reverse();   // the running method on top
 
@@ -79,7 +133,7 @@ export default function CSharpTraceActivity({ block, commands, emit, pageId }: L
     <div className="learning-trace">
       <div className="learning-trace-controls">
         <button type="button" className="learning-trace-btn" onClick={() => go(at - 1)} disabled={at === 0}>الخطوة السابقة</button>
-        <button type="button" className="learning-trace-btn is-next" onClick={() => go(at + 1)} disabled={at === total - 1}>الخطوة التالية</button>
+        <button type="button" className="learning-trace-btn is-next" onClick={forward} disabled={at === total - 1 || live.asking !== null}>الخطوة التالية</button>
         <span className="learning-trace-counter">الخطوة <span dir="ltr">{at + 1} / {total}</span></span>
         {total > 12 && (
           // 899371 P13 — a long trace (a counting loop) is reached by its slider too, not only one step at a time
@@ -87,7 +141,26 @@ export default function CSharpTraceActivity({ block, commands, emit, pageId }: L
             aria-valuetext={"الخطوة " + (at + 1) + " من " + total} onChange={e => go(Number(e.target.value) - 1)} />
         )}
       </div>
-      <p className="learning-trace-note" role="status" aria-live="polite">
+      {total > 1 && (
+        <div className="learning-trace-controls is-options">
+          {!reducedMotion && <>
+            <button type="button" className="learning-trace-btn" onClick={play} disabled={predict}>{live.playing ? "إيقاف مؤقت" : at >= total - 1 ? "تشغيل تلقائي من البداية" : "تشغيل تلقائي"}</button>
+            <label className="learning-trace-speed"><span>السرعة</span>
+              <select value={speed} onChange={e => setSpeed(Number(e.target.value))}>{SPEEDS.map((s, i) => <option key={s.name} value={i}>{s.name}</option>)}</select>
+            </label>
+          </>}
+          <label className="learning-trace-check"><input type="checkbox" checked={predict} onChange={e => { setPredict(e.target.checked); setState({ ...live, playing: false, asking: null, said: null }); }} /><span>توقّع قبل التنفيذ</span></label>
+          {live.asked > 0 && <span className="learning-trace-counter">توقّعات صحيحة: <span dir="ltr">{live.right} / {live.asked}</span></span>}
+        </div>
+      )}
+      {live.asking && <Predict key={at} ask={live.asking} code={cfg.lines[live.asking.line - 1]} onAnswer={answer} onSkip={() => go(at + 1)} />}
+      {live.said && (
+        <p className={"learning-trace-said" + (live.said.right ? " is-right" : " is-wrong")} role="status">
+          {live.said.right ? <>✓ توقّعك صحيح: <code dir="ltr">{live.said.ask.answer}</code></>
+            : <>✗ توقّعت <code dir="ltr">{live.said.said}</code> والنتيجة <code dir="ltr">{live.said.ask.answer}</code>. اقرأ الشرح تحت، وانظر إلى القيمة قبل هذا السطر.</>}
+        </p>
+      )}
+      <p className="learning-trace-note" role="status" aria-live={live.playing ? "off" : "polite"}>
         <span className="learning-trace-noteline">السطر <span dir="ltr">{step.line}</span>:</span> {step.note}
       </p>
       <div className="learning-trace-grid">

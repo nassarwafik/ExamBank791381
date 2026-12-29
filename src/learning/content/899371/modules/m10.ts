@@ -43,6 +43,255 @@ const m10: ContentModule = {
               "title": "المصفوفات الثنائية الأبعاد"
             }
           ]
+        },
+        {
+          "id": "899371-m10-l00-p02",
+          "title": "قبل أن تبدأ الوحدة",
+          "order": 2,
+          "revision": true,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 108,
+            "printedPage": 108,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m10-l00-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "ماذا ستتعلّم؟"
+            },
+            {
+              "id": "m10-l00-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "checklist",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "أن تعرّف مصفوفة ثنائيّة الأبعاد، وتقول كم صفًّا فيها وكم عمودًا."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "أن تصل إلى عنصر برقم صفّه ورقم عموده، مثل "
+                    },
+                    {
+                      "text": "m[1, 2]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "أن تمرّ على كلّ العناصر بحلقتين متداخلتين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "أن تعالج صفًّا واحدًا أو عمودًا واحدًا أو قطرًا بحلقة واحدة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "أن تكتب عمليّة تتلقّى مصفوفة ثنائيّة الأبعاد وتعيد نتيجة."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m10-l00-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "ماذا تحتاج قبلها؟"
+            },
+            {
+              "id": "m10-l00-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "المؤشّر في المصفوفة يبدأ من 0، وآخر مؤشّر هو "
+                    },
+                    {
+                      "text": "Length - 1",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". راجع صفحة «الوصول لعناصر المصفوفة» في الوحدة 9."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "حلقتان متداخلتان: الداخليّة تكمل دوراتها كلّها في كلّ دورة من الخارجيّة. راجع صفحة «نحلّ معًا: مثلث نجوم مقلوب» في الوحدة 5."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "عمليّة تتلقّى بارامترات وتعيد قيمة بـ "
+                    },
+                    {
+                      "text": "return",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". راجع صفحة «كيف نكتب عملية؟» في الوحدة 7."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m10-l00-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال من الحياة: مقعد في السينما"
+            },
+            {
+              "id": "m10-l00-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "على تذكرة السينما عددان: رقم الصفّ ورقم المقعد. رقم الصفّ وحده لا يكفي، لأنّ في كلّ صفّ مقاعد كثيرة. المصفوفة الثنائيّة الأبعاد تعمل بالطريقة نفسها: "
+                },
+                {
+                  "text": "seats[2, 4]",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " هو المقعد الذي في الصفّ 2 والعمود 4. الفرق الوحيد هو أنّ العدّ يبدأ من 0، فهذا هو الصفّ الثالث والمقعد الخامس. وعندما يفحص العامل القاعة كلّها، يمشي على صفّ كامل ثم ينتقل إلى الصفّ التالي: هاتان هما الحلقتان المتداخلتان."
+                }
+              ]
+            },
+            {
+              "id": "m10-l00-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "هل أنت جاهز؟"
+            },
+            {
+              "id": "m10-l00-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "سؤالان قصيران. إذا أخطأت فيهما، فارجع إلى الصفحة المذكورة قبل أن تبدأ."
+                }
+              ]
+            },
+            {
+              "id": "m10-l00-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[] a = { 6, 2, 9, 4 };\nint sum = 0;\nfor (int i = 1; i < a.Length; i++)\n    sum += a[i];\nConsole.WriteLine(sum);"
+            },
+            {
+              "id": "m10-l00-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "ماذا يطبع المقطع؟",
+                "answer": "15",
+                "feedback": {
+                  "incorrectFeedback": "إذا كتبت 21، فقد جمعت كلّ العناصر. انظر إلى بداية الحلقة.",
+                  "hints": [
+                    "من أيّ مؤشّر تبدأ الحلقة؟",
+                    "العنصر ⁦a[0]⁩ لا يدخل في المجموع."
+                  ],
+                  "explanation": "تبدأ الحلقة من المؤشّر 1، فتجمع 2 و 9 و 4 وتحصل على 15. العدد 6 موجود في المؤشّر 0، فلا يُجمع."
+                }
+              },
+              "reviewPageId": "899371-m09-l01-p03"
+            },
+            {
+              "id": "m10-l00-p02-s11",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int stars = 0;\nfor (int i = 0; i < 3; i++)\n    for (int j = 0; j < 4; j++)\n        stars++;\nConsole.WriteLine(stars);"
+            },
+            {
+              "id": "m10-l00-p02-s12",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "7"
+                  },
+                  {
+                    "id": "b",
+                    "text": "4"
+                  },
+                  {
+                    "id": "c",
+                    "text": "3"
+                  },
+                  {
+                    "id": "d",
+                    "text": "12",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "عدد الدورات في حلقتين متداخلتين هو ضرب، لا جمع.",
+                  "hints": [
+                    "كم دورة تعمل الحلقة الداخليّة عندما ⁦i = 0⁩؟",
+                    "الحلقة الداخليّة تبدأ من جديد في كلّ دورة من الخارجيّة."
+                  ],
+                  "explanation": "في كلّ دورة من الدورات الخارجيّة الثلاث تعمل الداخليّة 4 مرّات. الناتج ⁦3 * 4 = 12⁩، لا ⁦3 + 4⁩."
+                }
+              },
+              "reviewPageId": "899371-m05-l01-p04"
+            }
+          ]
         }
       ]
     },
@@ -2821,6 +3070,921 @@ const m10: ContentModule = {
               }
             }
           ]
+        },
+        {
+          "id": "899371-m10-l01-p08",
+          "title": "مثال بسيط ومثال متوسّط",
+          "order": 8,
+          "revision": true,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 108,
+            "printedPage": 108,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m10-l01-p08-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 1 (مبتدئ): جدول مبيعات المقصف"
+            },
+            {
+              "id": "m10-l01-p08-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "المقصف يبيع 3 أصناف في يومين. كلّ صفّ يوم، وكلّ عمود صنف. نطبع عنصرًا واحدًا، ثم نصحّح عددًا، ثم نطبع الجدول كلّه."
+                }
+              ]
+            },
+            {
+              "id": "m10-l01-p08-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] sales = { { 5, 2, 7 }, { 4, 6, 1 } };\nConsole.WriteLine(sales[0, 2]);\nsales[1, 0] = 9;\nfor (int i = 0; i < sales.GetLength(0); i++)\n{\n    for (int j = 0; j < sales.GetLength(1); j++)\n        Console.Write(sales[i, j] + \" \");\n    Console.WriteLine();\n}"
+            },
+            {
+              "id": "m10-l01-p08-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m10-l01-p08-s05",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "القوس الداخليّ "
+                    },
+                    {
+                      "text": "{ 5, 2, 7 }",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هو صفّ كامل. في المصفوفة صفّان و 3 أعمدة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "sales[0, 2]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " : الصفّ أوّلًا ثم العمود. هذا هو الصفّ الأوّل والعمود الثالث، وفيه 7."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "sales[1, 0] = 9",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يغيّر خانة واحدة فقط، وتبقى الخانات الأخرى كما هي."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "الحلقة الخارجيّة "
+                    },
+                    {
+                      "text": "i",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تختار الصفّ، والحلقة الداخليّة "
+                    },
+                    {
+                      "text": "j",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تمرّ على أعمدته."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "Console.WriteLine()",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يأتي بعد الحلقة الداخليّة، فينزل إلى سطر جديد بعد كلّ صفّ."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m10-l01-p08-s06",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m10-l01-p08-s07",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "7\n5 2 7\n9 6 1"
+            },
+            {
+              "id": "m10-l01-p08-s08",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "بدّل الحلقتين: اجعل "
+                },
+                {
+                  "text": "j",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في الخارج و "
+                },
+                {
+                  "text": "i",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في الداخل. خمّن شكل الجدول، ثم شغّل البرنامج."
+                }
+              ]
+            },
+            {
+              "id": "m10-l01-p08-s09",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 2 (متوسّط): المقاعد الفارغة في الباص"
+            },
+            {
+              "id": "m10-l01-p08-s10",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الحرف "
+                },
+                {
+                  "text": "X",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " يعني مقعدًا مشغولًا، والنقطة تعني مقعدًا فارغًا. نطبع عدد المقاعد الفارغة في كلّ صفّ، ثم عددها في الباص كلّه."
+                }
+              ]
+            },
+            {
+              "id": "m10-l01-p08-s11",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "char[,] bus = { { 'X', 'X', '.', 'X' }, { '.', '.', 'X', '.' }, { 'X', 'X', 'X', 'X' } };\nint total = 0;\nfor (int i = 0; i < bus.GetLength(0); i++)\n{\n    int free = 0;\n    for (int j = 0; j < bus.GetLength(1); j++)\n        if (bus[i, j] == '.')\n            free++;\n    Console.WriteLine(\"row \" + i + \": \" + free);\n    total += free;\n}\nConsole.WriteLine(\"total = \" + total);"
+            },
+            {
+              "id": "m10-l01-p08-s12",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m10-l01-p08-s13",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "total",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " عدّاد للباص كلّه، لذلك نعرّفه قبل الحلقتين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "free",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " عدّاد لصفّ واحد، لذلك نعطيه 0 في بداية كلّ صفّ، داخل الحلقة الخارجيّة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "الحلقة الداخليّة تمرّ على مقاعد الصفّ "
+                    },
+                    {
+                      "text": "i",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " فقط."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "نطبع "
+                    },
+                    {
+                      "text": "free",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بعد الحلقة الداخليّة، لأنّ الصفّ اكتمل الآن."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "نضيف "
+                    },
+                    {
+                      "text": "free",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " إلى "
+                    },
+                    {
+                      "text": "total",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " مرّة واحدة لكلّ صفّ."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m10-l01-p08-s14",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "جدول المتابعة",
+              "headers": [
+                "i",
+                "free",
+                "total"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "3",
+                  "4"
+                ],
+                [
+                  "2",
+                  "0",
+                  "4"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m10-l01-p08-s15",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m10-l01-p08-s16",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "row 0: 1\nrow 1: 3\nrow 2: 0\ntotal = 4"
+            },
+            {
+              "id": "m10-l01-p08-s17",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "انقل السطر "
+                },
+                {
+                  "text": "int free = 0;",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " إلى ما قبل الحلقة الخارجيّة. ماذا يُطبع الآن؟ ولماذا؟"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m10-l01-p09",
+          "title": "مثال متقدّم",
+          "order": 9,
+          "revision": true,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 108,
+            "printedPage": 108,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m10-l01-p09-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 3 (متقدّم): أعلى درجة حرارة ومكانها"
+            },
+            {
+              "id": "m10-l01-p09-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "خريطة فيها درجات الحرارة في 6 مناطق (صفّان و 3 أعمدة). نطبع أعلى درجة، ورقم صفّها، ورقم عمودها."
+                }
+              ]
+            },
+            {
+              "id": "m10-l01-p09-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] t = { { 21, 27, 24 }, { 27, 30, 19 } };\nint max = t[0, 0], row = 0, col = 0;\nfor (int i = 0; i < t.GetLength(0); i++)\n    for (int j = 0; j < t.GetLength(1); j++)\n        if (t[i, j] > max)\n        {\n            max = t[i, j];\n            row = i;\n            col = j;\n        }\nConsole.WriteLine(max + \" at \" + row + \" \" + col);"
+            },
+            {
+              "id": "m10-l01-p09-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m10-l01-p09-s05",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نبدأ "
+                    },
+                    {
+                      "text": "max",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بأوّل عنصر في المصفوفة "
+                    },
+                    {
+                      "text": "t[0, 0]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ومكانه الصفّ 0 والعمود 0."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "المكان في المصفوفة الثنائيّة الأبعاد عددان، لذلك نحتاج إلى متغيّرين: "
+                    },
+                    {
+                      "text": "row",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "col",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "عندما نجد عنصرًا أكبر، نغيّر المتغيّرات الثلاثة معًا. لذلك نحتاج إلى القوسين "
+                    },
+                    {
+                      "text": "{ }",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "في الصفّ 1 والعمود 0 توجد 27 مرّة أخرى. الشرط "
+                    },
+                    {
+                      "text": "27 > 27",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " غير صحيح، فيبقى المكان الأوّل."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "الطباعة بعد الحلقتين، لأنّنا نعرف الأكبر فقط بعد فحص كلّ العناصر."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m10-l01-p09-s06",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "جدول المتابعة",
+              "headers": [
+                "i",
+                "j",
+                "⁦t[i, j]⁩",
+                "max",
+                "row",
+                "col"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "21",
+                  "21",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "27",
+                  "27",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "2",
+                  "24",
+                  "27",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "27",
+                  "27",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1",
+                  "30",
+                  "30",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "2",
+                  "19",
+                  "30",
+                  "1",
+                  "1"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m10-l01-p09-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m10-l01-p09-s08",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "30 at 1 1"
+            },
+            {
+              "id": "m10-l01-p09-s09",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "غيّر العدد 30 إلى 27. أيّ مكان يُطبع الآن؟ ثم غيّر "
+                },
+                {
+                  "text": ">",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " إلى "
+                },
+                {
+                  "text": ">=",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " وافحص مرّة أخرى."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m10-l01-p10",
+          "title": "مثال بمستوى البجروت",
+          "order": 10,
+          "revision": true,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 108,
+            "printedPage": 108,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m10-l01-p10-s01",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذا مثال من إعداد المنصّة، على نمط أسئلة البجروت. ليس سؤالًا رسميًّا."
+                }
+              ]
+            },
+            {
+              "id": "m10-l01-p10-s02",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 4 (بمستوى البجروت): المدن المستقرّة"
+            },
+            {
+              "id": "m10-l01-p10-s03",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في المصفوفة "
+                },
+                {
+                  "text": "temps",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " كلّ صفّ مدينة وكلّ عمود يوم. مدى المدينة هو الفرق بين أعلى درجة وأدنى درجة في صفّها. (أ) اكتب عمليّة "
+                },
+                {
+                  "text": "Range",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تتلقّى المصفوفة ورقم صفّ، وتعيد مدى هذه المدينة. (ب) اكتب عمليّة "
+                },
+                {
+                  "text": "CountStable",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تتلقّى المصفوفة وعددًا "
+                },
+                {
+                  "text": "limit",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، وتعيد كم مدينة مداها لا يزيد عن "
+                },
+                {
+                  "text": "limit",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". يجب استعمال العمليّة من البند (أ)."
+                }
+              ]
+            },
+            {
+              "id": "m10-l01-p10-s04",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int Range(int[,] t, int row)\n{\n    int max = t[row, 0], min = t[row, 0];\n    for (int j = 1; j < t.GetLength(1); j++)\n    {\n        if (t[row, j] > max)\n            max = t[row, j];\n        if (t[row, j] < min)\n            min = t[row, j];\n    }\n    return max - min;\n}\nstatic int CountStable(int[,] t, int limit)\n{\n    int count = 0;\n    for (int i = 0; i < t.GetLength(0); i++)\n        if (Range(t, i) <= limit)\n            count++;\n    return count;\n}\nstatic void Main()\n{\n    int[,] temps = { { 18, 20, 19, 21 }, { 25, 31, 28, 24 }, { 10, 12, 15, 11 }, { 7, 8, 6, 9 } };\n    Console.WriteLine(Range(temps, 1));\n    Console.WriteLine(CountStable(temps, 5));\n}"
+            },
+            {
+              "id": "m10-l01-p10-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m10-l01-p10-s06",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "العمليّة "
+                    },
+                    {
+                      "text": "Range",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تعالج صفًّا واحدًا فقط، فتكفيها حلقة واحدة على الأعمدة. رقم الصفّ "
+                    },
+                    {
+                      "text": "row",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " ثابت طوال الحلقة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "نبدأ "
+                    },
+                    {
+                      "text": "max",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "min",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بأوّل عنصر في الصفّ نفسه "
+                    },
+                    {
+                      "text": "t[row, 0]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، لا بأوّل عنصر في المصفوفة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "العمليّة "
+                    },
+                    {
+                      "text": "CountStable",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تمرّ على الصفوف، وتسأل "
+                    },
+                    {
+                      "text": "Range",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " عن كلّ صفّ. لا نكتب حساب المدى مرّة ثانية."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "عبارة «لا يزيد عن» معناها "
+                    },
+                    {
+                      "text": "<=",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". المدينة الثالثة مداها 5 بالضبط، فتُحسب."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "عندما يُطلب «استعمال العمليّة من البند السابق»، يجب أن يظهر استدعاؤها في الحلّ."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m10-l01-p10-s07",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "جدول متابعة العمليّة CountStable عندما الحدّ 5",
+              "headers": [
+                "i",
+                "⁦Range(t, i)⁩",
+                "count"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "3",
+                  "1"
+                ],
+                [
+                  "1",
+                  "7",
+                  "1"
+                ],
+                [
+                  "2",
+                  "5",
+                  "2"
+                ],
+                [
+                  "3",
+                  "3",
+                  "3"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m10-l01-p10-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m10-l01-p10-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "7\n3"
+            },
+            {
+              "id": "m10-l01-p10-s10",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "أضف عمليّة ثالثة تعيد رقم الصفّ الذي مداه هو الأكبر. استعمل "
+                },
+                {
+                  "text": "Range",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " فيها أيضًا."
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2937,6 +4101,18 @@ const m10: ContentModule = {
               "spans": [
                 {
                   "text": "1.2 - نفّذ المقطع البرمجي التالي، ثم اكتب المصفوفة النهائية بعد التنفيذ:"
+                }
+              ]
+            },
+            {
+              "id": "m10-l02-p01-b10-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "ابدأ البند 1.2 من المصفوفة الأصليّة التي في الصورة، لا من نتيجة البند 1.1."
                 }
               ]
             },
@@ -3512,6 +4688,18 @@ const m10: ContentModule = {
               "spans": [
                 {
                   "text": "عدّ عدد عناصر التقاطع في المصفوفة باستخدام الدالة من الجزء أ'."
+                }
+              ]
+            },
+            {
+              "id": "m10-l03-p01-b19-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "عُدّ العناصر الداخليّة فقط: لا تفحص الصفّ الأوّل والأخير، ولا العمود الأوّل والأخير."
                 }
               ]
             },
@@ -4777,6 +5965,26 @@ const m10: ContentModule = {
               ]
             },
             {
+              "id": "m10-l03-p05-b04-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "في الصورة يظهر العدد 18 مرّتين، في الصفّ 1 وفي الصفّ 3. لا تستعمله لفحص "
+                },
+                {
+                  "text": "Place",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، وافترض أنّ باقي الأعداد مختلفة."
+                }
+              ]
+            },
+            {
               "id": "m10-l03-p05-b05",
               "type": "text",
               "origin": "book",
@@ -4925,6 +6133,18 @@ const m10: ContentModule = {
               "language": "csharp",
               "dir": "ltr",
               "code": "public static int PrintAndCount(int[,] mat, int prev1, int prev2);"
+            },
+            {
+              "id": "m10-l03-p05-b18-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "العمليّة تطبع الأعداد، وتعيد عدد الأعداد التي طبعتها."
+                }
+              ]
             },
             {
               "id": "m10-l03-p05-b19",
@@ -5538,6 +6758,1679 @@ const m10: ContentModule = {
                 }
               },
               "reviewPageId": "899371-m10-l01-p02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899371-m10-l05",
+      "title": "تدريبات متدرّجة",
+      "order": 5,
+      "pages": [
+        {
+          "id": "899371-m10-l05-p01",
+          "title": "المستوى 1: مبتدئ",
+          "order": 1,
+          "layout": "practice",
+          "revision": true,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 108,
+            "printedPage": 108,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m10-l05-p01-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 1: اختر الإجابة"
+            },
+            {
+              "id": "m10-l05-p01-s02",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما هو آخر عنصر (الصفّ الأخير والعمود الأخير) في المصفوفة ⁦int[,] m = new int[4, 7];⁩؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦m[6, 3]⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦m[4, 7]⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦m[3, 6]⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦m[3, 7]⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "انتبه إلى أمرين: العدّ يبدأ من 0، والصفّ يُكتب قبل العمود.",
+                  "hints": [
+                    "كم صفًّا في المصفوفة؟ وما رقم الصفّ الأوّل؟",
+                    "إذا بدأ العدّ من 0، فالرقم الأخير أصغر من العدد بواحد."
+                  ],
+                  "explanation": "أرقام الصفوف من 0 حتى 3، وأرقام الأعمدة من 0 حتى 6. الخيار ⁦m[4, 7]⁩ يخرج من الحدود، والخيار ⁦m[6, 3]⁩ يبدّل الصفّ بالعمود."
+                }
+              },
+              "reviewPageId": "899371-m10-l01-p01"
+            },
+            {
+              "id": "m10-l05-p01-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 2: صحيح أم خطأ؟"
+            },
+            {
+              "id": "m10-l05-p01-s04",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "إذا كتبنا ⁦int[,] m = new int[2, 5];⁩، فإنّ ⁦m.Length⁩ يعطي عدد الصفوف.",
+                "answer": false,
+                "feedback": {
+                  "incorrectFeedback": "راجع الفرق بين ⁦Length⁩ و ⁦GetLength(0)⁩.",
+                  "hints": [
+                    "تذكّر ما تعنيه ⁦Length⁩ في مصفوفة أحاديّة الأبعاد.",
+                    "كم خانة توجد في جدول من صفّين و 5 أعمدة؟"
+                  ],
+                  "explanation": "⁦Length⁩ يعطي عدد كلّ العناصر، وهو هنا 10. عدد الصفوف هو ⁦m.GetLength(0)⁩، وقيمته 2."
+                }
+              },
+              "reviewPageId": "899371-m10-l01-p02"
+            },
+            {
+              "id": "m10-l05-p01-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 3: ما المخرَج؟"
+            },
+            {
+              "id": "m10-l05-p01-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 4, 1, 7 }, { 3, 8, 2 } };\nConsole.WriteLine(m[0, 2] + m[1, 0] * 2);"
+            },
+            {
+              "id": "m10-l05-p01-s07",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "13",
+                    "correct": true
+                  },
+                  {
+                    "id": "b",
+                    "text": "11"
+                  },
+                  {
+                    "id": "c",
+                    "text": "19"
+                  },
+                  {
+                    "id": "d",
+                    "text": "20"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "تأكّد من مكان كلّ عنصر، ثم من ترتيب العمليّات الحسابيّة.",
+                  "hints": [
+                    "ابحث عن القيمتين أوّلًا: واحدة في الصفّ الأوّل وواحدة في الصفّ الثاني.",
+                    "الضرب ينفَّذ قبل الجمع."
+                  ],
+                  "explanation": "⁦m[0, 2]⁩ هو 7، و ⁦m[1, 0]⁩ هو 3. نضرب أوّلًا: ⁦3 * 2 = 6⁩، ثم ⁦7 + 6 = 13⁩. من يجمع أوّلًا يحصل على 20."
+                }
+              },
+              "reviewPageId": "899371-m10-l01-p01"
+            },
+            {
+              "id": "m10-l05-p01-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 4: صل بين المتناسبين"
+            },
+            {
+              "id": "m10-l05-p01-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 9, 5, 4 }, { 1, 0, 8 } };"
+            },
+            {
+              "id": "m10-l05-p01-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "matching",
+                "prompt": "انظر إلى المصفوفة، ثم صل كلّ تعبير بقيمته.",
+                "left": [
+                  {
+                    "id": "l1",
+                    "text": "⁦m.GetLength(0)⁩"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "⁦m.GetLength(1)⁩"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "⁦m.Length⁩"
+                  },
+                  {
+                    "id": "l4",
+                    "text": "⁦m[1, 2]⁩"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r1",
+                    "text": "2"
+                  },
+                  {
+                    "id": "r2",
+                    "text": "6"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "3"
+                  },
+                  {
+                    "id": "r4",
+                    "text": "8"
+                  }
+                ],
+                "pairs": {
+                  "l1": "r1",
+                  "l2": "r3",
+                  "l3": "r2",
+                  "l4": "r4"
+                },
+                "feedback": {
+                  "incorrectFeedback": "الرقم 0 داخل ⁦GetLength⁩ يخصّ الصفوف، والرقم 1 يخصّ الأعمدة.",
+                  "hints": [
+                    "عدّ الأقواس الداخليّة لتعرف عدد الصفوف.",
+                    "عدد العناصر كلّها هو عدد الصفوف ضرب عدد الأعمدة."
+                  ],
+                  "explanation": "في المصفوفة صفّان و 3 أعمدة، أي 6 عناصر. العنصر ⁦m[1, 2]⁩ موجود في الصفّ الثاني والعمود الثالث، وقيمته 8."
+                }
+              },
+              "reviewPageId": "899371-m10-l01-p02"
+            }
+          ]
+        },
+        {
+          "id": "899371-m10-l05-p02",
+          "title": "المستوى 2: متوسّط",
+          "order": 2,
+          "layout": "practice",
+          "revision": true,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 108,
+            "printedPage": 108,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m10-l05-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 5: جدول متابعة"
+            },
+            {
+              "id": "m10-l05-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في كلّ عمود نقاط فريقين في جولة واحدة: الصفّ 0 للفريق الأوّل والصفّ 1 للفريق الثاني. أكمل الجدول. كلّ صفّ يصف الحالة في نهاية دورة واحدة."
+                }
+              ]
+            },
+            {
+              "id": "m10-l05-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 3, 8, 5, 9 }, { 6, 2, 5, 4 } };\nint a = 0, b = 0;\nfor (int j = 0; j < m.GetLength(1); j++)\n{\n    int diff = m[0, j] - m[1, j];\n    if (diff > 0)\n        a++;\n    else if (diff < 0)\n        b++;\n}"
+            },
+            {
+              "id": "m10-l05-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "practice-table",
+              "studyEligible": false,
+              "headers": [
+                "j",
+                "diff",
+                "a",
+                "b"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "-3",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "6",
+                      "-6",
+                      "10"
+                    ],
+                    "key": "6"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "key": "1"
+                  },
+                  "1"
+                ],
+                [
+                  "2",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "0",
+                      "5",
+                      "10"
+                    ],
+                    "key": "0"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "1",
+                      "2"
+                    ],
+                    "key": "1"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "1",
+                      "2"
+                    ],
+                    "key": "1"
+                  }
+                ],
+                [
+                  "3",
+                  "5",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "1",
+                      "2",
+                      "3"
+                    ],
+                    "key": "2"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "key": "1"
+                  }
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ],
+              "feedback": {
+                "hints": [
+                  "انزل في العمود ⁦j⁩: اطرح عدد الصفّ 1 من عدد الصفّ 0.",
+                  "إذا كان الفرق 0، فلا يزيد أيّ عدّاد."
+                ],
+                "explanation": "نمرّ على الأعمدة بحلقة واحدة، ونقارن عنصرين من العمود نفسه. عند التعادل لا يتغيّر أيّ عدّاد."
+              }
+            },
+            {
+              "id": "m10-l05-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 6: أكمل الكود"
+            },
+            {
+              "id": "m10-l05-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 2, 6, 1, 5 }, { 7, 3, 0, 4 } };\nint sum = 0;\nfor (int i = 0; i < m.GetLength(0); i++)\n    sum += m[i, ____];\nConsole.WriteLine(sum);"
+            },
+            {
+              "id": "m10-l05-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "المقطع يجمع عناصر العمود الأخير، مهما كان حجم المصفوفة. ما الذي يُكتب مكان ⁦____⁩؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦m.Length - 1⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦m.GetLength(1)⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦m.GetLength(1) - 1⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦m.GetLength(0) - 1⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "جرّب كلّ خيار على هذه المصفوفة: ما الرقم الذي يعطيه؟",
+                  "hints": [
+                    "المكان الثاني داخل القوس هو رقم العمود.",
+                    "كم عمودًا يوجد؟ وما رقم آخر عمود إذا بدأنا العدّ من 0؟"
+                  ],
+                  "explanation": "في المصفوفة 4 أعمدة، وآخر عمود رقمه 3، أي ⁦m.GetLength(1) - 1⁩. بدون ⁦- 1⁩ نخرج من الحدود. أمّا ⁦m.GetLength(0) - 1⁩ فهو رقم آخر صفّ، وقيمته هنا 1، فنجمع العمود الخطأ. و ⁦m.Length - 1⁩ قيمته 7، وهو خارج الحدود."
+                }
+              },
+              "reviewPageId": "899371-m10-l01-p02"
+            },
+            {
+              "id": "m10-l05-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 7: اكتشف الخطأ"
+            },
+            {
+              "id": "m10-l05-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] t = { { 4, 4, 7 }, { 5, 2, 2 } };\nint pairs = 0;                               // 1\nfor (int i = 0; i < t.GetLength(0); i++)     // 2\n    for (int j = 0; j < t.GetLength(1); j++) // 3\n        if (t[i, j] == t[i, j + 1])          // 4\n            pairs++;\nConsole.WriteLine(pairs);"
+            },
+            {
+              "id": "m10-l05-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أرادت سلمى أن تعدّ كم مرّة يتساوى عنصران متجاوران في الصفّ نفسه. البرنامج يتوقّف ولا يطبع شيئًا. في أيّ سطر الخطأ؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "في السطر 3: يجب أن ينتهي ⁦j⁩ قبل العمود الأخير",
+                    "correct": true
+                  },
+                  {
+                    "id": "b",
+                    "text": "في السطر 4: يجب أن نكتب ⁦t[i + 1, j]⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "في السطر 1: يجب أن نبدأ من 1"
+                  },
+                  {
+                    "id": "d",
+                    "text": "في السطر 2: يجب أن ينتهي ⁦i⁩ قبل الصفّ الأخير"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "عوّض في السطر 4 أكبر قيمة يصل إليها ⁦j⁩، وافحص هل العمود موجود.",
+                  "hints": [
+                    "أيّ عمود نقرأ في ⁦t[i, j + 1]⁩ عندما يكون ⁦j⁩ في العمود الأخير؟",
+                    "في كلّ صفّ 3 عناصر، لكن فيه زوجان متجاوران فقط."
+                  ],
+                  "explanation": "عندما ⁦j = 2⁩ نقرأ العمود 3، وهو غير موجود. نكتب ⁦j < t.GetLength(1) - 1⁩، فيطبع البرنامج 2. الصفوف كلّها يجب أن تُفحص، لذلك السطر 2 سليم. و ⁦t[i + 1, j]⁩ هو العنصر الذي تحت، لا الذي بجانبه."
+                }
+              },
+              "reviewPageId": "899371-m10-l01-p04"
+            },
+            {
+              "id": "m10-l05-p02-s11",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 8: رتّب الأسطر"
+            },
+            {
+              "id": "m10-l05-p02-s12",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "ordering",
+                "prompt": "رتّب الأسطر ليطبع البرنامج مجموع كلّ عمود في المصفوفة.",
+                "items": [
+                  {
+                    "id": "s1",
+                    "text": "⁦{⁩"
+                  },
+                  {
+                    "id": "s2",
+                    "text": "⁦}⁩"
+                  },
+                  {
+                    "id": "s3",
+                    "text": "⁦for (int i = 0; i < m.GetLength(0); i++)⁩"
+                  },
+                  {
+                    "id": "s4",
+                    "text": "⁦for (int j = 0; j < m.GetLength(1); j++)⁩"
+                  },
+                  {
+                    "id": "s5",
+                    "text": "⁦Console.Write(sum + \" \");⁩"
+                  },
+                  {
+                    "id": "s6",
+                    "text": "⁦sum += m[i, j];⁩"
+                  },
+                  {
+                    "id": "s7",
+                    "text": "⁦int sum = 0;⁩"
+                  },
+                  {
+                    "id": "s8",
+                    "text": "⁦int[,] m = { { 4, 2, 1 }, { 5, 3, 6 } };⁩"
+                  }
+                ],
+                "order": [
+                  "s8",
+                  "s4",
+                  "s1",
+                  "s7",
+                  "s3",
+                  "s6",
+                  "s5",
+                  "s2"
+                ],
+                "feedback": {
+                  "incorrectFeedback": "اسأل: ما الذي يبقى ثابتًا عندما نجمع عمودًا واحدًا، رقم الصفّ أم رقم العمود؟",
+                  "hints": [
+                    "النتيجة لكلّ عمود. أيّ حلقة يجب أن تكون في الخارج؟",
+                    "نبدأ ⁦sum⁩ من جديد لكلّ عمود، ونطبعه بعد أن نمرّ على كلّ صفوف العمود."
+                  ],
+                  "explanation": "الحلقة الخارجيّة تختار العمود ⁦j⁩. لكلّ عمود نصفّر المجموع، ثم نمرّ على الصفوف ⁦i⁩، ثم نطبع. يُطبع ⁦9 5 7⁩."
+                }
+              },
+              "reviewPageId": "899371-m10-l01-p06"
+            }
+          ]
+        },
+        {
+          "id": "899371-m10-l05-p03",
+          "title": "المستوى 3: متقدّم",
+          "order": 3,
+          "layout": "practice",
+          "revision": true,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 108,
+            "printedPage": 108,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m10-l05-p03-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 9: ما المخرَج؟"
+            },
+            {
+              "id": "m10-l05-p03-s02",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = new int[3, 4];\nint count = 0;\nfor (int i = 0; i < m.GetLength(0); i++)\n    for (int j = 0; j < m.GetLength(1); j++)\n    {\n        m[i, j] = i - j;\n        if (m[i, j] > 0)\n            count++;\n    }\nConsole.WriteLine(count);"
+            },
+            {
+              "id": "m10-l05-p03-s03",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "ماذا يطبع المقطع؟",
+                "answer": "3",
+                "feedback": {
+                  "incorrectFeedback": "انتبه: الصفر ليس أكبر من الصفر، فلا تعدّ الخانات التي رقم صفّها يساوي رقم عمودها.",
+                  "hints": [
+                    "ارسم جدولًا من 3 صفوف و 4 أعمدة، واملأ كلّ خانة برقم صفّها ناقص رقم عمودها.",
+                    "متى يكون ⁦i - j⁩ موجبًا؟ عندما يكون رقم الصفّ أكبر من رقم العمود."
+                  ],
+                  "explanation": "الخانات التي رقم صفّها أكبر من رقم عمودها هي ⁦[1, 0]⁩ و ⁦[2, 0]⁩ و ⁦[2, 1]⁩. هذه 3 خانات. عندما يتساوى الرقمان تكون القيمة 0، وعندما يكون رقم العمود أكبر تكون القيمة سالبة."
+                }
+              },
+              "reviewPageId": "899371-m10-l01-p03"
+            },
+            {
+              "id": "m10-l05-p03-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 10: أصلح الكود"
+            },
+            {
+              "id": "m10-l05-p03-s05",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 1, 2 }, { 3, 4 }, { 5, 6 } };\nfor (int j = 0; j < m.GetLength(1); j++)\n{\n    m[0, j] = m[2, j];\n    m[2, j] = m[0, j];\n}\nConsole.WriteLine(m[0, 0] + \" \" + m[2, 0]);"
+            },
+            {
+              "id": "m10-l05-p03-s06",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "على المقطع أن يبدّل الصفّ 0 بالصفّ 2، لكنّ الصفّين يصبحان متساويين. أيّ تغيير يصلحه؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "كتابة السطرين في حلقتين منفصلتين، واحدة بعد الأخرى"
+                  },
+                  {
+                    "id": "b",
+                    "text": "تغيير شرط الحلقة إلى ⁦j < m.GetLength(0)⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "تبديل ترتيب السطرين اللذين داخل الحلقة"
+                  },
+                  {
+                    "id": "d",
+                    "text": "حفظ ⁦m[0, j]⁩ في ⁦temp⁩ أوّلًا، ثم وضع ⁦temp⁩ في ⁦m[2, j]⁩",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "المشكلة ليست في حدود الحلقة. أيّ قيمة ضاعت، ومتى؟",
+                  "hints": [
+                    "ماذا بقي في ⁦m[0, j]⁩ بعد السطر الأوّل من جسم الحلقة؟",
+                    "تذكّر كيف نبدّل قيمتي متغيّرين: كم متغيّرًا نحتاج؟"
+                  ],
+                  "explanation": "السطر الأوّل يكتب فوق القيمة القديمة في ⁦m[0, j]⁩ فتضيع. نحفظها قبل ذلك في متغيّر مساعد. تبديل ترتيب السطرين يضيّع القيمة الأخرى، فيصبح الصفّان متساويين أيضًا. والمشكلة نفسها تبقى في حلقتين منفصلتين. أمّا الشرط الجديد فيخرج من حدود الأعمدة."
+                }
+              },
+              "reviewPageId": "899371-m09-l01-p09"
+            },
+            {
+              "id": "m10-l05-p03-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 11: اكتب برنامجًا"
+            },
+            {
+              "id": "m10-l05-p03-s08",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "اكتب عمليّة ⁦MaxInColumn⁩ تتلقّى مصفوفة ⁦int[,] mat⁩ ورقم عمود ⁦col⁩، وتعيد أكبر عنصر في هذا العمود. في ⁦Main⁩ أنشئ مصفوفة من 5 صفوف و 6 أعمدة، واملأها هكذا: ⁦mat[i, j] = (i * 7 + j * 5) % 11⁩. ثم اطبع مجموع القيم الكبرى للأعمدة كلّها. ما العدد الذي طبعه البرنامج؟",
+                "answer": "57",
+                "feedback": {
+                  "incorrectFeedback": "تأكّد من أنّ الحلقة داخل العمليّة حدّها ⁦GetLength(0)⁩، ومن أنّ الحلقة في ⁦Main⁩ حدّها ⁦GetLength(1)⁩.",
+                  "hints": [
+                    "العمليّة تعالج عمودًا واحدًا: رقم العمود ثابت، ورقم الصفّ يتغيّر.",
+                    "في ⁦Main⁩ حلقة على الأعمدة تستدعي العمليّة مرّة لكلّ عمود، وتجمع ما تعيده."
+                  ],
+                  "explanation": "تبدأ العمليّة بـ ⁦mat[0, col]⁩ ثم تمرّ على الصفوف. في ⁦Main⁩ نستدعيها 6 مرّات، مرّة لكلّ عمود، ونجمع النتائج.\n\n### الحل المقترح: برنامج كامل\nعمليّة لعمود واحد، وحلقة في البرنامج الرئيسيّ تستدعيها لكلّ عمود.\n```csharp\nstatic int MaxInColumn(int[,] mat, int col)\n{\n    int max = mat[0, col];\n    for (int i = 1; i < mat.GetLength(0); i++)\n        if (mat[i, col] > max)\n            max = mat[i, col];\n    return max;\n}\nstatic void Main()\n{\n    int[,] mat = new int[5, 6];\n    for (int i = 0; i < mat.GetLength(0); i++)\n        for (int j = 0; j < mat.GetLength(1); j++)\n            mat[i, j] = (i * 7 + j * 5) % 11;\n    int sum = 0;\n    for (int j = 0; j < mat.GetLength(1); j++)\n        sum += MaxInColumn(mat, j);\n    Console.WriteLine(sum);\n}\n```\n\n### راجع الكود الذي كتبته\n1. الصفوف من ⁦GetLength(0)⁩ والأعمدة من ⁦GetLength(1)⁩.\n2. المؤشّر الأوّل للصفّ والثاني للعمود، في كل سطر.\n3. المجمّع الخاصّ بصفّ واحد يعود إلى 0 في بداية كل صفّ."
+                }
+              },
+              "reviewPageId": "899371-m10-l01-p02"
+            }
+          ]
+        },
+        {
+          "id": "899371-m10-l05-p04",
+          "title": "المستوى 4: بمستوى البجروت",
+          "order": 4,
+          "layout": "practice",
+          "revision": true,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 108,
+            "printedPage": 108,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m10-l05-p04-s01",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه تمارين من إعداد المنصّة، على نمط أسئلة البجروت. ليست أسئلة رسميّة."
+                }
+              ]
+            },
+            {
+              "id": "m10-l05-p04-s02",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 12: ما المخرَج؟"
+            },
+            {
+              "id": "m10-l05-p04-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int What(int[,] a, int k)\n{\n    int s = 0;\n    for (int i = 0; i < a.GetLength(0); i++)\n        for (int j = 0; j < a.GetLength(1); j++)\n            if (i + j == k)\n                s += a[i, j];\n    return s;\n}\nstatic void Main()\n{\n    int[,] a = { { 1, 2, 3, 4 }, { 5, 6, 7, 8 }, { 9, 10, 11, 12 } };\n    Console.WriteLine(What(a, 3));\n}"
+            },
+            {
+              "id": "m10-l05-p04-s04",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "تابع العمليّة ⁦What⁩ في جدول متابعة. ماذا يطبع البرنامج؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "42"
+                  },
+                  {
+                    "id": "b",
+                    "text": "18"
+                  },
+                  {
+                    "id": "c",
+                    "text": "21",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "26"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "الشرط يقارن مجموع المؤشّرين، لا قيمة العنصر.",
+                  "hints": [
+                    "لا تتابع كلّ الخانات. اكتب فقط الخانات التي مجموع رقمي صفّها وعمودها 3.",
+                    "في الصفّ 0 هذه هي الخانة ⁦a[0, 3]⁩. ما الخانة في الصفّ 1؟"
+                  ],
+                  "explanation": "الخانات المناسبة هي ⁦a[0, 3]⁩ و ⁦a[1, 2]⁩ و ⁦a[2, 1]⁩، وقيمها 4 و 7 و 10. المجموع 21. من يحسب مع ⁦k = 2⁩ يحصل على 18، ومن يجمع صفًّا كاملًا يحصل على 26 أو 42."
+                }
+              },
+              "reviewPageId": "899371-m10-l01-p07"
+            },
+            {
+              "id": "m10-l05-p04-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 13: اختر الإجابة"
+            },
+            {
+              "id": "m10-l05-p04-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static bool Secret(int[,] m)\n{\n    for (int i = 0; i < m.GetLength(0); i++)\n        for (int j = 0; j < m.GetLength(1); j++)\n            if (m[i, j] != m[j, i])\n                return false;\n    return true;\n}"
+            },
+            {
+              "id": "m10-l05-p04-s07",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "العمليّة تتلقّى مصفوفة مربّعة. متى تعيد ⁦true⁩؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "عندما يوجد عنصر واحد على الأقلّ يساوي العنصر المقابل له"
+                  },
+                  {
+                    "id": "b",
+                    "text": "عندما يساوي كلّ عنصر العنصر المقابل له حول القطر الرئيسيّ",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "عندما يساوي كلّ صفّ في المصفوفة الصفّ الذي يأتي بعده"
+                  },
+                  {
+                    "id": "d",
+                    "text": "عندما تكون كلّ العناصر على القطر الرئيسيّ متساوية"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "جرّب مصفوفة صغيرة من صفّين وعمودين، وتابع أيّ عنصرين نقارن.",
+                  "hints": [
+                    "أين يقع ⁦m[2, 0]⁩ وأين يقع ⁦m[0, 2]⁩؟ ارسمهما.",
+                    "⁦return false⁩ داخل الحلقتين يعني أنّ مخالفة واحدة تكفي. أمّا ⁦return true⁩ فيأتي بعد فحص الجميع."
+                  ],
+                  "explanation": "العنصران ⁦m[i, j]⁩ و ⁦m[j, i]⁩ متقابلان حول القطر الرئيسيّ. إذا اختلف زوج واحد نعيد ⁦false⁩. المصفوفة ⁦{ { 1, 7, 4 }, { 7, 2, 5 }, { 4, 5, 3 } }⁩ تعيد ⁦True⁩ مع أنّ عناصر قطرها مختلفة وصفوفها مختلفة، فيسقط الخياران الثاني والثالث. ويسقط الخيار الأخير لأنّ زوجًا واحدًا متساويًا لا يكفي."
+                }
+              },
+              "reviewPageId": "899371-m10-l01-p03"
+            },
+            {
+              "id": "m10-l05-p04-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 14: اكتب برنامجًا"
+            },
+            {
+              "id": "m10-l05-p04-s09",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "المصفوفة ⁦hall⁩ من نوع ⁦char⁩ تمثّل مقاعد مسرح: ⁦X⁩ مقعد محجوز، والنقطة مقعد فارغ. (أ) اكتب عمليّة ⁦HasRoom⁩ تتلقّى المصفوفة ورقم صفّ وعددًا ⁦k⁩، وتعيد ⁦true⁩ إذا كان في الصفّ ⁦k⁩ مقاعد فارغة متجاورة على الأقلّ. (ب) في ⁦Main⁩ أنشئ قاعة من 8 صفوف و 10 أعمدة: المقعد محجوز إذا كان ⁦(i * 3 + j * j) % 7 < 2⁩، وإلّا فهو فارغ. اطبع كم صفًّا يتّسع لعائلة من 4 أشخاص يريدون الجلوس متجاورين. ما العدد الذي طبعه البرنامج؟",
+                "answer": "5",
+                "feedback": {
+                  "incorrectFeedback": "إذا حصلت على 8، فقد عددت المقاعد الفارغة في الصفّ كلّه، ولم تفحص هل هي متجاورة.",
+                  "hints": [
+                    "استعمل عدّادًا للمقاعد المتجاورة: يزيد عند مقعد فارغ، ويعود إلى 0 عند مقعد محجوز.",
+                    "عندما يصل العدّاد إلى ⁦k⁩ نعرف الجواب، ولا حاجة إلى إكمال الصفّ."
+                  ],
+                  "explanation": "العدّاد ⁦free⁩ يحسب طول التتابع الحاليّ فقط، لذلك يعود إلى 0 عند كلّ مقعد محجوز. إذا وصل إلى ⁦k⁩ نعيد ⁦true⁩ فورًا. نستدعي العمليّة لكلّ صفّ ونعدّ الصفوف المناسبة. النتيجة 5.\n\n### الحل المقترح: برنامج كامل\nعمليّة تبحث عن تتابع في صفّ واحد، وبرنامج رئيسيّ يبني القاعة ويعدّ الصفوف.\n```csharp\nstatic bool HasRoom(char[,] hall, int row, int k)\n{\n    int free = 0;\n    for (int j = 0; j < hall.GetLength(1); j++)\n    {\n        if (hall[row, j] == '.')\n            free++;\n        else\n            free = 0;\n        if (free == k)\n            return true;\n    }\n    return false;\n}\nstatic void Main()\n{\n    char[,] hall = new char[8, 10];\n    for (int i = 0; i < hall.GetLength(0); i++)\n        for (int j = 0; j < hall.GetLength(1); j++)\n            if ((i * 3 + j * j) % 7 < 2)\n                hall[i, j] = 'X';\n            else\n                hall[i, j] = '.';\n    int count = 0;\n    for (int i = 0; i < hall.GetLength(0); i++)\n        if (HasRoom(hall, i, 4))\n            count++;\n    Console.WriteLine(count);\n}\n```\n\n### راجع الكود الذي كتبته\n1. الصفوف من ⁦GetLength(0)⁩ والأعمدة من ⁦GetLength(1)⁩.\n2. المؤشّر الأوّل للصفّ والثاني للعمود، في كل سطر.\n3. المجمّع الخاصّ بصفّ واحد يعود إلى 0 في بداية كل صفّ."
+                }
+              },
+              "reviewPageId": "899371-m10-l01-p02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899371-m10-l06",
+      "title": "مراجعة الوحدة",
+      "order": 6,
+      "pages": [
+        {
+          "id": "899371-m10-l06-p01",
+          "title": "أخطاء شائعة",
+          "order": 1,
+          "revision": true,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 108,
+            "printedPage": 108,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m10-l06-p01-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 1: تبديل عدد الصفوف بعدد الأعمدة"
+            },
+            {
+              "id": "m10-l06-p01-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };\nfor (int i = 0; i < m.GetLength(1); i++)\n    for (int j = 0; j < m.GetLength(0); j++)\n        Console.Write(m[i, j] + \" \");"
+            },
+            {
+              "id": "m10-l06-p01-s04",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " المؤشّر "
+                },
+                {
+                  "text": "i",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " هو رقم الصفّ، لكنّه يصل إلى 2 لأنّ عدد الأعمدة 3. لا يوجد صفّ رقمه 2، فيتوقّف البرنامج بخطأ تنفيذ."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s05",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };\nfor (int i = 0; i < m.GetLength(0); i++)\n    for (int j = 0; j < m.GetLength(1); j++)\n        Console.Write(m[i, j] + \" \");"
+            },
+            {
+              "id": "m10-l06-p01-s07",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "GetLength(0)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " للصفوف مع المؤشّر الأوّل، و "
+                },
+                {
+                  "text": "GetLength(1)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " للأعمدة مع المؤشّر الثاني. في مصفوفة مربّعة لا يظهر الخطأ، لذلك جرّب دائمًا مصفوفة غير مربّعة."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 2: قوسان بدل قوس واحد"
+            },
+            {
+              "id": "m10-l06-p01-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s10",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 1, 2 }, { 3, 4 } };\nConsole.WriteLine(m[1][0]);"
+            },
+            {
+              "id": "m10-l06-p01-s11",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " لا يعمل البرنامج. المترجم يتوقّع مؤشّرين داخل قوس واحد، ووجد مؤشّرًا واحدًا فقط."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s12",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s13",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 1, 2 }, { 3, 4 } };\nConsole.WriteLine(m[1, 0]);"
+            },
+            {
+              "id": "m10-l06-p01-s14",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " في "
+                },
+                {
+                  "text": "C#",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " نكتب المؤشّرين داخل قوس واحد وبينهما فاصلة: "
+                },
+                {
+                  "text": "m[i, j]",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s15",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 3: استعمال Length بدل عدد الصفوف"
+            },
+            {
+              "id": "m10-l06-p01-s16",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s17",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 5, 1 }, { 2, 8 }, { 4, 4 } };\nint sum = 0;\nfor (int i = 0; i < m.Length; i++)\n    sum += m[i, 0];\nConsole.WriteLine(sum);"
+            },
+            {
+              "id": "m10-l06-p01-s18",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " قيمة "
+                },
+                {
+                  "text": "m.Length",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " هنا 6، وهي عدد العناصر كلّها. عندما يصل "
+                },
+                {
+                  "text": "i",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " إلى 3 يخرج من حدود المصفوفة."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s19",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s20",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 5, 1 }, { 2, 8 }, { 4, 4 } };\nint sum = 0;\nfor (int i = 0; i < m.GetLength(0); i++)\n    sum += m[i, 0];\nConsole.WriteLine(sum);"
+            },
+            {
+              "id": "m10-l06-p01-s21",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "Length",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في مصفوفة ثنائيّة الأبعاد هو عدد الصفوف ضرب عدد الأعمدة. في الحلقات نستعمل "
+                },
+                {
+                  "text": "GetLength",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s22",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 4: نسيان تصفير المجموع لكلّ صفّ"
+            },
+            {
+              "id": "m10-l06-p01-s23",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s24",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 1, 2 }, { 3, 4 } };\nint sum = 0;\nfor (int i = 0; i < m.GetLength(0); i++)\n{\n    for (int j = 0; j < m.GetLength(1); j++)\n        sum += m[i, j];\n    Console.Write(sum + \" \");\n}"
+            },
+            {
+              "id": "m10-l06-p01-s25",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " مجموع الصفّ الثاني هو 7، لكنّ البرنامج يطبع 10، لأنّ مجموع الصفّ الأوّل بقي في "
+                },
+                {
+                  "text": "sum",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s26",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s27",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 1, 2 }, { 3, 4 } };\nfor (int i = 0; i < m.GetLength(0); i++)\n{\n    int sum = 0;\n    for (int j = 0; j < m.GetLength(1); j++)\n        sum += m[i, j];\n    Console.Write(sum + \" \");\n}"
+            },
+            {
+              "id": "m10-l06-p01-s28",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " إذا أردت نتيجة لكلّ صفّ، فابدأها من جديد في بداية كلّ صفّ، داخل الحلقة الخارجيّة."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s29",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 5: القطر الثانويّ بلا ناقص 1"
+            },
+            {
+              "id": "m10-l06-p01-s30",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s31",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 1, 2 }, { 3, 4 } };\nint n = m.GetLength(0);\nfor (int i = 0; i < n; i++)\n    Console.Write(m[i, n - i] + \" \");"
+            },
+            {
+              "id": "m10-l06-p01-s32",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " في الدورة الأولى "
+                },
+                {
+                  "text": "i = 0",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، فنطلب العمود "
+                },
+                {
+                  "text": "n - 0",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " أي العمود 2. آخر عمود رقمه 1، فيتوقّف البرنامج فورًا."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s33",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p01-s34",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[,] m = { { 1, 2 }, { 3, 4 } };\nint n = m.GetLength(0);\nfor (int i = 0; i < n; i++)\n    Console.Write(m[i, n - 1 - i] + \" \");"
+            },
+            {
+              "id": "m10-l06-p01-s35",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افحص الصفّ 0 دائمًا: يجب أن تحصل على آخر عمود، ورقمه "
+                },
+                {
+                  "text": "n - 1",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m10-l06-p02",
+          "title": "خلاصة الوحدة",
+          "order": 2,
+          "revision": true,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 108,
+            "printedPage": 108,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m10-l06-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "summary",
+              "title": "الأفكار الأساسية",
+              "spans": [
+                {
+                  "text": "هذه أهمّ أفكار الوحدة. إذا كانت فكرة منها غير واضحة، فارجع إلى صفحتها في درس الملخّص."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "checklist",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "new int[3, 4]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " ينشئ 3 صفوف و 4 أعمدة، وكلّ العناصر تبدأ بالقيمة 0."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "نكتب رقم الصفّ أوّلًا ثم رقم العمود: "
+                    },
+                    {
+                      "text": "m[i, j]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". العدّ يبدأ من 0 في الاثنين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "GetLength(0)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " عدد الصفوف، و "
+                    },
+                    {
+                      "text": "GetLength(1)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " عدد الأعمدة، و "
+                    },
+                    {
+                      "text": "Length",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " عدد كلّ العناصر."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "للمصفوفة كلّها نحتاج إلى حلقتين. لصفّ واحد أو عمود واحد أو قطر تكفي حلقة واحدة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "في صفّ ثابت تتغيّر "
+                    },
+                    {
+                      "text": "j",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، وفي عمود ثابت تتغيّر "
+                    },
+                    {
+                      "text": "i",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "القطر الرئيسيّ هو "
+                    },
+                    {
+                      "text": "m[i, i]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، والثانويّ هو "
+                    },
+                    {
+                      "text": "m[i, n - 1 - i]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، وهذا في مصفوفة مربّعة فقط."
+                    }
+                  ]
+                },
+                {
+                  "id": "i7",
+                  "text": [
+                    {
+                      "text": "تعديل المصفوفة داخل عمليّة يغيّر المصفوفة الأصليّة."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "المصطلحات"
+            },
+            {
+              "id": "m10-l06-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "headers": [
+                "المصطلح",
+                "في الكود أو بالإنجليزية",
+                "المعنى"
+              ],
+              "rows": [
+                [
+                  "مصفوفة ثنائيّة الأبعاد",
+                  "int[,] m",
+                  "جدول من القيم له صفوف وأعمدة"
+                ],
+                [
+                  "صفّ",
+                  "row",
+                  "المؤشّر الأوّل"
+                ],
+                [
+                  "عمود",
+                  "column",
+                  "المؤشّر الثاني"
+                ],
+                [
+                  "عدد الصفوف",
+                  "m.GetLength(0)",
+                  "الحدّ لحلقة المؤشّر الأوّل"
+                ],
+                [
+                  "عدد الأعمدة",
+                  "m.GetLength(1)",
+                  "الحدّ لحلقة المؤشّر الثاني"
+                ],
+                [
+                  "القطر الرئيسيّ",
+                  "m[i, i]",
+                  "من الزاوية العليا اليسرى إلى السفلى اليمنى"
+                ],
+                [
+                  "القطر الثانويّ",
+                  "m[i, n - 1 - i]",
+                  "من الزاوية العليا اليمنى إلى السفلى اليسرى"
+                ]
+              ],
+              "columnDirs": [
+                "rtl",
+                "ltr",
+                "rtl"
+              ]
+            },
+            {
+              "id": "m10-l06-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "نصائح لكتابة الحل"
+            },
+            {
+              "id": "m10-l06-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "ارسم الجدول على ورقة، واكتب أرقام الصفوف والأعمدة من 0 قبل أن تكتب الكود."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "اسأل: هل النتيجة لكلّ صفّ أم للمصفوفة كلّها؟ الجواب يحدّد مكان التصفير ومكان الطباعة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "إذا كان الفحص لصفّ واحد طويلًا، فاكتبه في عمليّة منفصلة تتلقّى المصفوفة ورقم الصفّ."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "إذا كان الشرط ينظر إلى الجار "
+                    },
+                    {
+                      "text": "m[i, j + 1]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، فأوقف الحلقة قبل آخر عمود."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "أين تتدرّب على هذه الفكرة لاحقًا؟"
+            },
+            {
+              "id": "m10-l06-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك. ما يبدأ بـ «بجروت صيف» هو امتحان رسميّ. الباقي نماذج وامتحانات للتدريب، وليست رسميّة."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لا تحلّها الآن.",
+                  "style": "strong"
+                },
+                {
+                  "text": " معظمها يحتاج إلى وحدات لاحقة، مثل العمليّات والمصفوفات. انظر أين تظهر الفكرة، وعُد إليها عندما تنهي الوحدات المطلوبة."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نموذج امتحان (דוגמה)، السؤال 5:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " مصفوفة ثنائيّة البعد داخل فئة: المرور على كلّ النقاط، ثم فحص كلّ سطر وحده"
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "نموذج تدريب 1: مصفوفات، نصوص وفئات، السؤال 6:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " عمليّة تفحص مكانًا واحدًا، وعمليّة أخرى تستعملها لتعدّ. المصفوفة هناك أحاديّة، لكنّ الفكرة نفسها"
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "نموذج تدريب 3: نصوص، مصفوفات وروبوتات، السؤال 2:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " فحص رمزين متجاورين في نصّ. السؤال ليس عن مصفوفة ثنائيّة البعد، لكنّ فكرة حدود الحلقة هي نفسها"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
