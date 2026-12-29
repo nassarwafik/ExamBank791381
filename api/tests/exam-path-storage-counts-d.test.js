@@ -62,17 +62,19 @@ const post = (ctx, sid, body) => submission({ method: "POST", params: { assignme
 const getState = (ctx, sid) => submission({ method: "GET", params: { assignmentId: EXAM } }, deps(ctx, sid));
 const getExam = (ctx, sid) => assignment({ method: "GET", params: { assignmentId: EXAM }, headers: { get: () => "" } }, deps(ctx, sid));
 
-// One request of each step, by prefix (lists / downloads / uploads). A 404 download (no submission yet) is still a round trip.
+// One request of each step, by prefix (lists / downloads / properties reads / uploads). A 404 download (no submission yet) is still a
+// round trip. Phase H4-3 (docs/enterprise-h4-3-save-single-read.md) changed the save: its race guard reads the assignment's ETag (a
+// properties read, no body) instead of downloading the document again — assignments 2 → 1 download, plus 1 properties read.
 const COST = {
-  open:      { lists: 0, downloads: { users: 1, classes: 1, assignments: 1, submissions: 1, feed: 0 }, uploads: { submissions: 0, locks: 0, feed: 0 } },
-  start:     { lists: 0, downloads: { users: 1, classes: 3, assignments: 2, submissions: 2, feed: 0 }, uploads: { submissions: 1, locks: 1, feed: 0 } },
-  save:      { lists: 0, downloads: { users: 1, classes: 1, assignments: 2, submissions: 2, feed: 0 }, uploads: { submissions: 1, locks: 0, feed: 0 } },
-  submitFinal:  { lists: 0, downloads: { users: 1, classes: 1, assignments: 2, submissions: 3, feed: 1 }, uploads: { submissions: 1, locks: 0, feed: 1 } },
-  submitReview: { lists: 0, downloads: { users: 1, classes: 1, assignments: 2, submissions: 2, feed: 0 }, uploads: { submissions: 1, locks: 0, feed: 0 } }
+  open:      { lists: 0, downloads: { users: 1, classes: 1, assignments: 1, submissions: 1, feed: 0 }, properties: { assignments: 0 }, uploads: { submissions: 0, locks: 0, feed: 0 } },
+  start:     { lists: 0, downloads: { users: 1, classes: 3, assignments: 2, submissions: 2, feed: 0 }, properties: { assignments: 0 }, uploads: { submissions: 1, locks: 1, feed: 0 } },
+  save:      { lists: 0, downloads: { users: 1, classes: 1, assignments: 1, submissions: 2, feed: 0 }, properties: { assignments: 1 }, uploads: { submissions: 1, locks: 0, feed: 0 } },
+  submitFinal:  { lists: 0, downloads: { users: 1, classes: 1, assignments: 2, submissions: 3, feed: 1 }, properties: { assignments: 0 }, uploads: { submissions: 1, locks: 0, feed: 1 } },
+  submitReview: { lists: 0, downloads: { users: 1, classes: 1, assignments: 2, submissions: 2, feed: 0 }, properties: { assignments: 0 }, uploads: { submissions: 1, locks: 0, feed: 0 } }
 };
 const sum = (parts) => {
-  const out = { lists: 0, downloads: { users: 0, classes: 0, assignments: 0, submissions: 0, feed: 0 }, uploads: { submissions: 0, locks: 0, feed: 0 } };
-  for (const [cost, times] of parts) { out.lists += cost.lists * times; for (const k in out.downloads) out.downloads[k] += cost.downloads[k] * times; for (const k in out.uploads) out.uploads[k] += cost.uploads[k] * times; }
+  const out = { lists: 0, downloads: { users: 0, classes: 0, assignments: 0, submissions: 0, feed: 0 }, properties: { assignments: 0 }, uploads: { submissions: 0, locks: 0, feed: 0 } };
+  for (const [cost, times] of parts) { out.lists += cost.lists * times; for (const k in out.downloads) out.downloads[k] += cost.downloads[k] * times; for (const k in out.properties) out.properties[k] += cost.properties[k] * times; for (const k in out.uploads) out.uploads[k] += cost.uploads[k] * times; }
   // every write of the step is one of the three prefixes above (no write anywhere else), and nothing is deleted
   out.uploadsTotal = Object.values(out.uploads).reduce((x, y) => x + y, 0);
   out.deletes = 0;
@@ -81,6 +83,7 @@ const sum = (parts) => {
 const measured = rc => ({
   lists: rc.snapshot().lists,
   downloads: { users: rc.downloadsOf(UP), classes: rc.downloadsOf(CP), assignments: rc.downloadsOf(AP), submissions: rc.downloadsOf(SP), feed: rc.downloadsOf(FP) },
+  properties: { assignments: rc.propertiesOf(AP) },
   uploads: { submissions: rc.uploadsOf(SP), locks: rc.uploadsOf(LP), feed: rc.uploadsOf(FP) },
   uploadsTotal: rc.snapshot().uploads,
   deletes: rc.snapshot().deletes
@@ -90,7 +93,7 @@ async function classRun(students, others) {
   const ctx = school(students, others), rc = instrumentReadCost(ctx.container);
   const ids = Array.from({ length: students }, (_, s) => "ca-s" + s), st = ids.map(() => ({}));
   const all = fn => Promise.all(ids.map((sid, s) => fn(sid, s)));
-  const phase = async (fn) => { rc.reset(); await all(fn); const m = measured(rc); expect(rc.snapshot().downloads, "only the prefixes above are read").toBe(Object.values(m.downloads).reduce((a, b) => a + b, 0)); return m; };
+  const phase = async (fn) => { rc.reset(); await all(fn); const m = measured(rc); expect(rc.snapshot().downloads, "only the prefixes above are read").toBe(Object.values(m.downloads).reduce((a, b) => a + b, 0)); expect(rc.snapshot().properties, "no properties read outside the assignments").toBe(m.properties.assignments); return m; };
   const finals = Math.ceil(students / 2), reviews = students - finals;
 
   expect(await phase(async sid => { expect((await getExam(ctx, sid)).status).toBe(200); }), "open: exam before start").toEqual(sum([[COST.open, students]]));
