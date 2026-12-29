@@ -28,7 +28,7 @@ import type { SearchScope } from "../content/searchProvider";
 import type { SearchHit, SearchProviderFactory, SearchSource } from "../search/searchModel";
 import type { LearningSearchPanelProps } from "../search/LearningSearchPanel";
 import type { AnnotationsClient } from "../annotations/annotationsClient";
-import { AnnotationsPanel, HighlightChip } from "../annotations/ReaderAnnotations";
+import { HighlightChip } from "../annotations/ReaderAnnotations";
 import { useHighlightPainter, useReaderAnnotations } from "../annotations/useReaderAnnotations";
 import "./reader-print-l5.css";
 import "../themes/booklet-theme.css";
@@ -44,6 +44,8 @@ const CourseToolDock = lazy(lazyWithRetry(() => import("../../studentTools/Cours
 // «إعدادات القراءة»: the dialog (and the shared Dialog layer with it) loads on its first open, not with the Reader's first page — the
 // Reader's first-load budget (scripts/check-bundle-budget.mjs) had 8 bytes of room. It stays mounted once opened (focus return, state).
 const ReadingSettingsDialog = lazy(lazyWithRetry(() => import("./ReadingSettingsDialog"), "reader-settings-dialog"));
+// CS5 — «ملاحظاتي» too: opened on demand, and the same budget is full again.
+const AnnotationsPanel = lazy(lazyWithRetry(() => import("../annotations/AnnotationsPanel"), "reader-annotations"));
 
 export type { ReaderContentApi } from "./readerContentApi";
 
@@ -764,7 +766,9 @@ export default function LearningReader({
 
       {annotating && <HighlightChip contentRef={contentRef} pageId={selectedPageId} api={notes} />}
       {annotating && notesOpen && (
-        <AnnotationsPanel api={notes} pageId={selectedPageId} pageTitle={located?.page.title ?? ""} titleOf={titleOfPage} onOpenPage={openNotedPage} onClose={closeNotes} />
+        <Suspense fallback={null}>
+          <AnnotationsPanel api={notes} pageId={selectedPageId} pageTitle={located?.page.title ?? ""} titleOf={titleOfPage} onOpenPage={openNotedPage} onClose={closeNotes} />
+        </Suspense>
       )}
       {/* Phase L.5 — a write's outcome is announced even with the panel closed (bookmark toggle, highlight). */}
       {annotating && !notesOpen && (notes.notice || notes.error) && (
