@@ -619,6 +619,8 @@ export interface PracticeTableBlock extends BlockBase, StudyEligibilityOptOut, S
   headers: string[];
   rows: PracticeTableCell[][];
   columnDirs?: ContentDirection[];
+  /** CS1 — the hints of a wrong cell and the explanation of a right table. Held by the server (checkIndex.ts), never in the served body. */
+  feedback?: { hints?: string[]; explanation?: string };
 }
 
 /**

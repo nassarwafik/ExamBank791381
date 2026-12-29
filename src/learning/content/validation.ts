@@ -589,10 +589,12 @@ function checkGuided(
  * never raw HTML, never a free-text field.
  */
 function checkPracticeTable(
-  block: { headers?: unknown; rows?: unknown },
+  block: { headers?: unknown; rows?: unknown; feedback?: { hints?: unknown; explanation?: unknown } },
   add: (c: ContentIssueCode, m: string, l?: Loc) => void,
   loc: Loc,
 ) {
+  const fb = block.feedback;
+  if (fb !== undefined && (!fb || (fb.hints !== undefined && !(Array.isArray(fb.hints) && fb.hints.every(isNonEmptyString))) || (fb.explanation !== undefined && !isNonEmptyString(fb.explanation)))) add("invalid-practice-table", "practice-table feedback: hints are non-empty strings, the explanation is one", loc);
   const headers = Array.isArray(block.headers) ? block.headers : [];
   if (headers.length === 0 || !headers.every(isNonEmptyString)) { add("invalid-practice-table", "practice-table requires non-empty headers", loc); return; }
   const rows = Array.isArray(block.rows) ? block.rows : [];

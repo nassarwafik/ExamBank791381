@@ -2243,7 +2243,7 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
-              "text": "مثال 2 (متوسّط): شواقل وأغورات"
+              "text": "مثال 2 (متوسّط): شواكل وأغورات"
             },
             {
               "id": "m03-l01-p08-s10",
@@ -2251,7 +2251,7 @@ const m03: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "نقرأ سعرًا مثل 47.85، ونطبع عدد الشواقل الكاملة ثم عدد الأغورات."
+                  "text": "نقرأ سعرًا مثل 47.85، ونطبع عدد الشواكل الكاملة ثم عدد الأغورات."
                 }
               ]
             },
@@ -2304,7 +2304,7 @@ const m03: ContentModule = {
                       "style": "code"
                     },
                     {
-                      "text": " تعطي 47: أكبر عدد صحيح لا يزيد على السعر. هذه هي الشواقل الكاملة."
+                      "text": " تعطي 47: أكبر عدد صحيح لا يزيد على السعر. هذه هي الشواكل الكاملة."
                     }
                   ]
                 },
@@ -2344,7 +2344,7 @@ const m03: ContentModule = {
                   "id": "i4",
                   "text": [
                     {
-                      "text": "نطرح الشواقل من السعر، فيبقى الجزء العشريّ. نضربه في 100 لنحصل على الأغورات."
+                      "text": "نطرح الشواكل من السعر، فيبقى الجزء العشريّ. نضربه في 100 لنحصل على الأغورات."
                     }
                   ]
                 },
@@ -4327,37 +4327,37 @@ const m03: ContentModule = {
                 "left": [
                   {
                     "id": "l1",
-                    "text": "⁦Math.Abs(3 - 10)⁩"
+                    "text": "⁦Math.Max(4, -9)⁩"
                   },
                   {
                     "id": "l2",
-                    "text": "⁦Math.Sqrt(81)⁩"
+                    "text": "⁦Math.Min(4, -9)⁩"
                   },
                   {
                     "id": "l3",
-                    "text": "⁦Math.Floor(8.95)⁩"
+                    "text": "⁦Math.Abs(4 - 9)⁩"
                   },
                   {
                     "id": "l4",
-                    "text": "⁦Math.Pow(2, 4)⁩"
+                    "text": "⁦Math.Abs(4) + Math.Abs(-9)⁩"
                   }
                 ],
                 "right": [
                   {
                     "id": "r1",
-                    "text": "16"
+                    "text": "13"
                   },
                   {
                     "id": "r2",
-                    "text": "7"
+                    "text": "4"
                   },
                   {
                     "id": "r3",
-                    "text": "9"
+                    "text": "⁦-9⁩"
                   },
                   {
                     "id": "r4",
-                    "text": "8"
+                    "text": "5"
                   }
                 ],
                 "pairs": {
@@ -4367,12 +4367,12 @@ const m03: ContentModule = {
                   "l4": "r1"
                 },
                 "feedback": {
-                  "incorrectFeedback": "إذا أعطيت ⁦Math.Floor(8.95)⁩ النتيجة 9، فقد قرّبت إلى الأقرب بدل التقريب إلى الأسفل.",
+                  "incorrectFeedback": "العدد ⁦-9⁩ أصغر من 4، لأنّه يقع إلى يساره على خطّ الأعداد.",
                   "hints": [
-                    "احسب أوّلًا ما بين القوسين.",
-                    "تذكّر: الدالّة ⁦Floor⁩ تنزل إلى الأسفل، حتى لو كان العدد قريبًا جدًّا من العدد التالي."
+                    "العدد السالب أصغر من كلّ عدد موجب، حتى لو كان رقمه كبيرًا.",
+                    "انتبه إلى الترتيب: مرّة نطرح ثم نأخذ القيمة المطلقة، ومرّة نأخذ القيمة المطلقة لكلّ عدد ثم نجمع."
                   ],
-                  "explanation": "ناتج ⁦3 - 10⁩ هو ⁦-7⁩، والقيمة المطلقة 7. الجذر التربيعيّ للعدد 81 هو 9، لأنّ ⁦9 * 9⁩ يساوي 81. الدالّة ⁦Math.Floor(8.95)⁩ تنزل إلى 8. والقوّة تعني ⁦2 * 2 * 2 * 2⁩، أي 16."
+                  "explanation": "⁦Math.Max⁩ تعيد الأكبر، وهو 4. و ⁦Math.Min⁩ تعيد الأصغر، وهو ⁦-9⁩. ناتج ⁦4 - 9⁩ هو ⁦-5⁩، وقيمته المطلقة 5. وفي الأخير نجمع 4 و 9 فنحصل على 13."
                 }
               },
               "reviewPageId": "899371-m03-l01-p02"
@@ -4663,7 +4663,14 @@ const m03: ContentModule = {
                 "ltr",
                 "ltr",
                 "ltr"
-              ]
+              ],
+              "feedback": {
+                "hints": [
+                  "احسب ما بين القوسين أوّلًا، ثم نفّذ الدالّة.",
+                  "في السطر 4 تنزل ⁦Math.Floor⁩ إلى الأسفل قبل أن نجمع."
+                ],
+                "explanation": "كلّ سطر يستعمل القيم الجديدة التي وصل إليها السطر السابق."
+              }
             },
             {
               "id": "m03-l05-p02-s08",
@@ -4939,12 +4946,22 @@ const m03: ContentModule = {
             {
               "id": "m03-l05-p04-s01",
               "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه تمارين من إعداد المنصّة، على نمط أسئلة البجروت. ليست أسئلة رسميّة."
+                }
+              ]
+            },
+            {
+              "id": "m03-l05-p04-s02",
+              "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 12: ما المخرَج؟"
             },
             {
-              "id": "m03-l05-p04-s02",
+              "id": "m03-l05-p04-s03",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -4952,7 +4969,7 @@ const m03: ContentModule = {
               "code": "int x = 12, y = -7, z = 4;\nx = Math.Max(x + y, z);\ny = Math.Abs(y) - x;\nz = Math.Min(z * y, x * 2);\nConsole.WriteLine(x + \",\" + y + \",\" + z);"
             },
             {
-              "id": "m03-l05-p04-s03",
+              "id": "m03-l05-p04-s04",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -4990,14 +5007,14 @@ const m03: ContentModule = {
               "reviewPageId": "899371-m03-l01-p02"
             },
             {
-              "id": "m03-l05-p04-s04",
+              "id": "m03-l05-p04-s05",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 13: اختر الإجابة"
             },
             {
-              "id": "m03-l05-p04-s05",
+              "id": "m03-l05-p04-s06",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -5005,7 +5022,7 @@ const m03: ContentModule = {
               "code": "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nint s = a + b;\nint d = Math.Abs(a - b);\nConsole.WriteLine((s + d) / 2);"
             },
             {
-              "id": "m03-l05-p04-s06",
+              "id": "m03-l05-p04-s07",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -5043,14 +5060,14 @@ const m03: ContentModule = {
               "reviewPageId": "899371-m03-l01-p02"
             },
             {
-              "id": "m03-l05-p04-s07",
+              "id": "m03-l05-p04-s08",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 14: اكتب برنامجًا"
             },
             {
-              "id": "m03-l05-p04-s08",
+              "id": "m03-l05-p04-s09",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -5183,7 +5200,7 @@ const m03: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " الدوالّ "
+                  "text": " الدالّتان "
                 },
                 {
                   "text": "Math.Pow",
@@ -5199,7 +5216,15 @@ const m03: ContentModule = {
                   "style": "code"
                 },
                 {
-                  "text": " و "
+                  "text": " تعيدان دائمًا "
+                },
+                {
+                  "text": "double",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، حتى لو أعطيناهما أعدادًا صحيحة. والدالّتان "
                 },
                 {
                   "text": "Math.Round",
@@ -5215,7 +5240,7 @@ const m03: ContentModule = {
                   "style": "code"
                 },
                 {
-                  "text": " تعيد "
+                  "text": " تعيدان "
                 },
                 {
                   "text": "double",
@@ -5223,7 +5248,15 @@ const m03: ContentModule = {
                   "style": "code"
                 },
                 {
-                  "text": " عندما نعطيها عددًا عشريًّا. احفظ النتيجة في "
+                  "text": " عندما نعطيهما عددًا من نوع "
+                },
+                {
+                  "text": "double",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". احفظ النتيجة في "
                 },
                 {
                   "text": "double",
@@ -5936,7 +5969,7 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
-              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+              "text": "أين تتدرّب على هذه الفكرة لاحقًا؟"
             },
             {
               "id": "m03-l06-p02-s08",
@@ -5944,12 +5977,26 @@ const m03: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك. ما يبدأ بـ «بجروت صيف» هو امتحان رسميّ. الباقي نماذج وامتحانات للتدريب، وليست رسميّة."
                 }
               ]
             },
             {
               "id": "m03-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لا تحلّها الآن.",
+                  "style": "strong"
+                },
+                {
+                  "text": " معظمها يحتاج إلى وحدات لاحقة، مثل العمليّات والمصفوفات. انظر أين تظهر الفكرة، وعُد إليها عندما تنهي الوحدات المطلوبة."
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p02-s10",
               "origin": "teacher-enrichment",
               "type": "list",
               "variant": "plain",

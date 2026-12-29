@@ -329,7 +329,7 @@ const m05: ContentModule = {
                     "احسب أوّلًا باقي قسمة 12 على 5.",
                     "إذا تحقّق الشرط، ينفَّذ سطر واحد فقط من السطرين."
                   ],
-                  "explanation": "12 تساوي 5 مرّتين والباقي 2، فالشرط ⁦n % 5 == 2⁩ صحيح، وينفَّذ السطر الأوّل فقط."
+                  "explanation": "العدد 5 يدخل في 12 مرّتين ويبقى 2، فالشرط ⁦n % 5 == 2⁩ صحيح، وينفَّذ السطر الأوّل فقط."
                 }
               },
               "reviewPageId": "899371-m04-l01-p02"
@@ -1115,7 +1115,7 @@ const m05: ContentModule = {
               "title": "توضيح المعلم",
               "spans": [
                 {
-                  "text": "هذا البرنامج يطبع "
+                  "text": "هذا البرنامج يطبع الكلام "
                 },
                 {
                   "text": "number × i",
@@ -1123,7 +1123,7 @@ const m05: ContentModule = {
                   "style": "code"
                 },
                 {
-                  "text": " ككلام ثابت، لا القيم. لطباعة القيم اكتب "
+                  "text": " كما هو، وبعده الناتج فقط. حتى يظهر العددان أيضًا، اكتب "
                 },
                 {
                   "text": "Console.WriteLine(number + \" × \" + i + \" = \" + number * i);",
@@ -3333,7 +3333,15 @@ const m05: ContentModule = {
               "title": "جرّب وغيّر",
               "spans": [
                 {
-                  "text": "أضف سطرًا بعد الحلقة يطبع معدّل المبيعات. انتبه إلى القسمة الصحيحة: اكتب "
+                  "text": "أدخل 351 لليوم الرابع بدل 350، وأضف بعد الحلقة سطرًا يطبع معدّل المبيعات. جرّب "
+                },
+                {
+                  "text": "sum / 4",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " ثم "
                 },
                 {
                   "text": "sum / 4.0",
@@ -3341,7 +3349,7 @@ const m05: ContentModule = {
                   "style": "code"
                 },
                 {
-                  "text": "."
+                  "text": ". ما الفرق؟"
                 }
               ]
             }
@@ -5846,7 +5854,14 @@ const m05: ContentModule = {
                 "ltr",
                 "ltr",
                 "ltr"
-              ]
+              ],
+              "feedback": {
+                "hints": [
+                  "ابدأ كلّ دورة بالسؤال: هل ⁦i⁩ زوجيّ؟",
+                  "العمليّة ⁦a *= 2⁩ تضاعف القيمة التي وصلت إليها في الصفّ السابق."
+                ],
+                "explanation": "نضيف ⁦i⁩ إلى ⁦a⁩ عندما يكون زوجيًّا، ونضاعف ⁦a⁩ عندما يكون فرديًّا."
+              }
             },
             {
               "id": "m05-l05-p02-s05",
@@ -6052,7 +6067,7 @@ const m05: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "int count = 0;\nfor (int i = 1; i <= 4; i++)\n    for (int j = i; j <= 4; j++)\n        count++;\nConsole.WriteLine(count);"
+              "code": "int sum = 0;\nfor (int i = 1; i <= 3; i++)\n    for (int j = 1; j <= i; j++)\n        sum += j;\nConsole.WriteLine(sum);"
             },
             {
               "id": "m05-l05-p03-s03",
@@ -6064,12 +6079,12 @@ const m05: ContentModule = {
                 "prompt": "ماذا يطبع المقطع؟",
                 "answer": "10",
                 "feedback": {
-                  "incorrectFeedback": "إذا كتبت 16، فقد حسبت أنّ الداخليّة تدور 4 مرّات دائمًا. انظر من أين يبدأ ⁦j⁩.",
+                  "incorrectFeedback": "إذا كتبت 6، فقد عددت الدورات. المقطع يجمع قيم ⁦j⁩. وإذا كتبت 18، فقد حسبت أنّ الداخليّة تصل دائمًا إلى 3.",
                   "hints": [
-                    "في هذه الحلقة الداخليّة يبدأ ⁦j⁩ من ⁦i⁩، لا من 1.",
-                    "احسب عدد الدورات الداخليّة لكلّ قيمة: عندما ⁦i = 1⁩ هي 4، وعندما ⁦i = 2⁩ هي 3."
+                    "نهاية الحلقة الداخليّة هي ⁦i⁩، لا عدد ثابت.",
+                    "اكتب قيم ⁦j⁩ لكلّ دورة خارجيّة: عندما ⁦i = 1⁩ نجمع 1، وعندما ⁦i = 2⁩ نجمع 1 ثم 2."
                   ],
-                  "explanation": "الحلقة الداخليّة تدور 4 ثم 3 ثم 2 ثم 1 مرّة. المجموع ⁦4 + 3 + 2 + 1 = 10⁩."
+                  "explanation": "عندما ⁦i = 1⁩ نجمع 1. وعندما ⁦i = 2⁩ نجمع ⁦1 + 2 = 3⁩. وعندما ⁦i = 3⁩ نجمع ⁦1 + 2 + 3 = 6⁩. المجموع ⁦1 + 3 + 6 = 10⁩."
                 }
               },
               "reviewPageId": "899371-m05-l01-p04"
@@ -6172,12 +6187,22 @@ const m05: ContentModule = {
             {
               "id": "m05-l05-p04-s01",
               "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه تمارين من إعداد المنصّة، على نمط أسئلة البجروت. ليست أسئلة رسميّة."
+                }
+              ]
+            },
+            {
+              "id": "m05-l05-p04-s02",
+              "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 12: ما المخرَج؟"
             },
             {
-              "id": "m05-l05-p04-s02",
+              "id": "m05-l05-p04-s03",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -6185,7 +6210,7 @@ const m05: ContentModule = {
               "code": "int a = 0, b = 1;\nfor (int i = 1; i <= 4; i++)\n{\n    Console.Write(b + \" \");\n    int c = a + b;\n    a = b;\n    b = c;\n}"
             },
             {
-              "id": "m05-l05-p04-s03",
+              "id": "m05-l05-p04-s04",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -6223,14 +6248,14 @@ const m05: ContentModule = {
               "reviewPageId": "899371-m05-l01-p06"
             },
             {
-              "id": "m05-l05-p04-s04",
+              "id": "m05-l05-p04-s05",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 13: اختر الإجابة"
             },
             {
-              "id": "m05-l05-p04-s05",
+              "id": "m05-l05-p04-s06",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -6238,7 +6263,7 @@ const m05: ContentModule = {
               "code": "int n = int.Parse(Console.ReadLine());\nint count = 0;\nfor (int i = 1; i <= n; i++)\n    if (n % i == 0)\n        count++;\nif (count == 2)\n    Console.WriteLine(\"Yes\");\nelse\n    Console.WriteLine(\"No\");"
             },
             {
-              "id": "m05-l05-p04-s06",
+              "id": "m05-l05-p04-s07",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -6276,14 +6301,14 @@ const m05: ContentModule = {
               "reviewPageId": "899371-m05-l01-p07"
             },
             {
-              "id": "m05-l05-p04-s07",
+              "id": "m05-l05-p04-s08",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 14: اكتب برنامجًا"
             },
             {
-              "id": "m05-l05-p04-s08",
+              "id": "m05-l05-p04-s09",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -6948,7 +6973,7 @@ const m05: ContentModule = {
                   "id": "i1",
                   "text": [
                     {
-                      "text": "قبل الكتابة، اكتب ثلاث كلمات: من أين نبدأ؟ إلى أين نصل؟ بكم نتقدّم؟"
+                      "text": "قبل الكتابة، أجب عن ثلاثة أسئلة: من أين نبدأ؟ إلى أين نصل؟ بكم نتقدّم؟"
                     }
                   ]
                 },
@@ -6975,7 +7000,7 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
-              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+              "text": "أين تتدرّب على هذه الفكرة لاحقًا؟"
             },
             {
               "id": "m05-l06-p02-s08",
@@ -6983,12 +7008,26 @@ const m05: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك. ما يبدأ بـ «بجروت صيف» هو امتحان رسميّ. الباقي نماذج وامتحانات للتدريب، وليست رسميّة."
                 }
               ]
             },
             {
               "id": "m05-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لا تحلّها الآن.",
+                  "style": "strong"
+                },
+                {
+                  "text": " معظمها يحتاج إلى وحدات لاحقة، مثل العمليّات والمصفوفات. انظر أين تظهر الفكرة، وعُد إليها عندما تنهي الوحدات المطلوبة."
+                }
+              ]
+            },
+            {
+              "id": "m05-l06-p02-s10",
               "origin": "teacher-enrichment",
               "type": "list",
               "variant": "plain",

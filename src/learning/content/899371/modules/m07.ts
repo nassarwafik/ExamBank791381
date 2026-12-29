@@ -2559,7 +2559,7 @@ const m07: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "أجرة الدرّاجة: 15 شاقلًا ثابتة، و 8 شواقل عن كلّ ساعة. نكتب عمليّة تحسب الأجرة، ونستعملها لزبونين."
+                  "text": "أجرة الدرّاجة: 15 شيكلًا ثابتة، و 8 شواكل عن كلّ ساعة. نكتب عمليّة تحسب الأجرة، ونستعملها لزبونين."
                 }
               ]
             },
@@ -3100,7 +3100,7 @@ const m07: ContentModule = {
                       "style": "code"
                     },
                     {
-                      "text": " في التعريف وفي الاستدعاء أيضًا. بدونها لا يعمل البرنامج."
+                      "text": " في التعريف وفي الاستدعاء أيضًا. إذا كتبناها في مكان واحد فقط، فلا يعمل البرنامج."
                     }
                   ]
                 },
@@ -7340,7 +7340,14 @@ const m07: ContentModule = {
                 "ltr",
                 "ltr",
                 "ltr"
-              ]
+              ],
+              "feedback": {
+                "hints": [
+                  "أيّ بارامتر كُتبت قبله الكلمة ⁦ref⁩؟ هو وحده يغيّر متغيّرًا في ⁦Main⁩.",
+                  "في كلّ دورة يزيد ⁦y⁩ بقيمة ⁦x + 2⁩، والقيمة ⁦x⁩ هنا هي التي قبل ⁦x++⁩."
+                ],
+                "explanation": "البارامتر ⁦a⁩ نسخة من ⁦x⁩، فزيادته داخل العمليّة لا تغيّر ⁦x⁩. أمّا ⁦b⁩ فهو ⁦y⁩ نفسه، فيزيد في كلّ دورة بقيمة ⁦x + 2⁩."
+              }
             },
             {
               "id": "m07-l05-p02-s05",
@@ -7684,12 +7691,22 @@ const m07: ContentModule = {
             {
               "id": "m07-l05-p04-s01",
               "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه تمارين من إعداد المنصّة، على نمط أسئلة البجروت. ليست أسئلة رسميّة."
+                }
+              ]
+            },
+            {
+              "id": "m07-l05-p04-s02",
+              "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 12: ما المخرَج؟"
             },
             {
-              "id": "m07-l05-p04-s02",
+              "id": "m07-l05-p04-s03",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -7697,7 +7714,7 @@ const m07: ContentModule = {
               "code": "static int Mix(int n, int k)\n{\n    int r = 0;\n    while (n > 0)\n    {\n        if (n % 10 > k)\n            r = r * 10 + n % 10;\n        n /= 10;\n    }\n    return r;\n}\nstatic void Main()\n{\n    int n = 48261;\n    int m = Mix(Mix(n, 3), 5);\n    Console.WriteLine(n + \" \" + m);\n}"
             },
             {
-              "id": "m07-l05-p04-s03",
+              "id": "m07-l05-p04-s04",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -7735,14 +7752,14 @@ const m07: ContentModule = {
               "reviewPageId": "899371-m07-l01-p08"
             },
             {
-              "id": "m07-l05-p04-s04",
+              "id": "m07-l05-p04-s05",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 13: اختر الإجابة"
             },
             {
-              "id": "m07-l05-p04-s05",
+              "id": "m07-l05-p04-s06",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -7750,7 +7767,7 @@ const m07: ContentModule = {
               "code": "static int What(int a, int b)\n{\n    while (a != b)\n    {\n        if (a > b)\n            a -= b;\n        else\n            b -= a;\n    }\n    return a;\n}"
             },
             {
-              "id": "m07-l05-p04-s06",
+              "id": "m07-l05-p04-s07",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -7788,14 +7805,14 @@ const m07: ContentModule = {
               "reviewPageId": "899371-m07-l01-p05"
             },
             {
-              "id": "m07-l05-p04-s07",
+              "id": "m07-l05-p04-s08",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 14: اكتب برنامجًا"
             },
             {
-              "id": "m07-l05-p04-s08",
+              "id": "m07-l05-p04-s09",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -8577,7 +8594,7 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
-              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+              "text": "أين تتدرّب على هذه الفكرة لاحقًا؟"
             },
             {
               "id": "m07-l06-p02-s08",
@@ -8585,12 +8602,26 @@ const m07: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك. ما يبدأ بـ «بجروت صيف» هو امتحان رسميّ. الباقي نماذج وامتحانات للتدريب، وليست رسميّة."
                 }
               ]
             },
             {
               "id": "m07-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لا تحلّها الآن.",
+                  "style": "strong"
+                },
+                {
+                  "text": " معظمها يحتاج إلى وحدات لاحقة، مثل العمليّات والمصفوفات. انظر أين تظهر الفكرة، وعُد إليها عندما تنهي الوحدات المطلوبة."
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p02-s10",
               "origin": "teacher-enrichment",
               "type": "list",
               "variant": "plain",

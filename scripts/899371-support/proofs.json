@@ -341,8 +341,8 @@
   "out": "False\n"
  },
  "m03/x1/proof": {
-  "sha": "f05422564733cb26416139046f8cc3e1",
-  "out": "7\n9\n8\n16\n"
+  "sha": "97959295f4b5a9301cfbd7f98402f799",
+  "out": "4\n-9\n5\n13\n"
  },
  "m03/x10/proof": {
   "sha": "3497f264633b0c98cc90faa698109e4f",
@@ -417,12 +417,12 @@
   "out": "11 True - 25\n12 False True 35\n17 False True 35\n18 False False 45\n"
  },
  "m04/e3": {
-  "sha": "4ff5e1b783ef26eb48ab1b9b44ec95e4",
-  "out": "28\n"
+  "sha": "0712b37861193906369d0ed794be768e",
+  "out": "30\n"
  },
  "m04/e3/trace": {
-  "sha": "bd7fa9145d18413a59278ea3ca65d5a3",
-  "out": "2024 True True False 29\n1900 True False False 28\n2000 True False True 29\n2026 False True False 28\n"
+  "sha": "83957225db56f5d2ccc2c41d4cc89f6b",
+  "out": "9 False False True 30\n2 False True - 28\n13 True - - Error\n7 False False False 31\n"
  },
  "m04/e4": {
   "sha": "a40f710efec1f18e0323d0b9654e7748",
@@ -669,7 +669,7 @@
   "out": "-2\n"
  },
  "m05/x9": {
-  "sha": "f187eabdd495a183c4f508a262572da9",
+  "sha": "900b92466b6e8fbd102dad64dbc74943",
   "out": "10\n"
  },
  "m06/e1": {
@@ -754,8 +754,8 @@
   "out": "4 4\n"
  },
  "m06/x10/proof": {
-  "sha": "317a8a6525f4bc5cfece140dc4a6dbdd",
-  "out": "4\n9\n"
+  "sha": "027c5cbf82ee3a51bf877f0a6aaa31d3",
+  "out": "4\n2\n"
  },
  "m06/x11/proof": {
   "sha": "8b5d7ba219fe72647f826fef70161957",
@@ -1215,7 +1215,7 @@
   "out": "1 9 0 6\n2 4 2 4\n3 7 2 4\n4 1 4 1\n"
  },
  "m09/x6/proof": {
-  "sha": "7782f461bbb904d402568566eb89794e",
+  "sha": "182da0cf6be634a2dc70cb2356621d06",
   "out": "2\n1\n"
  },
  "m09/x7/proof": {
@@ -1306,7 +1306,7 @@
   "out": "15\n"
  },
  "m10/ready2": {
-  "sha": "05073884c487806912deb99990067c92",
+  "sha": "11954606df87488ff62e467ea25788d4",
   "out": "12\n"
  },
  "m10/x1/proof": {
@@ -1353,9 +1353,14 @@
   "sha": "929c4a31eb1b05c80c4b78ee82071b34",
   "out": "9\n1\n"
  },
+ "m10/x7/bad": {
+  "sha": "c3c2138ae8150f2ed68cba61969470c3",
+  "out": "",
+  "throws": "IndexOutOfRangeException"
+ },
  "m10/x7/proof": {
-  "sha": "07cf61f903ebd28db7df6407d1845527",
-  "out": "0 -2\n"
+  "sha": "3e3ce5835dbfa2603e8f93e4a4078dd2",
+  "out": "2\n"
  },
  "m10/x8": {
   "sha": "317fde2b1653ea06e99d56b13e1f972a",

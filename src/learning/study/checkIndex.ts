@@ -92,7 +92,7 @@ export function checkActivityOf(block: ContentBlock): CheckActivity | null {
   }
   if (block.type === "practice-table") {
     const key = practiceTableKey(block);
-    return key ? { key, study: studyActivityOf(block) !== null, feedback: {} } : null;
+    return key ? { key, study: studyActivityOf(block) !== null, feedback: { ...(block.feedback?.hints?.length ? { hints: [...block.feedback.hints] } : {}), ...(block.feedback?.explanation ? { explanation: block.feedback.explanation } : {}) } } : null;
   }
   return null;
 }
@@ -137,7 +137,7 @@ export function servedBlock(block: ContentBlock): ContentBlock {
     return { ...rest, question: servedQuestion(question), ...(checkActivityOf(block) ? { serverCheck: true as const } : {}) };
   }
   if (block.type === "practice-table") {
-    const { rows, serverCheck: _authored, ...rest } = block;
+    const { rows, serverCheck: _authored, feedback: _held, ...rest } = block;
     const servedRows = rows.map(row => row.map(cell => (typeof cell === "string" ? cell : { kind: cell.kind, options: [...cell.options] })));
     return { ...rest, rows: servedRows, ...(checkActivityOf(block) ? { serverCheck: true as const } : {}) };
   }

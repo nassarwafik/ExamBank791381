@@ -2735,7 +2735,7 @@ const m02: ContentModule = {
                       "style": "code"
                     },
                     {
-                      "text": " لا يستحقّ أحد التخفيض، لأنّ العمر لا يكون أقلّ من 12 وأكبر من 67 معًا."
+                      "text": " لا يستحقّ أحد التخفيض، لأنّ العمر الواحد لا يكون أقلّ من 12 ويكون أيضًا 67 أو أكثر."
                     }
                   ]
                 },
@@ -3594,23 +3594,7 @@ const m02: ContentModule = {
               "title": "توضيح المعلم",
               "spans": [
                 {
-                  "text": "المطلوب أمران: واحد بـ "
-                },
-                {
-                  "text": "+=",
-                  "dir": "ltr",
-                  "style": "code"
-                },
-                {
-                  "text": " وبعده واحد بـ "
-                },
-                {
-                  "text": "-=",
-                  "dir": "ltr",
-                  "style": "code"
-                },
-                {
-                  "text": "."
+                  "text": "المطلوب أمران منفصلان، لا أمر واحد. اختر العامل المناسب لكلّ أمر."
                 }
               ]
             },
@@ -5049,7 +5033,14 @@ const m02: ContentModule = {
                 "ltr",
                 "ltr",
                 "ltr"
-              ]
+              ],
+              "feedback": {
+                "hints": [
+                  "العامل ⁦/⁩ بين عددين صحيحين يعطي كم مرّة كاملة، والعامل ⁦%⁩ يعطي الباقي.",
+                  "قبل كلّ سطر انظر إلى الصفّ السابق: ما آخر قيمة لكلّ متغيّر؟"
+                ],
+                "explanation": "نفرّق بين ⁦/⁩ (كم مرّة كاملة) و ⁦%⁩ (كم يبقى)، ونستعمل في كلّ سطر آخر قيمة لكلّ متغيّر."
+              }
             },
             {
               "id": "m02-l05-p02-s05",
@@ -5334,7 +5325,7 @@ const m02: ContentModule = {
               "studyEligible": false,
               "question": {
                 "kind": "shortInput",
-                "prompt": "صندوق المحلّ يدفع 387 شيكل بأوراق وقطع من 100 و 20 و 5 و 1. يبدأ دائمًا بأكبر فئة، ويأخذ منها أكثر ما يمكن، ثم ينتقل إلى التي بعدها. اكتب برنامجًا يطبع كم ورقة وقطعة دفع في المجموع. شغّله في محرّر ⁦C#⁩، ثم أدخل العدد الذي طبعه.",
+                "prompt": "صندوق المحلّ يدفع 387 شيكلًا بأوراق وقطع من 100 و 20 و 5 و 1. يبدأ دائمًا بأكبر فئة، ويأخذ منها أكثر ما يمكن، ثم ينتقل إلى التي بعدها. اكتب برنامجًا يطبع كم ورقة وقطعة دفع في المجموع. شغّله في محرّر ⁦C#⁩، ثم أدخل العدد الذي طبعه.",
                 "answer": "10",
                 "feedback": {
                   "incorrectFeedback": "إذا حصلت على عدد كبير جدًّا، فقد قسمت المبلغ الكامل 387 على كلّ فئة، ولم تنتقل إلى الباقي.",
@@ -5365,12 +5356,22 @@ const m02: ContentModule = {
             {
               "id": "m02-l05-p04-s01",
               "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه تمارين من إعداد المنصّة، على نمط أسئلة البجروت. ليست أسئلة رسميّة."
+                }
+              ]
+            },
+            {
+              "id": "m02-l05-p04-s02",
+              "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 12: ما المخرَج؟"
             },
             {
-              "id": "m02-l05-p04-s02",
+              "id": "m02-l05-p04-s03",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -5378,7 +5379,7 @@ const m02: ContentModule = {
               "code": "int a = 14, b = 4;\nbool p = a % b == 2;\na /= b;\nb--;\nbool q = a != b;\np = p && q || a + b > 5;\nConsole.WriteLine(p + \" \" + q + \" \" + a + \" \" + b);"
             },
             {
-              "id": "m02-l05-p04-s03",
+              "id": "m02-l05-p04-s04",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -5416,14 +5417,14 @@ const m02: ContentModule = {
               "reviewPageId": "899371-m02-l01-p04"
             },
             {
-              "id": "m02-l05-p04-s04",
+              "id": "m02-l05-p04-s05",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 13: اختر الإجابة"
             },
             {
-              "id": "m02-l05-p04-s05",
+              "id": "m02-l05-p04-s06",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -5431,7 +5432,7 @@ const m02: ContentModule = {
               "code": "int n = int.Parse(Console.ReadLine());\nint x = n / 10;\nint y = n % 10;\nbool answer = x == y;\nConsole.WriteLine(answer);"
             },
             {
-              "id": "m02-l05-p04-s06",
+              "id": "m02-l05-p04-s07",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -5469,14 +5470,14 @@ const m02: ContentModule = {
               "reviewPageId": "899371-m02-l01-p06"
             },
             {
-              "id": "m02-l05-p04-s07",
+              "id": "m02-l05-p04-s08",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 14: اكتب برنامجًا"
             },
             {
-              "id": "m02-l05-p04-s08",
+              "id": "m02-l05-p04-s09",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -5665,7 +5666,7 @@ const m02: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " لا يعمل البرنامج. الحاسوب يحسب "
+                  "text": " لا يعمل البرنامج. لا يعمل البرنامج. المترجم يقرأ "
                 },
                 {
                   "text": "0 < x",
@@ -5673,23 +5674,7 @@ const m02: ContentModule = {
                   "style": "code"
                 },
                 {
-                  "text": " أوّلًا فيحصل على "
-                },
-                {
-                  "text": "True",
-                  "dir": "ltr",
-                  "style": "code"
-                },
-                {
-                  "text": "، ثم لا يستطيع أن يقارن "
-                },
-                {
-                  "text": "True",
-                  "dir": "ltr",
-                  "style": "code"
-                },
-                {
-                  "text": " بالعدد 10."
+                  "text": " أوّلًا، ونتيجته صحيح أو خطأ، وليست عددًا. لذلك يرفض أن يقارنها بالعدد 10."
                 }
               ]
             },
@@ -5964,7 +5949,7 @@ const m02: ContentModule = {
                   "style": "code"
                 },
                 {
-                  "text": "، فيُربط النصّ بالباقي أوّلًا. ثم يحاول الحاسوب أن يقارن نصًّا بالعدد 0، وهذا ممنوع."
+                  "text": "، فيُربط النصّ بالباقي أوّلًا. ويصبح الناتج نصًّا. المترجم يرفض مقارنة نصّ بالعدد 0، فلا يعمل البرنامج."
                 }
               ]
             },
@@ -6402,7 +6387,7 @@ const m02: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
-              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+              "text": "أين تتدرّب على هذه الفكرة لاحقًا؟"
             },
             {
               "id": "m02-l06-p02-s08",
@@ -6410,12 +6395,26 @@ const m02: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك. ما يبدأ بـ «بجروت صيف» هو امتحان رسميّ. الباقي نماذج وامتحانات للتدريب، وليست رسميّة."
                 }
               ]
             },
             {
               "id": "m02-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لا تحلّها الآن.",
+                  "style": "strong"
+                },
+                {
+                  "text": " معظمها يحتاج إلى وحدات لاحقة، مثل العمليّات والمصفوفات. انظر أين تظهر الفكرة، وعُد إليها عندما تنهي الوحدات المطلوبة."
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p02-s10",
               "origin": "teacher-enrichment",
               "type": "list",
               "variant": "plain",

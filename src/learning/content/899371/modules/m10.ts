@@ -250,7 +250,7 @@ const m10: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "int stars = 0;\nfor (int i = 0; i < 3; i++)\n    for (int j = 0; j < 4; j++)\n        stars++;   // هنا نطبع نجمة\nConsole.WriteLine(stars);"
+              "code": "int stars = 0;\nfor (int i = 0; i < 3; i++)\n    for (int j = 0; j < 4; j++)\n        stars++;\nConsole.WriteLine(stars);"
             },
             {
               "id": "m10-l00-p02-s12",
@@ -259,7 +259,7 @@ const m10: ContentModule = {
               "studyEligible": false,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "كم مرّة تُطبع النجمة؟",
+                "prompt": "ماذا يطبع المقطع؟",
                 "options": [
                   {
                     "id": "a",
@@ -7114,7 +7114,14 @@ const m10: ContentModule = {
                 "ltr",
                 "ltr",
                 "ltr"
-              ]
+              ],
+              "feedback": {
+                "hints": [
+                  "انزل في العمود ⁦j⁩: اطرح عدد الصفّ 1 من عدد الصفّ 0.",
+                  "إذا كان الفرق 0، فلا يزيد أيّ عدّاد."
+                ],
+                "explanation": "نمرّ على الأعمدة بحلقة واحدة، ونقارن عنصرين من العمود نفسه. عند التعادل لا يتغيّر أيّ عدّاد."
+              }
             },
             {
               "id": "m10-l05-p02-s05",
@@ -7182,7 +7189,7 @@ const m10: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "int[,] t = { { -5, -2 }, { -9, -7 } };\nint max = 0;                                 // 1\nfor (int i = 0; i < t.GetLength(0); i++)     // 2\n    for (int j = 0; j < t.GetLength(1); j++) // 3\n        if (t[i, j] > max)                   // 4\n            max = t[i, j];\nConsole.WriteLine(max);"
+              "code": "int[,] t = { { 4, 4, 7 }, { 5, 2, 2 } };\nint pairs = 0;                               // 1\nfor (int i = 0; i < t.GetLength(0); i++)     // 2\n    for (int j = 0; j < t.GetLength(1); j++) // 3\n        if (t[i, j] == t[i, j + 1])          // 4\n            pairs++;\nConsole.WriteLine(pairs);"
             },
             {
               "id": "m10-l05-p02-s10",
@@ -7191,36 +7198,36 @@ const m10: ContentModule = {
               "studyEligible": false,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "أرادت سلمى أن تطبع أعلى درجة حرارة في الجدول، فطبع البرنامج 0. في أيّ سطر الخطأ؟",
+                "prompt": "أرادت سلمى أن تعدّ كم مرّة يتساوى عنصران متجاوران في الصفّ نفسه. البرنامج يتوقّف ولا يطبع شيئًا. في أيّ سطر الخطأ؟",
                 "options": [
                   {
                     "id": "a",
-                    "text": "في السطر 1: يجب أن نبدأ بـ ⁦t[0, 0]⁩",
+                    "text": "في السطر 3: يجب أن ينتهي ⁦j⁩ قبل العمود الأخير",
                     "correct": true
                   },
                   {
                     "id": "b",
-                    "text": "في السطر 4: يجب أن نكتب ⁦<⁩ بدل ⁦>⁩"
+                    "text": "في السطر 4: يجب أن نكتب ⁦t[i + 1, j]⁩"
                   },
                   {
                     "id": "c",
-                    "text": "في السطر 3: يجب أن يبدأ ⁦j⁩ من 1"
+                    "text": "في السطر 1: يجب أن نبدأ من 1"
                   },
                   {
                     "id": "d",
-                    "text": "في السطر 2: يجب أن نكتب ⁦GetLength(1)⁩"
+                    "text": "في السطر 2: يجب أن ينتهي ⁦i⁩ قبل الصفّ الأخير"
                   }
                 ],
                 "feedback": {
-                  "incorrectFeedback": "الحلقتان تمرّان على كلّ العناصر. فكّر في القيمة التي بدأنا بها.",
+                  "incorrectFeedback": "عوّض في السطر 4 أكبر قيمة يصل إليها ⁦j⁩، وافحص هل العمود موجود.",
                   "hints": [
-                    "هل العدد 0 موجود أصلًا في الجدول؟ من أين جاء؟",
-                    "افحص الشرط مع أوّل عنصر: هل ⁦-5 > 0⁩؟"
+                    "أيّ عمود نقرأ في ⁦t[i, j + 1]⁩ عندما يكون ⁦j⁩ في العمود الأخير؟",
+                    "في كلّ صفّ 3 عناصر، لكن فيه زوجان متجاوران فقط."
                   ],
-                  "explanation": "كلّ الدرجات سالبة، فلا يوجد عنصر أكبر من 0 ولا يتغيّر ⁦max⁩ أبدًا. عندما نبدأ بعنصر من المصفوفة ⁦t[0, 0]⁩ نحصل على النتيجة الصحيحة. حدود الحلقتين والشرط ⁦>⁩ سليمة."
+                  "explanation": "عندما ⁦j = 2⁩ نقرأ العمود 3، وهو غير موجود. نكتب ⁦j < t.GetLength(1) - 1⁩، فيطبع البرنامج 2. الصفوف كلّها يجب أن تُفحص، لذلك السطر 2 سليم. و ⁦t[i + 1, j]⁩ هو العنصر الذي تحت، لا الذي بجانبه."
                 }
               },
-              "reviewPageId": "899371-m09-l01-p04"
+              "reviewPageId": "899371-m10-l01-p04"
             },
             {
               "id": "m10-l05-p02-s11",
@@ -7332,12 +7339,12 @@ const m10: ContentModule = {
                 "prompt": "ماذا يطبع المقطع؟",
                 "answer": "3",
                 "feedback": {
-                  "incorrectFeedback": "انتبه: الصفر ليس أكبر من الصفر، فلا تعدّ خانات القطر.",
+                  "incorrectFeedback": "انتبه: الصفر ليس أكبر من الصفر، فلا تعدّ الخانات التي رقم صفّها يساوي رقم عمودها.",
                   "hints": [
                     "ارسم جدولًا من 3 صفوف و 4 أعمدة، واملأ كلّ خانة برقم صفّها ناقص رقم عمودها.",
                     "متى يكون ⁦i - j⁩ موجبًا؟ عندما يكون رقم الصفّ أكبر من رقم العمود."
                   ],
-                  "explanation": "الخانات التي رقم صفّها أكبر من رقم عمودها هي ⁦[1, 0]⁩ و ⁦[2, 0]⁩ و ⁦[2, 1]⁩. هذه 3 خانات تحت القطر الرئيسيّ. على القطر القيمة 0، وفوقه القيم سالبة."
+                  "explanation": "الخانات التي رقم صفّها أكبر من رقم عمودها هي ⁦[1, 0]⁩ و ⁦[2, 0]⁩ و ⁦[2, 1]⁩. هذه 3 خانات. عندما يتساوى الرقمان تكون القيمة 0، وعندما يكون رقم العمود أكبر تكون القيمة سالبة."
                 }
               },
               "reviewPageId": "899371-m10-l01-p03"
@@ -7440,12 +7447,22 @@ const m10: ContentModule = {
             {
               "id": "m10-l05-p04-s01",
               "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه تمارين من إعداد المنصّة، على نمط أسئلة البجروت. ليست أسئلة رسميّة."
+                }
+              ]
+            },
+            {
+              "id": "m10-l05-p04-s02",
+              "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 12: ما المخرَج؟"
             },
             {
-              "id": "m10-l05-p04-s02",
+              "id": "m10-l05-p04-s03",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -7453,7 +7470,7 @@ const m10: ContentModule = {
               "code": "static int What(int[,] a, int k)\n{\n    int s = 0;\n    for (int i = 0; i < a.GetLength(0); i++)\n        for (int j = 0; j < a.GetLength(1); j++)\n            if (i + j == k)\n                s += a[i, j];\n    return s;\n}\nstatic void Main()\n{\n    int[,] a = { { 1, 2, 3, 4 }, { 5, 6, 7, 8 }, { 9, 10, 11, 12 } };\n    Console.WriteLine(What(a, 3));\n}"
             },
             {
-              "id": "m10-l05-p04-s03",
+              "id": "m10-l05-p04-s04",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -7491,14 +7508,14 @@ const m10: ContentModule = {
               "reviewPageId": "899371-m10-l01-p07"
             },
             {
-              "id": "m10-l05-p04-s04",
+              "id": "m10-l05-p04-s05",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 13: اختر الإجابة"
             },
             {
-              "id": "m10-l05-p04-s05",
+              "id": "m10-l05-p04-s06",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -7506,7 +7523,7 @@ const m10: ContentModule = {
               "code": "static bool Secret(int[,] m)\n{\n    for (int i = 0; i < m.GetLength(0); i++)\n        for (int j = 0; j < m.GetLength(1); j++)\n            if (m[i, j] != m[j, i])\n                return false;\n    return true;\n}"
             },
             {
-              "id": "m10-l05-p04-s06",
+              "id": "m10-l05-p04-s07",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -7544,14 +7561,14 @@ const m10: ContentModule = {
               "reviewPageId": "899371-m10-l01-p03"
             },
             {
-              "id": "m10-l05-p04-s07",
+              "id": "m10-l05-p04-s08",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 14: اكتب برنامجًا"
             },
             {
-              "id": "m10-l05-p04-s08",
+              "id": "m10-l05-p04-s09",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -8335,7 +8352,7 @@ const m10: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
-              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+              "text": "أين تتدرّب على هذه الفكرة لاحقًا؟"
             },
             {
               "id": "m10-l06-p02-s08",
@@ -8343,12 +8360,26 @@ const m10: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك. ما يبدأ بـ «بجروت صيف» هو امتحان رسميّ. الباقي نماذج وامتحانات للتدريب، وليست رسميّة."
                 }
               ]
             },
             {
               "id": "m10-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لا تحلّها الآن.",
+                  "style": "strong"
+                },
+                {
+                  "text": " معظمها يحتاج إلى وحدات لاحقة، مثل العمليّات والمصفوفات. انظر أين تظهر الفكرة، وعُد إليها عندما تنهي الوحدات المطلوبة."
+                }
+              ]
+            },
+            {
+              "id": "m10-l06-p02-s10",
               "origin": "teacher-enrichment",
               "type": "list",
               "variant": "plain",
@@ -8385,7 +8416,7 @@ const m10: ContentModule = {
                       "style": "strong"
                     },
                     {
-                      "text": " فحص عنصرين متجاورين، والانتباه إلى حدود الحلقة"
+                      "text": " فحص رمزين متجاورين في نصّ. السؤال ليس عن مصفوفة ثنائيّة البعد، لكنّ فكرة حدود الحلقة هي نفسها"
                     }
                   ]
                 }

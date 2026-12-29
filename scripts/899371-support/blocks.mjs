@@ -38,9 +38,9 @@ function shuffled(n, seed) {
 /** One exercise → its blocks (no ids yet). `seed`: its place, so a re-run never moves an option. */
 export function exercise(it, seed) {
   if (!TYPES[it.type]) throw new Error(seed + ": unknown type " + it.type);
-  if (!it.why?.trim() || (it.type !== "trace" && it.hints?.length !== 2)) throw new Error(seed + ": an exercise needs its explanation and two hints");
+  if (!it.why?.trim() || (it.hints?.length !== 2)) throw new Error(seed + ": an exercise needs its explanation and two hints");
   const shown = it.code ? [code(it.code)] : [];
-  if (it.type === "trace") return [text(it.ask), ...shown, enr({ type: "practice-table", studyEligible: false, headers: it.headers, rows: it.rows.map(r => r.map(c => (typeof c === "string" ? c : { kind: "select", options: c.options, key: c.key }))), columnDirs: it.headers.map(() => "ltr") })];
+  if (it.type === "trace") return [text(it.ask), ...shown, enr({ type: "practice-table", studyEligible: false, headers: it.headers, rows: it.rows.map(r => r.map(c => (typeof c === "string" ? c : { kind: "select", options: c.options, key: c.key }))), columnDirs: it.headers.map(() => "ltr"), feedback: { hints: it.hints.map(plain), explanation: plain(dedent(it.why)) } })];
   const solution = it.solution ? "\n\n### الحل المقترح: برنامج كامل\n" + plain(it.solution.idea) + "\n" + fence(it.solution.code) : "";
   const feedback = { incorrectFeedback: plain(it.wrong ?? "راجع التلميح، ثم حاول مرّة أخرى."), hints: it.hints.map(plain), explanation: plain(dedent(it.why)) + solution };
   const prompt = plain(it.ask);
@@ -92,12 +92,13 @@ export function supportPages(mNN, s, titles) {
       list(s.summary.points, "checklist"),
       heading("المصطلحات"), table(["المصطلح", "في الكود أو بالإنجليزية", "المعنى"], s.summary.terms.map(([a, b, c]) => [plain(a), b, plain(c)]), ["rtl", "ltr", "rtl"]),
       heading("نصائح لكتابة الحل"), list(s.summary.tips, "plain"),
-      heading("أين تجد هذه الفكرة في امتحانات البجروت؟"), text("هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"), list(s.summary.bagrut.map(([exam, q, why]) => "**" + exam + "، " + q + ":** " + why), "plain"),
+      heading("أين تتدرّب على هذه الفكرة لاحقًا؟"), text("هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك. ما يبدأ بـ «بجروت صيف» هو امتحان رسميّ. الباقي نماذج وامتحانات للتدريب، وليست رسميّة."),
+      ...(Number(mNN.slice(1)) < 11 ? [text("**لا تحلّها الآن.** معظمها يحتاج إلى وحدات لاحقة، مثل العمليّات والمصفوفات. انظر أين تظهر الفكرة، وعُد إليها عندما تنهي الوحدات المطلوبة.")] : []), list(s.summary.bagrut.map(([exam, q, why]) => "**" + exam + "، " + q + ":** " + why), "plain"),
     ] },
   ];
   if (s.levels.length !== 4) throw new Error(mNN + ": four levels of exercises");
   let n = 0;
-  const levels = s.levels.map((items, i) => ({ title: "المستوى " + (i + 1) + ": " + LEVEL_NAMES[i], layout: "practice", blocks: items.flatMap(it => [heading("تمرين " + ++n + ": " + TYPES[it.type]), ...exercise(it, mNN + "-x" + n)]) }));
+  const levels = s.levels.map((items, i) => ({ title: "المستوى " + (i + 1) + ": " + LEVEL_NAMES[i], layout: "practice", blocks: [...(i === 3 ? [text("هذه تمارين من إعداد المنصّة، على نمط أسئلة البجروت. ليست أسئلة رسميّة.")] : []), ...items.flatMap(it => [heading("تمرين " + ++n + ": " + TYPES[it.type]), ...exercise(it, mNN + "-x" + n)])] }));
   return { start: { title: "قبل أن تبدأ الوحدة", blocks: start }, examples, levels, review };
 }
 

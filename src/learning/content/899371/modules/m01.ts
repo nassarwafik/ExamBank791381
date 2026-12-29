@@ -4381,7 +4381,14 @@ const m01: ContentModule = {
                 "ltr",
                 "ltr",
                 "ltr"
-              ]
+              ],
+              "feedback": {
+                "hints": [
+                  "ابدأ من السطر 1، وانقل إلى كلّ صفّ القيم التي لم تتغيّر.",
+                  "في السطر 3 استعمل قيمة ⁦x⁩ الجديدة، لا 10."
+                ],
+                "explanation": "كلّ سطر يغيّر متغيّرًا واحدًا فقط، وهو الذي على يسار ⁦=⁩. الحساب يستعمل آخر قيمة لكلّ متغيّر."
+              }
             },
             {
               "id": "m01-l05-p02-s05",
@@ -4503,7 +4510,7 @@ const m01: ContentModule = {
               "studyEligible": false,
               "question": {
                 "kind": "ordering",
-                "prompt": "رتّب أسطر برنامج يقرأ ساعات العمل، ويحسب الأجر (40 شيكل للساعة)، ثم يخصم منه الضريبة (عُشر الأجر)، ويطبع ما يبقى.",
+                "prompt": "رتّب أسطر برنامج يقرأ ساعات العمل، ويحسب الأجر (40 شيكلًا للساعة)، ثم يخصم منه الضريبة (عُشر الأجر)، ويطبع ما يبقى.",
                 "items": [
                   {
                     "id": "s1",
@@ -4666,7 +4673,7 @@ const m01: ContentModule = {
               "studyEligible": false,
               "question": {
                 "kind": "shortInput",
-                "prompt": "اشترى كريم 3 دفاتر، سعر الدفتر 4.5 شيكل، و 3 أقلام، سعر القلم 1.25 شيكل. دفع بورقة 50 شيكل. اكتب برنامجًا يحسب كم يعود إليه ويطبعه. شغّله في محرّر ⁦C#⁩، ثم أدخل العدد الذي طبعه.",
+                "prompt": "اشترى كريم 3 دفاتر، سعر الدفتر 4.5 شيكل، و 3 أقلام، سعر القلم 1.25 شيكل. دفع بورقة 50 شيكلًا. اكتب برنامجًا يحسب كم يعود إليه ويطبعه. شغّله في محرّر ⁦C#⁩، ثم أدخل العدد الذي طبعه.",
                 "answer": "32.75",
                 "feedback": {
                   "incorrectFeedback": "إذا حصلت على 17.25، فقد طبعت الثمن لا ما يعود. وإذا أعطى المترجم خطأ، فافحص أنواع المتغيّرات.",
@@ -4697,12 +4704,22 @@ const m01: ContentModule = {
             {
               "id": "m01-l05-p04-s01",
               "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه تمارين من إعداد المنصّة، على نمط أسئلة البجروت. ليست أسئلة رسميّة."
+                }
+              ]
+            },
+            {
+              "id": "m01-l05-p04-s02",
+              "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 12: ما المخرَج؟"
             },
             {
-              "id": "m01-l05-p04-s02",
+              "id": "m01-l05-p04-s03",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -4710,7 +4727,7 @@ const m01: ContentModule = {
               "code": "int a = 4, b = 7;\nint c = a * b;\na = c - b;\nb = a - c;\nc = a + b;\nConsole.WriteLine(a + \" \" + b + \" \" + c);"
             },
             {
-              "id": "m01-l05-p04-s03",
+              "id": "m01-l05-p04-s04",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -4748,14 +4765,14 @@ const m01: ContentModule = {
               "reviewPageId": "899371-m01-l01-p04"
             },
             {
-              "id": "m01-l05-p04-s04",
+              "id": "m01-l05-p04-s05",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 13: اختر الإجابة"
             },
             {
-              "id": "m01-l05-p04-s05",
+              "id": "m01-l05-p04-s06",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -4763,7 +4780,7 @@ const m01: ContentModule = {
               "code": "int x = int.Parse(Console.ReadLine());\nint y = int.Parse(Console.ReadLine());\nx = x + y;\ny = x - y;\nx = x - y;\nConsole.WriteLine(x + \" \" + y);"
             },
             {
-              "id": "m01-l05-p04-s06",
+              "id": "m01-l05-p04-s07",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -4801,14 +4818,14 @@ const m01: ContentModule = {
               "reviewPageId": "899371-m01-l01-p07"
             },
             {
-              "id": "m01-l05-p04-s07",
+              "id": "m01-l05-p04-s08",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 14: اكتب برنامجًا"
             },
             {
-              "id": "m01-l05-p04-s08",
+              "id": "m01-l05-p04-s09",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -5534,7 +5551,7 @@ const m01: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
-              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+              "text": "أين تتدرّب على هذه الفكرة لاحقًا؟"
             },
             {
               "id": "m01-l06-p02-s08",
@@ -5542,12 +5559,26 @@ const m01: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك. ما يبدأ بـ «بجروت صيف» هو امتحان رسميّ. الباقي نماذج وامتحانات للتدريب، وليست رسميّة."
                 }
               ]
             },
             {
               "id": "m01-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لا تحلّها الآن.",
+                  "style": "strong"
+                },
+                {
+                  "text": " معظمها يحتاج إلى وحدات لاحقة، مثل العمليّات والمصفوفات. انظر أين تظهر الفكرة، وعُد إليها عندما تنهي الوحدات المطلوبة."
+                }
+              ]
+            },
+            {
+              "id": "m01-l06-p02-s10",
               "origin": "teacher-enrichment",
               "type": "list",
               "variant": "plain",

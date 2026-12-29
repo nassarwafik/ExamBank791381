@@ -2997,7 +2997,7 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
-              "text": "مثال 3 (متقدّم): كم يومًا في شباط؟"
+              "text": "مثال 3 (متقدّم): كم يومًا في الشهر؟"
             },
             {
               "id": "m04-l01-p11-s02",
@@ -3005,7 +3005,15 @@ const m04: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "السنة كبيسة إذا كانت تقبل القسمة على 4 ولا تقبل القسمة على 100. وهي كبيسة أيضًا إذا كانت تقبل القسمة على 400. نقرأ سنة، ونطبع عدد أيّام شباط فيها: 29 في السنة الكبيسة، و 28 في غيرها."
+                  "text": "نقرأ رقم شهر في سنة عاديّة، ونطبع عدد أيّامه. شباط (2) فيه 28 يومًا. الأشهر 4 و 6 و 9 و 11 فيها 30 يومًا. باقي الأشهر فيها 31 يومًا. إذا لم يكن الرقم بين 1 و 12، نطبع "
+                },
+                {
+                  "text": "Error",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
                 }
               ]
             },
@@ -3015,7 +3023,7 @@ const m04: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "int year = int.Parse(Console.ReadLine());\nint days = 28;\nif ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)\n    days = 29;\nConsole.WriteLine(days);"
+              "code": "int month = int.Parse(Console.ReadLine());\nif (month < 1 || month > 12)\n    Console.WriteLine(\"Error\");\nelse if (month == 2)\n    Console.WriteLine(28);\nelse if (month == 4 || month == 6 || month == 9 || month == 11)\n    Console.WriteLine(30);\nelse\n    Console.WriteLine(31);"
             },
             {
               "id": "m04-l01-p11-s04",
@@ -3034,23 +3042,7 @@ const m04: ContentModule = {
                   "id": "i1",
                   "text": [
                     {
-                      "text": "نبدأ بالحالة العاديّة: "
-                    },
-                    {
-                      "text": "days = 28",
-                      "dir": "ltr",
-                      "style": "code"
-                    },
-                    {
-                      "text": ". لذلك لا نحتاج إلى "
-                    },
-                    {
-                      "text": "else",
-                      "dir": "ltr",
-                      "style": "code"
-                    },
-                    {
-                      "text": "."
+                      "text": "نفحص الرقم الخاطئ أوّلًا. بعد هذا السطر نعرف أنّ الشهر بين 1 و 12."
                     }
                   ]
                 },
@@ -3058,26 +3050,42 @@ const m04: ContentModule = {
                   "id": "i2",
                   "text": [
                     {
-                      "text": "نترجم الكلام إلى رموز: «ولا تقبل» تصبح "
-                    },
+                      "text": "شباط حالة خاصّة، فله شرط وحده."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
                     {
-                      "text": "&&",
-                      "dir": "ltr",
-                      "style": "code"
-                    },
-                    {
-                      "text": " مع "
-                    },
-                    {
-                      "text": "!=",
-                      "dir": "ltr",
-                      "style": "code"
-                    },
-                    {
-                      "text": "، و «أيضًا إذا» تصبح "
+                      "text": "أربعة أشهر لها النتيجة نفسها، فنجمعها في شرط واحد بواسطة "
                     },
                     {
                       "text": "||",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". يكفي أن يتحقّق جزء واحد."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "يجب أن نكتب "
+                    },
+                    {
+                      "text": "month ==",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " في كلّ جزء. لا يمكن أن نكتب "
+                    },
+                    {
+                      "text": "month == 4 || 6",
                       "dir": "ltr",
                       "style": "code"
                     },
@@ -3087,26 +3095,18 @@ const m04: ContentModule = {
                   ]
                 },
                 {
-                  "id": "i3",
-                  "text": [
-                    {
-                      "text": "الأقواس الداخليّة توضّح أنّ الشرطين الأوّلين يعملان معًا."
-                    }
-                  ]
-                },
-                {
-                  "id": "i4",
-                  "text": [
-                    {
-                      "text": "سنة 1900 تقبل القسمة على 4، لكنّها تقبل القسمة على 100 أيضًا. إذن الجزء الأوّل غير صحيح."
-                    }
-                  ]
-                },
-                {
                   "id": "i5",
                   "text": [
                     {
-                      "text": "وهي لا تقبل القسمة على 400، فالجزء الثاني غير صحيح أيضًا. يبقى العدد 28."
+                      "text": "في "
+                    },
+                    {
+                      "text": "else",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " الأخيرة لا نكتب شرطًا: كلّ شهر وصل إلى هنا فيه 31 يومًا."
                     }
                   ]
                 }
@@ -3116,42 +3116,42 @@ const m04: ContentModule = {
               "id": "m04-l01-p11-s06",
               "origin": "teacher-enrichment",
               "type": "table",
-              "caption": "جدول المتابعة لأربع سنوات",
+              "caption": "جدول المتابعة لأربعة أشهر",
               "headers": [
-                "year",
-                "year % 4 == 0",
-                "year % 100 != 0",
-                "year % 400 == 0",
-                "days"
+                "month",
+                "< 1 || > 12",
+                "== 2",
+                "4, 6, 9, 11",
+                "output"
               ],
               "rows": [
                 [
-                  "2024",
-                  "True",
-                  "True",
+                  "9",
                   "False",
-                  "29"
+                  "False",
+                  "True",
+                  "30"
                 ],
                 [
-                  "1900",
+                  "2",
+                  "False",
                   "True",
-                  "False",
-                  "False",
+                  "-",
                   "28"
                 ],
                 [
-                  "2000",
+                  "13",
                   "True",
-                  "False",
-                  "True",
-                  "29"
+                  "-",
+                  "-",
+                  "Error"
                 ],
                 [
-                  "2026",
+                  "7",
                   "False",
-                  "True",
                   "False",
-                  "28"
+                  "False",
+                  "31"
                 ]
               ],
               "columnDirs": [
@@ -3167,7 +3167,7 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 4,
-              "text": "المخرَج عند إدخال ⁦1900⁩"
+              "text": "المخرَج عند إدخال ⁦9⁩"
             },
             {
               "id": "m04-l01-p11-s08",
@@ -3175,7 +3175,7 @@ const m04: ContentModule = {
               "type": "code",
               "language": "text",
               "dir": "ltr",
-              "code": "28"
+              "code": "30"
             },
             {
               "id": "m04-l01-p11-s09",
@@ -3185,15 +3185,15 @@ const m04: ContentModule = {
               "title": "جرّب وغيّر",
               "spans": [
                 {
-                  "text": "أدخل السنة التي ولدت فيها. ثم احذف الجزء "
+                  "text": "انقل فحص "
                 },
                 {
-                  "text": "|| year % 400 == 0",
+                  "text": "Error",
                   "dir": "ltr",
                   "style": "code"
                 },
                 {
-                  "text": " وأدخل 2000. ماذا تغيّر؟"
+                  "text": " إلى آخر البرنامج، بعد فحص الأشهر، وأدخل 13. ماذا يُطبع؟ لماذا وضعناه أوّلًا؟"
                 }
               ]
             }
@@ -5773,7 +5773,14 @@ const m04: ContentModule = {
                 "ltr",
                 "ltr",
                 "ltr"
-              ]
+              ],
+              "feedback": {
+                "hints": [
+                  "كلّ ⁦if⁩ هنا مستقلّة. نفحصها كلّها بالترتيب.",
+                  "في الشرط الثاني قارن بالقيمة الجديدة لـ ⁦a⁩، لا بـ 14."
+                ],
+                "explanation": "كلّ شرط يُفحص بالقيم الجديدة. الشرط الثالث يقارن 5 بـ 4، فينفَّذ ⁦else⁩."
+              }
             },
             {
               "id": "m04-l05-p02-s08",
@@ -5978,7 +5985,7 @@ const m04: ContentModule = {
               "studyEligible": false,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "يُسمح بركوب القطار الجبليّ لمن عمره 12 أو أكثر وطوله 140 أو أكثر. البرنامج طبع ⁦Yes⁩ لطفل عمره 15 وطوله 130. أيّ تغيير يصلحه؟",
+                "prompt": "يُسمح بركوب قطار الملاهي السريع لمن عمره 12 أو أكثر وطوله 140 أو أكثر. البرنامج طبع ⁦Yes⁩ لطفل عمره 15 وطوله 130. أيّ تغيير يصلحه؟",
                 "options": [
                   {
                     "id": "a",
@@ -6023,10 +6030,10 @@ const m04: ContentModule = {
               "studyEligible": false,
               "question": {
                 "kind": "shortInput",
-                "prompt": "أجرة سيّارة الأجرة: 12 شيكلًا عند الصعود. لكلّ كيلومتر من أوّل 10 كيلومترات ندفع 4 شواقل، ولكلّ كيلومتر بعدها 3 شواقل. إذا كان المجموع أكبر من 100، نحصل على خصم 10% من كلّ المبلغ. اكتب برنامجًا يقرأ عدد الكيلومترات (عدد صحيح) ويطبع المبلغ. مثلًا: لمسافة 6 كيلومترات يُطبع 36. ماذا يُطبع لمسافة 35 كيلومترًا؟",
+                "prompt": "أجرة سيّارة الأجرة: 12 شيكلًا عند الصعود. لكلّ كيلومتر من أوّل 10 كيلومترات ندفع 4 شواكل، ولكلّ كيلومتر بعدها 3 شواكل. إذا كان المجموع أكبر من 100، نحصل على خصم 10% من كلّ المبلغ. اكتب برنامجًا يقرأ عدد الكيلومترات (عدد صحيح) ويطبع المبلغ. مثلًا: لمسافة 6 كيلومترات يُطبع 36. ماذا يُطبع لمسافة 35 كيلومترًا؟",
                 "answer": "114.3",
                 "feedback": {
-                  "incorrectFeedback": "إذا حصلت على 127، فقد نسيت الخصم. وإذا حصلت على 136.8، فقد حسبت 4 شواقل لكلّ الكيلومترات.",
+                  "incorrectFeedback": "إذا حصلت على 127، فقد نسيت الخصم. وإذا حصلت على 136.8، فقد حسبت 4 شواكل لكلّ الكيلومترات.",
                   "hints": [
                     "تحتاج إلى جملتي شرط منفصلتين: واحدة لحساب المبلغ، وواحدة للخصم.",
                     "المسافة التي بعد أوّل 10 كيلومترات هي ⁦km - 10⁩. والخصم يغيّر المبلغ، فاحفظه في متغيّر من نوع ⁦double⁩."
@@ -6054,12 +6061,22 @@ const m04: ContentModule = {
             {
               "id": "m04-l05-p04-s01",
               "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه تمارين من إعداد المنصّة، على نمط أسئلة البجروت. ليست أسئلة رسميّة."
+                }
+              ]
+            },
+            {
+              "id": "m04-l05-p04-s02",
+              "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 12: ما المخرَج؟"
             },
             {
-              "id": "m04-l05-p04-s02",
+              "id": "m04-l05-p04-s03",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -6067,7 +6084,7 @@ const m04: ContentModule = {
               "code": "int a = 17, b = 5, c = 0;\nif (a / b == 3)\n    c = a % b;\nif (c > 2 || a > 15)\n{\n    a = a - c * b;\n    b = b + c;\n}\nif (!(a != b))\n    c = c + a;\nelse\n    c = c - b;\nConsole.WriteLine(a + \",\" + b + \",\" + c);"
             },
             {
-              "id": "m04-l05-p04-s03",
+              "id": "m04-l05-p04-s04",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -6105,14 +6122,14 @@ const m04: ContentModule = {
               "reviewPageId": "899371-m04-l01-p03"
             },
             {
-              "id": "m04-l05-p04-s04",
+              "id": "m04-l05-p04-s05",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 13: اختر الإجابة"
             },
             {
-              "id": "m04-l05-p04-s05",
+              "id": "m04-l05-p04-s06",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -6120,7 +6137,7 @@ const m04: ContentModule = {
               "code": "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nint c = int.Parse(Console.ReadLine());\nint x = a;\nif (b < x)\n    x = b;\nif (c < x)\n    x = c;\nif (x > 0)\n    Console.WriteLine(\"Yes\");\nelse\n    Console.WriteLine(\"No\");"
             },
             {
-              "id": "m04-l05-p04-s06",
+              "id": "m04-l05-p04-s07",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -6158,20 +6175,20 @@ const m04: ContentModule = {
               "reviewPageId": "899371-m04-l01-p09"
             },
             {
-              "id": "m04-l05-p04-s07",
+              "id": "m04-l05-p04-s08",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 14: اكتب برنامجًا"
             },
             {
-              "id": "m04-l05-p04-s08",
+              "id": "m04-l05-p04-s09",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
               "question": {
                 "kind": "shortInput",
-                "prompt": "قسيمة شراء عليها رمز من أربع منازل. العدد ⁦first⁩ مكوّن من أوّل منزلتين، والعدد ⁦last⁩ مكوّن من آخر منزلتين. القسيمة صالحة إذا كان ⁦first⁩ أصغر من ⁦last⁩، والرمز لا يقبل القسمة على 5. قيمة القسيمة غير الصالحة 0. قيمة القسيمة الصالحة هي مجموع العددين، لكن إذا كان المجموع أكبر من 100، فالقيمة هي نصف المجموع. مثلًا: الرمز 1236 يعطي 48، والرمز 3712 يعطي 0. اكتب برنامجًا يقرأ الرمز ويطبع قيمة القسيمة. ماذا يُطبع للرمز 4389؟",
+                "prompt": "قسيمة شراء عليها رمز من أربع منازل. العدد ⁦first⁩ مكوّن من أوّل منزلتين، والعدد ⁦last⁩ مكوّن من آخر منزلتين. القسيمة صالحة إذا كان ⁦first⁩ أصغر من ⁦last⁩، والرمز لا يقبل القسمة على 5. قيمة القسيمة غير الصالحة 0. قيمة القسيمة الصالحة هي مجموع العددين، لكن إذا كان المجموع أكبر من 100، فالقيمة هي نصف المجموع (قسمة صحيحة). مثلًا: الرمز 1236 يعطي 48، والرمز 3712 يعطي 0. اكتب برنامجًا يقرأ الرمز ويطبع قيمة القسيمة. ماذا يُطبع للرمز 4389؟",
                 "answer": "66",
                 "feedback": {
                   "incorrectFeedback": "إذا حصلت على 132، فقد نسيت الفحص الأخير. وإذا حصلت على 0، فراجع شرط الصلاحيّة.",
@@ -6532,7 +6549,7 @@ const m04: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " لا يعمل البرنامج. الحاسوب يحسب "
+                  "text": " لا يعمل البرنامج. المترجم يقرأ "
                 },
                 {
                   "text": "18 <= age",
@@ -7011,7 +7028,7 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
-              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+              "text": "أين تتدرّب على هذه الفكرة لاحقًا؟"
             },
             {
               "id": "m04-l06-p02-s08",
@@ -7019,12 +7036,26 @@ const m04: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك. ما يبدأ بـ «بجروت صيف» هو امتحان رسميّ. الباقي نماذج وامتحانات للتدريب، وليست رسميّة."
                 }
               ]
             },
             {
               "id": "m04-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لا تحلّها الآن.",
+                  "style": "strong"
+                },
+                {
+                  "text": " معظمها يحتاج إلى وحدات لاحقة، مثل العمليّات والمصفوفات. انظر أين تظهر الفكرة، وعُد إليها عندما تنهي الوحدات المطلوبة."
+                }
+              ]
+            },
+            {
+              "id": "m04-l06-p02-s10",
               "origin": "teacher-enrichment",
               "type": "list",
               "variant": "plain",

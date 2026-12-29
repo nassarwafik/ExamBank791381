@@ -2737,6 +2737,22 @@ const m11: ContentModule = {
                   "id": "i5",
                   "text": [
                     {
+                      "text": "الجزء "
+                    },
+                    {
+                      "text": "n <= 0",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يرفض عددًا سالبًا أو صفرًا، لأنّه لا توجد مجموعة كهذه."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
                       "text": "لا توجد "
                     },
                     {
@@ -7230,7 +7246,14 @@ const m11: ContentModule = {
                 "ltr",
                 "ltr",
                 "ltr"
-              ]
+              ],
+              "feedback": {
+                "hints": [
+                  "احسب ⁦next⁩ من قيمة ⁦floor⁩ في الصفّ السابق.",
+                  "إذا كان ⁦next⁩ خارج 0 إلى 5، يبقى ⁦floor⁩ كما كان."
+                ],
+                "explanation": "⁦next⁩ متغيّر محلّيّ يُحسب في كلّ استدعاء. الحقل ⁦floor⁩ يتغيّر فقط إذا كان الطابق الجديد موجودًا، ويتذكّر قيمته بين استدعاء واستدعاء."
+              }
             },
             {
               "id": "m11-l05-p02-s05",
@@ -7280,7 +7303,7 @@ const m11: ContentModule = {
                     "أيّ قيمة نفحص: القيمة الجديدة أم القيمة القديمة المحفوظة في الكائن؟",
                     "جرّب 200 في كلّ شرط، ثم جرّب 130."
                   ],
-                  "explanation": "نفحص البارامتر ⁦speed⁩، ويجب أن يتحقّق الجزءان معًا. مع ⁦||⁩ تمرّ كلّ الأعداد، حتى 200. ⁦this.speed⁩ هو القيمة القديمة، وهي سليمة دائمًا، فتمرّ أيضًا قيمة خاطئة. والخيار الأخير يرفض 0 و 130."
+                  "explanation": "نفحص البارامتر ⁦speed⁩، ويجب أن يتحقّق الجزءان معًا. مع ⁦||⁩ تمرّ كلّ الأعداد، حتى 200. ⁦this.speed⁩ هو القيمة القديمة، وهي 0 في البداية. لذلك يتحقّق الشرط، وتُحفظ حتى القيمة 200. والخيار الأخير يرفض 0 و 130."
                 }
               },
               "reviewPageId": "899371-m11-l01-p02"
@@ -7328,7 +7351,7 @@ const m11: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "incorrectFeedback": "الحقول والعمليّة ⁦GetMl⁩ مكتوبة جيّدًا. انظر إلى عناوين الأقسام.",
+                  "incorrectFeedback": "الحقول والعمليّة ⁦GetMl⁩ مكتوبة جيّدًا. انظر إلى السطر الأوّل من المنشئ ومن كلّ عمليّة.",
                   "hints": [
                     "قارن كلّ سطر بالفئات التي رأيتها في الوحدة.",
                     "ما الذي يميّز المنشئ عن أيّ عمليّة أخرى؟ فكّر في أمرين."
@@ -7635,12 +7658,22 @@ const m11: ContentModule = {
             {
               "id": "m11-l05-p04-s01",
               "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه تمارين من إعداد المنصّة، على نمط أسئلة البجروت. ليست أسئلة رسميّة."
+                }
+              ]
+            },
+            {
+              "id": "m11-l05-p04-s02",
+              "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 13: ما المخرَج؟"
             },
             {
-              "id": "m11-l05-p04-s02",
+              "id": "m11-l05-p04-s03",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -7648,7 +7681,7 @@ const m11: ContentModule = {
               "code": "class Player\n{\n    private string name;\n    private int score;\n    public Player(string name, int score)\n    {\n        this.name = name;\n        this.score = score;\n    }\n    public string GetName() { return name; }\n    public int GetScore() { return score; }\n}\nclass Program\n{\n    static void Pass(Player[] arr)\n    {\n        for (int i = 0; i < arr.Length - 1; i++)\n            if (arr[i].GetScore() > arr[i + 1].GetScore())\n            {\n                Player temp = arr[i];\n                arr[i] = arr[i + 1];\n                arr[i + 1] = temp;\n            }\n    }\n    static void Main()\n    {\n        Player[] arr = new Player[4];\n        arr[0] = new Player(\"Dana\", 7);\n        arr[1] = new Player(\"Omar\", 9);\n        arr[2] = new Player(\"Rami\", 4);\n        arr[3] = new Player(\"Lina\", 8);\n        Pass(arr);\n        for (int i = 0; i < arr.Length; i++)\n            Console.Write(arr[i].GetName() + \" \");\n    }\n}"
             },
             {
-              "id": "m11-l05-p04-s03",
+              "id": "m11-l05-p04-s04",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -7686,14 +7719,14 @@ const m11: ContentModule = {
               "reviewPageId": "899371-m11-l01-p03"
             },
             {
-              "id": "m11-l05-p04-s04",
+              "id": "m11-l05-p04-s05",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 14: اختر الإجابة"
             },
             {
-              "id": "m11-l05-p04-s05",
+              "id": "m11-l05-p04-s06",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -7701,7 +7734,7 @@ const m11: ContentModule = {
               "code": "static int Mystery(Player[] arr)\n{\n    int count = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        bool ok = true;\n        for (int j = 0; j < arr.Length; j++)\n            if (arr[j].GetScore() > arr[i].GetScore())\n                ok = false;\n        if (ok)\n            count++;\n    }\n    return count;\n}"
             },
             {
-              "id": "m11-l05-p04-s06",
+              "id": "m11-l05-p04-s07",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -7739,14 +7772,14 @@ const m11: ContentModule = {
               "reviewPageId": "899371-m11-l01-p03"
             },
             {
-              "id": "m11-l05-p04-s07",
+              "id": "m11-l05-p04-s08",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 15: اكتشف الخطأ"
             },
             {
-              "id": "m11-l05-p04-s08",
+              "id": "m11-l05-p04-s09",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -7754,7 +7787,7 @@ const m11: ContentModule = {
               "code": "class Player\n{\n    private string name;\n    private int score;\n    public Player(string name, int score)\n    {\n        this.name = name;\n        this.score = score;\n    }\n    public string GetName() { return name; }\n    public int GetScore() { return score; }\n}\nclass League\n{\n    private Player[] arr;                    // 1\n    private int count;\n    public League(int size)\n    {\n        Player[] arr = new Player[size];     // 2\n        count = 0;\n    }\n    public void Add(Player p)\n    {\n        arr[count] = p;                      // 3\n        count++;                             // 4\n    }\n    public int GetCount() { return count; }\n}\nclass Program\n{\n    static void Main()\n    {\n        League g = new League(4);\n        g.Add(new Player(\"Lina\", 8));\n        Console.WriteLine(g.GetCount());\n    }\n}"
             },
             {
-              "id": "m11-l05-p04-s09",
+              "id": "m11-l05-p04-s10",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -7792,20 +7825,20 @@ const m11: ContentModule = {
               "reviewPageId": "899371-m11-l01-p03"
             },
             {
-              "id": "m11-l05-p04-s10",
+              "id": "m11-l05-p04-s11",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 16: اكتب برنامجًا"
             },
             {
-              "id": "m11-l05-p04-s11",
+              "id": "m11-l05-p04-s12",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
               "question": {
                 "kind": "shortInput",
-                "prompt": "معطاة الفئة ⁦Song⁩ (أغنية) ولها صفتان: ⁦title⁩ من نوع نصّ و ⁦seconds⁩ من نوع صحيح، ولها منشئ وعمليّتا ⁦Get⁩. (أ) اكتب الفئة ⁦Playlist⁩ ولها مصفوفة أغانٍ وعدّاد، ومنشئ يتلقّى أكبر عدد ممكن من الأغاني. (ب) اكتب فيها عمليّة داخليّة ⁦Add⁩ تتلقّى أغنية: إذا امتلأت القائمة أو وُجدت فيها أغنية بالاسم نفسه، تعيد ⁦false⁩ ولا تغيّر شيئًا. خلاف ذلك تضيف الأغنية وتعيد ⁦true⁩. (ج) اكتب عمليّة داخليّة ⁦Total⁩ تعيد مجموع الثواني. في ⁦Main⁩ أنشئ قائمة لـ 4 أغانٍ، وحاول أن تضيف بالترتيب: ⁦A⁩ بطول 200، ثم ⁦B⁩ بطول 150، ثم ⁦A⁩ بطول 90، ثم ⁦C⁩ بطول 240، ثم ⁦D⁩ بطول 180، ثم ⁦E⁩ بطول 300. اطبع ما تعيده ⁦Total⁩. ما العدد؟",
+                "prompt": "اكتب الفئة ⁦Song⁩ (أغنية): لها صفتان، ⁦title⁩ من نوع نصّ و ⁦seconds⁩ من نوع صحيح، ولها منشئ وعمليّتا ⁦Get⁩. (أ) اكتب الفئة ⁦Playlist⁩ ولها مصفوفة أغانٍ وعدّاد، ومنشئ يتلقّى أكبر عدد ممكن من الأغاني. (ب) اكتب فيها عمليّة داخليّة ⁦Add⁩ تتلقّى أغنية: إذا امتلأت القائمة أو وُجدت فيها أغنية بالاسم نفسه، تعيد ⁦false⁩ ولا تغيّر شيئًا. خلاف ذلك تضيف الأغنية وتعيد ⁦true⁩. (ج) اكتب عمليّة داخليّة ⁦Total⁩ تعيد مجموع الثواني. في ⁦Main⁩ أنشئ قائمة لـ 4 أغانٍ، وحاول أن تضيف بالترتيب: ⁦A⁩ بطول 200، ثم ⁦B⁩ بطول 150، ثم ⁦A⁩ بطول 90، ثم ⁦C⁩ بطول 240، ثم ⁦D⁩ بطول 180، ثم ⁦E⁩ بطول 300. اطبع ما تعيده ⁦Total⁩. ما العدد؟",
                 "answer": "770",
                 "feedback": {
                   "incorrectFeedback": "إذا حصلت على 680، فقد قبلت أغنية باسم مكرّر. وإذا توقّف البرنامج بخطأ، فافحص الامتلاء والحدّ ⁦count⁩.",
@@ -8679,7 +8712,7 @@ const m11: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
-              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+              "text": "أين تتدرّب على هذه الفكرة لاحقًا؟"
             },
             {
               "id": "m11-l06-p02-s08",
@@ -8687,7 +8720,7 @@ const m11: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك. ما يبدأ بـ «بجروت صيف» هو امتحان رسميّ. الباقي نماذج وامتحانات للتدريب، وليست رسميّة."
                 }
               ]
             },

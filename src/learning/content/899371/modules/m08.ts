@@ -3562,7 +3562,7 @@ const m08: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "نسمّي كلمة «مرتّبة» إذا لم يأتِ أيّ حرف فيها قبل الحرف السابق له في الأبجديّة. مثلًا: "
+                  "text": "نسمّي كلمة «مرتّبة» إذا كان كلّ حرف فيها يساوي الحرف الذي قبله في الكلمة، أو يأتي بعده في الأبجديّة. مثلًا: "
                 },
                 {
                   "text": "almost",
@@ -5716,7 +5716,14 @@ const m08: ContentModule = {
                 "ltr",
                 "ltr",
                 "ltr"
-              ]
+              ],
+              "feedback": {
+                "hints": [
+                  "اسأل عن كلّ رمز: هل هو رقم؟ في كلّ دورة يتغيّر متغيّر واحد فقط من الاثنين.",
+                  "النصّ ⁦r⁩ يبدأ بـ ⁦#⁩، ونضيف الرمز إلى آخره."
+                ],
+                "explanation": "إذا كان الرمز رقمًا نضيف قيمته إلى ⁦sum⁩ ولا نغيّر ⁦r⁩. وإذا لم يكن رقمًا نضيف الرمز إلى ⁦r⁩ ولا نغيّر ⁦sum⁩. في النهاية المجموع ⁦7 + 2 = 9⁩."
+              }
             },
             {
               "id": "m08-l05-p02-s05",
@@ -6042,12 +6049,22 @@ const m08: ContentModule = {
             {
               "id": "m08-l05-p04-s01",
               "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه تمارين من إعداد المنصّة، على نمط أسئلة البجروت. ليست أسئلة رسميّة."
+                }
+              ]
+            },
+            {
+              "id": "m08-l05-p04-s02",
+              "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 12: اختر الإجابة"
             },
             {
-              "id": "m08-l05-p04-s02",
+              "id": "m08-l05-p04-s03",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -6055,7 +6072,7 @@ const m08: ContentModule = {
               "code": "static int What(string s)\n{\n    int x = 0, y = 0;\n    for (int i = 0; i < s.Length; i++)\n    {\n        if (s[i] == ' ')\n        {\n            if (y > x)\n                x = y;\n            y = 0;\n        }\n        else\n            y++;\n    }\n    if (y > x)\n        x = y;\n    return x;\n}"
             },
             {
-              "id": "m08-l05-p04-s03",
+              "id": "m08-l05-p04-s04",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -6093,14 +6110,14 @@ const m08: ContentModule = {
               "reviewPageId": "899371-m08-l01-p07"
             },
             {
-              "id": "m08-l05-p04-s04",
+              "id": "m08-l05-p04-s05",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 13: جدول متابعة"
             },
             {
-              "id": "m08-l05-p04-s05",
+              "id": "m08-l05-p04-s06",
               "origin": "teacher-enrichment",
               "type": "text",
               "spans": [
@@ -6118,7 +6135,7 @@ const m08: ContentModule = {
               ]
             },
             {
-              "id": "m08-l05-p04-s06",
+              "id": "m08-l05-p04-s07",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -6126,7 +6143,7 @@ const m08: ContentModule = {
               "code": "static int LongestRun(string s)\n{\n    int run = 1, best = 1;\n    for (int i = 1; i < s.Length; i++)\n    {\n        if (s[i] == s[i - 1])\n            run++;\n        else\n            run = 1;\n        if (run > best)\n            best = run;\n    }\n    return best;\n}"
             },
             {
-              "id": "m08-l05-p04-s07",
+              "id": "m08-l05-p04-s08",
               "origin": "teacher-enrichment",
               "type": "practice-table",
               "studyEligible": false,
@@ -6236,17 +6253,24 @@ const m08: ContentModule = {
                 "ltr",
                 "ltr",
                 "ltr"
-              ]
+              ],
+              "feedback": {
+                "hints": [
+                  "قارن الرمز بالرمز الذي قبله. إذا اختلفا، يبدأ العدّ من جديد.",
+                  "المتغيّر ⁦best⁩ يتغيّر فقط عندما يصبح ⁦run⁩ أكبر منه."
+                ],
+                "explanation": "عندما يتغيّر الرمز يعود ⁦run⁩ إلى 1، لا إلى 0، لأنّ الرمز الجديد نفسه محسوب. أمّا ⁦best⁩ فلا ينقص أبدًا، لأنّه يحفظ أكبر قيمة وصل إليها ⁦run⁩."
+              }
             },
             {
-              "id": "m08-l05-p04-s08",
+              "id": "m08-l05-p04-s09",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 14: اكتب برنامجًا"
             },
             {
-              "id": "m08-l05-p04-s09",
+              "id": "m08-l05-p04-s10",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -7065,7 +7089,7 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
-              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+              "text": "أين تتدرّب على هذه الفكرة لاحقًا؟"
             },
             {
               "id": "m08-l06-p02-s08",
@@ -7073,12 +7097,26 @@ const m08: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك. ما يبدأ بـ «بجروت صيف» هو امتحان رسميّ. الباقي نماذج وامتحانات للتدريب، وليست رسميّة."
                 }
               ]
             },
             {
               "id": "m08-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لا تحلّها الآن.",
+                  "style": "strong"
+                },
+                {
+                  "text": " معظمها يحتاج إلى وحدات لاحقة، مثل العمليّات والمصفوفات. انظر أين تظهر الفكرة، وعُد إليها عندما تنهي الوحدات المطلوبة."
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p02-s10",
               "origin": "teacher-enrichment",
               "type": "list",
               "variant": "plain",

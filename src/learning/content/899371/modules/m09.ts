@@ -3440,7 +3440,7 @@ const m09: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "في مصفوفة 4 أسعار. نرفع السعر الثاني 3 شواقل، ثم نطبع كلّ الأسعار وعددها."
+                  "text": "في مصفوفة 4 أسعار. نرفع السعر الثاني 3 شواكل، ثم نطبع كلّ الأسعار وعددها."
                 }
               ]
             },
@@ -6520,7 +6520,14 @@ const m09: ContentModule = {
                 "ltr",
                 "ltr",
                 "ltr"
-              ]
+              ],
+              "feedback": {
+                "hints": [
+                  "في ⁦index⁩ نحفظ مكان العنصر، لا قيمته.",
+                  "قارن ⁦a[i]⁩ بالعنصر الموجود في المكان ⁦index⁩، لا بالعنصر السابق."
+                ],
+                "explanation": "في ⁦index⁩ نحفظ المكان، لا القيمة. القيمة هي ⁦a[index]⁩. نغيّر ⁦index⁩ فقط عندما نجد عنصرًا أصغر من ⁦a[index]⁩. في النهاية ⁦index⁩ هو 4، والعنصر الأصغر هو 1."
+              }
             },
             {
               "id": "m09-l05-p02-s05",
@@ -6535,7 +6542,7 @@ const m09: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "int[] a = { 3, 7, 5, 9, 9 };\nint up = 0;\nfor (int i = 0; i < ____; i++)\n    if (a[i + 1] > a[i])\n        up++;\nConsole.WriteLine(up);"
+              "code": "int[] a = { 4, 4, 7, 2, 2 };\nint same = 0;\nfor (int i = 0; i < ____; i++)\n    if (a[i + 1] == a[i])\n        same++;\nConsole.WriteLine(same);"
             },
             {
               "id": "m09-l05-p02-s07",
@@ -6544,7 +6551,7 @@ const m09: ContentModule = {
               "studyEligible": false,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "البرنامج يعدّ كم مرّة يأتي عنصر أكبر من العنصر الذي قبله مباشرةً. ما الذي يُكتب مكان ⁦____⁩؟",
+                "prompt": "البرنامج يعدّ كم زوجًا من العناصر المتجاورة المتساوية يوجد في المصفوفة. ما الذي يُكتب مكان ⁦____⁩؟",
                 "options": [
                   {
                     "id": "a",
@@ -6570,7 +6577,7 @@ const m09: ContentModule = {
                     "ما أكبر مؤشّر نقرؤه في الدورة: ⁦i⁩ أم ⁦i + 1⁩؟",
                     "في 5 عناصر توجد 4 أزواج متجاورة. كم دورة نحتاج؟"
                   ],
-                  "explanation": "نقرأ ⁦a[i + 1]⁩، لذلك يجب أن تكون آخر قيمة للعدّاد أصغر بواحد من المؤشّر الأخير. مع ⁦a.Length⁩ نقرأ في الدورة الأخيرة عنصرًا خارج المصفوفة فيتوقّف البرنامج. ومع ⁦a.Length - 2⁩ ننسى الزوج الأخير. في هذه المصفوفة لا يظهر الفرق، لكن مع ⁦{ 1, 2, 3 }⁩ نحصل على 1 بدل 2."
+                  "explanation": "نقرأ ⁦a[i + 1]⁩، لذلك يجب أن تكون آخر قيمة للعدّاد أصغر بواحد من المؤشّر الأخير. مع ⁦a.Length⁩ نقرأ عنصرًا خارج المصفوفة، فيتوقّف البرنامج. ومع ⁦a.Length - 2⁩ ننسى الزوج الأخير، فنحصل على 1 بدل 2."
                 }
               },
               "reviewPageId": "899371-m09-l01-p03"
@@ -6854,12 +6861,22 @@ const m09: ContentModule = {
             {
               "id": "m09-l05-p04-s01",
               "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه تمارين من إعداد المنصّة، على نمط أسئلة البجروت. ليست أسئلة رسميّة."
+                }
+              ]
+            },
+            {
+              "id": "m09-l05-p04-s02",
+              "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 12: اختر الإجابة"
             },
             {
-              "id": "m09-l05-p04-s02",
+              "id": "m09-l05-p04-s03",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -6867,7 +6884,7 @@ const m09: ContentModule = {
               "code": "static bool What(int[] a)\n{\n    for (int i = 0; i < a.Length; i++)\n        for (int j = i + 1; j < a.Length; j++)\n            if (a[i] == a[j])\n                return false;\n    return true;\n}"
             },
             {
-              "id": "m09-l05-p04-s03",
+              "id": "m09-l05-p04-s04",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -6905,19 +6922,19 @@ const m09: ContentModule = {
               "reviewPageId": "899371-m09-l01-p05"
             },
             {
-              "id": "m09-l05-p04-s04",
+              "id": "m09-l05-p04-s05",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 13: جدول متابعة"
             },
             {
-              "id": "m09-l05-p04-s05",
+              "id": "m09-l05-p04-s06",
               "origin": "teacher-enrichment",
               "type": "text",
               "spans": [
                 {
-                  "text": "العمليّة تجمع الأعداد الزوجيّة في بداية المصفوفة. هذه متابعة المصفوفة "
+                  "text": "العمليّة تنقل الأعداد الزوجيّة إلى بداية المصفوفة. هذه متابعة المصفوفة "
                 },
                 {
                   "text": "{ 5, 8, 3, 6 }",
@@ -6930,7 +6947,7 @@ const m09: ContentModule = {
               ]
             },
             {
-              "id": "m09-l05-p04-s06",
+              "id": "m09-l05-p04-s07",
               "origin": "teacher-enrichment",
               "type": "code",
               "language": "csharp",
@@ -6938,7 +6955,7 @@ const m09: ContentModule = {
               "code": "static void EvensFirst(int[] a)\n{\n    int pos = 0;\n    for (int i = 0; i < a.Length; i++)\n    {\n        if (a[i] % 2 == 0)\n        {\n            int temp = a[i];\n            a[i] = a[pos];\n            a[pos] = temp;\n            pos++;\n        }\n    }\n}"
             },
             {
-              "id": "m09-l05-p04-s07",
+              "id": "m09-l05-p04-s08",
               "origin": "teacher-enrichment",
               "type": "practice-table",
               "studyEligible": false,
@@ -7039,17 +7056,24 @@ const m09: ContentModule = {
                 "ltr",
                 "ltr",
                 "ltr"
-              ]
+              ],
+              "feedback": {
+                "hints": [
+                  "العدد الفرديّ لا يغيّر شيئًا في المصفوفة ولا في ⁦pos⁩.",
+                  "مع العدد الزوجيّ بدّل ⁦a[i]⁩ و ⁦a[pos]⁩، ثم زد ⁦pos⁩ بواحد."
+                ],
+                "explanation": "المؤشّر ⁦pos⁩ هو المكان الذي ينتظر العدد الزوجيّ التالي. عندما نجد عددًا زوجيًّا نبدّله مع ⁦a[pos]⁩، ثم نزيد ⁦pos⁩. مع الأعداد الفرديّة 5 و 3 لا يتغيّر شيء. في النهاية نحصل على ⁦8 6 3 5⁩. لاحظ أنّ ترتيب الأعداد الفرديّة تغيّر."
+              }
             },
             {
-              "id": "m09-l05-p04-s08",
+              "id": "m09-l05-p04-s09",
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
               "text": "تمرين 14: اكتب برنامجًا"
             },
             {
-              "id": "m09-l05-p04-s09",
+              "id": "m09-l05-p04-s10",
               "origin": "teacher-enrichment",
               "type": "practice",
               "studyEligible": false,
@@ -7174,7 +7198,7 @@ const m09: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " مع البداية "
+                  "text": " للمرور على كلّ العناصر نبدأ من "
                 },
                 {
                   "text": "i = 0",
@@ -7182,7 +7206,7 @@ const m09: ContentModule = {
                   "style": "code"
                 },
                 {
-                  "text": " نكتب دائمًا "
+                  "text": " ونكتب "
                 },
                 {
                   "text": "i < a.Length",
@@ -7311,7 +7335,7 @@ const m09: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " أردنا نسخة نغيّرها بلا أن نمسّ الأصل. لكنّ السطر "
+                  "text": " أردنا نسخة نغيّرها من دون أن يتغيّر الأصل. لكنّ السطر "
                 },
                 {
                   "text": "int[] b = a;",
@@ -7815,7 +7839,7 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment",
               "type": "heading",
               "level": 3,
-              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+              "text": "أين تتدرّب على هذه الفكرة لاحقًا؟"
             },
             {
               "id": "m09-l06-p02-s08",
@@ -7823,12 +7847,26 @@ const m09: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك. ما يبدأ بـ «بجروت صيف» هو امتحان رسميّ. الباقي نماذج وامتحانات للتدريب، وليست رسميّة."
                 }
               ]
             },
             {
               "id": "m09-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "لا تحلّها الآن.",
+                  "style": "strong"
+                },
+                {
+                  "text": " معظمها يحتاج إلى وحدات لاحقة، مثل العمليّات والمصفوفات. انظر أين تظهر الفكرة، وعُد إليها عندما تنهي الوحدات المطلوبة."
+                }
+              ]
+            },
+            {
+              "id": "m09-l06-p02-s10",
               "origin": "teacher-enrichment",
               "type": "list",
               "variant": "plain",
