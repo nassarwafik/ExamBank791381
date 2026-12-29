@@ -1,4 +1,4 @@
-import { STEM, MC, INPUT, SORT } from "../../../dsl.mjs";
+import { MC, INPUT, SORT } from "../../../dsl.mjs";
 
 export default [
   { from: "بجروت صيف 2020، السؤال 4 ج", title: "هل العنوان مكتوب حسب القواعد؟", level: 1, blocks: [
