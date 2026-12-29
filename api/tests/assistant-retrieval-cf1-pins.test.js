@@ -6,7 +6,7 @@ import { courseIndex } from "../src/lib/assistant/retrieval-index.js";
 // teaching texts of the same pages that must be PRESENT. Written from the content audit (CA-01, 04, 05, 08, 09, 11, 12, 13), not from
 // the index's rules.
 // EDU-01 — compared without the invisible direction marks (LRI / PDI), so an «absent» sentence cannot hide behind one
-const passagesOf = (courseId, pageId) => courseIndex(courseId).passages.filter(p => p.pageId === pageId).map(p => p.text).join("\n").replace(/[\u2066\u2069]/g, "");
+const passagesOf = (courseId, pageId) => courseIndex(courseId).passages.filter(p => p.pageId === pageId).map(p => p.text).join("\n").replace(/[\u2066\u2069\u2060]/g, "");   // EDU-17: and the word joiner a short run keeps after «|» and «-» (U+2060)
 const PIN = [
   // RF1 (LOW-1): the book's «خلاصة» states the result the exercise asks to prove: it follows the window and is out with it.
   ["899271", "899271-m09-l01-p01", ["على الأوتومات أن يخمّن أين المنتصف", "يكفي أوتومات حتمي", "لا يوجد أوتومات مكدّس حتمي يقبل لغة «المرآة غير المعلّمة»"],
