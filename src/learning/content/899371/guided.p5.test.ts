@@ -7,6 +7,8 @@
 //     (guided/proofs.json, scripts/prove-899371-practice.mjs) — judged here again on the course, independently of the prover;
 //   • parallel, not copied (owner, 2026-11-09): no walkthrough program is one of the book's programs;
 //   • open content: a walkthrough is served as authored (nothing to hide), and it is not an exercise — no key, no Strength.
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { SUPPORT_NOTE } from "../../../../scripts/899371-support/blocks.mjs";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -61,7 +63,8 @@ describe("899371 P5 — «نحلّ معًا»", () => {
       const withWalkthroughs = m.lessons.filter(l => l.pages.some(isWalkthrough));
       if (!CHAPTERS.includes(chapter)) { expect(withWalkthroughs, m.id).toEqual([]); continue; }
       expect(withWalkthroughs.map(l => l.title), m.id).toEqual([m.lessons.find(l => l.order === 1)!.title]);
-      const pages = withWalkthroughs[0].pages;
+      const pages = withWalkthroughs[0].pages.filter(p => p.source?.sourceNote !== SUPPORT_NOTE);
+      expect(withWalkthroughs[0].pages.slice(0, pages.length), m.id + ": CS1 adds its examples after them").toEqual(pages);
       const first = pages.findIndex(isWalkthrough);
       expect(pages.slice(first).every(isWalkthrough), m.id + " walkthroughs come last in the summary").toBe(true);
       expect(first, m.id + " the summary's book pages come first").toBeGreaterThan(0);

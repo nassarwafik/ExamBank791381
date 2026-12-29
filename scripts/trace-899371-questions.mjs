@@ -55,13 +55,16 @@ export function servedPages(dir = CONTENT) {
   return out;
 }
 
+/** An exercise of «تدريبات الوحدة» (practice/mNN.json); the exercises of the support pages (CS1, ids `-sNN`) are not traced. */
+const authoredPractice = b => b.type === "practice" && !/-s\d\d$/.test(b.id);
+
 /** Every program to trace: { key, kind, moduleId, pageId, blockId, program, stdin?, setup?, call?, extra?, activityId?, questionId? }. */
 export function targets({ pages = servedPages(), practice = readPractice(), worklist = JSON.parse(readFileSync(WORKLIST, "utf8")), specs = readSpecs() } = {}) {
   const out = [];
   // the self-study exercises: the k-th practice block of a chapter is its k-th authored item; a program item has its code block above
   for (const [mod, items] of Object.entries(practice)) {
-    const blocks = Object.entries(pages).filter(([id]) => id.startsWith(`${CID}-${mod}-l`) && pages[id].blocks.some(b => b.type === "practice"))
-      .sort(([a], [b]) => a.localeCompare(b)).flatMap(([pageId, p]) => p.blocks.filter(b => b.type === "practice").map(b => ({ pageId, b, code: p.blocks.find(c => c.id === b.id + "-code") })));
+    const blocks = Object.entries(pages).filter(([id]) => id.startsWith(`${CID}-${mod}-l`) && pages[id].blocks.some(authoredPractice))
+      .sort(([a], [b]) => a.localeCompare(b)).flatMap(([pageId, p]) => p.blocks.filter(authoredPractice).map(b => ({ pageId, b, code: p.blocks.find(c => c.id === b.id + "-code") })));
     if (blocks.length !== items.length) throw new Error(mod + ": " + blocks.length + " practice blocks for " + items.length + " items");
     items.forEach((it, k) => {
       if (!it.program) return;
