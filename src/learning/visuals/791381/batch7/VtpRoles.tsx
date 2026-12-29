@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Frame, Line, Mid, Tip, Txt } from "../../kit";
+import { Base, Box, Frame, Wire, Mid, Tip, Txt } from "../../kit";
 
 /**
  * «ما هو VTP؟» (Book 791381, PDF 140) — the ROLES: one switch is the Server (defines the VLANs and sends the
@@ -22,7 +22,7 @@ export default function VtpRoles(svg: LearningVisualProps) {
 
       {CLIENTS.map((c, i) => (
         <g key={i} data-role="client">
-          <Line x1={c.from} y1={94} x2={c.x + (i ? -6 : 6)} y2={144} />
+          <Wire x1={c.from} y1={94} x2={c.x + (i ? -6 : 6)} y2={144} />
           <Tip x={c.x} y={150} deg={c.deg} />
           <Txt c="token" x={i ? 270 : 90} y={120} textAnchor={i ? "start" : "end"}>Trunk</Txt>
           <Box c="switch-box" x={c.x - 68} y={150} w={136} h={46} r={7} />

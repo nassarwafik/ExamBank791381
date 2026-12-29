@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, End, Frame, Line, Mid, Tip } from "../../kit";
+import { Box, End, Frame, Wire, Mid, Tip } from "../../kit";
 
 /**
  * «أوامر السويتش والراوتر» (Book 791381, PDF 192) — the reference unit's opening page: Cisco devices are managed
@@ -21,7 +21,7 @@ export default function CiscoCliOverview(svg: LearningVisualProps) {
         <Mid c="caption-svg" x={62} y={46}>سطر الأوامر</Mid>
       </g>
       <Mid x={180} y={20}>أوامر مباشرة</Mid>
-      <Line x1={122} y1={36} x2={228} y2={36} />
+      <Wire x1={122} y1={36} x2={228} y2={36} />
       <Tip x={238} y={36} />
       <Mid c="caption-svg" x={180} y={52}>لإعداد الجهاز</Mid>
       <g data-node="device">

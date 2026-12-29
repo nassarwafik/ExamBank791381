@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Fade, Frame, Line, Link, Mid, Tip } from "../../kit";
+import { Box, Fade, Frame, Wire, Link, Mid, Tip } from "../../kit";
 
 /**
  * «مقدمة DHCP» (Book 791381, PDF 169) — the two ways a network can provide DHCP (teacher-authorized, unit-level): the
@@ -38,7 +38,7 @@ export default function DhcpAutomaticConfig({ reducedMotion, ...svg }: LearningV
           <Mid c="caption-svg" x={190} y={57 + i * 48}>{label}</Mid>
         </g>
       ))}
-      <Line x1={250} y1={96} x2={260} y2={96} />
+      <Wire x1={250} y1={96} x2={260} y2={96} />
       <Tip x={268} y={96} />
       <g data-node="client">
         <Box c="node is-target" x={270} y={66} w={86} h={60} r={7} />

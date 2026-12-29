@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, End, Frame, Line, Mid } from "../../kit";
+import { Box, End, Frame, Wire, Mid } from "../../kit";
 
 /**
  * «منافذ الربط بين السويتشات» (Book 791381, PDF 146) — the page's own table: the ports of Sw1-HFA … Sw6-HFA that will
@@ -36,7 +36,7 @@ export default function InterSwitchTrunkPorts(svg: LearningVisualProps) {
           </g>
         );
       })}
-      <Line c="link" x1={4} y1={199} x2={356} y2={199} />
+      <Wire c="link" x1={4} y1={199} x2={356} y2={199} />
       <g>
         <Box c="seg is-v4" x={334} y={211} w={18} h={18} r={4} />
         <End c="caption-svg" x={326} y={221}>‏Trunk نحو سويتش آخر</End>

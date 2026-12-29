@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, End, Frame, Line, Mid, Title } from "../../kit";
+import { Base, Box, Cell, End, Frame, Wire, Mid, Title } from "../../kit";
 
 /**
  * «مثال DHCP على الراوتر» (Book 791381, PDF 171) — on 192.168.1.0/24 the example hands out ONLY 192.168.1.10 → 192.168.1.50;
@@ -32,7 +32,7 @@ export default function DhcpPoolExcluded(svg: LearningVisualProps) {
       </g>
       {/* the router plays both roles */}
       <g data-band="router">
-        <Line x1={102} y1={160} x2={278} y2={160} />
+        <Wire x1={102} y1={160} x2={278} y2={160} />
         <Box c="router" x={124} y={134} w={132} h={52} r={7} />
         <Mid c="node-label is-inverse" x={190} y={150}>الراوتر</Mid>
         <Mid c="token is-inverse" x={190} y={171} s={13}>192.168.1.254</Mid>

@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Frame, Group, Line, Mid, Msg, Tip } from "../../kit";
+import { Box, Frame, Group, Wire, Mid, Msg, Tip } from "../../kit";
 
 /**
  * «Static Route — التوجيه الثابت» (Book 791381, PDF 211) — the administrator writes ONE fixed path by hand on the
@@ -15,7 +15,7 @@ export default function StaticRoutePath({ reducedMotion, ...svg }: LearningVisua
         <Mid x={180} y={19}>مدير الشبكة يكتب المسار يدويًا على الراوتر:</Mid>
         <Mid c="token" x={180} y={40} s={12.5}>ip route 192.168.2.0 255.255.255.0 10.0.0.2</Mid>
       </g>
-      <Line x1={48} y1={56} x2={48} y2={80} />
+      <Wire x1={48} y1={56} x2={48} y2={80} />
       <Tip x={48} y={90} deg={90} />
 
       <g data-role="router">

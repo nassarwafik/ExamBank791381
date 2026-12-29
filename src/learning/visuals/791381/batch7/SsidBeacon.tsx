@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Cell, Fade, Frame, Line, Mid, Stroke, Tip } from "../../kit";
+import { Box, Cell, Fade, Frame, Wire, Mid, Stroke, Tip } from "../../kit";
 
 /**
  * «SSID — اسم شبكة Wi-Fi» (Book 791381, PDF 162) — the Access Point broadcasts the network NAME, so the network
@@ -26,7 +26,7 @@ export default function SsidBeacon({ reducedMotion, ...svg }: LearningVisualProp
       {[0, 1, 2].map(k => (
         <Stroke key={k} d={`M ${116 + k * 36} ${AP.y - 18 - k * 5} q ${12 + k * 3} ${18 + k * 5} 0 ${36 + k * 10}`} style={{ stroke: "var(--eb-primary-300)", strokeWidth: 3, strokeLinecap: "round" }} />
       ))}
-      <Line x1={96} y1={AP.y} x2={274} y2={DEV.y} strokeDasharray="5 5" />
+      <Wire x1={96} y1={AP.y} x2={274} y2={DEV.y} strokeDasharray="5 5" />
       <Tip x={284} y={DEV.y} />
 
       <Box c="node is-target" x={286} y={DEV.y - 24} w={80} h={48} r={7} />

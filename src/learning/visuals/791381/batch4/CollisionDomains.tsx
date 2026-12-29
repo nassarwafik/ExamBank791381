@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Fade, Frame, Group, Line, Msg } from "../../kit";
+import { Base, Box, Cell, Fade, Frame, Group, Wire, Msg } from "../../kit";
 
 /**
  * «Collision Domain — Hub مقابل Switch» (Book 791381, PDF 98–99) — a Hub puts all attached devices in ONE shared
@@ -18,7 +18,7 @@ export default function CollisionDomains({ reducedMotion, ...svg }: LearningVisu
       <Cell c="node" x={p.x - 26} y={p.y - 16} w={52} h={32} r={6} s={15}>{`PC${k + 1}`}</Cell>
     </g>
   );
-  const link = (p: { x: number; y: number }, c: { x: number; y: number }, k: number) => <Line key={k} x1={p.x} y1={p.y} x2={c.x} y2={c.y} />;
+  const link = (p: { x: number; y: number }, c: { x: number; y: number }, k: number) => <Wire key={k} x1={p.x} y1={p.y} x2={c.x} y2={c.y} />;
   const sq = <Msg w={14} />;
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 260">

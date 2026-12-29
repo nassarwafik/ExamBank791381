@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Fade, Frame, Line, Title } from "../../kit";
+import { Base, Box, Fade, Frame, Wire, Title } from "../../kit";
 
 /**
  * «Distance Vector / Link-State» (Book 791381, PDF 212) — WHEN updates are sent. The timer-driven behaviour is shown by the
@@ -26,7 +26,7 @@ export default function RoutingUpdateTypes({ reducedMotion, ...svg }: LearningVi
             {!reducedMotion && <Fade id={`dvPulse${k}`} begin={k === 0 ? "0.4s" : `dvPulse${k - 1}.end`} dur="0.8s" values="0;1" fill="freeze" />}
           </g>
         ))}
-        <Line c="divider" x1={20} y1={162} x2={174} y2={162} />
+        <Wire c="divider" x1={20} y1={162} x2={174} y2={162} />
         <Base x={97} y={184}>‏EIGRP متطوّر:</Base>
         <Base c="caption-svg" x={97} y={205}>يرسل عند التغيير فقط</Base>
       </g>
@@ -46,7 +46,7 @@ export default function RoutingUpdateTypes({ reducedMotion, ...svg }: LearningVi
           <Base x={314} y={146}>تحديث</Base>
           {!reducedMotion && <Fade id="lsPulse" begin="lsChange.end" dur="0.8s" values="0;1;1" keyTimes="0;0.6;1" fill="freeze" />}
         </g>
-        <Line c="divider" x1={206} y1={162} x2={360} y2={162} />
+        <Wire c="divider" x1={206} y1={162} x2={360} y2={162} />
         <Base x={283} y={184}>كل راوتر يبني</Base>
         <Base c="caption-svg" x={283} y={205}>خريطة كاملة للشبكة</Base>
       </g>

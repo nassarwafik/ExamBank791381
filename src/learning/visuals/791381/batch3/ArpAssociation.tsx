@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Group, Line, Link, Msg, Show, Txt } from "../../kit";
+import { Base, Box, Cell, Frame, Group, Wire, Link, Msg, Show, Txt } from "../../kit";
 
 /**
  * «أمر arp» (Book 791381, PDF 97) — ARP associates an IP address with the MAC address of the device that holds it;
@@ -43,7 +43,7 @@ export default function ArpAssociation({ reducedMotion, ...svg }: LearningVisual
       {/* the learned IP / MAC association (what arp -a shows) */}
       <Txt c="caption-svg" x={372} y={150} textAnchor="end" s={13.5}>ما تعلّمه جهازك، ويعرضه الأمر arp -a</Txt>
       <Box c="seg is-v4" x={6} y={160} w={368} h={44} />
-      <Line c="link" x1={160} y1={160} x2={160} y2={204} />
+      <Wire c="link" x1={160} y1={160} x2={160} y2={204} />
       <Txt c="caption-svg" x={16} y={182} textAnchor="start" dominantBaseline="central" s={13}>IP</Txt>
       <Txt c="token" x={40} y={182} textAnchor="start" dominantBaseline="central" s={14}>{IP}</Txt>
       <Txt c="caption-svg" x={170} y={182} textAnchor="start" dominantBaseline="central" s={13}>MAC</Txt>

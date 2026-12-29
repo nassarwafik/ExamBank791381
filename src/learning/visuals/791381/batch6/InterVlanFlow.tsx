@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, End, Frame, Group, Line, Mid, Show, Start, Stroke, Title } from "../../kit";
+import { Base, Box, Cell, End, Frame, Group, Wire, Mid, Show, Start, Stroke, Title } from "../../kit";
 
 /**
  * «خلاصة الوحدة — رحلة الحزمة» (Book 791381, PDF 156) — one packet's Inter-VLAN journey: from VLAN 10 through the switch, up the
@@ -11,7 +11,7 @@ export default function InterVlanFlow({ reducedMotion, ...svg }: LearningVisualP
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 252">
       <Title>‏رحلة الحزمة من VLAN 10 إلى VLAN 20</Title>
-      <Line x1={190} y1={86} x2={190} y2={126} style={{ strokeWidth: 6 }} />
+      <Wire x1={190} y1={86} x2={190} y2={126} style={{ strokeWidth: 6 }} />
       <End x={178} y={107}>Tag 10 ↑</End>
       <Start x={202} y={107}>↓ Tag 20</Start>
       <Mid c="zone-label" x={318} y={107} s={13}>‏Trunk واحد</Mid>
