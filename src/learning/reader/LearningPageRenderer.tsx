@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useState, type ReactNode } from "react";
 import { IconWarning, IconBook, IconSparkles, IconCheck, IconInfo } from "../../icons";
+import AddressText from "./AddressText";
 import RichTextRenderer from "./RichTextRenderer";
 import { isActivityBlock, isServerJudgedSimulation, type ContentBlock, type ContentPage, type ContentSource, type CalloutKind, type ListBlock, type UnitOpenerBlock, type LibraryTrainingBlock, type ExamItemBlock } from "../content/types";
 import type { ExamItemHost, LibraryTrainingHost } from "../training/types";
@@ -436,7 +437,7 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
             {block.caption && <caption>{block.caption}</caption>}
             <thead><tr>{block.headers.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
             {/* Optional per-COLUMN direction (generic): LTR technical cells inside an RTL table keep their digit order. */}
-            <tbody>{block.rows.map((row, r) => <tr key={r}>{row.map((cell, c) => <td key={c} dir={block.columnDirs?.[c]}>{cell}</td>)}</tr>)}</tbody>
+            <tbody>{block.rows.map((row, r) => <tr key={r}>{row.map((cell, c) => <td key={c} dir={block.columnDirs?.[c]}><AddressText text={cell} /></td>)}</tr>)}</tbody>
           </table>
         </div>
       );
@@ -508,7 +509,7 @@ function ExampleView({ block }: { block: Extract<ContentBlock, { type: "example"
     <div className="learning-reader-example">
       <p className="learning-reader-example-kicker">{solved ? "مثال محلول" : "مثال للحل"}</p>
       {block.title && <p className="learning-reader-example-title">{block.title}</p>}
-      {block.prompt && <p className="learning-reader-example-prompt"><span className="learning-reader-example-tag">المطلوب</span>{block.prompt}</p>}
+      {block.prompt && <p className="learning-reader-example-prompt"><span className="learning-reader-example-tag">المطلوب</span><AddressText text={block.prompt} /></p>}
       {block.steps.length > 0 && (
         <ol className="learning-reader-example-steps">
           {block.steps.map((s, i) => (

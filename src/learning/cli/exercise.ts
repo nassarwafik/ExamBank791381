@@ -119,7 +119,9 @@ export function conditionMet(state: CliDeviceState, cond: CliStateCondition): bo
     case "acl": {
       const list = state.acls[String(cond.number)] ?? [];
       if (cond.prop === "count") return list.length === cond.value;
-      return list.some(e => sameValue(aclEntryText(e), cond.value));
+      const placeOf = (text: string | number) => list.findIndex(e => sameValue(aclEntryText(e), text));
+      const place = placeOf(cond.value);
+      return place >= 0 && (cond.after ?? []).every(text => { const p = placeOf(text); return p >= 0 && p < place; });
     }
     case "static-route": {
       if (cond.prop === "count") return state.staticRoutes.length === cond.value;

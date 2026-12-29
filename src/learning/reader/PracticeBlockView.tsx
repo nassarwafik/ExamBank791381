@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
 import { IconCheck, IconClose } from "../../icons";
 import { hintLadder, isStructuredKind, type PracticeQuestion } from "../content/types";
 import StructuredPracticeInput, { type PartVerdict } from "./StructuredPracticeInput";
+import AddressText from "./AddressText";
 import ChoiceText from "./ChoiceText";
 import { lazyWithRetry } from "../../lazyWithRetry";
 import { splitSolution } from "./splitSolution";
@@ -152,7 +153,7 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
 
   return (
     <div className={"learning-reader-practice is-interactive" + (status === "empty" ? "" : " is-" + status)}>
-      <p className="learning-reader-practice-prompt" id={baseId + "-q"}>{question.prompt}</p>
+      <p className="learning-reader-practice-prompt" id={baseId + "-q"}><AddressText text={question.prompt} /></p>
 
       {question.kind === "multipleChoice" && (
         <div className="learning-reader-practice-options" role="radiogroup" aria-labelledby={baseId + "-q"}>
@@ -368,7 +369,7 @@ function probeResponse(question: PracticeQuestion): LearningResponse {
 function StaticPractice({ question, offline = false }: { question: PracticeQuestion; offline?: boolean }) {
   return (
     <div className="learning-reader-practice">
-      <p className="learning-reader-practice-prompt">{question.prompt}</p>
+      <p className="learning-reader-practice-prompt"><AddressText text={question.prompt} /></p>
       {question.kind === "multipleChoice" && (
         <ul className="learning-reader-practice-options">
           {question.options.map(o => <li key={o.id} className="learning-reader-practice-option"><ChoiceText text={o.text} /></li>)}

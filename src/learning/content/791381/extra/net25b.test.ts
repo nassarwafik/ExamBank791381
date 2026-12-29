@@ -124,7 +124,7 @@ describe("NET5 (b) — the answers, computed again", () => {
     const hops = code("m15-l02-p01-x01").split("\n").slice(1).filter(l => !l.includes("*"));
     expect(typed("m15-l02-p01-x02")).toBe(hops.at(-1)!.trim().split(/\s+/).at(-1));
     expect(typed("m15-l02-p02-x02")).toBe(code("m15-l02-p02-x01").split("\n").at(-1)!.split(/\s+/)[1]);
-    const macs = code("m15-l02-p03-x02").split("\n").slice(2).map(l => l.trim().split(/\s+/)[1]);
+    const macs = code("m15-l02-p03-x02").split("\n").slice(3).map(l => l.trim().split(/\s+/)[1]);
     expect(macs[0]).toBe(macs[2]);
     const rows = (blockOf("m14-l02-p02-x01") as Extract<ContentBlock, { type: "table" }>).rows.map(r => r.map(c => String(c)));
     const [host, port] = rows.find(r => r[1] === "198.51.100.7:51001")![0].split(":");

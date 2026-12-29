@@ -13,6 +13,9 @@ export const ipv4 = (n: number): string => [24, 16, 8, 0].map(s => Math.floor(n 
 export const binary = (octet: number): string => octet.toString(2).padStart(8, "0");
 export const maskOf = (prefix: number): number => 2 ** 32 - 2 ** (32 - prefix);
 
+/** A prefix that cuts between two octets (/8, /16, /24): its mask is made of 255 and 0 only. */
+export const isWhole = (prefix: number): boolean => prefix % 8 === 0;
+
 /** «/26», «26» or «255.255.255.192» as a prefix length, or null. */
 export function parsePrefix(text: string): number | null {
   const bare = text.trim().replace(/^\//, "");
@@ -47,7 +50,9 @@ export function mistakeOf(s: Subnet, asked: SubnetAnswer, said: string): string 
   const names: Record<string, string> = { [s.broadcast]: "عنوان البث (Broadcast)", [s.network]: "عنوان الشبكة", [s.first]: "أول عنوان لجهاز", [s.last]: "آخر عنوان لجهاز" };
   if (names[text]) return `هذا ${names[text]}، وليس المطلوب.`;
   if (text === s.next) return asked === "broadcast" ? "هذا عنوان الشبكة التالية. تراجع عنوانًا واحدًا لتصل إلى عنوان البث." : "هذا عنوان الشبكة التالية، خارج شبكة هذا الجهاز.";
-  if (s.prefix !== 24 && (n % 256 === 0 || n % 256 === 255)) return `القناع هنا ليس ‎/24: الشبكات تقفز في القسم ${s.octet + 1} بمقدار ${s.block}.`;
+  if (s.prefix !== 24 && (n % 256 === 0 || n % 256 === 255)) return isWhole(s.prefix)
+    ? `القناع هنا ليس ‎/24. الأقسام التي تحتها 0 في القناع ${s.mask} تصبح كلها 0 في عنوان الشبكة و255 في عنوان البث.`
+    : `القناع هنا ليس ‎/24: الشبكات تقفز في القسم ${s.octet + 1} بمقدار ${s.block}.`;
   return null;
 }
 

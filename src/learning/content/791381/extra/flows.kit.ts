@@ -23,7 +23,7 @@ export const flow = (id: string, title: string, description: string, fallback: s
   config: config as unknown as Record<string, unknown>,
 });
 
-export const subnetLab = (id: string, title: string, description: string, fallback: string, config: { ip: string; prefix: number; prefixes: number[] }): ContentBlock => ({
+export const subnetLab = (id: string, title: string, description: string, fallback: string, config: { ip: string; prefix: number; prefixes: number[]; wildcard?: false }): ContentBlock => ({
   id, type: "simulation", origin: "teacher-enrichment", simulationType: "subnet-lab", version: 1, title, description,
   capabilities: { fullscreen: true, reset: true, interactive: true },
   fallback: { text: fallback },
