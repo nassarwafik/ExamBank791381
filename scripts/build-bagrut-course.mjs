@@ -14,6 +14,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { plain } from "./bagrut-course/dsl.mjs";
 import { escapeMarks, isolate, isolateBlock } from "./automata-course/rtl.mjs";
+import { SYNONYM_PAGE_ID, SYNONYM_PAGE_TITLE, synonymRows, withSynonymKeywords } from "./automata-course/synonyms.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pad = n => String(n).padStart(2, "0");
@@ -90,12 +91,13 @@ export function buildCourse({ COURSE, UNITS }) {
           // BGB-D1 — a network drawing added to a published page takes an id of its own (`-dNN`) and no block number: the blocks after
           // it keep their ids, so what a learner already saved under them (a lab's draft on the device, an answer) still finds them
           // EDU-10 — «اكتب تعليلك أولًا» likewise (`_own: "w"` → `-wNN`)
-          const drawings = [], own = { w: 0, h: 0 };   // EDU-11 — the staged help too (`-hNN`)
+          // EDU-17 — and the reminder of the givens (`-gNN`)
+          const drawings = [], own = { w: 0, h: 0, g: 0 };   // EDU-11 — the staged help too (`-hNN`)
           const blocks = merged.map(b => (b && b._teacher !== undefined && b.type === undefined ? null : b)).map((b, bi) => {
             if (b === null) return null;
             if (b._net === true) { drawings.push(b); const { _net, ...d } = b; return clean({ id: pid + "-d" + pad(drawings.length), ...d }); }
             if (own[b._own] !== undefined) return clean({ id: pid + "-" + b._own + pad(++own[b._own]), ...b });
-            const id = pid + "-b" + pad(bi + 1 - drawings.length - own.w - own.h);
+            const id = pid + "-b" + pad(bi + 1 - drawings.length - own.w - own.h - own.g);
             if (b._fig) {
               if (!/^[a-f0-9]{16}$/.test(b._fig)) throw new Error("a drawing names its image by sha256-16: " + b._fig);
               if (!existsSync(join(imageDir(COURSE.id), b._fig + ".png"))) throw new Error("missing image " + b._fig + ".png for " + COURSE.id);
@@ -119,16 +121,19 @@ export function buildCourse({ COURSE, UNITS }) {
           }).filter(b => b !== null);
           // BGB-P1 — a page of a practice exam names the Bagrut question it builds on (`from`), and the practice exam it belongs to
           const note = p.from !== undefined ? plain(p.from) + " — " + plain(u.title) : plain(u.title);
+          // EDU-17 — a course that asks for it (`COURSE.synonyms`, 899271b) is found by the teaching book's name of a term too
+          const keywords = COURSE.synonyms ? withSynonymKeywords(plain(p.title)) : [];
           return {
             id: COURSE.id + "-" + pid, title: plain(p.title), order: pi + 1,
             source: { kind: "book", sourceId: COURSE.id, pdfPageStart: p.pdf, ...(COURSE.examSources ? examSource(u, p, blocks) : { sourceNote: COURSE.sourceNote + " — " + note }) },
-            blocks,
+            ...(keywords.length ? { keywords } : {}), blocks,
           };
         }),
       };
     });
     if (COURSE.examMap) addExamMap(lessons);
     if (COURSE.examSources) addSourceMap(u, lessons);
+    if (COURSE.synonyms) addSynonyms(lessons);
     modules.push({ id: COURSE.id + "-" + mid, title: plain(u.title), ...(u.short ? { shortTitle: plain(u.short) } : {}), ...(u.description ? { description: plain(u.description) } : {}), order: ui + 1, lessons });
   });
   return { modules: COURSE.isolateNotation ? isolated(modules) : modules, figures };
@@ -237,6 +242,20 @@ function addSourceMap(u, lessons) {
   );
 }
 
+// ── EDU-17 (docs/enterprise-edu17-books-quick-fixes.md §2) — the table of the terms, on every exam's first page ────────────────────────
+// Owner decision (2026-12-28): the exam's wording stays, and each book has a table of the terms the two books write differently. A learner
+// enters this book by any exam, so the table is on every «عن الامتحان» page, after the page's own blocks and before the two tables of EDU-09,
+// with an id of its own (`-t01`); it is the list of the teaching book's page of the same name (scripts/automata-course/synonyms.mjs), so
+// the two tables cannot differ.
+function addSynonyms(lessons) {
+  if (lessons[0]?.title !== "عن الامتحان") throw new Error("the table of the terms goes on the page «عن الامتحان», the exam's first lesson");
+  const about = lessons[0].pages[0], pid = about.id.slice(about.id.indexOf("-") + 1);
+  const at = about.blocks.findIndex(b => b.id === pid + "-s01");
+  about.blocks.splice(at < 0 ? about.blocks.length : at, 0, { id: pid + "-t01", type: "table", origin: "teacher-enrichment",
+    caption: "مصطلحات الامتحان ومصطلحات كتاب الشرح: المعنى واحد. في كتاب الشرح الجدول نفسه في الوحدة " + Number(SYNONYM_PAGE_ID.slice(1, 3)) + "، صفحة «" + SYNONYM_PAGE_TITLE + "»",
+    headers: ["في الامتحان", "في كتاب الشرح", "بالإنجليزية"], rows: synonymRows("exam"), columnDirs: ["rtl", "rtl", "ltr"] });
+}
+
 const HEADER = (COURSE, what) => `// Learning Materials — «${COURSE.title}» (course ${COURSE.id}), ${what}.
 //
 // GENERATED by scripts/build-bagrut-course.mjs from scripts/bagrut-course/${COURSE.id}/ (do not edit by hand: change the exam and re-run it).
@@ -263,7 +282,7 @@ export async function render(courseId) {
     schemaVersion: "__SCHEMA__", courseId: COURSE.id, title: COURSE.title, direction: "rtl",
     modules: modules.map(m => ({
       id: m.id, title: m.title, ...(m.shortTitle ? { shortTitle: m.shortTitle } : {}), order: m.order,
-      lessons: m.lessons.map(l => ({ id: l.id, title: l.title, order: l.order, pages: l.pages.map(p => ({ id: p.id, title: p.title, order: p.order, source: p.source })) })),
+      lessons: m.lessons.map(l => ({ id: l.id, title: l.title, order: l.order, pages: l.pages.map(p => ({ id: p.id, title: p.title, order: p.order, source: p.source, ...(p.keywords ? { keywords: p.keywords } : {}) })) })),
     })),
     batches: COURSE.batches.map(b => ({ id: b.id, label: b.label, moduleIds: b.units.map(n => COURSE.id + "-m" + pad(n)) })),
   };
