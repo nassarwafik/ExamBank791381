@@ -254,6 +254,8 @@ submissions. Downloads per request:
 | `POST /api/manage-classrooms` `archive` (+ `unarchive`) | 4 / 4 / 4 | 4 / 4 / 4 | 36 / 135 / 575 | 6 |
 | `POST /api/manage-classrooms` `reconcileRoster` | 3 / 3 / 3 | 3 / 3 / 3 | 24 / 114 / 514 | 1 |
 
-A warm open is now constant in the number of other teachers on all seven routes (0 user documents downloaded again). The cold term
+A warm open is now constant in the number of other teachers on all seven routes (0 user documents downloaded again). None of
+these routes makes a properties (HEAD) read, cold or warm (counted apart by `tests/helpers/read-cost.js` since H4-3; the guard
+asserts 0); the figures were measured again after merging H4-3 (#1072) and are unchanged. The cold term
 (+1 per other user) and the whole-prefix listing remain: H1-3 / H1-4 (the member index, the owner's decision) remove them. Answers are
 byte-identical to the uncached read (SHA-256), cold, warm and after every change the guard makes.

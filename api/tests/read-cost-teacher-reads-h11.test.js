@@ -111,11 +111,11 @@ async function measure(route, otherUsers) {
   const ctx = createMemoryContainer(school(otherUsers)), rc = instrumentReadCost(ctx.container);
   const cold = await ROUTES[route](ctx.container);
   expect(cold.status, route + " cold").toBe(200);
-  const c = { downloads: rc.snapshot().downloads, users: rc.downloadsOf(UP), classes: rc.downloadsOf(CP), lists: rc.snapshot().lists };
+  const c = { downloads: rc.snapshot().downloads, users: rc.downloadsOf(UP), classes: rc.downloadsOf(CP), lists: rc.snapshot().lists, properties: rc.snapshot().properties };
   rc.reset();
   const warm = await ROUTES[route](ctx.container);
   expect(warm.status, route + " warm").toBe(200);
-  const w = { downloads: rc.snapshot().downloads, users: rc.downloadsOf(UP), classes: rc.downloadsOf(CP), assignments: rc.downloadsOf(AP), lists: rc.snapshot().lists, userLists: rc.listsOf(UP) };
+  const w = { downloads: rc.snapshot().downloads, users: rc.downloadsOf(UP), classes: rc.downloadsOf(CP), assignments: rc.downloadsOf(AP), lists: rc.snapshot().lists, userLists: rc.listsOf(UP), properties: rc.snapshot().properties };
   return { cold: c, warm: w, coldBody: cold, warmBody: warm };
 }
 
@@ -127,7 +127,7 @@ describe("H1-1 count guards — a warm open costs the same whatever the number o
     it(route + ": warm downloads constant for 10 / 100 / 500 other users; no unchanged user document downloaded again", async () => {
       const m = {};
       for (const n of OTHER_USERS) m[n] = await measure(route, n);
-      MEASURED[route] = Object.fromEntries(OTHER_USERS.map(n => [n, { cold: m[n].cold.downloads, coldUsers: m[n].cold.users, warm: m[n].warm.downloads, warmUsers: m[n].warm.users, lists: m[n].warm.lists }]));
+      MEASURED[route] = Object.fromEntries(OTHER_USERS.map(n => [n, { cold: m[n].cold.downloads, coldUsers: m[n].cold.users, warm: m[n].warm.downloads, warmUsers: m[n].warm.users, lists: m[n].warm.lists, coldProperties: m[n].cold.properties, warmProperties: m[n].warm.properties }]));
       // The guard: the warm cost does not depend on the other teachers.
       expect(m[100].warm.downloads, route + " warm 100 vs 10").toBe(m[10].warm.downloads);
       expect(m[500].warm.downloads, route + " warm 500 vs 10").toBe(m[10].warm.downloads);
@@ -140,6 +140,8 @@ describe("H1-1 count guards — a warm open costs the same whatever the number o
       expect(m[500].warm.lists).toBe(m[10].warm.lists);
       expect(m[500].cold.lists).toBe(m[10].cold.lists);
       expect(m[500].warm.userLists, route + " — the user prefix is still listed on a warm open").toBe(route.includes("archive") ? 2 : 1);
+      // No properties (HEAD) read replaces a download: these routes make none, cold or warm (read-cost counts them apart since H4-3).
+      for (const n of OTHER_USERS) expect([m[n].cold.properties, m[n].warm.properties], route + " properties reads at " + n).toEqual([0, 0]);
       // Cold (an empty cache) still downloads every user document once: the term that H1-3 / H1-4 remove.
       expect(m[500].cold.users - m[10].cold.users).toBe(490);
     });
