@@ -357,7 +357,7 @@ export default [
           while (!st.IsEmpty())
           {
               int x = st.Pop();
-              // هنا نفحص x أو نجمعه
+              // هنا الفحص أو الجمع
               temp.Push(x);
           }
           while (!temp.IsEmpty())
@@ -494,7 +494,7 @@ export default [
               temp.Push(st.Pop());
           return temp;
 
-          // صحيح: نقلة ثانية تعيد القيم إلى st وتبني النسخة
+          // صحيح: نقلة ثانية تعيد القيم إلى الأصل وتبني النسخة
           while (!st.IsEmpty())
               temp.Push(st.Pop());
           while (!temp.IsEmpty())

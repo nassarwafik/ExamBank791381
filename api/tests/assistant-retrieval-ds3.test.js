@@ -33,3 +33,24 @@ describe("DS3 — written exercises in the retrieval index", () => {
     expect(bank.filter(p => /public static [^\n]*\)(?!\s*\{)/.test(p.text)).map(p => p.id)).toEqual([]);
   });
 });
+
+describe("DS4 — the card of an exam question in the retrieval index", () => {
+  it("is left out; another table of the page stays, and the question is still named", () => {
+    const card = { id: "card", type: "table", headers: ["بطاقة السؤال", ""], rows: [["المستوى", "متقدّم-بطاقي"]] };
+    const t = indexed([card, text("t", "نص السؤال"), table("g")]);
+    expect(t).toContain("نص السؤال");
+    expect(t).toContain("جدوليّة");
+    expect(t).not.toContain("متقدّم-بطاقي");
+  });
+  it("a recorded trace is found by its title and description, not by its step count; another simulator keeps its fallback", () => {
+    const sim = (id, simulationType) => ({ id, type: "simulation", simulationType, title: "تتبّع " + id, description: "وصف " + id, fallback: { text: "بديل " + id } });
+    const t = indexed([sim("s1", "ds-trace"), sim("s2", "ds-lab")]);
+    for (const kept of ["تتبّع s1", "وصف s1", "بديل s2"]) expect(t).toContain(kept);
+    expect(t).not.toContain("بديل s1");
+  });
+  it("no card of the solutions book is indexed", () => {
+    const passages = courseIndex("9899271").passages;
+    expect(passages.length).toBeGreaterThan(100);
+    expect(passages.filter(p => p.text.includes("المستوى (تقدير الكتاب)")).map(p => p.id)).toEqual([]);
+  });
+});

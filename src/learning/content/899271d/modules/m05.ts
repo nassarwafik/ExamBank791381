@@ -4785,7 +4785,7 @@ const m05: ContentModule = {
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "Queue<int> temp = new Queue<int>();\nwhile (!q.IsEmpty())\n{\n    int x = q.Remove();\n    // هنا نفحص x أو نجمعه\n    temp.Insert(x);\n}\nwhile (!temp.IsEmpty())\n    q.Insert(temp.Remove());\n// هنا فقط نكتب return",
+       "code": "Queue<int> temp = new Queue<int>();\nwhile (!q.IsEmpty())\n{\n    int x = q.Remove();\n    // هنا الفحص أو الجمع\n    temp.Insert(x);\n}\nwhile (!temp.IsEmpty())\n    q.Insert(temp.Remove());\n// هنا فقط نكتب return",
        "origin": "teacher-enrichment"
       },
       {

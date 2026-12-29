@@ -1,4 +1,5 @@
 import { callLabel, layoutCalls, type CallTree } from "./callTree";
+import { MIN_SCALE } from "../learning/activities/DsDraw";
 
 // Visual lab V8 — the call tree drawn (its own small SVG, in the player's lazy chunk). The call running now is filled, the calls waiting
 // under it are outlined, a finished call is quiet and shows «= its value». One `role="img"` with a sentence for a screen reader.
@@ -25,7 +26,7 @@ export default function CallTreeView({ tree }: { tree: CallTree }) {
       return rep.length ? "؛ استدعاءات تكرّرت بالوسائط نفسها: " + rep.map(([l, k]) => l + " " + k + " مرات").join("، ") : ""; })();
   return (
     <div className="learning-ds-canvas" dir="ltr" data-testid="lab-call-tree">
-      <svg className="learning-ds-svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{ minWidth: Math.round(W * 0.72) }} role="img" aria-label={say}>
+      <svg className="learning-ds-svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{ minWidth: Math.round(W * MIN_SCALE) }} role="img" aria-label={say}>
         {ids.map(id => {
           const n = tree.nodes.get(id)!;
           return n.parent === null ? null : (

@@ -49,7 +49,7 @@ function opensInEditor(node) {
     if (node.type === "simulation" && node.simulationType === "csharp-trace") return readTraceConfig(node.config) !== null;
     if (node.type === "simulation" && node.simulationType === "ds-trace") return !!readDsTrace(node.config)?.program;
     if (node.type === "simulation" && node.simulationType === "ds-lab") return !!readDsLab(node.config)?.program;
-    if (node.type === "guided" && node.guidedType === "ds-solution") return !!readDsSolution(node.config)?.trace?.program;
+    if (node.type === "guided" && node.guidedType === "ds-solution") { const s = readDsSolution(node.config); return !!(s?.runs || s?.trace?.program); }   // DS4: or a whole program
   } catch { return false; }
   return false;
 }
