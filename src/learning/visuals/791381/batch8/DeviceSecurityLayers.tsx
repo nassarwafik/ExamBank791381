@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Frame, Line, Mid, Stroke, Tip } from "../../kit";
+import { Box, Frame, Wire, Mid, Stroke, Tip } from "../../kit";
 
 /**
  * «حماية السويتشات والراوترات» (Book 791381, PDF 185) — we protect the Cisco DEVICE ITSELF: its three ways in,
@@ -21,7 +21,7 @@ export default function DeviceSecurityLayers(svg: LearningVisualProps) {
             <Stroke d={`M ${x - 8} 46 v -5 a 8 8 0 0 1 16 0 v 5`} style={{ stroke: "var(--eb-primary)", strokeWidth: 3 }} />
             <Box c="router" x={x - 13} y={46} w={26} h={18} r={3} />
             <Mid c="caption-svg" x={x} y={78}>كلمة مرور</Mid>
-            <Line x1={x} y1={90} x2={180 + (i - 1) * 46} y2={116} />
+            <Wire x1={x} y1={90} x2={180 + (i - 1) * 46} y2={116} />
             <Tip x={180 + (i - 1) * 40} y={122} deg={[38, 90, 142][i]} />
           </g>
         );

@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Frame, Line, Mid, Txt } from "../../kit";
+import { Base, Box, Frame, Wire, Mid, Txt } from "../../kit";
 
 /**
  * «IPv4 و IPv6» (Book 791381, PDF 26) — a comparison: IPv4 is 32 bits in 4 numeric octets (192.168.1.5) while IPv6
@@ -31,7 +31,7 @@ export default function Ipv4VsIpv6({ reducedMotion, ...svg }: LearningVisualProp
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 212">
       <g transform="translate(0 24)"><Row label="IPv4" parts={["192", "168", "1", "5"]} gap={10} cls="is-v4" token="192.168.1.5" meta="4 مقاطع من الأرقام فقط، طولها 32 بت" reducedMotion={reducedMotion} delay={0} /></g>
-      <Line c="divider" x1={8} y1={106} x2={372} y2={106} />
+      <Wire c="divider" x1={8} y1={106} x2={372} y2={106} />
       <g transform="translate(0 134)"><Row label="IPv6" parts={["2001", "0db8", "0", "0", "0", "0", "0", "1"]} gap={6} cls="is-v6" token="2001:db8::1" meta="8 مجموعات من أرقام وحروف، طولها 128 بت" reducedMotion={reducedMotion} delay={0.6} /></g>
     </Frame>
   );

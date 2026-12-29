@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, End, Fade, Frame, Group, Line, Msg, Stroke } from "../../kit";
+import { Base, Box, Cell, End, Fade, Frame, Group, Wire, Msg, Stroke } from "../../kit";
 
 /**
  * «الاتصالات الآمنة» (Book 791381, PDF 112) — the page defines security as TWO things together: (1) protecting the
@@ -34,7 +34,7 @@ export default function SecureTwoPillars({ reducedMotion, ...svg }: LearningVisu
       ))}
       {/* pillar 2 — identity-verification check on the receiver */}
       <g data-identity="1">
-        <Line x1={332} y1={Y + 26} x2={332} y2={106} />
+        <Wire x1={332} y1={Y + 26} x2={332} y2={106} />
         <path className="eb-visual-node is-target" d="M 332 100 l 20 8 v 14 a 20 23 0 0 1 -20 23 a 20 23 0 0 1 -20 -23 v -14 Z" style={{ stroke: "var(--eb-success-tx)" }} />
         <Stroke d="M 323 122 l 7 8 l 12 -15" style={{ stroke: "var(--eb-success-tx)", strokeWidth: 4 }} />
         <End x={294} y={124} s={15}>التحقق من الهوية</End>

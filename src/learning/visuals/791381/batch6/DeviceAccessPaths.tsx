@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Line, Title, Txt } from "../../kit";
+import { Base, Box, Cell, Frame, Wire, Title, Txt } from "../../kit";
 
 /**
  * «طرق الدخول إلى أجهزة Cisco» (Book 791381, PDF 186; PDF 256) — the page's three cards: Console (direct cable, `line console 0`),
@@ -18,7 +18,7 @@ export default function DeviceAccessPaths(svg: LearningVisualProps) {
       <path d="M 93 100 V 136 H 124 m 0 -6 v 12 l 10 -6 z" style={{ stroke: "var(--eb-primary)", strokeWidth: 2.5, fill: "none" }} />
       <path d="M 287 100 V 136 H 256" strokeDasharray="6 4" style={{ stroke: "var(--eb-primary)", strokeWidth: 2.5, fill: "none" }} />
       <path d="M 256 130 v 12 l -10 -6 z M 124 130 v 12 l 10 -6 z M 184 172 h 12 l -6 10 z" style={{ fill: "var(--eb-primary)" }} />
-      <Line x1={190} y1={152} x2={190} y2={174} />
+      <Wire x1={190} y1={152} x2={190} y2={174} />
       <Txt c="caption-svg" x={204} y={171}>ثم من الداخل</Txt>
       <Cell c="router" x={136} y={120} w={108} h={32} r={7} t="node-label is-inverse">جهاز Cisco</Cell>
       {WAYS.map(w => (

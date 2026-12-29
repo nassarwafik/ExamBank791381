@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Group, Line, Link, Msg, Show, Txt } from "../../kit";
+import { Base, Box, Cell, Frame, Group, Wire, Link, Msg, Show, Txt } from "../../kit";
 
 /**
  * «TCP و UDP» (Book 791381, PDF 84) — TCP is reliable: it confirms the data arrived complete and in order (suited to
@@ -27,7 +27,7 @@ export default function TcpVsUdp({ reducedMotion, ...svg }: LearningVisualProps)
       <Link d="M 81 54 H 297 m -9 -5 l 9 5 l -9 5" />
       <Link d="M 299 76 H 83 m 9 -5 l -9 5 l 9 5" />
       <Base c="caption-svg" x={190} y={98} s={13}>تأكيد الوصول ACK</Base>
-      <Line c="divider" x1={4} y1={126} x2={376} y2={126} />
+      <Wire c="divider" x1={4} y1={126} x2={376} y2={126} />
       {head(146, "UDP", "سريع: بلا تأكيد", "مناسب: بث مباشر، ألعاب")}
       <Base c="caption-svg" x={190} y={180} s={13}>بيانات</Base>
       <Link d="M 81 193 H 297 m -9 -5 l 9 5 l -9 5" />

@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Frame, Line, Link, Mid } from "../../kit";
+import { Box, Frame, Wire, Link, Mid } from "../../kit";
 
 /**
  * «HDLC و Metro Ethernet» (Book 791381, PDF 209) — what each one links: HDLC runs on a serial WAN line between two
@@ -28,7 +28,7 @@ export default function HdlcVsMetro(svg: LearningVisualProps) {
       <g data-tech="metro-ethernet">
         <Box c="seg" x={4} y={108} w={352} h={146} />
         <Mid x={180} y={124} s={14}>Metro Ethernet</Mid>
-        {[58, 180, 302].map(x => <Line key={x} x1={180 + (x - 180) * 0.55} y1={166} x2={x} y2={188} />)}
+        {[58, 180, 302].map(x => <Wire key={x} x1={180 + (x - 180) * 0.55} y1={166} x2={x} y2={188} />)}
         {box(100, 138, 160, "شبكة المزوّد في المدينة", "eb-visual-seg is-v6", false)}
         {box(14, 186, 88, "فرع 1")}
         {box(136, 186, 88, "فرع 2")}

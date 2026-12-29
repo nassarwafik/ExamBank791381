@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Cell, Fade, Frame, Line, Mid, Start, Tip } from "../../kit";
+import { Cell, Fade, Frame, Wire, Mid, Start, Tip } from "../../kit";
 
 /**
  * «قناع البدل Wildcard» (Book 791381, PDF 243) — 255.255.255.0 becomes 0.0.0.255, octet by octet, by the rule 255 −
@@ -29,7 +29,7 @@ export default function WildcardInversion({ reducedMotion, ...svg }: LearningVis
           <g key={i} data-wildcard={v} opacity={reducedMotion ? 1 : 0}>
             {!reducedMotion && <Fade id={`wc${i}`} from="0" to="1" dur="0.6s" begin={i === 0 ? "0.4s" : `wc${i - 1}.end`} fill="freeze" />}
             <Mid c="mask-cell" x={x + 32} y={80} s={11}>{`255 − ${MASK[i]}`}</Mid>
-            <Line x1={x + 32} y1={91} x2={x + 32} y2={106} />
+            <Wire x1={x + 32} y1={91} x2={x + 32} y2={106} />
             <Tip x={x + 32} y={116} deg={90} />
             {cell(x, 120, v, "is-host")}
           </g>

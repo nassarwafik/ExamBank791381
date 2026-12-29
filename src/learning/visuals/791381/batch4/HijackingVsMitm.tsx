@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Fade, Frame, Group, Line, Link, Msg, Stroke, Txt } from "../../kit";
+import { Base, Box, Cell, Fade, Frame, Group, Wire, Link, Msg, Stroke, Txt } from "../../kit";
 
 /**
  * «Session Hijacking / MitM» (Book 791381, PDF 110) — book-level distinction only. اختطاف الجلسة: the attacker
@@ -25,7 +25,7 @@ export default function HijackingVsMitm({ reducedMotion, ...svg }: LearningVisua
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 250">
       {/* ── Session Hijacking — direct session, attacker seizes it from the side ── */}
       {title(16, "Session Hijacking", "اختطاف الجلسة")}
-      <Line data-session="1" x1={60} y1={50} x2={320} y2={50} />
+      <Wire data-session="1" x1={60} y1={50} x2={320} y2={50} />
       {/* the session runs FIRST; only after it is established does the attacker's takeover appear and move into it —
           so the MOTION teaches that an ALREADY-OPEN session is being seized. Reduced motion shows the takeover statically. */}
       {!reducedMotion ? (
@@ -43,7 +43,7 @@ export default function HijackingVsMitm({ reducedMotion, ...svg }: LearningVisua
       </g>
 
       {/* ── MitM — attacker BETWEEN the two parties ── */}
-      <Line c="divider" x1={4} y1={134} x2={376} y2={134} />
+      <Wire c="divider" x1={4} y1={134} x2={376} y2={134} />
       {title(156, "MitM", "الرجل في الوسط")}
       <Link d="M 96 194 H 146 m -9 -5 l 9 5 l -9 5 M 105 189 l -9 5 l 9 5" />
       <Link d="M 234 194 H 284 m -9 -5 l 9 5 l -9 5 M 243 189 l -9 5 l 9 5" />

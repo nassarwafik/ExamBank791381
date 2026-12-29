@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Line, Mid, Title } from "../../kit";
+import { Base, Box, Cell, Frame, Wire, Mid, Title } from "../../kit";
 
 /**
  * «مثال OSPF» (Book 791381, PDF 215) — the page's topology table drawn: R1 and R2 joined by 10.0.0.0/30 (two valid addresses, one
@@ -16,11 +16,11 @@ export default function OspfTopology(svg: LearningVisualProps) {
       <Title>‏مثال OSPF: راوتران وثلاث شبكات</Title>
       <Box c="zone" x={8} y={32} w={364} h={152} r={14} />
       <Base c="zone-label" x={190} y={50} s={13}>area 0</Base>
-      <Line x1={112} y1={88} x2={268} y2={88} style={{ strokeWidth: 3 }} />
+      <Wire x1={112} y1={88} x2={268} y2={88} style={{ strokeWidth: 3 }} />
       <Base c="token" x={190} y={78} s={13}>10.0.0.0/30</Base>
       {R.map(r => (
         <g key={r.id} data-router={r.id}>
-          <Line x1={r.x} y1={104} x2={r.x} y2={130} />
+          <Wire x1={r.x} y1={104} x2={r.x} y2={130} />
           <Cell c="router" x={r.x - 32} y={72} w={64} h={32} r={7} t="node-label is-inverse" s={14}>{r.id}</Cell>
           <Base c="token" x={r.at} y={106}>{r.ip}</Base>
           <Box c="node is-target" x={r.x - 64} y={130} w={128} h={44} />

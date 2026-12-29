@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, End, Frame, Line, Mid, Start, Title, Txt } from "../../kit";
+import { Box, End, Frame, Wire, Mid, Start, Title, Txt } from "../../kit";
 
 /**
  * «Administrative Distance و METRIC» (Book 791381, PDF 213) — two different questions side by side. METRIC: which path is best
@@ -22,7 +22,7 @@ export default function AdminDistance(svg: LearningVisualProps) {
           </g>
         ))}
       </g>
-      <Line c="divider" x1={12} y1={122} x2={368} y2={122} />
+      <Wire c="divider" x1={12} y1={122} x2={368} y2={122} />
       <g data-concept="ad">
         <Txt x={368} y={144} textAnchor="end">‏AD: أي مصدر نصدّق للشبكة نفسها؟</Txt>
         {AD.map(([name, v, tag], i) => (

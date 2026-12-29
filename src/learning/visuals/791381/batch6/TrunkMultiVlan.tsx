@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Cell, Frame, Group, Line, Title } from "../../kit";
+import { Base, Cell, Frame, Group, Wire, Title } from "../../kit";
 
 /**
  * «ما هو Trunk؟» (Book 791381, PDF 147) — ONE cable between Switch 1 and Switch 2 carries VLAN 10, 20 and 30; every frame keeps its
@@ -20,7 +20,7 @@ export default function TrunkMultiVlan({ reducedMotion, ...svg }: LearningVisual
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 230">
       <Title>‏Trunk: كابل واحد يحمل عدة VLAN</Title>
       <g data-trunk="1">
-        <Line x1={78} y1={LANE_Y} x2={302} y2={LANE_Y} style={{ strokeWidth: 5 }} />
+        <Wire x1={78} y1={LANE_Y} x2={302} y2={LANE_Y} style={{ strokeWidth: 5 }} />
         <Base c="zone-label" x={190} y={48} s={13}>Trunk</Base>
       </g>
       {/* the leading frame (VLAN 30) leaves first; each rests at its own place on the cable */}
@@ -36,11 +36,11 @@ export default function TrunkMultiVlan({ reducedMotion, ...svg }: LearningVisual
       {SW(LANE_Y - 18, 36)}
       <Base c="caption-svg" x={190} y={112}>VLAN 10 · VLAN 20 · VLAN 30</Base>
 
-      <Line c="divider" x1={8} y1={126} x2={372} y2={126} />
+      <Wire c="divider" x1={8} y1={126} x2={372} y2={126} />
       <Base x={190} y={146}>‏بدون Trunk: كابل منفصل لكل VLAN</Base>
       {VLANS.map((v, i) => (
         <g key={v}>
-          <Line x1={78} y1={168 + i * 22} x2={302} y2={168 + i * 22} />
+          <Wire x1={78} y1={168 + i * 22} x2={302} y2={168 + i * 22} />
           <Cell x={156} y={159 + i * 22} w={68} h={18} r={4} style={{ fill: "var(--eb-surface-2)" }}>VLAN {v}</Cell>
         </g>
       ))}
