@@ -6028,7 +6028,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "791381b-m12-l02-p02",
-              "title": "تدريب 2 — عيادة تكبر وتحتاج إلى شبكة أخرى",
+              "title": "تدريب 2 — شبكة لعيادة تكبر",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -6259,7 +6259,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "791381b-m12-l07-p01",
-              "title": "تدريب 1 — طبقة بروتوكول البريد",
+              "title": "تدريب 1 — رقم طبقة لبروتوكول",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -6308,7 +6308,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "791381b-m12-l08-p01",
-              "title": "تدريب 1 — سؤال يرسله الحاسوب عن الطابعة",
+              "title": "تدريب 1 — حاسوب يبحث عن الطابعة",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -6826,7 +6826,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "791381b-m12-l18-p03",
-              "title": "تدريب 3 — تعريفات تختفي بعد انقطاع الكهرباء",
+              "title": "تدريب 3 — راوتر بعد انقطاع الكهرباء",
               "order": 3,
               "source": {
                 "kind": "book",
@@ -7141,7 +7141,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "791381b-m12-l25-p01",
-              "title": "تدريب 1 — متى تمرّ الرزمة عبر الراوتر",
+              "title": "تدريب 1 — متى تخرج الرزمة من شبكتها",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -7190,7 +7190,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "791381b-m12-l26-p01",
-              "title": "تدريب 1 — أجزاء الأمر ip route",
+              "title": "تدريب 1 — معنى كل جزء في أمر التوجيه",
               "order": 1,
               "source": {
                 "kind": "book",

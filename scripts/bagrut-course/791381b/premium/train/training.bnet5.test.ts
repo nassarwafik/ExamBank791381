@@ -7,7 +7,7 @@ import { buildCourse, loadCourse } from "../../../../build-bagrut-course.mjs";
 // @ts-expect-error — plain ESM authoring data, untyped on purpose.
 import { HELP } from "../../index.mjs";
 // @ts-expect-error — plain ESM authoring data, untyped on purpose.
-import { ORDER_OF_TOPICS, TRAIN, TITLE_TELLS, trainPageId } from "./index.mjs";
+import { ORDER_OF_TOPICS, TRAIN, TITLE_TELLS, TRAINING_TITLE_TELLS, trainPageId } from "./index.mjs";
 // @ts-expect-error — the API is plain CommonJS
 import { courseIndex } from "../../../../../api/src/lib/assistant/retrieval-index.js";
 
@@ -44,12 +44,18 @@ describe("791381b — BNET5: the training by pattern", () => {
       expect(p.source.sourceNote!.replace(/[\u2066-\u2069]/g, ""), p.id).toContain(unit.title + "، " + byId.get(to)!.title.split(" — ")[0]);
     }
   });
-  it("each exam question leads to the training of its own topic, and every link in the book has its page", () => {
-    let linked = 0;
+  it("each exam question leads to the training on its own pattern, or to the first of its topic, and every link in the book has its page", () => {
+    let linked = 0, exact = 0;
+    const unitTitle = (id: string) => modules.find(m => id.startsWith(m.id + "-"))!.title;
     for (const p of pagesOf(modules.filter(m => m !== training))) for (const b of p.blocks) if (b.reviewPageId?.startsWith("791381b-m12-")) {
-      expect(b.reviewPageId, b.id).toBe("791381b-" + trainPageId(topicOf(p.id)!));
+      const name = "على نمط: " + unitTitle(p.id) + "، " + p.title.split(" — ")[0];
+      const own = questions.flatMap(l => l.pages).filter(q => q.source.sourceNote!.replace(/[\u2066-\u2069]/g, "").endsWith(name));
+      const first = "791381b-" + trainPageId(topicOf(p.id)!);
+      if (own.length && !(TRAINING_TITLE_TELLS as Set<string>).has(p.id.slice(8))) { expect(own.map(q => q.id), b.id).toContain(b.reviewPageId); exact++; }
+      else expect(b.reviewPageId, b.id).toBe(first);
       linked++;
     }
+    expect(exact).toBeGreaterThan(80);
     expect(linked).toBe(Object.values(H).reduce((n, m) => n + Object.keys(m).length, 0));
     for (const p of pagesOf(modules)) for (const b of p.blocks) if (b.reviewPageId) expect(byId.has(b.reviewPageId), b.id + " → " + b.reviewPageId).toBe(true);
   });

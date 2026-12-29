@@ -26,7 +26,7 @@ export function examPage(units, from) {
 }
 /** Exam pages whose own title says what a training page asks («السؤال 9 — الأمر ipconfig /all»): the button «راجع في الكتاب» prints the title before
  *  the answer, so these pages only name the exam question (its number) in their source line. help.bnet3.test.ts finds such a page. */
-export const TITLE_TELLS = new Set(["m12-l17-p02", "m12-l18-p03", "m12-l33-p03"]);
+export const TITLE_TELLS = new Set(["m12-l02-p02", "m12-l09-p01", "m12-l12-p03", "m12-l17-p02", "m12-l18-p03", "m12-l22-p02", "m12-l24-p01", "m12-l29-p03", "m12-l30-p02", "m12-l33-p03"]);
 const levelOf = (exams, help, from) => { const { id } = examPage(exams, from); return help[id.slice(0, 3)]?.[id.slice(4)]?.level ?? 2; };
 export const TRAIN_UNIT = 12;
 export const trainPageId = (topic, i = 0) => "m" + TRAIN_UNIT + "-l" + pad(ORDER_OF_TOPICS.filter(t => TRAIN[t]).indexOf(topic) + 2) + "-p" + pad(i + 1);
@@ -77,10 +77,21 @@ export function trainUnit(exams, help) {
  *  page's card and the guide say it): the keywords ship in the course manifest, which has a gzip budget. */
 export const keywordsOf = (topic, year) => [plain(TOPICS[topic][0]) + (year ? " " + year : "")];
 
-/** Each exam's question page leads to the training of its topic: the last answer without a review page takes it. */
-export const withTrainingLinks = (exams, help) => exams.map(u => ({ ...u, lessons: u.lessons.map((l, li) => ({ ...l, pages: l.pages.map((p, pi) => {
+/** Each exam's question page leads to the training that follows its own pattern (`from`; of two, the one of its topic), else to the first of its
+ *  topic: the last answer without a review page takes it. */
+export const trainingFor = (exams, help) => {
+  const own = new Map();
+  for (const t of ORDER_OF_TOPICS) for (const [i, q] of (TRAIN[t] ?? []).entries()) {
+    const { id } = examPage(exams, q.from), topic = help[id.slice(0, 3)]?.[id.slice(4)]?.topic;
+    if (!own.has(id) || (own.get(id).t !== topic && t === topic)) own.set(id, { t, i });
+  }
+  return (id, topic) => { const at = own.get(id); return at && !TRAINING_TITLE_TELLS.has(id) ? trainPageId(at.t, at.i) : trainPageId(topic); };
+};
+/** Exam questions that the title of their own training page would help to answer: they lead to the first page of the topic. */
+export const TRAINING_TITLE_TELLS = new Set(["m04-l04-p04", "m07-l03-p24", "m08-l03-p08", "m08-l03-p12", "m09-l03-p15", "m09-l03-p18"]);
+export const withTrainingLinks = (exams, help, to = trainingFor(exams, help)) => exams.map(u => ({ ...u, lessons: u.lessons.map((l, li) => ({ ...l, pages: l.pages.map((p, pi) => {
   const e = help["m" + pad(u.n)]?.["l" + pad(li + 1) + "-p" + pad(pi + 1)];
   if (!e) return p;
   const last = p.blocks.findLastIndex(b => b.type === "practice");
-  return { ...p, keywords: keywordsOf(e.topic, u.title.match(/20\d\d/)?.[0]), blocks: TRAIN[e.topic] ? p.blocks.map((b, k) => (k === last && !b.reviewPageId ? { ...b, reviewPageId: "791381b-" + trainPageId(e.topic) } : b)) : p.blocks };
+  return { ...p, keywords: keywordsOf(e.topic, u.title.match(/20\d\d/)?.[0]), blocks: TRAIN[e.topic] ? p.blocks.map((b, k) => (k === last && !b.reviewPageId ? { ...b, reviewPageId: "791381b-" + to("m" + pad(u.n) + "-l" + pad(li + 1) + "-p" + pad(pi + 1), e.topic) } : b)) : p.blocks };
 }) })) }));
