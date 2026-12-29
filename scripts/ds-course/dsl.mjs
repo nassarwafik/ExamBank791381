@@ -55,6 +55,12 @@ const x = fn => (...a) => ADDED(fn(...a));
 // the same text helpers, for what the author adds
 export const XP = x(P), XH = x(H), XDEF = x(DEF), XNOTE = x(NOTE), XREM = x(REM), XTIP = x(TIP), XSUM = x(SUM), XLIST = x(LIST), XOL = x(OL), XTABLE = x(TABLE), XEX = x(EX);
 
+/**
+ * DS0 — a block added to a page that learners already have: it takes the id `…-c01` and no number, so the numbered blocks after it keep
+ * their ids (and the learners' answers). `key` = a letter other than b and two digits, unique on its page, never changed afterwards.
+ */
+export const ADD = (key, block) => ({ ...block, _own: key });
+
 /** Removes the common indentation of a template literal and its first / last blank lines. */
 export function dedent(text) {
   const lines = text.replace(/\t/g, "    ").split("\n");
@@ -246,7 +252,7 @@ export function FIG(title, panels, opts = {}) {
     ...(opts.description ? { description: iso(opts.description) } : {}),
     capabilities: { fullscreen: true },
     config: { panels: panels.map(p => (p.label ? { ...p, label: iso(p.label) } : p)) },
-    fallback: { text: opts.fallback ?? "رسم: " + panels.map(said).join("؛ ") + "." },
+    fallback: { text: iso(opts.fallback ?? "رسم: " + panels.map(said).join("؛ ") + ".") }   /* plain text: a caption's `code` must not show its marks */,
   });
 }
 

@@ -134,7 +134,28 @@ const m10: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى."
+                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى. "
+                },
+                {
+                  "text": "كلمات مختلفة لنفس الشيء:",
+                  "style": "strong"
+                },
+                {
+                  "text": " «الحلقة» أو «العقدة» في الامتحانات هي "
+                },
+                {
+                  "text": "الخلية",
+                  "style": "strong"
+                },
+                {
+                  "text": " في كتاب مبنى المعطيات، و«تعقيد زمن التشغيل» هو "
+                },
+                {
+                  "text": "درجة النجاعة",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -261,6 +282,13 @@ const m10: ContentModule = {
                   "text": " (الشجرة الثنائيّة: "
                 },
                 {
+                  "text": "GetValue",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
                   "text": "GetLeft",
                   "dir": "ltr"
                 },
@@ -269,6 +297,20 @@ const m10: ContentModule = {
                 },
                 {
                   "text": "GetRight",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetLeft",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetRight",
                   "dir": "ltr"
                 },
                 {
@@ -855,7 +897,14 @@ const m10: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " واحدًا واحدًا. لكل تحديث نمرّ على الدَّوْر الجديد (ننقله إلى دَوْر مساعد): إذا وجدنا فيه نفس المنتَج نغيّر سعره إلى السعر الجديد، وإلّا نُضيف التحديث في نهايته. هكذا يظهر كل منتَج مرّة واحدة، مع سعره في التحديث الأخير. "
+                  "text": " واحدًا واحدًا. لكل تحديث نمرّ على الدَّوْر الجديد (ننقله إلى دَوْر مساعد): إذا وجدنا فيه نفس المنتَج نغيّر سعره إلى السعر الجديد، وإلّا نُضيف التحديث في نهايته. هكذا يظهر كل منتَج مرّة واحدة، مع سعره في التحديث الأخير. في النهاية يصبح "
+                },
+                {
+                  "text": "qUpd",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فارغًا، والسؤال يسمح بتغييره. "
                 },
                 {
                   "text": "ب.",
@@ -876,7 +925,7 @@ const m10: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " كلّه (نُخرج كل عضو ونُعيده إلى النهاية، فيبقى الدَّوْر كما كان)، ونجد سعره أمس؛ إذا كان السعر الساري أعلى نُدخل رمز المنتَج إلى دَوْر النتيجة. اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": " كلّه (ننقل كل أعضائه إلى دَوْر مساعد، ثم نُعيدها إليه بنفس الترتيب، فيبقى كما كان)، ونجد سعره أمس؛ إذا كان السعر الساري أعلى نُدخل رمز المنتَج إلى دَوْر النتيجة. اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -886,7 +935,7 @@ const m10: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public class Update\n{\n    private int product;\n    private int price;\n    public Update(int product, int price) { this.product = product; this.price = price; }\n    public int GetProduct() { return product; }\n    public int GetPrice() { return price; }\n    public void SetPrice(int price) { this.price = price; }\n    public override string ToString() { return \"(\" + product + \",\" + price + \")\"; }\n}\n\npublic class Program\n{\n    // أ: كل منتَج مرّة واحدة، مع سعره في التحديث الأخير\n    public static Queue<Update> LatestPrices(Queue<Update> qUpd)\n    {\n        Queue<Update> res = new Queue<Update>();\n        while (!qUpd.IsEmpty())\n        {\n            Update u = qUpd.Remove();\n            Queue<Update> temp = new Queue<Update>();\n            bool found = false;\n            while (!res.IsEmpty())\n            {\n                Update r = res.Remove();\n                if (r.GetProduct() == u.GetProduct())\n                {\n                    r.SetPrice(u.GetPrice());    // تحديث أحدث لمنتَج موجود\n                    found = true;\n                }\n                temp.Insert(r);\n            }\n            if (!found)\n                temp.Insert(u);                  // منتَج جديد\n            res = temp;\n        }\n        return res;\n    }\n\n    // سعر المنتَج في yesterday؛ الدَّوْر يدور دورة كاملة ويبقى كما كان\n    static int PriceOf(Queue<Update> yesterday, int product)\n    {\n        Queue<Update> temp = new Queue<Update>();\n        int price = 0;\n        while (!yesterday.IsEmpty())\n        {\n            Update y = yesterday.Remove();\n            if (y.GetProduct() == product)\n                price = y.GetPrice();\n            temp.Insert(y);\n        }\n        while (!temp.IsEmpty())\n            yesterday.Insert(temp.Remove());\n        return price;\n    }\n\n    // ب: رموز المنتَجات التي ارتفع سعرها\n    public static Queue<int> PriceRise(Queue<Update> qUpd, Queue<Update> yesterday)\n    {\n        Queue<Update> latest = LatestPrices(qUpd);\n        Queue<int> res = new Queue<int>();\n        while (!latest.IsEmpty())\n        {\n            Update u = latest.Remove();\n            if (u.GetPrice() > PriceOf(yesterday, u.GetProduct()))\n                res.Insert(u.GetProduct());\n        }\n        return res;\n    }\n\n    static Queue<Update> Make(int[] pairs)\n    {\n        Queue<Update> q = new Queue<Update>();\n        for (int i = 0; i < pairs.Length; i += 2)\n            q.Insert(new Update(pairs[i], pairs[i + 1]));\n        return q;\n    }\n\n    static void Main()\n    {\n        Queue<Update> qUpd = Make(new int[] { 215, 40, 308, 12, 215, 36, 122, 9, 215, 44 });\n        Console.WriteLine(\"qUpd: \" + qUpd);\n        Console.WriteLine(\"LatestPrices: \" + LatestPrices(qUpd));\n\n        Queue<Update> yesterday = Make(new int[] { 101, 30, 102, 12, 103, 45, 104, 8 });\n        qUpd = Make(new int[] { 102, 15, 101, 28, 102, 11, 103, 50, 101, 33 });\n        Console.WriteLine(\"LatestPrices: \" + LatestPrices(Make(new int[] { 102, 15, 101, 28, 102, 11, 103, 50, 101, 33 })));\n        Console.WriteLine(\"PriceRise: \" + PriceRise(qUpd, yesterday));\n        Console.WriteLine(\"yesterday بعد العمليّة: \" + yesterday);\n    }\n}",
+              "code": "public class Update\n{\n    private int product;\n    private int price;\n    public Update(int product, int price) { this.product = product; this.price = price; }\n    public int GetProduct() { return product; }\n    public int GetPrice() { return price; }\n    public void SetPrice(int price) { this.price = price; }\n    public override string ToString() { return \"(\" + product + \",\" + price + \")\"; }\n}\n\npublic class Program\n{\n    // أ: كل منتَج مرّة واحدة، مع سعره في التحديث الأخير\n    public static Queue<Update> LatestPrices(Queue<Update> qUpd)\n    {\n        Queue<Update> res = new Queue<Update>();\n        while (!qUpd.IsEmpty())\n        {\n            Update u = qUpd.Remove();\n            Queue<Update> temp = new Queue<Update>();\n            bool found = false;\n            while (!res.IsEmpty())\n            {\n                Update r = res.Remove();\n                if (r.GetProduct() == u.GetProduct())\n                {\n                    r.SetPrice(u.GetPrice());    // تحديث أحدث لمنتَج موجود\n                    found = true;\n                }\n                temp.Insert(r);\n            }\n            if (!found)\n                temp.Insert(u);                  // منتَج جديد\n            res = temp;\n        }\n        return res;\n    }\n\n    // سعر المنتَج في yesterday؛ ننقل الدَّوْر إلى temp ثم نُعيده، فيبقى كما كان\n    static int PriceOf(Queue<Update> yesterday, int product)\n    {\n        Queue<Update> temp = new Queue<Update>();\n        int price = 0;\n        while (!yesterday.IsEmpty())\n        {\n            Update y = yesterday.Remove();\n            if (y.GetProduct() == product)\n                price = y.GetPrice();\n            temp.Insert(y);\n        }\n        while (!temp.IsEmpty())\n            yesterday.Insert(temp.Remove());\n        return price;\n    }\n\n    // ب: رموز المنتَجات التي ارتفع سعرها\n    public static Queue<int> PriceRise(Queue<Update> qUpd, Queue<Update> yesterday)\n    {\n        Queue<Update> latest = LatestPrices(qUpd);\n        Queue<int> res = new Queue<int>();\n        while (!latest.IsEmpty())\n        {\n            Update u = latest.Remove();\n            if (u.GetPrice() > PriceOf(yesterday, u.GetProduct()))\n                res.Insert(u.GetProduct());\n        }\n        return res;\n    }\n\n    static Queue<Update> Make(int[] pairs)\n    {\n        Queue<Update> q = new Queue<Update>();\n        for (int i = 0; i < pairs.Length; i += 2)\n            q.Insert(new Update(pairs[i], pairs[i + 1]));\n        return q;\n    }\n\n    static void Main()\n    {\n        Queue<Update> qUpd = Make(new int[] { 215, 40, 308, 12, 215, 36, 122, 9, 215, 44 });\n        Console.WriteLine(\"qUpd: \" + qUpd);\n        Console.WriteLine(\"LatestPrices: \" + LatestPrices(qUpd));\n\n        Queue<Update> yesterday = Make(new int[] { 101, 30, 102, 12, 103, 45, 104, 8 });\n        qUpd = Make(new int[] { 102, 15, 101, 28, 102, 11, 103, 50, 101, 33 });\n        Console.WriteLine(\"LatestPrices: \" + LatestPrices(Make(new int[] { 102, 15, 101, 28, 102, 11, 103, 50, 101, 33 })));\n        Console.WriteLine(\"PriceRise: \" + PriceRise(qUpd, yesterday));\n        Console.WriteLine(\"yesterday بعد العمليّة: \" + yesterday);\n    }\n}",
               "origin": "teacher-enrichment"
             }
           ]
@@ -1921,7 +1970,7 @@ const m10: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "في السؤال كُتب صراحةً: في الشجرة يمكن أن يظهر العدد 0 وأعداد سالبة.\nمثلًا في الشجرة الأولى، لـ ⁦sum = 7⁩: بعد ⁦5, 3⁩ المجموع 8 (أكبر من 7)، وبعد ⁦-1⁩ يصبح 7 من جديد.\nلذلك ننزل دائمًا حتى الأوراق، ونفحص المجموع فقط في الورقة."
+                  "explanation": "في السؤال كُتب صراحةً: في الشجرة يمكن أن يظهر العدد 0 وأعداد سالبة.\nمثلًا في الشجرة الثانية، لـ ⁦sum = 1⁩: في الجذر المجموع 2 (أكبر من 1)، لكن بعد ⁦-2⁩ يصبح 0، وبعد الورقة 1 يصبح 1.\nلو توقّفنا في الجذر لأعدنا 0، والإجابة الصحيحة 1.\nلذلك ننزل دائمًا حتى الأوراق، ونفحص المجموع فقط في الورقة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2008,7 +2057,14 @@ const m10: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": "، ونجمع عدد المسارات من الابنَين. لا نتوقّف قبل الورقة، لأنّ الأعداد السالبة والصفر يمكن أن تغيّر المجموع. اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": "، ونجمع عدد المسارات من الابنَين. لا نتوقّف قبل الورقة: الأعداد السالبة يمكن أن تُصغّر المجموع بعد أن كبر، والمسار يجب أن ينتهي بورقة حتى لو وصل المجموع إلى "
+                },
+                {
+                  "text": "sum",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " قبلها. اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
                 }
               ],
               "origin": "teacher-enrichment"
