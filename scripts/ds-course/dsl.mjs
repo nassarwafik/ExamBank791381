@@ -440,7 +440,7 @@ const HERE = "// ← اكتب هنا العملية المطلوبة";
  * by the real compiler, is the text AS THE LEARNER GETS IT with the operation written at its place, and nothing hidden beside it.
  */
 function checkProgram(title, sol, signature) {
-  const cases = sol.tests.filter(t => (t.code ?? sol.code) === sol.code && !t.lib && !t.allowError).slice(0, 3);
+  const cases = sol.tests.filter(t => (t.code ?? sol.code) === sol.code && !t.allowError).slice(0, 3);
   if (!cases.length || !sol.code) return [];
   const body = cases.map(t => "{   // " + t.given.replace(/[`*]/g, "") + "\n" + indent4(dedent(t.run) + (/Console\.Write\([^;]*\);\s*$/.test(t.run) ? "\nConsole.WriteLine();" : "")) + "\n    // المتوقّع:\n" + t.out.trim().split("\n").map(l => "    //   " + l).join("\n") + "\n}").join("\n");
   const { types, ops } = splitTypes(dedent(sol.code));
@@ -448,7 +448,8 @@ function checkProgram(title, sol, signature) {
   const flat = s => s.replace(/\/\/[^\n]*/g, "").replace(/\s+/g, ""), printed = flat(signature);
   const write = ops.filter(o => !printed.includes(flat(o))), rest = write.join("\n\n");
   if (!write.length) return [];
-  const ready = [...[sol.lib ?? []].flat().map(l => dedent(l)), ...ops.filter(o => printed.includes(flat(o)))].join("\n\n");
+  const libs = [...new Set([sol.lib, ...cases.map(t => t.lib)].flat().filter(Boolean).map(l => dedent(l)))];
+  const ready = [...libs, ...ops.filter(o => printed.includes(flat(o)))].join("\n\n");
   const given = [ready && "// جاهز: يجوز أن تستعمله\n" + ready, types].filter(Boolean).join("\n\n");
   const text = editorSource(program({ code: HERE, lib: given || undefined, run: body }));
   const at = text.split("\n").find(l => l.trim() === HERE), pad = at.slice(0, at.indexOf("/"));

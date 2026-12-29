@@ -2,8 +2,7 @@
 // DS6 (docs/enterprise-ds6-final.md) — a drawing wider than its frame says so, and a tree opens on its root.
 import { afterEach, describe, it, expect, vi } from "vitest";
 import { cleanup, render } from "@testing-library/react";
-import { readFileSync } from "node:fs";
-import { codeLine } from "./codeLine";
+import { codeLine, lineIndents } from "./codeLine";
 import { QueueDrawing, TreeDrawing } from "./DsDraw";
 
 const size = (scroll: number, client: number) => {
@@ -37,8 +36,10 @@ describe("DS6 — a trace's line in a narrow panel", () => {
     expect(container.textContent).toBe(line.trimStart());
     expect(container.querySelectorAll("wbr").length).toBe(3);
   });
-  it("a deep indentation never takes the room of the code", () => {
-    const style = readFileSync("src/learning/activities/DsTraceView.tsx", "utf8");
-    expect(style).toMatch(/marginInlineStart: `min\(\$\{[^}]*\}ch, 25%\)`/);
+  it("a deeper line always starts further in, and never takes the room of the code", () => {
+    const depths = [0, 4, 8, 12, 16, 20, 24, 45], share = lineIndents(depths.map(d => " ".repeat(d) + "x();")).slice(1).map(s => Number(/ ([\d.]+)%/.exec(s)![1]));
+    expect(share.every((v, i) => i === 0 || v > share[i - 1])).toBe(true);
+    expect(share.at(-1)).toBeLessThanOrEqual(35);
+    expect(lineIndents(["a", "    b"])).toEqual(["0", "min(4ch, 8%)"]);
   });
 });

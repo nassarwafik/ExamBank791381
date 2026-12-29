@@ -8560,6 +8560,28 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
+       "id": "m03-l95-p92-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p92-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string After(Node<int> Pos)\n{\n    if (Pos == null)\n        return \"null\";\n    int Count = 0;\n    while (Pos.HasNext())\n    {\n        Count++;\n        Pos = Pos.GetNext();\n    }\n    return \"\" + Count;\n}\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(After(GetLastOf(Head, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   null\n    }\n    {   // [4,5] والعدد 3\n        Node<int> Head = new Node<int>(4, new Node<int>(5));\n        Console.Write(After(GetLastOf(Head, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   null\n    }\n    {   // [3,3,3] والعدد 3\n        Node<int> Head = new Node<int>(3, new Node<int>(3, new Node<int>(3)));\n        Console.Write(After(GetLastOf(Head, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m03-l95-p92-b06",
        "type": "guided",
        "guidedType": "ds-solution",
@@ -8752,7 +8774,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-k01",
+       "id": "m03-l95-p92-k03",
        "type": "text",
        "spans": [
         {
@@ -8766,7 +8788,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-k02",
+       "id": "m03-l95-p92-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -8964,7 +8986,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-k03",
+       "id": "m03-l95-p92-k05",
        "type": "text",
        "spans": [
         {
@@ -8978,7 +9000,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-k04",
+       "id": "m03-l95-p92-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -9502,6 +9524,28 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
+       "id": "m03-l95-p93-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        AddOpposite(Head);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // [-4]\n        Node<int> Head = new Node<int>(-4);\n        AddOpposite(Head);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [-4,4]\n    }\n    {   // [1,0]\n        Node<int> Head = new Node<int>(1, new Node<int>(0));\n        AddOpposite(Head);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [1,0]\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m03-l95-p93-b06",
        "type": "guided",
        "guidedType": "ds-solution",
@@ -9744,6 +9788,28 @@ const m03: ContentModule = {
        "fallback": {
         "text": "رسم: سلسلة خلايا: 2 ← 2 ← 2 ← 5 ← 9 ← 9 ← null (قبل)؛ سلسلة خلايا: 2 ← 5 ← 9 ← null (بعد: من كل قيمة خلية واحدة)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l95-p93-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        RemoveRepeats(Head);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // [7]\n        Node<int> Head = new Node<int>(7);\n        RemoveRepeats(Head);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [7]\n    }\n    {   // كل القيم متساوية: [4,4,4]\n        Node<int> Head = new Node<int>(4, new Node<int>(4, new Node<int>(4)));\n        RemoveRepeats(Head);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [4]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {

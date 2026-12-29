@@ -65,12 +65,12 @@ describe("DS6 — the learner's own program", () => {
   it("the check program has an id of its own kind, so no other id of a page moves", async () => {
     const bagrut = await buildBagrut(await loadCourse("9899271")) as { modules: { lessons: Lesson[] }[] };
     const all = [...pages, ...bagrut.modules.flatMap(m => m.lessons.flatMap(l => l.pages))].flatMap(p => p.blocks).filter(b => b.code?.includes(HERE));
-    expect(all.length).toBeGreaterThanOrEqual(79 + 25);
+    expect(all.length).toBeGreaterThanOrEqual(82 + 28);
     expect(all.filter(b => !/-k\d\d$/.test(b.id)).map(b => b.id)).toEqual([]);
   });
-  it("nearly every exercise of the bank has one", () => {
+  it("every exercise of the bank has one", () => {
     const bank = pages.filter(p => p.id.includes("-l95-")).flatMap(p => p.blocks);
     const mains = bank.filter(b => b.code?.includes(HERE)).length;
-    expect(mains).toBeGreaterThanOrEqual(79);
+    expect(mains).toBe(82);
   });
 });

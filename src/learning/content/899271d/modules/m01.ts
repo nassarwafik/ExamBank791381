@@ -4472,6 +4472,32 @@ const m01: ContentModule = {
        "origin": "book"
       },
       {
+       "id": "m01-l03-p02-d02",
+       "type": "callout",
+       "kind": "warning",
+       "title": "انتبه قبل أن تقرأ الكود",
+       "spans": [
+        {
+         "text": "ننقل الكود كما هو مطبوع في الكتاب، وفي شرطه خطأ مطبعي. المطلوب أن تكون كل المنازل "
+        },
+        {
+         "text": "فردية",
+         "style": "strong"
+        },
+        {
+         "text": "، لذلك يجب أن يكون الشرط "
+        },
+        {
+         "text": "n % 2 == 1",
+         "dir": "ltr"
+        },
+        {
+         "text": ". الصيغة الصحيحة كاملة تأتي بعد الشرح."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m01-l03-p02-b21",
        "type": "code",
        "language": "csharp",

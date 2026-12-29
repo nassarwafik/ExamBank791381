@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { codeLine } from "./codeLine";
+import { codeLine, lineIndents } from "./codeLine";
 import { recText, type DsMark, type DsObj, type DsStep, type DsTrace, type DsVal } from "./ds";
 import { lineWords, useTraceLines } from "./traceLines";
 import { ChainDrawing, GridDrawing, MapDrawing, Marked, PlaceValueDrawing, QueueDrawing, RowDrawing, StackDrawing, TreeDrawing } from "./DsDraw";
@@ -88,6 +88,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
   const said = useMemo(() => (walked === null ? [] : motionSentences(cfg.steps[walked], step, cfg)), [walked, step, cfg]);
   const left = from === null ? null : frameLeft(cfg.steps[from], step);
   const gone = useMemo(() => (from === null ? null : chainGone(cfg.steps[from], step, cfg)), [from, step, cfg]);   // CE4c M8
+  const indents = useMemo(() => lineIndents(cfg.lines), [cfg.lines]);
   const codeRef = useRef<HTMLOListElement>(null);
   const glideId = from === null || !walk ? null : walk.id + ":" + from + ">" + at;
   useLayoutEffect(() => {   // CE4c M15: the program counter glides from the line that ran before
@@ -212,7 +213,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
                   <button type="button" className={"learning-trace-lineno is-toggle" + (breakpoints?.has(i + 1) ? " is-break" : "")} aria-pressed={!!breakpoints?.has(i + 1)}
                     aria-label={"نقطة توقّف على " + (at.file ? lineWords(place, i + 1) : "السطر " + (i + 1))} onClick={() => onToggleBreakpoint(i + 1)}>{no}</button>
                 ) : <span className="learning-trace-lineno" aria-hidden="true">{no ?? ""}</span>}
-                <code className="learning-trace-linecode" style={{ marginInlineStart: `min(${l.length - l.trimStart().length}ch, 25%)` }}>{codeLine(l.trimStart(), true)}</code>
+                <code className="learning-trace-linecode" style={{ marginInlineStart: indents[i] }}>{codeLine(l.trimStart(), true)}</code>
                 {current && motion && <span className="lab-pc" aria-hidden="true" />}
                 {current && <span className="learning-trace-sr">(السطر الذي نُفّذ الآن)</span>}
               </li>];
