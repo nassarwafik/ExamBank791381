@@ -186,6 +186,76 @@ describe("H1-2 A — the comparator's verdict rules", () => {
     expect(kindsOf(twice)).toEqual(["duplicateId"]);
   });
 
+  it("an id that only LOOKS canonical (fullwidth, zero-width, bidi mark, NBSP, Arabic digit) is a violation and never satisfies the member", () => {
+    expect("ｕ２".normalize("NFKC")).toBe("u2");                                         // the fullwidth form folds onto the member under NFKC
+    for (const look of ["ｕ２", "u2\u200b", "\u200bu2", "u2\u200f", "\u200eu2", "u\u202b2", "u2\u2066", "u2\ufeff", "u2\u00a0", "u\u0662"]) {
+      const report = compareSmall(ix => { ix.classMembers[0] = ce("c1", ["u1", look]); });
+      expect(report.verdict, JSON.stringify(look)).toBe("VIOLATION");
+      expect(kindsOf(report), JSON.stringify(look)).toEqual(["nonCanonicalId"]);
+      expect(fnOf(report), JSON.stringify(look)).toEqual([{ key: "c1", entry: "present", ids: ["u2"] }]);
+    }
+  });
+
+  it("a key that only LOOKS canonical (fullwidth, zero-width, bidi mark, NBSP) never matches: violation plus false negatives", () => {
+    expect("ｃ１".normalize("NFKC")).toBe("c1");
+    for (const look of ["ｃ１", "c1\u200b", "\u200fc1", "c1\u202c", "c1\u00a0", "c\u0661"]) {
+      for (const named of [look, "c1"]) {                                                // the document names the same key, or the canonical one
+        const report = compareSmall(ix => { ix.classMembers[0] = { ...ce(look, ["u1", "u2"]), doc: { ...ce(look, ["u1", "u2"]).doc, classId: named } }; });
+        expect(report.verdict, JSON.stringify([look, named])).toBe("VIOLATION");
+        expect(kindsOf(report), JSON.stringify([look, named])).toContain("nonCanonicalKey");
+        expect(fnOf(report), JSON.stringify([look, named])).toEqual([{ key: "c1", entry: "missing", ids: ["u1", "u2"] }]);
+      }
+    }
+    const teacher = compareSmall(ix => { ix.teacherClasses[1] = te("teacher.b@school.test\u200b", ["c2"]); });
+    expect(kindsOf(teacher)).toContain("nonCanonicalKey");
+    expect(fnOf(teacher, "teacherClasses")).toEqual([{ key: "teacher.b@school.test", entry: "missing", ids: ["c2"] }]);
+  });
+
+  it("a ONE-member class with no entry is a false negative (and a one-class teacher with no entry)", () => {
+    const report = compareSmall(ix => { ix.teacherClasses[2] = te(C.UNOWNED_KEY, ["c3", "c5"]); }, scan => { scan.users.push(su("u5", "c5")); scan.classes.push(sc("c5", null)); });
+    expect(report.verdict).toBe("VIOLATION");
+    expect(fnOf(report)).toEqual([{ key: "c5", entry: "missing", ids: ["u5"] }]);
+    expect(report.counts.falseNegatives).toBe(1);
+    expect(report.counts.violations).toBe(0);
+    const teacher = compareSmall(ix => { ix.teacherClasses = ix.teacherClasses.filter(e => e.key !== "teacher.b@school.test"); });
+    expect(fnOf(teacher, "teacherClasses")).toEqual([{ key: "teacher.b@school.test", entry: "missing", ids: ["c2"] }]);
+  });
+
+  it("a LONE non-canonical id (every member present, nothing missing) still fails the verdict as a counted violation", () => {
+    const report = compareSmall(ix => { ix.classMembers[0] = ce("c1", ["u1", "u2", "u9 "]); });
+    expect(report).toMatchObject({ verdict: "VIOLATION", ok: false, exact: false });
+    expect(fnOf(report)).toEqual([]);
+    expect(fpOf(report)).toEqual([]);
+    expect(report.counts.violations).toBe(1);
+    expect(report.indexes.classMembers.violations).toEqual([{ kind: "nonCanonicalId", key: "c1", name: "classes/c1.json", detail: "id \"u9 \" is not canonical" }]);
+  });
+
+  it("prototype-named keys and ids (__proto__, constructor, toString) are compared exactly, without a throw", () => {
+    const scan = () => ({
+      users: [su("__proto__", "constructor"), su("toString", "constructor"), su("hasOwnProperty", "toString"), su("valueOf", "__proto__")],
+      classes: [sc("constructor", "constructor"), sc("toString", "toString"), sc("__proto__", null)]
+    });
+    const index = () => ({
+      classMembers: [ce("constructor", ["__proto__", "toString"]), ce("toString", ["hasOwnProperty"]), ce("__proto__", ["valueOf"])],
+      teacherClasses: [te("constructor", ["constructor"]), te("toString", ["toString"]), te(C.UNOWNED_KEY, ["__proto__"])]
+    });
+    expect(C.compareMembership(scan(), index())).toMatchObject({ verdict: "EQUIVALENT", ok: true, exact: true });
+    const dropped = index(); dropped.classMembers[0] = ce("constructor", ["toString"]);
+    expect(fnOf(C.compareMembership(scan(), dropped))).toEqual([{ key: "constructor", entry: "present", ids: ["__proto__"] }]);
+    const gone = index(); gone.classMembers = gone.classMembers.filter(e => e.key !== "__proto__"); gone.teacherClasses = gone.teacherClasses.filter(e => e.key !== "toString");
+    const goneReport = C.compareMembership(scan(), gone);
+    expect(fnOf(goneReport)).toEqual([{ key: "__proto__", entry: "missing", ids: ["valueOf"] }]);
+    expect(fnOf(goneReport, "teacherClasses")).toEqual([{ key: "toString", entry: "missing", ids: ["toString"] }]);
+    const near = index(); near.classMembers[0] = ce("Constructor", ["__proto__", "toString"]); near.teacherClasses.push(te("TOSTRING", []));
+    const nearReport = C.compareMembership(scan(), near);
+    expect(nearReport.verdict).toBe("VIOLATION");
+    expect(nearReport.indexes.classMembers.violations.map(v => [v.kind, v.key])).toEqual([["keyMismatch", "Constructor"]]);
+    expect(nearReport.indexes.teacherClasses.violations.map(v => [v.kind, v.key])).toEqual([["keyMismatch", "TOSTRING"]]);
+    expect(fnOf(nearReport)).toEqual([{ key: "constructor", entry: "missing", ids: ["__proto__", "toString"] }]);
+    const extra = index(); extra.classMembers.push(ce("hasOwnProperty", ["constructor"]));
+    expect(fpOf(C.compareMembership(scan(), extra))).toEqual([{ key: "hasOwnProperty", entry: "orphan", ids: ["constructor"] }]);
+  });
+
   it("the teacher index: a missing class is a false negative, an unowned class must be under the reserved key, account ids may hold «.» and «@»", () => {
     const missing = compareSmall(ix => { ix.teacherClasses[0] = te("t_0000000000000001", []); });
     expect(fnOf(missing, "teacherClasses")).toEqual([{ key: "t_0000000000000001", entry: "present", ids: ["c1"] }]);
@@ -206,8 +276,9 @@ describe("H1-2 A — the comparator's verdict rules", () => {
       [scan => { scan.classes.push({ name: W.classBlob("c9"), id: "c9", unreadable: "read failed" }); }, "unreadableClass"],
       [scan => { scan.users.push(su("u9", "c1")); scan.users[scan.users.length - 1].id = "u8"; }, "identityMismatch"],
       [scan => { scan.classes.push({ ...sc("c9", null), id: "c8" }); }, "identityMismatch"],
-      [scan => { scan.users.push({ ...su("u1", "c2"), name: "platform/users/u1-copy.json", id: undefined }); }, "duplicateIdentity"],
-      [scan => { scan.users.push(su("u 9", "c1", {})); scan.users[scan.users.length - 1].id = undefined; }, "nonCanonicalUserId"],
+      [scan => { scan.users.push({ ...su("u1", "c2"), name: "platform/users/u1-copy.json" }); }, "duplicateIdentity"],
+      [scan => { scan.classes.push({ ...sc("c1", "t_0000000000000001"), name: "platform/classes/c1-copy.json" }); }, "duplicateIdentity"],
+      [scan => { scan.users.push(su("u 9", "c1", {})); }, "nonCanonicalUserId"],
       [scan => { scan.users.push(su("u9", " c1")); }, "nonCanonicalClassId"],
       [scan => { scan.classes.push(sc("c9", "owner with spaces")); }, "nonCanonicalOwner"]
     ];
@@ -218,10 +289,71 @@ describe("H1-2 A — the comparator's verdict rules", () => {
     }
   });
 
+  it("a MALFORMED scan fails closed (scanMalformed): a missing scan, or users / classes that are not lists, is never an empty truth", () => {
+    const emptyIndex = { classMembers: [], teacherClasses: [] };
+    const scans = [undefined, null, "scan", {}, { users: [] }, { classes: [] }, { users: { u1: su("u1", "c1") }, classes: [] }, { users: [], classes: null }, { users: [], classes: {} }];
+    for (const scan of scans) {
+      const report = C.compareMembership(scan, emptyIndex);
+      expect(report.verdict, JSON.stringify(scan)).toBe("VIOLATION");
+      expect(report.ok).toBe(false);
+      expect(report.truthIssues.map(i => i.kind), JSON.stringify(scan)).toContain("scanMalformed");
+    }
+    // a well-formed EMPTY school proves its empty index — but not a candidate index that is not a list of entries
+    expect(C.compareMembership({ users: [], classes: [] }, emptyIndex).verdict).toBe("EQUIVALENT");
+    for (const candidate of [undefined, {}, { classMembers: [], teacherClasses: null }, { classMembers: {}, teacherClasses: [] }]) {
+      const report = C.compareMembership({ users: [], classes: [] }, candidate);
+      expect(report.verdict).toBe("VIOLATION");
+      expect(kindsOf(report)).toEqual(["indexMalformed"]);
+    }
+  });
+
+  it("a truth without its maps or its issue list fails closed (scanMalformed), never an empty truth", () => {
+    const emptyIndex = { classMembers: [], teacherClasses: [] };
+    const truths = [undefined, null, {}, { classMembers: new Map(), teacherClasses: new Map() }, { classMembers: new Map(), issues: [] },
+      { classMembers: {}, teacherClasses: new Map(), issues: [] }, { classMembers: new Map(), teacherClasses: new Map(), issues: "none" }];
+    for (const truth of truths) {
+      const report = C.compareMembershipIndex(truth, emptyIndex);
+      expect(report.verdict).toBe("VIOLATION");
+      expect(report.truthIssues.map(i => i.kind)).toContain("scanMalformed");
+    }
+    expect(C.compareMembershipIndex({ classMembers: new Map(), teacherClasses: new Map(), issues: [] }, emptyIndex).verdict).toBe("EQUIVALENT");
+  });
+
+  it("a record with NO identity from its blob name is a scan problem (missingIdentity), never skipped", () => {
+    const cases = [
+      scan => { scan.users[0] = { name: W.userBlob("u2x"), doc: scan.users[0].doc }; },          // a blob u2x.json holding userId u1
+      scan => { scan.users[0] = { ...scan.users[0], id: null }; },
+      scan => { scan.users[0] = { ...scan.users[0], id: 7 }; },
+      scan => { scan.classes[2] = { name: W.classBlob("c3x"), doc: scan.classes[2].doc }; },     // a blob c3x.json holding classId c3
+      scan => { scan.classes[2] = { ...scan.classes[2], id: "" }; }
+    ];
+    for (const plant of cases) {
+      const report = compareSmall(() => {}, plant);
+      expect(report.verdict).toBe("VIOLATION");
+      expect(report.truthIssues.map(i => i.kind)).toContain("missingIdentity");
+    }
+  });
+
   it("the member predicate is replaceable (a population that keeps archived home students)", () => {
     const keepArchived = (u, c) => u.role === "student" && (String(u.classId) === c || (u.sharedClasses || []).some(s => s.classId === c));
     const report = C.compareMembership(smallScan(), smallIndex(), { memberPredicate: keepArchived });
     expect(fnOf(report)).toEqual([{ key: "c2", entry: "present", ids: ["u3"] }]);
+  });
+
+  it("a read's own population is provable: archived students in their home class, students who moved out of a class", () => {
+    // manage-students with includeArchived lists u3 (archived, home c2); assignment results list u6, who moved from c1 to c2
+    const scan = () => { const s = smallScan(); s.users.push(su("u6", "c2", { transferHistory: [{ fromClassId: "c1", toClassId: "c2", at: W.AT }] })); return s; };
+    const index = () => { const ix = smallIndex(); ix.classMembers[1] = ce("c2", ["u2", "u4", "u6"]); return ix; };
+    expect(C.compareMembership(scan(), index()).verdict).toBe("EQUIVALENT");             // canonical membership: neither group is a member
+    const homeOrShared = (u, c) => String(u.classId) === c || (u.sharedClasses || []).some(x => x && x.classId === c);
+    const withArchived = C.compareMembership(scan(), index(), { memberPredicate: (u, c) => homeOrShared(u, c) });
+    expect(fnOf(withArchived)).toEqual([{ key: "c2", entry: "present", ids: ["u3"] }]);
+    const movedOut = u => [...new Set([...(u.transferHistory || []).map(t => t.fromClassId), ...(u.sharedHistory || []).filter(h => h.action === "removed").map(h => h.classId)])];
+    const withMoved = C.compareMembership(scan(), index(), { candidateClassIds: movedOut, memberPredicate: () => true });
+    expect(withMoved.verdict).toBe("VIOLATION");
+    expect(fnOf(withMoved)).toEqual([{ key: "c1", entry: "present", ids: ["u6"] }]);
+    const broken = C.compareMembership(scan(), index(), { candidateClassIds: () => "c1" });   // a population that is not a list fails closed
+    expect(broken.truthIssues.map(i => i.kind)).toContain("nonCanonicalClassId");
   });
 
   it("the report is deterministic JSON: shuffled inputs give the same bytes, keys are sorted, nothing depends on the clock", () => {
@@ -503,6 +635,26 @@ describe("H1-2 C2 — injected storage faults: safe after every step, exact afte
     expect(fpOf(second.final, "teacherClasses")).toEqual([{ key: c.ownerId, entry: "present", ids: [c.classId] }]);
     await repairAndExpectExact(memory);
   });
+
+  it("F13 the listing is gated and faultable: a 503 part-way through the repair's listing stops it before any write or delete", async () => {
+    const { memory } = await freshWorld(200, 137);
+    const orphan = R.classEntryName("ghost-class");
+    memory.setJson(orphan, R.classEntry("ghost-class", []));                       // an entry only a COMPLETE repair may delete
+    const repair = { ...adapter, apply: (container, op) => (op.type === "rebuild" ? adapter.rebuild(container) : adapter.apply(container, op)) };
+    const failed = await runScenario({ name: "F13a", memory, adapter: repair, ops: [{ id: "r", type: "rebuild" }], faults: [{ op: "r", type: "fail", kind: "list", prefix: "list:" + W.USER_PREFIX, nth: 40 }] });
+    expectSafeThroughout(failed);
+    expect(failed.outcomes.r).toMatchObject({ outcome: "failed", error: "ServerBusy" });
+    expect(failed.injected).toEqual([{ op: "r", kind: "list", name: "list:" + W.USER_PREFIX, type: "fail" }]);
+    expect(failed.steps.filter(s => s.kind === "list").length).toBe(40);           // each listed item was one gated step
+    expect(failed.steps.some(s => s.kind === "write" || s.kind === "delete")).toBe(false);
+    expect(memory.has(orphan)).toBe(true);
+    const clean = await runScenario({ name: "F13b", memory, adapter: repair, ops: [{ id: "r", type: "rebuild" }] });
+    expectSafeThroughout(clean);
+    expect(clean.outcomes.r.outcome).toBe("applied");
+    expect(clean.steps.filter(s => s.kind === "list").length).toBeGreaterThan(200);
+    expect(memory.has(orphan)).toBe(false);
+    expect(clean.final.verdict).toBe("EQUIVALENT");
+  });
 });
 
 describe("H1-2 C3 — forced races: safe after every step", () => {
@@ -562,8 +714,9 @@ describe("H1-2 C3 — forced races: safe after every step", () => {
     expect(result.final.verdict).toBe("EQUIVALENT");
   });
 
-  it("R6 seeded interleavings with seeded faults on 500 and 1000 users: safe after every step; the repair makes each EXACT", async () => {
-    for (const [users, seed] of [[500, 191], [1000, 193]]) {
+  // One test per world size (review fix 1, F-6): each stays well inside the default per-test time limit, which is not widened.
+  for (const [users, seed] of [[500, 191], [1000, 193]]) {
+    it("R6 seeded interleavings with seeded faults on " + users + " users: safe after every step; the repair makes it EXACT", async () => {
       const { world, memory } = await freshWorld(users, seed);
       const faults = [
         { type: "fail", kind: "write", rate: 0.04, times: Infinity },
@@ -576,6 +729,6 @@ describe("H1-2 C3 — forced races: safe after every step", () => {
       expect(new Set(result.injected.map(f => f.type))).toEqual(new Set(["fail", "lostResponse", "etagConflict"]));
       expect(Object.values(result.outcomes).some(o => o.outcome === "failed")).toBe(true);
       await repairAndExpectExact(memory);
-    }
-  });
+    });
+  }
 });

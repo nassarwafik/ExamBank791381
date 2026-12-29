@@ -14,11 +14,14 @@
 // verified after each mutant, also on error or interrupt; `git status` is compared before and after. A run that is KILLED (SIGKILL,
 // a lost shell, a time limit) cannot run its handlers while a test run blocks it, so — as runner/tests/mutation/load-mutations.js
 // does — every original is first copied to a BACKUP folder, and the next invocation restores from a backup left behind before
-// anything else (`--restore` does only that).
+// anything else (`--restore` does only that). The folder is keyed by THIS checkout's root (a hash of its real path), and its manifest
+// records the root, the campaign's process id and each original's SHA-256: a backup is restored only when it belongs to this root,
+// its campaign is no longer running, each copy still has its recorded hash, and each file on disk is that original or one of the
+// campaign's own mutants of it. Anything else is REFUSED, and nothing is written.
 //
 //   node scripts/mutate-h12.mjs [ids] [--ledger <file.json>] [--restore]     ids = comma-separated mutant ids to re-run in isolation
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -73,26 +76,86 @@ export const MUTANTS = [
   { id: "H12-C15", what: "ids that are not a list are read as an empty entry", edits: [{ file: CMP, find: "    if (!Array.isArray(ids)) { violation(\"malformed\", key, name, spec.idsField + \" is not a list\"); untrusted.add(key); continue; }", replace: "    if (!Array.isArray(ids)) { usable.set(key, new Set()); continue; }" }] },
   { id: "H12-C16", what: "classes without an owner are not checked in the teacher index", edits: [{ file: CMP, find: "    addTo(teacherClasses, owner === null ? UNOWNED_KEY : owner, classId);", replace: "    if (owner !== null) addTo(teacherClasses, owner, classId);" }] },
   { id: "H12-C17", what: "a repeated id is accepted silently", edits: [{ file: CMP, find: "      if (set.has(id)) { violation(\"duplicateId\", key, name, \"id \" + JSON.stringify(id) + \" appears more than once\"); continue; }", replace: "      if (set.has(id)) continue;" }] },
-  { id: "H12-C18", what: "an identity that disagrees with its blob is accepted", edits: [{ file: CMP, find: "    if (rec.id !== undefined && userId !== rec.id) {", replace: "    if (false) {" }] },
+  { id: "H12-C18", what: "an identity that disagrees with its blob is accepted", edits: [{ file: CMP, find: "    if (userId !== rec.id) {", replace: "    if (false) {" }] },
   { id: "H12-C19", what: "an entry stored under another key than its document names is accepted", edits: [{ file: CMP, find: "    if (doc[spec.keyField] !== key) {", replace: "    if (false) {" }] },
   { id: "H12-C20", what: "truth issues do not fail the verdict", edits: [{ file: CMP, find: "const ok = counts.falseNegatives === 0 && counts.violations === 0 && counts.truthIssues === 0;", replace: "const ok = counts.falseNegatives === 0 && counts.violations === 0;" }] },
   { id: "H12-C21", what: "an unsupported entry version is accepted", edits: [{ file: CMP, find: "    if (doc.schemaVersion !== ENTRY_SCHEMA_VERSION) {", replace: "    if (false) {" }] },
-  { id: "H12-C22", what: "false positives do not make the index inexact", edits: [{ file: CMP, find: "const exact = ok && counts.falsePositives === 0;", replace: "const exact = ok;" }] }
+  { id: "H12-C22", what: "false positives do not make the index inexact", edits: [{ file: CMP, find: "const exact = ok && counts.falsePositives === 0;", replace: "const exact = ok;" }] },
+  // ---- review fix 1 (F-1, F-2): defects that a «normalising» refactor or an off-by-one would plant, and the fail-closed scan checks
+  { id: "H12-C23", what: "member ids are NFKC-normalised before matching (a fullwidth id satisfies the member)", edits: [{ file: CMP, find: "    for (const id of ids) {", replace: "    for (const id of ids.map(x => x.normalize(\"NFKC\"))) {" }] },
+  { id: "H12-C24", what: "zero-width and bidi marks are stripped from member ids (a marked id satisfies the member)", edits: [{ file: CMP, find: "    for (const id of ids) {", replace: "    for (const id of ids.map(x => x.replace(/[\\u200B-\\u200F\\u202A-\\u202E\\u2066-\\u2069\\uFEFF]/g, \"\"))) {" }] },
+  { id: "H12-C25", what: "entry keys are NFKC-normalised (a fullwidth key satisfies the true one)", edits: [{ file: CMP, find: "  return entry && typeof entry.key === \"string\" ? entry.key :", replace: "  return entry && typeof entry.key === \"string\" ? entry.key.normalize(\"NFKC\") :" }] },
+  { id: "H12-C26", what: "a ONE-member class with no entry is taken as empty", edits: [{ file: CMP, find: "      if (truthSet.size) falseNegatives.push(", replace: "      if (truthSet.size > 1) falseNegatives.push(" }] },
+  { id: "H12-C27", what: "a non-canonical id is dropped without a violation", edits: [{ file: CMP, find: "      if (!spec.isId(id)) { violation(\"nonCanonicalId\", key, name, \"id \" + JSON.stringify(id) + \" is not canonical\"); continue; }", replace: "      if (!spec.isId(id)) continue;" }] },
+  { id: "H12-C28", what: "a duplicated class identity is accepted", edits: [{ file: CMP, find: "    if (seenClasses.has(classId)) {", replace: "    if (false) {" }] },
+  { id: "H12-C29", what: "the near-miss table is a plain object (prototype-named keys break it)", edits: [{ file: CMP, find: "  const truthByFold = new Map();\n  for (const key of truthMap.keys()) { const list = truthByFold.get(fold(key)) || []; list.push(key); truthByFold.set(fold(key), list); }\n  for (const key of claims.keys()) {\n    if (truthMap.has(key)) continue;\n    const near = (truthByFold.get(fold(key)) || [])", replace: "  const truthByFold = {};\n  for (const key of truthMap.keys()) { const list = truthByFold[fold(key)] || []; list.push(key); truthByFold[fold(key)] = list; }\n  for (const key of claims.keys()) {\n    if (truthMap.has(key)) continue;\n    const near = (truthByFold[fold(key)] || [])" }] },
+  { id: "H12-C30", what: "users / classes that are not lists are read as an empty school", edits: [{ file: CMP, find: "  else for (const field of [\"users\", \"classes\"]) if (!Array.isArray(scan[field]))", replace: "  else for (const field of []) if (!Array.isArray(scan[field]))" }] },
+  { id: "H12-C31", what: "a truth without its maps or its issue list is read as an empty truth", edits: [{ file: CMP, find: "  const truthIssues = [...malformed, ...(", replace: "  const truthIssues = [...(" }] },
+  { id: "H12-C32", what: "a user record with no identity skips the identity check", edits: [{ file: CMP, find: "    if (!hasIdentity(rec)) { issue(\"missingIdentity\", name, \"the record names no identity from its blob\"); continue; }\n    if (userId !== rec.id)", replace: "    if (rec.id !== undefined && userId !== rec.id)" }] },
+  { id: "H12-C33", what: "a class record with no identity skips the identity check", edits: [{ file: CMP, find: "    if (!hasIdentity(rec)) { issue(\"missingIdentity\", name, \"the record names no identity from its blob\"); continue; }\n    if (classId !== rec.id)", replace: "    if (rec.id !== undefined && classId !== rec.id)" }] },
+  { id: "H12-C34", what: "a candidate index that is not a list of entries is read as an empty index", edits: [{ file: CMP, find: "  if (!Array.isArray(entries)) violation(\"indexMalformed\"", replace: "  if (false) violation(\"indexMalformed\"" }] },
+  { id: "H12-C35", what: "a read's own candidate classes are ignored (only canonical membership is ever proven)", edits: [{ file: CMP, find: "typeof options.candidateClassIds === \"function\" ? options.candidateClassIds : studentClassIds;", replace: "false ? options.candidateClassIds : studentClassIds;" }] }
 ];
 
 const originals = new Map();
-const BACKUP = path.join(tmpdir(), "h12-index-safety-mutation-backup");
+const MANIFEST = "manifest.json";
 const backupName = file => file.replace(/[\\/]/g, "__");
 const MUTATED_FILES = [...new Set(MUTANTS.flatMap(m => m.edits.map(e => e.file)))];
-/** Restores every file a killed run left mutated (from its backup copy); returns how many were restored. */
-function restoreFromBackup() {
-  if (!existsSync(BACKUP)) return 0;
-  let restored = 0;
-  for (const file of MUTATED_FILES) { const copy = path.join(BACKUP, backupName(file)); if (existsSync(copy)) { copyFileSync(copy, path.join(root, file)); restored++; } }
-  for (const name of readdirSync(BACKUP)) if (!MUTATED_FILES.some(f => backupName(f) === name)) console.error("H12: unknown file in the backup folder: " + name);
-  rmSync(BACKUP, { recursive: true, force: true });
-  return restored;
+/** The backup folder of ONE checkout: keyed by the SHA-256 of its root's real path, never shared between worktrees. */
+export function backupDirFor(checkoutRoot, base = tmpdir()) {
+  return path.join(base, "h12-index-safety-mutation-backup-" + sha(Buffer.from(realpathSync(checkoutRoot), "utf8")).slice(0, 24));
 }
+/** The SHA-256 of every text the campaign can leave in `file`: its original and each mutant of it. */
+function knownHashes(file, original) {
+  const hashes = new Set([sha(Buffer.from(original, "utf8"))]);
+  for (const m of MUTANTS) {
+    let text = original, planted = false;
+    for (const e of m.edits.filter(x => x.file === file)) { if (text.split(e.find).length - 1 !== 1) { planted = false; break; } text = text.replace(e.find, () => e.replace); planted = true; }
+    if (planted) hashes.add(sha(Buffer.from(text, "utf8")));
+  }
+  return hashes;
+}
+const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return !!e && e.code === "EPERM"; } };
+/** Writes the backup of `files` (relative path → Buffer) for `checkoutRoot`, with its manifest. */
+export function writeBackup(checkoutRoot, dir, files, pid = process.pid) {
+  mkdirSync(dir, { recursive: true });
+  const manifest = { root: realpathSync(checkoutRoot), pid, files: {} };
+  for (const [file, buf] of files) { writeFileSync(path.join(dir, backupName(file)), buf); manifest.files[file] = { copy: backupName(file), sha256: sha(buf) }; }
+  writeFileSync(path.join(dir, MANIFEST), JSON.stringify(manifest, null, 2) + "\n");
+}
+/**
+ * Restores the files an interrupted campaign left mutated in `checkoutRoot`, from `dir`. Returns { restored } or { refused: reason };
+ * a refusal writes nothing and keeps the folder, so an operator can inspect it.
+ */
+export function restoreFromBackup(checkoutRoot, dir) {
+  if (!existsSync(dir)) return { restored: 0 };
+  let manifest;
+  try { manifest = JSON.parse(readFileSync(path.join(dir, MANIFEST), "utf8")); } catch { return { refused: "the backup folder has no readable manifest" }; }
+  if (!manifest || manifest.root !== realpathSync(checkoutRoot)) return { refused: "the backup belongs to another checkout (" + JSON.stringify(manifest && manifest.root) + ")" };
+  if (Number.isInteger(manifest.pid) && manifest.pid !== process.pid && alive(manifest.pid)) return { refused: "its campaign (process " + manifest.pid + ") is still running" };
+  const files = manifest.files && typeof manifest.files === "object" ? Object.entries(manifest.files) : [];
+  const known = new Set([MANIFEST, ...files.map(([, f]) => f && f.copy)]);
+  const stray = readdirSync(dir).filter(name => !known.has(name));
+  if (stray.length) return { refused: "unknown file(s) in the backup folder: " + stray.join(", ") };
+  const plan = [];
+  for (const [file, entry] of files) {
+    if (!MUTATED_FILES.includes(file) || !entry || entry.copy !== backupName(file)) return { refused: "the manifest names a file the campaign never mutates: " + file };
+    const copy = readFileSync(path.join(dir, entry.copy));
+    if (sha(copy) !== entry.sha256) return { refused: "the backup of " + file + " does not have its recorded SHA-256" };
+    const target = path.join(checkoutRoot, file);
+    const current = existsSync(target) ? readFileSync(target) : null;
+    if (current === null || !knownHashes(file, copy.toString("utf8")).has(sha(current))) return { refused: file + " is neither its backed-up original nor one of the campaign's mutants of it" };
+    plan.push([target, copy, entry.sha256]);
+  }
+  let restored = 0;
+  for (const [target, copy, hash] of plan) {
+    if (sha(readFileSync(target)) !== hash) { writeFileSync(target, copy); restored++; }
+    if (sha(readFileSync(target)) !== hash) return { refused: "RESTORE FAILED for " + target };
+  }
+  rmSync(dir, { recursive: true, force: true });
+  return { restored };
+}
+const BACKUP = backupDirFor(root);
 const restoreAll = () => {
   for (const [file, { buf, hash }] of originals) {
     writeFileSync(path.join(root, file), buf);
@@ -103,12 +166,12 @@ const restoreAll = () => {
 
 // Run only when executed (`node scripts/mutate-h12.mjs`); importing the module (to read MUTANTS) plants nothing.
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const stale = restoreFromBackup();
-  if (stale) console.log("H12: restored " + stale + " file(s) left mutated by an interrupted run");
+  const stale = restoreFromBackup(root, BACKUP);
+  if (stale.refused) { console.error("H12: REFUSED to restore from " + BACKUP + " — " + stale.refused + ". Nothing was written; inspect the folder."); process.exit(5); }
+  if (stale.restored) console.log("H12: restored " + stale.restored + " file(s) left mutated by an interrupted run (sha256 verified)");
   if (process.argv.includes("--restore")) process.exit(0);
   for (const file of MUTATED_FILES) { const buf = readFileSync(path.join(root, file)); originals.set(file, { buf, hash: sha(buf) }); }
-  mkdirSync(BACKUP, { recursive: true });
-  for (const file of MUTATED_FILES) writeFileSync(path.join(BACKUP, backupName(file)), originals.get(file).buf);
+  writeBackup(root, BACKUP, [...originals].map(([file, { buf }]) => [file, buf]));
   for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { restoreAll(); process.exit(130); });
   process.on("exit", restoreAll);
   const args = process.argv.slice(2), li = args.indexOf("--ledger"), ledgerPath = li >= 0 ? args[li + 1] : null;

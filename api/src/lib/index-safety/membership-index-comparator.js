@@ -6,9 +6,10 @@
 //   computeMembershipTruth(scan)            the GROUND TRUTH from the full scan of the user and class documents:
 //                                             class → members  (class-membership.js: isStudentInClass, home and shared classes)
 //                                             teacher → classes (the class document's stamped ownerId; no owner → UNOWNED_KEY)
-//                                           plus every truth issue (an unreadable document, an identity that disagrees with its
-//                                           blob, a duplicated identity, a non-canonical id). A truth with an issue cannot prove
-//                                           anything: the verdict fails closed.
+//                                           plus every truth issue (a scan that is not a list of users and a list of classes, an
+//                                           unreadable document, a record with no identity from its blob, an identity that disagrees
+//                                           with its blob, a duplicated identity, a non-canonical id). A truth with an issue cannot
+//                                           prove anything: the verdict fails closed — a malformed scan is never an empty truth.
 //   compareMembershipIndex(truth, cand)     the verdict of a candidate index, per key:
 //                                             false negative  a member (or class) the full scan finds and the index omits — CRITICAL
 //                                             false positive  an extra entry the full scan does not find — allowed, but counted
@@ -51,15 +52,24 @@ function addTo(map, key, id) {
 
 /**
  * The ground truth from a full scan. `scan` = { users: [record], classes: [record] }, a record being
- * { name, id, doc } (id = the identity its blob name gives) or { name, id, unreadable: "reason" } (a document that could not be read).
- * `options.memberPredicate(user, classId)` defaults to isStudentInClass; the candidate classes of a user are its studentClassIds.
+ * { name, id, doc } (id = the identity its blob name gives; required) or { name, id, unreadable: "reason" } (a document that could not be
+ * read).
+ * `options.memberPredicate(user, classId)` defaults to isStudentInClass; `options.candidateClassIds(user)` (the classes the predicate is
+ * asked about) defaults to studentClassIds. Both are replaceable so that a READ whose population is wider than membership — archived
+ * students listed in their home class, students who moved out of a class (transferHistory / sharedHistory) — is proven against its
+ * own population, never against canonical membership (design record §2, §13).
  */
 function computeMembershipTruth(scan, options = {}) {
   const memberPredicate = typeof options.memberPredicate === "function" ? options.memberPredicate : isStudentInClass;
+  const candidateClassIds = typeof options.candidateClassIds === "function" ? options.candidateClassIds : studentClassIds;
   const classMembers = new Map(), teacherClasses = new Map(), issues = [];
   const issue = (kind, name, detail) => issues.push({ kind, name: String(name ?? ""), detail: String(detail ?? "") });
-  const users = Array.isArray(scan && scan.users) ? scan.users : [];
-  const classes = Array.isArray(scan && scan.classes) ? scan.classes : [];
+  // A scan that is not a list of users and a list of classes (a failed or truncated listing) is never read as an empty school.
+  if (!isPlainObject(scan)) issue("scanMalformed", "", "the scan is not an object");
+  else for (const field of ["users", "classes"]) if (!Array.isArray(scan[field])) issue("scanMalformed", field, field + " is not a list");
+  const users = isPlainObject(scan) && Array.isArray(scan.users) ? scan.users : [];
+  const classes = isPlainObject(scan) && Array.isArray(scan.classes) ? scan.classes : [];
+  const hasIdentity = rec => typeof rec.id === "string" && rec.id !== "";
 
   const seenUsers = new Map();
   for (const rec of users) {
@@ -67,11 +77,14 @@ function computeMembershipTruth(scan, options = {}) {
     if (!rec || rec.unreadable !== undefined || !isPlainObject(rec.doc)) { issue("unreadableUser", name, rec && rec.unreadable !== undefined ? rec.unreadable : "not a JSON object"); continue; }
     const doc = rec.doc;
     const userId = doc.userId;
-    if (rec.id !== undefined && userId !== rec.id) { issue("identityMismatch", name, "userId " + JSON.stringify(userId) + " in the blob of " + JSON.stringify(rec.id)); continue; }
+    if (!hasIdentity(rec)) { issue("missingIdentity", name, "the record names no identity from its blob"); continue; }
+    if (userId !== rec.id) { issue("identityMismatch", name, "userId " + JSON.stringify(userId) + " in the blob of " + JSON.stringify(rec.id)); continue; }
     if (typeof userId === "string" && seenUsers.has(userId)) { issue("duplicateIdentity", name, "userId " + JSON.stringify(userId) + " is also " + seenUsers.get(userId)); continue; }
     if (typeof userId === "string") seenUsers.set(userId, String(name ?? ""));
     if (doc.role !== "student") continue;                       // only a student is a member of a class
-    const memberOf = studentClassIds(doc).filter(classId => memberPredicate(doc, classId));
+    const candidates = candidateClassIds(doc);
+    if (!Array.isArray(candidates)) { issue("nonCanonicalClassId", name, "the candidate classes are not a list"); continue; }
+    const memberOf = [...new Set(candidates.map(String))].filter(classId => memberPredicate(doc, classId));
     if (!memberOf.length) continue;
     if (!(typeof userId === "string" && SAFE_ID.test(userId))) { issue("nonCanonicalUserId", name, "userId " + JSON.stringify(userId)); continue; }
     for (const classId of memberOf) {
@@ -86,7 +99,8 @@ function computeMembershipTruth(scan, options = {}) {
     if (!rec || rec.unreadable !== undefined || !isPlainObject(rec.doc)) { issue("unreadableClass", name, rec && rec.unreadable !== undefined ? rec.unreadable : "not a JSON object"); continue; }
     const doc = rec.doc;
     const classId = doc.classId;
-    if (rec.id !== undefined && classId !== rec.id) { issue("identityMismatch", name, "classId " + JSON.stringify(classId) + " in the blob of " + JSON.stringify(rec.id)); continue; }
+    if (!hasIdentity(rec)) { issue("missingIdentity", name, "the record names no identity from its blob"); continue; }
+    if (classId !== rec.id) { issue("identityMismatch", name, "classId " + JSON.stringify(classId) + " in the blob of " + JSON.stringify(rec.id)); continue; }
     if (!(typeof classId === "string" && SAFE_ID.test(classId))) { issue("nonCanonicalClassId", name, "classId " + JSON.stringify(classId)); continue; }
     if (seenClasses.has(classId)) { issue("duplicateIdentity", name, "classId " + JSON.stringify(classId) + " is also " + seenClasses.get(classId)); continue; }
     seenClasses.set(classId, String(name ?? ""));
@@ -108,6 +122,8 @@ function compareOne(indexName, truthMap, entries) {
   const spec = INDEX_SPECS[indexName];
   const violations = [], falseNegatives = [], falsePositives = [];
   const violation = (kind, key, name, detail) => violations.push({ kind, key, name: String(name ?? ""), detail: String(detail ?? "") });
+  // A candidate index that is not a list of entries (a failed or truncated listing) is never read as an empty index.
+  if (!Array.isArray(entries)) violation("indexMalformed", "", indexName, "the candidate index is not a list of entries");
   const usable = new Map();                                      // key → Set of canonical ids
   const untrusted = new Set();                                   // keys with an entry that cannot be trusted
 
@@ -205,12 +221,19 @@ function compareOne(indexName, truthMap, entries) {
  */
 function compareMembershipIndex(truth, candidate) {
   const indexes = {};
-  for (const indexName of INDEX_NAMES) {
-    const truthMap = truth && truth[indexName] instanceof Map ? truth[indexName] : new Map();
-    indexes[indexName] = compareOne(indexName, truthMap, candidate && candidate[indexName]);
+  // A truth without its two maps or its issue list cannot prove anything: it is a truth issue, never an empty truth.
+  const malformed = [];
+  if (!isPlainObject(truth)) malformed.push({ kind: "scanMalformed", name: "", detail: "the truth is not an object" });
+  else {
+    for (const indexName of INDEX_NAMES) if (!(truth[indexName] instanceof Map)) malformed.push({ kind: "scanMalformed", name: indexName, detail: indexName + " is not a map" });
+    if (!Array.isArray(truth.issues)) malformed.push({ kind: "scanMalformed", name: "issues", detail: "issues is not a list" });
   }
-  const truthIssues = [...(truth && Array.isArray(truth.issues) ? truth.issues : [])]
-    .map(i => ({ kind: String(i.kind), name: String(i.name), detail: String(i.detail) }))
+  for (const indexName of INDEX_NAMES) {
+    const truthMap = isPlainObject(truth) && truth[indexName] instanceof Map ? truth[indexName] : new Map();
+    indexes[indexName] = compareOne(indexName, truthMap, isPlainObject(candidate) ? candidate[indexName] : undefined);
+  }
+  const truthIssues = [...malformed, ...(isPlainObject(truth) && Array.isArray(truth.issues) ? truth.issues : [])]
+    .map(i => (isPlainObject(i) ? { kind: String(i.kind), name: String(i.name), detail: String(i.detail) } : { kind: "scanMalformed", name: "issues", detail: "an issue that is not an object" }))
     .sort((a, b) => cmp(a.name, b.name) || cmp(a.kind, b.kind) || cmp(a.detail, b.detail));
   const total = field => INDEX_NAMES.reduce((n, name) => n + indexes[name].counts[field], 0);
   const counts = { falseNegatives: total("falseNegatives"), falsePositives: total("falsePositives"), violations: total("violations"), unverified: total("unverified"), truthIssues: truthIssues.length };

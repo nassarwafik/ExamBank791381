@@ -4,12 +4,14 @@
 // It replays a sequence of writer operations through an INDEX ADAPTER (the index under test: the reference model of this phase,
 // H1-3's real index later) over the in-memory container, one STORAGE STEP at a time:
 //
-//   • every storage call an operation makes (a read, a conditional write, a delete, a lock, an unlock) waits at a GATE; the runner
-//     releases one gated call at a time, so the writer's own steps and the index-update steps of several operations interleave in an
-//     order the schedule chooses — sequential, round robin, a seeded random order, or explicit phases that force one race;
-//   • a FAULT PLAN injects storage failures at chosen calls: a failed write or read (503), a lost response (the write is stored but the
-//     caller sees a time-out), an ETag conflict (a concurrent writer touched the blob just before a conditional write) and, by matching
-//     every write after the k-th one of an operation, a partial batch;
+//   • every storage call an operation makes (a read, a conditional write, a delete, a lock, an unlock, and each item or page of a
+//     listing) waits at a GATE; the runner releases one gated call at a time, so the writer's own steps and the index-update steps of
+//     several operations interleave in an order the schedule chooses — sequential, round robin, a seeded random order, or explicit
+//     phases that force one race;
+//   • a FAULT PLAN injects storage failures at chosen calls: a failed write, read or listing step (503), a lost response (the write is
+//     stored but the caller sees a time-out), an ETag conflict (a concurrent writer touched the blob just before a conditional write)
+//     and, by matching every write after the k-th one of an operation, a partial batch. A lock and an unlock are gated but NEVER
+//     faulted (lease refusal, expiry and a crash that keeps a lease are H1-3's: design record §13);
 //   • after EVERY step the comparator (api/src/lib/index-safety/membership-index-comparator.js) checks the candidate index against the
 //     ground truth of a full scan of the stored documents — the oracle reads the store directly, never through a gate or a fault.
 //
@@ -30,10 +32,10 @@ function storageError(statusCode, code) {
 async function settle(rounds = 3) { for (let i = 0; i < rounds; i++) await new Promise(resolve => setImmediate(resolve)); }
 
 /**
- * A fault plan. Each spec: { type, kind: "read" | "write" | "delete", prefix?, op?, nth? (1-based, among the calls it matches),
+ * A fault plan. Each spec: { type, kind: "read" | "write" | "delete" | "list", prefix?, op?, nth? (1-based, among the calls it matches),
  * times? (default 1; Infinity = every later match), rate? (a seeded probability instead of nth) }.
  * Types: "fail" (503 before the call), "lostResponse" (the call happens, then a 500 time-out), "etagConflict" (a conditional write
- * meets a blob a concurrent writer has just touched → 412 from the store itself).
+ * meets a blob a concurrent writer has just touched → 412 from the store itself). A listing step is named "list:<prefix>".
  */
 function createFaultPlan(specs = [], seed = 1) {
   const rng = createRng(seed);
@@ -104,7 +106,22 @@ function createGatedStorage(memory, faults) {
       const client = base.getBlockBlobClient(name);
       return { upload: (body, length, options) => step({ kind: "write", name }, () => client.upload(body, length, options)) };
     },
-    listBlobsFlat: options => base.listBlobsFlat(options)
+    // A listing: each listed item (for await) and each page (byPage) is one gated, faultable step, so a writer can create or delete a
+    // blob between two of them — a paged listing is not a snapshot — and a 503 can stop it part-way.
+    listBlobsFlat(options) {
+      const inner = base.listBlobsFlat(options);
+      const name = "list:" + String((options && options.prefix) || "");
+      return {
+        async *[Symbol.asyncIterator]() {
+          const it = inner[Symbol.asyncIterator]();
+          for (;;) { const r = await step({ kind: "list", name }, () => it.next()); if (r.done) return; yield r.value; }
+        },
+        byPage(pageOptions) {
+          const pages = inner.byPage(pageOptions);
+          return { next: () => step({ kind: "list", name }, () => pages.next()), [Symbol.asyncIterator]() { return this; } };
+        }
+      };
+    }
   };
   return { container, pending, runOp: (opId, fn) => als.run({ opId }, fn) };
 }
