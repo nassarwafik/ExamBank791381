@@ -107,6 +107,7 @@ describe("899271b — the bodies", () => {
       for (const b of p.blocks) {
         if (b.type === "practice" || b.type === "callout" || b.type === "simulation" || b.type === "guided" || b.type === "interactive-diagram") expect(b.origin, b.id).toBe("teacher-enrichment");
         else if (SOLVERS.has(b.id)) expect(b.origin, b.id).toBe("teacher-enrichment");
+        else if (/-l01-p01-t01$/.test(b.id)) expect(b.origin, b.id).toBe("teacher-enrichment");   // EDU-17 — the table of the terms, on every exam's first page
         else expect(b.origin, b.id).toBe("book");
       }
     }
@@ -335,7 +336,8 @@ describe("899271b — teacher notes (TN1): in the worked solution, never on the 
   });
   it("no block id moved: the dropped notes leave their numbers empty, so no recorded answer moves", () => {
     // EDU-10 — «اكتب تعليلك أولًا» takes ids of its own (-wNN) and no block number: without them the set is unchanged
-    const ids = servedPages().flatMap(p => p.blocks.map(b => b.id)).filter(id => !/-[wsdh]\d\d$/.test(id));   // EDU-09 — `-sNN`: the source box and the map; EDU-12 — `-dNN`: a figure; EDU-11 — `-hNN`: the staged help
+    // EDU-17 — `-gNN`: the reminder of the givens; `-t01`: the table of the terms
+    const ids = servedPages().flatMap(p => p.blocks.map(b => b.id)).filter(id => !/-[wsdhgt]\d\d$/.test(id));   // EDU-09 — `-sNN`: the source box and the map; EDU-12 — `-dNN`: a figure; EDU-11 — `-hNN`: the staged help
     for (const id of DROPPED) expect(ids, id).not.toContain(id);
     // MK1 moved ONE block, and it is answered by nobody: the step-by-step run of mock 7's SOLUTION machine left the «ابنِ الآلة»
     // page of Q9 (where it showed the answer before the check) for a page of its own after it. Mapped back, the set is unchanged.

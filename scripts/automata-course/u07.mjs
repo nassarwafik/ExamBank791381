@@ -3,6 +3,7 @@ import { P, H, DEF, NOTE, SUM, OL, TABLE, SIM, MC, TF, SHORT, CLASSIFY, MATCH, G
 import { CLOSURE_PAGES } from "./proofs.mjs";
 import { STAR_PAGE } from "./figures.mjs";
 import { OPERATION_EXAMPLE } from "./structure.mjs";
+import { WORD_OPS_PAGES } from "./words-ops.mjs";
 
 const len = w => [...w].length;
 const AB = ["a", "b"];
@@ -198,6 +199,7 @@ export default {
     {
       title: "نحلّ معًا",
       pages: [
+        ...WORD_OPS_PAGES,   // EDU-17 — worked examples at the level of words first (words-ops.mjs); they name their numbers, 3 and 4, so no id moves
         {
           title: "نحلّ معًا: نبني أوتومات عكس",
           blocks: [

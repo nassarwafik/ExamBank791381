@@ -54,7 +54,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             },
             {
               "id": "899271b-m03-l02-p02",
@@ -78,7 +81,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مكدّس"
+              ]
             }
           ]
         },
@@ -97,7 +103,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             },
             {
               "id": "899271b-m03-l03-p02",
@@ -121,7 +130,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             }
           ]
         },
@@ -164,7 +176,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2026 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             }
           ]
         }
@@ -222,7 +237,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             },
             {
               "id": "899271b-m02-l02-p03",
@@ -234,7 +252,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             }
           ]
         },
@@ -301,7 +322,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             }
           ]
         },
@@ -320,7 +344,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، موعد بديل صيف 2025 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             }
           ]
         }
@@ -366,7 +393,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             },
             {
               "id": "899271b-m01-l02-p02",
@@ -378,7 +408,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "تسلسل"
+              ]
             },
             {
               "id": "899271b-m01-l02-p03",
@@ -433,7 +466,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مقلوبة"
+              ]
             },
             {
               "id": "899271b-m01-l03-p03",
@@ -445,7 +481,11 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "تسلسل",
+                "اللغة الخالية"
+              ]
             },
             {
               "id": "899271b-m01-l03-p04",
@@ -457,7 +497,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "تسلسل"
+              ]
             },
             {
               "id": "899271b-m01-l03-p05",
@@ -469,7 +512,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "تسلسل"
+              ]
             },
             {
               "id": "899271b-m01-l03-p06",
@@ -481,7 +527,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مكدّس"
+              ]
             }
           ]
         },
@@ -547,7 +596,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271b",
                 "pdfPageStart": 15,
                 "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: امتحان بجروت رسمي، نموذج 899271، صيف 2024 (الترجمة إلى العربية)"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             }
           ]
         }
@@ -593,11 +645,14 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             },
             {
               "id": "899271b-m04-l02-p02",
-              "title": "السؤال 7 أ \u2066(2)\u2069 — \u2066L* · L*\u2069",
+              "title": "السؤال 7 أ \u2066(2)\u2069 — \u2066L*\u00a0·\u00a0L*\u2069",
               "order": 2,
               "source": {
                 "kind": "book",
@@ -672,7 +727,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "مكدّس"
+              ]
             }
           ]
         },
@@ -703,7 +761,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان تجريبي 1 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "مكدّس"
+              ]
             },
             {
               "id": "899271b-m04-l04-p03",
@@ -761,7 +822,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان تجريبي 2 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             },
             {
               "id": "899271b-m05-l02-p02",
@@ -828,7 +892,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان تجريبي 2 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             }
           ]
         },
@@ -847,7 +914,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان تجريبي 2 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             }
           ]
         }
@@ -905,7 +975,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             }
           ]
         },
@@ -936,7 +1009,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "مكدّس"
+              ]
             }
           ]
         },
@@ -1002,7 +1078,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271b",
                 "pdfPageStart": 10,
                 "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: امتحان تجريبي 3 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             }
           ]
         }
@@ -1060,7 +1139,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان تجريبي 4 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "مكدّس"
+              ]
             },
             {
               "id": "899271b-m07-l02-p03",
@@ -1103,7 +1185,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان تجريبي 4 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "مكدّس"
+              ]
             }
           ]
         },
@@ -1122,7 +1207,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان تجريبي 4 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             }
           ]
         }
@@ -1168,7 +1256,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             },
             {
               "id": "899271b-m08-l02-p02",
@@ -1180,7 +1271,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             },
             {
               "id": "899271b-m08-l02-p03",
@@ -1246,7 +1340,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "مكدّس"
+              ]
             }
           ]
         },
@@ -1312,7 +1409,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271b",
                 "pdfPageStart": 13,
                 "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: امتحان تجريبي 5 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             }
           ]
         }
@@ -1358,7 +1458,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             },
             {
               "id": "899271b-m09-l02-p02",
@@ -1370,7 +1473,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "منتظمة"
+              ]
             },
             {
               "id": "899271b-m09-l02-p03",
@@ -1401,7 +1507,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             }
           ]
         },
@@ -1467,7 +1576,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "899271b",
                 "pdfPageStart": 12,
                 "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: امتحان تجريبي 6 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة"
-              }
+              },
+              "keywords": [
+                "تيورينج"
+              ]
             }
           ]
         }
@@ -1568,7 +1680,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان تجريبي 7 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "مكدّس"
+              ]
             }
           ]
         },
@@ -1587,7 +1702,11 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان تجريبي 7 من إعداد GOOL وGuyAI (ليس بجروت رسميًّا)، مترجم من العبريّة",
                 "exam": "mock"
-              }
+              },
+              "keywords": [
+                "تيورينج",
+                "أحادي"
+              ]
             },
             {
               "id": "899271b-m10-l04-p02",
