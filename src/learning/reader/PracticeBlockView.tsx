@@ -240,13 +240,11 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
                 : <><IconClose size={14} aria-hidden="true" />✕ غير صحيح — حاول مرة أخرى</>}
           </p>
           {message && <p className="learning-reader-practice-message">{message}</p>}
-          {(status === "right" || reveal) && explanation && <p className="learning-reader-practice-explain"><span className="learning-reader-practice-explain-label">الشرح: </span>{explanation}</p>}
+          {(status === "right" || reveal) && explanation && <Explained text={explanation} />}
           {status === "right" && outcome?.revealedBefore && <p className="learning-reader-study-outcome is-revealed" role="status">عُرضت الإجابة الصحيحة لهذا السؤال من قبل، لذلك لا تُحسب له نقاط قوة.</p>}
           {status === "right" && outcome && !outcome.revealedBefore && <StudyOutcome outcome={outcome} />}
           {status === "wrong" && shownHints.length > 0 && (
-            <ol className="learning-reader-practice-hints" aria-label="التلميحات">
-              {shownHints.map((h, i) => <li key={i}><span className="learning-reader-practice-hintno">تلميح {i + 1}</span>{h}</li>)}
-            </ol>
+            <Hints items={shownHints} />
           )}
         </div>
       )}
@@ -270,6 +268,14 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
       </div>
     </div>
   );
+}
+
+/** The explanation and the hint ladder, as every exercise shows them (a question here, a table in PracticeTableView). */
+export function Explained({ text }: { text: string }) {
+  return <p className="learning-reader-practice-explain"><span className="learning-reader-practice-explain-label">الشرح: </span>{text}</p>;
+}
+export function Hints({ items }: { items: string[] }) {
+  return <ol className="learning-reader-practice-hints" aria-label="التلميحات">{items.map((h, i) => <li key={i}><span className="learning-reader-practice-hintno">تلميح {i + 1}</span>{h}</li>)}</ol>;
 }
 
 /** The SERVER's study outcome for a right answer — one quiet, truthful line, never colour-only, never animated:
