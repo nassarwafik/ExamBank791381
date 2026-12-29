@@ -4,7 +4,8 @@
 //   • every block of the course's run index (api/src/data/learning-run/899371.json), wrapped by the API's own rule
 //     (learning-run.js wrapProgram) and run with the API's own limits through the runner's practice path, COMPILES on the real
 //     worker (its first run: success, or a runtime error for a program that waits for input it was not given — never a compile
-//     error, never an internal error); the two programs left out of the index really do not compile alone;
+//     error, never an internal error); the programs left out of the index really do not compile alone
+//     (two pieces of the book, and the 14 deliberate mistakes of the «أخطاء شائعة» pages: CS1);
 //   • end to end through the API handler (learning-run.js) with the real sandbox as its execution provider: a student's run of a
 //     book program prints what C# prints, the learner's edit and input are what runs, a compile error reaches the learner with the
 //     learner's own line number;
@@ -52,11 +53,11 @@ const seed = () => createMemoryContainer({
 const apiRun = (ctx, body) => handler({ method: "POST", url: "https://x/api/learning-run", headers: { get: () => null }, params: { courseId: CID, action: "run" }, text: async () => JSON.stringify(body) },
   { requireBuilderAuth: () => ({ ok: false, response: { status: 401, jsonBody: {} } }), requireStudentAuth: () => ({ ok: true, user: { sub: "u1", sv: 1, role: "student" } }), container: ctx.container, getContainer: () => ctx.container, codingExecutionProvider: realProvider });
 
-test("preflight: Docker, the csharp worker image, and a run index of 91 blocks whose code is the served code", () => {
+test("preflight: Docker, the csharp worker image, and a run index of 126 blocks whose code is the served code", () => {
   assert.equal(spawnSync("docker", ["version"], { encoding: "utf8" }).status, 0, "docker daemon unreachable");
   const image = resolveLanguage("csharp", 1).image;
   assert.equal(spawnSync("docker", ["image", "inspect", image]).status, 0, "missing image " + image);
-  assert.equal(indexed.length, 91);
+  assert.equal(indexed.length, 126);
   for (const e of indexed) assert.equal(L.codeSha(blocks.get(e.pageId + "/" + e.blockId)), INDEX.pages[e.pageId].blocks[e.blockId].codeSha, e.pageId + "/" + e.blockId + " the indexed code is the served code");
 });
 
@@ -73,9 +74,9 @@ test("every indexed book program compiles on the real worker (wrapped and limite
   assert.equal(orphans(), "", "no container left behind");
 });
 
-test("the two programs left out of the index really do not compile alone", async () => {
+test("the programs left out of the index really do not compile alone", async () => {
   const out = EVIDENCE.candidates.filter(c => c.compileExit !== 0);
-  assert.equal(out.length, 2);
+  assert.equal(out.length, 16);
   for (const c of out) assert.equal((await practice(L.wrapProgram(blocks.get(c.pageId + "/" + c.blockId)), "", c.blockId)).status, "compile-error", c.blockId);
 });
 
