@@ -71,7 +71,8 @@ function CopyCommands({ commands }: { commands: string }) {
   return (
     <div className="learning-reader-cli-bar">
       <button type="button" className="learning-reader-cli-copy" onClick={copy}>نسخ الأوامر</button>
-      <span className="learning-reader-cli-status" role="status">{status}</span>
+      {/* a polite live region without the "status" role: the page has one status message of its own (bookmarks, notes) */}
+      <span className="learning-reader-cli-status" aria-live="polite">{status}</span>
     </div>
   );
 }

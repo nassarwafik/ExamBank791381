@@ -53,11 +53,11 @@ describe("«نسخ الأوامر»", () => {
     vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
     render(<CodeBlockView block={cli("Switch(config)# vlan 10")} />);
     fireEvent.click(screen.getByRole("button", { name: "نسخ الأوامر" }));
-    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("تم نسخ الأوامر"));
+    await waitFor(() => expect(document.querySelector(".learning-reader-cli-status[aria-live=polite]")!.textContent).toContain("تم نسخ الأوامر"));
     expect(writeText).toHaveBeenCalledWith("vlan 10");
     writeText.mockRejectedValue(new Error("no"));
     fireEvent.click(screen.getByRole("button", { name: "نسخ الأوامر" }));
-    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("تعذّر النسخ"));
+    await waitFor(() => expect(document.querySelector(".learning-reader-cli-status[aria-live=polite]")!.textContent).toContain("تعذّر النسخ"));
   });
   it("is offered for commands only", () => {
     render(<><CodeBlockView block={cli("Switch# a", "text")} /><CodeBlockView block={cli("Request timed out.")} /></>);
