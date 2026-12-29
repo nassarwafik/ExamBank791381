@@ -61,6 +61,8 @@ export interface BlockBase {
   id: string;
   /** Optional per-block direction override (defaults to the lesson/course direction). */
   dir?: ContentDirection;
+  /** A study aid on a page that teaches or asks something else (a question's level card, its staged help). As `ContentPage.revision`: not a source of the assistant. */
+  revision?: true;
   /**
    * Provenance (OWNER §1/§2). MANDATORY and never defaulted: every block must consciously declare "book"
    * (faithful source content) or "teacher-enrichment" (added examples / practice / hints / simulations /
@@ -619,6 +621,8 @@ export interface PracticeTableBlock extends BlockBase, StudyEligibilityOptOut, S
   headers: string[];
   rows: PracticeTableCell[][];
   columnDirs?: ContentDirection[];
+  /** CS1 — the hints of a wrong cell and the explanation of a right table. Held by the server (checkIndex.ts), never in the served body. */
+  feedback?: { hints?: string[]; explanation?: string };
 }
 
 /**
@@ -704,6 +708,12 @@ export interface ContentPage {
    * running score and a «أعد كل الأسئلة» control). Generic + course-agnostic — a hint, never behavior.
    */
   layout?: ContentPageLayout;
+  /**
+   * A REVISION page (goals, more worked examples, common mistakes, a summary, similar practice): added material that restates a
+   * concept another page of the course teaches. The Reader and its search treat it as any page; the student assistant does not take
+   * it as a source (api/src/lib/assistant/retrieval-index.js), so its answers keep pointing to the page that teaches the concept.
+   */
+  revision?: true;
 }
 export type ContentPageLayout = "standard" | "opener" | "practice";
 export const CONTENT_PAGE_LAYOUTS: readonly ContentPageLayout[] = ["standard", "opener", "practice"];
