@@ -3,10 +3,12 @@ const {app}=require("@azure/functions");
 const {withObservability}=require("../lib/observability");
 const { requireTeacherSession } = require("../lib/teacher-session");
 const { requireCapability } = require("../lib/access/require-capability");   // Tadris+ P3-B
-const {getContainer,downloadJsonOrNull,listJson,mapConcurrent,getReadConcurrency}=require("../lib/platform-storage");
+const {getContainer,downloadJsonOrNull,mapConcurrent,getReadConcurrency}=require("../lib/platform-storage");
 // Phase 21G.0 — teacher tenancy: an assignment's attempts belong to the teacher of its class.
 const {tenantOf,classAccessible}=require("../lib/teacher-tenancy");
 const {isStudentInClass}=require("../lib/class-membership");   // Tadris+ P11-A: shared students are in the population
+// Phase H1-1 (PF-06) — every user document is still listed on every request; an unchanged one comes from the shared ETag-verified cache.
+const {listJsonCached}=require("../lib/classes-students-read-cache");
 const {questionAutoGradingPending}=require("../lib/coding/official-grading");
 // QA2-5 — the QA-9 rule per question: a grade still open for a TECHNICAL reason (coding execution open, a render-failure hold the teacher has
 // not marked) is not a provisional 0 in the question's average, correct rate or difficulty; the per-student grid already shows it as pending.
@@ -19,7 +21,7 @@ function difficultyFor(pct){if(pct===null)return null;if(pct>=75)return "easy";i
 // `deps` is an optional dependency-injection seam for unit tests (production passes nothing, so the real
 // implementations are used). It does not change runtime behavior.
 async function handler(request,deps={},obs=null){
- const authFn=requireTeacherSession,getC=deps.getContainer||getContainer,dl=deps.downloadJsonOrNull||downloadJsonOrNull,ls=deps.listJson||listJson;
+ const authFn=requireTeacherSession,getC=deps.getContainer||getContainer,dl=deps.downloadJsonOrNull||downloadJsonOrNull,ls=deps.listJson||listJsonCached;
  try{
   const auth=await authFn(request, deps);if(!auth.ok)return auth.response;
   const capabilityDenial = await requireCapability(auth, "assignment-item-analysis.js", "*", deps, obs);   // Tadris+ P3-B
