@@ -23,7 +23,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCourse } from "../build-ds-course.mjs";
-import { editorSource, DECLARES_CLASS } from "./dsl.mjs";
+import { editorSource, DECLARES_CLASS, provesOf, tracedOf } from "./dsl.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const PROOFS_FILE = join(HERE, "proofs.json");
@@ -32,7 +32,7 @@ export const PROOFS_FILE = join(HERE, "proofs.json");
 export function coursePrograms(units) {
   const { raw } = buildCourse(units);
   const byId = new Map();
-  for (const r of raw) for (const prog of [r.block._prog, r.block._prove?.prog]) if (prog) byId.set(prog.id, prog);
+  for (const r of raw) for (const { prog } of [...tracedOf(r.block), ...provesOf(r.block)]) byId.set(prog.id, prog);
   return [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
 }
 
@@ -40,14 +40,14 @@ export function coursePrograms(units) {
 export function tracedPrograms(units) {
   const { raw } = buildCourse(units);
   const byId = new Map();
-  for (const r of raw) if (r.block._prog) byId.set(r.block._prog.id, r.block._prog);
+  for (const r of raw) for (const { prog } of tracedOf(r.block)) byId.set(prog.id, prog);
   return [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
 }
 /** Every distinct program «افتح في محرر C#» opens: the traced ones, and (CS-B3) the starter program of every «مختبر المبنى». */
 export function editorPrograms(units) {
   const { raw } = buildCourse(units);
   const byId = new Map();
-  for (const r of raw) for (const prog of [r.block._prog, r.block._starter]) if (prog) byId.set(prog.id, prog);
+  for (const r of raw) for (const prog of [...tracedOf(r.block).map(t => t.prog), r.block._starter]) if (prog) byId.set(prog.id, prog);
   return [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
 }
 /** A program as the on-device lab compiles it (tools/csharp-lab/Lab.cs Wrap; pinned by scripts/csharp-simulator-to-editor-csb1.test.mjs). */

@@ -1,0 +1,19 @@
+{
+ "_": "The inventory of the course 899271d: how many of each kind it holds. Changed by hand with the content (node scripts/ds-course/inventory.mjs prints the current one); the tests that walk every simulator read it, so a block that appears or vanishes unnoticed fails them.",
+ "csharp": 336,
+ "codeShapes": {
+  "statements": 63,
+  "members": 266,
+  "class": 7
+ },
+ "traces": 167,
+ "cases": 22,
+ "tracedSolutions": 68,
+ "labs": 15,
+ "figures": 117,
+ "growths": 3,
+ "tracedPrograms": 257,
+ "asShown": 25,
+ "inProgram": 6,
+ "ownMain": 27
+}

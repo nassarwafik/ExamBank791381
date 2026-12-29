@@ -7,6 +7,7 @@
 //     by the authoring tool and compiled by the real C# compiler (scripts/ds-course/ds-course.proof.test.ts) — with its input;
 //   • only where the page's tool bar offers a C# editor that runs (a book; never an exam's bar); a trace without a program has no button;
 //   • the solution window closes when its program is handed, so the editor is in reach; the trace and the window never change.
+import INV from "../../../scripts/ds-course/inventory.json";
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, within, act } from "@testing-library/react";
 import { readFileSync, readdirSync } from "node:fs";
@@ -64,10 +65,10 @@ const editorOf = async () => {
 };
 
 describe("CS-B2 — the course's traces carry their whole program", () => {
-  it("the book's tool bar offers a C# editor that runs; 152 traces, 68 solution traces — every one with a program the reader reads", () => {
+  it("the book's tool bar offers a C# editor that runs; every trace and every solution trace comes with a program the reader reads", () => {
     expect(BOOK?.tools.some(t => t.id === "csharpEditor" && t.allowRun === true)).toBe(true);
-    expect(TRACES).toHaveLength(152);
-    expect(TRACED_SOLUTIONS).toHaveLength(68);
+    expect(TRACES).toHaveLength(INV.traces);
+    expect(TRACED_SOLUTIONS).toHaveLength(INV.tracedSolutions);
     for (const b of TRACES) expect(readDsTrace(b.config)?.program, b.id).toBe(cfgOf(b).program);
     for (const b of TRACED_SOLUTIONS) expect(readDsSolution(b.config)?.trace?.program, b.id).toBe(traceOf(b)!.program);
     for (const c of [...TRACES.map(cfgOf), ...TRACED_SOLUTIONS.map(b => traceOf(b)!)]) {
@@ -76,10 +77,10 @@ describe("CS-B2 — the course's traces carry their whole program", () => {
     }
   });
 
-  it("128 traces run a hidden call: their program is the shown code and a Main; 24 show their own Main", () => {
+  it("a trace that runs a hidden call: its program is the shown code and a Main; the others show their own Main", () => {
     const own = TRACES.filter(b => /static\s+void\s+Main\s*\(/.test(cfgOf(b).code));
-    expect(own).toHaveLength(24);
-    expect(TRACES.filter(b => cfgOf(b).program === cfgOf(b).code)).toHaveLength(19);   // 5 of the 24 call helpers the page prints elsewhere
+    expect(own).toHaveLength(INV.ownMain);
+    expect(TRACES.filter(b => cfgOf(b).program === cfgOf(b).code)).toHaveLength(INV.ownMain - 5);   // 5 of them call helpers the page prints elsewhere
     for (const b of TRACES) if (!own.includes(b)) expect(cfgOf(b).program, b.id).not.toBe(cfgOf(b).code);
   });
 });

@@ -2635,6 +2635,82 @@ const m04: ContentModule = {
         "program": "public static int GetSize(Stack<int> Stk)\n{\n    if (Stk.IsEmpty())\n        return 0;\n    int x = Stk.Pop();\n    int c = 1 + GetSize(Stk);\n    Stk.Push(x);\n    return c;\n}\n\nstatic void Main()\n{\n    Stack<int> S = new Stack<int>();\n    S.Push(3);\n    S.Push(5);\n    S.Push(7);\n    Console.WriteLine(GetSize(S));\n    Console.WriteLine(S.ToString());\n}",
         "given": "الراصّة `S = [7,5,3]`، والاستدعاء `GetSize(S)`.",
         "out": "3\n[7,5,3]\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           11,
+           "0"
+          ],
+          [
+           14,
+           "1"
+          ],
+          [
+           17,
+           "2"
+          ],
+          [
+           20,
+           "3"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `GetSize` مع `Stk` = الراصّة `[7,5,3]`.","o":0,"f":[{"name":"Main","vars":[["S",{"t":"ref","id":1}]]},{"name":"GetSize","vars":[["Stk",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"stack","items":["7","5","3"]}]},
 {"l":3,"n":"الشرط `Stk.IsEmpty()` غير صحيح: نتخطّى ما بعد `if`.","o":0},

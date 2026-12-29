@@ -3286,6 +3286,100 @@ const m02: ContentModule = {
         "program": "public static void MergeSort(int[] A, int s, int e)\n{\n    if (s >= e)\n        return;\n\n    // Find the middle point\n    int m = (s + e) / 2;\n\n    // Sort first halve\n    MergeSort(A, s, m);\n    // Sort second halve\n    MergeSort(A, m + 1, e);\n\n    // Merge the sorted halves\n    Merge(A, s, m, e);\n}\n\n// Merges two subarrays of A[].\n// First subarray is A[s..m]\n// Second subarray is A[m+1..e]\npublic static void Merge(int[] A, int s, int m, int e)\n{\n    // Find sizes of two subarrays to be merged\n    int n1 = m - s + 1;\n    int n2 = e - m;\n    // Create temp arrays\n    int[] L = new int[n1];\n    int[] R = new int[n2];\n    // Copy data to temp arrays\n    int i = 0, j = 0;\n    for (i = 0; i < n1; ++i) L[i] = A[s + i];\n    for (j = 0; j < n2; ++j) R[j] = A[m + 1 + j];\n    // Merge the temp arrays\n    // Initial indexes of first and second subarrays\n    i = 0; j = 0;\n    // Initial index of merged subarry array\n    int k = s;\n    while (i < n1 && j < n2)\n    {\n        if (L[i] <= R[j])\n        {\n            A[k] = L[i]; i++;\n        }\n        else\n        {\n            A[k] = R[j]; j++;\n        }\n        k++;\n    }\n\n    // Copy remaining elements of L[] if any\n    while (i < n1)\n    {\n        A[k] = L[i]; i++; k++;\n    }\n\n    // Copy remaining elements of R[] if any\n    while (j < n2)\n    {\n        A[k] = R[j]; j++; k++;\n    }\n}\npublic static string Show(int[] A)\n{\n    string r = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) r += \", \";\n        r += A[t];\n    }\n    return r + \"}\";\n}\n\nstatic void Main()\n{\n    int[] A = { 38, 27, 43, 3 };\n    MergeSort(A, 0, A.Length - 1);\n    Console.WriteLine(Show(A));\n}",
         "given": "المصفوفة `A = {38, 27, 43, 3}`، والاستدعاء `MergeSort(A, 0, 3)`.",
         "out": "{3, 27, 38, 43}\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           3,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           7,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           7
+          ],
+          [
+           1,
+           2,
+           7,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": []
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `MergeSort` مع `A = {38, 27, 43, 3}`، `s = 0`، `e = 3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["38","27","43","3"]}]]},{"name":"MergeSort","vars":[["A",{"t":"arr","items":["38","27","43","3"]}],["s",{"t":"v","s":"0"}],["e",{"t":"v","s":"3"}]]}],"h":[]},
 {"l":3,"n":"الشرط `s >= e` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -4745,6 +4839,73 @@ const m02: ContentModule = {
         "program": "public static void Swap(ref int a, ref int b)\n{\n    int temp = a;    a = b;    b = temp;\n}\npublic static void PrintPermut(int[] A, int s, int e)\n{\n    int i;\n    if (s == e)\n    {\n        for (i = 0; i <= e; i++) Console.Write(A[i]);\n        Console.Write(\" \");\n    }\n    else\n        for (i = s; i <= e; i++)\n        {\n            Swap(ref A[s], ref A[i]);\n            PrintPermut(A, s + 1, e);\n            Swap(ref A[s], ref A[i]);\n        }\n}\n\nstatic void Main()\n{\n    int[] A = { 1, 2 };\n    PrintPermut(A, 0, 1);\n}",
         "given": "المصفوفة `A = {1, 2}`، والاستدعاء `PrintPermut(A, 0, 1)`.",
         "out": "12 21 ",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           4
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           7
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": []
+        },
         "steps": [
 {"l":5,"n":"تبدأ العملية `PrintPermut` مع `A = {1, 2}`، `s = 0`، `e = 1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["1","2"]}]]},{"name":"PrintPermut","vars":[["A",{"t":"arr","items":["1","2"]}],["s",{"t":"v","s":"0"}],["e",{"t":"v","s":"1"}]]}],"h":[]},
 {"l":7,"n":"نعرّف المتغيّر `i`.","o":0},
@@ -4889,6 +5050,386 @@ const m02: ContentModule = {
         ],
         "feedback": {
          "explanation": "كلما كانت وتيرة النموّ أسرع كان الألغوريثم أقلّ نجاعة. الثابتة لا تنمو، واللوغاريثمية تنمو ببطء شديد، والمضروب أسرعها نموًّا."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m02-l04-p90",
+     "title": "منحنيات النموّ: الأعداد تتكلّم",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 61,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الثاني «تحليل نجاعة الألغوريثمات»"
+     },
+     "learningObjective": "أن تقارن برامج بعدد خطواتها الفعلي، وأن تعرف درجة النجاعة من شكل نموّها.",
+     "keywords": [
+      "منحنى",
+      "نموّ",
+      "مقارنة",
+      "عدد الخطوات",
+      "الوقت الحقيقي"
+     ],
+     "blocks": [
+      {
+       "id": "m02-l04-p90-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "كم خطوة تزيد إذا كبر المعطى؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l04-p90-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "تصوّر أنك تبحث عن اسم في دفتر أسماء. إن قرأت الأسماء واحدًا واحدًا، فدفتر أكبر بمرتين يحتاج وقتًا أطول بمرتين. وإن فتحت من الوسط كل مرة، فدفتر أكبر بمرتين يحتاج "
+        },
+        {
+         "text": "خطوة واحدة",
+         "style": "strong"
+        },
+        {
+         "text": " إضافية. درجة النجاعة تصف هذا النموّ."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l04-p90-b03",
+       "type": "simulation",
+       "simulationType": "ds-growth",
+       "version": 1,
+       "title": "أربع درجات على رسم واحد",
+       "description": "حرّك \u2066n\u2069 واقرأ عدد خطوات كل برنامج. أخفِ المنحنى التربيعي لترى الفرق بين المنحنيات الأخرى.",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "what": "عدد الخطوات",
+        "ns": [
+         2,
+         4,
+         8,
+         16,
+         32,
+         64
+        ],
+        "series": [
+         {
+          "name": "خلية واحدة",
+          "order": "O(1)",
+          "code": "static int First(int n)\n{\n    int count = 1;   // قراءة خلية واحدة\n    return count;\n}",
+          "counts": [
+           1,
+           1,
+           1,
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "name": "تنصيف",
+          "order": "O(log n)",
+          "code": "static int Halves(int n)\n{\n    int count = 0;\n    while (n > 1)\n    {\n        count++;\n        n = n / 2;\n    }\n    return count;\n}",
+          "counts": [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         },
+         {
+          "name": "حلقة واحدة",
+          "order": "O(n)",
+          "code": "static int OneLoop(int n)\n{\n    int count = 0;\n    for (int i = 0; i < n; i++)\n        count++;\n    return count;\n}",
+          "counts": [
+           2,
+           4,
+           8,
+           16,
+           32,
+           64
+          ]
+         },
+         {
+          "name": "حلقتان متداخلتان",
+          "order": "O(n²)",
+          "code": "static int TwoLoops(int n)\n{\n    int count = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++)\n            count++;\n    return count;\n}",
+          "counts": [
+           4,
+           16,
+           64,
+           256,
+           1024,
+           4096
+          ]
+         }
+        ],
+        "note": "كل عدد هنا طبعه البرنامج نفسه بعد أن عدّ خطواته. افتح «البرامج التي عدّت» لتقرأها."
+       },
+       "fallback": {
+        "text": "عدد الخطوات عند n = 64: خلية واحدة (O(1)) 1؛ تنصيف (O(log n)) 6؛ حلقة واحدة (O(n)) 64؛ حلقتان متداخلتان (O(n²)) 4096."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l04-p90-b04",
+       "type": "table",
+       "headers": [
+        "عندما يتضاعف \u2066n\u2069",
+        "درجة النجاعة",
+        "مثال من المادة"
+       ],
+       "rows": [
+        [
+         "لا يتغيّر العدد",
+         "\u2066O(1)\u2069",
+         "\u2066Top\u2069 و\u2066Push\u2069 في الراصّة"
+        ],
+        [
+         "يزيد خطوة واحدة",
+         "\u2066O(log n)\u2069",
+         "البحث الثنائي"
+        ],
+        [
+         "يتضاعف",
+         "\u2066O(n)\u2069",
+         "المرور على سلسلة خلايا"
+        ],
+        [
+         "يصير 4 أضعاف",
+         "\u2066O(n²)\u2069",
+         "حلقتان متداخلتان على المصفوفة"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l04-p90-b05",
+       "type": "heading",
+       "level": 2,
+       "text": "حلقتان: متتاليتان أم متداخلتان؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l04-p90-b06",
+       "type": "simulation",
+       "simulationType": "ds-growth",
+       "version": 1,
+       "title": "متتاليتان، ومتداخلتان، ونصف التداخل",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "what": "عدد الخطوات",
+        "ns": [
+         2,
+         4,
+         8,
+         16,
+         32
+        ],
+        "series": [
+         {
+          "name": "حلقة بعد حلقة",
+          "order": "O(n)",
+          "code": "static int LoopThenLoop(int n)\n{\n    int count = 0;\n    for (int i = 0; i < n; i++)\n        count++;\n    for (int j = 0; j < n; j++)\n        count++;\n    return count;\n}",
+          "counts": [
+           4,
+           8,
+           16,
+           32,
+           64
+          ]
+         },
+         {
+          "name": "حلقة داخل حلقة",
+          "order": "O(n²)",
+          "code": "static int TwoLoops(int n)\n{\n    int count = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++)\n            count++;\n    return count;\n}",
+          "counts": [
+           4,
+           16,
+           64,
+           256,
+           1024
+          ]
+         },
+         {
+          "name": "الداخلية تبدأ من `i + 1`",
+          "order": "O(n²)",
+          "code": "static int HalfSquare(int n)\n{\n    int count = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = i + 1; j < n; j++)\n            count++;\n    return count;\n}",
+          "counts": [
+           1,
+           6,
+           28,
+           120,
+           496
+          ]
+         }
+        ],
+        "note": "المنحنى الثالث أقلّ من الثاني بنحو النصف، لكنه يتضاعف مثله نحو أربع مرات حين يتضاعف `n`. العامل الثابت لا يغيّر الدرجة."
+       },
+       "fallback": {
+        "text": "عدد الخطوات عند n = 32: حلقة بعد حلقة (O(n)) 64؛ حلقة داخل حلقة (O(n²)) 1024؛ الداخلية تبدأ من \u2066i + 1\u2069 (O(n²)) 496."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l04-p90-b07",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "كم خطوة تنفّذ \u2066HalfSquare(10)\u2069؟",
+        "answer": "45",
+        "feedback": {
+         "explanation": "\u20669 + 8 + … + 1 = 45\u2069، أي \u2066n * (n - 1) / 2\u2069.",
+         "hints": [
+          "كم مرة تعمل الحلقة الداخلية حين \u2066i = 0\u2069؟ وحين \u2066i = 1\u2069؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l04-p90-b08",
+       "type": "heading",
+       "level": 2,
+       "text": "استدعاءان في كل خطوة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l04-p90-b09",
+       "type": "simulation",
+       "simulationType": "ds-growth",
+       "version": 1,
+       "title": "عدد استدعاءات فيبوناتشي التراجعية",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "what": "عدد الاستدعاءات",
+        "ns": [
+         4,
+         8,
+         12,
+         16,
+         20
+        ],
+        "series": [
+         {
+          "name": "حلقة واحدة",
+          "order": "O(n)",
+          "code": "static int OneLoop(int n)\n{\n    int count = 0;\n    for (int i = 0; i < n; i++)\n        count++;\n    return count;\n}",
+          "counts": [
+           4,
+           8,
+           12,
+           16,
+           20
+          ]
+         },
+         {
+          "name": "`Fib` التراجعية",
+          "order": "O(2ⁿ)",
+          "code": "static int FibCalls(int n)\n{\n    if (n <= 2)\n        return 1;\n    return 1 + FibCalls(n - 1) + FibCalls(n - 2);\n}",
+          "counts": [
+           5,
+           41,
+           287,
+           1973,
+           13529
+          ]
+         }
+        ],
+        "note": "`O(2ⁿ)` حدّ أعلى: العدد الحقيقي ينمو نحو 1.6 ضعف مع كل زيادة لـ `n` بواحد. حتى هكذا يصير الحساب غير عملي بسرعة."
+       },
+       "fallback": {
+        "text": "عدد الاستدعاءات عند n = 20: حلقة واحدة (O(n)) 20؛ \u2066Fib\u2069 التراجعية (O(2ⁿ)) 13529."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l04-p90-b10",
+       "type": "callout",
+       "kind": "warning",
+       "title": "عدد الخطوات ليس وقتًا بالثواني",
+       "spans": [
+        {
+         "text": "الوقت الحقيقي يتعلّق بالحاسوب وباللغة وبما يعمل معه. لذلك قد يكون برنامج "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": " أبطأ من برنامج "
+        },
+        {
+         "text": "O(n²)",
+         "dir": "ltr"
+        },
+        {
+         "text": " حين يكون "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " صغيرًا. عدد الخطوات يخبرنا "
+        },
+        {
+         "text": "كيف",
+         "style": "strong"
+        },
+        {
+         "text": " يكبر الوقت، وهذا ما يحسم حين يكبر المعطى."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m02-l04-p90-b11",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "قِسنا برنامجًا: 100 خطوة عند \u2066n = 10\u2069، و400 خطوة عند \u2066n = 20\u2069، و1600 خطوة عند \u2066n = 40\u2069. ما درجة نجاعته على الأرجح؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "\u2066O(n)\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066O(n²)\u2069",
+          "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "\u2066O(log n)\u2069"
+         },
+         {
+          "id": "o4",
+          "text": "\u2066O(2ⁿ)\u2069"
+         }
+        ],
+        "feedback": {
+         "explanation": "في كل مرة تضاعف \u2066n\u2069 صار العدد أربعة أضعاف، وهذه علامة النموّ التربيعي."
         }
        },
        "origin": "teacher-enrichment"
@@ -7696,6 +8237,137 @@ const m02: ContentModule = {
         "program": "public static int Fib_Recursive(int n)\n{\n    if (n == 0 || n == 1)\n        return n;\n\n    return Fib_Recursive(n - 1) + Fib_Recursive(n - 2);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Fib_Recursive(4));\n}",
         "given": "الاستدعاء `Fib_Recursive(4)`.",
         "out": "3\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          [
+           1,
+           2,
+           8,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8,
+           10
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "1"
+          ],
+          [
+           11,
+           "0"
+          ],
+          [
+           12,
+           "1"
+          ],
+          [
+           15,
+           "1"
+          ],
+          [
+           16,
+           "2"
+          ],
+          [
+           21,
+           "1"
+          ],
+          [
+           24,
+           "0"
+          ],
+          [
+           25,
+           "1"
+          ],
+          [
+           26,
+           "3"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Fib_Recursive` مع `n = 4`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Fib_Recursive","vars":[["n",{"t":"v","s":"4"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n == 0 || n == 1` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -8598,6 +9270,230 @@ const m02: ContentModule = {
          "program": "public static int Olive(int n)\n{\n    if (n <= 1)\n        return 1;\n    return Olive(n / 2) + Olive(n / 2);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Olive(8));\n}",
          "given": "الاستدعاء `Olive(8)`.",
          "out": "8\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           [
+            1,
+            2,
+            3,
+            7
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            7,
+            8
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            7,
+            9
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            7
+           ],
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2,
+            10
+           ],
+           null,
+           [
+            1,
+            2,
+            10,
+            11
+           ],
+           null,
+           [
+            1,
+            2,
+            10,
+            11,
+            12
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            10,
+            11,
+            13
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            10,
+            11
+           ],
+           [
+            1,
+            2,
+            10,
+            14
+           ],
+           null,
+           [
+            1,
+            2,
+            10,
+            14,
+            15
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            10,
+            14,
+            16
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            10,
+            14
+           ],
+           [
+            1,
+            2,
+            10
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            8,
+            "1"
+           ],
+           [
+            11,
+            "1"
+           ],
+           [
+            12,
+            "2"
+           ],
+           [
+            17,
+            "1"
+           ],
+           [
+            20,
+            "1"
+           ],
+           [
+            21,
+            "2"
+           ],
+           [
+            22,
+            "4"
+           ],
+           [
+            29,
+            "1"
+           ],
+           [
+            32,
+            "1"
+           ],
+           [
+            33,
+            "2"
+           ],
+           [
+            38,
+            "1"
+           ],
+           [
+            41,
+            "1"
+           ],
+           [
+            42,
+            "2"
+           ],
+           [
+            43,
+            "4"
+           ],
+           [
+            44,
+            "8"
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `Olive` مع `n = 8`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Olive","vars":[["n",{"t":"v","s":"8"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n <= 1` غير صحيح: نتخطّى ما بعد `if`.","o":0},

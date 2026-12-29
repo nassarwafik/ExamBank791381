@@ -11,7 +11,7 @@ const nullComponent: ActivityComponent = () => null;
 const noop = async () => ({ default: nullComponent });
 
 describe("production activity registry is an EXACT allowlist (3B, 3E, Units 4–6, Units 7–8, Batch 3, Batch 4, Batch 5 and Batch 8 renderers, 899371 P6, 899371 P11, AUTO-A1, AUTO-A3, AUTO-A10, DS-A1, DS-A3, HW-A1)", () => {
-  it("registers ONLY the twenty-six allowlisted renderers: network-scope, ipv4-octets, cidr-network-host, gateway-flow, hub-switch-router-flow, network-topologies, cable-comparison, mac-address-anatomy, message-delivery, broadcast-address, osi-layers, network-domains, tcp-handshake, cli-terminal, ipv6-compress, network-lab, csharp-trace, csharp-scene, automaton-trace, automaton-design, machine-design, ds-trace, ds-lab, ds-figure, ds-solution, hw-part-3d (all v1)", () => {
+  it("registers ONLY the twenty-seven allowlisted renderers: network-scope, ipv4-octets, cidr-network-host, gateway-flow, hub-switch-router-flow, network-topologies, cable-comparison, mac-address-anatomy, message-delivery, broadcast-address, osi-layers, network-domains, tcp-handshake, cli-terminal, ipv6-compress, network-lab, csharp-trace, csharp-scene, automaton-trace, automaton-design, machine-design, ds-trace, ds-lab, ds-growth, ds-figure, ds-solution, hw-part-3d (all v1)", () => {
     expect(productionActivityRegistry.list()).toEqual([
       { kind: "interactive-diagram", key: "network-scope", versions: [1] },
       { kind: "interactive-diagram", key: "ipv4-octets", versions: [1] },
@@ -40,6 +40,7 @@ describe("production activity registry is an EXACT allowlist (3B, 3E, Units 4–
       { kind: "simulation", key: "network-build", versions: [1] },      // «ابنِ الشبكة» — the learner builds the network; the server judges it goal by goal
       { kind: "simulation", key: "ds-trace", versions: [1] },           // DS-A1 — a program on a data structure, step by step (recorded steps, data only)
       { kind: "simulation", key: "ds-lab", versions: [1] },             // DS-A1 — the data-structure lab (stack / queue / chain / binary tree)
+      { kind: "simulation", key: "ds-growth", versions: [1] },          // DS2 — the operations programs performed for growing n (data only)
       { kind: "interactive-diagram", key: "ds-figure", versions: [1] }, // DS-A1 — a drawing of the structures written as data
       { kind: "guided", key: "ds-solution", versions: [1] },            // DS-A3 — the «الحل» button and its solution window
       { kind: "guided", key: "write-reasoning", versions: [1] },        // EDU-10 — «اكتب تعليلك أولًا» (the learner writes before the solution; nothing judged, stored or sent)
@@ -50,12 +51,12 @@ describe("production activity registry is an EXACT allowlist (3B, 3E, Units 4–
       { kind: "simulation", key: "web-editor", versions: [1] },         // WL — the HTML + CSS editor with a sandboxed preview
       { kind: "simulation", key: "regex-tester", versions: [1] },       // WL-V — «محاكي Regex»
     ]);
-    expect(productionActivityRegistry.size).toBe(36);   // + staged-help/v1 (EDU-11), + machine-figure/v1 (EDU-12), + automaton-build/v1 (EDU-05), + write-reasoning/v1 (EDU-10), 32 since «ابنِها في مختبر الآلات» (AUTO-B2)
+    expect(productionActivityRegistry.size).toBe(37);   // + ds-growth/v1 (DS2);   // + staged-help/v1 (EDU-11), + machine-figure/v1 (EDU-12), + automaton-build/v1 (EDU-05), + write-reasoning/v1 (EDU-10), 32 since «ابنِها في مختبر الآلات» (AUTO-B2)
     expect(productionActivityRegistry.has("interactive-diagram", "network-scope")).toBe(true);
     expect(productionActivityRegistry.has("interactive-diagram", "ipv4-octets")).toBe(true);
   });
-  it("registers exactly EIGHTEEN simulations (hub-switch-router-flow, message-delivery, cli-terminal, ipv6-compress, network-lab, csharp-trace, automaton-trace, automaton-design, machine-design, automaton-lab-start, automaton-build, network-build, ds-trace, ds-lab, sql-editor, xml-editor, web-editor, regex-tester) and TWO animations (gateway-flow, csharp-scene); no VLAN/subnet renderer", () => {
-    expect(productionActivityRegistry.list().filter(e => e.kind === "simulation").map(e => e.key)).toEqual(["hub-switch-router-flow", "message-delivery", "cli-terminal", "ipv6-compress", "network-lab", "csharp-trace", "automaton-trace", "automaton-design", "machine-design", "automaton-lab-start", "automaton-build", "network-build", "ds-trace", "ds-lab", "sql-editor", "xml-editor", "web-editor", "regex-tester"]);
+  it("registers exactly NINETEEN simulations (hub-switch-router-flow, message-delivery, cli-terminal, ipv6-compress, network-lab, csharp-trace, automaton-trace, automaton-design, machine-design, automaton-lab-start, automaton-build, network-build, ds-trace, ds-lab, ds-growth, sql-editor, xml-editor, web-editor, regex-tester) and TWO animations (gateway-flow, csharp-scene); no VLAN/subnet renderer", () => {
+    expect(productionActivityRegistry.list().filter(e => e.kind === "simulation").map(e => e.key)).toEqual(["hub-switch-router-flow", "message-delivery", "cli-terminal", "ipv6-compress", "network-lab", "csharp-trace", "automaton-trace", "automaton-design", "machine-design", "automaton-lab-start", "automaton-build", "network-build", "ds-trace", "ds-lab", "ds-growth", "sql-editor", "xml-editor", "web-editor", "regex-tester"]);
     expect(productionActivityRegistry.list().filter(e => e.kind === "animation").map(e => e.key)).toEqual(["gateway-flow", "csharp-scene"]);
     expect(productionActivityRegistry.resolve(simBlock)).toBeUndefined();   // the synthetic "vlan" simulation has no renderer
     expect(productionActivityRegistry.has("simulation", "vlan")).toBe(false);

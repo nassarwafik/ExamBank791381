@@ -60,6 +60,7 @@ function blocksOf(book) {
 }
 const kindOf = b => b.type + "/" + (b.simulationType ?? b.guidedType ?? b.interactionType ?? b.animationType ?? b.language ?? "");
 
+const INV = require("../../scripts/ds-course/inventory.json");
 describe("CS-B4 — a simulator that hands a program to the editor is a place of its book", () => {
   it("a trace, a solution window's trace, a lab, a 899371 trace → their module; a drawing, a scene, a reveal, a solution without a trace → nothing", () => {
     expect(csharpExampleModule(DS, modulesOf(DS), TRACE)).toBe(M1);
@@ -84,12 +85,12 @@ describe("CS-B4 — a simulator that hands a program to the editor is a place of
       }
       return count;
     };
-    expect(accepted(DS)).toEqual({ "code/csharp": 336, "simulation/ds-trace": 152, "guided/ds-solution": 68, "simulation/ds-lab": 15 });
+    expect(accepted(DS)).toEqual({ "code/csharp": INV.csharp, "simulation/ds-trace": INV.traces, "guided/ds-solution": INV.tracedSolutions, "simulation/ds-lab": INV.labs });
     expect(accepted(CS)).toEqual({ "code/csharp": 424, "simulation/csharp-trace": 22 });
     // what stays out, by kind: every drawing, scene and reveal; the solution windows without a trace
     const refused = book => { const count = {}; for (const [key, block] of blocksOf(book)) if (csharpExampleModule(book, modulesOf(book), key) === null && /^(simulation|guided|animation|interactive-diagram)\//.test(kindOf(block))) count[kindOf(block)] = (count[kindOf(block)] ?? 0) + 1; return count; };
     const dsOut = refused(DS), csOut = refused(CS);
-    expect(dsOut["interactive-diagram/ds-figure"]).toBe(115);
+    expect(dsOut["interactive-diagram/ds-figure"]).toBe(INV.figures);
     expect(dsOut["guided/ds-solution"]).toBeGreaterThan(0);
     expect(Object.keys(dsOut).some(k => /ds-trace|ds-lab/.test(k))).toBe(false);
     expect(csOut["animation/csharp-scene"]).toBe(33);

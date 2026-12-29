@@ -126,6 +126,7 @@ describe("production registry is an exact allowlist", () => {
       { kind: "simulation", key: "network-build", versions: [1] },      // «ابنِ الشبكة» — the learner builds the network; the server judges it goal by goal
       { kind: "simulation", key: "ds-trace", versions: [1] },           // DS-A1 — a program on a data structure, step by step (recorded steps, data only)
       { kind: "simulation", key: "ds-lab", versions: [1] },             // DS-A1 — the data-structure lab (stack / queue / chain / binary tree)
+      { kind: "simulation", key: "ds-growth", versions: [1] },          // DS2 — the operations programs performed for growing n (recorded counts, data only)
       { kind: "interactive-diagram", key: "ds-figure", versions: [1] }, // DS-A1 — a drawing of the structures written as data
       { kind: "guided", key: "ds-solution", versions: [1] },            // DS-A3 — the «الحل» button and its solution window
       { kind: "guided", key: "write-reasoning", versions: [1] },        // EDU-10 — «اكتب تعليلك أولًا» (the learner writes before the solution; nothing judged, stored or sent)
@@ -136,7 +137,7 @@ describe("production registry is an exact allowlist", () => {
       { kind: "simulation", key: "web-editor", versions: [1] },         // WL — the HTML + CSS editor with a sandboxed preview
       { kind: "simulation", key: "regex-tester", versions: [1] },       // WL-V — «محاكي Regex» (own grammar, step budget, never RegExp on input)
     ]);
-    expect(productionActivityRegistry.size).toBe(36);   // + staged-help/v1 (EDU-11), + machine-figure/v1 (EDU-12), + automaton-build/v1 (EDU-05), + write-reasoning/v1 (EDU-10), 32 since «ابنِها في مختبر الآلات» (AUTO-B2)
+    expect(productionActivityRegistry.size).toBe(37);   // + ds-growth/v1 (DS2);   // + staged-help/v1 (EDU-11), + machine-figure/v1 (EDU-12), + automaton-build/v1 (EDU-05), + write-reasoning/v1 (EDU-10), 32 since «ابنِها في مختبر الآلات» (AUTO-B2)
     expect(productionActivityRegistry.list().filter(e => /cli/i.test(e.key)).map(e => e.key)).toEqual(["cli-terminal"]);
     expect(productionActivityRegistry.list().some(e => /vlan|subnet-calc/i.test(e.key))).toBe(false);
   });

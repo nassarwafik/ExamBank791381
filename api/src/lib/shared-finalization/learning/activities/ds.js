@@ -223,6 +223,25 @@ function readObjs(raw, rich) {
     }
     return out;
 }
+function readFlow(raw, steps) {
+    const c = rec(raw);
+    if (!Array.isArray(c.calls) || c.calls.length !== steps.length || !Array.isArray(c.returns))
+        return null;
+    const calls = [];
+    for (let i = 0; i < steps.length; i++) {
+        const own = c.calls[i] === null ? calls[i - 1] : c.calls[i];
+        if (!Array.isArray(own) || own.length !== steps[i].frames.length || !own.every(n => isInt(n) && n >= 1))
+            return null;
+        calls.push(own);
+    }
+    const returns = steps.map(() => undefined);
+    for (const r of c.returns) {
+        if (!Array.isArray(r) || r.length !== 2 || !isInt(r[0]) || r[0] < 0 || r[0] >= steps.length || !short(r[1]))
+            return null;
+        returns[r[0]] = r[1];
+    }
+    return { calls, returns };
+}
 function readDsTrace(config, limits = exports.DS_LIMITS, rich = false) {
     const c = rec(config);
     if (!isStr(c.code) || !c.code.trim() || !isStr(c.out) || !Array.isArray(c.steps) || c.steps.length < 1 || c.steps.length > limits.steps)
@@ -311,8 +330,28 @@ function readDsTrace(config, limits = exports.DS_LIMITS, rich = false) {
             watch.push({ method: o.method, text: o.text, ok: o.ok, reason: isStr(o.reason) ? o.reason : null });
         }
     }
+    let flow;
+    if (c.flow !== undefined) {
+        const f = readFlow(c.flow, steps);
+        if (!f)
+            return null;
+        flow = f;
+    }
+    let cases;
+    if (c.cases !== undefined) {
+        if (!Array.isArray(c.cases) || !c.cases.length || c.cases.length > 5 || !short(c.input))
+            return null;
+        cases = [];
+        for (const r of c.cases) {
+            const k = rec(r);
+            const trace = short(k.label) && k.cases === undefined ? readDsTrace({ ...k, code: c.code }, limits, rich) : null;
+            if (!trace)
+                return null;
+            cases.push({ label: k.label, trace });
+        }
+    }
     const program = readProgram(c.program);
-    return { lines, ...(program ? { program } : {}), ...(short(c.given) || (isStr(c.given) && c.given.length <= 300) ? { given: c.given } : {}), ...(isStr(c.stdin) ? { stdin: c.stdin } : {}), steps,
+    return { lines, ...(cases ? { input: c.input, cases } : {}), ...(flow ? { flow } : {}), ...(program ? { program } : {}), ...(short(c.given) || (isStr(c.given) && c.given.length <= 300) ? { given: c.given } : {}), ...(isStr(c.stdin) ? { stdin: c.stdin } : {}), steps,
         ...(pointers && pointers.length ? { pointers } : {}), ...(digits && digits.length ? { digits } : {}), ...(calls && calls.length ? { calls } : {}), ...(watch ? { watch } : {}) };
 }
 const recText = (v, inner) => v.type + " { " + v.fields.map(([n, x]) => n + " = " + inner(x)).join(", ") + " }";
@@ -697,11 +736,15 @@ function readDsFigure(config) {
     }
     return { panels };
 }
+const SOLUTION_LINES = 160;
+const SOLUTION_KEYS = new Set(["code", "checklist", "trace", "hints", "after", "tests", "efficiency", "mistakes", "alternative"]);
 function readDsSolution(config) {
     const c = rec(config ?? {});
-    if (Object.keys(c).some(k => k !== "code" && k !== "checklist" && k !== "trace"))
+    if (Object.keys(c).some(k => !SOLUTION_KEYS.has(k)))
         return null;
-    if (c.code !== undefined && (!isStr(c.code) || !c.code.trim() || c.code.split("\n").length > exports.DS_LIMITS.lines))
+    const code = (v) => isStr(v) && !!v.trim() && v.split("\n").length <= SOLUTION_LINES;
+    const texts = (v, max) => Array.isArray(v) && v.length > 0 && v.length <= max && v.every(t => isStr(t) && t.length > 0 && t.length <= 600);
+    if (c.code !== undefined && !code(c.code))
         return null;
     const checklist = c.checklist ?? [];
     if (!Array.isArray(checklist) || checklist.length > 12 || !checklist.every(t => isStr(t) && t.length > 0 && t.length <= 400))
@@ -713,5 +756,41 @@ function readDsSolution(config) {
             return null;
         trace = t;
     }
-    return { ...(isStr(c.code) ? { code: c.code } : {}), checklist: checklist, ...(trace ? { trace } : {}) };
+    const more = {};
+    if (c.hints !== undefined) {
+        if (!texts(c.hints, 5))
+            return null;
+        more.hints = c.hints;
+    }
+    if (c.mistakes !== undefined) {
+        if (!texts(c.mistakes, 8))
+            return null;
+        more.mistakes = c.mistakes;
+    }
+    if (c.efficiency !== undefined) {
+        if (!texts([c.efficiency], 1))
+            return null;
+        more.efficiency = c.efficiency;
+    }
+    if (c.after !== undefined) {
+        const f = readDsFigure({ panels: c.after });
+        if (!f)
+            return null;
+        more.after = f.panels;
+    }
+    if (c.tests !== undefined) {
+        if (!Array.isArray(c.tests) || !c.tests.length || c.tests.length > 10)
+            return null;
+        const tests = c.tests.map(t => rec(t));
+        if (!tests.every(t => texts([t.given, t.result], 2)))
+            return null;
+        more.tests = tests.map(t => ({ given: t.given, result: t.result }));
+    }
+    if (c.alternative !== undefined) {
+        const a = rec(c.alternative);
+        if (!texts([a.why], 1) || (a.code !== undefined && !code(a.code)))
+            return null;
+        more.alternative = { why: a.why, ...(isStr(a.code) ? { code: a.code } : {}) };
+    }
+    return { ...(isStr(c.code) ? { code: c.code } : {}), checklist: checklist, ...(trace ? { trace } : {}), ...more };
 }

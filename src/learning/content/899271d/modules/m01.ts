@@ -327,6 +327,93 @@ const m01: ContentModule = {
         "program": "public static int F(int n)\n{\n    if (n == 1)\n        return 0;\n    return F(n - 1) + 3;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(F(5));\n}",
         "given": "الاستدعاء `F(5)`، ثم طباعة القيمة المُعادة.",
         "out": "12\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           10,
+           "0"
+          ],
+          [
+           11,
+           "3"
+          ],
+          [
+           12,
+           "6"
+          ],
+          [
+           13,
+           "9"
+          ],
+          [
+           14,
+           "12"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `F` مع `n = 5`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"F","vars":[["n",{"t":"v","s":"5"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n == 1` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -867,6 +954,93 @@ const m01: ContentModule = {
         "program": "public static int F(int n)\n{\n    if (n == 1)\n        return 1;\n    return F(n - 1) * n;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(F(5));\n}",
         "given": "الاستدعاء `F(5)`، ثم طباعة القيمة المُعادة.",
         "out": "120\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           10,
+           "1"
+          ],
+          [
+           11,
+           "2"
+          ],
+          [
+           12,
+           "6"
+          ],
+          [
+           13,
+           "24"
+          ],
+          [
+           14,
+           "120"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `F` مع `n = 5`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"F","vars":[["n",{"t":"v","s":"5"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n == 1` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -1116,6 +1290,82 @@ const m01: ContentModule = {
         "program": "public static int Fib(int n)\n{\n   if (n == 1) return 0;\n   if (n == 2) return 1;\n   return Fib(n - 1) + Fib(n - 2);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Fib(4));\n}",
         "given": "الاستدعاء `Fib(4)`، ثم طباعة القيمة المُعادة.",
         "out": "2\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           6
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           9,
+           "1"
+          ],
+          [
+           12,
+           "0"
+          ],
+          [
+           13,
+           "1"
+          ],
+          [
+           17,
+           "1"
+          ],
+          [
+           18,
+           "2"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Fib` مع `n = 4`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Fib","vars":[["n",{"t":"v","s":"4"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n == 1` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -1398,6 +1648,62 @@ const m01: ContentModule = {
         "program": "public static void F(int n)\n{\n    if (n == 0) return;\n    Console.WriteLine(n % 10);\n    F(n / 10);\n}\n\nstatic void Main()\n{\n    F(253);\n}",
         "given": "الاستدعاء `F(253)`.",
         "out": "3\n5\n2\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": []
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `F` مع `n = 253`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"F","vars":[["n",{"t":"v","s":"253"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -1659,6 +1965,73 @@ const m01: ContentModule = {
         "program": "public static int Add(int a, int b)\n{\n    if (b == 0) return a;\n    return 1 + Add(a, b - 1);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Add(5, 3));\n}",
         "given": "الاستدعاء `Add(5, 3)`، ثم طباعة القيمة المُعادة.",
         "out": "8\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "5"
+          ],
+          [
+           9,
+           "6"
+          ],
+          [
+           10,
+           "7"
+          ],
+          [
+           11,
+           "8"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Add` مع `a = 5`، `b = 3`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Add","vars":[["a",{"t":"v","s":"5"}],["b",{"t":"v","s":"3"}]]}],"h":[]},
 {"l":3,"n":"الشرط `b == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -1905,6 +2278,57 @@ const m01: ContentModule = {
         "program": "public static int Gcd(int a, int b)\n{\n    if (a == b) return a;\n    if (a > b) return Gcd(a - b, b);\n    return Gcd(a, b - a);  // b > a\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Gcd(12, 18));\n}",
         "given": "الاستدعاء `Gcd(12, 18)`، ثم طباعة القيمة المُعادة.",
         "out": "6\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "6"
+          ],
+          [
+           9,
+           "6"
+          ],
+          [
+           10,
+           "6"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Gcd` مع `a = 12`، `b = 18`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Gcd","vars":[["a",{"t":"v","s":"12"}],["b",{"t":"v","s":"18"}]]}],"h":[]},
 {"l":3,"n":"الشرط `a == b` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -2531,6 +2955,91 @@ const m01: ContentModule = {
         "program": "public static bool IsEven(int n)\n{\n     if (n == 0) return true;\n     else return (IsOdd(n - 1));\n}\npublic static bool IsOdd(int n)\n{\n     return (!IsEven(n));\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsEven(2));\n}",
         "given": "الاستدعاء `IsEven(2)`، ثم طباعة القيمة المُعادة.",
         "out": "True\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "true"
+          ],
+          [
+           9,
+           "false"
+          ],
+          [
+           10,
+           "false"
+          ],
+          [
+           11,
+           "true"
+          ],
+          [
+           12,
+           "true"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `IsEven` مع `n = 2`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"IsEven","vars":[["n",{"t":"v","s":"2"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n == 0` غير صحيح: ننتقل إلى `else`.","o":0},
@@ -2946,6 +3455,55 @@ const m01: ContentModule = {
         "program": "public static int SumOfDigits(int n)\n{\n    if (n >= 0 && n <= 9)\n        return n;\n    return n % 10 + SumOfDigits(n / 10);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(SumOfDigits(123));\n}",
         "given": "الاستدعاء `SumOfDigits(123)`، ثم طباعة القيمة المُعادة.",
         "out": "6\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           6,
+           "1"
+          ],
+          [
+           7,
+           "3"
+          ],
+          [
+           8,
+           "6"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `SumOfDigits` مع `n = 123`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"SumOfDigits","vars":[["n",{"t":"v","s":"123"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n >= 0 && n <= 9` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -3328,6 +3886,39 @@ const m01: ContentModule = {
         "program": "public static bool Exists(int n, int d)\n{\n    if (n == 0) return false;\n    return (n % 10 == d) || Exists(n / 10, d);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Exists(1023, 2));\n}",
         "given": "الاستدعاء `Exists(1023, 2)`، ثم طباعة القيمة المُعادة.",
         "out": "True\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           4,
+           "true"
+          ],
+          [
+           5,
+           "true"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Exists` مع `n = 1023`، `d = 2`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Exists","vars":[["n",{"t":"v","s":"1023"}],["d",{"t":"v","s":"2"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -3622,6 +4213,81 @@ const m01: ContentModule = {
         "program": "public static int Count(int n, int d)\n{\n    if (n >= 0 && n <= 9)\n    {\n        if (n == d)\n            return 1;\n        else\n            return 0;\n    }\n    int c = 0;\n    if (n % 10 == d)\n        c = 1;\n    return c + Count((n / 10), d);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Count(2325, 2));\n}",
         "given": "الاستدعاء `Count(2325, 2)`، ثم طباعة القيمة المُعادة.",
         "out": "2\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           16,
+           "1"
+          ],
+          [
+           17,
+           "1"
+          ],
+          [
+           18,
+           "2"
+          ],
+          [
+           19,
+           "2"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Count` مع `n = 2325`، `d = 2`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Count","vars":[["n",{"t":"v","s":"2325"}],["d",{"t":"v","s":"2"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n >= 0 && n <= 9` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -4097,6 +4763,82 @@ const m01: ContentModule = {
         "program": "public static int MaxDigit(int n)\n{\n    if (n < 10)\n        return (n);\n    else\n    {\n        int x = n % 10; // منزلة الآحاد\n        int y = MaxDigit(n / 10); // هذا الاستدعاء يُعيد أكبر منزلة في العدد المُتبقّي بدون منزلة الآحاد\n        if (x > y)\n            return x;\n        else\n            return y;\n    }\n}\n\nstatic void Main()\n{\n    Console.WriteLine(MaxDigit(1733));\n}",
         "given": "الاستدعاء `MaxDigit(1733)`، ثم طباعة القيمة المُعادة.",
         "out": "7\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           11,
+           "1"
+          ],
+          [
+           14,
+           "7"
+          ],
+          [
+           17,
+           "7"
+          ],
+          [
+           20,
+           "7"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `MaxDigit` مع `n = 1733`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"MaxDigit","vars":[["n",{"t":"v","s":"1733"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n < 10` غير صحيح: ننتقل إلى `else`.","o":0},
@@ -4391,6 +5133,97 @@ const m01: ContentModule = {
         "code": "public static void Main()\n{\n    for (int i = 1; i <= 3; i++)\n    {\n        Tr(1, i);\n        Console.WriteLine();\n    }\n}\npublic static void Tr(int k, int n)\n{\n    if (k == n) Console.Write(k);\n    else\n    {\n        Console.Write(k);\n        Tr(k + 1, n);\n        Console.Write(k);\n    }\n}",
         "program": "public static void Main()\n{\n    for (int i = 1; i <= 3; i++)\n    {\n        Tr(1, i);\n        Console.WriteLine();\n    }\n}\npublic static void Tr(int k, int n)\n{\n    if (k == n) Console.Write(k);\n    else\n    {\n        Console.Write(k);\n        Tr(k + 1, n);\n        Console.Write(k);\n    }\n}",
         "out": "1\n121\n12321\n",
+        "flow": {
+         "calls": [
+          [
+           1
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          null,
+          [
+           1
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           3,
+           4
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           3
+          ],
+          null,
+          null,
+          [
+           1
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           5,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           5,
+           6,
+           7
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           5,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           5
+          ],
+          null,
+          null,
+          [
+           1
+          ],
+          null,
+          null,
+          null,
+          null
+         ],
+         "returns": []
+        },
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
 {"l":3,"n":"`i = 1`.","o":0,"f":[{"name":"Main","vars":[["i",{"t":"v","s":"1"}]]}]},
@@ -4617,6 +5450,73 @@ const m01: ContentModule = {
         "program": "public static int SumFrom(int[] A, int i)\n{\n    if (i == A.Length) return 0;\n    return A[i] + SumFrom(A, i + 1);\n}\n\nstatic void Main()\n{\n    int[] A = { 2, -1, 3 };\n    Console.WriteLine(SumFrom(A, 0));\n}",
         "given": "المصفوفة `A = {2, -1, 3}`، والاستدعاء `SumFrom(A, 0)`.",
         "out": "4\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "0"
+          ],
+          [
+           9,
+           "3"
+          ],
+          [
+           10,
+           "2"
+          ],
+          [
+           11,
+           "4"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `SumFrom` مع `A = {2, -1, 3}`، `i = 0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","-1","3"]}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["2","-1","3"]}],["i",{"t":"v","s":"0"}]]}],"h":[]},
 {"l":3,"n":"الشرط `i == A.Length` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -4976,6 +5876,165 @@ const m01: ContentModule = {
         "program": "public static int Sum(int[] A, int s, int e)\n{\n    if (s == e) return A[s];\n    int m = (s + e) / 2;\n    int s1 = Sum(A, s, m);\n    int s2 = Sum(A, m + 1, e);\n    return s1 + s2;\n}\n\nstatic void Main()\n{\n    int[] A = { 2, -1, 3, 0, 4 };\n    Console.WriteLine(Sum(A, 0, A.Length - 1));\n}",
         "given": "المصفوفة `A = {2, -1, 3, 0, 4}`، والاستدعاء `Sum(A, 0, A.Length - 1)`.",
         "out": "8\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3,
+           4,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          [
+           1,
+           2,
+           8,
+           10
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           11,
+           "2"
+          ],
+          [
+           15,
+           "-1"
+          ],
+          [
+           17,
+           "1"
+          ],
+          [
+           21,
+           "3"
+          ],
+          [
+           23,
+           "4"
+          ],
+          [
+           30,
+           "0"
+          ],
+          [
+           34,
+           "4"
+          ],
+          [
+           36,
+           "4"
+          ],
+          [
+           38,
+           "8"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Sum` مع `A = {2, -1, 3, 0, 4}`، `s = 0`، `e = 4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","-1","3","0","4"]}]]},{"name":"Sum","vars":[["A",{"t":"arr","items":["2","-1","3","0","4"]}],["s",{"t":"v","s":"0"}],["e",{"t":"v","s":"4"}]]}],"h":[]},
 {"l":3,"n":"الشرط `s == e` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -5276,6 +6335,98 @@ const m01: ContentModule = {
         "program": "public static bool Contains(string str, char ch)\n{\n    if (str.Length == 0)\n        return false;\n    if (str[0] == ch)\n        return true;\n    return Contains(str.Substring(1), ch);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Contains(\"Hallo\", 'o'));\n}",
         "given": "الاستدعاء `Contains(\"Hallo\", 'o')`، ثم طباعة القيمة المُعادة.",
         "out": "True\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           15,
+           "true"
+          ],
+          [
+           16,
+           "true"
+          ],
+          [
+           17,
+           "true"
+          ],
+          [
+           18,
+           "true"
+          ],
+          [
+           19,
+           "true"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Contains` مع `str = \"Hallo\"`، `ch = 'o'`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Contains","vars":[["str",{"t":"v","s":"\"Hallo\""}],["ch",{"t":"v","s":"'o'"}]]}],"h":[]},
 {"l":3,"n":"الشرط `str.Length == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -5352,6 +6503,57 @@ const m01: ContentModule = {
         "program": "public static bool IsPal(string str)\n{\n    if (str.Length == 0 || str.Length == 1) return true;\n    if (str[0] != str[str.Length - 1]) return false;\n    return IsPal(str.Substring(1, str.Length - 2));\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsPal(\"abcba\"));\n}",
         "given": "الاستدعاء `IsPal(\"abcba\")`، ثم طباعة القيمة المُعادة.",
         "out": "True\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "true"
+          ],
+          [
+           9,
+           "true"
+          ],
+          [
+           10,
+           "true"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `IsPal` مع `str = \"abcba\"`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"IsPal","vars":[["str",{"t":"v","s":"\"abcba\""}]]}],"h":[]},
 {"l":3,"n":"الشرط `str.Length == 0 || str.Length == 1` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -5413,6 +6615,73 @@ const m01: ContentModule = {
         "program": "public static string Reverse(string str)\n{\n    if (str == \"\") return str;\n    return Reverse(str.Substring(1)) + str[0].ToString();\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Reverse(\"abc\"));\n}",
         "given": "الاستدعاء `Reverse(\"abc\")`، ثم طباعة القيمة المُعادة.",
         "out": "cba\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "\"\""
+          ],
+          [
+           9,
+           "\"c\""
+          ],
+          [
+           10,
+           "\"cb\""
+          ],
+          [
+           11,
+           "\"cba\""
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Reverse` مع `str = \"abc\"`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Reverse","vars":[["str",{"t":"v","s":"\"abc\""}]]}],"h":[]},
 {"l":3,"n":"الشرط `str == \"\"` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -5595,9 +6864,699 @@ const m01: ContentModule = {
    ]
   },
   {
+   "id": "899271d-m01-l90",
+   "title": "التراجعية أمام عينيك",
+   "order": 6,
+   "pages": [
+    {
+     "id": "899271d-m01-l90-p91",
+     "title": "النزول ثم العودة: متى يُنفَّذ ما بعد الاستدعاء؟",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 7,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الأول «العمليات التراجعية»"
+     },
+     "learningObjective": "أن تميّز بين ما تنفّذه العملية في طريق النزول وما تنفّذه في طريق العودة.",
+     "keywords": [
+      "شجرة الاستدعاءات",
+      "قبل الاستدعاء",
+      "بعد الاستدعاء",
+      "Power"
+     ],
+     "blocks": [
+      {
+       "id": "m01-l90-p91-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "مرحلتان في كل عملية تراجعية",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l90-p91-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "تخيّل أنك تنزل درجًا وتقرأ رقم كل درجة، ثم تصعد وتقرأ الأرقام مرة أخرى. في النزول تقرأ من الأعلى إلى الأسفل، وفي الصعود تقرأ بالعكس. هكذا تعمل العملية التراجعية: "
+        },
+        {
+         "text": "ما يُكتب قبل الاستدعاء",
+         "style": "strong"
+        },
+        {
+         "text": " يُنفَّذ في النزول، و"
+        },
+        {
+         "text": "ما يُكتب بعده",
+         "style": "strong"
+        },
+        {
+         "text": " ينتظر حتى تعود العملية المستدعاة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l90-p91-b03",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "\u2066DownUp(3)\u2069: طباعة قبل الاستدعاء وبعده",
+       "description": "شغّل التتبّع وراقب شجرة الاستدعاءات: متى يُطبع كل عدد في المرة الأولى، ومتى يُطبع في الثانية؟",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void DownUp(int n)\n{\n    if (n == 0)\n        return;\n    Console.Write(n + \" \");\n    DownUp(n - 1);\n    Console.Write(n + \" \");\n}",
+        "program": "public static void DownUp(int n)\n{\n    if (n == 0)\n        return;\n    Console.Write(n + \" \");\n    DownUp(n - 1);\n    Console.Write(n + \" \");\n}\n\nstatic void Main()\n{\n    DownUp(3);\n}",
+        "given": "الاستدعاء `DownUp(3)`.",
+        "out": "3 2 1 1 2 3 ",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": []
+        },
+        "steps": [
+{"l":1,"n":"تبدأ العملية `DownUp` مع `n = 3`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"DownUp","vars":[["n",{"t":"v","s":"3"}]]}],"h":[]},
+{"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":5,"n":"نطبع: `3 ` (بلا سطر جديد).","o":2},
+{"l":1,"n":"تبدأ العملية `DownUp` مع `n = 2`.","o":2,"f":[{"name":"Main","vars":[]},{"name":"DownUp","vars":[["n",{"t":"v","s":"3"}]]},{"name":"DownUp","vars":[["n",{"t":"v","s":"2"}]]}]},
+{"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":2},
+{"l":5,"n":"نطبع: `2 ` (بلا سطر جديد).","o":4},
+{"l":1,"n":"تبدأ العملية `DownUp` مع `n = 1`.","o":4,"f":[{"name":"Main","vars":[]},{"name":"DownUp","vars":[["n",{"t":"v","s":"3"}]]},{"name":"DownUp","vars":[["n",{"t":"v","s":"2"}]]},{"name":"DownUp","vars":[["n",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":4},
+{"l":5,"n":"نطبع: `1 ` (بلا سطر جديد).","o":6},
+{"l":1,"n":"تبدأ العملية `DownUp` مع `n = 0`.","o":6,"f":[{"name":"Main","vars":[]},{"name":"DownUp","vars":[["n",{"t":"v","s":"3"}]]},{"name":"DownUp","vars":[["n",{"t":"v","s":"2"}]]},{"name":"DownUp","vars":[["n",{"t":"v","s":"1"}]]},{"name":"DownUp","vars":[["n",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط `n == 0` صحيح: ننفّذ ما بعد `if`.","o":6},
+{"l":4,"n":"نخرج من العملية `DownUp`.","o":6},
+{"l":6,"n":"","o":6,"f":[{"name":"Main","vars":[]},{"name":"DownUp","vars":[["n",{"t":"v","s":"3"}]]},{"name":"DownUp","vars":[["n",{"t":"v","s":"2"}]]},{"name":"DownUp","vars":[["n",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"نطبع: `1 ` (بلا سطر جديد).","o":8},
+{"l":8,"n":"تنتهي العملية `DownUp` ونعود إلى من استدعاها.","o":8},
+{"l":6,"n":"","o":8,"f":[{"name":"Main","vars":[]},{"name":"DownUp","vars":[["n",{"t":"v","s":"3"}]]},{"name":"DownUp","vars":[["n",{"t":"v","s":"2"}]]}]},
+{"l":7,"n":"نطبع: `2 ` (بلا سطر جديد).","o":10},
+{"l":8,"n":"تنتهي العملية `DownUp` ونعود إلى من استدعاها.","o":10},
+{"l":6,"n":"","o":10,"f":[{"name":"Main","vars":[]},{"name":"DownUp","vars":[["n",{"t":"v","s":"3"}]]}]},
+{"l":7,"n":"نطبع: `3 ` (بلا سطر جديد).","o":12},
+{"l":8,"n":"تنتهي العملية `DownUp` ونعود إلى من استدعاها.","o":12},
+{"l":0,"n":"انتهى التنفيذ.","o":12,"f":[{"name":"Main","vars":[]}]}
+],
+        "input": "`n = 3`",
+        "cases": [
+         {
+          "label": "`n = 1`",
+          "program": "public static void DownUp(int n)\n{\n    if (n == 0)\n        return;\n    Console.Write(n + \" \");\n    DownUp(n - 1);\n    Console.Write(n + \" \");\n}\n\nstatic void Main()\n{\n    DownUp(1);\n}",
+          "given": "الاستدعاء `DownUp(1)`: استدعاء واحد قبل شرط التوقّف.",
+          "out": "1 1 ",
+          "flow": {
+           "calls": [
+            [
+             1,
+             2
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            null,
+            null,
+            [
+             1
+            ]
+           ],
+           "returns": []
+          },
+          "steps": [
+{"l":1,"n":"تبدأ العملية `DownUp` مع `n = 1`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"DownUp","vars":[["n",{"t":"v","s":"1"}]]}],"h":[]},
+{"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":5,"n":"نطبع: `1 ` (بلا سطر جديد).","o":2},
+{"l":1,"n":"تبدأ العملية `DownUp` مع `n = 0`.","o":2,"f":[{"name":"Main","vars":[]},{"name":"DownUp","vars":[["n",{"t":"v","s":"1"}]]},{"name":"DownUp","vars":[["n",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط `n == 0` صحيح: ننفّذ ما بعد `if`.","o":2},
+{"l":4,"n":"نخرج من العملية `DownUp`.","o":2},
+{"l":6,"n":"","o":2,"f":[{"name":"Main","vars":[]},{"name":"DownUp","vars":[["n",{"t":"v","s":"1"}]]}]},
+{"l":7,"n":"نطبع: `1 ` (بلا سطر جديد).","o":4},
+{"l":8,"n":"تنتهي العملية `DownUp` ونعود إلى من استدعاها.","o":4},
+{"l":0,"n":"انتهى التنفيذ.","o":4,"f":[{"name":"Main","vars":[]}]}
+]
+         },
+         {
+          "label": "`n = 0`",
+          "program": "public static void DownUp(int n)\n{\n    if (n == 0)\n        return;\n    Console.Write(n + \" \");\n    DownUp(n - 1);\n    Console.Write(n + \" \");\n}\n\nstatic void Main()\n{\n    DownUp(0);\n}",
+          "given": "الاستدعاء `DownUp(0)`: شرط التوقّف مباشرة، فلا يُطبع شيء.",
+          "out": "",
+          "steps": [
+{"l":1,"n":"تبدأ العملية `DownUp` مع `n = 0`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"DownUp","vars":[["n",{"t":"v","s":"0"}]]}],"h":[]},
+{"l":3,"n":"الشرط `n == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"نخرج من العملية `DownUp`.","o":0},
+{"l":0,"n":"انتهى التنفيذ.","o":0,"f":[{"name":"Main","vars":[]}]}
+]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (22 خطوة)؛ ناتج البرنامج: 3 2 1 1 2 3."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l90-p91-b04",
+       "type": "table",
+       "headers": [
+        "موضع الأمر",
+        "متى يُنفَّذ",
+        "ترتيب الطباعة عند \u2066n = 3\u2069"
+       ],
+       "rows": [
+        [
+         "قبل \u2066DownUp(n - 1)\u2069",
+         "في النزول، قبل الوصول إلى شرط التوقّف",
+         "\u20663 2 1\u2069"
+        ],
+        [
+         "بعد \u2066DownUp(n - 1)\u2069",
+         "في العودة، من آخر استدعاء إلى أوّلها",
+         "\u20661 2 3\u2069"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l90-p91-b05",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "ماذا يطبع الاستدعاء \u2066DownUp(2)\u2069؟ اكتب الأعداد بالترتيب وبينها فراغ.",
+        "answer": "2 1 1 2",
+        "feedback": {
+         "explanation": "في النزول: \u20662\u2069 ثم \u20661\u2069. بعد شرط التوقّف نعود: \u20661\u2069 ثم \u20662\u2069.",
+         "hints": [
+          "اكتب أولًا ما يُطبع قبل الاستدعاء في كل نداء.",
+          "عند العودة ينتهي آخر استدعاء أولًا."
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m01-l90-p92",
+     "title": "القيمة تُحسب في طريق العودة: \u2066Power\u2069",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 7,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الأول «العمليات التراجعية»"
+     },
+     "learningObjective": "أن تتابع قيمة الإرجاع من شرط التوقّف حتى الاستدعاء الأول.",
+     "keywords": [
+      "Power",
+      "القوّة",
+      "قيمة الإرجاع",
+      "شرط التوقّف"
+     ],
+     "blocks": [
+      {
+       "id": "m01-l90-p92-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "حساب القوّة تراجعيًا",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l90-p92-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "القاعدة: كل عدد مرفوع إلى القوّة 0 يساوي 1 (شرط التوقّف)، و"
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": " مرفوع إلى القوّة "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " يساوي "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": " مضروبًا في "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": " مرفوع إلى القوّة "
+        },
+        {
+         "text": "n - 1",
+         "dir": "ltr"
+        },
+        {
+         "text": " (خطوة تصغّر المسألة)."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l90-p92-b03",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "\u2066Power(2, 4)\u2069: كل استدعاء ينتظر نتيجة ما بعده",
+       "description": "في النزول لا تُحسب أي قيمة. راقب شجرة الاستدعاءات: القيم تظهر من الأسفل إلى الأعلى.",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int Power(int x, int n)\n{\n    if (n == 0)\n        return 1;\n    return x * Power(x, n - 1);\n}",
+        "program": "public static int Power(int x, int n)\n{\n    if (n == 0)\n        return 1;\n    return x * Power(x, n - 1);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Power(2, 4));\n}",
+        "given": "الاستدعاء `Power(2, 4)`.",
+        "out": "16\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           10,
+           "1"
+          ],
+          [
+           11,
+           "2"
+          ],
+          [
+           12,
+           "4"
+          ],
+          [
+           13,
+           "8"
+          ],
+          [
+           14,
+           "16"
+          ]
+         ]
+        },
+        "steps": [
+{"l":1,"n":"تبدأ العملية `Power` مع `x = 2`، `n = 4`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"4"}]]}],"h":[]},
+{"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Power` مع `x = 2`، `n = 3`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"4"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"3"}]]}]},
+{"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Power` مع `x = 2`، `n = 2`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"4"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"3"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"2"}]]}]},
+{"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Power` مع `x = 2`، `n = 1`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"4"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"3"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"2"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Power` مع `x = 2`، `n = 0`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"4"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"3"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"2"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"1"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط `n == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Power` تُعيد `1`.","o":0},
+{"l":5,"n":"العملية `Power` تُعيد `2`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"4"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"3"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"2"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"1"}]]}]},
+{"l":5,"n":"العملية `Power` تُعيد `4`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"4"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"3"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"2"}]]}]},
+{"l":5,"n":"العملية `Power` تُعيد `8`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"4"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"3"}]]}]},
+{"l":5,"n":"العملية `Power` تُعيد `16`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"2"}],["n",{"t":"v","s":"4"}]]}]},
+{"l":0,"n":"نطبع: `16`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[]}]}
+],
+        "input": "`Power(2, 4)`",
+        "cases": [
+         {
+          "label": "`Power(5, 0)`",
+          "program": "public static int Power(int x, int n)\n{\n    if (n == 0)\n        return 1;\n    return x * Power(x, n - 1);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Power(5, 0));\n}",
+          "given": "الأساس 5 والقوّة 0: شرط التوقّف مباشرة.",
+          "out": "1\n",
+          "steps": [
+{"l":1,"n":"تبدأ العملية `Power` مع `x = 5`، `n = 0`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"5"}],["n",{"t":"v","s":"0"}]]}],"h":[]},
+{"l":3,"n":"الشرط `n == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Power` تُعيد `1`.","o":0},
+{"l":0,"n":"نطبع: `1`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[]}]}
+]
+         },
+         {
+          "label": "`Power(-3, 3)`",
+          "program": "public static int Power(int x, int n)\n{\n    if (n == 0)\n        return 1;\n    return x * Power(x, n - 1);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Power(-3, 3));\n}",
+          "given": "أساس سالب: القاعدة نفسها تعمل.",
+          "out": "-27\n",
+          "flow": {
+           "calls": [
+            [
+             1,
+             2
+            ],
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            [
+             1,
+             2,
+             3,
+             4
+            ],
+            null,
+            [
+             1,
+             2,
+             3,
+             4,
+             5
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3,
+             4
+            ],
+            [
+             1,
+             2,
+             3
+            ],
+            [
+             1,
+             2
+            ],
+            [
+             1
+            ]
+           ],
+           "returns": [
+            [
+             8,
+             "1"
+            ],
+            [
+             9,
+             "-3"
+            ],
+            [
+             10,
+             "9"
+            ],
+            [
+             11,
+             "-27"
+            ]
+           ]
+          },
+          "steps": [
+{"l":1,"n":"تبدأ العملية `Power` مع `x = -3`، `n = 3`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"3"}]]}],"h":[]},
+{"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Power` مع `x = -3`، `n = 2`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"3"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"2"}]]}]},
+{"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Power` مع `x = -3`، `n = 1`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"3"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"2"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Power` مع `x = -3`، `n = 0`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"3"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"2"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"1"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط `n == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Power` تُعيد `1`.","o":0},
+{"l":5,"n":"العملية `Power` تُعيد `-3`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"3"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"2"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"1"}]]}]},
+{"l":5,"n":"العملية `Power` تُعيد `9`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"3"}]]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"2"}]]}]},
+{"l":5,"n":"العملية `Power` تُعيد `-27`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Power","vars":[["x",{"t":"v","s":"-3"}],["n",{"t":"v","s":"3"}]]}]},
+{"l":0,"n":"نطبع: `-27`. انتهى التنفيذ.","o":4,"f":[{"name":"Main","vars":[]}]}
+]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (16 خطوة)؛ ناتج البرنامج: 16."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l90-p92-b04",
+       "type": "callout",
+       "kind": "warning",
+       "title": "شرط لا يُنسى",
+       "spans": [
+        {
+         "text": "العملية صحيحة عندما "
+        },
+        {
+         "text": "n >= 0",
+         "dir": "ltr"
+        },
+        {
+         "text": ". مع قوّة سالبة لا تصل "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " إلى 0 أبدًا، فتستمرّ الاستدعاءات حتى تمتلئ الذاكرة ويتوقّف البرنامج."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l90-p92-b05",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "ordering",
+        "prompt": "رتّب ما يحدث عند تنفيذ \u2066Power(2, 2)\u2069:",
+        "items": [
+         {
+          "id": "s3",
+          "text": "تُستدعى \u2066Power(2, 0)\u2069"
+         },
+         {
+          "id": "s2",
+          "text": "تُستدعى \u2066Power(2, 1)\u2069"
+         },
+         {
+          "id": "s1",
+          "text": "تُستدعى \u2066Power(2, 2)\u2069"
+         },
+         {
+          "id": "s6",
+          "text": "\u2066Power(2, 2)\u2069 تُعيد \u20664\u2069"
+         },
+         {
+          "id": "s5",
+          "text": "\u2066Power(2, 1)\u2069 تُعيد \u20662\u2069"
+         },
+         {
+          "id": "s4",
+          "text": "شرط التوقّف يُعيد \u20661\u2069"
+         }
+        ],
+        "order": [
+         "s1",
+         "s2",
+         "s3",
+         "s4",
+         "s5",
+         "s6"
+        ],
+        "feedback": {
+         "explanation": "ثلاثة استدعاءات في النزول، ثم ثلاث قيم في العودة."
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l90-p92-b06",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "كم مرة تُستدعى \u2066Power\u2069 في المجموع عند تنفيذ \u2066Power(x, 6)\u2069؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "6 مرات"
+         },
+         {
+          "id": "o2",
+          "text": "7 مرات",
+          "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "12 مرة"
+         },
+         {
+          "id": "o4",
+          "text": "مرة واحدة"
+         }
+        ],
+        "feedback": {
+         "explanation": "استدعاء لكل قيمة من 6 نزولًا إلى 0، أي \u2066n + 1\u2069 استدعاءً. لذلك نجاعتها \u2066O(n)\u2069."
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l90-p92-b07",
+       "type": "callout",
+       "kind": "tip",
+       "title": "جرّب بنفسك",
+       "spans": [
+        {
+         "text": "افتح البرنامج في محرّر "
+        },
+        {
+         "text": "C#",
+         "dir": "ltr"
+        },
+        {
+         "text": " وغيّر الأساس والقوّة، ثم شغّله من جديد."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "899271d-m01-l06",
    "title": "أسئلة وتمارين",
-   "order": 6,
+   "order": 7,
    "pages": [
     {
      "id": "899271d-m01-l06-p01",
@@ -5733,6 +7692,93 @@ const m01: ContentModule = {
         "program": "public static int Hop(int a, int b)\n{\n    if (a > b) return 0;\n    return a + Hop(a + 2, b);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Hop(3, 9));\n}",
         "given": "الاستدعاء `Hop(3, 9)`، ثم طباعة القيمة المُعادة.",
         "out": "24\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           10,
+           "0"
+          ],
+          [
+           11,
+           "9"
+          ],
+          [
+           12,
+           "16"
+          ],
+          [
+           13,
+           "21"
+          ],
+          [
+           14,
+           "24"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Hop` مع `a = 3`، `b = 9`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Hop","vars":[["a",{"t":"v","s":"3"}],["b",{"t":"v","s":"9"}]]}],"h":[]},
 {"l":3,"n":"الشرط `a > b` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -5827,6 +7873,138 @@ const m01: ContentModule = {
         "code": "public static void Main(string[] args)\n{\n      DrawTopHalf(1, 3);\n      DrawBottomHalf(3);\n}\npublic static void DrawTopHalf(int Num, int Row)\n{\n      if (Num == Row) return;\n      for (int i = 0; i < Num; i++)\n            Console.Write(\"* \");\n      Console.WriteLine();\n      DrawTopHalf(Num + 1, Row);\n}\npublic static void DrawBottomHalf(int Row)\n{\n      if (Row == 0) return;\n      for (int i = 0; i < Row; i++)\n            Console.Write(\"* \");\n      Console.WriteLine();\n      DrawBottomHalf(Row - 1);\n}",
         "program": "public static void Main(string[] args)\n{\n      DrawTopHalf(1, 3);\n      DrawBottomHalf(3);\n}\npublic static void DrawTopHalf(int Num, int Row)\n{\n      if (Num == Row) return;\n      for (int i = 0; i < Num; i++)\n            Console.Write(\"* \");\n      Console.WriteLine();\n      DrawTopHalf(Num + 1, Row);\n}\npublic static void DrawBottomHalf(int Row)\n{\n      if (Row == 0) return;\n      for (int i = 0; i < Row; i++)\n            Console.Write(\"* \");\n      Console.WriteLine();\n      DrawBottomHalf(Row - 1);\n}",
         "out": "* \n* * \n* * * \n* * \n* \n",
+        "flow": {
+         "calls": [
+          [
+           1
+          ],
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1
+          ],
+          [
+           1,
+           5
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+           1,
+           5,
+           6
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+           1,
+           5,
+           6,
+           7
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+           1,
+           5,
+           6,
+           7,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           5,
+           6,
+           7
+          ],
+          null,
+          [
+           1,
+           5,
+           6
+          ],
+          null,
+          [
+           1,
+           5
+          ],
+          null,
+          [
+           1
+          ],
+          null
+         ],
+         "returns": []
+        },
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
 {"l":6,"n":"تبدأ العملية `DrawTopHalf` مع `Num = 1`، `Row = 3`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"DrawTopHalf","vars":[["Num",{"t":"v","s":"1"}],["Row",{"t":"v","s":"3"}]]}]},
@@ -6010,6 +8188,76 @@ const m01: ContentModule = {
         "program": "public static bool What1(int x, int num)\n{\n      if (num == 0)\n            return false;\n      else\n            if (num % 10 == x)\n                  return true;\n            else\n                  return What1(x , num/10);\n}\n\npublic static int What2(int[] a, int k)\n{\n      if (k == (a.Length -1))\n            return 0;\n      else\n            if (What1(a[k] % 10 , a[k+1]) == true)\n                  return 1 + What2 (a , k+1);\n            else\n                  return What2 (a , k +1);\n}\n\nstatic void Main()\n{\n    int[] a = {400, 200, 100, 25, 351, 33, 34, 4};\n    Console.WriteLine(What2(a, 4));\n}",
         "given": "المصفوفة `a` من السؤال، والاستدعاء `What2(a, 4)`. استدعاءات `What1` تُنفَّذ دون خطوات خاصة بها.",
         "out": "2\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6,
+           9,
+           11
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6,
+           9
+          ],
+          [
+           1,
+           2,
+           6
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           11,
+           "0"
+          ],
+          [
+           12,
+           "1"
+          ],
+          [
+           13,
+           "2"
+          ],
+          [
+           14,
+           "2"
+          ]
+         ]
+        },
         "steps": [
 {"l":12,"n":"تبدأ العملية `What2` مع `a = {400, 200, 100, 25, 351, 33, 34, 4}`، `k = 4`.","o":0,"f":[{"name":"Main","vars":[["a",{"t":"arr","items":["400","200","100","25","351","33","34","4"]}]]},{"name":"What2","vars":[["a",{"t":"arr","items":["400","200","100","25","351","33","34","4"]}],["k",{"t":"v","s":"4"}]]}],"h":[]},
 {"l":14,"n":"الشرط `k == (a.Length -1)` غير صحيح: ننتقل إلى `else`.","o":0},
@@ -6167,6 +8415,171 @@ const m01: ContentModule = {
         "code": "public static int What(int k, int[] A, int s, int e)\n{\n    if (s == e)\n        if (A[s] > k)\n            return A[s];\n        else\n            return 0;\n    else\n    {\n        int p1 = What(k, A, s, (s + e) / 2);\n        int p2 = What(k, A, ((s + e) / 2)+1, e);\n        return p1 + p2;\n    }\n}\nstatic void Main(string[] args)\n{\n    int[] A = {2,8,4,14,5,18};\n    Console.WriteLine(What(6,A,1,5));\n}",
         "program": "public static int What(int k, int[] A, int s, int e)\n{\n    if (s == e)\n        if (A[s] > k)\n            return A[s];\n        else\n            return 0;\n    else\n    {\n        int p1 = What(k, A, s, (s + e) / 2);\n        int p2 = What(k, A, ((s + e) / 2)+1, e);\n        return p1 + p2;\n    }\n}\nstatic void Main(string[] args)\n{\n    int[] A = {2,8,4,14,5,18};\n    Console.WriteLine(What(6,A,1,5));\n}",
         "out": "40\n",
+        "flow": {
+         "calls": [
+          [
+           1
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3,
+           4,
+           6
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          [
+           1,
+           2,
+           8,
+           9
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          [
+           1,
+           2,
+           8,
+           10
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1
+          ],
+          null
+         ],
+         "returns": [
+          [
+           11,
+           "8"
+          ],
+          [
+           16,
+           "0"
+          ],
+          [
+           18,
+           "8"
+          ],
+          [
+           23,
+           "14"
+          ],
+          [
+           25,
+           "22"
+          ],
+          [
+           32,
+           "0"
+          ],
+          [
+           37,
+           "18"
+          ],
+          [
+           39,
+           "18"
+          ],
+          [
+           41,
+           "40"
+          ]
+         ]
+        },
         "steps": [
 {"l":15,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
 {"l":17,"n":"`A = {2, 8, 4, 14, 5, 18}`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","8","4","14","5","18"]}]]}]},
@@ -6292,6 +8705,83 @@ const m01: ContentModule = {
         "program": "static int What1(int num)\n{\n    if (num < 10)\n        return 1;\n    else if (num % 2 != num / 10 % 2)\n        return -999;\n    else\n        return What1(num / 10) + 1;\n}\nstatic int What2(int[] a, int i)\n{\n    if (i < a.Length)\n    {\n        if (What1(a[i]) > 0)\n            return Math.Max(a[i], What2(a, i + 1));\n        else return What2(a, i + 1);\n    }\n    else\n        return 0;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(What1(208));\n    Console.WriteLine(What1(6413));\n}",
         "given": "الاستدعاءان `What1(208)` و `What1(6413)`، وطباعة القيمتين المُعادتين.",
         "out": "3\n-998\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           5,
+           6
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           5
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "1"
+          ],
+          [
+           9,
+           "2"
+          ],
+          [
+           10,
+           "3"
+          ],
+          [
+           17,
+           "-999"
+          ],
+          [
+           18,
+           "-998"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `What1` مع `num = 208`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"What1","vars":[["num",{"t":"v","s":"208"}]]}],"h":[]},
 {"l":3,"n":"الشرط `num < 10` غير صحيح: ننتقل إلى `else`.","o":0},
@@ -6336,6 +8826,97 @@ const m01: ContentModule = {
         "program": "static int What1(int num)\n{\n    if (num < 10)\n        return 1;\n    else if (num % 2 != num / 10 % 2)\n        return -999;\n    else\n        return What1(num / 10) + 1;\n}\nstatic int What2(int[] a, int i)\n{\n    if (i < a.Length)\n    {\n        if (What1(a[i]) > 0)\n            return Math.Max(a[i], What2(a, i + 1));\n        else return What2(a, i + 1);\n    }\n    else\n        return 0;\n}\n\nstatic void Main()\n{\n    int[] A = {8145,13,425,228};\n    Console.WriteLine(\"What2(A, 0) = \" + What2(A, 0));\n}",
         "given": "المصفوفة `A = {8145, 13, 425, 228}`، والاستدعاء `What2(A, 0)`. استدعاءات `What1` تُنفَّذ دون خطوات خاصة بها.",
         "out": "What2(A, 0) = 228\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           4,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           4,
+           7,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           4,
+           7,
+           9,
+           13
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           4,
+           7,
+           9
+          ],
+          [
+           1,
+           2,
+           4,
+           7
+          ],
+          [
+           1,
+           2,
+           4
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           14,
+           "0"
+          ],
+          [
+           15,
+           "228"
+          ],
+          [
+           16,
+           "228"
+          ],
+          [
+           17,
+           "228"
+          ],
+          [
+           18,
+           "228"
+          ]
+         ]
+        },
         "steps": [
 {"l":10,"n":"تبدأ العملية `What2` مع `a = {8145, 13, 425, 228}`، `i = 0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["8145","13","425","228"]}]]},{"name":"What2","vars":[["a",{"t":"arr","items":["8145","13","425","228"]}],["i",{"t":"v","s":"0"}]]}],"h":[]},
 {"l":12,"n":"الشرط `i < a.Length` صحيح: ننفّذ ما بعد `if`.","o":0},
@@ -6507,6 +9088,65 @@ const m01: ContentModule = {
          "program": "public static void Lines(int n)\n{\n    if (n == 0) return;\n    Console.Write(n);\n    Lines(n - 1);\n    Console.Write(n);\n}\n\nstatic void Main()\n{\n    Lines(3);\n}",
          "given": "الاستدعاء `Lines(3)`.",
          "out": "321123",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": []
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `Lines` مع `n = 3`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Lines","vars":[["n",{"t":"v","s":"3"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -6912,6 +9552,122 @@ const m01: ContentModule = {
          "program": "public static string What(string str, int n, string newStr)\n{\n    if (n == 0 || n > str.Length)\n        return newStr;\n\n    if (char.IsLower(str[0]))\n        newStr += str[0];\n\n    return What(str.Substring(1), n - 1, newStr);\n}\npublic static void Test_What()\n{\n    string str = \"AbCdEfGhIjAbCdEfGhIj\";\n    Console.WriteLine(What(str, 3, \"\"));\n    Console.WriteLine(What(str, 5, \"\"));\n    Console.WriteLine(What(str, 7, \"\"));\n    Console.WriteLine(What(str, str.Length, \"\"));\n}\n\nstatic void Main()\n{\n    Console.WriteLine(What(\"AbCdEfGhIj\", 5, \"\"));\n}",
          "given": "الاستدعاء `What(\"AbCdEfGhIj\", 5, \"\")`: نص أقصر من نص السؤال، ليبقى التتبّع قصيرًا.",
          "out": "bd\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+           ],
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            19,
+            "\"bd\""
+           ],
+           [
+            20,
+            "\"bd\""
+           ],
+           [
+            21,
+            "\"bd\""
+           ],
+           [
+            22,
+            "\"bd\""
+           ],
+           [
+            23,
+            "\"bd\""
+           ],
+           [
+            24,
+            "\"bd\""
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `What` مع `str = \"AbCdEfGhIj\"`، `n = 5`، `newStr = \"\"`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"What","vars":[["str",{"t":"v","s":"\"AbCdEfGhIj\""}],["n",{"t":"v","s":"5"}],["newStr",{"t":"v","s":"\"\""}]]}],"h":[]},
 {"l":3,"n":"الشرط `n == 0 || n > str.Length` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -7186,6 +9942,105 @@ const m01: ContentModule = {
          "program": "public static int What1(int a, int b)\n{\n    if (b == 0) return a;\n    else\n        return What1(b, a % b);\n}\npublic static int What2(int[] A, int i)\n{\n    if (i == A.Length - 2) return What1(A[i], A[i + 1]);\n    else\n    {\n        int temp = What2(A, i + 1);\n        int s = What1(A[i], A[i + 1]);\n        if (s > temp) return s;\n        else return temp;\n    }\n}\n\nstatic void Main()\n{\n    int[] A = {18, 3, 15, 90, 1071,1029};\n    Console.WriteLine(What2(A, 0));\n}",
          "given": "المصفوفة `A = {18, 3, 15, 90, 1071, 1029}`، والاستدعاء `What2(A, 0)`. استدعاءات `What1` تُنفَّذ دون خطوات خاصة بها.",
          "out": "21\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            10,
+            "21"
+           ],
+           [
+            14,
+            "21"
+           ],
+           [
+            18,
+            "21"
+           ],
+           [
+            22,
+            "21"
+           ],
+           [
+            26,
+            "21"
+           ]
+          ]
+         },
          "steps": [
 {"l":7,"n":"تبدأ العملية `What2` مع `A = {18, 3, 15, 90, 1071, 1029}`، `i = 0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["18","3","15","90","1071","1029"]}]]},{"name":"What2","vars":[["A",{"t":"arr","items":["18","3","15","90","1071","1029"]}],["i",{"t":"v","s":"0"}]]}],"h":[]},
 {"l":9,"n":"الشرط `i == A.Length - 2` غير صحيح: ننتقل إلى `else`.","o":0},
@@ -7602,6 +10457,93 @@ const m01: ContentModule = {
          "program": "static void Main(string[] args)\n{\n    // المصفوفة مرتبة ترتيبًا تصاعديًا\n    int[] A = {-32, -25, -15, -5, 2, 7, 10, 17};\n    int pos, a=0, b=A.Length-1;\n    if (A[a] > 0)\n        pos = 0;\n    else\n        pos = F(A, a, b);\n    if (pos >= 0)\n        Console.WriteLine(\"Pos is \" +  pos);\n    else\n        Console.WriteLine (\"Pos is between \"+(-pos)+ \" and \"+(-pos+1));\n}\npublic static int F(int[] A, int a, int b)\n{\n    int m = (a + b) / 2;\n    if (A[m] == 0)\n        return m;\n    else if ((b - a) == 1)\n        return -m;\n    else if (A[a] * A[m] < 0)\n        return F(A, a, m);\n    else\n        return F(A, m, b);\n}",
          "given": "المقطع كما هو: `Main` تستدعي `F(A, 0, 7)`.",
          "out": "Pos is between 3 and 4\n",
+         "flow": {
+          "calls": [
+           [
+            1
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ],
+           null,
+           null,
+           null
+          ],
+          "returns": [
+           [
+            23,
+            "-3"
+           ],
+           [
+            24,
+            "-3"
+           ],
+           [
+            25,
+            "-3"
+           ],
+           [
+            26,
+            "-3"
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
 {"l":4,"n":"`A = {-32, -25, -15, -5, 2, 7, 10, 17}`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["-32","-25","-15","-5","2","7","10","17"]}]]}]},
@@ -8030,6 +10972,78 @@ const m01: ContentModule = {
          "program": "public static int What1(int m, int n)\n{\n    if (n == 0) return 1;\n    if (n % 2 == 0)\n    {\n        int y = What1(m, n / 2);\n        return y * y;\n    }\n    else return m * What1(m, n - 1);\n}\npublic static int What2(int[] A, int i)\n{\n    if (i == A.Length - 2)\n        return What1(A[i], A[i + 1]);\n    else\n    {\n        int temp = What2(A, i + 1);\n        int s = What1(A[i], A[i + 1]);\n        if (s > temp)  return s;\n        else  return temp;\n    }\n}\n\nstatic void Main()\n{\n    Console.WriteLine(What1(3, 4));\n}",
          "given": "الاستدعاء `What1(3, 4)`، ثم طباعة القيمة المُعادة.",
          "out": "81\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            11,
+            "1"
+           ],
+           [
+            12,
+            "3"
+           ],
+           [
+            14,
+            "9"
+           ],
+           [
+            16,
+            "81"
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `What1` مع `m = 3`، `n = 4`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"What1","vars":[["m",{"t":"v","s":"3"}],["n",{"t":"v","s":"4"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -8362,6 +11376,105 @@ const m01: ContentModule = {
          "program": "public static int What1(int[] A, int b, int e)\n{\n    if (b == e) return b;\n    else\n    {\n        int m = (b + e) / 2;\n        int x = What1(A, b, m);\n        int y = What1(A, m + 1, e);\n        if (A[x] > A[y]) return x;\n        return y;\n    }\n}\npublic static void What2(int[] A, int b, int e)\n{\n    if (b == e) return;\n    int i = What1(A, b, e);\n    Swap(A, i, e);\n    What2(A, b, e - 1);\n}\npublic static void Swap(int[] A, int a, int b)\n{\n    int temp = A[a];\n    A[a] = A[b];\n    A[b] = temp;\n}\n\nstatic void Main()\n{\n    int[] A = { 5, 1, 8, 3, 4, 7 };\n    What2(A, 0, A.Length - 1);\n}",
          "given": "المصفوفة `A = {5, 1, 8, 3, 4, 7}`، والاستدعاء `What2(A, 0, A.Length - 1)`. العمليتان `What1` و `Swap` تُنفَّذان دون خطوات خاصة بهما: راقب المصفوفة بعد كل تبديل.",
          "out": "",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            15
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            15,
+            26
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            15,
+            26,
+            35
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            15,
+            26,
+            35,
+            42
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            15,
+            26,
+            35,
+            42,
+            47
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            15,
+            26,
+            35,
+            42
+           ],
+           null,
+           [
+            1,
+            2,
+            15,
+            26,
+            35
+           ],
+           null,
+           [
+            1,
+            2,
+            15,
+            26
+           ],
+           null,
+           [
+            1,
+            2,
+            15
+           ],
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": []
+         },
          "steps": [
 {"l":13,"n":"تبدأ العملية `What2` مع `A = {5, 1, 8, 3, 4, 7}`، `b = 0`، `e = 5`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["5","1","8","3","4","7"]}]]},{"name":"What2","vars":[["A",{"t":"arr","items":["5","1","8","3","4","7"]}],["b",{"t":"v","s":"0"}],["e",{"t":"v","s":"5"}]]}],"h":[]},
 {"l":15,"n":"الشرط `b == e` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -8566,6 +11679,73 @@ const m01: ContentModule = {
         "program": "public static int Mult(int m, int n)\n{\n    if (n == 0) return 0;\n    return Mult(m, n - 1) + m;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Mult(4, 3));\n}",
         "given": "الاستدعاء `Mult(4, 3)`، ثم طباعة القيمة المُعادة.",
         "out": "12\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "0"
+          ],
+          [
+           9,
+           "4"
+          ],
+          [
+           10,
+           "8"
+          ],
+          [
+           11,
+           "12"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Mult` مع `m = 4`، `n = 3`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Mult","vars":[["m",{"t":"v","s":"4"}],["n",{"t":"v","s":"3"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -8815,6 +11995,73 @@ const m01: ContentModule = {
         "program": "public static int F1(int Low, int High)\n{\n    if (Low == High) return Low;\n    return Low + F1(Low + 1, High);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(F1(3, 6));\n}",
         "given": "الاستدعاء `F1(3, 6)`، ثم طباعة القيمة المُعادة.",
         "out": "18\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "6"
+          ],
+          [
+           9,
+           "11"
+          ],
+          [
+           10,
+           "15"
+          ],
+          [
+           11,
+           "18"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `F1` مع `Low = 3`، `High = 6`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"F1","vars":[["Low",{"t":"v","s":"3"}],["High",{"t":"v","s":"6"}]]}],"h":[]},
 {"l":3,"n":"الشرط `Low == High` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -8983,6 +12230,101 @@ const m01: ContentModule = {
         "program": "public static int CountChar(string str, char ch)\n{\n    if (str.Length == 0) return 0;\n    int rest = CountChar(str.Substring(1), ch);\n    if (str[0] == ch) return 1 + rest;\n    return rest;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(CountChar(\"abca\", 'a'));\n}",
         "given": "الاستدعاء `CountChar(\"abca\", 'a')`، ثم طباعة القيمة المُعادة.",
         "out": "2\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           10,
+           "0"
+          ],
+          [
+           13,
+           "1"
+          ],
+          [
+           16,
+           "1"
+          ],
+          [
+           19,
+           "1"
+          ],
+          [
+           22,
+           "2"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `CountChar` مع `str = \"abca\"`، `ch = 'a'`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"CountChar","vars":[["str",{"t":"v","s":"\"abca\""}],["ch",{"t":"v","s":"'a'"}]]}],"h":[]},
 {"l":3,"n":"الشرط `str.Length == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -9216,6 +12558,59 @@ const m01: ContentModule = {
         "program": "public static bool F3(string str)\n{\n    if (str.Length == 0) return true;\n    if (str.Length == 1) return false;\n    if (str[0] != str[1]) return false;\n    return F3(str.Substring(2));\n}\n\nstatic void Main()\n{\n    Console.WriteLine(F3(\"aabb\"));\n}",
         "given": "الاستدعاء `F3(\"aabb\")`، ثم طباعة القيمة المُعادة.",
         "out": "True\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           10,
+           "true"
+          ],
+          [
+           11,
+           "true"
+          ],
+          [
+           12,
+           "true"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `F3` مع `str = \"aabb\"`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"F3","vars":[["str",{"t":"v","s":"\"aabb\""}]]}],"h":[]},
 {"l":3,"n":"الشرط `str.Length == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -9463,6 +12858,79 @@ const m01: ContentModule = {
         "program": "public static int F2(int[] A, int i)\n{\n    if (i == A.Length - 1) return i;\n    int Index = F2(A, i + 1);\n    if (A[i] >= A[Index]) return i;\n    return Index;\n}\n\nstatic void Main()\n{\n    int[] A = { 4, 9, 2, 9 };\n    Console.WriteLine(F2(A, 0));\n}",
         "given": "المصفوفة `A = {4, 9, 2, 9}`، والاستدعاء `F2(A, 0)`.",
         "out": "1\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "3"
+          ],
+          [
+           11,
+           "3"
+          ],
+          [
+           14,
+           "1"
+          ],
+          [
+           17,
+           "1"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `F2` مع `A = {4, 9, 2, 9}`، `i = 0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","9","2","9"]}]]},{"name":"F2","vars":[["A",{"t":"arr","items":["4","9","2","9"]}],["i",{"t":"v","s":"0"}]]}],"h":[]},
 {"l":3,"n":"الشرط `i == A.Length - 1` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -9621,6 +13089,97 @@ const m01: ContentModule = {
          "program": "public static int SumEvenDigits(int n)\n{\n    if (n == 0) return 0;\n    if (n % 2 == 0) return n % 10 + SumEvenDigits(n / 10);\n    return SumEvenDigits(n / 10);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(SumEvenDigits(4836));\n}",
          "given": "الاستدعاء `SumEvenDigits(4836)`، ثم طباعة القيمة المُعادة.",
          "out": "18\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            14,
+            "0"
+           ],
+           [
+            15,
+            "4"
+           ],
+           [
+            16,
+            "12"
+           ],
+           [
+            17,
+            "12"
+           ],
+           [
+            18,
+            "18"
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `SumEvenDigits` مع `n = 4836`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"SumEvenDigits","vars":[["n",{"t":"v","s":"4836"}]]}],"h":[]},
 {"l":3,"n":"الشرط `n == 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -9777,6 +13336,76 @@ const m01: ContentModule = {
          "program": "public static bool IsSorted(int[] A, int i)\n{\n    if (i >= A.Length - 1) return true;\n    if (A[i] > A[i + 1]) return false;\n    return IsSorted(A, i + 1);\n}\n\nstatic void Main()\n{\n    int[] A = { 2, 5, 5, 9 };\n    Console.WriteLine(IsSorted(A, 0));\n}",
          "given": "المصفوفة `A = {2, 5, 5, 9}`، والاستدعاء `IsSorted(A, 0)`.",
          "out": "True\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            11,
+            "true"
+           ],
+           [
+            12,
+            "true"
+           ],
+           [
+            13,
+            "true"
+           ],
+           [
+            14,
+            "true"
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `IsSorted` مع `A = {2, 5, 5, 9}`، `i = 0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","5","5","9"]}]]},{"name":"IsSorted","vars":[["A",{"t":"arr","items":["2","5","5","9"]}],["i",{"t":"v","s":"0"}]]}],"h":[]},
 {"l":3,"n":"الشرط `i >= A.Length - 1` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -9958,6 +13587,125 @@ const m01: ContentModule = {
          "program": "public static string RemoveChar(string str, char ch)\n{\n    if (str == \"\") return \"\";\n    string rest = RemoveChar(str.Substring(1), ch);\n    if (str[0] == ch) return rest;\n    return str[0].ToString() + rest;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(RemoveChar(\"abcab\", 'b'));\n}",
          "given": "الاستدعاء `RemoveChar(\"abcab\", 'b')`، ثم طباعة النص المُعاد.",
          "out": "aca\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            12,
+            "\"\""
+           ],
+           [
+            15,
+            "\"\""
+           ],
+           [
+            18,
+            "\"a\""
+           ],
+           [
+            21,
+            "\"ca\""
+           ],
+           [
+            24,
+            "\"ca\""
+           ],
+           [
+            27,
+            "\"aca\""
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `RemoveChar` مع `str = \"abcab\"`، `ch = 'b'`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"RemoveChar","vars":[["str",{"t":"v","s":"\"abcab\""}],["ch",{"t":"v","s":"'b'"}]]}],"h":[]},
 {"l":3,"n":"الشرط `str == \"\"` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -10166,6 +13914,129 @@ const m01: ContentModule = {
          "program": "public static int MaxOf(int[] A, int s, int e)\n{\n    if (s == e) return A[s];\n    int m = (s + e) / 2;\n    int m1 = MaxOf(A, s, m);\n    int m2 = MaxOf(A, m + 1, e);\n    if (m1 > m2) return m1;\n    return m2;\n}\n\nstatic void Main()\n{\n    int[] A = { 3, 9, -2, 7 };\n    Console.WriteLine(MaxOf(A, 0, A.Length - 1));\n}",
          "given": "المصفوفة `A = {3, 9, -2, 7}`، والاستدعاء `MaxOf(A, 0, A.Length - 1)`.",
          "out": "9\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2,
+            3,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           [
+            1,
+            2,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            7
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6
+           ],
+           [
+            1,
+            2,
+            6,
+            8
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            8,
+            "3"
+           ],
+           [
+            12,
+            "9"
+           ],
+           [
+            15,
+            "9"
+           ],
+           [
+            22,
+            "-2"
+           ],
+           [
+            26,
+            "7"
+           ],
+           [
+            29,
+            "7"
+           ],
+           [
+            32,
+            "9"
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `MaxOf` مع `A = {3, 9, -2, 7}`، `s = 0`، `e = 3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","9","-2","7"]}]]},{"name":"MaxOf","vars":[["A",{"t":"arr","items":["3","9","-2","7"]}],["s",{"t":"v","s":"0"}],["e",{"t":"v","s":"3"}]]}],"h":[]},
 {"l":3,"n":"الشرط `s == e` غير صحيح: نتخطّى ما بعد `if`.","o":0},

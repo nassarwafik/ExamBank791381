@@ -93,7 +93,7 @@ describe("CS-B1 — the simulators of 899371 open as the program the compiler ra
       return n;
     };
     expect(shapes("899371")).toEqual({ statements: 182, members: 146, class: 96 });
-    expect(shapes("899271d")).toEqual({ statements: 63, members: 266, class: 7 });
+    expect(shapes("899271d")).toEqual(JSON.parse(readFileSync(new URL("./ds-course/inventory.json", import.meta.url), "utf8")).codeShapes);
   });
 
   it("no program of the two books holds a verbatim or raw string (indenting its lines would change what it prints)", () => {

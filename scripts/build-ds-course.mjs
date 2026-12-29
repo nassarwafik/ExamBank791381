@@ -13,6 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { COURSE, UNITS, CHAPTERS } from "./ds-course/index.mjs";
 import { iso, LRI, PDI } from "./ds-course/dsl.mjs";
+import { EXTRA } from "./ds-course/extra/index.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pad = n => String(n).padStart(2, "0");
@@ -65,8 +66,44 @@ const ownOf = b => {
   return b._own;
 };
 
+/**
+ * DS2 — the enrichment of a unit is authored beside it (scripts/ds-course/extra/uNN.mjs), never inside the book's text. A unit's list:
+ *   { lesson: { num: 9X, … } }                      a lesson, before the unit's last one («أسئلة وتمارين»)
+ *   { lesson: { num: 9X, … }, first: true }         a lesson before the first
+ *   { page: { num: 9X, … }, in: 4 }                 a page at the end of the unit's 4th published lesson (before «تدريبات الوحدة»)
+ *   { blocks: [ADD("d01", …)], in: [4, 1], after: "b07" }   blocks after a published block (or `after: "start"` / "end") of lesson 4 page 1
+ * Everything named here is a published number: it never changes, whatever is added.
+ */
+function withExtra(u) {
+  const items = EXTRA[u.n];
+  if (!items?.length) return u;
+  const lessons = u.lessons.map(l => ({ ...l, pages: l.pages.map(p => ({ ...p, blocks: [...p.blocks] })) }));
+  const published = lessons.map(l => ({ lesson: l, pages: [...l.pages] }));
+  const pageAt = ([l, p]) => { const page = published[l - 1]?.pages[p - 1]; if (!page) throw new Error("unit " + u.n + ": no published page " + l + "/" + p); return page; };
+  for (const x of items) {
+    if (x.lesson) lessons.splice(x.first ? 0 : lessons.length - 1, 0, x.lesson);
+    else if (x.page) {
+      const l = published[x.in - 1]?.lesson;
+      if (!l) throw new Error("unit " + u.n + ": no published lesson " + x.in);
+      l.pages.splice(l === published.at(-1).lesson ? l.pages.length - 1 : l.pages.length, 0, x.page);
+    } else {
+      const { blocks } = pageAt(x.in);
+      let at = x.after === "start" ? 0 : x.after === "end" ? blocks.length : -1;
+      if (at < 0) {
+        let n = 0;
+        at = blocks.findIndex(b => (b._own ?? "b" + pad(++n)) === x.after) + 1;
+        if (!at) throw new Error("unit " + u.n + ": no block " + x.after + " on page " + x.in.join("/"));
+      }
+      if (!x.blocks.every(b => b._own)) throw new Error("unit " + u.n + ": added blocks take ADD(\"d01\", …)");
+      blocks.splice(at, 0, ...x.blocks);
+    }
+  }
+  return { ...u, lessons };
+}
+
 /** The whole course: modules with numbered ids, plus the raw blocks (authoring fields kept) for the proof test. */
-export function buildCourse(units = UNITS) {
+export function buildCourse(authored = UNITS) {
+  const units = authored.map(withExtra);
   const modules = [], raw = [];
   units.forEach((u, ui) => {
     const mid = "m" + pad(u.n);

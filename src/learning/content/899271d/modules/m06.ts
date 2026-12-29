@@ -1791,6 +1791,106 @@ const m06: ContentModule = {
         "program": "public static int SumOfTreeValues(BinNode<int> bt)\n{\n    if (bt == null)\n      return 0;\n    return bt.GetValue() +\n           SumOfTreeValues(bt.GetLeft()) +\n           SumOfTreeValues(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, new BinNode<int>(7));\n    Console.WriteLine(SumOfTreeValues(bt));\n}",
         "given": "الشجرة `bt`: الجذر 5، ابنه الأيسر 3 وابنه الأيمن 7. الاستدعاء `SumOfTreeValues(bt)`.",
         "out": "15\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           6
+          ],
+          null,
+          [
+           1,
+           2,
+           6,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           6,
+           "0"
+          ],
+          [
+           9,
+           "0"
+          ],
+          [
+           10,
+           "3"
+          ],
+          [
+           15,
+           "0"
+          ],
+          [
+           18,
+           "0"
+          ],
+          [
+           19,
+           "7"
+          ],
+          [
+           20,
+           "15"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `SumOfTreeValues` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"SumOfTreeValues","vars":[["bt",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":1,"r":2}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -1946,6 +2046,137 @@ const m06: ContentModule = {
         "program": "public static int NumOfTreeNodes(BinNode<int> bt)\n{\n    if (bt == null)\n      return 0;\n    return 1 +\n        NumOfTreeNodes(bt.GetLeft()) +\n      NumOfTreeNodes(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(null, 3, new BinNode<int>(4)), 5, new BinNode<int>(7));\n    Console.WriteLine(NumOfTreeNodes(bt));\n}",
         "given": "الشجرة `bt`: الجذر 5، ابنه الأيسر 3 (وله ابن أيمن 4)، وابنه الأيمن 7. الاستدعاء `NumOfTreeNodes(bt)`.",
         "out": "4\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           5
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           5,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           5,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           5
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          [
+           1,
+           2,
+           8,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8,
+           10
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           6,
+           "0"
+          ],
+          [
+           11,
+           "0"
+          ],
+          [
+           14,
+           "0"
+          ],
+          [
+           15,
+           "1"
+          ],
+          [
+           16,
+           "2"
+          ],
+          [
+           21,
+           "0"
+          ],
+          [
+           24,
+           "0"
+          ],
+          [
+           25,
+           "1"
+          ],
+          [
+           26,
+           "4"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `NumOfTreeNodes` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"NumOfTreeNodes","vars":[["bt",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"bin","v":"4","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":null,"r":1},{"id":3,"k":"bin","v":"7","l":null,"r":null},{"id":4,"k":"bin","v":"5","l":2,"r":3}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -2924,6 +3155,159 @@ const m06: ContentModule = {
         "program": "public static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \"); // نطبع قيمة الأب أوّلا\n    PreOrder (bt.GetLeft());// ثمّ نطبع قيمة الولد الأيسر\n    PreOrder (bt.GetRight());// ثمّ نطبع قيمة الولد الأيمن\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 3, new BinNode<int>(4)), 5, new BinNode<int>(7));\n    PreOrder(bt);\n}",
         "given": "الشجرة `bt`: الجذر 5، ابنه الأيسر 3 (وابناه 2 و4)، وابنه الأيمن 7. الاستدعاء `PreOrder(bt)`.",
         "out": "5 3 2 4 7 ",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3,
+           4,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          [
+           1,
+           2,
+           3,
+           7,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           10
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           10,
+           11
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           10
+          ],
+          [
+           1,
+           2,
+           10,
+           12
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           10
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": []
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":3,"r":4}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -2998,6 +3382,159 @@ const m06: ContentModule = {
         "program": "public static void InOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    InOrder(bt.GetLeft());\n    Console.Write(bt.GetValue() + \" \");\n    InOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 3, new BinNode<int>(4)), 5, new BinNode<int>(7));\n    InOrder(bt);\n}",
         "given": "الشجرة نفسها، والاستدعاء `InOrder(bt)`.",
         "out": "2 3 4 5 7 ",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           7,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           7,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           10
+          ],
+          null,
+          [
+           1,
+           2,
+           10,
+           11
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           10
+          ],
+          null,
+          [
+           1,
+           2,
+           10,
+           12
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           10
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": []
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `InOrder` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"InOrder","vars":[["bt",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":3,"r":4}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -3325,6 +3862,1364 @@ const m06: ContentModule = {
        "origin": "teacher-enrichment"
       }
      ]
+    },
+    {
+     "id": "899271d-m06-l04-p90",
+     "title": "التمشيط على كل أشكال الأشجار",
+     "order": 3,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تتابع المسار من الجذر إلى الخلية الحالية، وأن تتأكّد من عمل العملية على شجرة فارغة وعلى شجرة مائلة.",
+     "keywords": [
+      "PostOrder",
+      "شجرة فارغة",
+      "شجرة غير متوازنة",
+      "مسار",
+      "Height"
+     ],
+     "blocks": [
+      {
+       "id": "m06-l04-p90-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "أين نحن في الشجرة الآن؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l04-p90-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "في كل لحظة تعمل خلية واحدة، والخلايا التي فوقها تنتظر. في الرسم: الحلقة المتقطّعة حول الخلية تعني أنها على "
+        },
+        {
+         "text": "المسار من الجذر إلى الخلية الحالية",
+         "style": "strong"
+        },
+        {
+         "text": "، وعلامة ✓ تعني أننا وصلنا إليها."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l04-p90-b03",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "\u2066PostOrder\u2069: الأب يُطبع بعد ابنيه",
+       "description": "الجذر أول خلية نصل إليها وآخر خلية نطبعها.",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void PostOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    PostOrder(bt.GetLeft());\n    PostOrder(bt.GetRight());\n    Console.Write(bt.GetValue() + \" \");\n}",
+        "program": "public static void PostOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    PostOrder(bt.GetLeft());\n    PostOrder(bt.GetRight());\n    Console.Write(bt.GetValue() + \" \");\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, new BinNode<int>(7));\n    PostOrder(bt);\n}",
+        "given": "الشجرة: الجذر 5، ابنه الأيسر 3 وابنه الأيمن 7.",
+        "out": "3 7 5 ",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           3,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           6
+          ],
+          null,
+          [
+           1,
+           2,
+           6,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6
+          ],
+          [
+           1,
+           2,
+           6,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": []
+        },
+        "steps": [
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":1,"r":2}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PostOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"نخرج من العملية `PostOrder`.","o":0},
+{"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PostOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"نخرج من العملية `PostOrder`.","o":0},
+{"l":6,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":7,"n":"نطبع: `3 ` (بلا سطر جديد).","o":2},
+{"l":8,"n":"تنتهي العملية `PostOrder` ونعود إلى من استدعاها.","o":2},
+{"l":5,"n":"","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = الخلية التي قيمتها `7`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":2},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = `null`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PostOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":2},
+{"l":4,"n":"نخرج من العملية `PostOrder`.","o":2},
+{"l":5,"n":"","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = `null`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PostOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":2},
+{"l":4,"n":"نخرج من العملية `PostOrder`.","o":2},
+{"l":6,"n":"","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":7,"n":"نطبع: `7 ` (بلا سطر جديد).","o":4},
+{"l":8,"n":"تنتهي العملية `PostOrder` ونعود إلى من استدعاها.","o":4},
+{"l":6,"n":"","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":7,"n":"نطبع: `5 ` (بلا سطر جديد).","o":6},
+{"l":8,"n":"تنتهي العملية `PostOrder` ونعود إلى من استدعاها.","o":6},
+{"l":0,"n":"انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]}]}
+],
+        "input": "3 خلايا",
+        "cases": [
+         {
+          "label": "شجرة غير متوازنة",
+          "program": "public static void PostOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    PostOrder(bt.GetLeft());\n    PostOrder(bt.GetRight());\n    Console.Write(bt.GetValue() + \" \");\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, null), 5, null);\n    PostOrder(bt);\n}",
+          "given": "شجرة كل خلاياها إلى اليسار: 5 ثم 3 ثم 1.",
+          "out": "1 3 5 ",
+          "flow": {
+           "calls": [
+            [
+             1,
+             2
+            ],
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            [
+             1,
+             2,
+             3,
+             4
+            ],
+            null,
+            [
+             1,
+             2,
+             3,
+             4,
+             5
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3,
+             4
+            ],
+            [
+             1,
+             2,
+             3,
+             4,
+             6
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3,
+             4
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            [
+             1,
+             2,
+             3,
+             7
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            [
+             1,
+             2,
+             8
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            null,
+            null,
+            [
+             1
+            ]
+           ],
+           "returns": []
+          },
+          "steps": [
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":1,"r":null},{"id":3,"k":"bin","v":"5","l":2,"r":null}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PostOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"نخرج من العملية `PostOrder`.","o":0},
+{"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PostOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"نخرج من العملية `PostOrder`.","o":0},
+{"l":6,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":7,"n":"نطبع: `1 ` (بلا سطر جديد).","o":2},
+{"l":8,"n":"تنتهي العملية `PostOrder` ونعود إلى من استدعاها.","o":2},
+{"l":5,"n":"","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = `null`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PostOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":2},
+{"l":4,"n":"نخرج من العملية `PostOrder`.","o":2},
+{"l":6,"n":"","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":7,"n":"نطبع: `3 ` (بلا سطر جديد).","o":4},
+{"l":8,"n":"تنتهي العملية `PostOrder` ونعود إلى من استدعاها.","o":4},
+{"l":5,"n":"","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = `null`.","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":4},
+{"l":4,"n":"نخرج من العملية `PostOrder`.","o":4},
+{"l":6,"n":"","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":7,"n":"نطبع: `5 ` (بلا سطر جديد).","o":6},
+{"l":8,"n":"تنتهي العملية `PostOrder` ونعود إلى من استدعاها.","o":6},
+{"l":0,"n":"انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]}]}
+]
+         },
+         {
+          "label": "خلية واحدة",
+          "program": "public static void PostOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    PostOrder(bt.GetLeft());\n    PostOrder(bt.GetRight());\n    Console.Write(bt.GetValue() + \" \");\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(8);\n    PostOrder(bt);\n}",
+          "given": "شجرة فيها الجذر 8 فقط (وهو ورقة).",
+          "out": "8 ",
+          "flow": {
+           "calls": [
+            [
+             1,
+             2
+            ],
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            [
+             1,
+             2,
+             4
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            null,
+            null,
+            [
+             1
+            ]
+           ],
+           "returns": []
+          },
+          "steps": [
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"bin","v":"8","l":null,"r":null}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PostOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"نخرج من العملية `PostOrder`.","o":0},
+{"l":5,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PostOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"نخرج من العملية `PostOrder`.","o":0},
+{"l":6,"n":"","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PostOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":7,"n":"نطبع: `8 ` (بلا سطر جديد).","o":2},
+{"l":8,"n":"تنتهي العملية `PostOrder` ونعود إلى من استدعاها.","o":2},
+{"l":0,"n":"انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]}]}
+]
+         },
+         {
+          "label": "شجرة فارغة",
+          "program": "public static void PostOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    PostOrder(bt.GetLeft());\n    PostOrder(bt.GetRight());\n    Console.Write(bt.GetValue() + \" \");\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = null;\n    PostOrder(bt);\n}",
+          "given": "الشجرة الفارغة: `bt = null`.",
+          "out": "",
+          "steps": [
+{"l":1,"n":"تبدأ العملية `PostOrder` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"null"}]]},{"name":"PostOrder","vars":[["bt",{"t":"null"}]]}],"h":[]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"نخرج من العملية `PostOrder`.","o":0},
+{"l":0,"n":"انتهى التنفيذ.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"null"}]]}]}
+]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (31 خطوة)؛ ناتج البرنامج: 3 7 5."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l04-p90-b04",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "\u2066PreOrder\u2069 على الأشجار نفسها",
+       "description": "قارن: المسار نفسه، وموضع أمر الطباعة وحده تغيّر.",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    PreOrder(bt.GetLeft());\n    PreOrder(bt.GetRight());\n}",
+        "program": "public static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    PreOrder(bt.GetLeft());\n    PreOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, new BinNode<int>(7));\n    PreOrder(bt);\n}",
+        "given": "الشجرة: الجذر 5، ابنه الأيسر 3 وابنه الأيمن 7.",
+        "out": "5 3 7 ",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           3,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6
+          ],
+          [
+           1,
+           2,
+           6,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": []
+        },
+        "steps": [
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":1,"r":2}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":5,"n":"نطبع: `5 ` (بلا سطر جديد).","o":2},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = الخلية التي قيمتها `3`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":2},
+{"l":5,"n":"نطبع: `3 ` (بلا سطر جديد).","o":4},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = `null`.","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PreOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":4},
+{"l":4,"n":"نخرج من العملية `PreOrder`.","o":4},
+{"l":6,"n":"","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = `null`.","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PreOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":4},
+{"l":4,"n":"نخرج من العملية `PreOrder`.","o":4},
+{"l":7,"n":"","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":8,"n":"تنتهي العملية `PreOrder` ونعود إلى من استدعاها.","o":4},
+{"l":6,"n":"","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = الخلية التي قيمتها `7`.","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":4},
+{"l":5,"n":"نطبع: `7 ` (بلا سطر جديد).","o":6},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = `null`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PreOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":6},
+{"l":4,"n":"نخرج من العملية `PreOrder`.","o":6},
+{"l":6,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = `null`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PreOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":6},
+{"l":4,"n":"نخرج من العملية `PreOrder`.","o":6},
+{"l":7,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":8,"n":"تنتهي العملية `PreOrder` ونعود إلى من استدعاها.","o":6},
+{"l":7,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":8,"n":"تنتهي العملية `PreOrder` ونعود إلى من استدعاها.","o":6},
+{"l":0,"n":"انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]}]}
+],
+        "input": "3 خلايا",
+        "cases": [
+         {
+          "label": "شجرة غير متوازنة",
+          "program": "public static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    PreOrder(bt.GetLeft());\n    PreOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, null), 5, null);\n    PreOrder(bt);\n}",
+          "given": "شجرة كل خلاياها إلى اليسار: 5 ثم 3 ثم 1.",
+          "out": "5 3 1 ",
+          "flow": {
+           "calls": [
+            [
+             1,
+             2
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3,
+             4
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3,
+             4,
+             5
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3,
+             4
+            ],
+            [
+             1,
+             2,
+             3,
+             4,
+             6
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3,
+             4
+            ],
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            [
+             1,
+             2,
+             3,
+             7
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            [
+             1,
+             2
+            ],
+            [
+             1,
+             2,
+             8
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            null,
+            [
+             1
+            ]
+           ],
+           "returns": []
+          },
+          "steps": [
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":1,"r":null},{"id":3,"k":"bin","v":"5","l":2,"r":null}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":5,"n":"نطبع: `5 ` (بلا سطر جديد).","o":2},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = الخلية التي قيمتها `3`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":2},
+{"l":5,"n":"نطبع: `3 ` (بلا سطر جديد).","o":4},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = الخلية التي قيمتها `1`.","o":4,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":4},
+{"l":5,"n":"نطبع: `1 ` (بلا سطر جديد).","o":6},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = `null`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PreOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":6},
+{"l":4,"n":"نخرج من العملية `PreOrder`.","o":6},
+{"l":6,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = `null`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PreOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":6},
+{"l":4,"n":"نخرج من العملية `PreOrder`.","o":6},
+{"l":7,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":8,"n":"تنتهي العملية `PreOrder` ونعود إلى من استدعاها.","o":6},
+{"l":6,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = `null`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]},{"name":"PreOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":6},
+{"l":4,"n":"نخرج من العملية `PreOrder`.","o":6},
+{"l":7,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":8,"n":"تنتهي العملية `PreOrder` ونعود إلى من استدعاها.","o":6},
+{"l":6,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = `null`.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":6},
+{"l":4,"n":"نخرج من العملية `PreOrder`.","o":6},
+{"l":7,"n":"","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":3}]]}]},
+{"l":8,"n":"تنتهي العملية `PreOrder` ونعود إلى من استدعاها.","o":6},
+{"l":0,"n":"انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]}]}
+]
+         },
+         {
+          "label": "خلية واحدة",
+          "program": "public static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    PreOrder(bt.GetLeft());\n    PreOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(8);\n    PreOrder(bt);\n}",
+          "given": "شجرة فيها الجذر 8 فقط (وهو ورقة).",
+          "out": "8 ",
+          "flow": {
+           "calls": [
+            [
+             1,
+             2
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            [
+             1,
+             2,
+             4
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            null,
+            [
+             1
+            ]
+           ],
+           "returns": []
+          },
+          "steps": [
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"bin","v":"8","l":null,"r":null}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":5,"n":"نطبع: `8 ` (بلا سطر جديد).","o":2},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = `null`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PreOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":2},
+{"l":4,"n":"نخرج من العملية `PreOrder`.","o":2},
+{"l":6,"n":"","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = `null`.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PreOrder","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":2},
+{"l":4,"n":"نخرج من العملية `PreOrder`.","o":2},
+{"l":7,"n":"","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"PreOrder","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":8,"n":"تنتهي العملية `PreOrder` ونعود إلى من استدعاها.","o":2},
+{"l":0,"n":"انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]}]}
+]
+         },
+         {
+          "label": "شجرة فارغة",
+          "program": "public static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    PreOrder(bt.GetLeft());\n    PreOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = null;\n    PreOrder(bt);\n}",
+          "given": "الشجرة الفارغة: `bt = null`.",
+          "out": "",
+          "steps": [
+{"l":1,"n":"تبدأ العملية `PreOrder` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"null"}]]},{"name":"PreOrder","vars":[["bt",{"t":"null"}]]}],"h":[]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"نخرج من العملية `PreOrder`.","o":0},
+{"l":0,"n":"انتهى التنفيذ.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"null"}]]}]}
+]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (31 خطوة)؛ ناتج البرنامج: 5 3 7."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l04-p90-b05",
+       "type": "heading",
+       "level": 2,
+       "text": "الارتفاع على الأشكال نفسها",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l04-p90-b06",
+       "type": "text",
+       "spans": [
+        {
+         "text": "ارتفاع الشجرة هو أكبر مستوى فيها، والجذر في المستوى 0. لذلك ارتفاع شجرة فيها خلية واحدة 0، ونعيد للشجرة الفارغة "
+        },
+        {
+         "text": "-1",
+         "dir": "ltr"
+        },
+        {
+         "text": " كي ينجح الحساب "
+        },
+        {
+         "text": "1 + (-1) = 0",
+         "dir": "ltr"
+        },
+        {
+         "text": " عند الورقة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l04-p90-b07",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "\u2066Height\u2069: القيم تصعد من الأوراق",
+       "description": "في شجرة الاستدعاءات تظهر القيمة التي أعادها كل استدعاء.",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int Height(BinNode<int> bt)\n{\n    if (bt == null)\n        return -1;\n    int hl = Height(bt.GetLeft());\n    int hr = Height(bt.GetRight());\n    return 1 + Math.Max(hl, hr);\n}",
+        "program": "public static int Height(BinNode<int> bt)\n{\n    if (bt == null)\n        return -1;\n    int hl = Height(bt.GetLeft());\n    int hr = Height(bt.GetRight());\n    return 1 + Math.Max(hl, hr);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, new BinNode<int>(7));\n    Console.WriteLine(Height(bt));\n}",
+        "given": "الشجرة: الجذر 5، ابنه الأيسر 3 وابنه الأيمن 7.",
+        "out": "1\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           3,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           6
+          ],
+          null,
+          [
+           1,
+           2,
+           6,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6
+          ],
+          [
+           1,
+           2,
+           6,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           6,
+           "-1"
+          ],
+          [
+           10,
+           "-1"
+          ],
+          [
+           12,
+           "0"
+          ],
+          [
+           18,
+           "-1"
+          ],
+          [
+           22,
+           "-1"
+          ],
+          [
+           24,
+           "0"
+          ],
+          [
+           26,
+           "1"
+          ]
+         ]
+        },
+        "steps": [
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":null,"r":null},{"id":3,"k":"bin","v":"5","l":1,"r":2}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}]]},{"name":"Height","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Height` تُعيد `-1`.","o":0},
+{"l":5,"n":"`hl = -1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}],["hl",{"t":"v","s":"-1"}]]}]},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}],["hl",{"t":"v","s":"-1"}]]},{"name":"Height","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Height` تُعيد `-1`.","o":0},
+{"l":6,"n":"`hr = -1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}],["hl",{"t":"v","s":"-1"}],["hr",{"t":"v","s":"-1"}]]}]},
+{"l":7,"n":"العملية `Height` تُعيد `0`.","o":0},
+{"l":5,"n":"`hl = 0`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}],["hl",{"t":"v","s":"0"}]]}]},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}],["hl",{"t":"v","s":"0"}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}],["hl",{"t":"v","s":"0"}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}]]},{"name":"Height","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Height` تُعيد `-1`.","o":0},
+{"l":5,"n":"`hl = -1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}],["hl",{"t":"v","s":"0"}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}],["hl",{"t":"v","s":"-1"}]]}]},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}],["hl",{"t":"v","s":"0"}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}],["hl",{"t":"v","s":"-1"}]]},{"name":"Height","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Height` تُعيد `-1`.","o":0},
+{"l":6,"n":"`hr = -1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}],["hl",{"t":"v","s":"0"}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}],["hl",{"t":"v","s":"-1"}],["hr",{"t":"v","s":"-1"}]]}]},
+{"l":7,"n":"العملية `Height` تُعيد `0`.","o":0},
+{"l":6,"n":"`hr = 0`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}],["hl",{"t":"v","s":"0"}],["hr",{"t":"v","s":"0"}]]}]},
+{"l":7,"n":"العملية `Height` تُعيد `1`.","o":0},
+{"l":0,"n":"نطبع: `1`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]}]}
+],
+        "input": "3 خلايا",
+        "cases": [
+         {
+          "label": "شجرة غير متوازنة",
+          "program": "public static int Height(BinNode<int> bt)\n{\n    if (bt == null)\n        return -1;\n    int hl = Height(bt.GetLeft());\n    int hr = Height(bt.GetRight());\n    return 1 + Math.Max(hl, hr);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, null), 5, null);\n    Console.WriteLine(Height(bt));\n}",
+          "given": "شجرة كل خلاياها إلى اليسار: 5 ثم 3 ثم 1.",
+          "out": "2\n",
+          "flow": {
+           "calls": [
+            [
+             1,
+             2
+            ],
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            [
+             1,
+             2,
+             3,
+             4
+            ],
+            null,
+            [
+             1,
+             2,
+             3,
+             4,
+             5
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3,
+             4
+            ],
+            [
+             1,
+             2,
+             3,
+             4,
+             6
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3,
+             4
+            ],
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            [
+             1,
+             2,
+             3,
+             7
+            ],
+            null,
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            [
+             1,
+             2
+            ],
+            [
+             1,
+             2,
+             8
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            null,
+            [
+             1
+            ]
+           ],
+           "returns": [
+            [
+             8,
+             "-1"
+            ],
+            [
+             12,
+             "-1"
+            ],
+            [
+             14,
+             "0"
+            ],
+            [
+             18,
+             "-1"
+            ],
+            [
+             20,
+             "1"
+            ],
+            [
+             24,
+             "-1"
+            ],
+            [
+             26,
+             "2"
+            ]
+           ]
+          },
+          "steps": [
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":1,"r":null},{"id":3,"k":"bin","v":"5","l":2,"r":null}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}]]},{"name":"Height","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Height` تُعيد `-1`.","o":0},
+{"l":5,"n":"`hl = -1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}],["hl",{"t":"v","s":"-1"}]]}]},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}],["hl",{"t":"v","s":"-1"}]]},{"name":"Height","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Height` تُعيد `-1`.","o":0},
+{"l":6,"n":"`hr = -1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}],["hl",{"t":"v","s":"-1"}],["hr",{"t":"v","s":"-1"}]]}]},
+{"l":7,"n":"العملية `Height` تُعيد `0`.","o":0},
+{"l":5,"n":"`hl = 0`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}],["hl",{"t":"v","s":"0"}]]}]},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}],["hl",{"t":"v","s":"0"}]]},{"name":"Height","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Height` تُعيد `-1`.","o":0},
+{"l":6,"n":"`hr = -1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":2}],["hl",{"t":"v","s":"0"}],["hr",{"t":"v","s":"-1"}]]}]},
+{"l":7,"n":"العملية `Height` تُعيد `1`.","o":0},
+{"l":5,"n":"`hl = 1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}],["hl",{"t":"v","s":"1"}]]}]},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}],["hl",{"t":"v","s":"1"}]]},{"name":"Height","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Height` تُعيد `-1`.","o":0},
+{"l":6,"n":"`hr = -1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":3}],["hl",{"t":"v","s":"1"}],["hr",{"t":"v","s":"-1"}]]}]},
+{"l":7,"n":"العملية `Height` تُعيد `2`.","o":0},
+{"l":0,"n":"نطبع: `2`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]}]}
+]
+         },
+         {
+          "label": "خلية واحدة",
+          "program": "public static int Height(BinNode<int> bt)\n{\n    if (bt == null)\n        return -1;\n    int hl = Height(bt.GetLeft());\n    int hr = Height(bt.GetRight());\n    return 1 + Math.Max(hl, hr);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(8);\n    Console.WriteLine(Height(bt));\n}",
+          "given": "شجرة فيها الجذر 8 فقط (وهو ورقة).",
+          "out": "0\n",
+          "flow": {
+           "calls": [
+            [
+             1,
+             2
+            ],
+            null,
+            [
+             1,
+             2,
+             3
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            [
+             1,
+             2,
+             4
+            ],
+            null,
+            null,
+            [
+             1,
+             2
+            ],
+            null,
+            [
+             1
+            ]
+           ],
+           "returns": [
+            [
+             4,
+             "-1"
+            ],
+            [
+             8,
+             "-1"
+            ],
+            [
+             10,
+             "0"
+            ]
+           ]
+          },
+          "steps": [
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"bin","v":"8","l":null,"r":null}]},
+{"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}]]},{"name":"Height","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Height` تُعيد `-1`.","o":0},
+{"l":5,"n":"`hl = -1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}],["hl",{"t":"v","s":"-1"}]]}]},
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}],["hl",{"t":"v","s":"-1"}]]},{"name":"Height","vars":[["bt",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Height` تُعيد `-1`.","o":0},
+{"l":6,"n":"`hr = -1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":1}],["hl",{"t":"v","s":"-1"}],["hr",{"t":"v","s":"-1"}]]}]},
+{"l":7,"n":"العملية `Height` تُعيد `0`.","o":0},
+{"l":0,"n":"نطبع: `0`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":1}]]}]}
+]
+         },
+         {
+          "label": "شجرة فارغة",
+          "program": "public static int Height(BinNode<int> bt)\n{\n    if (bt == null)\n        return -1;\n    int hl = Height(bt.GetLeft());\n    int hr = Height(bt.GetRight());\n    return 1 + Math.Max(hl, hr);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = null;\n    Console.WriteLine(Height(bt));\n}",
+          "given": "الشجرة الفارغة: `bt = null`.",
+          "out": "-1\n",
+          "steps": [
+{"l":1,"n":"تبدأ العملية `Height` مع `bt` = `null`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"null"}]]},{"name":"Height","vars":[["bt",{"t":"null"}]]}],"h":[]},
+{"l":3,"n":"الشرط `bt == null` صحيح: ننفّذ ما بعد `if`.","o":0},
+{"l":4,"n":"العملية `Height` تُعيد `-1`.","o":0},
+{"l":0,"n":"نطبع: `-1`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["bt",{"t":"null"}]]}]}
+]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (28 خطوة)؛ ناتج البرنامج: 1."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l04-p90-b08",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "الأشكال الثلاثة",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           5,
+           3,
+           7
+          ],
+          "label": "متوازنة: الارتفاع 1"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           5,
+           [
+            3,
+            1,
+            null
+           ],
+           null
+          ],
+          "label": "مائلة إلى اليسار: الارتفاع 2"
+         },
+         {
+          "kind": "tree",
+          "tree": 8,
+          "label": "خلية واحدة: الارتفاع 0"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (متوازنة: الارتفاع 1)؛ شجرة ثنائية (مائلة إلى اليسار: الارتفاع 2)؛ شجرة ثنائية (خلية واحدة: الارتفاع 0)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l04-p90-b09",
+       "type": "table",
+       "headers": [
+        "العملية على الشجرة",
+        "ما تعيده للشجرة الفارغة",
+        "لماذا؟"
+       ],
+       "rows": [
+        [
+         "عدد الخلايا، مجموع القيم",
+         "\u20660\u2069",
+         "لا تضيف شيئًا إلى الجمع"
+        ],
+        [
+         "الارتفاع",
+         "\u2066-1\u2069",
+         "كي يكون ارتفاع الورقة 0"
+        ],
+        [
+         "هل القيمة موجودة؟",
+         "\u2066false\u2069",
+         "لم نجدها هنا"
+        ],
+        [
+         "هل كل القيم موجبة؟",
+         "\u2066true\u2069",
+         "لا توجد قيمة تخالف الشرط"
+        ],
+        [
+         "طباعة",
+         "لا تفعل شيئًا",
+         "لا قيمة نطبعها"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l04-p90-b10",
+       "type": "callout",
+       "kind": "warning",
+       "title": "النجاعة",
+       "spans": [
+        {
+         "text": "كل عملية هنا تصل إلى كل خلية مرة واحدة: "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": " لشجرة فيها "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " خلايا، مهما كان شكلها. الشكل يؤثّر في عمق الاستدعاءات: في شجرة مائلة ينتظر "
+        },
+        {
+         "text": "n",
+         "dir": "ltr"
+        },
+        {
+         "text": " استدعاءات في اللحظة نفسها."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l04-p90-b11",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "ما ارتفاع شجرة فيها 4 خلايا، لكل خلية ابن أيسر فقط (ما عدا الأخيرة)؟",
+        "answer": "3",
+        "feedback": {
+         "explanation": "المستويات 0 و1 و2 و3، والارتفاع هو أكبر مستوى.",
+         "hints": [
+          "في أي مستوى تقع الخلية الأخيرة؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l04-p90-b12",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "غيّرنا في \u2066Height\u2069 القيمة المُعادة للشجرة الفارغة من \u2066-1\u2069 إلى \u20660\u2069. ماذا تعيد العملية لشجرة فيها خلية واحدة؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "0"
+         },
+         {
+          "id": "o2",
+          "text": "1",
+          "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "2"
+         },
+         {
+          "id": "o4",
+          "text": "\u2066-1\u2069"
+         }
+        ],
+        "feedback": {
+         "explanation": "\u20661 + Math.Max(0, 0) = 1\u2069. هكذا نعدّ المستويات بدل أن نحسب الارتفاع كما يعرّفه المنهاج."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
     }
    ]
   },
@@ -3609,6 +5504,126 @@ const m06: ContentModule = {
         "program": "public static int EvalExpressionTree(BinNode<char> tree)\n{\n    // If we have an operand then return its value\n    if (IsLeaf(tree))\n        return int.Parse(tree.GetValue().ToString());\n\n    // Evaluate left sub tree expression\n    int LeftVal = EvalExpressionTree(tree.GetLeft());\n\n    // Evaluate left sub tree expression\n    int RightVal = EvalExpressionTree(tree.GetRight());\n\n    char Op = tree.GetValue();\n    // Apply Op on both numbers\n    return EvalOperator(LeftVal, Op, RightVal);\n}\n\npublic static bool IsLeaf(BinNode<char> bt)\n{\n    return !bt.HasLeft() && !bt.HasRight();\n}\n\npublic static int EvalOperator(int a, char Op, int b)\n{\n    if (Op == '+') return (a + b);\n    else if (Op == '-') return (a - b);\n    else if (Op == '*') return (a * b);\n    return (a / b);// We assume b != 0\n}\n\nstatic void Main()\n{\n    BinNode<char> bt = new BinNode<char>(new BinNode<char>('*'),\n                                         '+',\n                                         new BinNode<char>('*'));\n    bt.GetLeft().SetLeft(new BinNode<char>('5'));\n    bt.GetLeft().SetRight(new BinNode<char>('7'));\n    bt.GetRight().SetLeft(new BinNode<char>('5'));\n    bt.GetRight().SetRight(new BinNode<char>('2'));\n    Console.WriteLine(EvalExpressionTree(bt));\n}",
         "given": "الشجرة التي يبنيها كود الفحص للتعبير `(5*7)+(5*2)`، والاستدعاء `EvalExpressionTree(bt)`.",
         "out": "45\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           4,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           4
+          ],
+          [
+           1,
+           2,
+           4,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           11
+          ],
+          null,
+          [
+           1,
+           2,
+           11,
+           13
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           11
+          ],
+          [
+           1,
+           2,
+           11,
+           15
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           11
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           6,
+           "5"
+          ],
+          [
+           10,
+           "7"
+          ],
+          [
+           13,
+           "35"
+          ],
+          [
+           19,
+           "5"
+          ],
+          [
+           23,
+           "2"
+          ],
+          [
+           26,
+           "10"
+          ],
+          [
+           29,
+           "45"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `EvalExpressionTree` مع `tree` = الخلية التي قيمتها `+`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}]]},{"name":"EvalExpressionTree","vars":[["tree",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"bin","v":"*","l":4,"r":5},{"id":2,"k":"bin","v":"*","l":6,"r":7},{"id":3,"k":"bin","v":"+","l":1,"r":2},{"id":4,"k":"bin","v":"5","l":null,"r":null},{"id":5,"k":"bin","v":"7","l":null,"r":null},{"id":6,"k":"bin","v":"5","l":null,"r":null},{"id":7,"k":"bin","v":"2","l":null,"r":null}]},
 {"l":4,"n":"الشرط `IsLeaf(tree)` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -4604,6 +6619,165 @@ const m06: ContentModule = {
         "program": "public static int Height(BinNode<int> bt)\n{\n    if (bt == null)\n        return -1; // ارتفاع شجرة فارغة -1\n    int hl = Height(bt.GetLeft()); // نحسب ارتفاع الشجرة الفرعيّة اليُسرى\n    int hr = Height(bt.GetRight()); // نحسب ارتفاع الشجرة الفرعيّة اليُمنى\n    int h = 1 + Math.Max(hl, hr); // ثم نُعيد الأعلى من بين الارتفاعين بعد إضافة 1\n    return h;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, null), 5, new BinNode<int>(7));\n    Console.WriteLine(Height(bt));\n}",
         "given": "الشجرة `bt` التي في الرسم: الجذر 5، ابنه الأيسر 3 (وله ابن أيسر 1)، وابنه الأيمن 7. الاستدعاء `Height(bt)`.",
         "out": "2\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3,
+           4,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          [
+           1,
+           2,
+           8,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          [
+           1,
+           2,
+           8,
+           10
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "-1"
+          ],
+          [
+           12,
+           "-1"
+          ],
+          [
+           15,
+           "0"
+          ],
+          [
+           19,
+           "-1"
+          ],
+          [
+           22,
+           "1"
+          ],
+          [
+           28,
+           "-1"
+          ],
+          [
+           32,
+           "-1"
+          ],
+          [
+           35,
+           "0"
+          ],
+          [
+           38,
+           "2"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Height` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"Height","vars":[["bt",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":1,"r":null},{"id":3,"k":"bin","v":"7","l":null,"r":null},{"id":4,"k":"bin","v":"5","l":2,"r":3}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -5204,6 +7378,81 @@ const m06: ContentModule = {
         "program": "public static bool What1(BinNode<int> bt, int Val)\n{\n    if (bt == null) return false;\n    if (bt.GetValue() == Val) return true;\n    return What1(bt.GetLeft(), Val) || What1(bt.GetRight(), Val);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(null, 3, new BinNode<int>(4)), 5, new BinNode<int>(new BinNode<int>(6), 5, new BinNode<int>(3))), 3, new BinNode<int>(null, 3, new BinNode<int>(null, 5, new BinNode<int>(1))));\n    Console.WriteLine(What1(bt.GetRight(), 1));\n}",
         "given": "الشجرة `bt` التي في الرسم، والاستدعاء `What1(bt.GetRight(), 1)`.",
         "out": "True\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           4,
+           6
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           4
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           5,
+           "false"
+          ],
+          [
+           11,
+           "false"
+          ],
+          [
+           15,
+           "true"
+          ],
+          [
+           16,
+           "true"
+          ],
+          [
+           17,
+           "true"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `What1` مع `bt` = الخلية التي قيمتها `3`، `Val = 1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":10}]]},{"name":"What1","vars":[["bt",{"t":"ref","id":9}],["Val",{"t":"v","s":"1"}]]}],"h":[{"id":1,"k":"bin","v":"4","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":null,"r":1},{"id":3,"k":"bin","v":"6","l":null,"r":null},{"id":4,"k":"bin","v":"3","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":3,"r":4},{"id":6,"k":"bin","v":"5","l":2,"r":5},{"id":7,"k":"bin","v":"1","l":null,"r":null},{"id":8,"k":"bin","v":"5","l":null,"r":7},{"id":9,"k":"bin","v":"3","l":null,"r":8},{"id":10,"k":"bin","v":"3","l":6,"r":9}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -5479,6 +7728,243 @@ const m06: ContentModule = {
         "program": "public static int What1(BinNode<int> bt, int V)\n{\n    return What2(bt, V, 1) - 1;\n}\n\npublic static int What2(BinNode<int> bt, int V, int X)\n{\n    if (bt == null)\n        return 0;\n    if (bt.GetValue() == V)\n        return X;\n    int Y = What2(bt.GetLeft(), V, X + 1);\n    if (Y != 0)\n        return Y;\n    Y = What2(bt.GetRight(), V, X + 1);\n    return Y;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(0), 1, null), 3, new BinNode<int>(new BinNode<int>(4), 5, new BinNode<int>(new BinNode<int>(7), 8, null)));\n    Console.WriteLine(What1(bt, 8));\n}",
         "given": "الشجرة `bt` التي في الرسم، والاستدعاء `What1(bt, 8)`.",
         "out": "2\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           9,
+           10
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           9,
+           10,
+           11
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           9,
+           10
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           9,
+           10,
+           12
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           9,
+           10
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           9
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           9,
+           13
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           9
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           12,
+           "0"
+          ],
+          [
+           17,
+           "0"
+          ],
+          [
+           19,
+           "0"
+          ],
+          [
+           24,
+           "0"
+          ],
+          [
+           26,
+           "0"
+          ],
+          [
+           37,
+           "0"
+          ],
+          [
+           42,
+           "0"
+          ],
+          [
+           44,
+           "0"
+          ],
+          [
+           50,
+           "3"
+          ],
+          [
+           52,
+           "3"
+          ],
+          [
+           54,
+           "3"
+          ],
+          [
+           55,
+           "2"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `What1` مع `bt` = الخلية التي قيمتها `3`، `V = 8`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"What1","vars":[["bt",{"t":"ref","id":7}],["V",{"t":"v","s":"8"}]]}],"h":[{"id":1,"k":"bin","v":"0","l":null,"r":null},{"id":2,"k":"bin","v":"1","l":1,"r":null},{"id":3,"k":"bin","v":"4","l":null,"r":null},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"8","l":4,"r":null},{"id":6,"k":"bin","v":"5","l":3,"r":5},{"id":7,"k":"bin","v":"3","l":2,"r":6}]},
 {"l":6,"n":"تبدأ العملية `What2` مع `bt` = الخلية التي قيمتها `3`، `V = 8`، `X = 1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"What1","vars":[["bt",{"t":"ref","id":7}],["V",{"t":"v","s":"8"}]]},{"name":"What2","vars":[["bt",{"t":"ref","id":7}],["V",{"t":"v","s":"8"}],["X",{"t":"v","s":"1"}]]}]},
@@ -5704,6 +8190,144 @@ const m06: ContentModule = {
         "program": "public static int What1(BinNode<int> t, Stack<int> st)\n{\n    if (t == null || (t.GetLeft() == null && t.GetRight() == null))\n        return 0;\n    if (t.GetLeft() != null && t.GetRight() != null)\n        return What1(t.GetLeft(), st) + What1(t.GetRight(), st);\n    else\n    {\n        st.Push(t.GetValue());\n        return 1 + What1(t.GetLeft(), st) + What1(t.GetRight(), st);\n    }\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(null, 82, new BinNode<int>(new BinNode<int>(78), 76, null)), 86, new BinNode<int>(new BinNode<int>(66), 70, null));\n    Stack<int> s = new Stack<int>();\n    Console.WriteLine(What1(bt, s));\n    Console.WriteLine(s);\n}",
         "given": "الشجرة `bt` التي في الرسم والراصّة الفارغة `s`، ثم أوامر `Main`.",
         "out": "3\n[70,76,82]\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           5
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           5,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           5,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           5
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           8,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8,
+           10
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           9,
+           "0"
+          ],
+          [
+           16,
+           "0"
+          ],
+          [
+           19,
+           "0"
+          ],
+          [
+           20,
+           "1"
+          ],
+          [
+           21,
+           "2"
+          ],
+          [
+           28,
+           "0"
+          ],
+          [
+           31,
+           "0"
+          ],
+          [
+           32,
+           "1"
+          ],
+          [
+           33,
+           "3"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `What1` مع `t` = الخلية التي قيمتها `86`، `st` = الراصّة `[]`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}],["s",{"t":"ref","id":7}]]},{"name":"What1","vars":[["t",{"t":"ref","id":6}],["st",{"t":"ref","id":7}]]}],"h":[{"id":1,"k":"bin","v":"78","l":null,"r":null},{"id":2,"k":"bin","v":"76","l":1,"r":null},{"id":3,"k":"bin","v":"82","l":null,"r":2},{"id":4,"k":"bin","v":"66","l":null,"r":null},{"id":5,"k":"bin","v":"70","l":4,"r":null},{"id":6,"k":"bin","v":"86","l":3,"r":5},{"id":7,"k":"stack","items":[]}]},
 {"l":3,"n":"الشرط `t == null || (t.GetLeft() == null && t.GetRight() == null)` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -5913,6 +8537,173 @@ const m06: ContentModule = {
          "program": "public static int Mystery(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    if (bt.GetValue() % 2 == 0)\n        return 1 + Mystery(bt.GetLeft()) + Mystery(bt.GetRight());\n    return Mystery(bt.GetLeft()) + Mystery(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 7, null), 4, new BinNode<int>(null, 6, new BinNode<int>(9)));\n    Console.WriteLine(Mystery(bt));\n}",
          "given": "الشجرة `bt` التي في الرسم (جذرها 4)، والاستدعاء `Mystery(bt)`.",
          "out": "3\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           [
+            1,
+            2,
+            3,
+            7
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2,
+            8
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            8,
+            9
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            8,
+            10
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            8,
+            10,
+            11
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            8,
+            10,
+            12
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            8,
+            10
+           ],
+           [
+            1,
+            2,
+            8
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            11,
+            "0"
+           ],
+           [
+            14,
+            "0"
+           ],
+           [
+            15,
+            "1"
+           ],
+           [
+            18,
+            "0"
+           ],
+           [
+            19,
+            "1"
+           ],
+           [
+            25,
+            "0"
+           ],
+           [
+            31,
+            "0"
+           ],
+           [
+            34,
+            "0"
+           ],
+           [
+            35,
+            "0"
+           ],
+           [
+            36,
+            "1"
+           ],
+           [
+            37,
+            "3"
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `Mystery` مع `bt` = الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"Mystery","vars":[["bt",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"7","l":1,"r":null},{"id":3,"k":"bin","v":"9","l":null,"r":null},{"id":4,"k":"bin","v":"6","l":null,"r":3},{"id":5,"k":"bin","v":"4","l":2,"r":4}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -6166,6 +8957,192 @@ const m06: ContentModule = {
          "program": "public static void Change(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    if (bt.HasLeft() && bt.HasRight())\n        bt.SetValue(bt.GetLeft().GetValue() + bt.GetRight().GetValue());\n    Change(bt.GetLeft());\n    Change(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(4), 2, new BinNode<int>(5)), 1, new BinNode<int>(null, 3, new BinNode<int>(6)));\n    Change(bt);\n    Console.WriteLine(bt.GetValue());\n}",
          "given": "الشجرة `bt` التي في الرسم (جذرها 1)، والاستدعاء `Change(bt)`.",
          "out": "5\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           [
+            1,
+            2,
+            3,
+            4,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2,
+            3,
+            7
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            7,
+            8
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            7
+           ],
+           [
+            1,
+            2,
+            3,
+            7,
+            9
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            7
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2
+           ],
+           [
+            1,
+            2,
+            10
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            10,
+            11
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            10
+           ],
+           [
+            1,
+            2,
+            10,
+            12
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            10,
+            12,
+            13
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            10,
+            12
+           ],
+           [
+            1,
+            2,
+            10,
+            12,
+            14
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            10,
+            12
+           ],
+           null,
+           [
+            1,
+            2,
+            10
+           ],
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": []
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `Change` مع `bt` = الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"Change","vars":[["bt",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"bin","v":"4","l":null,"r":null},{"id":2,"k":"bin","v":"5","l":null,"r":null},{"id":3,"k":"bin","v":"2","l":1,"r":2},{"id":4,"k":"bin","v":"6","l":null,"r":null},{"id":5,"k":"bin","v":"3","l":null,"r":4},{"id":6,"k":"bin","v":"1","l":3,"r":5}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -6413,6 +9390,112 @@ const m06: ContentModule = {
          "program": "public static int SumLevel(BinNode<int> bt, int k)\n{\n    if (bt == null)\n        return 0;\n    if (k == 0)\n        return bt.GetValue();\n    return SumLevel(bt.GetLeft(), k - 1) + SumLevel(bt.GetRight(), k - 1);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, new BinNode<int>(4)), 5, new BinNode<int>(null, 7, new BinNode<int>(9)));\n    Console.WriteLine(SumLevel(bt, 2));\n}",
          "given": "الشجرة `bt` التي في الرسم (جذرها 5)، والاستدعاء `SumLevel(bt, 2)`.",
          "out": "14\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            5
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            7
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            8
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            6
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            9,
+            "1"
+           ],
+           [
+            13,
+            "4"
+           ],
+           [
+            14,
+            "5"
+           ],
+           [
+            20,
+            "0"
+           ],
+           [
+            24,
+            "9"
+           ],
+           [
+            25,
+            "9"
+           ],
+           [
+            26,
+            "14"
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `SumLevel` مع `bt` = الخلية التي قيمتها `5`، `k = 2`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"SumLevel","vars":[["bt",{"t":"ref","id":6}],["k",{"t":"v","s":"2"}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"9","l":null,"r":null},{"id":5,"k":"bin","v":"7","l":null,"r":4},{"id":6,"k":"bin","v":"5","l":3,"r":5}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -6731,6 +9814,342 @@ const m06: ContentModule = {
          "program": "public static bool What1(BinNode<int> bt, int Val)\n{\n    if (bt == null) return false;\n    if (bt.GetValue() == Val) return true;\n    return What1(bt.GetLeft(), Val) || What1(bt.GetRight(), Val);\n}\n\npublic static void What2(BinNode<int> bt)\n{\n    int Temp = bt.GetValue();\n    while (What1(bt, Temp))\n        Temp++;\n    bt.SetValue(Temp);\n}\n\npublic static void What3(BinNode<int> bt)\n{\n    if (bt != null)\n    {\n       if(bt.GetLeft() != null &&\n         bt.GetValue() == bt.GetLeft().GetValue())\n         What2(bt.GetLeft());\n       if(bt.GetRight() != null &&\n          bt.GetValue() == bt.GetRight().GetValue())\n          What2(bt.GetRight());\n        What3(bt.GetLeft());\n        What3(bt.GetRight());\n    }\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(null, 3, new BinNode<int>(4)), 5, new BinNode<int>(new BinNode<int>(6), 5, new BinNode<int>(3))), 3, new BinNode<int>(null, 3, new BinNode<int>(null, 5, new BinNode<int>(1))));\n    What3(bt);\n}",
          "given": "الشجرة `bt` التي في الرسم، والاستدعاء `What3(bt)`. استدعاءات `What2` تُنفّذ بدون تتبّع، كما يطلب السؤال.",
          "out": "",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            12
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            24
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            24,
+            25
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            24
+           ],
+           [
+            1,
+            2,
+            12,
+            24,
+            26
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            24,
+            26,
+            27
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            24,
+            26
+           ],
+           [
+            1,
+            2,
+            12,
+            24,
+            26,
+            28
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            24,
+            26
+           ],
+           null,
+           [
+            1,
+            2,
+            12,
+            24
+           ],
+           null,
+           [
+            1,
+            2,
+            12
+           ],
+           [
+            1,
+            2,
+            12,
+            29
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            29,
+            30
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            29,
+            30,
+            31
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            29,
+            30
+           ],
+           [
+            1,
+            2,
+            12,
+            29,
+            30,
+            32
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            29,
+            30
+           ],
+           null,
+           [
+            1,
+            2,
+            12,
+            29
+           ],
+           [
+            1,
+            2,
+            12,
+            29,
+            33
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            29,
+            33,
+            34
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            29,
+            33
+           ],
+           [
+            1,
+            2,
+            12,
+            29,
+            33,
+            35
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            12,
+            29,
+            33
+           ],
+           null,
+           [
+            1,
+            2,
+            12,
+            29
+           ],
+           null,
+           [
+            1,
+            2,
+            12
+           ],
+           null,
+           [
+            1,
+            2
+           ],
+           [
+            1,
+            2,
+            36
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            36,
+            37
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            36
+           ],
+           [
+            1,
+            2,
+            36,
+            38
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            36,
+            38,
+            39
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            36,
+            38
+           ],
+           [
+            1,
+            2,
+            36,
+            38,
+            40
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            36,
+            38,
+            40,
+            41
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            36,
+            38,
+            40
+           ],
+           [
+            1,
+            2,
+            36,
+            38,
+            40,
+            42
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            36,
+            38,
+            40
+           ],
+           null,
+           [
+            1,
+            2,
+            36,
+            38
+           ],
+           null,
+           [
+            1,
+            2,
+            36
+           ],
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": []
+         },
          "steps": [
 {"l":16,"n":"تبدأ العملية `What3` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":10}]]},{"name":"What3","vars":[["bt",{"t":"ref","id":10}]]}],"h":[{"id":1,"k":"bin","v":"4","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":null,"r":1},{"id":3,"k":"bin","v":"6","l":null,"r":null},{"id":4,"k":"bin","v":"3","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":3,"r":4},{"id":6,"k":"bin","v":"5","l":2,"r":5},{"id":7,"k":"bin","v":"1","l":null,"r":null},{"id":8,"k":"bin","v":"5","l":null,"r":7},{"id":9,"k":"bin","v":"3","l":null,"r":8},{"id":10,"k":"bin","v":"3","l":6,"r":9}]},
 {"l":18,"n":"الشرط `bt != null` صحيح: ننفّذ ما بعد `if`.","o":0},
@@ -7268,6 +10687,147 @@ const m06: ContentModule = {
         "program": "public static int CountGreater(BinNode<int> bt, int x)\n{\n    if (bt == null)\n        return 0;\n    int count = CountGreater(bt.GetLeft(), x) + CountGreater(bt.GetRight(), x);\n    if (bt.GetValue() > x)\n        count++;\n    return count;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 8, null), 5, new BinNode<int>(9));\n    Console.WriteLine(CountGreater(bt, 6));\n}",
         "given": "شجرة المثال (جذرها 5)، والاستدعاء `CountGreater(bt, 6)`.",
         "out": "2\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          [
+           1,
+           2,
+           8,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8,
+           10
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           8
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "0"
+          ],
+          [
+           11,
+           "0"
+          ],
+          [
+           14,
+           "0"
+          ],
+          [
+           17,
+           "0"
+          ],
+          [
+           21,
+           "1"
+          ],
+          [
+           26,
+           "0"
+          ],
+          [
+           29,
+           "0"
+          ],
+          [
+           33,
+           "1"
+          ],
+          [
+           36,
+           "2"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `CountGreater` مع `bt` = الخلية التي قيمتها `5`، `x = 6`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"CountGreater","vars":[["bt",{"t":"ref","id":4}],["x",{"t":"v","s":"6"}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"8","l":1,"r":null},{"id":3,"k":"bin","v":"9","l":null,"r":null},{"id":4,"k":"bin","v":"5","l":2,"r":3}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -7505,6 +11065,169 @@ const m06: ContentModule = {
         "program": "public static int SumOfLeaves(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue();\n    return SumOfLeaves(bt.GetLeft()) + SumOfLeaves(bt.GetRight());\n}\n\npublic static bool IsLeavesSum(BinNode<int> bt, int Sum)\n{\n    return SumOfLeaves(bt) == Sum;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(-6), -1, null), 3, new BinNode<int>(new BinNode<int>(8), 5, new BinNode<int>(new BinNode<int>(7), -1, null)));\n    Console.WriteLine(IsLeavesSum(bt, 9));\n}",
         "given": "شجرة سؤال 2 (أوراقها `-6` و `8` و `7`)، والاستدعاء `IsLeavesSum(bt, 9)`.",
         "out": "True\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7,
+           8
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7,
+           9,
+           10
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7,
+           9,
+           11
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7,
+           9
+          ],
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           10,
+           "-6"
+          ],
+          [
+           13,
+           "0"
+          ],
+          [
+           14,
+           "-6"
+          ],
+          [
+           21,
+           "8"
+          ],
+          [
+           28,
+           "7"
+          ],
+          [
+           31,
+           "0"
+          ],
+          [
+           32,
+           "7"
+          ],
+          [
+           33,
+           "15"
+          ],
+          [
+           34,
+           "9"
+          ],
+          [
+           35,
+           "true"
+          ]
+         ]
+        },
         "steps": [
 {"l":10,"n":"تبدأ العملية `IsLeavesSum` مع `bt` = الخلية التي قيمتها `3`، `Sum = 9`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"IsLeavesSum","vars":[["bt",{"t":"ref","id":7}],["Sum",{"t":"v","s":"9"}]]}],"h":[{"id":1,"k":"bin","v":"-6","l":null,"r":null},{"id":2,"k":"bin","v":"-1","l":1,"r":null},{"id":3,"k":"bin","v":"8","l":null,"r":null},{"id":4,"k":"bin","v":"7","l":null,"r":null},{"id":5,"k":"bin","v":"-1","l":4,"r":null},{"id":6,"k":"bin","v":"5","l":3,"r":5},{"id":7,"k":"bin","v":"3","l":2,"r":6}]},
 {"l":1,"n":"تبدأ العملية `SumOfLeaves` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":7}]]},{"name":"IsLeavesSum","vars":[["bt",{"t":"ref","id":7}],["Sum",{"t":"v","s":"9"}]]},{"name":"SumOfLeaves","vars":[["bt",{"t":"ref","id":7}]]}]},
@@ -7711,6 +11434,168 @@ const m06: ContentModule = {
         "program": "public static BinNode<int> Mirror(BinNode<int> bt)\n{\n    if (bt == null)\n        return null;\n    return new BinNode<int>(Mirror(bt.GetRight()),\n                            bt.GetValue(),\n                            Mirror(bt.GetLeft()));\n}\n\npublic static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \"); // نطبع قيمة الأب أوّلا\n    PreOrder (bt.GetLeft());// ثمّ نطبع قيمة الولد الأيسر\n    PreOrder (bt.GetRight());// ثمّ نطبع قيمة الولد الأيمن\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(2), 1, new BinNode<int>(new BinNode<int>(6), 3, new BinNode<int>(7)));\n    BinNode<int> m = Mirror(bt);\n    PreOrder(m);\n}",
         "given": "الشجرة اليسرى في الرسم (جذرها 1). الأمر `BinNode<int> m = Mirror(bt);` ثم طباعة `m` بتمشيط بَدْئي.",
         "out": "1 3 7 6 2 ",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           7,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           7
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           10
+          ],
+          null,
+          [
+           1,
+           2,
+           10,
+           11
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           10,
+           12
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           10
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "null"
+          ],
+          [
+           11,
+           "null"
+          ],
+          [
+           12,
+           "الخلية 7"
+          ],
+          [
+           17,
+           "null"
+          ],
+          [
+           20,
+           "null"
+          ],
+          [
+           21,
+           "الخلية 6"
+          ],
+          [
+           22,
+           "الخلية 3"
+          ],
+          [
+           27,
+           "null"
+          ],
+          [
+           30,
+           "null"
+          ],
+          [
+           31,
+           "الخلية 2"
+          ],
+          [
+           32,
+           "الخلية 1"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `Mirror` مع `bt` = الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":5}]]},{"name":"Mirror","vars":[["bt",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"6","l":null,"r":null},{"id":3,"k":"bin","v":"7","l":null,"r":null},{"id":4,"k":"bin","v":"3","l":2,"r":3},{"id":5,"k":"bin","v":"1","l":1,"r":4}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -7963,6 +11848,103 @@ const m06: ContentModule = {
         "program": "public static bool HasPathSum(BinNode<int> bt, int Sum)\n{\n    if (bt == null)\n        return false;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue() == Sum;\n    int Rest = Sum - bt.GetValue();\n    return HasPathSum(bt.GetLeft(), Rest) || HasPathSum(bt.GetRight(), Rest);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(3), 8, new BinNode<int>(5)), 10, new BinNode<int>(new BinNode<int>(2), 2, null));\n    Console.WriteLine(HasPathSum(bt, 14));\n}",
         "given": "شجرة سؤال 11، والاستدعاء `HasPathSum(bt, 14)`.",
         "out": "True\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           5
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           6
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           6,
+           7
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           6
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           11,
+           "false"
+          ],
+          [
+           15,
+           "false"
+          ],
+          [
+           16,
+           "false"
+          ],
+          [
+           24,
+           "true"
+          ],
+          [
+           25,
+           "true"
+          ],
+          [
+           26,
+           "true"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `HasPathSum` مع `bt` = الخلية التي قيمتها `10`، `Sum = 14`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"HasPathSum","vars":[["bt",{"t":"ref","id":6}],["Sum",{"t":"v","s":"14"}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"5","l":null,"r":null},{"id":3,"k":"bin","v":"8","l":1,"r":2},{"id":4,"k":"bin","v":"2","l":null,"r":null},{"id":5,"k":"bin","v":"2","l":4,"r":null},{"id":6,"k":"bin","v":"10","l":3,"r":5}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -8046,6 +12028,115 @@ const m06: ContentModule = {
         "program": "public static bool HasPathSum(BinNode<int> bt, int Sum)\n{\n    if (bt == null)\n        return false;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue() == Sum;\n    int Rest = Sum - bt.GetValue();\n    return HasPathSum(bt.GetLeft(), Rest) || HasPathSum(bt.GetRight(), Rest);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(3), 8, new BinNode<int>(5)), 10, new BinNode<int>(new BinNode<int>(2), 2, null));\n    Console.WriteLine(HasPathSum(bt, 18));\n}",
         "given": "شجرة سؤال 11، والاستدعاء `HasPathSum(bt, 18)`.",
         "out": "False\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           5
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           6
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           6,
+           7
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           6,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           6
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           11,
+           "false"
+          ],
+          [
+           15,
+           "false"
+          ],
+          [
+           16,
+           "false"
+          ],
+          [
+           24,
+           "false"
+          ],
+          [
+           27,
+           "false"
+          ],
+          [
+           28,
+           "false"
+          ],
+          [
+           29,
+           "false"
+          ]
+         ]
+        },
         "steps": [
 {"l":1,"n":"تبدأ العملية `HasPathSum` مع `bt` = الخلية التي قيمتها `10`، `Sum = 18`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"HasPathSum","vars":[["bt",{"t":"ref","id":6}],["Sum",{"t":"v","s":"18"}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"5","l":null,"r":null},{"id":3,"k":"bin","v":"8","l":1,"r":2},{"id":4,"k":"bin","v":"2","l":null,"r":null},{"id":5,"k":"bin","v":"2","l":4,"r":null},{"id":6,"k":"bin","v":"10","l":3,"r":5}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -8298,6 +12389,326 @@ const m06: ContentModule = {
         "program": "public static bool HasChild(BinNode<int> bt)\n{\n    return bt != null && (bt.HasLeft() || bt.HasRight());\n}\n\npublic static bool IsJud(BinNode<int> bt)\n{\n    if (bt == null)\n        return false;\n    return HasChild(bt.GetLeft()) || HasChild(bt.GetRight());\n}\n\npublic static int CountIsJud(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    int Count = CountIsJud(bt.GetLeft()) + CountIsJud(bt.GetRight());\n    if (IsJud(bt))\n        Count++;\n    return Count;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(null, 3, new BinNode<int>(null, 4, new BinNode<int>(5))), 2, null), 1, new BinNode<int>(new BinNode<int>(null, 7, new BinNode<int>(8)), 6, new BinNode<int>(9)));\n    Console.WriteLine(CountIsJud(bt));\n}",
         "given": "شجرة سؤال 10 (9 خلايا)، والاستدعاء `CountIsJud(bt)`. العمليتان `IsJud` و `HasChild` تُنفّذان بدون تتبّع.",
         "out": "4\n",
+        "flow": {
+         "calls": [
+          [
+           1,
+           2
+          ],
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           6
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           6,
+           7
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           6,
+           8
+          ],
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           6,
+           8,
+           9
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           6,
+           8,
+           10
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           6,
+           8
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4,
+           6
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           3,
+           20
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           3
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2,
+           23
+          ],
+          null,
+          [
+           1,
+           2,
+           23,
+           24
+          ],
+          null,
+          [
+           1,
+           2,
+           23,
+           24,
+           25
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           23,
+           24,
+           26
+          ],
+          null,
+          [
+           1,
+           2,
+           23,
+           24,
+           26,
+           27
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           23,
+           24,
+           26,
+           28
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           23,
+           24,
+           26
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           23,
+           24
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           23,
+           35
+          ],
+          null,
+          [
+           1,
+           2,
+           23,
+           35,
+           36
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           23,
+           35,
+           37
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           23,
+           35
+          ],
+          null,
+          null,
+          [
+           1,
+           2,
+           23
+          ],
+          null,
+          null,
+          null,
+          [
+           1,
+           2
+          ],
+          null,
+          null,
+          null,
+          [
+           1
+          ]
+         ],
+         "returns": [
+          [
+           8,
+           "0"
+          ],
+          [
+           13,
+           "0"
+          ],
+          [
+           18,
+           "0"
+          ],
+          [
+           21,
+           "0"
+          ],
+          [
+           24,
+           "0"
+          ],
+          [
+           27,
+           "0"
+          ],
+          [
+           31,
+           "1"
+          ],
+          [
+           34,
+           "0"
+          ],
+          [
+           38,
+           "2"
+          ],
+          [
+           45,
+           "0"
+          ],
+          [
+           50,
+           "0"
+          ],
+          [
+           53,
+           "0"
+          ],
+          [
+           56,
+           "0"
+          ],
+          [
+           59,
+           "0"
+          ],
+          [
+           64,
+           "0"
+          ],
+          [
+           67,
+           "0"
+          ],
+          [
+           70,
+           "0"
+          ],
+          [
+           74,
+           "1"
+          ],
+          [
+           78,
+           "4"
+          ]
+         ]
+        },
         "steps": [
 {"l":13,"n":"تبدأ العملية `CountIsJud` مع `bt` = الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":9}]]},{"name":"CountIsJud","vars":[["bt",{"t":"ref","id":9}]]}],"h":[{"id":1,"k":"bin","v":"5","l":null,"r":null},{"id":2,"k":"bin","v":"4","l":null,"r":1},{"id":3,"k":"bin","v":"3","l":null,"r":2},{"id":4,"k":"bin","v":"2","l":3,"r":null},{"id":5,"k":"bin","v":"8","l":null,"r":null},{"id":6,"k":"bin","v":"7","l":null,"r":5},{"id":7,"k":"bin","v":"9","l":null,"r":null},{"id":8,"k":"bin","v":"6","l":6,"r":7},{"id":9,"k":"bin","v":"1","l":4,"r":8}]},
 {"l":15,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -8545,6 +12956,146 @@ const m06: ContentModule = {
          "program": "public static int CountOneChild(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    int count = CountOneChild(bt.GetLeft()) + CountOneChild(bt.GetRight());\n    if ((bt.HasLeft() && !bt.HasRight()) || (!bt.HasLeft() && bt.HasRight()))\n        count++;\n    return count;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(null, 3, new BinNode<int>(4)), 5, new BinNode<int>(7));\n    Console.WriteLine(CountOneChild(bt));\n}",
          "given": "الشجرة `bt`: الجذر 5، ابنه الأيسر 3 (وله ابن أيمن 4)، وابنه الأيمن 7. الاستدعاء `CountOneChild(bt)`.",
          "out": "1\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            5
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            5,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            5,
+            7
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            8
+           ],
+           null,
+           [
+            1,
+            2,
+            8,
+            9
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            8,
+            10
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            8
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            6,
+            "0"
+           ],
+           [
+            11,
+            "0"
+           ],
+           [
+            14,
+            "0"
+           ],
+           [
+            17,
+            "0"
+           ],
+           [
+            21,
+            "1"
+           ],
+           [
+            26,
+            "0"
+           ],
+           [
+            29,
+            "0"
+           ],
+           [
+            32,
+            "0"
+           ],
+           [
+            35,
+            "1"
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `CountOneChild` مع `bt` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"CountOneChild","vars":[["bt",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"bin","v":"4","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":null,"r":1},{"id":3,"k":"bin","v":"7","l":null,"r":null},{"id":4,"k":"bin","v":"5","l":2,"r":3}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -8757,6 +13308,80 @@ const m06: ContentModule = {
          "program": "public static int MaxValue(BinNode<int> bt)\n{\n    int max = bt.GetValue();\n    if (bt.HasLeft())\n        max = Math.Max(max, MaxValue(bt.GetLeft()));\n    if (bt.HasRight())\n        max = Math.Max(max, MaxValue(bt.GetRight()));\n    return max;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 9, null), 4, new BinNode<int>(6));\n    Console.WriteLine(MaxValue(bt));\n}",
          "given": "الشجرة `bt`: الجذر 4، ابنه الأيسر 9 (وله ابن أيسر 1)، وابنه الأيمن 6. الاستدعاء `MaxValue(bt)`.",
          "out": "9\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            5
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            10,
+            "1"
+           ],
+           [
+            13,
+            "9"
+           ],
+           [
+            20,
+            "6"
+           ],
+           [
+            22,
+            "9"
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `MaxValue` مع `bt` = الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxValue","vars":[["bt",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"9","l":1,"r":null},{"id":3,"k":"bin","v":"6","l":null,"r":null},{"id":4,"k":"bin","v":"4","l":2,"r":3}]},
 {"l":3,"n":"`max = 4`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":4}]]},{"name":"MaxValue","vars":[["bt",{"t":"ref","id":4}],["max",{"t":"v","s":"4"}]]}]},
@@ -8972,6 +13597,112 @@ const m06: ContentModule = {
          "program": "public static bool LeavesZeroOne(BinNode<int> bt)\n{\n    if (bt == null)\n        return true;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue() == 0 || bt.GetValue() == 1;\n    return LeavesZeroOne(bt.GetLeft()) && LeavesZeroOne(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), -1, new BinNode<int>(1)), 3, new BinNode<int>(new BinNode<int>(0), 5, null));\n    Console.WriteLine(LeavesZeroOne(bt));\n}",
          "given": "شجرة سؤال 4 (أوراقها `1` و `1` و `0`)، والاستدعاء `LeavesZeroOne(bt)`.",
          "out": "True\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            5
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            7
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            8
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            9,
+            "true"
+           ],
+           [
+            13,
+            "true"
+           ],
+           [
+            14,
+            "true"
+           ],
+           [
+            21,
+            "true"
+           ],
+           [
+            24,
+            "true"
+           ],
+           [
+            25,
+            "true"
+           ],
+           [
+            26,
+            "true"
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `LeavesZeroOne` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"LeavesZeroOne","vars":[["bt",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"bin","v":"1","l":null,"r":null},{"id":2,"k":"bin","v":"1","l":null,"r":null},{"id":3,"k":"bin","v":"-1","l":1,"r":2},{"id":4,"k":"bin","v":"0","l":null,"r":null},{"id":5,"k":"bin","v":"5","l":4,"r":null},{"id":6,"k":"bin","v":"3","l":3,"r":5}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -9214,6 +13945,173 @@ const m06: ContentModule = {
          "program": "public static bool AreMirror(BinNode<int> bt1, BinNode<int> bt2)\n{\n    if (bt1 == null && bt2 == null)\n        return true;\n    if (bt1 == null || bt2 == null)\n        return false;\n    return bt1.GetValue() == bt2.GetValue()\n        && AreMirror(bt1.GetLeft(), bt2.GetRight())\n        && AreMirror(bt1.GetRight(), bt2.GetLeft());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt1 = new BinNode<int>(new BinNode<int>(2), 1, new BinNode<int>(new BinNode<int>(6), 3, new BinNode<int>(7)));\n    BinNode<int> bt2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(7), 3, new BinNode<int>(6)), 1, new BinNode<int>(2));\n    Console.WriteLine(AreMirror(bt1, bt2));\n}",
          "given": "الشجرة `bt1`: الجذر 1، ابنه الأيسر 2، وابنه الأيمن 3 (وابناه 6 و7). الشجرة `bt2` مرآتها. الاستدعاء `AreMirror(bt1, bt2)`.",
          "out": "True\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            7
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            7,
+            8
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            7,
+            9
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            7
+           ],
+           [
+            1,
+            2,
+            6,
+            10
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            10,
+            11
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            10,
+            12
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6,
+            10
+           ],
+           [
+            1,
+            2,
+            6
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            8,
+            "true"
+           ],
+           [
+            11,
+            "true"
+           ],
+           [
+            12,
+            "true"
+           ],
+           [
+            21,
+            "true"
+           ],
+           [
+            24,
+            "true"
+           ],
+           [
+            25,
+            "true"
+           ],
+           [
+            31,
+            "true"
+           ],
+           [
+            34,
+            "true"
+           ],
+           [
+            35,
+            "true"
+           ],
+           [
+            36,
+            "true"
+           ],
+           [
+            37,
+            "true"
+           ]
+          ]
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `AreMirror` مع `bt1` = الخلية التي قيمتها `1`، `bt2` = الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["bt1",{"t":"ref","id":5}],["bt2",{"t":"ref","id":10}]]},{"name":"AreMirror","vars":[["bt1",{"t":"ref","id":5}],["bt2",{"t":"ref","id":10}]]}],"h":[{"id":1,"k":"bin","v":"2","l":null,"r":null},{"id":2,"k":"bin","v":"6","l":null,"r":null},{"id":3,"k":"bin","v":"7","l":null,"r":null},{"id":4,"k":"bin","v":"3","l":2,"r":3},{"id":5,"k":"bin","v":"1","l":1,"r":4},{"id":6,"k":"bin","v":"7","l":null,"r":null},{"id":7,"k":"bin","v":"6","l":null,"r":null},{"id":8,"k":"bin","v":"3","l":6,"r":7},{"id":9,"k":"bin","v":"2","l":null,"r":null},{"id":10,"k":"bin","v":"1","l":8,"r":9}]},
 {"l":3,"n":"الشرط `bt1 == null && bt2 == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -9419,6 +14317,213 @@ const m06: ContentModule = {
          "program": "public static bool IsLeaf(BinNode<int> bt)\n{\n    return !bt.HasLeft() && !bt.HasRight();\n}\n\npublic static int CountEqualRightLeaves(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    int count = CountEqualRightLeaves(bt.GetLeft()) + CountEqualRightLeaves(bt.GetRight());\n    if (bt.HasRight() && IsLeaf(bt.GetRight()) && bt.GetRight().GetValue() == bt.GetValue())\n        count++;\n    return count;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(5), 3, new BinNode<int>(3)), 3, new BinNode<int>(null, 6, new BinNode<int>(6)));\n    Console.WriteLine(CountEqualRightLeaves(bt));\n}",
          "given": "الشجرة الأولى في الرسم (جذرها 3)، والاستدعاء `CountEqualRightLeaves(bt)`. العملية `IsLeaf` تُنفّذ بدون تتبّع.",
          "out": "2\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            7
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            7,
+            8
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            7,
+            9
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            7
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            11
+           ],
+           null,
+           [
+            1,
+            2,
+            11,
+            12
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            11,
+            13
+           ],
+           null,
+           [
+            1,
+            2,
+            11,
+            13,
+            14
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            11,
+            13,
+            15
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            11,
+            13
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            11
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            8,
+            "0"
+           ],
+           [
+            11,
+            "0"
+           ],
+           [
+            14,
+            "0"
+           ],
+           [
+            19,
+            "0"
+           ],
+           [
+            22,
+            "0"
+           ],
+           [
+            25,
+            "0"
+           ],
+           [
+            29,
+            "1"
+           ],
+           [
+            34,
+            "0"
+           ],
+           [
+            39,
+            "0"
+           ],
+           [
+            42,
+            "0"
+           ],
+           [
+            45,
+            "0"
+           ],
+           [
+            49,
+            "1"
+           ],
+           [
+            52,
+            "2"
+           ]
+          ]
+         },
          "steps": [
 {"l":6,"n":"تبدأ العملية `CountEqualRightLeaves` مع `bt` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":6}]]},{"name":"CountEqualRightLeaves","vars":[["bt",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"bin","v":"5","l":null,"r":null},{"id":2,"k":"bin","v":"3","l":null,"r":null},{"id":3,"k":"bin","v":"3","l":1,"r":2},{"id":4,"k":"bin","v":"6","l":null,"r":null},{"id":5,"k":"bin","v":"6","l":null,"r":4},{"id":6,"k":"bin","v":"3","l":3,"r":5}]},
 {"l":8,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},

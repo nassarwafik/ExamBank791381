@@ -5,7 +5,7 @@
 // nothing into the repository (the course's proofs.json is written by prove-dotnet.mjs for the whole course).
 import { buildCourse } from "../build-ds-course.mjs";
 import { coursePrograms, runWithDotnet } from "./prove-dotnet.mjs";
-import { execute } from "./dsl.mjs";
+import { execute, provesOf } from "./dsl.mjs";
 
 const n = String(process.argv[2] ?? "").padStart(2, "0");
 const unit = (await import("./u" + n + ".mjs")).default;
@@ -19,10 +19,10 @@ for (const r of raw.filter(x => x.block.simulationType === "ds-trace")) console.
 for (const r of raw.filter(x => x.block.guidedType === "ds-solution")) console.log("  solution " + r.block.id + " «" + r.block.title + "»" + (r.block.config.trace ? ": trace of " + r.block.config.trace.steps.length + " steps" : r.block.config.code ? ": code proven by a run" : ""));
 let bad = 0;
 // every exercise proof on the interpreter
-for (const r of raw.filter(x => x.block._prove)) {
-  const p = r.block._prove, res = execute(p.prog, 2000);
-  if (p.type === "output" && res.out !== p.out) { bad++; console.log("  ✗ " + r.block.id + ": the exercise says the output is " + JSON.stringify(p.out) + " but the program prints " + JSON.stringify(res.out)); }
-  if (p.type === "count") { const lines = p.prog.code.split("\n"); const c = res.steps.filter(s => s.line > 0 && lines[s.line - 1].trim() === p.line).length; if (c !== p.count) { bad++; console.log("  ✗ " + r.block.id + ": the statement runs " + c + " time(s), the exercise says " + p.count); } }
+for (const r of raw.flatMap(x => provesOf(x.block).map(p => ({ id: x.block.id, p })))) {
+  const { p } = r, res = execute(p.prog, 2000);
+  if (p.type === "output" && res.out !== p.out) { bad++; console.log("  ✗ " + r.id + ": the exercise says the output is " + JSON.stringify(p.out) + " but the program prints " + JSON.stringify(res.out)); }
+  if (p.type === "count") { const lines = p.prog.code.split("\n"); const c = res.steps.filter(s => s.line > 0 && lines[s.line - 1].trim() === p.line).length; if (c !== p.count) { bad++; console.log("  ✗ " + r.id + ": the statement runs " + c + " time(s), the exercise says " + p.count); } }
 }
 const programs = coursePrograms([unit]);
 const real = runWithDotnet(programs).programs;

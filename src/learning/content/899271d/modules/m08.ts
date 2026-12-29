@@ -745,6 +745,62 @@ const m08: ContentModule = {
          "program": "public static void PrintReversed(Node<int> chain)\n{\n    if (chain == null)\n        return;\n    PrintReversed(chain.GetNext());\n    Console.Write(chain.GetValue() + \" \");\n}\n\nstatic void Main()\n{\n    Node<int> chain = new Node<int>(13, new Node<int>(15, new Node<int>(17)));\n    PrintReversed(chain);\n}",
          "given": "السلسلة `13 → 15 → 17 → null`، والاستدعاء `PrintReversed(chain)`.",
          "out": "17 15 13 ",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": []
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `PrintReversed` مع `chain` = الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["chain",{"t":"ref","id":3}]]},{"name":"PrintReversed","vars":[["chain",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
 {"l":3,"n":"الشرط `chain == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
@@ -1084,6 +1140,97 @@ const m08: ContentModule = {
          "program": "public static void Fill(BinNode<int> bt, Stack<int> s)\n{\n    if (bt == null)\n        return;\n    Fill(bt.GetLeft(), s);\n    s.Push(bt.GetValue());\n    Fill(bt.GetRight(), s);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(30), 50, new BinNode<int>(70));\n    Stack<int> s = new Stack<int>();\n    Fill(bt, s);\n    Console.WriteLine(s);\n}",
          "given": "شجرة البحث `bt` (جذرها 50 وابناه 30 و 70) وراصّة فارغة `s`، والاستدعاء `Fill(bt, s)`.",
          "out": "[70,50,30]\n",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            6
+           ],
+           null,
+           [
+            1,
+            2,
+            6,
+            7
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6
+           ],
+           null,
+           [
+            1,
+            2,
+            6,
+            8
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            6
+           ],
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": []
+         },
          "steps": [
 {"l":1,"n":"تبدأ العملية `Fill` مع `bt` = الخلية التي قيمتها `50`، `s` = الراصّة `[]`.","o":0,"f":[{"name":"Main","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]},{"name":"Fill","vars":[["bt",{"t":"ref","id":3}],["s",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"bin","v":"30","l":null,"r":null},{"id":2,"k":"bin","v":"70","l":null,"r":null},{"id":3,"k":"bin","v":"50","l":1,"r":2},{"id":4,"k":"stack","items":[]}]},
 {"l":3,"n":"الشرط `bt == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},

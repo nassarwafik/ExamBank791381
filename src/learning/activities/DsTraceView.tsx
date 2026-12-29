@@ -5,6 +5,7 @@ import { ChainDrawing, GridDrawing, MapDrawing, Marked, PlaceValueDrawing, Queue
 import { freshOf, motionOf } from "./dsMotion";
 import { chainGone, frameLeft, motionSentences, stepScene, tweenTag, tweensOf } from "./dsTransitions";
 import { glideLine, useStepTweens } from "./useStepTweens";
+import { treeWalkOf } from "./dsWalk";
 import { conditionOf } from "../../studentTools/traceInsights";
 
 /**
@@ -37,7 +38,7 @@ export type FlowDiagram = (step: DsStep, prev: DsStep | undefined, cfg: DsTrace,
  *  where they were (dsTransitions.ts). A jump (the slider, Home, End, a breakpoint) passes none: nothing slides. */
 export type DsWalk = { from: number; id: number; ms: number };
 
-export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls = true, breakpoints, onToggleBreakpoint, motion = false, hidden, onReveal, heap, flow, explain = false, errorText, walk }: {
+export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls = true, breakpoints, onToggleBreakpoint, motion = false, hidden, onReveal, heap, flow, explain = false, errorText, walk, follow = explain, visited = false }: {
   cfg: DsTrace; epoch: number; onStep?: (step: number, of: number) => void;
   at?: number; controls?: boolean; breakpoints?: ReadonlySet<number>; onToggleBreakpoint?: (line: number) => void; motion?: boolean;
   /** V4 part 2, «توقّع قبل أن ترى»: the structures, variables and objects of this step are covered until `onReveal` (a variable
@@ -50,6 +51,9 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
    *  line kept in sight; `errorText` = the run's error in Arabic, on the error step. */
   explain?: boolean; errorText?: string | null;
   walk?: DsWalk | null;
+  /** DS2, the course's player: `follow` = the current line is scrolled into sight at every step (the studio's player; the course's page
+   *  never moves by itself); `visited` = the cells of a binary tree the walk came to are marked, with the path to the current cell in words. */
+  follow?: boolean; visited?: boolean;
 }) {
   const place = useTraceLines();   // CE10b: how a line is said (its file's number in a program of several files)
   const [state, setState] = useState({ at: 0, epoch: 0 });
@@ -62,10 +66,10 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
   const printed = explain && prev && step.out.length > prev.out.length ? step.out.slice(prev.out.length) : "";
   // V15: the line that ran stays in sight inside the program (the player's bar is sticky: each line keeps a margin under it)
   useEffect(() => {
-    if (!explain) return;
+    if (!follow) return;
     const li = codeRef.current?.querySelector<HTMLElement>(".learning-trace-line.is-current");
     if (li && typeof li.scrollIntoView === "function") li.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [explain, at, step.line]);
+  }, [follow, at, step.line]);
   const go = (n: number) => {
     const next = Math.max(0, Math.min(total - 1, n));
     setState({ at: next, epoch });
@@ -102,6 +106,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
   const before = new Map((prev?.objs ?? []).map(o => [o.id, o]));
   const changed = (id: number) => !!prev && !same(before.get(id), step.objs.find(o => o.id === id));
   const byId = new Map(step.objs.map(o => [o.id, o]));
+  const seen = useMemo(() => (visited ? treeWalkOf(cfg, at) : null), [visited, cfg, at]);
   /** What a name holds, in words (a reference says what it points at; the drawing shows it). */
   const told = (v: DsVal): string => {
     if (v.t === "v") return v.s;
@@ -243,7 +248,13 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
                 </div>
               )}
               {scene.chains.map((c, i) => <ChainDrawing key={"c" + i} cells={c.nodes.map(n => ({ key: n.id, v: n.v, labels: n.labels, hi: changed(n.id), fresh: fresh?.has(n.id) }))} end={c.end} join={c.join} tag={tag(tweenTag.chain(i))} gone={gone?.get(i)} />)}
-              {scene.trees.map((t, i) => <TreeDrawing key={"t" + i} cells={t.nodes.map(n => ({ key: n.id, v: n.v, x: n.x, depth: n.depth, parent: n.parent, labels: n.labels, hi: changed(n.id), fresh: fresh?.has(n.id) }))} tag={tag(tweenTag.tree(i))} />)}
+              {scene.trees.map((t, i) => <TreeDrawing key={"t" + i} cells={t.nodes.map(n => ({ key: n.id, v: n.v, x: n.x, depth: n.depth, parent: n.parent, labels: n.labels, hi: changed(n.id), fresh: fresh?.has(n.id), walk: seen?.path.includes(n.id) ? "path" : seen?.seen.has(n.id) ? "seen" : undefined }))} tag={tag(tweenTag.tree(i))} />)}
+              {seen && seen.path.length > 0 && (
+                <p className="learning-ds-walk" data-testid="ds-tree-walk">
+                  <span className="learning-trace-label">المسار إلى الخلية الحالية:</span> <bdi dir="ltr">{seen.path.map(id => (byId.get(id) as { v?: string } | undefined)?.v ?? "?").join(" → ")}</bdi>
+                  {" · "}<span className="learning-trace-label">خلايا وصلنا إليها:</span> <bdi dir="ltr">{seen.seen.size}</bdi>
+                </p>
+              )}
             </section>
           )}
           {!hidden && <section className="learning-trace-memory" aria-label="المتغيّرات">

@@ -467,6 +467,15 @@ export const productionActivityRegistry: LearningActivityRegistry = createActivi
     capabilities: { fullscreen: true, reset: true, interactive: true },
   },
   {
+    // DS2 (docs/enterprise-ds2-visualizers.md) — «منحنيات النموّ»: the operations several programs really performed for growing n, as
+    // curves and a table. The counts are data printed by the programs shown (proven with real C#). Its own lazy chunk; no timers.
+    kind: "simulation",
+    key: "ds-growth",
+    versions: [1],
+    load: () => import("./DsGrowthActivity"),
+    capabilities: { fullscreen: true, reset: true, interactive: true },
+  },
+  {
     // DS-A1 — a drawing of the course's structures written as data (stack, queue, chain, binary tree), drawn by the same code as
     // the trace and the lab. Static; its own lazy chunk.
     kind: "interactive-diagram",
