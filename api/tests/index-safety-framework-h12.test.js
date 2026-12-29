@@ -8,20 +8,17 @@
 //   C. SCENARIOS on 500 and 1000 synthetic users: fault-free histories (sequential and interleaved), injected storage faults (failed
 //      write and read, lost response, ETag conflict, partial batch, a corrupted entry) and forced races (lost update, move back, delete
 //      and re-add, transfer back) — the comparator runs after EVERY storage step and «no false negative» must hold at each one;
-//   D. the mutation campaign's anchors (scripts/mutate-h12.mjs) still match the files exactly once.
+// The mutation campaign's own validity (its anchors) is checked by scripts/index-safety-mutation-campaign.h12.test.mjs, OUTSIDE the
+// campaign's suite: an anchor check inside it would fail for every planted mutant and «kill» each one without the comparator.
 // Synthetic data only.
 import { describe, it, expect } from "vitest";
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
 const require = createRequire(import.meta.url);
 const C = require("../src/lib/index-safety/membership-index-comparator.js");
 const W = require("./helpers/index-safety/world.js");
 const R = require("./helpers/index-safety/reference-index.js");
 const { runScenario, createChecker, plainContainer } = require("./helpers/index-safety/scenario-runner.js");
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const adapter = R.referenceIndex;
 
 // ---------------------------------------------------------------------------------------------------------------------------- helpers
@@ -580,23 +577,5 @@ describe("H1-2 C3 — forced races: safe after every step", () => {
       expect(Object.values(result.outcomes).some(o => o.outcome === "failed")).toBe(true);
       await repairAndExpectExact(memory);
     }
-  });
-});
-
-// ================================================================================================================ D. mutation anchors
-describe("H1-2 D — the mutation campaign (scripts/mutate-h12.mjs) is valid", () => {
-  it("at least 10 index mutants and 10 comparator mutants, unique ids, every anchor matches its file exactly once", async () => {
-    const { MUTANTS, TESTS } = await import(pathToFileURL(path.join(ROOT, "scripts", "mutate-h12.mjs")).href);
-    expect(MUTANTS.filter(m => m.id.startsWith("H12-IX")).length).toBeGreaterThanOrEqual(10);
-    expect(MUTANTS.filter(m => m.id.startsWith("H12-C")).length).toBeGreaterThanOrEqual(10);
-    expect(new Set(MUTANTS.map(m => m.id)).size).toBe(MUTANTS.length);
-    for (const m of MUTANTS) {
-      for (const e of m.edits) {
-        const text = readFileSync(path.join(ROOT, e.file), "utf8");
-        expect(text.split(e.find).length - 1, m.id + " in " + e.file).toBe(1);
-        expect(e.replace, m.id).not.toBe(e.find);
-      }
-    }
-    expect(TESTS).toContain("api/tests/index-safety-framework-h12.test.js");
   });
 });
