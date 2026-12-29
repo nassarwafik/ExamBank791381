@@ -1,7 +1,7 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
 import type { CodeBlock } from "../content/types";
 import type { CodeRunTarget } from "./CSharpCodePanel";
-import { commandsOnly } from "./cliCommands";
+import { commandsOnly, isCommandListing } from "./cliCommands";
 
 // The Reader's `code` block. The established languages (cli / text / config) keep their exact code markup (<pre><code dir=ltr>); since
 // BGB-A11Y (docs/enterprise-bagrut-exam-books.md §11) the wrapper that scrolls a listing wider than a phone is focusable and a named
@@ -18,7 +18,7 @@ const LISTING_NAME: Record<string, string> = { cli: "أوامر", config: "إع�
 export default function CodeBlockView({ block, run, pageId }: { block: CodeBlock; run?: Omit<CodeRunTarget, "blockId">; pageId?: string }) {
   if (block.language !== "csharp") return <>
     <Listing language={block.language} code={block.code} />
-    {block.language === "cli" && block.origin === "teacher-enrichment" && <CopyCommands code={block.code} />}
+    {block.language === "cli" && block.origin === "teacher-enrichment" && isCommandListing(block.code) && <CopyCommands code={block.code} />}
   </>;
   return <Suspense fallback={<PlainCSharpCode code={block.code} />}><CSharpCodePanel code={block.code} run={run ? { ...run, blockId: block.id } : undefined} place={pageId ? { pageId, blockId: block.id } : undefined} /></Suspense>;
 }
