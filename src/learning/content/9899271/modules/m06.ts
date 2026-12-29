@@ -738,7 +738,7 @@ const m06: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -825,6 +825,28 @@ const m06: ContentModule = {
               "fallback": {
                 "text": "رسم: دور من الرأس إلى النهاية: 4، 8، 1، 8، 4 (المثال: 4 و 8 تساويا، و 4 ظهر أولًا)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p01-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(8);\n        q.Insert(1);\n        q.Insert(8);\n        q.Insert(4);\n        Console.WriteLine(Winner(q));\n        // المتوقّع:\n        //   4\n    }\n    {   // صوت واحد: [6]\n        Queue<int> q = new Queue<int>();\n        q.Insert(6);\n        Console.WriteLine(Winner(q));\n        // المتوقّع:\n        //   6\n    }\n    {   // الفائز ليس الأول: [3,5,5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(3);\n        q.Insert(5);\n        q.Insert(5);\n        Console.WriteLine(Winner(q));\n        // المتوقّع:\n        //   5\n    }\n    {   // كل مرشّح حصل على صوت واحد: [9,2,7]\n        Queue<int> q = new Queue<int>();\n        q.Insert(9);\n        q.Insert(2);\n        q.Insert(7);\n        Console.WriteLine(Winner(q));\n        // المتوقّع:\n        //   9\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -1750,6 +1772,10 @@ const m06: ContentModule = {
                   "ملء `r` من البداية إلى النهاية: `r` هو جواب بقية السلسلة، فنعرفه فقط في طريق العودة.",
                   "اعتبار 0 أصغر بُعد: الشرط `d != 0` يستثنيه، لأن 0 يعني أن القيمة لم تظهر بعد هذه الحلقة."
                 ],
+                "alternative": {
+                  "why": "العملية نفسها بأمر `while` بدل التراجعية. نقف على كل حلقة، ونعدّ الخطوات حتى الظهور التالي لقيمتها، ونحفظ أصغر عدد. النجاعة هي نفسها: `O(n²)` في أسوأ حالة.",
+                  "code": "public static int GuessLoops(Node<int> lst)\n{\n    int min = 0;\n    while (lst != null)\n    {\n        int d = 1;\n        Node<int> pos = lst.GetNext();\n        while (pos != null && pos.GetValue() != lst.GetValue())\n        {\n            d++;\n            pos = pos.GetNext();\n        }\n        if (pos != null && (min == 0 || d < min))\n            min = d;\n        lst = lst.GetNext();\n    }\n    return min;\n}"
+                },
                 "runs": true
               },
               "fallback": {
@@ -1771,7 +1797,7 @@ const m06: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1875,7 +1901,7 @@ const m06: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -1913,6 +1939,28 @@ const m06: ContentModule = {
               "fallback": {
                 "text": "رسم: سلسلة خلايا: 2 ← 3 ← 1 ← 5 ← 4 ← null (المثال)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p02-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static int Peek(Node<int> lst, int k)\n{\n    if (lst == null)\n        return 0;\n    if (k == 0)\n        return lst.GetValue();\n    return Peek(lst.GetNext(), k - 1);\n}\n\npublic static int Mystery(Node<int> lst)\n{\n    if (lst == null)\n        return 0;\n    return Peek(lst, lst.GetValue()) + Mystery(lst.GetNext());\n}\n\nstatic void Main()\n{\n    {   // مثال\n        Node<int> lst = new Node<int>(2, new Node<int>(3, new Node<int>(1, new Node<int>(5, new Node<int>(4)))));\n        Console.WriteLine(Mystery(lst));\n        Console.WriteLine(JumpSum(lst));\n        // المتوقّع:\n        //   10\n        //   10\n    }\n    {   // سلسلة فارغة\n        Node<int> lst = null;\n        Console.WriteLine(Mystery(lst));\n        Console.WriteLine(JumpSum(lst));\n        // المتوقّع:\n        //   0\n        //   0\n    }\n    {   // كل الأعداد 0: لا نتحرّك\n        Node<int> lst = new Node<int>(0, new Node<int>(0, new Node<int>(0)));\n        Console.WriteLine(Mystery(lst));\n        Console.WriteLine(JumpSum(lst));\n        // المتوقّع:\n        //   0\n        //   0\n    }\n    {   // كل الأعداد 1: 1 → 1 → 1\n        Node<int> lst = new Node<int>(1, new Node<int>(1, new Node<int>(1)));\n        Console.WriteLine(Mystery(lst));\n        Console.WriteLine(JumpSum(lst));\n        // المتوقّع:\n        //   2\n        //   2\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
@@ -2436,7 +2484,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "كل شجرة لكل عقدة فيها ابن واحد على الأكثر، وكل الأبناء فيها أبناء يمنى، هي «شجرة تعرّج 0».",
+                "prompt": "شجرة كل عقدة فيها إمّا ورقة وإمّا لها ابن أيمن فقط هي «شجرة تعرّج 0».",
                 "answer": true,
                 "feedback": {
                   "explanation": "في شجرة كهذه مسار واحد من الجذر إلى الورقة، وكل أضلاعه تتّجه يمينًا. لا يوجد فيه أيّ تغيير اتّجاه، أي 0 انعطافات.\nإذن هي «شجرة تعرّج 0» (ولذلك أيضًا «شجرة تعرّج K» لكل K)."
@@ -2816,7 +2864,7 @@ const m06: ContentModule = {
               "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                  "text": "كتبناه على نمط أسئلة البجروت، للتدريب على الفكرة نفسها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2864,7 +2912,7 @@ const m06: ContentModule = {
                 ],
                 [
                   "هل يجب أن يبقى المبنى الأصلي؟",
-                  "نعم، يجب أن يعود كما كان."
+                  "نعم، يجب أن يكون بعد العملية كما كان قبلها."
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -2906,6 +2954,28 @@ const m06: ContentModule = {
               "fallback": {
                 "text": "رسم: شجرة ثنائية (المثال: ورقتان رابحتان، 6 و 7)."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p03-k01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "افحص حلّك:",
+                  "style": "strong"
+                },
+                {
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l02-p03-k02",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(new BinNode<int>(4), 2, new BinNode<int>(null, 5, new BinNode<int>(6))), 1, new BinNode<int>(null, 3, new BinNode<int>(7)));\n        Console.WriteLine(RightExits(t));\n        // المتوقّع:\n        //   2\n    }\n    {   // عقدة واحدة: 0 خطوات إلى كل جهة\n        BinNode<int> t = new BinNode<int>(1);\n        Console.WriteLine(RightExits(t));\n        // المتوقّع:\n        //   0\n    }\n    {   // جذر مع ابن أيمن فقط\n        BinNode<int> t = new BinNode<int>(null, 1, new BinNode<int>(2));\n        Console.WriteLine(RightExits(t));\n        // المتوقّع:\n        //   1\n    }\n    {   // خطوة يمين وخطوة يسار: الفرق 0\n        BinNode<int> t = new BinNode<int>(null, 1, new BinNode<int>(new BinNode<int>(3), 2, null));\n        Console.WriteLine(RightExits(t));\n        // المتوقّع:\n        //   0\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {

@@ -93,12 +93,12 @@ export function buildCourse({ COURSE, UNITS }) {
           // it keep their ids, so what a learner already saved under them (a lab's draft on the device, an answer) still finds them
           // EDU-10 — «اكتب تعليلك أولًا» likewise (`_own: "w"` → `-wNN`)
           // EDU-17 — and the reminder of the givens (`-gNN`); CS4 — a card, a trace table (`-tNN`)
-          const drawings = [], own = { w: 0, h: 0, g: 0, t: 0 };   // EDU-11 — the staged help too (`-hNN`)
+          const drawings = [], own = { w: 0, h: 0, g: 0, t: 0, k: 0 };   // EDU-11 — the staged help too (`-hNN`); DS6 — a check program (`-kNN`)
           const blocks = merged.map(b => (b && b._teacher !== undefined && b.type === undefined ? null : b)).map((b, bi) => {
             if (b === null) return null;
             if (b._net === true) { drawings.push(b); const { _net, ...d } = b; return clean({ id: pid + "-d" + pad(drawings.length), ...d }); }
             if (own[b._own] !== undefined) return clean({ id: pid + "-" + b._own + pad(++own[b._own]), ...b });
-            const id = pid + "-b" + pad(bi + 1 - drawings.length - own.w - own.h - own.g - own.t);
+            const id = pid + "-b" + pad(bi + 1 - drawings.length - own.w - own.h - own.g - own.t - own.k);
             if (b._fig) {
               if (!/^[a-f0-9]{16}$/.test(b._fig)) throw new Error("a drawing names its image by sha256-16: " + b._fig);
               if (!existsSync(join(imageDir(COURSE.id), b._fig + ".png"))) throw new Error("missing image " + b._fig + ".png for " + COURSE.id);

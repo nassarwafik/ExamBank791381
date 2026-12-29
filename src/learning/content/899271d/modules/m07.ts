@@ -126,6 +126,39 @@ const m07: ContentModule = {
        "origin": "book"
       },
       {
+       "id": "m07-l01-p01-d02",
+       "type": "callout",
+       "kind": "warning",
+       "title": "القاعدة التي نعمل بها: القيمة المساوية في اليمين",
+       "spans": [
+        {
+         "text": "الشرط في الكتاب هنا يسمح بالتساوي في الجهتين. لكن العمليات في هذه الوحدة تضع القيمة المساوية في "
+        },
+        {
+         "text": "اليمين",
+         "style": "strong"
+        },
+        {
+         "text": " دائمًا. لذلك نعمل بقاعدة واحدة: كل ما في اليسار "
+        },
+        {
+         "text": "أصغر",
+         "style": "strong"
+        },
+        {
+         "text": " من الأب، وكل ما في اليمين "
+        },
+        {
+         "text": "أكبر أو يساوي",
+         "style": "strong"
+        },
+        {
+         "text": " الأب. حين تكون كل القيم مختلفة لا يوجد فرق بين الصيغتين."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m07-l01-p01-b04",
        "type": "text",
        "spans": [
@@ -354,14 +387,7 @@ const m07: ContentModule = {
        "title": "القيم المتساوية",
        "spans": [
         {
-         "text": "الشرط كما كتبه الكتاب يسمح بالتساوي في الجهتين. لكن عملية الإدخال التي ستراها في الصفحة التالية تضع القيمة المساوية دائمًا في "
-        },
-        {
-         "text": "اليمين",
-         "style": "strong"
-        },
-        {
-         "text": ". في معظم أمثلة هذه الوحدة لا تتكرّر القيم. حين تتكرّر نعتمد قاعدة الإدخال: القيمة المساوية في اليمين."
+         "text": "في معظم أمثلة هذه الوحدة لا تتكرّر القيم. حين تتكرّر تطبّق عملية الإدخال في الصفحة التالية القاعدة التي رأيناها: القيمة المساوية تنزل إلى اليمين."
         }
        ],
        "origin": "teacher-enrichment"
@@ -375,17 +401,17 @@ const m07: ContentModule = {
         "prompt": "في شجرة بحث ثنائية قيمة جذرها \u206620\u2069 والقيم فيها لا تتكرّر. أين يمكن أن توجد القيمة \u206613\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "في الشجرة الفرعية اليسرى للجذر فقط",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "في الشجرة الفرعية اليمنى للجذر فقط"
          },
          {
           "id": "o3",
           "text": "في أي مكان في الشجرة"
+         },
+         {
+          "id": "o1",
+          "text": "في الشجرة الفرعية اليسرى للجذر فقط",
+          "correct": true
          },
          {
           "id": "o4",
@@ -425,13 +451,13 @@ const m07: ContentModule = {
           "text": "في الجذر"
          },
          {
+          "id": "o3",
+          "text": "في أقصى اليمين"
+         },
+         {
           "id": "o2",
           "text": "في أقصى اليسار: نمشي من الجذر إلى اليسار حتى النهاية",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "في أقصى اليمين"
          },
          {
           "id": "o4",
@@ -1055,13 +1081,13 @@ const m07: ContentModule = {
           "text": "ابنًا أيمن للخلية \u206640\u2069"
          },
          {
+          "id": "o3",
+          "text": "ابنًا أيسر للخلية \u206680\u2069"
+         },
+         {
           "id": "o2",
           "text": "ابنًا أيسر للخلية \u206670\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "ابنًا أيسر للخلية \u206680\u2069"
          },
          {
           "id": "o4",
@@ -1100,13 +1126,13 @@ const m07: ContentModule = {
           "text": "لأنّ الجذر أكبر قيمة في الشجرة"
          },
          {
+          "id": "o3",
+          "text": "لأنّ العملية \u2066ToBST\u2069 لا تعرف إلا الجذر صدفةً"
+         },
+         {
           "id": "o2",
           "text": "لأنّ مكان القيمة يتحدّد بمقارنتها مع الخلايا من الجذر نزولًا",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "لأنّ العملية \u2066ToBST\u2069 لا تعرف إلا الجذر صدفةً"
          },
          {
           "id": "o4",
@@ -1721,17 +1747,17 @@ const m07: ContentModule = {
         "prompt": "بنينا شجرة بحث بالعملية \u2066ToBST\u2069 من القيم \u2066[9,4,12,1,6]\u2069 بهذا الترتيب. ماذا تطبع \u2066InOrder\u2069 لهذه الشجرة؟",
         "options": [
          {
+          "id": "o3",
+          "text": "\u2066[1,4,6,9,12]\u2069",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "\u2066[9,4,12,1,6]\u2069"
          },
          {
           "id": "o2",
           "text": "\u2066[9,4,1,6,12]\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[1,4,6,9,12]\u2069",
-          "correct": true
          },
          {
           "id": "o4",
@@ -2320,17 +2346,17 @@ const m07: ContentModule = {
           "text": "\u20665\u2069 ثم \u20663\u2069 ثم \u20664\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u20665\u2069 ثم \u20667\u2069 ثم \u20668\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "\u20665\u2069 ثم \u20667\u2069 ثم \u20666\u2069 ثم \u20668\u2069"
          },
          {
           "id": "o4",
           "text": "كل الخلايا السبع"
+         },
+         {
+          "id": "o2",
+          "text": "\u20665\u2069 ثم \u20667\u2069 ثم \u20668\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -2701,6 +2727,25 @@ const m07: ContentModule = {
         }
        ],
        "origin": "book"
+      },
+      {
+       "id": "m07-l04-p02-d04",
+       "type": "callout",
+       "kind": "warning",
+       "title": "بكلمات أدقّ",
+       "spans": [
+        {
+         "text": "في الشجرة الكاملة كل مستوى فيه أكبر عدد ممكن من الخلايا، ربما باستثناء المستوى الأخير، وخلايا المستوى الأخير مرتّبة من اليسار بلا فراغات. لذلك يجوز أن يكون لخلية في المستوى "
+        },
+        {
+         "text": "قبل الأخير",
+         "style": "strong"
+        },
+        {
+         "text": " ابن واحد أو لا أبناء."
+        }
+       ],
+       "origin": "teacher-enrichment"
       },
       {
        "id": "m07-l04-p02-b12",
@@ -3326,7 +3371,21 @@ const m07: ContentModule = {
        "title": "في الكتاب",
        "spans": [
         {
-         "text": "في السطر الثاني من الشرط طُبعت كلمة «أكبر» مرة زائدة في آخره («…أكبر من قيمة الأب أكبر»). المقصود: أصغر قيمة في الشجرة الفرعية اليمنى أكبر من قيمة الأب."
+         "text": "في السطر الثاني من الشرط طُبعت كلمة «أكبر» مرة زائدة في آخره («…أكبر من قيمة الأب أكبر»). المقصود: أصغر قيمة في الشجرة الفرعية اليمنى أكبر من قيمة الأب. وحسب القاعدة التي نعمل بها في كل الوحدة، يجوز أيضًا أن تكون "
+        },
+        {
+         "text": "مساوية",
+         "style": "strong"
+        },
+        {
+         "text": " لها، لأنّ "
+        },
+        {
+         "text": "InsertIntoBST",
+         "dir": "ltr"
+        },
+        {
+         "text": " تضع القيمة المساوية في اليمين."
         }
        ],
        "origin": "teacher-enrichment"
@@ -3759,14 +3818,21 @@ const m07: ContentModule = {
          "dir": "ltr"
         },
         {
-         "text": " لشجرة بحث يطبع القيم مرتّبة ترتيبًا تصاعديًا. والعكس صحيح أيضًا: إذا خرجت القيم في تمشيط "
+         "text": " لشجرة بحث يطبع القيم مرتّبة ترتيبًا تصاعديًا. والعكس صحيح أيضًا: إذا كانت القيم كلها مختلفة وخرجت في تمشيط "
         },
         {
          "text": "Inorder",
          "dir": "ltr"
         },
         {
-         "text": " مرتّبة ترتيبًا تصاعديًا فالشجرة شجرة بحث، وإذا خرجت غير مرتّبة فهي ليست شجرة بحث."
+         "text": " مرتّبة ترتيبًا تصاعديًا فالشجرة شجرة بحث، وإذا خرجت غير مرتّبة فهي ليست شجرة بحث. انتبه لقيمة مكرّرة: هذه الطريقة لا تعرف هل كانت القيمة المساوية في يسار الأب أم في يمينه. لفحص ذلك نستعمل "
+        },
+        {
+         "text": "IsBST",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
         }
        ],
        "origin": "teacher-enrichment"
@@ -3925,13 +3991,13 @@ const m07: ContentModule = {
           "text": "لأنّ الابن الأيسر قد يكون \u2066null\u2069"
          },
          {
+          "id": "o3",
+          "text": "لأنّ الابن الأيسر دائمًا أكبر قيمة في جهته"
+         },
+         {
           "id": "o2",
           "text": "لأنّ قيمة أكبر من الأب قد تختبئ في مستوى أعمق من الشجرة الفرعية اليسرى",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "لأنّ الابن الأيسر دائمًا أكبر قيمة في جهته"
          },
          {
           "id": "o4",
@@ -5298,13 +5364,13 @@ const m07: ContentModule = {
           "text": "\u2066[30,10,40,70,60,80]\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u2066[40,30,10,70,60,80]\u2069"
+         },
+         {
           "id": "o2",
           "text": "\u2066[60,30,10,40,70,80]\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u2066[40,30,10,70,60,80]\u2069"
          },
          {
           "id": "o4",
@@ -5375,17 +5441,17 @@ const m07: ContentModule = {
           "text": "لا شيء: الشجرة تصير فارغة"
          },
          {
-          "id": "o2",
-          "text": "\u2066[10,30,40,50,60,70,80]\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "\u2066[10,30,40,50,60,70]\u2069"
          },
          {
           "id": "o4",
           "text": "يحدث خطأ في التشغيل"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[10,30,40,50,60,70,80]\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -5866,17 +5932,17 @@ const m07: ContentModule = {
           "text": "25"
          },
          {
+          "id": "o4",
+          "text": "30",
+          "correct": true
+         },
+         {
           "id": "o2",
           "text": "لا يوجد: يصير \u2066null\u2069"
          },
          {
           "id": "o3",
           "text": "10"
-         },
-         {
-          "id": "o4",
-          "text": "30",
-          "correct": true
          }
         ],
         "feedback": {
@@ -6770,17 +6836,17 @@ const m07: ContentModule = {
           "text": "\u2066[9]\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066[1,2,5]\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "\u2066[2,1]\u2069"
          },
          {
           "id": "o4",
           "text": "\u2066[1,2,5,9]\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[1,2,5]\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -7564,13 +7630,13 @@ const m07: ContentModule = {
         "prompt": "في \u2066BuildTree\u2069: إذا كان الجذر في الخانة \u2066RootIn = 0\u2069 من \u2066InA\u2069، ماذا نعرف عن الشجرة؟",
         "options": [
          {
+          "id": "o2",
+          "text": "لا توجد شجرة فرعية يمنى للجذر"
+         },
+         {
           "id": "o1",
           "text": "لا توجد شجرة فرعية يسرى للجذر",
           "correct": true
-         },
-         {
-          "id": "o2",
-          "text": "لا توجد شجرة فرعية يمنى للجذر"
          },
          {
           "id": "o3",
@@ -8298,13 +8364,13 @@ const m07: ContentModule = {
           "text": "8"
          },
          {
+          "id": "o3",
+          "text": "6"
+         },
+         {
           "id": "o2",
           "text": "5",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "6"
          },
          {
           "id": "o4",
@@ -8327,8 +8393,13 @@ const m07: ContentModule = {
        "reveal": true,
        "question": {
         "kind": "multipleChoice",
-        "prompt": "معطى تمشيطان لشجرة بحث قيمها لا تتكرّر. أي معطى لا يكفي لإعادة بنائها؟",
+        "prompt": "شجرة بحث قيمها لا تتكرّر. أي معطى لا يكفي لإعادة بنائها؟",
         "options": [
+         {
+          "id": "o4",
+          "text": "\u2066Inorder\u2069 فقط",
+          "correct": true
+         },
          {
           "id": "o1",
           "text": "\u2066Preorder\u2069 فقط"
@@ -8340,11 +8411,6 @@ const m07: ContentModule = {
          {
           "id": "o3",
           "text": "\u2066Preorder\u2069 و \u2066Postorder\u2069"
-         },
-         {
-          "id": "o4",
-          "text": "\u2066Inorder\u2069 فقط",
-          "correct": true
          }
         ],
         "feedback": {
@@ -8547,7 +8613,7 @@ const m07: ContentModule = {
        "simulationType": "ds-growth",
        "version": 1,
        "title": "البحث عن قيمة غير موجودة، والبناء من قيم مرتّبة",
-       "description": "الأعداد حسبتها البرامج نفسها. قارن السلسلة بالشجرة القصيرة عند \u2066n = 31\u2069.",
+       "description": "الأعداد حسبتها البرامج نفسها. قارن السلسلة بالشجرة القصيرة عند \u2066n = 31\u2069. العملية \u2066FromSorted\u2069 في البرنامج الأول تبني شجرة قصيرة من مصفوفة مرتّبة؛ سنكتبها معًا في الصفحة التالية.",
        "capabilities": {
         "fullscreen": true,
         "reset": true,
@@ -9267,13 +9333,13 @@ const m07: ContentModule = {
         "prompt": "ماذا يحدث إذا كتبنا \u2066FromSorted(A, from, mid)\u2069 بدل \u2066FromSorted(A, from, mid - 1)\u2069؟",
         "options": [
          {
-          "id": "o1",
-          "text": "نحصل على الشجرة نفسها"
-         },
-         {
           "id": "o2",
           "text": "التراجعية لا تتوقّف: قيمة الوسط تبقى في الجزء إلى ما لا نهاية",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "نحصل على الشجرة نفسها"
          },
          {
           "id": "o3",
@@ -9641,17 +9707,17 @@ const m07: ContentModule = {
           "text": "\u2066[30,50,70]\u2069، لأنّنا حذفنا من \u2066other\u2069"
          },
          {
-          "id": "o2",
-          "text": "\u2066[50,70]\u2069",
-          "correct": true
-         },
-         {
           "id": "o3",
           "text": "لا شيء: الشجرة صارت فارغة"
          },
          {
           "id": "o4",
           "text": "خطأ في التشغيل"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[50,70]\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -10277,6 +10343,18 @@ const m07: ContentModule = {
      ],
      "blocks": [
       {
+       "id": "m07-l95-p91-d90",
+       "type": "callout",
+       "kind": "warning",
+       "title": "بأي شيء تبدأ؟",
+       "spans": [
+        {
+         "text": "التمارين هنا للكتابة من الصفر. إذا لم تكن واثقًا بعد، فابدأ بدرس «أسئلة وتمارين» الذي يأتي بعد البنك: فيه أسئلة تتبّع محلولة. ثم ارجع إلى هنا، وتقدّم من المستوى الأسهل إلى مستوى البجروت."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m07-l95-p91-b01",
        "type": "text",
        "spans": [
@@ -10350,7 +10428,7 @@ const m07: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تقرأ فقط."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -10393,6 +10471,28 @@ const m07: ContentModule = {
        "fallback": {
         "text": "رسم: شجرة ثنائية (للعدد \u2066x = 50\u2069 الجواب \u206610 + 30 + 40 = 80\u2069)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(SumLess(bt, 50));\n        Console.WriteLine();\n        // المتوقّع:\n        //   80\n    }\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(SumLess(bt, 50));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // x = 10، أصغر قيمة في الشجرة\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(SumLess(bt, 10));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // x = 1000، أكبر من كل القيم\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(SumLess(bt, 1000));\n        Console.WriteLine();\n        // المتوقّع:\n        //   340\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -10579,6 +10679,42 @@ const m07: ContentModule = {
        "fallback": {
         "text": "رسم: شجرة ثنائية (قبل الإدخال)؛ شجرة ثنائية (بعد إدخال 35)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع». الشجرة تُكتب هكذا: "
+        },
+        {
+         "text": "5(3,9)",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعني أنّ قيمة الخلية 5، وابنها الأيسر 3، وابنها الأيمن 9. والعلامة "
+        },
+        {
+         "text": "-",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعني أنّه لا يوجد ابن (أو أنّ الشجرة فارغة)."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p91-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic string Show(BinNode<int> bt)\n{\n    if (bt == null)\n        return \"-\";\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue().ToString();\n    return bt.GetValue() + \"(\" + Show(bt.GetLeft()) + \",\" + Show(bt.GetRight()) + \")\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(70));\n        InsertLoop(bt, 35);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   50(30(10,40(35,-)),70)\n    }\n    {   // خلية واحدة 50، ندخل 20\n        BinNode<int> bt = new BinNode<int>(50);\n        InsertLoop(bt, 20);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   50(20,-)\n    }\n    {   // خلية واحدة 50، ندخل 50\n        BinNode<int> bt = new BinNode<int>(50);\n        InsertLoop(bt, 50);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   50(-,50)\n    }\n    {   // سلسلة 1 ثم 2 ثم 3، ندخل 9\n        BinNode<int> bt = new BinNode<int>(null, 1, new BinNode<int>(null, 2, new BinNode<int>(3)));\n        InsertLoop(bt, 9);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1(-,2(-,3(-,9)))\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -10775,17 +10911,17 @@ const m07: ContentModule = {
         "prompt": "كل القيم في الشجرة موجبة. ما مهمّة \u2066What\u2069؟",
         "options": [
          {
+          "id": "o3",
+          "text": "تعيد أكبر قيمة أصغر من \u2066x\u2069، أو \u2066-1\u2069 إذا لم توجد",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "تعيد أصغر قيمة في الشجرة أكبر من \u2066x\u2069"
          },
          {
           "id": "o2",
           "text": "تعيد \u2066x\u2069 إذا كانت موجودة، وإلا \u2066-1\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "تعيد أكبر قيمة أصغر من \u2066x\u2069، أو \u2066-1\u2069 إذا لم توجد",
-          "correct": true
          },
          {
           "id": "o4",
@@ -10868,7 +11004,7 @@ const m07: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. المؤشّر \u2066bt\u2069 نسخة، وتحريكه لا يغيّر الشجرة."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. المؤشّر \u2066bt\u2069 نسخة، وتحريكه لا يغيّر الشجرة."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -10921,6 +11057,28 @@ const m07: ContentModule = {
        "fallback": {
         "text": "رسم: شجرة ثنائية (الأكبر 80 لها ابن أيسر: الجواب 75)؛ شجرة ثنائية (الأكبر 70 ورقة: الجواب أبوها 50)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> a = new BinNode<int>(new BinNode<int>(30), 50, new BinNode<int>(new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(75)), 80, null));\n        BinNode<int> b = new BinNode<int>(new BinNode<int>(30), 50, new BinNode<int>(70));\n        Console.Write(SecondLargest(a));\n        Console.Write(\" \" + SecondLargest(b));\n        Console.WriteLine();\n        // المتوقّع:\n        //   75 50\n    }\n    {   // الجذر 5 وله ابن أيسر 3\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, null);\n        Console.Write(SecondLargest(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n    {   // الجذر 5 وله ابن أيمن 9\n        BinNode<int> bt = new BinNode<int>(null, 5, new BinNode<int>(9));\n        Console.Write(SecondLargest(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // سلسلة إلى اليسار: 9 ثم 6 ثم 2\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 6, null), 9, null);\n        Console.Write(SecondLargest(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   6\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -11055,7 +11213,7 @@ const m07: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. المؤشّر \u2066bt\u2069 نسخة، وتحريكه لا يغيّر الشجرة."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. المؤشّر \u2066bt\u2069 نسخة، وتحريكه لا يغيّر الشجرة."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -11098,6 +11256,28 @@ const m07: ContentModule = {
        "fallback": {
         "text": "رسم: شجرة ثنائية (للعدد \u2066x = 43\u2069 نمرّ على 50 و30 و40: الجواب 40)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(Closest(bt, 43));\n        Console.WriteLine();\n        // المتوقّع:\n        //   40\n    }\n    {   // خلية واحدة 8، و x = 100\n        BinNode<int> bt = new BinNode<int>(8);\n        Console.Write(Closest(bt, 100));\n        Console.WriteLine();\n        // المتوقّع:\n        //   8\n    }\n    {   // x = 60 موجود في الشجرة\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(Closest(bt, 60));\n        Console.WriteLine();\n        // المتوقّع:\n        //   60\n    }\n    {   // x = 45: البعد نفسه عن 40 و50\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(Closest(bt, 45));\n        Console.WriteLine();\n        // المتوقّع:\n        //   40\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -11263,7 +11443,7 @@ const m07: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تقرأ فقط."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -11306,6 +11486,28 @@ const m07: ContentModule = {
        "fallback": {
         "text": "رسم: شجرة ثنائية (للقيمتين 10 و40 الجواب 30)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p92-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(CommonAncestor(bt, 10, 40));\n        Console.WriteLine();\n        // المتوقّع:\n        //   30\n    }\n    {   // قيمتان على جهتي الجذر: 10 و80\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(CommonAncestor(bt, 10, 80));\n        Console.WriteLine();\n        // المتوقّع:\n        //   50\n    }\n    {   // إحداهما سلف للثانية: 70 و60\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(CommonAncestor(bt, 70, 60));\n        Console.WriteLine();\n        // المتوقّع:\n        //   70\n    }\n    {   // القيمتان متساويتان: 40 و40\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(CommonAncestor(bt, 40, 40));\n        Console.WriteLine();\n        // المتوقّع:\n        //   40\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -11542,6 +11744,42 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
+       "id": "m07-l95-p93-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع». الشجرة تُكتب هكذا: "
+        },
+        {
+         "text": "5(3,9)",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعني أنّ قيمة الخلية 5، وابنها الأيسر 3، وابنها الأيمن 9. والعلامة "
+        },
+        {
+         "text": "-",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعني أنّه لا يوجد ابن (أو أنّ الشجرة فارغة)."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic string Show(BinNode<int> bt)\n{\n    if (bt == null)\n        return \"-\";\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue().ToString();\n    return bt.GetValue() + \"(\" + Show(bt.GetLeft()) + \",\" + Show(bt.GetRight()) + \")\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        bt = DeleteGreater(bt, 60);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   50(30(10,40),60)\n    }\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        bt = DeleteGreater(bt, 5);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // x = 45: الجذر نفسه يُحذف\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        bt = DeleteGreater(bt, 45);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   30(10,40)\n    }\n    {   // x = 5: كل القيم أكبر\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        bt = DeleteGreater(bt, 5);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m07-l95-p93-b06",
        "type": "guided",
        "guidedType": "ds-solution",
@@ -11697,7 +11935,7 @@ const m07: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تنسخ القيم إلى مصفوفة، والشجرة لا تتغيّر."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تنسخ القيم إلى مصفوفة، والشجرة لا تتغيّر."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -11739,6 +11977,28 @@ const m07: ContentModule = {
        "fallback": {
         "text": "رسم: شجرة ثنائية (الجواب 3: الفرق بين 17 و20)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static int Size(BinNode<int> bt)\n{\n    if (bt == null) return 0;\n    return 1 + Size(bt.GetLeft()) + Size(bt.GetRight());\n}\n\nstatic int Inorder(BinNode<int> b, int[] arr, int i)\n{\n    if (b == null)\n        return i;\n    i = Inorder(b.GetLeft(), arr, i);\n    arr[i] = b.GetValue();\n    i++;\n    return Inorder(b.GetRight(), arr, i);\n}\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(4), 10, new BinNode<int>(17)), 20, new BinNode<int>(new BinNode<int>(28), 40, null));\n        Console.Write(MinDiff(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n    {   // خليتان: 5 و9\n        BinNode<int> bt = new BinNode<int>(null, 5, new BinNode<int>(9));\n        Console.Write(MinDiff(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   4\n    }\n    {   // قيمة مكرّرة: 5 وابنها الأيمن 5\n        BinNode<int> bt = new BinNode<int>(null, 5, new BinNode<int>(5));\n        Console.Write(MinDiff(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // قيم سالبة: -10 و -4 و 1\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(-10), -4, new BinNode<int>(1));\n        Console.Write(MinDiff(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -11882,7 +12142,7 @@ const m07: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. الشجرتان لا تتغيّران، وكل خلايا النتيجة جديدة."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. الشجرتان لا تتغيّران، وكل خلايا النتيجة جديدة."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -11938,6 +12198,42 @@ const m07: ContentModule = {
        "fallback": {
         "text": "رسم: شجرة ثنائية (\u2066t1\u2069)؛ شجرة ثنائية (\u2066t2\u2069)؛ شجرة ثنائية (النتيجة)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-k05",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع». الشجرة تُكتب هكذا: "
+        },
+        {
+         "text": "5(3,9)",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعني أنّ قيمة الخلية 5، وابنها الأيسر 3، وابنها الأيمن 9. والعلامة "
+        },
+        {
+         "text": "-",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعني أنّه لا يوجد ابن (أو أنّ الشجرة فارغة)."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p93-k06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static int Size(BinNode<int> bt)\n{\n    if (bt == null) return 0;\n    return 1 + Size(bt.GetLeft()) + Size(bt.GetRight());\n}\n\nstatic int Inorder(BinNode<int> b, int[] arr, int i)\n{\n    if (b == null)\n        return i;\n    i = Inorder(b.GetLeft(), arr, i);\n    arr[i] = b.GetValue();\n    i++;\n    return Inorder(b.GetRight(), arr, i);\n}\n\npublic static BinNode<int> FromSorted(int[] A, int from, int to)\n{\n    if (from > to)\n        return null;\n    int mid = (from + to) / 2;\n    return new BinNode<int>(FromSorted(A, from, mid - 1),\n                            A[mid],\n                            FromSorted(A, mid + 1, to));\n}\n\nstatic string Show(BinNode<int> bt)\n{\n    if (bt == null)\n        return \"-\";\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue().ToString();\n    return bt.GetValue() + \"(\" + Show(bt.GetLeft()) + \",\" + Show(bt.GetRight()) + \")\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> t1 = new BinNode<int>(new BinNode<int>(10), 20, new BinNode<int>(30));\n        BinNode<int> t2 = new BinNode<int>(new BinNode<int>(15), 25, null);\n        Console.Write(Show(MergeBST(t1, t2)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   20(10(-,15),25(-,30))\n    }\n    {   // الشجرتان فارغتان\n        Console.Write(Show(MergeBST(null, null)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // t1 فارغة و t2 خلية واحدة 7\n        BinNode<int> t2 = new BinNode<int>(7);\n        Console.Write(Show(MergeBST(null, t2)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // كل قيم t1 أصغر: 1 و2، و t2 خلية 9\n        BinNode<int> t1 = new BinNode<int>(null, 1, new BinNode<int>(2));\n        BinNode<int> t2 = new BinNode<int>(9);\n        Console.Write(Show(MergeBST(t1, t2)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2(1,9)\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -12171,6 +12467,42 @@ const m07: ContentModule = {
        "fallback": {
         "text": "رسم: شجرة ثنائية (قبل: علامات)؛ شجرة ثنائية (بعد: مراتب)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-k01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع». الشجرة تُكتب هكذا: "
+        },
+        {
+         "text": "5(3,9)",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعني أنّ قيمة الخلية 5، وابنها الأيسر 3، وابنها الأيمن 9. والعلامة "
+        },
+        {
+         "text": "-",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعني أنّه لا يوجد ابن (أو أنّ الشجرة فارغة)."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-k02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic string Show(BinNode<int> bt)\n{\n    if (bt == null)\n        return \"-\";\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue().ToString();\n    return bt.GetValue() + \"(\" + Show(bt.GetLeft()) + \",\" + Show(bt.GetRight()) + \")\";\n}\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(40), 55, new BinNode<int>(60)), 70, new BinNode<int>(new BinNode<int>(80), 90, null));\n        ReplaceByRank(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3(5(6,4),1(2,-))\n    }\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        ReplaceByRank(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // متسابق واحد علامته 70\n        BinNode<int> bt = new BinNode<int>(70);\n        ReplaceByRank(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n    {   // سلسلة إلى اليمين: 60 ثم 75 ثم 90\n        BinNode<int> bt = new BinNode<int>(null, 60, new BinNode<int>(null, 75, new BinNode<int>(90)));\n        ReplaceByRank(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3(-,2(-,1))\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -12409,7 +12741,7 @@ const m07: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+         "نعم، يجب أن يكون بعد العملية كما كان قبلها. العملية تقرأ فقط."
         ]
        ],
        "origin": "teacher-enrichment"
@@ -12457,6 +12789,28 @@ const m07: ContentModule = {
        "fallback": {
         "text": "رسم: شجرة ثنائية (\u2066t1\u2069)؛ شجرة ثنائية (\u2066t2\u2069: فيها 10 و40 و60)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-k03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "افحص حلّك:",
+         "style": "strong"
+        },
+        {
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m07-l95-p94-k04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static bool ExistsInBST(BinNode<int> bt, int Value)\n{\n    if (bt == null) return false;\n    if (bt.GetValue() == Value)\n        return true;\n    if (bt.GetValue() > Value)\n        return ExistsInBST(bt.GetLeft(), Value);\n    return ExistsInBST(bt.GetRight(), Value);\n}\n\npublic static int Size(BinNode<int> bt)\n{\n    if (bt == null) return 0;\n    return 1 + Size(bt.GetLeft()) + Size(bt.GetRight());\n}\n\nstatic int Inorder(BinNode<int> b, int[] arr, int i)\n{\n    if (b == null)\n        return i;\n    i = Inorder(b.GetLeft(), arr, i);\n    arr[i] = b.GetValue();\n    i++;\n    return Inorder(b.GetRight(), arr, i);\n}\n\nstatic void Main()\n{\n    {   // مثال\n        BinNode<int> t1 = new BinNode<int>(new BinNode<int>(10), 40, new BinNode<int>(60));\n        BinNode<int> t2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 60, new BinNode<int>(80));\n        Console.Write(AllIn(t1, t2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // t1 فارغة\n        BinNode<int> t1 = null;\n        BinNode<int> t2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 60, new BinNode<int>(80));\n        Console.Write(AllIn(t1, t2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // t2 فارغة و t1 فيها خلية\n        BinNode<int> t1 = new BinNode<int>(5);\n        BinNode<int> t2 = null;\n        Console.Write(AllIn(t1, t2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // قيمة واحدة ناقصة: 99 في t1\n        BinNode<int> t1 = new BinNode<int>(new BinNode<int>(10), 40, new BinNode<int>(99));\n        BinNode<int> t2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 60, new BinNode<int>(80));\n        Console.Write(AllIn(t1, t2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
@@ -12716,17 +13070,17 @@ const m07: ContentModule = {
         "prompt": "ما العلاقة بين الشجرة الجديدة \u2066t\u2069 والشجرة الأصلية؟",
         "options": [
          {
+          "id": "o3",
+          "text": "القيم نفسها والشكل نفسه، والخلايا جديدة",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "القيم نفسها، لكنّ \u2066t\u2069 سلسلة"
          },
          {
           "id": "o2",
           "text": "القيم نفسها، لكنّ جذر \u2066t\u2069 هو 40"
-         },
-         {
-          "id": "o3",
-          "text": "القيم نفسها والشكل نفسه، والخلايا جديدة",
-          "correct": true
          },
          {
           "id": "o4",
@@ -13961,11 +14315,6 @@ const m07: ContentModule = {
         "prompt": "ماذا يطبع المقطع أعلاه في سطريه؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u20662\u2069 ثم \u20666\u2069",
-          "correct": true
-         },
-         {
           "id": "o2",
           "text": "\u20663\u2069 ثم \u20667\u2069"
          },
@@ -13976,6 +14325,11 @@ const m07: ContentModule = {
          {
           "id": "o4",
           "text": "\u20666\u2069 ثم \u20662\u2069"
+         },
+         {
+          "id": "o1",
+          "text": "\u20662\u2069 ثم \u20666\u2069",
+          "correct": true
          }
         ],
         "feedback": {
@@ -14706,13 +15060,13 @@ const m07: ContentModule = {
         "prompt": "ماذا يطبع المقطع أعلاه؟",
         "options": [
          {
-          "id": "o1",
-          "text": "\u2066[50,30,20,40,70,60,80]\u2069"
-         },
-         {
           "id": "o2",
           "text": "\u2066[60,30,20,40,50,70,80]\u2069",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "\u2066[50,30,20,40,70,60,80]\u2069"
          },
          {
           "id": "o3",
@@ -15053,13 +15407,13 @@ const m07: ContentModule = {
           "text": "تعيد عدد خلايا الشجرة"
          },
          {
-          "id": "o2",
-          "text": "تعيد عدد الأوراق"
-         },
-         {
           "id": "o3",
           "text": "تعيد ارتفاع الشجرة",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "تعيد عدد الأوراق"
          },
          {
           "id": "o4",
@@ -15085,13 +15439,13 @@ const m07: ContentModule = {
           "text": "سطرًا واحدًا: \u206615 9 5 10 17 21 19\u2069"
          },
          {
+          "id": "o3",
+          "text": "ثلاثة أسطر: \u20665\u2069 ثم \u206610\u2069 ثم \u206619\u2069"
+         },
+         {
           "id": "o2",
           "text": "ثلاثة أسطر: \u206615 9 5\u2069 ثم \u206615 9 10\u2069 ثم \u206615 17 21 19\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "ثلاثة أسطر: \u20665\u2069 ثم \u206610\u2069 ثم \u206619\u2069"
          },
          {
           "id": "o4",
@@ -17827,13 +18181,13 @@ const m07: ContentModule = {
           "text": "قيمة الأب أكبر من قيم كل الخلايا التي تحته"
          },
          {
+          "id": "o3",
+          "text": "لكل أب ابنان بالضبط"
+         },
+         {
           "id": "o2",
           "text": "القيم في شجرتها الفرعية اليسرى ليست أكبر منها، والقيم في اليمنى ليست أصغر منها",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "لكل أب ابنان بالضبط"
          },
          {
           "id": "o4",
@@ -18229,13 +18583,13 @@ const m07: ContentModule = {
           "text": "قيمة ابنها الأيمن دائمًا"
          },
          {
-          "id": "o2",
-          "text": "أكبر قيمة في شجرتها الفرعية اليمنى"
-         },
-         {
           "id": "o3",
           "text": "أصغر قيمة في شجرتها الفرعية اليمنى",
           "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "أكبر قيمة في شجرتها الفرعية اليمنى"
          },
          {
           "id": "o4",

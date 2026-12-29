@@ -72,7 +72,16 @@ const all = lines => city(lines) + "\nNode<int> result = Program.AllStations(cit
 const OPP = [-9, -1, 1, 22, 10, -2, 9, -10, 4];
 
 const jobs = n => "Printer pr = new Printer();\n" + Array.from({ length: n }, (_, i) => `pr.Add(new PrintJob(${i + 1}));`).join("\n");
-const once = lists => `Shop[] shops = { ${lists.map(l => `new Shop(new int[] { ${l.join(", ")} })`).join(", ")} };\nNode<int> result = OnlyOnce(shops);` + PRINT;
+const once = lists => `Shop[] shops = { ${lists.map(l => `new Shop(new int[] { ${l.join(", ")} })`).join(", ")} };\nNode<int> result = OnlyOnce(shops);
+for (int v = 1; v <= 9; v++)   // نطبع من الأصغر إلى الأكبر، لأنّ ترتيب السلسلة حرّ
+{
+    for (Node<int> p = result; p != null; p = p.GetNext())
+    {
+        if (p.GetValue() == v)
+            Console.Write(v + " ");
+    }
+}
+Console.WriteLine(result == null);`;
 
 const EXAM_Q = [5, 11, 6, 9, 3, 6, 3];
 const isMagic = (v, m) => queueOf("q", "int", v) + `\nConsole.WriteLine(IsMagic(q, ${m}));\nConsole.WriteLine(q);`;
@@ -599,12 +608,12 @@ export default {
             }
             return result;
         }`,
-      prove: { run: once([[3, 8, 5], [8, 6], [5, 8]]), out: "6 3 False" },
+      prove: { run: once([[3, 8, 5], [8, 6], [5, 8]]), out: "3 6 False" },
       efficiency: "`S` هو عدد المتاجر، و `a` هو أكبر عدد منتجات في متجر. نفحص حتى `S · a` منتجات، وكل فحص يستدعي `Sells` عدد `S` مرات: `O(S² · a²)`.",
       tests: [
-        { given: "متجر واحد: `4, 2`", run: once([[4, 2]]), out: "2 4 False", result: "`2 → 4 → null`" },
+        { given: "متجر واحد: `4, 2`", run: once([[4, 2]]), out: "2 4 False", result: "`2` و `4`، بأيّ ترتيب" },
         { given: "متجران يبيعان المنتجات نفسها", run: once([[1, 2], [2, 1]]), out: "True", result: "`null`" },
-        { given: "لا منتج مشترك: `1` و `2`", run: once([[1], [2]]), out: "2 1 False", result: "`2 → 1 → null`" },
+        { given: "لا منتج مشترك: `1` و `2`", run: once([[1], [2]]), out: "1 2 False", result: "`1` و `2`، بأيّ ترتيب" },
       ],
       mistakes: ["فحص منتجات المتجر الأول فقط: نفقد منتجات تُباع في متجر آخر وحده.", "كتابة `count = 0` قبل الحلقات بدل داخلها: العدّ يجمع منتجات مختلفة."],
     }),

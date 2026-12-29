@@ -153,7 +153,7 @@ export default {
     mistakes: [
       "إنشاء حلقة لكل ظهور للرقم: الرقم 3 يظهر في السلسلة مرتين بدل حلقة واحدة فيها `count = 2`.",
       "إضافة أرقام لم تظهر في العدد، مع `count = 0`: السؤال يطلب فقط الأرقام الموجودة.",
-      "تنفيذ `num / 10` قبل قراءة `num % 10`: الرقم الأخير يضيع ولا يُعدّ.",
+      "تنفيذ `num = num / 10` قبل قراءة `num % 10`: الرقم الأخير يضيع ولا يُعدّ.",
       "في `BuildMaxNum` كتابة كل رقم مرة واحدة وإهمال `count`: للعدد 303 يخرج 30 بدل 330.",
     ],
     alternative: {
@@ -321,7 +321,9 @@ export default {
                 if (used + length > 10)
                     return false;
                 used += length;
-                cars += (cars == "" ? "" : "+") + length;
+                if (cars != "")
+                    cars += "+";
+                cars += length;
                 return true;
             }
             public override string ToString() { return cars; }
