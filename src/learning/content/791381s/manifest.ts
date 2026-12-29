@@ -1389,7 +1389,7 @@ const manifest: LearningCourseManifest = {
           pages: [
             { id: "791381s-m39-l02-p01", title: "أجهزة الشبكات", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 19, pdfPageEnd: 21, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m39-l02-p02", title: "أشكال التوصيل (Topologies)", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 21, pdfPageEnd: 22, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
-            { id: "791381s-m39-l02-p03", title: "الكوابل وعنوان MAC", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 23, pdfPageEnd: 24, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l02-p03", title: "الكوابل وعنوان MAC", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 23, pdfPageEnd: 25, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m39-l02-p04", title: "أنواع الرسائل ووحدات التخزين", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 25, pdfPageEnd: 27, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
@@ -1403,7 +1403,7 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m39-l03-p03", title: "أوامر فحص الشبكة", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 32, pdfPageEnd: 34, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m39-l03-p04", title: "المجالات والمفاهيم", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 34, pdfPageEnd: 36, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m39-l03-p05", title: "أمان الشبكات", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 37, pdfPageEnd: 38, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
-            { id: "791381s-m39-l03-p06", title: "التغليف والمصافحة الثلاثية", order: 6, source: { kind: "book", sourceId: "791381s", pdfPageStart: 39, pdfPageEnd: 40, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l03-p06", title: "التغليف والمصافحة الثلاثية", order: 6, source: { kind: "book", sourceId: "791381s", pdfPageStart: 39, pdfPageEnd: 41, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {
@@ -1439,8 +1439,8 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m39-l06-p01", title: "الشبكة الواسعة WAN", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 80, pdfPageEnd: 81, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m39-l06-p02", title: "مفاهيم التوجيه Routing", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 82, pdfPageEnd: 84, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m39-l06-p03", title: "بروتوكول OSPF", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 84, pdfPageEnd: 86, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
-            { id: "791381s-m39-l06-p04", title: "بروتوكول EIGRP وجدول التوجيه", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 87, pdfPageEnd: 89, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
-            { id: "791381s-m39-l06-p05", title: "قوائم التحكم ACL", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 90, pdfPageEnd: 92, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l06-p04", title: "بروتوكول EIGRP وجدول التوجيه", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 87, pdfPageEnd: 90, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l06-p05", title: "قوائم التحكم ACL", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 90, pdfPageEnd: 93, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {
@@ -1455,7 +1455,7 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m39-l07-p05", title: "منفذ Access ومنفذ Trunk", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 50, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m39-l07-p06", title: "شبكة VLAN عادية وشبكة Native", order: 6, source: { kind: "book", sourceId: "791381s", pdfPageStart: 48, pdfPageEnd: 49, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m39-l07-p07", title: "بروتوكولا OSPF و EIGRP", order: 7, source: { kind: "book", sourceId: "791381s", pdfPageStart: 84, pdfPageEnd: 89, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
-            { id: "791381s-m39-l07-p08", title: "قائمتا Standard و Extended", order: 8, source: { kind: "book", sourceId: "791381s", pdfPageStart: 90, pdfPageEnd: 92, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l07-p08", title: "قائمتا Standard و Extended", order: 8, source: { kind: "book", sourceId: "791381s", pdfPageStart: 90, pdfPageEnd: 93, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m39-l07-p09", title: "التحويل NAT والتحويل PAT", order: 9, source: { kind: "book", sourceId: "791381s", pdfPageStart: 109, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m39-l07-p10", title: "الدخول عن بُعد: SSH و Telnet", order: 10, source: { kind: "book", sourceId: "791381s", pdfPageStart: 32, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m39-l07-p11", title: "حماية Wi-Fi: من WEP إلى WPA3", order: 11, source: { kind: "book", sourceId: "791381s", pdfPageStart: 62, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
