@@ -3,7 +3,7 @@ const {app}=require("@azure/functions");
 const {withObservability}=require("../lib/observability");
 const {requireActiveStudentSession}=require("../lib/student-auth");
 const {getContainer,downloadJsonOrNull}=require("../lib/platform-storage");
-const {sanitizeExamForStudent,sanitizeCoverForStudent}=require("../lib/student-exam-sanitize");
+const {sanitizeExamForStudent,sanitizeCoverForStudent,projectExamMetadataForStudent}=require("../lib/student-exam-sanitize");
 const {projectPresentationForStudent}=require("../lib/shared-finalization/presentation/presentationModel");
 const {projectStudentToolsForPreStart,studentToolsForContext}=require("../lib/shared-finalization/studentTools/studentToolsSpec");   // Phase T1 / T5 (sheet content withheld pre-start); WL-X (tools that are not for an exam)
 const {examActivityContext}=require("../lib/shared-finalization/assessmentActivityPolicy");
@@ -52,13 +52,14 @@ function safeMarksDistribution(exam){
 // the client whether to show a countdown; UNTIMED reports durationMinutes 0 and never a deadline.
 // Phase 7A: also served while the active attempt is PAUSED — a paused attempt's clock is stopped, so its questions stay
 // hidden until resumeAttempt (otherwise "pause" would be free reading time).
+// SAN1: `metadata` is the display allow-list (projectExamMetadataForStudent): what the start screen renders, never the stored object.
 function preStartAssignment(a,timed,attemptPolicy){
  const snap=a.examSnapshot||{};
  return {assignmentId:a.assignmentId,title:a.title,instructions:a.instructions,openAt:a.openAt||"",dueAt:a.dueAt||"",
   effectiveDueAt:"",maxAttempts:Math.max(1,Number(a.maxAttempts||1)),durationMinutes:timed?Number(a.durationMinutes||0):0,
   sourceExamTitle:a.sourceExamTitle||"",questionCount:Number(a.questionCount||0),totalMarks:Number(a.totalMarks||0),
   requiresStart:true,timed:!!timed,attemptPolicy:attemptPolicy||"continuous",...typeField(a),marksDistribution:safeMarksDistribution(snap),
-  exam:{title:snap.title||a.title,metadata:snap.metadata||{},presentationTheme:snap.presentationTheme||"",coverPage:snap.coverPage?sanitizeCoverForStudent(preStartCover(snap.coverPage))||null:null,   // 20D.1: the strict cover allow-list (rich instructions projected)
+  exam:{title:snap.title||a.title,metadata:projectExamMetadataForStudent(snap.metadata),presentationTheme:snap.presentationTheme||"",coverPage:snap.coverPage?sanitizeCoverForStudent(preStartCover(snap.coverPage))||null:null,   // 20D.1: the strict cover allow-list (rich instructions projected)
    // Phase 20D.1 — the strictly projected enterprise presentation (canonical copy or absent) so the cover / start screen is themed.
    ...(presentationForPreStart(snap.presentation)?{presentation:presentationForPreStart(snap.presentation)}:{}),
    // Phase T1 — the allowed student tools (configuration only, canonical or absent) so the start screen can announce them before the

@@ -7,12 +7,14 @@
 // exams (exam.sections[].questions[] with compound parts and generalized fields). It is pure and
 // operates on a deep copy, so the caller's snapshot is never mutated.
 //
-// Design: a denylist of secret keys is stripped at every level (question, part, option, field), and
-// the sanitizer recurses into options/fields/parts. Everything else — the data a student needs to
-// render and answer the question (text, options text, field labels/options, wordBank, cli templates,
-// table headers/rows, marks, images, stimuli, section rules, groupId, presentation metadata,
-// displayNumber) — is preserved untouched, EXCEPT question media the teacher has hidden, which is removed from the
-// student copy (see applyStudentMediaVisibility).
+// Design (SAN1, docs/enterprise-san1-student-copy-allowlist.md): the student copy is an ALLOW-LIST on every node level. An option
+// and a field are REBUILT from the keys the student renderers read; a question, a compound part and a section keep their known
+// identity / display / legacy keys, every structural child through its own sanitizer, and — the universal type contract below — a
+// type-owned config OBJECT whose key is not teacher-side, its content judged key by key. Any other key is DROPPED, whatever data
+// carries it. The denylists below stay as a second layer. Everything a student needs to render and answer the question (text,
+// options text, field labels/options, wordBank, cli templates, table headers/rows, marks, images, stimuli, section rules, groupId,
+// presentation metadata, displayNumber) is preserved untouched, EXCEPT question media the teacher has hidden, which is removed from
+// the student copy (see applyStudentMediaVisibility).
 
 // Answer-key / solution flags that may appear on options and fields.
 const FLAG_SECRET_KEYS = ["correct", "isCorrect", "correctText", "correctOptionIndex", "correctOptionValue", "correctOptionLabel", "solution", "expectedAnswer", "answerKey"];
@@ -39,7 +41,18 @@ const ACTIVITY_FIELDS = ["id", "kind", "key", "version", "title", "description",
 // Review Fix 1 / R3: config keys are judged by the CANONICAL secret-key policy (case-insensitive, separators removed,
 // semantic families), mirrored from src/secretKeyPolicy.ts and pinned by src/secretKeyPolicy.parity.test.ts — never an
 // exact-spelling denylist that `correct_answer` / `CorrectAnswer` / `teacherAnswer` could walk past.
-const { isSecretConfigKey } = require("./secret-key-policy.js");
+const { isSecretConfigKey, normalizeConfigKey } = require("./secret-key-policy.js");
+// SAN1 — the STUDENT-COPY key policy: the canonical families plus the families of after-answer / key-side text (feedback,
+// accepted / acceptable alternatives, explanations, marking schemes), in every spelling (same normalization). Used for the
+// node-level keys and for the content of type-owned config objects; the activity config keeps the canonical policy (mirrored
+// with the client, pinned by src/secretKeyPolicy.parity.test.ts).
+const STUDENT_HIDDEN_FAMILIES = ["feedback", "accepted", "acceptable", "explain", "marking"];
+function isStudentHiddenKey(key) {
+  if (isSecretConfigKey(key)) return true;
+  const n = normalizeConfigKey(key);
+  return STUDENT_HIDDEN_FAMILIES.some(family => n.includes(family));
+}
+const isPlainObject = v => !!v && typeof v === "object" && !Array.isArray(v);
 // Import-only / teacher-only image keys that must never reach a student: the original URL of an external
 // image the importer refused to embed, and the AI-generation `prompt` (Phase 5B never persists it on a
 // structured question, but the legacy builder stores it on image objects — strip it here so it can never
@@ -49,12 +62,12 @@ const IMPORT_ONLY_IMAGE_KEYS = ["externalUrl", "prompt"];
 function stripKeys(obj, keys) {
   for (const k of keys) if (k in obj) delete obj[k];
 }
-function stripSecretsDeep(value, depth = 0) {
+function stripSecretsDeep(value, depth = 0, hidden = isSecretConfigKey) {
   if (depth > 12) return undefined;
-  if (Array.isArray(value)) return value.map(v => stripSecretsDeep(v, depth + 1));
+  if (Array.isArray(value)) return value.map(v => stripSecretsDeep(v, depth + 1, hidden));
   if (value && typeof value === "object") {
     const out = {};
-    for (const [k, v] of Object.entries(value)) if (!isSecretConfigKey(k)) out[k] = stripSecretsDeep(v, depth + 1);
+    for (const [k, v] of Object.entries(value)) if (!hidden(k)) out[k] = stripSecretsDeep(v, depth + 1, hidden);
     return out;
   }
   return value;
@@ -112,11 +125,16 @@ function sanitizeCoverForStudent(cover) {
 }
 
 // Removes import-only keys from an image object ({ dataUrl, assets: [...] }) and its assets.
+// SAN1: a teacher-side key (student-copy policy) is removed from the image object and from every asset too.
+function stripHiddenKeys(obj) {
+  for (const k of Object.keys(obj)) if (isStudentHiddenKey(k)) delete obj[k];
+}
 function sanitizeImageForStudent(image) {
   if (!image || typeof image !== "object") return image;
   if (Array.isArray(image)) return image.map(sanitizeImageAssetForStudent);
   const out = { ...image };
   stripKeys(out, IMPORT_ONLY_IMAGE_KEYS);
+  stripHiddenKeys(out);
   if (Array.isArray(out.assets)) out.assets = out.assets.map(sanitizeImageAssetForStudent);
   return out;
 }
@@ -124,6 +142,7 @@ function sanitizeImageAssetForStudent(asset) {
   if (!asset || typeof asset !== "object") return asset;
   const out = { ...asset };
   stripKeys(out, IMPORT_ONLY_IMAGE_KEYS);
+  stripHiddenKeys(out);
   return out;
 }
 
@@ -147,17 +166,26 @@ function applyStudentMediaVisibility(node) {
   if ((shown || hidden) && "images" in node) node.images = [];
 }
 
+// SAN1 — options and fields are REBUILT from the keys the student renderers read (StudentQuestionCard, QuestionField,
+// CompoundPartControl, MultipleSelectResponse, legacyTableSemantics, examStructure.fieldId; the client's Opt / Field types) plus the
+// display twin the bank writes (option.textHtml). Nothing else is copied: an answer flag, a feedback text or a list of accepted
+// alternatives stored on an option or a field never reaches the student, whatever its spelling.
+const STUDENT_OPTION_KEYS = new Set(["id", "value", "label", "text", "textHtml", "order", "number"]);
+const STUDENT_FIELD_KEYS = new Set(["id", "number", "label", "statement", "kind", "row", "column", "order", "options"]);
+/** The allowed keys of `source`, in the source's own order (the student copy stays byte-for-byte what it was for first-party data). */
+function pickKeys(source, keys) {
+  const out = {};
+  for (const k of Object.keys(source)) if (keys.has(k)) out[k] = source[k];
+  return out;
+}
 function sanitizeOptionForStudent(option) {
   if (!option || typeof option !== "object") return option;
-  const out = { ...option }; // keeps value / label / text / order / number
-  stripKeys(out, FLAG_SECRET_KEYS);
-  return out;
+  return pickKeys(option, STUDENT_OPTION_KEYS);
 }
 
 function sanitizeFieldForStudent(field) {
   if (!field || typeof field !== "object") return field;
-  const out = { ...field }; // keeps id / number / label / kind / row / column / statement / options
-  stripKeys(out, FLAG_SECRET_KEYS); // remove field.correct etc.
+  const out = pickKeys(field, STUDENT_FIELD_KEYS); // field.correct and every other key are not copied
   if (Array.isArray(out.options)) out.options = out.options.map(sanitizeOptionForStudent);
   return out;
 }
@@ -377,18 +405,43 @@ function applyCompositeProjection(out, source, ctx) {
     groups: st.model.groups.map(g => ({ id: g.id, ...(g.title !== undefined ? { title: g.title } : {}), ...(g.instructions !== undefined ? { instructions: g.instructions } : {}), gradingPolicy: g.gradingPolicy, requiredAnswers: g.requiredAnswers, maxMarks: g.maxMarks, parts: g.parts.map(child) }))
   };
 }
+// SAN1 — the node ALLOW-LIST (question, compound part, composite child). Kept as they are: the domain-neutral identity / display /
+// legacy content keys every renderer and normalizer reads, the legacy bookkeeping first-party writers (bank insertion, library
+// converters, the legacy builder) put on a question, the structural keys (own sanitizers), the configs REBUILT by a strict
+// projection below, and the presentation fields (projected). Any other key is kept ONLY when it is a type-owned config object
+// whose key is not teacher-side (the universal contract above) — every other value (text, a list, a number) is dropped.
+const COMMON_NODE_KEYS = new Set(["examQuestionId", "id", "number", "displayNumber", "questionNumber", "label", "presentationType", "type", "questionTypeVersion",
+  "text", "textHtml", "marks", "groupId", "contextId", "order", "wordBank", "cli", "tableHeaders", "tableRows"]);
+const LEGACY_BOOKKEEPING_KEYS = new Set(["origin", "bankQuestionId", "bankType", "sourceId", "sourceQuestionId", "section", "topic", "secondaryTopics", "difficulty",
+  "difficultyLabel", "familyKey", "hasCLI", "requiresCalculation", "locked", "wasModified"]);
+const PROJECTED_CONFIG_KEYS = new Set(["coding", "networkCli", "inlineCloze", "parametric", "hotspot", "labelDiagram", "chartSelection", "functionGraphSelection",
+  "scene3DSelection", "meshPartSelection", "automatonDesign", "machineDesign", "machineTrace", "composite"]);
+const PRESENTATION_NODE_KEYS = new Set(["richContent", "presentation"]);
+// The legacy teacher fields keep their place in the copy only to be BLANKED (a question) or removed (a part, a composite child) below.
+const LEGACY_BLANKED_KEYS = new Set(["hint", "teacherNote", "aiInstruction", "history", "redoStack"]);
+const isKnownNodeKey = k => COMMON_NODE_KEYS.has(k) || LEGACY_BOOKKEEPING_KEYS.has(k) || STRUCTURAL_NODE_KEYS.has(k) || PROJECTED_CONFIG_KEYS.has(k) || PRESENTATION_NODE_KEYS.has(k) || LEGACY_BLANKED_KEYS.has(k);
+/** A type-owned config object: not a known key, a plain object, a key that is not teacher-side. */
+const isTypeConfigEntry = (k, v) => !isKnownNodeKey(k) && isPlainObject(v) && !isStudentHiddenKey(k);
+function pickStudentNode(node) {
+  const out = {};
+  for (const k of Object.keys(node)) if (isKnownNodeKey(k) || isTypeConfigEntry(k, node[k])) out[k] = node[k];
+  return out;
+}
 function applyTypeConfigForStudent(node) {
   for (const k of Object.keys(node)) {
     if (STRUCTURAL_NODE_KEYS.has(k)) continue;
     const v = node[k];
-    if (v && typeof v === "object") node[k] = stripSecretsDeep(v);
+    if (!v || typeof v !== "object") continue;
+    // SAN1: a type-owned config object's content is judged by the student-copy policy; the known keys keep the canonical one
+    // (their strict projections run after it, unchanged).
+    node[k] = isTypeConfigEntry(k, v) ? stripSecretsDeep(v, 0, isStudentHiddenKey) : stripSecretsDeep(v);
   }
 }
 
 function sanitizePartForStudent(part, context) {
   if (!part || typeof part !== "object") return part;
   const activityContext = normalizeActivityContext(context);               // SIM-1: a map index (not a string) ⇒ "exam"
-  const out = { ...part }; // keeps id / label / text / textHtml / marks / type / questionTypeVersion / wordBank / cli / tableHeaders / tableRows / image(s) / groupId
+  const out = pickStudentNode(part); // SAN1 allow-list: id / label / text / textHtml / marks / type / questionTypeVersion / wordBank / cli / tableHeaders / tableRows / image(s) / groupId / type configs
   delete out.answer; // remove part.answer (grading key)
   delete out.richContent; delete out.presentation;                          // 20D.1: compound@1 parts never carry presentation fields
   applyVisualProjection(out);          // 19D: strict projection of the RAW config first (a smuggled field withholds it)
@@ -417,7 +470,7 @@ function sanitizeQuestionForStudent(question, ctx) {
   if (!question || typeof question !== "object") return question;
   // Legacy-identical blanking (answer:{}, hint:"", …) so existing behaviour/tests are unchanged,
   // then strip any additional secret flags and recurse into the new structured children.
-  const out = { ...question, answer: {}, hint: "", teacherNote: "", aiInstruction: "", history: [], redoStack: [] };
+  const out = { ...pickStudentNode(question), answer: {}, hint: "", teacherNote: "", aiInstruction: "", history: [], redoStack: [] };   // SAN1: allow-list first
   const activityContext = ctxActivityContext(ctx);                              // SIM-1: absent ⇒ "exam" (fail closed)
   delete out.assetRequest;                                                      // 20F: a teacher-only AI composer image request
   const presentationFields = takePresentationFields(out);                    // 20D.1: projected below, never deep-stripped / spread
@@ -445,9 +498,45 @@ function sanitizeQuestionForStudent(question, ctx) {
   return out;
 }
 
+// SAN1 — the section allow-list: the BuilderSection keys (plus the order / weight / sectionId bookkeeping some writers add); any other
+// key only as a type-owned config object judged like a node's, else dropped.
+const SECTION_KEYS = new Set(["id", "title", "instructions", "gradingPolicy", "maxMarks", "requiredAnswers", "answerUnit", "stimuli", "questions", "scenarios",
+  "instructionsRichContent", "presentation", "order", "weight", "sectionId"]);
+function pickStudentSection(section) {
+  const out = {};
+  for (const k of Object.keys(section)) {
+    const v = section[k];
+    if (SECTION_KEYS.has(k)) out[k] = v;
+    else if (isPlainObject(v) && !isStudentHiddenKey(k)) out[k] = stripSecretsDeep(v, 0, isStudentHiddenKey);
+  }
+  return out;
+}
+// SAN1 — the exam METADATA the pre-start / paused screen renders (StudentExamPage's start screen and cover, the client's student
+// assignment type): display strings only. Import provenance, AI composer history / coverage, the teacher's own notes and any other key
+// never reach a student before the attempt starts. The started exam keeps its earlier contract (import provenance and AI composer
+// history removed, other display metadata kept — pinned by src/structuredExamImport.test.ts) plus the student-copy key policy.
+const STUDENT_METADATA_FIELDS = ["school", "subject", "grade", "className", "generalInstructions"];
+function projectExamMetadataForStudent(metadata) {
+  const out = {};
+  if (!isPlainObject(metadata)) return out;
+  for (const k of STUDENT_METADATA_FIELDS) if (typeof metadata[k] === "string") out[k] = metadata[k];
+  return out;
+}
+// The started exam: the legacy exam header fields (src/App.tsx ExamMetadata) stay as they are; any other key is judged by the
+// student-copy policy, its content too (`teacherName` is the printed header's name, not a teacher-side note).
+const EXAM_HEADER_METADATA_FIELDS = new Set(["school", "subject", "grade", "className", "teacherName", "date", "duration", "semester", "generalInstructions"]);
+function startedExamMetadataForStudent(metadata) {
+  const out = {};
+  for (const k of Object.keys(metadata)) {
+    if (EXAM_HEADER_METADATA_FIELDS.has(k)) out[k] = metadata[k];
+    else if (!isStudentHiddenKey(k)) out[k] = stripSecretsDeep(metadata[k], 0, isStudentHiddenKey);
+  }
+  return out;
+}
+
 function sanitizeSectionForStudent(section, ctx) {
   if (!section || typeof section !== "object") return section;
-  const out = { ...section }; // keeps id / title / instructions / gradingPolicy / maxMarks / requiredAnswers / answerUnit / stimuli
+  const out = pickStudentSection(section); // SAN1 allow-list: id / title / instructions / gradingPolicy / maxMarks / requiredAnswers / answerUnit / stimuli / …
   const gen = ctx && typeof ctx === "object" && !Array.isArray(ctx) ? ctx.generation : null, sid = ctx && typeof ctx === "object" && typeof ctx.sectionId === "string" ? ctx.sectionId : String(section.id ?? "");
   const activityContext = ctxActivityContext(ctx);                              // SIM-1
   if (Array.isArray(out.questions)) out.questions = out.questions.map((q, i) => sanitizeQuestionForStudent(q, { ...(gen ? { generation: gen, questionKey: sectionQuestionId({ id: sid }, q, i) } : {}), activityContext }));
@@ -468,9 +557,9 @@ function sanitizeSectionForStudent(section, ctx) {
 }
 
 // The one entry point. Deep-copies, drops revisionHistory, and sanitizes both legacy questions[] and
-// structured sections[].questions[]. Top-level presentation fields (presentationTheme, metadata, …)
-// pass through unchanged (Phase 20D.1: the versioned `presentation` object is a strict canonical projection) EXCEPT teacher/import-only provenance (metadata.import), which is removed so
-// import details (source file name, original examId, …) never reach a student.
+// structured sections[].questions[]. Top-level presentation fields (presentationTheme, metadata, …) pass through unchanged (Phase 20D.1:
+// the versioned `presentation` object is a strict canonical projection) EXCEPT teacher/import-only provenance (metadata.import), which is
+// removed so import details (source file name, original examId, …) never reach a student, and (SAN1) any teacher-side key.
 // Phase 19B — `options.parametric` = the server-owned { assignmentId, studentId, attemptNumber } of the attempt being delivered.
 // Phase SIM-1 — `options.activityContext` = the server-decided delivery context ("training" for self-study practice, "exam" for a
 // library item published as «امتحان»); otherwise the exam's own cover decides (src/assessmentActivityPolicy.ts examActivityContext).
@@ -480,8 +569,10 @@ function sanitizeExamForStudent(exam, options) {
   const activityContext = examActivityContext(x, options && typeof options === "object" ? options.activityContext : undefined);
   const structured = Array.isArray(x.sections) && x.sections.length > 0;          // exactly normalizeExamStructure's choice
   x.revisionHistory = [];
+  for (const k of Object.keys(x)) if (isStudentHiddenKey(k)) delete x[k];       // SAN1: a teacher-side key at the exam root (any spelling)
   if (x.metadata && typeof x.metadata === "object" && "import" in x.metadata) delete x.metadata.import;
   if (x.metadata && typeof x.metadata === "object" && "aiComposer" in x.metadata) delete x.metadata.aiComposer;   // 20F: teacher-only authoring history / coverage
+  if (isPlainObject(x.metadata)) x.metadata = startedExamMetadataForStudent(x.metadata);   // SAN1: a teacher-side key in the metadata (any spelling)
   if ("blueprint" in x) delete x.blueprint;                                   // Phase 13C-A: teacher planning data
   for (const k of TEACHER_ANALYTICS_KEYS) if (k in x) delete x[k];             // Phase 13C-B: live intelligence is never student data
   if ("coverPage" in x) x.coverPage = sanitizeCoverForStudent(x.coverPage);
@@ -503,5 +594,6 @@ module.exports = {
   sanitizeQuestionForStudent,
   sanitizePartForStudent,
   sanitizeFieldForStudent,
-  sanitizeOptionForStudent
+  sanitizeOptionForStudent,
+  projectExamMetadataForStudent
 };
