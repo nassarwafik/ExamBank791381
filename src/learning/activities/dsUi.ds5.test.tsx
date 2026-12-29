@@ -1,10 +1,15 @@
 // @vitest-environment happy-dom
 // DS5 (docs/enterprise-ds5-ui.md) — reading details of the DS activities: comments with names in them, marks after code, touch targets.
-import { describe, it, expect } from "vitest";
-import { render } from "@testing-library/react";
+import { afterEach, describe, it, expect } from "vitest";
+import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { codeLine, commentAt } from "./codeLine";
-import { Marked } from "./DsDraw";
+import { ChainDrawing, Marked, MIN_SCALE, QueueDrawing, RowDrawing, StackDrawing, TreeDrawing } from "./DsDraw";
+import LearningActivityHost from "./LearningActivityHost";
+import type { GuidedBlock, SimulationBlock } from "../content/types";
+
+afterEach(() => cleanup());
+const css = readFileSync("src/learning/activities/activities.css", "utf8");
 
 const html = (l: string) => render(<code>{codeLine(l)}</code>).container.querySelector("code")!;
 describe("DS5 — a line of code", () => {
@@ -46,7 +51,67 @@ describe("DS5 — words around code", () => {
 });
 describe("DS5 — touch", () => {
   it("the activity's own buttons are a full target on a touch screen, over the shared small button", () => {
-    const css = readFileSync("src/learning/activities/activities.css", "utf8");
     expect(css).toMatch(/@media \(pointer: coarse\) \{ \.learning-activity \.learning-activity-ctl \{ min-height: 44px; \} \}/);
+  });
+});
+describe("DS5 — the listings of the activities", () => {
+  const line = "    int k = 0;   // k يعدّ الدورات";
+  const code = "static int F(int n)\n{\n" + line + "\n    return k;\n}";
+  const base = { id: "a", origin: "teacher-enrichment", version: 1, title: "نشاط" } as const;
+  const sim = (simulationType: string, config: Record<string, unknown>) => ({ ...base, type: "simulation", simulationType, capabilities: { interactive: true }, config }) as SimulationBlock;
+  const isolated = () => [...document.querySelectorAll(".learning-trace-linecode")].find(l => l.textContent === line)?.querySelector("bdi")?.textContent;
+  it("the trace isolates an Arabic comment's words", async () => {
+    render(<LearningActivityHost courseId="DS" block={sim("ds-trace", { code, out: "", steps: [{ l: 1, n: "تبدأ العملية `F`.", o: 0, f: [{ name: "F", vars: [] }], h: [] }] })} />);
+    await waitFor(() => expect(isolated()).toBe("k يعدّ الدورات"));
+  });
+  it("the growth chart's programs do too", async () => {
+    render(<LearningActivityHost courseId="DS" block={sim("ds-growth", { what: "عدد الخطوات", ns: [2, 4, 8], series: [{ name: "حلقة", order: "O(n)", code, counts: [2, 4, 8] }] })} />);
+    await waitFor(() => expect(isolated()).toBe("k يعدّ الدورات"));
+  });
+  it("and the solution's code", async () => {
+    const block = { ...base, type: "guided", guidedType: "ds-solution", capabilities: { interactive: true }, steps: [{ id: "s", text: [{ text: "نعدّ." }] }], config: { code } } as unknown as GuidedBlock;
+    const { container } = render(<LearningActivityHost courseId="DS" block={block} />);
+    fireEvent.click(await waitFor(() => { const b = container.querySelector(".learning-ds-solution-btn"); if (!b) throw new Error("not yet"); return b; }));
+    await waitFor(() => expect(isolated()).toBe("k يعدّ الدورات"));
+  });
+  it("a negative number among Arabic words keeps its sign on its left; a subtraction and a sign typed after stay as they are", () => {
+    const signs = (l: string) => [...html(l).querySelectorAll('bdi bdi[dir="ltr"]')].map(b => b.textContent);
+    expect(signs("return -1; // ارتفاع شجرة فارغة -1")).toEqual(["-1"]);
+    expect(signs("// القيم (-2) و -100")).toEqual(["-2", "-100"]);
+    expect(signs("// الحدّ n-1 ثم 1- في النهاية")).toEqual([]);
+  });
+  it("a mark never leaves its code, and a result is never cut inside a word", () => {
+    expect(css).toMatch(/\.learning-ds-codeend\{ white-space:nowrap; \}/);
+    expect(css).toMatch(/\.learning-ds-tests \.learning-ds-code\{ overflow-wrap:break-word; \}/);
+  });
+});
+describe("DS5 — the words of the drawings", () => {
+  it("no word is under 11 px at the smallest scale of a drawing", () => {
+    for (const c of ["learning-ds-value", "learning-ds-name", "learning-ds-tag", "learning-ds-null", "learning-ds-order"]) {
+      const size = Number(new RegExp("\\." + c + "(?:, \\.[\\w-]+)?\\{[^}]*font-size:(\\d+)px").exec(css)![1]);
+      expect(size * MIN_SCALE, c).toBeGreaterThanOrEqual(11);
+    }
+    const tick = Number(/\.ds-growth-tick[^{]*\{[^}]*font-size:(\d+)px/.exec(css)![1]), min = Number(/\.ds-growth-svg\{ min-width:(\d+)px/.exec(css)![1]);
+    expect((tick * min) / 560).toBeGreaterThanOrEqual(11);
+  });
+  it("a name wider than what it stands under is inside the canvas; a short one changes nothing", () => {
+    const long = "OperationsStackOfTheWholeProgram", labels = [{ name: long }];
+    const draw = (l: { name: string }[]) => [
+      <StackDrawing key="s" items={[]} labels={l} />, <QueueDrawing key="q" items={["1"]} labels={l} />,
+      <RowDrawing key="r" kind="array" type="int[]" items={["1"]} indexed labels={l} />,
+      <RowDrawing key="m" kind="array" type="int[]" items={["1"]} indexed marks={[{ name: l[0].name, at: 0 }]} />,
+      <ChainDrawing key="c" cells={[{ key: 1, v: "1", labels: l }]} />, <TreeDrawing key="t" cells={[{ key: 1, v: "1", x: 0, depth: 0, parent: null, labels: l }]} />];
+    for (const d of draw(labels)) {
+      const svg = render(d).container.querySelector("svg")!, [x0, , w] = svg.getAttribute("viewBox")!.split(" ").map(Number);
+      const found = [...svg.querySelectorAll("text")].filter(t => t.textContent === long);
+      expect(found.length).toBeGreaterThan(0);
+      for (const t of found) {
+        const x = Number(t.getAttribute("x")), half = (long.length * 8.4) / 2;
+        expect(x - half, d.key!).toBeGreaterThanOrEqual(x0);
+        expect(x + half, d.key!).toBeLessThanOrEqual(x0 + w);
+      }
+      expect(Number(svg.getAttribute("width"))).toBe(w);
+    }
+    for (const d of draw([{ name: "s" }])) expect(render(d).container.querySelector("svg")!.getAttribute("viewBox"), d.key!).toMatch(/^0 0 /);
   });
 });
