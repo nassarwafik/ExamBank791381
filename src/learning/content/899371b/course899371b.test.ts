@@ -152,6 +152,19 @@ describe("899371b — the bodies", () => {
   });
 });
 
+describe("899371b — an explanation never answers a later question of its page", () => {
+  it("a tracing page gives its whole trace with the later answer that depends on it, and loses none of it", async () => {
+    const said = (await loadAll()).flatMap(m => m.lessons.flatMap(l => l.pages.flatMap(p => p.blocks))).filter((b): b is Practice => b.type === "practice");
+    const of = (id: string) => splitSolution(said.find(b => b.id === id)!.question.feedback!.explanation!).text;
+    for (const [early, late, trace] of [["m01-l02-p01-b06", "m01-l02-p01-b07", "i = 5: 458"], ["m02-l02-p01-b06", "m02-l02-p01-b07", "i = 2: "], ["m03-l02-p01-b07", "m03-l02-p01-b08", "i = 6: "],
+      ["m04-l02-p01-b06", "m04-l02-p01-b08", "i = 2: "], ["m06-l02-p01-b08", "m06-l02-p01-b09", "i = 6: "], ["m08-l02-p01-b05", "m08-l02-p01-b10", "الدورة 2: "]]) {
+      expect(of(early), early).not.toContain(trace);
+      expect(of(late), late).toContain("التتبّع كاملًا:");
+      expect(of(late), late).toContain(trace);
+    }
+  });
+});
+
 describe("899371b — what the browser and the server are given", () => {
   it("a served body carries no right option, answer, accepted spelling or solution of a check — every check is judged by the server", async () => {
     for (const m of manifest.modules) {
