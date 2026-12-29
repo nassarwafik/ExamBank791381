@@ -222,7 +222,7 @@ const arp = flow(
     limits: "تُحفظ مدخلات ARP لمدّة محدودة، ولا تظهر المدّة هنا.",
   });
 
-const echo = (n: number, t: number, changed: string[] = [], sm = PC1, dm = R1L) => ({ message: "رزمة " + n, fields: packet(sm, dm, "192.168.1.10", "203.0.113.80", t, changed) });
+const echo = (n: number, t: number, changed: readonly string[] = [], sm = PC1, dm = R1L) => ({ message: "رزمة " + n, fields: packet(sm, dm, "192.168.1.10", "203.0.113.80", t, changed) });
 const tracert = flow(
   "m15-l02-p01-k01", "تتبّع الرزمة: كيف يكتشف tracert الطريق؟",
   "يرسل الأمر رزمًا بقيمة TTL تكبر واحدًا في كل مرّة. كل راوتر تنتهي عنده الرزمة يعرّف بنفسه.",
