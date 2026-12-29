@@ -228,7 +228,9 @@ function solutionBlocks(blocks, examPage = false) {
     if (start >= 0) for (let j = start; j < to; j++) if (!out.has(j)) out.set(j, "answerBeforeLabel");
   };
   blocks.forEach((b, i) => {
-    if (!b || typeof b !== "object") return;
+    // A revision block (added beside the page's own material, never a source) neither opens, continues nor closes a solution: the
+    // page's own blocks are read as if it were not there (NET2).
+    if (!b || typeof b !== "object" || b.revision === true) return;
     const cut = b.type === "text" ? solutionCut(blockText(b)) : -1;
     if (opensSolution(b) || cut === 0) {
       const window = b.type === "guided" && SOLUTION_WINDOWS.has(b.guidedType);
