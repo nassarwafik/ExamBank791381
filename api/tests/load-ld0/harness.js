@@ -390,9 +390,7 @@ async function runOnce(planInput, targetSpec = { storage: "memory" }, { runName 
     const got = status === 200 && body && body.stats ? { submitted: body.stats.submitted, finalized: body.stats.finalized, pendingReview: body.stats.pendingReview, average: body.stats.average ?? null, highest: body.stats.highest ?? null, lowest: body.stats.lowest ?? null } : null;
     if (!got || stableJson(got) !== stableJson(want)) { inv.teacherParity.mismatches++; finding("TEACHER_RESULTS_MISMATCH", { classId: t.classId, status, got, want }); }
   }
-  const a = inv.attempts;
-  inv.ok = a.duplicateAttempts === 0 && a.wrongAttemptNumber === 0 && a.idempotencyBroken === 0 && a.leftOpen === 0 && a.unexpectedDocuments === 0 && a.writtenWithoutStart === 0
-    && inv.lostSaves === 0 && inv.revisionJumps === 0 && inv.answerMismatch === 0 && inv.manufacturedZeros === 0 && inv.reviewNotHeld === 0 && inv.finalizedWrongScore === 0 && inv.teacherParity.mismatches === 0;
+  inv.ok = invariantsOk(inv);
 
   // Review Fix 1 (F5) — the run's outcome: the invariants AND no failure the student or the teacher would have SEEN (a failed open,
   // save, submit or page after the page's own retries, a refused start, a student who never started). The command line exits non-zero
@@ -419,7 +417,15 @@ async function runOnce(planInput, targetSpec = { storage: "memory" }, { runName 
   };
 }
 
+/** True when no invariant counter is violated: EVERY counter of the invariants object takes part (the smoke test sets each one alone
+ *  and expects false). */
+function invariantsOk(inv) {
+  const a = inv.attempts;
+  return a.duplicateAttempts === 0 && a.wrongAttemptNumber === 0 && a.idempotencyBroken === 0 && a.leftOpen === 0 && a.unexpectedDocuments === 0 && a.writtenWithoutStart === 0
+    && inv.lostSaves === 0 && inv.revisionJumps === 0 && inv.answerMismatch === 0 && inv.manufacturedZeros === 0 && inv.reviewNotHeld === 0 && inv.finalizedWrongScore === 0 && inv.teacherParity.mismatches === 0;
+}
+
 /** Totals of a tally list (helper for report.js). */
 function sumTallies(list) { return list.reduce((acc, t) => addTally(acc, t), emptyTally()); }
 
-module.exports = { CLIENT, OPS, STUDENT_OPS, LOGICAL_OPS, runOnce, sumTallies, seedDocs };
+module.exports = { CLIENT, OPS, STUDENT_OPS, LOGICAL_OPS, runOnce, invariantsOk, sumTallies, seedDocs };
