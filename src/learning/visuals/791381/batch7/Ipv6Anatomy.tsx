@@ -16,7 +16,7 @@ export default function Ipv6Anatomy(svg: LearningVisualProps) {
       <g data-proto="ipv6">
         <Start x={8} y={72} s={14}>IPv6</Start>
         <Box c="seg is-v6" x={8} y={84} w={344} h={30} r={5} />
-        {[94, 266].map(x => <Line key={x} c="divider" x1={x} y1={84} x2={x} y2={114} style={{ stroke: "var(--eb-info)" }} />)}
+        {[94, 180, 266].map(x => <Line key={x} c="divider" x1={x} y1={84} x2={x} y2={x === 180 ? 91 : 114} style={{ stroke: "var(--eb-info)" }} />)}
         <Mid x={180} y={99}>128 بت = 4 مرات 32</Mid>
       </g>
       <Mid c="caption-svg" x={180} y={138} s={13}>‏يُكتب بالميزان السادس عشر Hexadecimal</Mid>
