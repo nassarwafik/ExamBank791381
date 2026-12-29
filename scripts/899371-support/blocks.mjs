@@ -22,9 +22,26 @@ const text = md => enr({ type: "text", spans: spans(md) });
 const heading = (t, level = 3) => enr({ type: "heading", level, text: plain(t) });
 const code = c => enr({ type: "code", language: "csharp", dir: "ltr", code: dedent(c) });
 const list = (items, variant) => enr({ type: "list", variant, items: items.map((t, i) => ({ id: "i" + (i + 1), text: spans(t) })) });
-const table = (headers, rows, dirs, caption) => enr({ type: "table", ...(caption ? { caption: plain(caption) } : {}), headers, rows, columnDirs: dirs });
+/** A table head that is code (no Arabic letter, a sign beside a name) keeps its left-to-right order in the right-to-left head: «GetName()», not «()GetName». */
+const head = h => (/[\u0600-\u06FF]/.test(h) || /^\w*$/.test(h) ? h : "\u2066" + h + "\u2069");
+const table = (headers, rows, dirs, caption) => enr({ type: "table", ...(caption ? { caption: plain(caption) } : {}), headers: headers.map(head), rows, columnDirs: dirs });
 const output = out => enr({ type: "code", language: "text", dir: "ltr", code: out });
 const fence = c => "```csharp\n" + dedent(c) + "\n```";
+
+/** «راجع الكود الذي كتبته», by chapter: what to look for in one's own program. It comes with the worked program, after the answer. */
+const REVIEW = {
+  m01: ["كل متغيّر عُرّف بنوع يناسب قيمته.", "كل أمر ينتهي بفاصلة منقوطة.", "النصّ بين علامتين مزدوجتين، والمتغيّر بلا علامات."],
+  m02: ["القوسان يحدّدان ما يُحسب أوّلًا.", "القسمة بين عددين صحيحين مقصودة، أو أحد العددين `double`.", "المقارنة بعلامتين `==`، والحفظ بعلامة واحدة."],
+  m03: ["اسم الدالّة يبدأ بـ `Math.`، والحروف الكبيرة في مكانها.", "ناتج الدالّة محفوظ في متغيّر أو مطبوع.", "النوع يناسب الناتج: `Math.Sqrt` و`Math.Pow` تعيدان `double`."],
+  m04: ["كل حدّ في السؤال له شرط، مع `=` أو بدونه كما كُتب.", "كل قيمة تصل إلى فرع واحد فقط.", "جرّبت القيم التي تقع على الحدود."],
+  m05: ["الحلقة تبدأ وتنتهي في المكان الصحيح، لا قبله ولا بعده بواحد.", "العدّاد والمجمّع معرّفان قبل الحلقة.", "الطباعة الأخيرة بعد الحلقة، لا داخلها."],
+  m06: ["شيء ما يتغيّر داخل الحلقة، فتتوقّف في النهاية.", "القيمة الخاصّة التي تنهي الاستقبال لا تدخل في الحساب.", "العدّاد والمجمّع معرّفان قبل الحلقة."],
+  m07: ["رأس العمليّة مطابق للسؤال: الاسم، ونوع القيمة المعادة، والبارامترات بالترتيب.", "كل طريق في العمليّة يصل إلى `return`.", "`Main` يستعمل القيمة المعادة، ولا يحسبها من جديد."],
+  m08: ["الحلقة تمرّ من 0 حتى `s.Length - 1`.", "الرمز بين علامتين مفردتين، والنصّ بين علامتين مزدوجتين.", "النصّ الجديد محفوظ، لأنّ النصّ الأصلي لا يتغيّر."],
+  m09: ["الحلقة لا تخرج من المصفوفة، حتى عند فحص `a[i + 1]`.", "الأكبر أو الأصغر يبدأ من `a[0]`.", "`i` هو المكان، و`a[i]` هو القيمة."],
+  m10: ["الصفوف من `GetLength(0)` والأعمدة من `GetLength(1)`.", "المؤشّر الأوّل للصفّ والثاني للعمود، في كل سطر.", "المجمّع الخاصّ بصفّ واحد يعود إلى 0 في بداية كل صفّ."],
+  m11: ["الصفات `private`، والوصول إليها بعمليّات عامّة.", "العمليّة البنّاءة باسم الفئة، بلا نوع إعادة.", "أنشأت المصفوفة، وأنشأت كل كائن فيها، قبل استعماله."],
+};
 
 /** Seeded order that is never the authored one. */
 function shuffled(n, seed) {
@@ -40,8 +57,8 @@ export function exercise(it, seed) {
   if (!TYPES[it.type]) throw new Error(seed + ": unknown type " + it.type);
   if (!it.why?.trim() || (it.hints?.length !== 2)) throw new Error(seed + ": an exercise needs its explanation and two hints");
   const shown = it.code ? [code(it.code)] : [];
-  if (it.type === "trace") return [text(it.ask), ...shown, enr({ type: "practice-table", studyEligible: false, headers: it.headers, rows: it.rows.map(r => r.map(c => (typeof c === "string" ? c : { kind: "select", options: c.options, key: c.key }))), columnDirs: it.headers.map(() => "ltr"), feedback: { hints: it.hints.map(plain), explanation: plain(dedent(it.why)) } })];
-  const solution = it.solution ? "\n\n### الحل المقترح: برنامج كامل\n" + plain(it.solution.idea) + "\n" + fence(it.solution.code) : "";
+  if (it.type === "trace") return [text(it.ask), ...shown, enr({ type: "practice-table", studyEligible: false, headers: it.headers.map(head), rows: it.rows.map(r => r.map(c => (typeof c === "string" ? c : { kind: "select", options: c.options, key: c.key }))), columnDirs: it.headers.map(() => "ltr"), feedback: { hints: it.hints.map(plain), explanation: plain(dedent(it.why)) } })];
+  const solution = it.solution ? "\n\n### الحل المقترح: برنامج كامل\n" + plain(it.solution.idea) + "\n" + fence(it.solution.code) + "\n\n### راجع الكود الذي كتبته\n" + REVIEW[seed.slice(0, 3)].map((r, i) => (i + 1) + ". " + plain(r)).join("\n") : "";
   const feedback = { incorrectFeedback: plain(it.wrong ?? "راجع التلميح، ثم حاول مرّة أخرى."), hints: it.hints.map(plain), explanation: plain(dedent(it.why)) + solution };
   const prompt = plain(it.ask);
   let question;

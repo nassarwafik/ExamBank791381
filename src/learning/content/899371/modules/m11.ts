@@ -2776,8 +2776,8 @@ const m11: ContentModule = {
               "caption": "جدول المتابعة",
               "headers": [
                 "n",
-                "people + n > seats",
-                "Board(n)",
+                "⁦people + n > seats⁩",
+                "⁦Board(n)⁩",
                 "people"
               ],
               "rows": [
@@ -3069,9 +3069,9 @@ const m11: ContentModule = {
               "caption": "الأطوال في ثلاث خطوات: بعد المقارنة، ثم بعد نموّ النبتة التي عادت، ثم بعد نموّ النبتة الأولى",
               "headers": [
                 "step",
-                "a.GetHeight()",
-                "b.GetHeight()",
-                "c.GetHeight()"
+                "⁦a.GetHeight()⁩",
+                "⁦b.GetHeight()⁩",
+                "⁦c.GetHeight()⁩"
               ],
               "rows": [
                 [
@@ -3380,9 +3380,9 @@ const m11: ContentModule = {
               "caption": "المرور الثاني: قيمة k في نهاية كلّ دورة",
               "headers": [
                 "i",
-                "GetName()",
-                "GetHours()",
-                "HasCertificate()",
+                "⁦GetName()⁩",
+                "⁦GetHours()⁩",
+                "⁦HasCertificate()⁩",
                 "k"
               ],
               "rows": [
@@ -7642,7 +7642,7 @@ const m11: ContentModule = {
                     "الفحص الذي يمنع طولًا سالبًا يُكتب داخل ⁦Burn⁩، لا في ⁦Main⁩.",
                     "في الحلقة نحتاج إلى ⁦new⁩ لكلّ خانة قبل أن نستدعي ⁦Burn⁩ عليها."
                   ],
-                  "explanation": "كلّ شمعة تعرف طولها، والعمليّة ⁦Burn⁩ تحمي الحقل من القيم السالبة. كلّ شمعة تفقد 8 سنتيمترات، وتبقى أربع شموع فقط لها طول أكبر من 0، ومجموعها 10.\n\n### الحل المقترح: برنامج كامل\nفئة تحمي حقلها، ثم مصفوفة كائنات نملؤها ونمرّ عليها.\n```csharp\nclass Candle\n{\n    private int height;\n    public Candle(int height)\n    {\n        this.height = height;\n    }\n    public void Burn(int hours)\n    {\n        height -= hours * 2;\n        if (height < 0)\n            height = 0;\n    }\n    public int GetHeight()\n    {\n        return height;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Candle[] arr = new Candle[10];\n        int sum = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            arr[i] = new Candle(i * 7 % 10 + 3);\n            arr[i].Burn(4);\n            sum += arr[i].GetHeight();\n        }\n        Console.WriteLine(sum);\n    }\n}\n```"
+                  "explanation": "كلّ شمعة تعرف طولها، والعمليّة ⁦Burn⁩ تحمي الحقل من القيم السالبة. كلّ شمعة تفقد 8 سنتيمترات، وتبقى أربع شموع فقط لها طول أكبر من 0، ومجموعها 10.\n\n### الحل المقترح: برنامج كامل\nفئة تحمي حقلها، ثم مصفوفة كائنات نملؤها ونمرّ عليها.\n```csharp\nclass Candle\n{\n    private int height;\n    public Candle(int height)\n    {\n        this.height = height;\n    }\n    public void Burn(int hours)\n    {\n        height -= hours * 2;\n        if (height < 0)\n            height = 0;\n    }\n    public int GetHeight()\n    {\n        return height;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Candle[] arr = new Candle[10];\n        int sum = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            arr[i] = new Candle(i * 7 % 10 + 3);\n            arr[i].Burn(4);\n            sum += arr[i].GetHeight();\n        }\n        Console.WriteLine(sum);\n    }\n}\n```\n\n### راجع الكود الذي كتبته\n1. الصفات ⁦private⁩، والوصول إليها بعمليّات عامّة.\n2. العمليّة البنّاءة باسم الفئة، بلا نوع إعادة.\n3. أنشأت المصفوفة، وأنشأت كل كائن فيها، قبل استعماله."
                 }
               },
               "reviewPageId": "899371-m11-l01-p03"
@@ -7854,7 +7854,7 @@ const m11: ContentModule = {
                     "في ⁦Add⁩ ثلاث خطوات بالترتيب: هل القائمة ممتلئة؟ هل الاسم موجود؟ ثم الإضافة.",
                     "عند البحث عن الاسم وعند الجمع، مرّ حتى ⁦count⁩ فقط، لا حتى طول المصفوفة."
                   ],
-                  "explanation": "الأغنية الثالثة مرفوضة لأنّ الاسم ⁦A⁩ موجود. بعد إضافة ⁦D⁩ تصبح في القائمة 4 أغانٍ وتمتلئ، فتُرفض ⁦E⁩. يبقى مجموع ⁦A⁩ و ⁦B⁩ و ⁦C⁩ و ⁦D⁩، وهو 770.\n\n### الحل المقترح: برنامج كامل\nفئتان: الأغنية تحفظ بياناتها، والقائمة تحفظ المصفوفة والعدّاد وتفحص قبل الإضافة.\n```csharp\nclass Song\n{\n    private string title;\n    private int seconds;\n    public Song(string title, int seconds)\n    {\n        this.title = title;\n        this.seconds = seconds;\n    }\n    public string GetTitle() { return title; }\n    public int GetSeconds() { return seconds; }\n}\nclass Playlist\n{\n    private Song[] songs;\n    private int count;\n    public Playlist(int max)\n    {\n        songs = new Song[max];\n        count = 0;\n    }\n    public bool Add(Song s)\n    {\n        if (count == songs.Length)\n            return false;\n        for (int i = 0; i < count; i++)\n            if (songs[i].GetTitle() == s.GetTitle())\n                return false;\n        songs[count] = s;\n        count++;\n        return true;\n    }\n    public int Total()\n    {\n        int sum = 0;\n        for (int i = 0; i < count; i++)\n            sum += songs[i].GetSeconds();\n        return sum;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Playlist p = new Playlist(4);\n        p.Add(new Song(\"A\", 200));\n        p.Add(new Song(\"B\", 150));\n        p.Add(new Song(\"A\", 90));\n        p.Add(new Song(\"C\", 240));\n        p.Add(new Song(\"D\", 180));\n        p.Add(new Song(\"E\", 300));\n        Console.WriteLine(p.Total());\n    }\n}\n```"
+                  "explanation": "الأغنية الثالثة مرفوضة لأنّ الاسم ⁦A⁩ موجود. بعد إضافة ⁦D⁩ تصبح في القائمة 4 أغانٍ وتمتلئ، فتُرفض ⁦E⁩. يبقى مجموع ⁦A⁩ و ⁦B⁩ و ⁦C⁩ و ⁦D⁩، وهو 770.\n\n### الحل المقترح: برنامج كامل\nفئتان: الأغنية تحفظ بياناتها، والقائمة تحفظ المصفوفة والعدّاد وتفحص قبل الإضافة.\n```csharp\nclass Song\n{\n    private string title;\n    private int seconds;\n    public Song(string title, int seconds)\n    {\n        this.title = title;\n        this.seconds = seconds;\n    }\n    public string GetTitle() { return title; }\n    public int GetSeconds() { return seconds; }\n}\nclass Playlist\n{\n    private Song[] songs;\n    private int count;\n    public Playlist(int max)\n    {\n        songs = new Song[max];\n        count = 0;\n    }\n    public bool Add(Song s)\n    {\n        if (count == songs.Length)\n            return false;\n        for (int i = 0; i < count; i++)\n            if (songs[i].GetTitle() == s.GetTitle())\n                return false;\n        songs[count] = s;\n        count++;\n        return true;\n    }\n    public int Total()\n    {\n        int sum = 0;\n        for (int i = 0; i < count; i++)\n            sum += songs[i].GetSeconds();\n        return sum;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Playlist p = new Playlist(4);\n        p.Add(new Song(\"A\", 200));\n        p.Add(new Song(\"B\", 150));\n        p.Add(new Song(\"A\", 90));\n        p.Add(new Song(\"C\", 240));\n        p.Add(new Song(\"D\", 180));\n        p.Add(new Song(\"E\", 300));\n        Console.WriteLine(p.Total());\n    }\n}\n```\n\n### راجع الكود الذي كتبته\n1. الصفات ⁦private⁩، والوصول إليها بعمليّات عامّة.\n2. العمليّة البنّاءة باسم الفئة، بلا نوع إعادة.\n3. أنشأت المصفوفة، وأنشأت كل كائن فيها، قبل استعماله."
                 }
               },
               "reviewPageId": "899371-m11-l01-p03"

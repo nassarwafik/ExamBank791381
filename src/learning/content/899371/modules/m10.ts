@@ -3595,7 +3595,7 @@ const m10: ContentModule = {
               "headers": [
                 "i",
                 "j",
-                "t[i, j]",
+                "⁦t[i, j]⁩",
                 "max",
                 "row",
                 "col"
@@ -3918,7 +3918,7 @@ const m10: ContentModule = {
               "caption": "جدول متابعة العمليّة CountStable عندما الحدّ 5",
               "headers": [
                 "i",
-                "Range(t, i)",
+                "⁦Range(t, i)⁩",
                 "count"
               ],
               "rows": [
@@ -7431,7 +7431,7 @@ const m10: ContentModule = {
                     "العمليّة تعالج عمودًا واحدًا: رقم العمود ثابت، ورقم الصفّ يتغيّر.",
                     "في ⁦Main⁩ حلقة على الأعمدة تستدعي العمليّة مرّة لكلّ عمود، وتجمع ما تعيده."
                   ],
-                  "explanation": "تبدأ العمليّة بـ ⁦mat[0, col]⁩ ثم تمرّ على الصفوف. في ⁦Main⁩ نستدعيها 6 مرّات، مرّة لكلّ عمود، ونجمع النتائج.\n\n### الحل المقترح: برنامج كامل\nعمليّة لعمود واحد، وحلقة في البرنامج الرئيسيّ تستدعيها لكلّ عمود.\n```csharp\nstatic int MaxInColumn(int[,] mat, int col)\n{\n    int max = mat[0, col];\n    for (int i = 1; i < mat.GetLength(0); i++)\n        if (mat[i, col] > max)\n            max = mat[i, col];\n    return max;\n}\nstatic void Main()\n{\n    int[,] mat = new int[5, 6];\n    for (int i = 0; i < mat.GetLength(0); i++)\n        for (int j = 0; j < mat.GetLength(1); j++)\n            mat[i, j] = (i * 7 + j * 5) % 11;\n    int sum = 0;\n    for (int j = 0; j < mat.GetLength(1); j++)\n        sum += MaxInColumn(mat, j);\n    Console.WriteLine(sum);\n}\n```"
+                  "explanation": "تبدأ العمليّة بـ ⁦mat[0, col]⁩ ثم تمرّ على الصفوف. في ⁦Main⁩ نستدعيها 6 مرّات، مرّة لكلّ عمود، ونجمع النتائج.\n\n### الحل المقترح: برنامج كامل\nعمليّة لعمود واحد، وحلقة في البرنامج الرئيسيّ تستدعيها لكلّ عمود.\n```csharp\nstatic int MaxInColumn(int[,] mat, int col)\n{\n    int max = mat[0, col];\n    for (int i = 1; i < mat.GetLength(0); i++)\n        if (mat[i, col] > max)\n            max = mat[i, col];\n    return max;\n}\nstatic void Main()\n{\n    int[,] mat = new int[5, 6];\n    for (int i = 0; i < mat.GetLength(0); i++)\n        for (int j = 0; j < mat.GetLength(1); j++)\n            mat[i, j] = (i * 7 + j * 5) % 11;\n    int sum = 0;\n    for (int j = 0; j < mat.GetLength(1); j++)\n        sum += MaxInColumn(mat, j);\n    Console.WriteLine(sum);\n}\n```\n\n### راجع الكود الذي كتبته\n1. الصفوف من ⁦GetLength(0)⁩ والأعمدة من ⁦GetLength(1)⁩.\n2. المؤشّر الأوّل للصفّ والثاني للعمود، في كل سطر.\n3. المجمّع الخاصّ بصفّ واحد يعود إلى 0 في بداية كل صفّ."
                 }
               },
               "reviewPageId": "899371-m10-l01-p02"
@@ -7590,7 +7590,7 @@ const m10: ContentModule = {
                     "استعمل عدّادًا للمقاعد المتجاورة: يزيد عند مقعد فارغ، ويعود إلى 0 عند مقعد محجوز.",
                     "عندما يصل العدّاد إلى ⁦k⁩ نعرف الجواب، ولا حاجة إلى إكمال الصفّ."
                   ],
-                  "explanation": "العدّاد ⁦free⁩ يحسب طول التتابع الحاليّ فقط، لذلك يعود إلى 0 عند كلّ مقعد محجوز. إذا وصل إلى ⁦k⁩ نعيد ⁦true⁩ فورًا. نستدعي العمليّة لكلّ صفّ ونعدّ الصفوف المناسبة. النتيجة 5.\n\n### الحل المقترح: برنامج كامل\nعمليّة تبحث عن تتابع في صفّ واحد، وبرنامج رئيسيّ يبني القاعة ويعدّ الصفوف.\n```csharp\nstatic bool HasRoom(char[,] hall, int row, int k)\n{\n    int free = 0;\n    for (int j = 0; j < hall.GetLength(1); j++)\n    {\n        if (hall[row, j] == '.')\n            free++;\n        else\n            free = 0;\n        if (free == k)\n            return true;\n    }\n    return false;\n}\nstatic void Main()\n{\n    char[,] hall = new char[8, 10];\n    for (int i = 0; i < hall.GetLength(0); i++)\n        for (int j = 0; j < hall.GetLength(1); j++)\n            if ((i * 3 + j * j) % 7 < 2)\n                hall[i, j] = 'X';\n            else\n                hall[i, j] = '.';\n    int count = 0;\n    for (int i = 0; i < hall.GetLength(0); i++)\n        if (HasRoom(hall, i, 4))\n            count++;\n    Console.WriteLine(count);\n}\n```"
+                  "explanation": "العدّاد ⁦free⁩ يحسب طول التتابع الحاليّ فقط، لذلك يعود إلى 0 عند كلّ مقعد محجوز. إذا وصل إلى ⁦k⁩ نعيد ⁦true⁩ فورًا. نستدعي العمليّة لكلّ صفّ ونعدّ الصفوف المناسبة. النتيجة 5.\n\n### الحل المقترح: برنامج كامل\nعمليّة تبحث عن تتابع في صفّ واحد، وبرنامج رئيسيّ يبني القاعة ويعدّ الصفوف.\n```csharp\nstatic bool HasRoom(char[,] hall, int row, int k)\n{\n    int free = 0;\n    for (int j = 0; j < hall.GetLength(1); j++)\n    {\n        if (hall[row, j] == '.')\n            free++;\n        else\n            free = 0;\n        if (free == k)\n            return true;\n    }\n    return false;\n}\nstatic void Main()\n{\n    char[,] hall = new char[8, 10];\n    for (int i = 0; i < hall.GetLength(0); i++)\n        for (int j = 0; j < hall.GetLength(1); j++)\n            if ((i * 3 + j * j) % 7 < 2)\n                hall[i, j] = 'X';\n            else\n                hall[i, j] = '.';\n    int count = 0;\n    for (int i = 0; i < hall.GetLength(0); i++)\n        if (HasRoom(hall, i, 4))\n            count++;\n    Console.WriteLine(count);\n}\n```\n\n### راجع الكود الذي كتبته\n1. الصفوف من ⁦GetLength(0)⁩ والأعمدة من ⁦GetLength(1)⁩.\n2. المؤشّر الأوّل للصفّ والثاني للعمود، في كل سطر.\n3. المجمّع الخاصّ بصفّ واحد يعود إلى 0 في بداية كل صفّ."
                 }
               },
               "reviewPageId": "899371-m10-l01-p02"

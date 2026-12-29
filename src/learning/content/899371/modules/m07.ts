@@ -2887,7 +2887,7 @@ const m07: ContentModule = {
               "headers": [
                 "i",
                 "w",
-                "IsAllowed(w)",
+                "⁦IsAllowed(w)⁩",
                 "count"
               ],
               "rows": [
@@ -7675,7 +7675,7 @@ const m07: ContentModule = {
                     "كم جوابًا ممكنًا لهذه العمليّة؟ ابدأ بالحالة التي تتساوى فيها الأعداد كلّها.",
                     "بعد أن تستبعد الحالة الأولى، يكفي أن تجد زوجًا واحدًا متساويًا. كم زوجًا يجب أن تفحص؟"
                   ],
-                  "explanation": "نفحص التساوي الكامل أوّلًا ونعيد 1. ثم نفحص الأزواج الثلاثة ونعيد 2. وإلّا نعيد 3. يوجد 6 رميات فيها قيمة واحدة، و 90 رمية فيها قيمتان، و 120 رمية فيها ثلاث قيم. المجموع ⁦6 * 1 + 90 * 2 + 120 * 3 = 546⁩.\n\n### الحل المقترح: برنامج كامل\nعمليّة من ثلاث حالات، وثلاث حلقات متداخلة تستدعيها.\n```csharp\nstatic int Different(int a, int b, int c)\n{\n    if (a == b && b == c)\n        return 1;\n    if (a == b || b == c || a == c)\n        return 2;\n    return 3;\n}\nstatic void Main()\n{\n    int sum = 0;\n    for (int a = 1; a <= 6; a++)\n        for (int b = 1; b <= 6; b++)\n            for (int c = 1; c <= 6; c++)\n                sum += Different(a, b, c);\n    Console.WriteLine(sum);\n}\n```"
+                  "explanation": "نفحص التساوي الكامل أوّلًا ونعيد 1. ثم نفحص الأزواج الثلاثة ونعيد 2. وإلّا نعيد 3. يوجد 6 رميات فيها قيمة واحدة، و 90 رمية فيها قيمتان، و 120 رمية فيها ثلاث قيم. المجموع ⁦6 * 1 + 90 * 2 + 120 * 3 = 546⁩.\n\n### الحل المقترح: برنامج كامل\nعمليّة من ثلاث حالات، وثلاث حلقات متداخلة تستدعيها.\n```csharp\nstatic int Different(int a, int b, int c)\n{\n    if (a == b && b == c)\n        return 1;\n    if (a == b || b == c || a == c)\n        return 2;\n    return 3;\n}\nstatic void Main()\n{\n    int sum = 0;\n    for (int a = 1; a <= 6; a++)\n        for (int b = 1; b <= 6; b++)\n            for (int c = 1; c <= 6; c++)\n                sum += Different(a, b, c);\n    Console.WriteLine(sum);\n}\n```\n\n### راجع الكود الذي كتبته\n1. رأس العمليّة مطابق للسؤال: الاسم، ونوع القيمة المعادة، والبارامترات بالترتيب.\n2. كل طريق في العمليّة يصل إلى ⁦return⁩.\n3. ⁦Main⁩ يستعمل القيمة المعادة، ولا يحسبها من جديد."
                 }
               },
               "reviewPageId": "899371-m07-l01-p04"
@@ -7834,7 +7834,7 @@ const m07: ContentModule = {
                     "ابدأ بالعمليّتين الصغيرتين، وجرّب كلّ واحدة وحدها على العدد 24.",
                     "عمليّة ⁦IsMatch⁩ لا تحتاج إلى حلقة. تحتاج إلى استدعاءين وشرطين."
                   ],
-                  "explanation": "كلّ عمليّة تنفّذ شيئًا واحدًا. العمليّتان الصغيرتان تغيّران نسخة من العدد، فيبقى ⁦num⁩ سليمًا داخل ⁦IsMatch⁩، ونستطيع أن نقسمه بعد الاستدعاءين. الحلقة في ⁦Main⁩ تمرّ على الأعداد وتعدّ. النتيجة 152.\n\n### الحل المقترح: برنامج كامل\nثلاث عمليّات صغيرة، وحلقة واحدة في ⁦Main⁩.\n```csharp\nstatic int Digits(int num)\n{\n    int count = 0;\n    while (num > 0)\n    {\n        count++;\n        num /= 10;\n    }\n    return count;\n}\nstatic int DigitSum(int num)\n{\n    int sum = 0;\n    while (num > 0)\n    {\n        sum += num % 10;\n        num /= 10;\n    }\n    return sum;\n}\nstatic bool IsMatch(int num)\n{\n    return num % Digits(num) == 0 && num % DigitSum(num) == 0;\n}\nstatic void Main()\n{\n    int total = 0;\n    for (int i = 1; i <= 1000; i++)\n        if (IsMatch(i))\n            total++;\n    Console.WriteLine(total);\n}\n```"
+                  "explanation": "كلّ عمليّة تنفّذ شيئًا واحدًا. العمليّتان الصغيرتان تغيّران نسخة من العدد، فيبقى ⁦num⁩ سليمًا داخل ⁦IsMatch⁩، ونستطيع أن نقسمه بعد الاستدعاءين. الحلقة في ⁦Main⁩ تمرّ على الأعداد وتعدّ. النتيجة 152.\n\n### الحل المقترح: برنامج كامل\nثلاث عمليّات صغيرة، وحلقة واحدة في ⁦Main⁩.\n```csharp\nstatic int Digits(int num)\n{\n    int count = 0;\n    while (num > 0)\n    {\n        count++;\n        num /= 10;\n    }\n    return count;\n}\nstatic int DigitSum(int num)\n{\n    int sum = 0;\n    while (num > 0)\n    {\n        sum += num % 10;\n        num /= 10;\n    }\n    return sum;\n}\nstatic bool IsMatch(int num)\n{\n    return num % Digits(num) == 0 && num % DigitSum(num) == 0;\n}\nstatic void Main()\n{\n    int total = 0;\n    for (int i = 1; i <= 1000; i++)\n        if (IsMatch(i))\n            total++;\n    Console.WriteLine(total);\n}\n```\n\n### راجع الكود الذي كتبته\n1. رأس العمليّة مطابق للسؤال: الاسم، ونوع القيمة المعادة، والبارامترات بالترتيب.\n2. كل طريق في العمليّة يصل إلى ⁦return⁩.\n3. ⁦Main⁩ يستعمل القيمة المعادة، ولا يحسبها من جديد."
                 }
               },
               "reviewPageId": "899371-m07-l01-p08"

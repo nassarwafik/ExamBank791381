@@ -3215,7 +3215,7 @@ const m08: ContentModule = {
               "type": "table",
               "caption": "قيم المتغيّرات بعد السطر الرابع",
               "headers": [
-                "s.Length",
+                "⁦s.Length⁩",
                 "at",
                 "user",
                 "site"
@@ -3452,7 +3452,7 @@ const m08: ContentModule = {
               "caption": "متابعة الاستدعاء الأوّل",
               "headers": [
                 "i",
-                "s[i]",
+                "⁦s[i]⁩",
                 "capitals",
                 "digits"
               ],
@@ -3752,9 +3752,9 @@ const m08: ContentModule = {
               "caption": "متابعة الكلمة الثانية: عند الدورة الثالثة تنتهي العمليّة",
               "headers": [
                 "i",
-                "s[i - 1]",
-                "s[i]",
-                "s[i] < s[i - 1]"
+                "⁦s[i - 1]⁩",
+                "⁦s[i]⁩",
+                "⁦s[i] < s[i - 1]⁩"
               ],
               "rows": [
                 [
@@ -5639,7 +5639,7 @@ const m08: ContentModule = {
               "studyEligible": false,
               "headers": [
                 "i",
-                "s[i]",
+                "⁦s[i]⁩",
                 "sum",
                 "r"
               ],
@@ -6033,7 +6033,7 @@ const m08: ContentModule = {
                     "التعبير ⁦s[i] - 'a'⁩ يعطي 0 للحرف ⁦a⁩. ماذا ينقص حتى نحصل على 1؟",
                     "تحتاج إلى مجمّع يبدأ من 0، وحلقة على كلّ الرموز، و ⁦return⁩ بعد الحلقة."
                   ],
-                  "explanation": "نحوّل كلّ حرف إلى ترتيبه بالتعبير ⁦s[i] - 'a' + 1⁩، ونجمع القيم في ⁦sum⁩. الكلمة ⁦keyboard⁩ قيمتها 81. جرّب العمليّة أوّلًا على ⁦bad⁩ لتتأكّد من أنّها تعيد 7.\n\n### الحل المقترح: برنامج كامل\nعمليّة فيها مجمّع وحلقة، وكلّ حرف يتحوّل إلى عدد من 1 حتى 26.\n```csharp\nstatic int WordValue(string s)\n{\n    int sum = 0;\n    for (int i = 0; i < s.Length; i++)\n        sum += s[i] - 'a' + 1;\n    return sum;\n}\nstatic void Main()\n{\n    Console.WriteLine(WordValue(\"bad\"));\n    Console.WriteLine(WordValue(\"keyboard\"));\n}\n```"
+                  "explanation": "نحوّل كلّ حرف إلى ترتيبه بالتعبير ⁦s[i] - 'a' + 1⁩، ونجمع القيم في ⁦sum⁩. الكلمة ⁦keyboard⁩ قيمتها 81. جرّب العمليّة أوّلًا على ⁦bad⁩ لتتأكّد من أنّها تعيد 7.\n\n### الحل المقترح: برنامج كامل\nعمليّة فيها مجمّع وحلقة، وكلّ حرف يتحوّل إلى عدد من 1 حتى 26.\n```csharp\nstatic int WordValue(string s)\n{\n    int sum = 0;\n    for (int i = 0; i < s.Length; i++)\n        sum += s[i] - 'a' + 1;\n    return sum;\n}\nstatic void Main()\n{\n    Console.WriteLine(WordValue(\"bad\"));\n    Console.WriteLine(WordValue(\"keyboard\"));\n}\n```\n\n### راجع الكود الذي كتبته\n1. الحلقة تمرّ من 0 حتى ⁦s.Length - 1⁩.\n2. الرمز بين علامتين مفردتين، والنصّ بين علامتين مزدوجتين.\n3. النصّ الجديد محفوظ، لأنّ النصّ الأصلي لا يتغيّر."
                 }
               },
               "reviewPageId": "899371-m08-l01-p06"
@@ -6157,8 +6157,8 @@ const m08: ContentModule = {
               "studyEligible": false,
               "headers": [
                 "i",
-                "s[i - 1]",
-                "s[i]",
+                "⁦s[i - 1]⁩",
+                "⁦s[i]⁩",
                 "run",
                 "best"
               ],
@@ -6292,7 +6292,7 @@ const m08: ContentModule = {
                     "البند أ حلقة وعدّاد. البند ب حلقة ثانية تستدعي العمليّة في كلّ دورة.",
                     "البارامتر الثاني من نوع ⁦char⁩، لذلك أرسل ⁦'7'⁩ بين علامتين مفردتين. ثم قارن النتيجة بـ 1."
                   ],
-                  "explanation": "لكلّ عدد نبني نصًّا، ونسأل العمليّة كم مرّة يظهر فيه ⁦'7'⁩. نزيد العدّاد فقط عندما تعيد العمليّة 1. النتيجة 225.\n\n### الحل المقترح: برنامج كامل\nعمليّة تعدّ رمزًا في نصّ، وبرنامج يستدعيها لكلّ عدد بعد تحويله إلى نصّ.\n```csharp\nstatic int CountChar(string s, char c)\n{\n    int count = 0;\n    for (int i = 0; i < s.Length; i++)\n        if (s[i] == c)\n            count++;\n    return count;\n}\nstatic void Main()\n{\n    int total = 0;\n    for (int num = 100; num <= 999; num++)\n    {\n        string text = \"\" + num;\n        if (CountChar(text, '7') == 1)\n            total++;\n    }\n    Console.WriteLine(total);\n}\n```"
+                  "explanation": "لكلّ عدد نبني نصًّا، ونسأل العمليّة كم مرّة يظهر فيه ⁦'7'⁩. نزيد العدّاد فقط عندما تعيد العمليّة 1. النتيجة 225.\n\n### الحل المقترح: برنامج كامل\nعمليّة تعدّ رمزًا في نصّ، وبرنامج يستدعيها لكلّ عدد بعد تحويله إلى نصّ.\n```csharp\nstatic int CountChar(string s, char c)\n{\n    int count = 0;\n    for (int i = 0; i < s.Length; i++)\n        if (s[i] == c)\n            count++;\n    return count;\n}\nstatic void Main()\n{\n    int total = 0;\n    for (int num = 100; num <= 999; num++)\n    {\n        string text = \"\" + num;\n        if (CountChar(text, '7') == 1)\n            total++;\n    }\n    Console.WriteLine(total);\n}\n```\n\n### راجع الكود الذي كتبته\n1. الحلقة تمرّ من 0 حتى ⁦s.Length - 1⁩.\n2. الرمز بين علامتين مفردتين، والنصّ بين علامتين مزدوجتين.\n3. النصّ الجديد محفوظ، لأنّ النصّ الأصلي لا يتغيّر."
                 }
               },
               "reviewPageId": "899371-m08-l01-p09"

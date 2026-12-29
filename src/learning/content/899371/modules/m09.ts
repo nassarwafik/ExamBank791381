@@ -3703,8 +3703,8 @@ const m09: ContentModule = {
               "caption": "متابعة الحلقة الثانية",
               "headers": [
                 "i",
-                "km[i]",
-                "km[i] > last",
+                "⁦km[i]⁩",
+                "⁦km[i] > last⁩",
                 "count"
               ],
               "rows": [
@@ -3926,11 +3926,11 @@ const m09: ContentModule = {
               "headers": [
                 "i",
                 "j",
-                "a[0]",
-                "a[1]",
-                "a[2]",
-                "a[3]",
-                "a[4]"
+                "⁦a[0]⁩",
+                "⁦a[1]⁩",
+                "⁦a[2]⁩",
+                "⁦a[3]⁩",
+                "⁦a[4]⁩"
               ],
               "rows": [
                 [
@@ -4229,8 +4229,8 @@ const m09: ContentModule = {
               "caption": "متابعة العمليّة الثانية: قيمة k في نهاية كلّ دورة",
               "headers": [
                 "i",
-                "a[i]",
-                "a[i] > limit",
+                "⁦a[i]⁩",
+                "⁦a[i] > limit⁩",
                 "k"
               ],
               "rows": [
@@ -6435,9 +6435,9 @@ const m09: ContentModule = {
               "studyEligible": false,
               "headers": [
                 "i",
-                "a[i]",
+                "⁦a[i]⁩",
                 "index",
-                "a[index]"
+                "⁦a[index]⁩"
               ],
               "rows": [
                 [
@@ -6845,7 +6845,7 @@ const m09: ContentModule = {
                     "العنصر الأوّل ليس قبله عنصر. من أين تبدأ حلقة العمليّة؟",
                     "قارن ⁦a[i]⁩ بـ ⁦a[i - 1]⁩، وزد العدّاد عندما يكون الأوّل أكبر."
                   ],
-                  "explanation": "تبدأ الحلقة من 1، لأنّ كلّ دورة تنظر إلى العنصر السابق. نستعمل ⁦>⁩ لا ⁦>=⁩، لأنّ المطلوب «أكبر». النتيجة 23.\n\n### الحل المقترح: برنامج كامل\nنملأ المصفوفة في ⁦Main⁩، والعمليّة تقارن كلّ عنصر بالسابق.\n```csharp\nstatic int CountUp(int[] a)\n{\n    int count = 0;\n    for (int i = 1; i < a.Length; i++)\n        if (a[i] > a[i - 1])\n            count++;\n    return count;\n}\nstatic void Main()\n{\n    int[] test = { 4, 6, 6, 9 };\n    Console.WriteLine(CountUp(test));\n    int[] a = new int[50];\n    for (int i = 0; i < a.Length; i++)\n        a[i] = i * i % 11;\n    Console.WriteLine(CountUp(a));\n}\n```"
+                  "explanation": "تبدأ الحلقة من 1، لأنّ كلّ دورة تنظر إلى العنصر السابق. نستعمل ⁦>⁩ لا ⁦>=⁩، لأنّ المطلوب «أكبر». النتيجة 23.\n\n### الحل المقترح: برنامج كامل\nنملأ المصفوفة في ⁦Main⁩، والعمليّة تقارن كلّ عنصر بالسابق.\n```csharp\nstatic int CountUp(int[] a)\n{\n    int count = 0;\n    for (int i = 1; i < a.Length; i++)\n        if (a[i] > a[i - 1])\n            count++;\n    return count;\n}\nstatic void Main()\n{\n    int[] test = { 4, 6, 6, 9 };\n    Console.WriteLine(CountUp(test));\n    int[] a = new int[50];\n    for (int i = 0; i < a.Length; i++)\n        a[i] = i * i % 11;\n    Console.WriteLine(CountUp(a));\n}\n```\n\n### راجع الكود الذي كتبته\n1. الحلقة لا تخرج من المصفوفة، حتى عند فحص ⁦a[i + 1]⁩.\n2. الأكبر أو الأصغر يبدأ من ⁦a[0]⁩.\n3. ⁦i⁩ هو المكان، و⁦a[i]⁩ هو القيمة."
                 }
               },
               "reviewPageId": "899371-m09-l01-p05"
@@ -6970,10 +6970,10 @@ const m09: ContentModule = {
               "headers": [
                 "i",
                 "pos",
-                "a[0]",
-                "a[1]",
-                "a[2]",
-                "a[3]"
+                "⁦a[0]⁩",
+                "⁦a[1]⁩",
+                "⁦a[2]⁩",
+                "⁦a[3]⁩"
               ],
               "rows": [
                 [
@@ -7092,10 +7092,10 @@ const m09: ContentModule = {
                 "feedback": {
                   "incorrectFeedback": "إذا توقّف البرنامج بخطأ، فقد خرج ⁦start + 2⁩ من الحدود. وإذا حصلت على 50، فقد وجدت أكبر يوم واحد، لا ثلاثة أيّام.",
                   "hints": [
-                    "ثلاثة العناصر هي ⁦a[start]⁩ و ⁦a[start + 1]⁩ و ⁦a[start + 2]⁩. ما آخر قيمة مسموحة لـ ⁦start⁩؟",
+                    "العناصر الثلاثة هي ⁦a[start]⁩ و ⁦a[start + 1]⁩ و ⁦a[start + 2]⁩. ما آخر قيمة مسموحة لـ ⁦start⁩؟",
                     "البند ب هو إيجاد الأكبر. ابدأ من مجموع الأيّام الثلاثة الأولى، ثم قارن به المجاميع الأخرى."
                   ],
-                  "explanation": "آخر مجموعة من ثلاثة أيّام تبدأ في المؤشّر ⁦a.Length - 3⁩. لذلك شرط الحلقة هو ⁦i < a.Length - 2⁩. نحفظ أكبر مجموع بالطريقة التي نحفظ بها أكبر عنصر. النتيجة 131.\n\n### الحل المقترح: برنامج كامل\nعمليّة لحساب مجموع واحد، وعمليّة تمرّ على كلّ البدايات الممكنة وتحفظ الأكبر.\n```csharp\nstatic int SumThree(int[] a, int start)\n{\n    return a[start] + a[start + 1] + a[start + 2];\n}\nstatic int BestThree(int[] a)\n{\n    int best = SumThree(a, 0);\n    for (int i = 1; i < a.Length - 2; i++)\n    {\n        int sum = SumThree(a, i);\n        if (sum > best)\n            best = sum;\n    }\n    return best;\n}\nstatic void Main()\n{\n    int[] rain = new int[60];\n    for (int i = 0; i < rain.Length; i++)\n        rain[i] = (i * i + 7 * i) % 53;\n    Console.WriteLine(BestThree(rain));\n}\n```"
+                  "explanation": "آخر مجموعة من ثلاثة أيّام تبدأ في المؤشّر ⁦a.Length - 3⁩. لذلك شرط الحلقة هو ⁦i < a.Length - 2⁩. نحفظ أكبر مجموع بالطريقة التي نحفظ بها أكبر عنصر. النتيجة 131.\n\n### الحل المقترح: برنامج كامل\nعمليّة لحساب مجموع واحد، وعمليّة تمرّ على كلّ البدايات الممكنة وتحفظ الأكبر.\n```csharp\nstatic int SumThree(int[] a, int start)\n{\n    return a[start] + a[start + 1] + a[start + 2];\n}\nstatic int BestThree(int[] a)\n{\n    int best = SumThree(a, 0);\n    for (int i = 1; i < a.Length - 2; i++)\n    {\n        int sum = SumThree(a, i);\n        if (sum > best)\n            best = sum;\n    }\n    return best;\n}\nstatic void Main()\n{\n    int[] rain = new int[60];\n    for (int i = 0; i < rain.Length; i++)\n        rain[i] = (i * i + 7 * i) % 53;\n    Console.WriteLine(BestThree(rain));\n}\n```\n\n### راجع الكود الذي كتبته\n1. الحلقة لا تخرج من المصفوفة، حتى عند فحص ⁦a[i + 1]⁩.\n2. الأكبر أو الأصغر يبدأ من ⁦a[0]⁩.\n3. ⁦i⁩ هو المكان، و⁦a[i]⁩ هو القيمة."
                 }
               },
               "reviewPageId": "899371-m09-l01-p04"

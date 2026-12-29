@@ -4688,7 +4688,7 @@ const m01: ContentModule = {
                     "عرّف متغيّرًا لكلّ معلومة. أيّ المتغيّرات فيها كسر؟",
                     "احسب الثمن الكلّيّ أوّلًا في متغيّر، ثم اطرحه من 50."
                   ],
-                  "explanation": "ثمن الدفاتر 13.5 وثمن الأقلام 3.75، فالمجموع 17.25. نطرحه من 50 فيبقى 32.75. الأسعار والناتج من نوع ⁦double⁩، لأنّ فيها كسورًا.\n\n### الحل المقترح: برنامج كامل\nمتغيّر لكلّ معلومة، ثم الثمن الكلّيّ، ثم الباقي.\n```csharp\nint notebooks = 3, pens = 3;\ndouble notebookPrice = 4.5, penPrice = 1.25;\ndouble total = notebooks * notebookPrice + pens * penPrice;\ndouble change = 50 - total;\nConsole.WriteLine(change);\n```"
+                  "explanation": "ثمن الدفاتر 13.5 وثمن الأقلام 3.75، فالمجموع 17.25. نطرحه من 50 فيبقى 32.75. الأسعار والناتج من نوع ⁦double⁩، لأنّ فيها كسورًا.\n\n### الحل المقترح: برنامج كامل\nمتغيّر لكلّ معلومة، ثم الثمن الكلّيّ، ثم الباقي.\n```csharp\nint notebooks = 3, pens = 3;\ndouble notebookPrice = 4.5, penPrice = 1.25;\ndouble total = notebooks * notebookPrice + pens * penPrice;\ndouble change = 50 - total;\nConsole.WriteLine(change);\n```\n\n### راجع الكود الذي كتبته\n1. كل متغيّر عُرّف بنوع يناسب قيمته.\n2. كل أمر ينتهي بفاصلة منقوطة.\n3. النصّ بين علامتين مزدوجتين، والمتغيّر بلا علامات."
                 }
               },
               "reviewPageId": "899371-m01-l01-p06"
@@ -4847,7 +4847,7 @@ const m01: ContentModule = {
                     "احفظ ناتج التحويل الأوّل في متغيّر جديد.",
                     "التحويل الثاني هو الحساب نفسه، لكنّ «العدد الأصليّ» فيه هو ناتج التحويل الأوّل."
                   ],
-                  "explanation": "التحويل الأوّل: ⁦25 - 5 + 7 = 27⁩. التحويل الثاني يبدأ من 27: ⁦729 - 27 + 7 = 709⁩. المهمّ أنّ الطرح في المرّة الثانية هو طرح 27، لا طرح 5.\n\n### الحل المقترح: برنامج كامل\nمتغيّر لكلّ مرحلة: العدد المدخل، ثم ناتج التحويل الأوّل، ثم ناتج الثاني.\n```csharp\nint number = int.Parse(Console.ReadLine());\nint first = number * number - number + 7;\nint second = first * first - first + 7;\nConsole.WriteLine(second);\n```"
+                  "explanation": "التحويل الأوّل: ⁦25 - 5 + 7 = 27⁩. التحويل الثاني يبدأ من 27: ⁦729 - 27 + 7 = 709⁩. المهمّ أنّ الطرح في المرّة الثانية هو طرح 27، لا طرح 5.\n\n### الحل المقترح: برنامج كامل\nمتغيّر لكلّ مرحلة: العدد المدخل، ثم ناتج التحويل الأوّل، ثم ناتج الثاني.\n```csharp\nint number = int.Parse(Console.ReadLine());\nint first = number * number - number + 7;\nint second = first * first - first + 7;\nConsole.WriteLine(second);\n```\n\n### راجع الكود الذي كتبته\n1. كل متغيّر عُرّف بنوع يناسب قيمته.\n2. كل أمر ينتهي بفاصلة منقوطة.\n3. النصّ بين علامتين مزدوجتين، والمتغيّر بلا علامات."
                 }
               },
               "reviewPageId": "899371-m01-l01-p04"
