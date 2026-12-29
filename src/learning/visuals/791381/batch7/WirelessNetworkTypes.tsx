@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, End, Frame, Start } from "../../kit";
 
 /**
  * «أنواع الشبكات اللاسلكية» (Book 791381, PDF 161) — the page's OWN four types, from the nearest to the widest: PAN
@@ -11,23 +12,22 @@ const TYPES: [string, string, string, number][] = [
   ["WLAN", "شبكة محلية لاسلكية", "بيت أو مدرسة", 62],
   ["WWAN", "شبكة واسعة لاسلكية", "4G / 5G", 132],
 ];
-export default function WirelessNetworkTypes({ ariaLabel, className }: LearningVisualProps) {
+export default function WirelessNetworkTypes(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 204"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-node-label" x="72" y="10" dominantBaseline="central" style={{ fontSize: 12 }}>المدى: من الأقرب إلى الأوسع</text>
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 204">
+      <Start x={72} y={10} s={12}>المدى: من الأقرب إلى الأوسع</Start>
       {TYPES.map(([name, idea, ex, range], i) => {
         const y = 22 + i * 45;
         return (
           <g key={name} data-wtype={name}>
-            <rect className="eb-visual-seg" x="4" y={y} width="352" height="40" rx="7" />
-            <text className="eb-visual-token" x="14" y={y + 20} dominantBaseline="central" style={{ fontSize: 15 }}>{name}</text>
-            <rect className="eb-visual-router" x="72" y={y + 14} width={range} height="12" rx="6" />
-            <text className="eb-visual-node-label" x="346" y={y + 12} textAnchor="end" dominantBaseline="central">{idea}</text>
-            <text className="eb-visual-caption-svg" x="346" y={y + 29} textAnchor="end" dominantBaseline="central">{ex}</text>
+            <Box c="seg" x={4} y={y} w={352} h={40} r={7} />
+            <Start c="token" x={14} y={y + 20} s={15}>{name}</Start>
+            <Box c="router" x={72} y={y + 14} w={range} h={12} r={6} />
+            <End x={346} y={y + 12}>{idea}</End>
+            <End c="caption-svg" x={346} y={y + 29}>{ex}</End>
           </g>
         );
       })}
-    </svg>
+    </Frame>
   );
 }

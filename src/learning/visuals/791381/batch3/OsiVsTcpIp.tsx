@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Frame, Line, Mid } from "../../kit";
 
 /**
  * «مقارنة سريعة: OSI و TCP/IP» (Book 791381, PDF 83) — the mapping the book stresses: OSI has 7 layers, TCP/IP has 4,
@@ -19,32 +20,31 @@ const MAP = [
   { n: 1, en: "Link", from: 5, to: 6 },
 ];
 const Y0 = 34, RH = 30, GAP = 5, OX = 212, CW = 162, TX = 6;
-export default function OsiVsTcpIp({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+export default function OsiVsTcpIp({ reducedMotion, ...svg }: LearningVisualProps) {
   const rowY = (i: number) => Y0 + i * (RH + GAP);
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 282"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x={TX + CW / 2} y="20" textAnchor="middle" style={{ fontSize: 16 }}>TCP/IP · 4</text>
-      <text className="eb-visual-row-label" x={OX + CW / 2} y="20" textAnchor="middle" style={{ fontSize: 16 }}>OSI · 7</text>
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 282">
+      <Base c="row-label" x={TX + CW / 2} y={20} s={16}>TCP/IP · 4</Base>
+      <Base c="row-label" x={OX + CW / 2} y={20} s={16}>OSI · 7</Base>
       {/* TCP/IP 4 boxes spanning matching OSI rows, joined to each of them */}
       {MAP.map(m => {
         const y = rowY(m.from), hgt = rowY(m.to) + RH - y, grouped = m.to > m.from;
         return (
           <g key={m.en}>
-            {OSI.slice(m.from, m.to + 1).map((l, k) => <line key={l.n} className="eb-visual-link is-strong" x1={TX + CW} y1={y + hgt / 2} x2={OX} y2={rowY(m.from + k) + RH / 2} />)}
-            <rect className="eb-visual-seg is-v4" x={TX} y={y} width={CW} height={hgt} rx="6" strokeWidth={grouped ? 2.5 : 1.5}>
+            {OSI.slice(m.from, m.to + 1).map((l, k) => <Line key={l.n} x1={TX + CW} y1={y + hgt / 2} x2={OX} y2={rowY(m.from + k) + RH / 2} />)}
+            <Box c="seg is-v4" x={TX} y={y} w={CW} h={hgt} r={6} strokeWidth={grouped ? 2.5 : 1.5}>
               {grouped && !reducedMotion && <animate attributeName="stroke-width" dur="2.6s" repeatCount="indefinite" values="2;5;2" />}
-            </rect>
-            <text className="eb-visual-token" x={TX + CW / 2} y={y + hgt / 2} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 15 }}>{m.n}. {m.en}</text>
+            </Box>
+            <Mid c="token" x={TX + CW / 2} y={y + hgt / 2} s={15}>{m.n}. {m.en}</Mid>
           </g>
         );
       })}
       {OSI.map((l, i) => (
         <g key={l.en}>
-          <rect className="eb-visual-seg is-v6" x={OX} y={rowY(i)} width={CW} height={RH} rx="5" />
-          <text className="eb-visual-token" x={OX + CW / 2} y={rowY(i) + RH / 2} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 15, fill: "var(--eb-text-heading)" }}>{l.n}. {l.en}</text>
+          <Box c="seg is-v6" x={OX} y={rowY(i)} w={CW} h={RH} r={5} />
+          <Mid c="token" x={OX + CW / 2} y={rowY(i) + RH / 2} s={15} f="text-heading">{l.n}. {l.en}</Mid>
         </g>
       ))}
-    </svg>
+    </Frame>
   );
 }

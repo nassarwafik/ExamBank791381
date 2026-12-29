@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, Cell, End, Frame, Line, Mid, Start } from "../../kit";
 
 /**
  * «أنواع المسارات والمسار الثابت» (Book 791381, PDF 251) — the three route types, then the book's exact command ip
@@ -16,38 +17,36 @@ const PARTS: [string, string, number, number][] = [
   ["القناع", "255.255.255.0", 172, 102],
   ["القفزة التالية", "10.0.0.2", 280, 76],
 ];
-export default function RouteTypesSummary({ ariaLabel, className }: LearningVisualProps) {
+export default function RouteTypesSummary(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 210"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 210">
       {TYPES.map(([k, a, b], i) => {
         const x = 4 + i * 119;
         return (
           <g key={k} data-route={k}>
-            <rect className="eb-visual-seg is-v6" x={x} y="4" width="114" height="68" rx="7" />
-            <text className="eb-visual-node-label" x={x + 57} y="19" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>{k}</text>
-            <text className="eb-visual-caption-svg" x={x + 57} y="39" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 11.5 }}>{a}</text>
-            <text className="eb-visual-node-label" x={x + 57} y="58" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 12 }}>{b}</text>
+            <Box c="seg is-v6" x={x} y={4} w={114} h={68} r={7} />
+            <Mid x={x + 57} y={19} s={14}>{k}</Mid>
+            <Mid c="caption-svg" x={x + 57} y={39} s={11.5}>{a}</Mid>
+            <Mid x={x + 57} y={58} s={12}>{b}</Mid>
           </g>
         );
       })}
 
-      <text className="eb-visual-node-label" x="180" y="92" textAnchor="middle" dominantBaseline="central">نقرأ أمر المسار الثابت جزءًا بعد جزء</text>
+      <Mid x={180} y={92}>نقرأ أمر المسار الثابت جزءًا بعد جزء</Mid>
       <g data-example="static">
         {PARTS.map(([label, v, x, w]) => (
           <g key={v} data-part={label}>
-            <rect className={"eb-visual-seg" + (x > 4 ? " is-v4" : "")} x={x} y="106" width={w} height="26" rx="5" />
-            <text className="eb-visual-token" x={x + w / 2} y="119" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 11.5 }}>{v}</text>
-            <line className="eb-visual-link is-strong" x1={x + w / 2} y1="132" x2={x + w / 2} y2="140" />
-            <text className="eb-visual-node-label" x={x + w / 2} y="149" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 12 }}>{label}</text>
+            <Cell c={"seg" + (x > 4 ? " is-v4" : "")} x={x} y={106} w={w} h={26} r={5} t="token" s={11.5}>{v}</Cell>
+            <Line x1={x + w / 2} y1={132} x2={x + w / 2} y2={140} />
+            <Mid x={x + w / 2} y={149} s={12}>{label}</Mid>
           </g>
         ))}
       </g>
       <g data-part="default">
-        <rect className="eb-visual-seg" x="4" y="174" width="352" height="32" rx="6" style={{ stroke: "var(--eb-primary)", strokeWidth: 1.5 }} />
-        <text className="eb-visual-token" x="14" y="190" dominantBaseline="central" style={{ fontSize: 13 }}>0.0.0.0 0.0.0.0</text>
-        <text className="eb-visual-node-label" x="346" y="190" textAnchor="end" dominantBaseline="central">المسار الافتراضي: الشبكة والقناع أصفار</text>
+        <Box c="seg" x={4} y={174} w={352} h={32} r={6} style={{ stroke: "var(--eb-primary)", strokeWidth: 1.5 }} />
+        <Start c="token" x={14} y={190} s={13}>0.0.0.0 0.0.0.0</Start>
+        <End x={346} y={190}>المسار الافتراضي: الشبكة والقناع أصفار</End>
       </g>
-    </svg>
+    </Frame>
   );
 }

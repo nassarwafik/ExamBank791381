@@ -381,7 +381,7 @@ const dora = flow(
           { at: "sw", to: ["srv", "pc2"], note: "الرسالة تصل، ولا يأتي عرض. يعيد الحاسوب المحاولة عدّة مرّات." },
           { at: "pc", message: "APIPA", fields: lease([["العنوان", "169.254.10.7"], ["Subnet Mask", "255.255.0.0"], ["Default Gateway", "—"]]), note: "بعد فشل المحاولات يعطي الحاسوب نفسه عنوانًا يبدأ بـ 169.254 بلا بوابة، فلا يصل إلى شبكة أخرى.", ask: ask("أيّ عنوان سيظهر في ipconfig؟", ["0.0.0.0 دائمًا", "عنوان يبدأ بـ 169.254", "192.168.1.10"], 1, "هذا APIPA: علامة على أن خادم DHCP لم يردّ."), end: "dropped" },
         ],
-        repair: { symptom: "ipconfig يعرض عنوانًا يبدأ بـ 169.254، ولا إنترنت.", cause: "لم يصل ردّ من خادم DHCP: الخدمة متوقّفة، أو الكابل مفصول، أو الخادم في شبكة أخرى بلا ip helper-address.", commands: ["> ipconfig /release", "> ipconfig /renew", "> ipconfig /all"], check: "بعد تشغيل الخدمة وتنفيذ renew يجب أن يظهر عنوان من 192.168.1.0 وبوابة 192.168.1.1." },
+        repair: { symptom: "ipconfig يعرض عنوانًا يبدأ بـ 169.254، ولا إنترنت.", cause: "لم يصل ردّ من خادم DHCP: الخدمة متوقّفة، أو الخادم في شبكة أخرى بلا ip helper-address.", commands: ["> ipconfig /release", "> ipconfig /renew", "> ipconfig /all"], check: "بعد تشغيل الخدمة وتنفيذ renew يجب أن يظهر عنوان من 192.168.1.0 وبوابة 192.168.1.1." },
       },
     ],
     challenge: ask("أيّ رسالتين يرسلهما الحاسوب؟", ["Discover و Request", "Offer و ACK", "Discover و ACK"], 0, "الحاسوب يسأل ويطلب، والخادم يعرض ويؤكّد."),
