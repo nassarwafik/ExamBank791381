@@ -40,6 +40,6 @@ describe("791381s m41 — active recall", () => {
 
   it("the calculations are right", () => {
     const answers = practice("حوّل واحسب").map(b => (b.question as { answer?: string }).answer);
-    expect(answers).toEqual([String(0b11000000), (168).toString(2), String(0xff), String(2 ** (32 - 26) - 2), "255.255.255.128", "172.16.0.0", "192.168.5.255", "0.0.0." + (255 - 240)]);
+    expect(answers).toEqual([String(0b11000000), (168).toString(2), String(0xff), String(2 ** (32 - 26) - 2), "255.255.255.128", "172.16.0.0", "192.168.5.255", "0.0.0." + (255 - 240), "2001:db8::5"]);
   });
 });

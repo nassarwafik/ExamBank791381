@@ -33,6 +33,8 @@ const content: ContentModule = {
                 { front: "الجهاز الذي يرسل الإطار حسب عنوان MAC", back: "Switch (سويتش)" },
                 { front: "الجهاز الذي يرسل كل ما يصله إلى كل المنافذ", back: "Hub (هَب)" },
                 { front: "عنوان الراوتر الذي يخرج منه الجهاز من شبكته", back: "البوابة الافتراضية (Default Gateway)" },
+                { front: "كم بتًا في عنوان IPv6؟", back: "128" },
+                { front: "شكل توصيل فيه كل الأجهزة متصلة بجهاز مركزي", back: "Star (نجمة)" },
                 { front: "ماذا يحدّد القناع Subnet Mask؟", back: "أي جزء للشبكة وأي جزء للجهاز" },
                 { front: "إرسال من جهاز إلى جهاز واحد", back: "Unicast" },
                 { front: "إرسال إلى كل أجهزة الشبكة", back: "Broadcast" },
@@ -159,6 +161,7 @@ const content: ContentModule = {
                 { front: "أضعف حماية لشبكة لاسلكية", back: "WEP" },
                 { front: "التشفير في WPA2", back: "AES" },
                 { front: "اسم الشبكة اللاسلكية", back: "SSID" },
+                { front: "منطقة منفصلة نضع فيها الخوادم التي يصل إليها الناس من الإنترنت", back: "DMZ" },
                 { front: "رسالة مزيّفة تطلب كلمة المرور", back: "Phishing (تصيّد)" },
                 { front: "إغراق الخادم بطلبات كثيرة حتى يتوقّف", back: "DoS" },
                 { front: "يسمح للمنفذ بأجهزة معروفة فقط", back: "Port Security" },
@@ -230,7 +233,7 @@ const content: ContentModule = {
               id: "m41-l02-p01-q2", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "المنفذ لحاسوب. ما الكلمة الناقصة؟", answer: "access", accept: ["acc"],
                 feedback: { explanation: "access لجهاز واحد في VLAN واحدة. و trunk بين السويتشات." } },
-              reviewPageId: "791381s-m16-l01-p04",
+              reviewPageId: "791381s-m16-l01-p05",
             },
             {
               id: "m41-l02-p01-c3", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Switch(config-if)# switchport ____ vlan 10",
@@ -239,7 +242,7 @@ const content: ContentModule = {
               id: "m41-l02-p01-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "نربطه بـ VLAN 10. ما الكلمة الناقصة؟", answer: "access", accept: ["acc"],
                 feedback: { explanation: "switchport access vlan 10 يضع المنفذ في VLAN 10." } },
-              reviewPageId: "791381s-m16-l01-p04",
+              reviewPageId: "791381s-m16-l01-p05",
             },
             {
               id: "m41-l02-p01-c4", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Switch(config-if)# switchport mode ____",
@@ -301,10 +304,19 @@ const content: ContentModule = {
               reviewPageId: "791381s-m33-l01-p03",
             },
             {
-              id: "m41-l02-p02-c5", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Router(config-subif)# encapsulation dot1Q ____",
+              id: "m41-l02-p02-c5", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "R1(config)# router ____ 100",
             },
             {
               id: "m41-l02-p02-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "نشغّل EIGRP بالرقم 100. ما الكلمة الناقصة؟", answer: "eigrp",
+                feedback: { explanation: "router eigrp ثم رقم AS، ويجب أن يكون نفسه على كل الراوترات." } },
+              reviewPageId: "791381s-m29-l01-p03",
+            },
+            {
+              id: "m41-l02-p02-c6", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Router(config-subif)# encapsulation dot1Q ____",
+            },
+            {
+              id: "m41-l02-p02-q6", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "واجهة فرعية لـ VLAN 20. ما الكلمة الناقصة؟", answer: "20",
                 feedback: { explanation: "الرقم بعد dot1Q هو رقم الـ VLAN." } },
               reviewPageId: "791381s-m19-l01-p06",
@@ -339,7 +351,7 @@ const content: ContentModule = {
               id: "m41-l02-p03-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "نشغّل حماية المنفذ. ما الكلمة الناقصة؟", answer: "port-security",
                 feedback: { explanation: "هذا السطر وحده يشغّل الحماية. وباقي الأسطر تضبطها." } },
-              reviewPageId: "791381s-m23-l01-p03",
+              reviewPageId: "791381s-m35-l01-p05",
             },
             {
               id: "m41-l02-p03-c4", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "R1(config-if)# ip ____ 100 in",
@@ -385,7 +397,7 @@ const content: ContentModule = {
               id: "m41-l03-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "أردنا وضع الحاسوب على f0/3 في VLAN 10. ما الخطأ؟", options: [{ id: "a", text: "الرقم في السطر الأخير يجب أن يكون 10", correct: true }, { id: "b", text: "يجب أن يكون المنفذ trunk" }, { id: "c", text: "VLAN 10 غير موجودة" }, { id: "d", text: "نسينا no shutdown" }],
                 feedback: { explanation: "أنشأنا VLAN 10، لكن ربطنا المنفذ بـ VLAN 20." } },
-              reviewPageId: "791381s-m16-l01-p04",
+              reviewPageId: "791381s-m16-l01-p05",
             },
             {
               id: "m41-l03-p01-c2", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
@@ -399,7 +411,7 @@ const content: ContentModule = {
               id: "m41-l03-p01-q2", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "وصلنا جهازًا ثانيًا إلى f0/1 والمنفذ لم يمنعه. لماذا؟", options: [{ id: "a", text: "restrict لا يمنع أحدًا" }, { id: "b", text: "ينقص السطر switchport port-security الذي يشغّل الحماية", correct: true }, { id: "c", text: "maximum يجب أن يكون 2" }, { id: "d", text: "port-security يعمل على trunk فقط" }],
                 feedback: { explanation: "بدون السطر switchport port-security وحده تبقى الحماية مطفأة، حتى لو ضبطنا الباقي." } },
-              reviewPageId: "791381s-m23-l01-p03",
+              reviewPageId: "791381s-m35-l01-p05",
             },
             {
               id: "m41-l03-p01-c3", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
@@ -454,7 +466,7 @@ const content: ContentModule = {
             },
             {
               id: "m41-l03-p02-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "multipleChoice", prompt: "أردنا منع Telnet، لكنه ما زال يعمل. لماذا؟", options: [{ id: "a", text: "رقم المنفذ خاطئ" }, { id: "b", text: "السطر الأول يسمح بكل شيء، فلا يصل الراوتر إلى الثاني", correct: true }, { id: "c", text: "القائمة 100 من نوع Standard" }, { id: "d", text: "ينقص deny any في النهاية" }],
+              question: { kind: "multipleChoice", prompt: "ربطنا القائمة 100 بالواجهة الصحيحة وأردنا منع Telnet، لكنه ما زال يعمل. لماذا؟", options: [{ id: "a", text: "رقم المنفذ خاطئ" }, { id: "b", text: "القائمة 100 من نوع Standard" }, { id: "c", text: "السطر الأول يسمح بكل شيء، فلا يصل الراوتر إلى الثاني", correct: true }, { id: "d", text: "ينقص deny any في النهاية" }],
                 feedback: { explanation: "الراوتر يقرأ من الأعلى ويتوقّف عند أول سطر مناسب. نضع deny أولًا." } },
               reviewPageId: "791381s-m30-l01-p04",
             },
@@ -564,7 +576,7 @@ const content: ContentModule = {
             },
             {
               id: "m41-l04-p01-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "multipleChoice", prompt: "كتبنا ping إلى عنوان محليّ صحيح وظهر Request timed out. ما أول تفسير معقول؟", options: [{ id: "a", text: "اسم الموقع خاطئ" }, { id: "b", text: "لم يصل جواب: الجهاز مطفأ، أو الطريق مقطوع، أو جدار حماية يمنع", correct: true }, { id: "c", text: "لا يوجد نظام تشغيل" }, { id: "d", text: "خادم DNS مغلق" }],
+              question: { kind: "multipleChoice", prompt: "كتبنا ping إلى عنوان IP صحيح في شبكة أخرى، وظهر Request timed out. ما أول تفسير معقول؟", options: [{ id: "a", text: "اسم الموقع خاطئ" }, { id: "b", text: "لا يوجد نظام تشغيل" }, { id: "c", text: "خادم DNS مغلق" }, { id: "d", text: "لم يصل جواب: الجهاز مطفأ، أو الطريق مقطوع، أو جدار حماية يمنع", correct: true }],
                 feedback: { explanation: "كتبنا عنوان IP، فلا علاقة لـ DNS. الرسالة تقول فقط إن الجواب لم يصل." } },
               reviewPageId: "791381s-m11-l01-p01",
             },
@@ -575,7 +587,7 @@ const content: ContentModule = {
           blocks: [
             {
               id: "m41-l04-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "multipleChoice", prompt: "المنفذ فيه maximum 1 و violation shutdown. وصلنا جهازًا غريبًا بدل الجهاز المعروف. ماذا يحدث؟", options: [{ id: "a", text: "يغلق المنفذ وتصبح حالته err-disabled", correct: true }, { id: "b", text: "يعمل بشكل عادي" }, { id: "c", text: "يُمنع فقط وتبقى الواجهة up" }, { id: "d", text: "يُحذف الجهاز القديم من القائمة" }],
+              question: { kind: "multipleChoice", prompt: "المنفذ فيه port-security مع maximum 1 و sticky و violation shutdown، وقد حفظ عنوان MAC للجهاز المعروف. وصلنا جهازًا غريبًا بدله وأرسل بيانات. ماذا يحدث؟", options: [{ id: "a", text: "يعمل بشكل عادي" }, { id: "b", text: "يُمنع فقط وتبقى الواجهة up" }, { id: "c", text: "يغلق المنفذ وتصبح حالته err-disabled", correct: true }, { id: "d", text: "يُحذف الجهاز القديم من القائمة" }],
                 feedback: { explanation: "shutdown هو الوضع الافتراضي، ويغلق المنفذ عند المخالفة." } },
               reviewPageId: "791381s-m35-l01-p05",
             },
@@ -655,7 +667,7 @@ const content: ContentModule = {
           id: "791381s-m41-l06-p01", title: "حوّل واحسب", order: 1, revision: true, source: src(4, 6),
           blocks: [
             {
-              id: "m41-l06-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "استعمل ورقة وقلمًا، بلا آلة حاسبة. اكتب الجواب بالأرقام فقط." }],
+              id: "m41-l06-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "استعمل ورقة وقلمًا، بلا آلة حاسبة. اكتب الجواب فقط، بلا شرح." }],
             },
             {
               id: "m41-l06-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -705,6 +717,12 @@ const content: ContentModule = {
                 feedback: { explanation: "255 − 240 = 15 في الخانة الأخيرة، وباقي الخانات 0." } },
               reviewPageId: "791381s-m33-l01-p03",
             },
+            {
+              id: "m41-l06-p01-q9", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "اختصر العنوان 2001:0db8:0000:0000:0000:0000:0000:0005 إلى أقصر شكل.", answer: "2001:db8::5",
+                feedback: { explanation: "نحذف الأصفار في بداية كل قسم، ثم نضع \u2066::\u2069 مكان الأقسام المتتالية التي كلها أصفار." } },
+              reviewPageId: "791381s-m21-l01-p02",
+            },
           ],
         },
       ],
@@ -745,7 +763,7 @@ const content: ContentModule = {
             {
               id: "m41-l07-p01-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "أي عنوان يصلح لحاسوب؟", options: [{ id: "a", text: "192.168.1.0/24" }, { id: "b", text: "192.168.1.255/24" }, { id: "c", text: "256.1.1.1/8" }, { id: "d", text: "192.168.1.100/24", correct: true }],
-                feedback: { explanation: "الأول عنوان الشبكة، والعنوان 192.168.1.255 للبث، والعدد 256 أكبر من 255." } },
+                feedback: { explanation: "192.168.1.0 هو عنوان الشبكة، و 192.168.1.255 هو عنوان البث، والعدد 256 أكبر من 255." } },
               reviewPageId: "791381s-m04-l01-p05",
             },
             {
@@ -785,15 +803,15 @@ const content: ContentModule = {
             },
             {
               id: "m41-l07-p02-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "multipleChoice", prompt: "شبكة لاسلكية بتشفير AES وكلمة مرور واحدة للبيت. ما النوع؟", options: [{ id: "a", text: "WEP" }, { id: "b", text: "WPA2-Enterprise" }, { id: "c", text: "WPA2-Personal", correct: true }, { id: "d", text: "مفتوحة" }],
-                feedback: { explanation: "كلمة مرور واحدة للجميع = Personal. أما Enterprise فلكل مستخدم حساب." } },
+              question: { kind: "multipleChoice", prompt: "أي نوع حماية لاسلكية يستعمل تشفير AES؟", options: [{ id: "a", text: "WPA2", correct: true }, { id: "b", text: "WEP" }, { id: "c", text: "شبكة مفتوحة" }],
+                feedback: { explanation: "WPA2 يستعمل AES. أما WEP فقديم وضعيف، والشبكة المفتوحة بلا تشفير." } },
               reviewPageId: "791381s-m20-l01-p05",
             },
             {
               id: "m41-l07-p02-q6", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "trueFalse", prompt: "port-security يعمل على منفذ في وضع access.", answer: true,
                 feedback: { explanation: "نكتب switchport mode access أولًا، ثم أوامر port-security." } },
-              reviewPageId: "791381s-m23-l01-p03",
+              reviewPageId: "791381s-m35-l01-p05",
             },
           ],
         },
