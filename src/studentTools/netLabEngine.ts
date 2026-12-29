@@ -211,6 +211,8 @@ export function aclAllows(entries: readonly LabAclEntry[] | undefined, pkt: Pkt)
   return false;   // the implicit "deny any"
 }
 const aclOn = (lr: LabRouter | undefined, iface: string, dir: "in" | "out") => { const n = lr?.ifAcl[iface]?.[dir]; return n === undefined ? undefined : lr!.acls[n] ?? undefined; };
+/** A packet for a router's own address is filtered by the inbound list of the interface it arrives on, exactly like one passing through. */
+const refusedAt = (net: Net, t: Ep, pkt: Pkt): boolean => kindOf(net, t.dev) === "router" && !aclAllows(aclOn(labRouter(net, t.dev), t.iface, "in"), pkt);
 /** PAT translations made by the current exchange (router → global address → inside local address). */
 type NatMap = Map<string, Map<string, string>>;
 
@@ -259,6 +261,7 @@ function routerHop(net: Net, router: string, ingress: Ep | null, pkt: Pkt, nat: 
     if (!t) return fail("DESTINATION_UNREACHABLE");
     // the destination is a router's own address that its NAT translates (the PAT address of the reply): it goes on through that router
     const natHere = kindOf(net, t.dev) === "router" && !!labRouter(net, t.dev)?.nat.outside.includes(t.iface) && (nat.get(t.dev)?.has(pkt.dst) || labRouter(net, t.dev)!.nat.statics.some(x => x.global === pkt.dst));
+    if (nextHop === pkt.dst && !natHere && refusedAt(net, t, pkt)) return fail("ACL_DENIED");
     if (nextHop === pkt.dst && !natHere) return { ok: true, target: t, routers, hops, pkt, ...(gateway ? { gateway } : {}) };
     if (kindOf(net, t.dev) !== "router") return fail("NEXT_HOP_NOT_ROUTER");
     routers.push(t.dev); hops.push(l3Of(net, t)!.ip);
@@ -273,7 +276,9 @@ function leg(net: Net, from: Ep, pkt: Pkt, nat: NatMap): Leg {
   if (kindOf(net, from.dev) === "router") return routerHop(net, from.dev, null, pkt, nat, [], []);
   if (sameSubnet(src.ip, pkt.dst, src.mask)) {
     const t = arpResolve(net, from, pkt.dst);
-    return t ? { ok: true, target: t, routers: [], hops: [], pkt } : { ok: false, reason: "DESTINATION_UNREACHABLE", routers: [], hops: [] };
+    if (!t) return { ok: false, reason: "DESTINATION_UNREACHABLE", routers: [], hops: [] };
+    if (refusedAt(net, t, pkt)) return { ok: false, reason: "ACL_DENIED", routers: [], hops: [] };
+    return { ok: true, target: t, routers: [], hops: [], pkt };
   }
   const gw = src.gateway;
   if (!gw) return { ok: false, reason: "NO_GATEWAY", routers: [], hops: [] };
