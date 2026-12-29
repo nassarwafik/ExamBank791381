@@ -33,9 +33,9 @@ describe("CS1 — the feedback of a trace table", () => {
     render(<PracticeTableView block={servedBlock(table) as PracticeTableBlock} pageId="p" study={host} />);
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "2" } });
     await waitFor(() => expect(screen.getByText("التلميح الأوّل")).toBeTruthy());
-    expect(screen.queryByText("الشرح السرّيّ")).toBeNull();
+    expect(screen.queryByText(/الشرح السرّيّ/)).toBeNull();
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "1" } });
-    await waitFor(() => expect(screen.getByText("الشرح السرّيّ")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/الشرح السرّيّ/)).toBeTruthy());
     expect(screen.queryByText("التلميح الأوّل")).toBeNull();
   });
   it("feedback that is not text is refused", () => {

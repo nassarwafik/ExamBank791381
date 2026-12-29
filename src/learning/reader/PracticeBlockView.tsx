@@ -270,10 +270,7 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
   );
 }
 
-/** The explanation and the hint ladder, as every exercise shows them (a question here, a table in PracticeTableView). */
-export function Explained({ text }: { text: string }) {
-  return <p className="learning-reader-practice-explain"><span className="learning-reader-practice-explain-label">الشرح: </span>{text}</p>;
-}
+/** The hint ladder, as every exercise shows it (a question here, a table in PracticeTableView). */
 export function Hints({ items }: { items: string[] }) {
   return <ol className="learning-reader-practice-hints" aria-label="التلميحات">{items.map((h, i) => <li key={i}><span className="learning-reader-practice-hintno">تلميح {i + 1}</span>{h}</li>)}</ol>;
 }

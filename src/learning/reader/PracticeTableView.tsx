@@ -3,7 +3,7 @@ import { IconCheck, IconClose } from "../../icons";
 import type { PracticeTableBlock, PracticeTableSelectCell } from "../content/types";
 import { practiceTableKey } from "../study/eligibility";
 import type { StudyAttemptResponse, StudyHost } from "../study/types";
-import { Explained, Hints, StudyOutcome } from "./PracticeBlockView";
+import { Hints, StudyOutcome } from "./PracticeBlockView";
 
 /**
  * The generic interactive worksheet renderer for a `practice-table` block. Same table skeleton as the static
@@ -144,7 +144,7 @@ export default function PracticeTableView({ block, pageId, study }: { block: Pra
           </tbody>
         </table>
       </div>
-      {(allRight || anyWrong) && fb && <div role="status">{allRight ? fb.explanation && <Explained text={fb.explanation} /> : fb.hints && <Hints items={fb.hints} />}</div>}
+      {(allRight || anyWrong) && fb && <div role="status">{allRight ? fb.explanation && <p className="learning-reader-practice-explain">الشرح: {fb.explanation}</p> : fb.hints && <Hints items={fb.hints} />}</div>}
       {allRight && outcome && <StudyOutcome outcome={outcome} />}
       {server && check?.kind === "error" && (
         <p className="learning-reader-practice-unreachable" role="status">
