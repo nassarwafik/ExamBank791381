@@ -10,6 +10,13 @@ export const ABOUT = [
   NOTE("فئات الكتاب في المحرّر", "محرّر C# في هذا الكتاب يعرف فئات «مبنى المعطيات» كما في الكتاب، بدون أن تكتبها: `Node<T>` (الحلقة: `GetValue`، `GetNext`، `SetNext`، `HasNext`)، `Queue<T>` (الدَّوْر: `Insert`، `Remove`، `Head`، `IsEmpty`)، `Stack<T>` (الراصّة: `Push`، `Pop`، `Top`، `IsEmpty`)، و `BinNode<T>` (الشجرة الثنائيّة: `GetValue`، `GetLeft`، `GetRight`، `SetLeft`، `SetRight`، `HasLeft`، `HasRight`). طباعة دَوْر أو راصّة تعرض قيمها من الرأس: `[5,11,6]`."),
 ];
 
+/** The same two notes from the second exam on: what to do, and where the full words are. (The full notes stand once, on the first exam's
+ *  first page: ten copies are not read, and they would fill the assistant's index.) */
+export const ABOUT_SHORT = [
+  NOTE("كيف تتدرّب هنا؟", "أجب عن أسئلة الفحص، ثم اكتب حلّك بنفسك، ثم افتح «الحل». إذا احتجت إلى مساعدة اضغط «أعطني تلميحًا». **كلمات مختلفة لنفس الشيء:** «الحلقة» أو «العقدة» في الامتحان هي **الخلية** في كتاب مبنى المعطيات."),
+  NOTE("فئات الكتاب في المحرّر", "محرّر C# يعرف `Node<T>`، و`Queue<T>`، و`Stack<T>`، و`BinNode<T>`. لا تكتب هذه الفئات بنفسك. أسماء عملياتها في الصفحة الأولى من أول امتحان في الكتاب."),
+];
+
 /** Two helpers for a `Main` that works on a chain of ints: Build (from values, in order) and Show («1 → 3 → null»). Indented to sit
  *  inside a SOLUTION template (12 spaces). */
 export const CHAIN_HELPERS = `

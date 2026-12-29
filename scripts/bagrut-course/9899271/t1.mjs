@@ -6,7 +6,7 @@
 // children). Every check, worked solution and worked program was written for this book (origin "teacher-enrichment"); every program was
 // compiled and run WITH the classes of مبنى المعطيات and prints what its `expect` says.
 import { STEM, TABLE, CS, MC, TF, INPUT, NOTE, HEAD, SOLUTION, Q } from "../dsl.mjs";
-import { ABOUT, TRY, CHAIN_HELPERS } from "./common.mjs";
+import { ABOUT_SHORT, TRY, CHAIN_HELPERS } from "./common.mjs";
 
 export default {
   n: 4,
@@ -25,7 +25,7 @@ export default {
             ["الفصل الثاني (50 درجة)", "ثلاثة مسارات: ألغوريثمات، موديلات حسابيّة، برمجة موجّهة كائنات — يُجاب عن سؤالين في المسار الذي تعلّمتموه", "غير موجود"],
           ]),
           STEM("البرامج تُكتب بلغة واحدة فقط: Java أو C#. في كل سؤال يُطلب فيه تطبيق، يمكن استعمال عمليّات الفئات: دَوْر وراصّة وشجرة ثنائيّة وحلقة، بدون تطبيقها. إذا استُعملت عمليّات إضافيّة، يجب تطبيقها."),
-          ...ABOUT,
+          ...ABOUT_SHORT,
         ]),
       ],
     },
