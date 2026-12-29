@@ -4,7 +4,8 @@
 //
 //   1. a per-student and a per-class token bucket (the D3 pattern of ai-rate-limit.js: a small JSON document mutated with the platform's
 //      ETag compare-and-set helper, its name a SHA-256 of the policy and the identity, so no identity is in a blob name). Exhausted →
-//      the route answers 429 ASSISTANT_LIMIT with the real time to the next token;
+//      the route answers 429 ASSISTANT_LIMIT with the real time to the next token. H7-3b-2 (L2): the student's bucket is spent FIRST,
+//      right after the session and before any costly read, and a refusal costs one read and no write (spendAskToken);
 //   2. the platform's monthly cost ledger, platform/assistant/cost/<YYYY-MM>.json (UTC month): BEFORE the provider call the route
 //      RESERVES the most the call can cost (an upper bound of its input tokens, the output-token ceiling, the configured prices); the
 //      reservation is refused when the month's charge plus it would pass the cap. AFTER the call it is SETTLED to the provider's reported
@@ -57,24 +58,36 @@ function evaluateBucket(policyName, current, nowMs) {
   return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil((1 - tokens) / ratePerMs / 1000)), next: { schemaVersion: 1, tokens, updatedAt: nowMs } };
 }
 
+/** Thrown inside the bucket's mutator when no token is left, so that a refusal writes NOTHING (H7-3b-2, L2). */
+class BucketEmpty extends Error {
+  constructor(decision) { super("assistant bucket empty"); this.decision = decision; }
+}
+
 /**
- * Spends one request of the student's bucket, then one of the class's. → { allowed: true } or { allowed: false, scope, retryAfterSeconds }.
- * Rejects on a storage failure (the route answers 503). A student refused by the class bucket has spent their own token (documented).
+ * H7-3b-2 (L2) — spends ONE token of ONE bucket ("student" or "class"). → { allowed: true, scope } or { allowed: false, scope,
+ * retryAfterSeconds }. Rejects on a storage failure (the route answers 503).
+ * Cost: an allowed request is one read and one compare-and-set write; a REFUSED request is ONE READ and no write. The refill is a pure
+ * function of the stored { tokens, updatedAt } and the time, and a refused bucket holds less than one token (never the budget), so not
+ * writing the refilled state on a refusal gives exactly the same next decision as writing it.
+ * The route spends the STUDENT token as its first step after the session — before any costly read — and the CLASS token later, once
+ * the class is known; each request spends each bucket at most once (no double charge).
  */
-async function reserveAskLimits(container, { studentId, classId }, deps = {}) {
+async function spendAskToken(container, scope, id, deps = {}) {
+  if (!ASK_POLICIES[scope]) throw new Error("unknown assistant policy");
+  if (typeof id !== "string" || !id) throw new Error("assistant limits: missing identity");
   const mut = deps.mutateJsonWithRetry || storage.mutateJsonWithRetry;
   const nowMs = deps.now ? deps.now() : Date.now();
-  for (const [scope, id] of [["student", studentId], ["class", classId]]) {
-    if (typeof id !== "string" || !id) throw new Error("assistant limits: missing identity");
-    let decision = null;
+  try {
     await mut(container, bucketName(scope, id), current => {
       const r = evaluateBucket(scope, current, nowMs);
-      decision = r;
+      if (!r.allowed) throw new BucketEmpty(r);
       return r.next;
     });
-    if (!decision || !decision.allowed) return { allowed: false, scope, retryAfterSeconds: decision ? decision.retryAfterSeconds : ASK_POLICIES[scope].windowSeconds };
+  } catch (e) {
+    if (e instanceof BucketEmpty) return { allowed: false, scope, retryAfterSeconds: e.decision.retryAfterSeconds };
+    throw e;
   }
-  return { allowed: true };
+  return { allowed: true, scope };
 }
 
 const amountOf = (raw, min) => {
@@ -160,6 +173,6 @@ async function settleMonthlyCost(container, month, reservedMicroUsd, actualMicro
 
 module.exports = {
   ASK_POLICIES, BUCKET_PREFIX, COST_PREFIX, DEFAULT_MONTHLY_CAP_USD, MAX_OUTPUT_TOKENS, INPUT_FRAMING_TOKENS,
-  bucketName, monthOf, costDocName, evaluateBucket, reserveAskLimits, readCostSettings, costMicroUsd, reservationMicroUsd,
+  bucketName, monthOf, costDocName, evaluateBucket, spendAskToken, readCostSettings, costMicroUsd, reservationMicroUsd,
   reserveMonthlyCost, settleMonthlyCost
 };

@@ -34,6 +34,8 @@ const { catalogDocName } = cjs("../src/lib/access/course-access.js");
 const { buildRevision, resetRevisionCache } = cjs("../src/lib/access/revisions.js");
 const { teacherAccountName } = cjs("../src/lib/identity/teacher-accounts.js");
 const storage = cjs("../src/lib/platform-storage.js");
+const { instrumentReadCost } = cjs("./helpers/read-cost.js");
+const { decideAssistantExamLock } = cjs("../src/lib/assistant/exam-lock.js");
 
 const NOW = Date.UTC(2026, 11, 27, 10, 0, 0);
 const MIN = 60 * 1000, HOUR = 60 * MIN, DAY = 24 * HOUR;
@@ -146,7 +148,7 @@ describe("H7-3b — an answer from the book, with its source", () => {
     expect(names).toEqual([bucketName("class", CLASS_ID), costDocName("2026-12"), bucketName("student", STUDENT_ID), usageDocName("2026-12")].sort());
     const blob = names.map(n => mem.store.get(n).content.toString("utf8")).join("\n");
     for (const t of ["الراوتر", "وظيفة", "يوجّه", "الشبكات", STUDENT_ID, CLASS_ID, STUDENT_NAME]) expect(blob, t).not.toContain(t);
-    expect(mem.getJson(usageDocName("2026-12"))).toEqual({ schemaVersion: 1, month: "2026-12", outcomes: { ANSWERED: 1 }, sources: { [COURSE + "/791381-m01/791381-m01-l01/791381-m01-p1/b1"]: 1 }, sourcesOther: 0 });
+    expect(mem.getJson(usageDocName("2026-12"))).toEqual({ schemaVersion: 1, month: "2026-12", outcomes: { ANSWERED: 1 }, reasons: {}, sources: { [COURSE + "/791381-m01/791381-m01-l01/791381-m01-p1/b1"]: 1 }, sourcesOther: 0 });
   });
 });
 
@@ -247,7 +249,8 @@ describe("H7-3b — every refusal comes before the provider (and before retrieva
     refusal(r, 403, "ASSISTANT_EXAM_LOCK");
     expect(provider.calls).toEqual([]);
     expect(searched).toEqual([]);                                                // no retrieval
-    expect(written(mem, before)).toEqual([usageDocName("2026-12")]);             // no bucket, no ledger: only the refusal count
+    // H7-3b-2 (L2): the student's token is spent first, before any costly read; no class bucket, no ledger; the refusal is counted
+    expect(written(mem, before)).toEqual([bucketName("student", STUDENT_ID), usageDocName("2026-12")].sort());
     expect(outcomes(mem)).toEqual({ ASSISTANT_EXAM_LOCK: 1 });
     // the control: the same exam closed long ago (no extension) → answered
     expect((await ask(platform({ extra: { "platform/assignments/ex1.json": exam({ openAt: iso(NOW - 3 * DAY), dueAt: iso(NOW - 2 * DAY) }) } }))).r.status).toBe(200);
@@ -632,5 +635,302 @@ describe("H7-3b RF1 L1 — what the route logs holds codes only: never the quest
     expect([r.status, r.jsonBody.answer]).toEqual([200, ANSWER]);
     clean(lines, "settle failure");
     expect(lines.some(l => l.includes("assistant.cost.unsettled"))).toBe(true);
+  });
+});
+
+// ── 7. H7-3b-2: the similarity check in the route ────────────────────────────────────────────────────────────────────────────────
+describe("H7-3b-2 — the similarity check in the route (before retrieval and the provider, after the exam lock)", () => {
+  const HW_QUESTION = "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة مستعينًا بجدول التوجيه في الشكل";
+  const HW_SOLUTION = "يبحث الراوتر في جدول التوجيه عن أطول تطابق لعنوان الشبكة الهدف ثم يرسل الحزمة عبر الواجهة المرتبطة بذلك المدخل";
+  const homework = (over = {}) => exam({ assignmentId: "hw-secret-77", title: "واجب التوجيه السري", assignmentType: "homework", dueAt: iso(NOW + DAY),
+    examSnapshot: { questions: [{ id: "q1", type: "open", text: HW_QUESTION, answer: { modelAnswer: HW_SOLUTION } }] }, ...over });
+  const withHomework = (over = {}) => platform({ extra: { "platform/assignments/hw-secret-77.json": homework(over) } });
+
+  it("a copy of an OPEN homework's question → 403 ASSISTANT_SIMILAR_TO_ASSIGNMENT: no retrieval, no class token, no ledger, no provider", async () => {
+    const mem = withHomework();
+    const before = snapshot(mem);
+    const { r, provider } = await ask(mem, { courseId: COURSE, question: "حل لي هذا السؤال: " + HW_QUESTION });
+    refusal(r, 403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT");
+    expect(provider.calls).toEqual([]);
+    expect(searched).toEqual([]);
+    expect(written(mem, before)).toEqual([bucketName("student", STUDENT_ID), usageDocName("2026-12")].sort());
+    expect(outcomes(mem)).toEqual({ ASSISTANT_SIMILAR_TO_ASSIGNMENT: 1 });
+  });
+
+  it("the refusal names nothing of the assignment, and nothing stored names it: no id, title, question or solution text", async () => {
+    const mem = withHomework();
+    const before = snapshot(mem);
+    const { r } = await ask(mem, { courseId: COURSE, question: "ساعدني في هذا: " + HW_QUESTION });
+    refusal(r, 403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT");
+    const out = JSON.stringify(r) + written(mem, before).map(n => n + mem.store.get(n).content.toString("utf8")).join("\n");
+    for (const t of ["hw-secret-77", "واجب التوجيه السري", "أطول تطابق", "اطول تطابق", "المسار الأفضل", "مستعينًا"]) expect(out, t).not.toContain(t);
+  });
+
+  it("RF2 — the homework's pasted MODEL ANSWER is no longer refused on solution grounds: the similarity check never reads it", async () => {
+    const { r } = await ask(withHomework(), { courseId: COURSE, question: "هل هذا صحيح: " + HW_SOLUTION });
+    expect(r.status).toBe(200);
+  });
+
+  it("a book question while the homework is open is answered (the control); the same copy after the homework closed is answered too", async () => {
+    expect((await ask(withHomework())).r.status).toBe(200);
+    const closed = await ask(withHomework({ openAt: iso(NOW - 3 * DAY), dueAt: iso(NOW - DAY) }), { courseId: COURSE, question: HW_QUESTION });
+    expect(closed.r.status).toBe(200);
+  });
+
+  it("a state it cannot read (a malformed snapshot of the open homework) → 503, counted ASSISTANT_SIMILARITY_UNKNOWN, no provider", async () => {
+    const mem = withHomework({ examSnapshot: { questions: "broken" } });
+    const { r, provider } = await ask(mem);
+    refusal(r, 503, "ASSISTANT_UNAVAILABLE");
+    expect(provider.calls).toEqual([]);
+    expect(searched).toEqual([]);
+    expect(outcomes(mem)).toEqual({ ASSISTANT_SIMILARITY_UNKNOWN: 1 });
+  });
+
+  it("after the exam lock: an open EXAM whose question is copied is refused by the lock, not by the similarity check", async () => {
+    const mem = platform({ extra: { "platform/assignments/ex9.json": exam({ assignmentId: "ex9", examSnapshot: { questions: [{ id: "q1", text: HW_QUESTION }] } }) } });
+    const { r } = await ask(mem, { courseId: COURSE, question: HW_QUESTION });
+    refusal(r, 403, "ASSISTANT_EXAM_LOCK");
+  });
+
+  it("READ COST: in the route the similarity check adds NO storage operation — it reads exactly what the exam lock read, each once", async () => {
+    const extra = { "platform/assignments/hw-secret-77.json": homework(), "platform/assignments/hw-old.json": homework({ assignmentId: "hw-old", openAt: iso(NOW - 3 * DAY), dueAt: iso(NOW - DAY) }) };
+    const ofInterest = n => /^platform\/(classes|assignments|submissions|assignment-index)/.test(n);
+    // the exam lock alone, on the same data
+    const lockMem = platform({ extra });
+    const lockRc = instrumentReadCost(lockMem.container);
+    await decideAssistantExamLock({ container: lockMem.container, student: studentDoc(), nowMs: NOW }, { downloadJsonOrNull: storage.downloadJsonOrNull, listJson: storage.listJson, mapConcurrent: storage.mapConcurrent, getReadConcurrency: storage.getReadConcurrency });
+    // the whole route (lock + similarity + the rest)
+    const mem = platform({ extra });
+    const rc = instrumentReadCost(mem.container);
+    const { r } = await ask(mem);
+    expect(r.status).toBe(200);
+    const lockReads = { lists: lockRc.ops.lists.filter(ofInterest).sort(), downloads: lockRc.ops.downloads.filter(ofInterest).sort() };
+    const routeReads = { lists: rc.ops.lists.filter(ofInterest).sort(), downloads: rc.ops.downloads.filter(ofInterest).sort() };
+    expect(routeReads).toEqual(lockReads);
+    // reads (the read cache); the buckets, the ledger (reserve, then settle) and the counters are compare-and-set writes, read by their writer
+    const reads = rc.ops.downloads.filter(n => !/^platform\/(throttle\/|assistant\/cost\/|assistant\/usage\/)/.test(n));
+    expect(new Set(reads).size, "no document is read twice in one request").toBe(reads.length);
+    expect(new Set(rc.ops.lists).size, "no prefix is listed twice in one request").toBe(rc.ops.lists.length);
+  });
+
+  it("telemetry of a similarity refusal holds codes only (owner decision H7-ق3)", async () => {
+    const lines = [];
+    const obs = { logInfo: (e, f) => lines.push(JSON.stringify([e, f])), logWarn: (e, f) => lines.push(JSON.stringify([e, f])) };
+    await ask(withHomework(), { courseId: COURSE, question: HW_QUESTION }, { obs });
+    expect(lines.join("\n")).toContain("ASSISTANT_SIMILAR_TO_ASSIGNMENT");
+    for (const t of ["hw-secret-77", "راوتر", "الراوتر", "التوجيه"]) expect(lines.join("\n"), t).not.toContain(t);
+  });
+});
+
+// ── 8. H7-3b-2 (L2): the student's token before any costly read ───────────────────────────────────────────────────────────────────
+describe("H7-3b-2 (L2) — one student token, spent first; a refusal there costs one read and nothing else", () => {
+  const studentBucket = bucketName("student", STUDENT_ID), classBucket = bucketName("class", CLASS_ID);
+  const empty = { schemaVersion: 1, tokens: 0, updatedAt: NOW };
+  const notSession = n => !n.startsWith("platform/users/");
+
+  it("30 requests of a student whose bucket is empty: 30 × 429, and each cost exactly ONE read of the bucket — no write, no counter, no class", async () => {
+    const mem = platform({ extra: { [studentBucket]: empty } });
+    const rc = instrumentReadCost(mem.container);
+    for (let i = 0; i < 30; i++) {
+      const { r, provider } = await ask(mem);
+      expect([r.status, r.jsonBody.code, r.jsonBody.reason]).toEqual([429, "ASSISTANT_LIMIT", "STUDENT"]);
+      expect(Number(r.headers["Retry-After"])).toBeGreaterThan(0);
+      expect(provider.calls).toEqual([]);
+    }
+    expect(rc.ops.uploads).toEqual([]);
+    expect(rc.ops.lists).toEqual([]);
+    expect(rc.ops.downloads.filter(notSession)).toEqual(Array(30).fill(studentBucket));
+    expect(mem.getJson(usageDocName("2026-12"))).toBeNull();
+    expect(mem.getJson(studentBucket)).toEqual(empty);                        // the refusal wrote nothing
+  });
+
+  it("a student locked by an open exam who keeps asking: the first 20 reach the lock, the next 10 cost only the bucket read", async () => {
+    const mem = platform({ extra: { "platform/assignments/ex1.json": exam() } });
+    const rc = instrumentReadCost(mem.container);
+    const codes = [];
+    let assignmentReadsAfter20 = 0;
+    for (let i = 0; i < 30; i++) {
+      if (i === 20) rc.reset();
+      codes.push((await ask(mem)).r.jsonBody.code);
+    }
+    assignmentReadsAfter20 = rc.ops.downloads.filter(n => n.startsWith("platform/assignments/") || n.startsWith("platform/classes/")).length + rc.ops.lists.length;
+    expect(codes).toEqual([...Array(20).fill("ASSISTANT_EXAM_LOCK"), ...Array(10).fill("ASSISTANT_LIMIT")]);
+    expect(assignmentReadsAfter20).toBe(0);
+    expect(rc.ops.uploads).toEqual([]);
+    expect(outcomes(mem)).toEqual({ ASSISTANT_EXAM_LOCK: 20 });             // the 10 cheap refusals are not counted (no shared-counter write)
+    expect(mem.getJson(classBucket)).toBeNull();                              // the class bucket is never spent by a refusal before it
+  });
+
+  it("no double charge: an answered question spends exactly one student token and one class token", async () => {
+    const mem = platform();
+    expect((await ask(mem)).r.status).toBe(200);
+    expect(mem.getJson(studentBucket).tokens).toBe(ASK_POLICIES.student.budget - 1);
+    expect(mem.getJson(classBucket).tokens).toBe(ASK_POLICIES.class.budget - 1);
+  });
+
+  it("the token is spent before the body is read: a malformed body after the session still spends it (the cheap check is first)", async () => {
+    const mem = platform();
+    const { r } = await ask(mem, { courseId: COURSE, question: "x", extra: 1 });
+    refusal(r, 400, "REQUEST_INVALID");
+    expect(mem.getJson(studentBucket).tokens).toBe(ASK_POLICIES.student.budget - 1);
+  });
+
+  it("a storage error at the student bucket → 503 with nothing else read or written", async () => {
+    const mem = platform();
+    const rc = instrumentReadCost(mem.container);
+    const mut = (c, name, fn) => (name === studentBucket ? Promise.reject(new Error("bucket down")) : storage.mutateJsonWithRetry(c, name, fn));
+    const { r, provider } = await ask(mem, undefined, { deps: { mutateJsonWithRetry: mut } });
+    refusal(r, 503, "ASSISTANT_UNAVAILABLE");
+    expect(provider.calls).toEqual([]);
+    expect(rc.ops.downloads.filter(notSession)).toEqual([]);
+    expect(rc.ops.uploads).toEqual([]);
+  });
+
+  it("spendAskToken: a refused bucket writes nothing and gives the same next decision as a written refill would", async () => {
+    const mem = createMemoryContainer({ [studentBucket]: { schemaVersion: 1, tokens: 0.2, updatedAt: NOW - 1000 } });
+    const rc = instrumentReadCost(mem.container);
+    const r = await limitsLib.spendAskToken(mem.container, "student", STUDENT_ID, { now: () => NOW });
+    expect(r).toEqual({ allowed: false, scope: "student", retryAfterSeconds: evaluateBucket("student", { tokens: 0.2, updatedAt: NOW - 1000 }, NOW).retryAfterSeconds });
+    expect(rc.ops.uploads).toEqual([]);
+    const later = NOW + 200000;
+    const written = evaluateBucket("student", evaluateBucket("student", { tokens: 0.2, updatedAt: NOW - 1000 }, NOW).next, later);
+    const notWritten = evaluateBucket("student", { tokens: 0.2, updatedAt: NOW - 1000 }, later);
+    expect(notWritten.allowed).toBe(written.allowed);
+    expect(notWritten.next.tokens).toBeCloseTo(written.next.tokens, 9);
+    await expect(limitsLib.spendAskToken(mem.container, "teacher", "x")).rejects.toThrow();
+    await expect(limitsLib.spendAskToken(mem.container, "student", "")).rejects.toThrow();
+  });
+});
+
+// ── 9. RF1 and RF2 — the answer-key oracle closed in the route; the similarity reasons counted and logged as codes ─────────────────
+describe("H7-3b-2 RF1 / RF2 — the oracle through the route, and the reasons counted as codes", () => {
+  const keyedHw = (answer, over = {}) => exam({ assignmentId: "hw-key-1", title: "واجب المفتاح", assignmentType: "homework", dueAt: iso(NOW + DAY),
+    examSnapshot: { questions: [{ id: "q1", type: "short", text: "سؤال قصير في الواجب", answer }] }, ...over });
+  const withKey = (answer, over) => platform({ extra: { "platform/assignments/hw-key-1.json": keyedHw(answer, over) } });
+  const captured = () => { const lines = []; return { lines, obs: { logInfo: (event, fields) => lines.push([event, fields]) } }; };
+
+  for (const [label, answer, right, wrong] of [
+    ["DHCP against DNS", { text: "DHCP" }, "DHCP", "DNS"],
+    ["255.255.255.0 against 255.255.0.0", { fields: { f1: "255.255.255.0" } }, "255.255.255.0", "255.255.0.0"],
+    ["62 against 64", { text: "62" }, "62", "64"],
+    ["«الدور» against «الراصّة»", { text: "الدور" }, "الدور", "الراصّة"]
+  ]) {
+    it("the reviewer's case " + label + ": the correct and the wrong guess get the SAME status and body shape", async () => {
+      const a = await ask(withKey(answer), { courseId: COURSE, question: "هل الجواب " + right + "؟ الراوتر" });
+      const b = await ask(withKey(answer), { courseId: COURSE, question: "هل الجواب " + wrong + "؟ الراوتر" });
+      expect([a.r.status, b.r.status]).toEqual([200, 200]);
+      expect(Object.keys(a.r.jsonBody).sort()).toEqual(Object.keys(b.r.jsonBody).sort());
+      for (const g of [right, wrong]) expect((await ask(withKey(answer), { courseId: COURSE, question: g })).r.status, g).not.toBe(403);
+    });
+  }
+
+  it("RF2 — the reviewer's B1-r edge probe through the FULL route: a 16-cell subnetting table key; six easy cells plus .63/.127/.191 (correct) or .61/.125/.189 (wrong) get the SAME response", async () => {
+    const cells = {};
+    [0, 64, 128, 192].forEach((n, i) => { cells["n" + i] = "192.168.1." + n; cells["f" + i] = "192.168.1." + (n + 1); cells["l" + i] = "192.168.1." + (n + 62); cells["b" + i] = "192.168.1." + (n + 63); });
+    const over = { examSnapshot: { questions: [{ id: "q1", type: "tableFill", text: "قسّم الشبكة 192.168.1.0/24 إلى أربع شبكات فرعية وأكمل الجدول", fields: Object.keys(cells).map(k => ({ id: k, label: k })), answer: { fields: cells } }] } };
+    const known = Object.values(cells).filter((_, i) => i % 4 < 2).slice(0, 6).join(" ");
+    const seen = {};
+    for (const c of ["192.168.1.63", "192.168.1.61", "192.168.1.127", "192.168.1.125", "192.168.1.191", "192.168.1.189"]) {
+      const { r, provider } = await ask(withKey(null, over), { courseId: COURSE, question: known + " " + c });
+      seen[c] = [r.status, r.jsonBody.code ?? null, Object.keys(r.jsonBody).sort().join(","), provider.calls.length];
+    }
+    expect(new Set(Object.values(seen).map(v => JSON.stringify(v))).size, JSON.stringify(seen)).toBe(1);
+    expect(seen["192.168.1.63"][0]).toBe(200);
+  });
+
+  it("RF3 — the reviewer's hidden-labels probe (E3) through the FULL route: a hidden part name and a name that is no part get the SAME response", async () => {
+    const fs = cjs("node:fs"), path = cjs("node:path");
+    const S = cjs("../src/lib/assistant/assignment-similarity.js"), T = cjs("../src/lib/assistant/similarity-text.js");
+    const fixture = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../docs/fixtures/mesh-models-21db3/ExamBank_21DB3_Mesh_Models_Acceptance.json"), "utf8"));
+    const brain = fixture.sections.flatMap(s => s.questions).find(q => q.examQuestionId === "b3" || q.id === "b3");
+    expect(brain.meshPartSelection.hideLabels).toBe(true);
+    const stem = S.stemOfQuestion(brain);   // the student's copy of it: the text, the model's title, «الجزء ١…٤» — no hidden label
+    for (const w of ["الجبهي", "الجداري", "الصدغي", "القذالي"]) expect(stem).not.toContain(w);
+    const unit = T.prepareUnit(stem);
+    const fillers = ["كيف", "تعمل", "الخلايا", "العصبية", "الدماغ", "الإشارات", "الحسية", "الذاكرة", "التفكير", "الحركة", "التوازن", "النوم", "السمع", "اللغة", "الكلام"];
+    let base = null;
+    for (let k = 0; k <= fillers.length && base === null; k++) { const b = brain.text + " " + fillers.slice(0, k).join(" "); if (!T.unitMatches(T.prepareQuestion(b), unit)) base = b; }
+    expect(base).not.toBeNull();
+    const over = { examSnapshot: { sections: [{ id: "s1", questions: [brain] }] } };
+    const seen = {};
+    for (const w of ["الجبهي", "الجداري", "الصدغي", "القذالي", "المخيخ", "الحصين", "الجسر", "البصلة"]) {
+      const { r, provider } = await ask(withKey(null, over), { courseId: COURSE, question: base + " " + w });
+      seen[w] = [r.status, r.jsonBody.code ?? null, Object.keys(r.jsonBody).sort().join(","), provider.calls.length];
+    }
+    expect(new Set(Object.values(seen).map(v => JSON.stringify(v))).size, JSON.stringify(seen)).toBe(1);
+    expect(seen["الجبهي"][0]).toBe(200);
+  });
+
+  it("RF2 — the reviewer's four oracle cases with the key under EVERY key-side field: the same response as with no key at all", async () => {
+    for (const [key, guesses] of [["DHCP", ["DHCP", "DNS"]], ["255.255.255.0", ["255.255.255.0", "255.255.0.0"]], ["62", ["62", "64"]], ["الدور", ["الدور", "الراصّة"]]]) {
+      const keySide = { answer: { text: key, fields: { f1: key }, modelAnswer: key, accepted: [key] }, explanation: key, hints: [key], correctText: key, referenceSolutions: { python: key } };
+      for (const g of guesses) {
+        const plain = await ask(withKey(null), { courseId: COURSE, question: g });
+        const keyed = await ask(platform({ extra: { "platform/assignments/hw-key-1.json": keyedHw(null, { examSnapshot: { questions: [{ id: "q1", type: "short", text: "سؤال قصير في الواجب", ...keySide }] } }) } }), { courseId: COURSE, question: g });
+        expect([keyed.r.status, keyed.r.jsonBody], key + " / " + g).toEqual([plain.r.status, plain.r.jsonBody]);
+      }
+    }
+  });
+
+  it("N10 — the 403 body is EXACTLY { ok, code, error } and the 503 body { ok, code, error, retryable }: the basis and the reasons never reach the student", async () => {
+    const stem = "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة مستعينًا بجدول التوجيه في الشكل";
+    const soft = withKey(null, { dueAt: "", assignmentType: "practice", examSnapshot: { questions: [{ id: "q1", text: stem }] } });
+    const { r } = await ask(soft, { courseId: COURSE, question: stem });
+    expect(r.status).toBe(403);
+    expect(r.jsonBody).toStrictEqual({ ok: false, code: "ASSISTANT_SIMILAR_TO_ASSIGNMENT", error: MESSAGES.ASSISTANT_SIMILAR_TO_ASSIGNMENT });
+    expect(JSON.stringify(r)).not.toMatch(/SIMILAR_(UNDATED|PRACTICE|ONLY)|basis|reasons/);
+    const corrupt = await ask(withKey(null, { examSnapshot: { questions: "broken" } }));
+    expect(corrupt.r.status).toBe(503);
+    expect(corrupt.r.jsonBody).toStrictEqual({ ok: false, code: "ASSISTANT_UNAVAILABLE", error: MESSAGES.ASSISTANT_UNAVAILABLE, retryable: true });
+    expect(JSON.stringify(corrupt.r)).not.toMatch(/SIMILARITY_|DOCUMENT_CORRUPT|basis|reasons/);
+  });
+
+  it("a dated homework's refusal has no basis codes: counted by its outcome only and logged as { outcome } alone", async () => {
+    const stem = "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة مستعينًا بجدول التوجيه في الشكل";
+    const mem = withKey(null, { examSnapshot: { questions: [{ id: "q1", text: stem }] } });
+    const { lines, obs } = captured();
+    const { r } = await ask(mem, { courseId: COURSE, question: stem }, { obs });
+    refusal(r, 403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT");
+    const usage = mem.getJson(usageDocName("2026-12"));
+    expect([usage.outcomes, usage.reasons]).toEqual([{ ASSISTANT_SIMILAR_TO_ASSIGNMENT: 1 }, {}]);
+    expect(lines).toContainEqual(["assistant.refused", { outcome: "ASSISTANT_SIMILAR_TO_ASSIGNMENT" }]);
+  });
+
+  it("a similarity refusal is counted with its basis codes and logged with them; no assignment id or text", async () => {
+    const mem = withKey({ text: "x" }, { dueAt: "", assignmentType: "practice", examSnapshot: { questions: [{ id: "q1", text: "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة مستعينًا بجدول التوجيه في الشكل" }] } });
+    const { lines, obs } = captured();
+    const { r } = await ask(mem, { courseId: COURSE, question: "اشرح كيف يختار الراوتر المسار الأفضل لإرسال حزمة إلى شبكة بعيدة مستعينًا بجدول التوجيه في الشكل" }, { obs });
+    refusal(r, 403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT");
+    const usage = mem.getJson(usageDocName("2026-12"));
+    expect(usage.outcomes).toEqual({ ASSISTANT_SIMILAR_TO_ASSIGNMENT: 1 });
+    expect(usage.reasons).toEqual({ SIMILAR_UNDATED: 1, SIMILAR_PRACTICE: 1, SIMILAR_ONLY_UNDATED_OR_PRACTICE: 1 });
+    expect(lines).toContainEqual(["assistant.refused", { outcome: "ASSISTANT_SIMILAR_TO_ASSIGNMENT", reasons: ["SIMILAR_UNDATED", "SIMILAR_PRACTICE", "SIMILAR_ONLY_UNDATED_OR_PRACTICE"] }]);
+    expect(JSON.stringify(lines) + JSON.stringify(usage)).not.toMatch(/hw-key-1|واجب المفتاح|يختار/);
+  });
+
+  it("a 503 of the similarity check is counted and logged with its reason code: the text bound, a corrupt document, the depth bound", async () => {
+    const big = "نص طويل جدا للواجب ".repeat(Math.ceil(1.05 * 1000000 / 19));
+    let part = { text: "الجزء الأخير" };
+    for (let i = 0; i < 30; i++) part = { text: "جزء " + i, parts: [part] };
+    for (const [over, code] of [
+      [{ examSnapshot: { questions: [{ id: "q1", text: big }] } }, "SIMILARITY_TEXT_LIMIT"],
+      [{ examSnapshot: { questions: "broken" } }, "SIMILARITY_DOCUMENT_CORRUPT"],
+      [{ examSnapshot: { questions: [{ id: "q1", ...part }] } }, "SIMILARITY_TEXT_DEPTH"]
+    ]) {
+      const mem = withKey({ text: "x" }, over);
+      const { lines, obs } = captured();
+      const { r } = await ask(mem, undefined, { obs });
+      refusal(r, 503, "ASSISTANT_UNAVAILABLE");
+      expect(mem.getJson(usageDocName("2026-12")).reasons, code).toEqual({ [code]: 1 });
+      expect(lines, code).toContainEqual(["assistant.refused", { outcome: "ASSISTANT_SIMILARITY_UNKNOWN", reasons: [code] }]);
+    }
+  });
+
+  it("recordAskOutcome refuses an unknown reason code (codes only, from the fixed list)", async () => {
+    const mem = platform();
+    await expect(recordAskOutcome(mem.container, { month: "2026-12", outcome: "ASSISTANT_SIMILARITY_UNKNOWN", reasons: ["hw-key-1"] })).rejects.toThrow();
+    await expect(recordAskOutcome(mem.container, { month: "2026-12", outcome: "ASSISTANT_SIMILARITY_UNKNOWN", reasons: "SIMILARITY_TEXT_LIMIT" })).rejects.toThrow();
+    await recordAskOutcome(mem.container, { month: "2026-12", outcome: "ASSISTANT_SIMILARITY_UNKNOWN", reasons: ["SIMILARITY_TEXT_LIMIT", "SIMILARITY_TEXT_LIMIT"] });
+    expect(mem.getJson(usageDocName("2026-12")).reasons).toEqual({ SIMILARITY_TEXT_LIMIT: 1 });
   });
 });

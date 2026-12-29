@@ -158,11 +158,12 @@ describe("PS1 static guard — no paid provider outside the owner's switch", () 
       expect(Object.prototype.hasOwnProperty.call(ROUTE_CAPABILITIES, file), file).toBe(false);
     }
   });
-  it("H7-3b — the student assistant reaches the provider only AFTER the class gate (with the paid capability), the exam lock, the limits and the monthly cap, each once, in that order", () => {
+  it("H7-3b — the student assistant reaches the provider only AFTER its own token (L2), the class gate (with the paid capability), the exam lock, the similarity check, the class limit and the monthly cap, each once, in that order", () => {
     const strip = t => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
     for (const [file, capability] of Object.entries(STUDENT_PAID)) {
       const src = strip(read(join(FUNCTIONS_DIR, file)));
-      const steps = ["requireActiveStudentSession)(request, ", "await decideClassAssistantAccess(", "await decideAssistantExamLock(", "await reserveAskLimits(", "await reserveMonthlyCost(", "callAssistantProvider)("];
+      // H7-3b-2: the student's token right after the session (L2), the similarity check right after the lock, the class token later
+      const steps = ["requireActiveStudentSession)(request, ", "await spendAskToken(container, \"student\", ", "await decideClassAssistantAccess(", "await decideAssistantExamLock(", "await decideAssignmentSimilarity(", "await spendAskToken(container, \"class\", ", "await reserveMonthlyCost(", "callAssistantProvider)("];
       const at = steps.map(step => { expect(src.split(step).length - 1, file + " " + step).toBe(1); return src.indexOf(step); });
       expect(at, file).toEqual([...at].sort((a, b) => a - b));
       expect(isPaid(capability)).toBe(true);
