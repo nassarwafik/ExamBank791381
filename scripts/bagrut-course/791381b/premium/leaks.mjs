@@ -7,7 +7,7 @@
 import { fileURLToPath } from "node:url";
 import { buildCourse, loadCourse } from "../../../build-bagrut-course.mjs";
 
-const norm = t => String(t ?? "").replace(/[\u2066-\u2069\u200e\u200f`\u064B-\u0652\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\u00a0/g, " ").toLowerCase().replace(/\s+/g, " ").trim();
+const norm = t => String(t ?? "").replace(/[\u2066-\u2069\u200e\u200f`]/g, "").replace(/[\u064B-\u0652\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\u00a0/g, " ").toLowerCase().replace(/\s+/g, " ").trim();
 const words = t => norm(t).split(/[\s,،؛:;()«»"'—–؟?!…]+/).map(w => w.replace(/^\.+|\.+$/g, "")).filter(w => w.length > 1);
 const COMMON = new Set("في من الي علي عن مع هو هي ان او ثم كل بين غير لا ليس هذا هذه التي الذي فقط اي ما قد عند بعد قبل بواسطه يكون تكون واحد واحده عنوان الشبكه شبكه جهاز الجهاز الحاسوب حاسوب بروتوكول طبقه المعطيات the and of to a".split(" "));
 const JUDGES = /غير صحيح|القول (صحيح|خاطي)|الجمله (صحيحه|خاطيه)|الاجابه الصحيحه هي|الجواب هو/;
