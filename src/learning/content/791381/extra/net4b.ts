@@ -70,7 +70,7 @@ const trunk = flow(
         id: "ok", label: "Trunk من الجهتين",
         steps: [
           { at: "p2", to: ["s1"], message: "إطار من PC2 إلى PC4", fields: [tag("—")], note: "الحاسوب لا يعرف VLAN. يرسل إطارًا عاديًّا بلا علامة." },
-          { at: "s1", to: ["s2"], message: "إطار من PC2 إلى PC4", fields: [tag("VLAN 20", true)], note: "دخل الإطار من منفذ في VLAN 20، فيضيف SW1 علامة فيها الرقم 20 قبل إرساله على Trunk.", ask: ask("من يضيف العلامة؟", ["الحاسوب PC2", "السويتش SW1"], 1, "العلامة تُضاف عند الخروج على Trunk، ولا علاقة للحاسوب به.") },
+          { at: "s1", to: ["s2"], message: "إطار من PC2 إلى PC4", fields: [tag("VLAN 20", true)], note: "دخل الإطار من منفذ في VLAN 20، فيضيف SW1 علامة فيها الرقم 20 قبل إرساله على Trunk.", ask: ask("من يضيف العلامة؟", ["الحاسوب PC2", "السويتش SW1"], 1, "العلامة تُضاف عند الخروج على Trunk، ولا علاقة للحاسوب بها.") },
           { at: "s2", note: "SW2 يقرأ العلامة، فيعرف أن الإطار يخصّ VLAN 20 ولا يرسله إلى منافذ VLAN 10." },
           { at: "s2", to: ["p4"], message: "إطار من PC2 إلى PC4", fields: [tag("—", true)], note: "ينزع العلامة ويرسل الإطار إلى PC4 عاديًّا.", ask: ask("هل تصل العلامة إلى PC4؟", ["نعم", "لا"], 1, "منفذ Access يرسل إلى الجهاز إطارًا بلا علامة."), end: "delivered" },
         ],
@@ -79,7 +79,7 @@ const trunk = flow(
         id: "bad", label: "خلل: طرف واحد Access",
         steps: [
           { at: "p2", to: ["s1"], message: "إطار من PC2 إلى PC4", fields: [tag("—")], note: "منفذ SW1 مضبوط Trunk، ومنفذ SW2 المقابل بقي Access في VLAN 1." },
-          { at: "s1", to: ["s2"], message: "إطار من PC2 إلى PC4", fields: [tag("VLAN 20", true)], note: "SW1 يرسل الإطار موسومًا بالرقم 20." },
+          { at: "s1", to: ["s2"], message: "إطار من PC2 إلى PC4", fields: [tag("VLAN 20", true)], note: "SW1 يرسل الإطار وعليه علامة VLAN 20." },
           { at: "s2", note: "المنفذ في SW2 من نوع Access في VLAN 1، فلا يقبل إطارًا يحمل علامة VLAN 20 ويحذفه.", ask: ask("ماذا يفعل SW2 بالإطار؟", ["يمرّره إلى PC4", "يحذفه"], 1, "منفذ Access لا يحمل إلا شبكة VLAN واحدة."), end: "dropped" },
         ],
         repair: { symptom: "الأجهزة على كل سويتش تتواصل، ولا تواصل بين السويتشين في VLAN نفسها.", cause: "طرف Trunk وطرف Access على الكابل نفسه.", commands: ["SW2(config)# interface g0/1", "SW2(config-if)# switchport mode trunk", "SW2(config-if)# end", "SW2# show interfaces trunk"], check: "يظهر المنفذ g0/1 في show interfaces trunk على السويتشين، و VLAN 10 و 20 في سطر الشبكات المسموحة." },
