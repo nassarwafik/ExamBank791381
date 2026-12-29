@@ -110,6 +110,7 @@ describe("L.5 — «ملاحظاتي»", () => {
     await page("صفحة غنية");
     await waitFor(() => expect(client.get).toHaveBeenCalled());
     fireEvent.click(notesButton());
+    await screen.findByRole("dialog", { name: "ملاحظاتي" });   // CS5: the panel is a chunk of its own, loaded on this click
     expect(dialog().textContent).toContain("لا يراها المعلم ولا الطلاب الآخرون");
     const box = await within(dialog()).findByRole("textbox", { name: "ملاحظتي على هذه الصفحة" }) as HTMLTextAreaElement;
     const save = () => within(dialog()).getByRole("button", { name: "حفظ الملاحظة" }) as HTMLButtonElement;
