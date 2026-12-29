@@ -18,8 +18,9 @@ export function commentAt(line: string): number {
 }
 /** DS6: in a narrow panel a long call breaks after a dot or a bracket, not inside a name. The text itself is unchanged. */
 const softBreaks = (code: string): ReactNode => code.split(/(?<=\.)|(?<=\()(?!\))/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>);
-/** A negative number among Arabic words keeps its sign on its left («ارتفاع شجرة فارغة -1»); `1-` typed for the page stays as typed. */
-const signed = (words: string): ReactNode => words.split(/((?<![^\s(=،:])-\d+)/).map((t, i) => (i % 2 ? <bdi key={i} dir="ltr">{t}</bdi> : t));
+/** A negative number among Arabic words keeps its sign on its left («ارتفاع شجرة فارغة -1»); `1-` typed for the page stays as typed,
+ *  and so does a number that belongs to code («x = -1»), which must not be cut from it. */
+const signed = (words: string): ReactNode => words.split(/((?<=^\(?|[\u0600-\u06FF]:?\s+\(?)-\d+)/).map((t, i) => (i % 2 ? <bdi key={i} dir="ltr">{t}</bdi> : t));
 /** The words of an Arabic comment read right to left, also when they start with a name («k يعدّ الدورات»); a method's name before a colon
  *  («IsMagic: هل …») stays beside the `//`. A comment that is mostly code keeps the direction of its first letter. */
 export function codeLine(line: string, soft = false): ReactNode {

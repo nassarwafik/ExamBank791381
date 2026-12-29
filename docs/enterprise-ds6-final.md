@@ -56,7 +56,7 @@ no teacher, no student and no real device has tested them (section 5).
   `m03-l04-p01` is copied as printed (the warning stands before it); two pairs of similar questions in 9899271 resemble each other;
   one trace has 112 steps.
 
-## 2b. Points of the independent reviews of PRs 1058, 1060, 1061 and 1067
+## 2b. Points of the independent reviews of PRs 1058, 1060, 1061, 1067 and 1068
 
 Each of those heads was approved; the small points are settled here, so that the approved heads stay as they were.
 
@@ -71,6 +71,9 @@ Each of those heads was approved; the small points are settled here, so that the
 | exam m07: a mistake that reads like the page's own correct code, and one that cannot fail with that solution | reworded |
 | the DS4 record's count of checks with changed text; a loss of marks stated as a fact | corrected, removed |
 | no test pinned the published text of the exams | `exam-text.sha256.json`: one hash per page, taken from `main` (`09d5b6fe`) and equal to this head's |
+| a number that belongs to code inside an Arabic comment (`x = -1`) shown reversed after the DS5 fix | only a number after an Arabic word is isolated |
+| lab drawings: place values of 7 digits or more, the type beside the index of a small grid, three names under one tree cell | the drawing makes room; short ones are as before |
+| the size test did not cover the call tree | covered |
 
 Not changed, on purpose:
 

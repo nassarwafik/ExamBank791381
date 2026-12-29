@@ -184,7 +184,8 @@ export function RowDrawing({ kind, type, items, labels, indexed, marks, tag }: {
 export function GridDrawing({ type, rows, labels, mark }: { type: string; rows: string[][]; labels?: string[]; mark?: { r: number; c: number; names: string } | null }) {
   const cols = Math.max(1, ...rows.map(r => r.length));
   const cw = Math.max(40, ...rows.flat().map(v => textW(v) + 16)), ch = 30, x0 = 34, top = 34;
-  const w = Math.max(x0 + cols * cw + 10, textW(type) + 20), name = (labels ?? []).join(", ");
+  const spot = mark ? "[" + mark.names + "]" : "", spotEnd = Math.max(x0 + cols * cw, spot ? x0 + textW(type) + 12 + textW(spot) : 0);
+  const w = Math.max(spotEnd + 10, textW(type) + 20), name = (labels ?? []).join(", ");
   const h = top + rows.length * ch + (name ? 22 : 8);
   const say = "المصفوفة الثنائية " + (name ? name + " " : "") + "(" + type + "): " + rows.map((r, i) => "الصف " + i + ": " + r.join("، ")).join("؛ ")
     + (mark ? "؛ [" + mark.names + "] = [" + mark.r + ", " + mark.c + "]" : "");
@@ -206,7 +207,7 @@ export function GridDrawing({ type, rows, labels, mark }: { type: string; rows: 
           })}
         </g>
       ))}
-      {mark && <text className="learning-ds-name" x={x0 + cols * cw} y={12} textAnchor="end">{"[" + mark.names + "]"}</text>}
+      {mark && <text className="learning-ds-name" x={spotEnd} y={12} textAnchor="end">{spot}</text>}
       {name && <text className="learning-ds-name" x={x0 + (cols * cw) / 2} y={h - 6} textAnchor="middle">{name}</text>}
     </Canvas>
   );
@@ -214,8 +215,8 @@ export function GridDrawing({ type, rows, labels, mark }: { type: string; rows: 
 
 /** Visual lab V9 — a number in its place values (base 10: … 100 10 1; base 2: … 4 2 1); «hot»: this step took its last digit (n % base). */
 export function PlaceValueDrawing({ name, base, value, digits, hot }: { name: string; base: number; value: string; digits: string[]; hot: boolean }) {
-  const cw = 46, ch = 34, x0 = 8, top = 22;
   const places = digits.map((_, i) => String(Math.pow(base, digits.length - 1 - i)));
+  const cw = Math.max(46, ...places.map(p => textW(p) + 8)), ch = 34, x0 = 8, top = 22;
   const w = Math.max(x0 + digits.length * cw + 8, textW(name + " = " + value) + 20), h = top + ch + 40;
   const say = "منازل " + name + " = " + value + " في الأساس " + base + ": " + digits.map((d, i) => d + " × " + places[i]).join(" + ") + (hot ? "؛ أُخذ الآن الرقم الأخير " + digits[digits.length - 1] : "");
   return (
@@ -323,8 +324,9 @@ export function TreeDrawing({ cells, onPick, picked, levels, tag }: { cells: Tre
     const l = kids(c).find(k => k.x < c.x), r = kids(c).find(k => k.x > c.x);
     return "الخلية " + c.v + ": " + [l ? "ابنها الأيسر " + l.v : "", r ? "ابنها الأيمن " + r.v : ""].filter(Boolean).join("، ");
   }).join("؛ ");
+  const below = Math.max(0, ...cells.map(c => (c.labels?.length ? at(c).cy + R + 15 * c.labels.length + 6 : 0)));   // the last name under a cell
   return (
-    <Canvas w={Math.max(w, 90)} h={Math.max(h, 70)} label={say} focus={root && at(root).cx} texts={cells.flatMap(c => (c.labels ?? []).map(l => ({ x: at(c).cx, s: l.name })))}>
+    <Canvas w={Math.max(w, 90)} h={Math.max(h, 70, below)} label={say} focus={root && at(root).cx} texts={cells.flatMap(c => (c.labels ?? []).map(l => ({ x: at(c).cx, s: l.name })))}>
       {!cells.length && <text className="learning-ds-null" x={16} y={36}>null</text>}
       {levels && Array.from({ length: rows }, (_, d) => <text key={d} className="learning-ds-tag" x={4} y={top + d * DY + 4}>{"المستوى " + d}</text>)}
       {cells.map(c => {
