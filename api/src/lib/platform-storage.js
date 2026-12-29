@@ -91,6 +91,20 @@ async function downloadJsonWithEtagOrNull(container,name){
  }
 }
 
+// Phase H4-3 (docs/enterprise-h4-3-save-single-read.md) — the blob's CURRENT ETag from its properties (a HEAD request: no body is
+// transferred), or null when the blob does not exist. A caller that already holds the document and the ETag of an earlier read
+// learns, at this instant, whether the document is still byte-for-byte that one: Azure gives every write a new ETag. Any error
+// other than "not found" is thrown (fail closed).
+async function blobEtagOrNull(container,name){
+ try{
+  const p=await container.getBlobClient(name).getProperties();
+  return String((p&&p.etag)||"");
+ }catch(e){
+  if(e?.statusCode===404||e?.code==="BlobNotFound")return null;
+  throw e;
+ }
+}
+
 // Writes only if the blob still has the given ETag (update), or does not exist yet (etag===null,
 // create-only via If-None-Match). Throws on conflict — callers should treat that as retryable via
 // isConcurrencyConflict / mutateJsonWithRetry, not as an ordinary error.
@@ -131,4 +145,4 @@ async function mutateJsonWithRetry(container,name,mutateFn,observer){
  throw new StorageConflictError("Optimistic concurrency conflict after "+MAX_MUTATE_ATTEMPTS+" attempts.");
 }
 
-module.exports={getContainer,downloadJsonOrNull,uploadJson,uploadBinary,downloadBinaryOrNull,listJson,listBlobNames,listBlobNamesPage,InvalidContinuationTokenError,deleteBlob,deleteBlobConditional,downloadJsonWithEtagOrNull,uploadJsonConditional,mutateJsonWithRetry,StorageConflictError,isConcurrencyConflict,mapConcurrent,downloadManyJson,setReadConcurrency,getReadConcurrency};
+module.exports={getContainer,downloadJsonOrNull,uploadJson,uploadBinary,downloadBinaryOrNull,listJson,listBlobNames,listBlobNamesPage,InvalidContinuationTokenError,deleteBlob,deleteBlobConditional,downloadJsonWithEtagOrNull,blobEtagOrNull,uploadJsonConditional,mutateJsonWithRetry,StorageConflictError,isConcurrencyConflict,mapConcurrent,downloadManyJson,setReadConcurrency,getReadConcurrency};
