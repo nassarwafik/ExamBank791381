@@ -104,7 +104,7 @@ const m24: ContentModule = {
               headers: ["الجملة", "الإجابة"],
               columnDirs: ["rtl", "ltr"],
               rows: [
-                ["الدخول إلى أجهزة Cisco قد يكون من Console أو VTY أو ______", { kind: "select", options: ["Enable", "DHCP", "VLAN"], key: "Enable" }],
+                ["بحسب قائمة الكتاب، الدخول إلى أجهزة Cisco قد يكون من Console أو VTY أو ______", { kind: "select", options: ["Enable", "DHCP", "VLAN"], key: "Enable" }],
               ],
             },
           ],

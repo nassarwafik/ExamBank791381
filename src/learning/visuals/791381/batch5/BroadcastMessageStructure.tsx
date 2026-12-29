@@ -15,7 +15,7 @@ const FIELDS = [
 export default function BroadcastMessageStructure({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 290">
-      <Title>‏حقول رسالة Broadcast</Title>
+      <Title>‏MAC الهدف في رسالة Broadcast</Title>
       {FIELDS.map(f => (
         <g key={f.y}>
           <Box c="seg" x={12} y={f.y} w={356} h={23} r={5} />
@@ -67,7 +67,7 @@ export default function BroadcastMessageStructure({ reducedMotion, ...svg }: Lea
       <Line data-boundary="1" c="divider" x1={280} y1={118} x2={280} y2={256} style={{ stroke: "var(--eb-danger-tx)", strokeWidth: 2 }} />
       <Stroke d="M 274 238 l 12 12 m 0 -12 l -12 12" style={{ stroke: "var(--eb-danger-tx)", strokeWidth: 3 }} />
       <Cell c="router" x={298} y={178} w={64} h={28} r={6} t="node-label is-inverse">راوتر</Cell>
-      <Base x={330} y={166} s={12} f="danger-tx">لا يمرّرها</Base>
+      <Base x={330} y={166} s={12} f="danger-tx">يستقبلها ولا يمرّرها</Base>
       <Base c="caption-svg" x={190} y={277}>‏تصل الرسالة إلى كل الأجهزة في الشبكة المحلية نفسها</Base>
     </Frame>
   );

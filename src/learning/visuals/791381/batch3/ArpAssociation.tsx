@@ -19,7 +19,7 @@ export default function ArpAssociation({ reducedMotion, ...svg }: LearningVisual
   );
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 210">
-      <Base c="caption-svg" x={190} y={18} s={14}>من صاحب هذا العنوان؟</Base>
+      <Base c="caption-svg" x={190} y={18} s={14}>سؤال للجميع: من صاحب هذا العنوان؟</Base>
       <Base c="token" x={190} y={38} s={14}>{IP}</Base>
       <Link d="M 90 56 H 286 m -9 -5 l 9 5 l -9 5" />
       <Link d="M 290 92 H 94 m 9 -5 l -9 5 l 9 5" />
