@@ -17,14 +17,16 @@ export const RUBRICS: Readonly<Record<HelpKind, readonly (readonly [string, numb
   short: [["الجواب صحيح وكامل", 6], ["الطريقة أو السبب", 4]],
 };
 
-export interface StagedHelp { kind: HelpKind; stages: readonly string[]; why: string; lesson: string }
+export interface StagedHelp { kind: HelpKind; stages: readonly string[]; why: string; lesson: string; path: readonly { label: string; text: string }[] }
 
 /** The help a block carries; null = not whole (the block shows its empty state, never a guess). */
 export function readStagedHelp(block: LearningActivityProps["block"]): StagedHelp | null {
   if (block.type !== "guided") return null;
-  const { kind, stages, why, lesson } = (block.config ?? {}) as { kind?: unknown; stages?: { text?: unknown }[]; why?: { text?: unknown }; lesson?: { text?: unknown } };
+  const { kind, stages, why, lesson, path } = (block.config ?? {}) as { kind?: unknown; stages?: { text?: unknown }[]; why?: { text?: unknown }; lesson?: { text?: unknown }; path?: unknown };
   const texts = Array.isArray(stages) ? stages.map(s => s?.text).filter((t): t is string => typeof t === "string" && t !== "") : [];
   if (texts.length !== 3) return null;
   if (!HELP_KINDS.includes(kind as HelpKind) || typeof why?.text !== "string" || typeof lesson?.text !== "string") return null;
-  return { kind: kind as HelpKind, stages: texts, why: why.text, lesson: lesson.text };
+  // EDU-14 — the pages of the teaching book that lead to this question; optional, and a row that is not whole is left out
+  const rows = (Array.isArray(path) ? path : []).filter((r): r is { label: string; text: string } => typeof r?.label === "string" && typeof r?.text === "string");
+  return { kind: kind as HelpKind, stages: texts, why: why.text, lesson: lesson.text, path: rows };
 }

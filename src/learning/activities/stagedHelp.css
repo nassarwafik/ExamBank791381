@@ -6,3 +6,7 @@
 .learning-help-stages:empty{ display:none; }
 .learning-help .learning-help-end{ font-size:var(--eb-fs-14); color:var(--eb-muted); }
 .learning-help summary{ min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:var(--eb-fw-semibold); }
+/* EDU-14 — the way through the teaching book: a label, then the page's name */
+.learning-help-path{ margin:var(--eb-space-2) 0; display:flex; flex-direction:column; gap:var(--eb-space-2); }
+.learning-help-path dt{ font-weight:var(--eb-fw-semibold); }
+.learning-help-path dd{ margin:0; line-height:1.9; overflow-wrap:anywhere; }

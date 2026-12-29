@@ -112,9 +112,9 @@ describe("withAiRateLimit", () => {
 // H7-3b: the student assistant's provider module (lib/assistant/provider-call.js) reaches the existing client too.
 const AI_CLIENT = /quality-fix-ai-client|import-ai-client|assistant\/provider-call|new OpenAI\b|chat\.completions|images\.generate/;
 // The Phase 20F composer keeps its own limiter (ai-composer-rate-limit.js, tested in its own suite).
-// H7-3b: the student assistant is a STUDENT route (no teacher session to key the D3 bucket on): its own per-student and per-class
-// buckets and the platform's monthly cost cap (lib/assistant/ask-limits.js), tested in assistant-ask-route-h73b.test.js.
-const OWN_LIMITER = { "ai-exam-composer.js": /reserveComposerCall/, "student-assistant.js": /await reserveAskLimits\([\s\S]*await reserveMonthlyCost\(/ };
+// H7-3b: the student assistant is a STUDENT route (no teacher session to key the D3 bucket on): its own per-student (spent first, H7-3b-2 L2)
+// and per-class buckets and the platform's monthly cost cap (lib/assistant/ask-limits.js), tested in assistant-ask-route-h73b.test.js.
+const OWN_LIMITER = { "ai-exam-composer.js": /reserveComposerCall/, "student-assistant.js": /await spendAskToken\(container, "student", [\s\S]*await spendAskToken\(container, "class", [\s\S]*await reserveMonthlyCost\(/ };
 const EXPECTED_POLICY = {
   "ai-question-author.js": "ai-general", "ai-scenario-author.js": "ai-general", "analyze-global-exam-instruction.js": "ai-general",
   "automaton-image.js": "ai-vision",   // AUTO-I1 — «آلة من صورة»: its own bucket, never the image generation's

@@ -4,6 +4,8 @@
 //
 // ORDER (every request; each step refuses before the next one runs, and the provider is the LAST call):
 //   1. an ACTIVE student session (requireActiveStudentSession: the persisted student document, never a token claim) → 401;
+//   1b. H7-3b-2 (L2): ONE token of the student's own bucket (20 an hour), before ANY costly read → 429 ASSISTANT_LIMIT. A refusal here
+//      costs one read and nothing else: no write, no counter, no class, consent, assignment or submission read; a storage error → 503;
 //   2. the body: exactly { courseId, question }, a safe course id, a question of 2..500 characters → 400;
 //   3. the class of the student that offers this book (the reader's own rule, classroomServing + offersCourse) — the class comes from
 //      the student's document, never from the body → 403 ASSISTANT_BOOK_UNAVAILABLE;
@@ -11,8 +13,11 @@
 //      recorded consent → 403 ASSISTANT_DISABLED / 403 ASSISTANT_CONSENT_MISSING / 503 ASSISTANT_UNAVAILABLE;
 //   5. the EXAM LOCK (exam-lock.js) on the session's own student document → 403 ASSISTANT_EXAM_LOCK (a live attempt, an open exam
 //      window, an open project exam form — or any state it cannot read: fail closed);
+//   5b. H7-3b-2: the SIMILARITY CHECK (assignment-similarity.js): the question against the question text (never a solution or key) of the assignments
+//      OPEN for this student in their classes → 403 ASSISTANT_SIMILAR_TO_ASSIGNMENT, naming no assignment; a state it cannot read →
+//      503 (fail closed). It reads only what the exam lock read: both get the same request-scoped read cache;
 //   6. the course entitlement of the class (classCourseDecision, as the reader) and the modules published to it → the search scope;
-//   7. the per-student and per-class limits (ask-limits.js) → 429 ASSISTANT_LIMIT; a storage error → 503;
+//   7. the per-class limit (ask-limits.js; the student's token was spent in 1b, never twice) → 429 ASSISTANT_LIMIT; a storage error → 503;
 //   8. retrieval: searchPassages within that scope only (solutions are not in the index, AI1). No passage → 200 «لم أجد هذا في كتابك»
 //      with no provider call;
 //   9. the request to the provider, minimised (ask-prompt.js: the fixed instructions, the question and the passages — no name, id,
@@ -23,8 +28,6 @@
 //  12. the answer check: it must cite at least one SENT passage, else «لم أجد هذا في كتابك» (ASSISTANT_NO_SOURCE);
 //  13. the ledger settled to the reported usage; the outcome COUNTED (ask-usage.js: codes and cited book places, never text) —
 //      both best-effort after the answer is known: a failure there never changes the answer and never under-counts the cost.
-// The similarity check against open assignments' questions (plan §4 row 1, item 2) is phase H7-3b-2: until it lands the route is not
-// to be piloted (there is no student interface either; H7-4).
 //
 // NO TEXT IS STORED (owner decision H7-ق3): not the question, not the passages, not the answer. Telemetry carries outcome codes only.
 // Every refusal carries a stable code and an Arabic message, and names no class, school, assignment or other student.
@@ -38,11 +41,12 @@ const { getVisibleLearningModuleIds } = require("../lib/class-learning-materials
 const { classCourseDecision } = require("../lib/access/course-access");
 const { decideClassAssistantAccess } = require("../lib/assistant/class-access");
 const { decideAssistantExamLock } = require("../lib/assistant/exam-lock");
+const { decideAssignmentSimilarity, SIMILAR_CODE } = require("../lib/assistant/assignment-similarity");
 const { searchPassages, MAX_QUERY_CHARS } = require("../lib/assistant/retrieval-index");
-const { reserveAskLimits, readCostSettings, reservationMicroUsd, costMicroUsd, reserveMonthlyCost, settleMonthlyCost, monthOf, MAX_OUTPUT_TOKENS } = require("../lib/assistant/ask-limits");
+const { spendAskToken, readCostSettings, reservationMicroUsd, costMicroUsd, reserveMonthlyCost, settleMonthlyCost, monthOf, MAX_OUTPUT_TOKENS } = require("../lib/assistant/ask-limits");
 const { buildProviderRequest, checkAnswer, ANSWER_SCHEMA, SCHEMA_NAME, NO_SOURCE_ANSWER } = require("../lib/assistant/ask-prompt");
 const { callAssistantProvider } = require("../lib/assistant/provider-call");
-const { recordAskOutcome } = require("../lib/assistant/ask-usage");
+const { recordAskOutcome, REASONS } = require("../lib/assistant/ask-usage");
 
 const COURSE_ID = /^[A-Za-z0-9_-]{1,64}$/;
 const BODY_KEYS = ["courseId", "question"];
@@ -59,6 +63,7 @@ const MESSAGES = Object.freeze({
   ASSISTANT_CONSENT_MISSING: "المساعد التعليمي غير متاح لمدرستك بعد.",
   ASSISTANT_UNAVAILABLE: "المساعد التعليمي غير متاح حاليًا. حاول مرة أخرى بعد قليل.",
   ASSISTANT_EXAM_LOCK: "المساعد التعليمي مغلق الآن: لديك امتحان مفتوح، أو تعذّر التأكد من ذلك.",
+  ASSISTANT_SIMILAR_TO_ASSIGNMENT: "سؤالك قريب جدًا من سؤال في واجب ما زال مفتوحًا لك، فلا يجيب عنه المساعد. ارجع إلى كتابك، أو اسأل معلمك.",
   ASSISTANT_LIMIT: "سألت كثيرًا في وقت قصير. انتظر قليلًا ثم اسأل مرة أخرى.",
   ASSISTANT_MONTHLY_CAP: "بلغ المساعد التعليمي حدّه لهذا الشهر، فهو مغلق حتى بداية الشهر القادم.",
   COURSE_NOT_AVAILABLE: "هذا الكتاب غير متاح حاليًا."
@@ -71,6 +76,23 @@ const isDoc = v => !!v && typeof v === "object" && !Array.isArray(v);
 /** The book place of a passage, as the student sees it: ids and titles of the book only. */
 const placeOf = p => ({ courseId: p.courseId, moduleId: p.moduleId, lessonId: p.lessonId, pageId: p.pageId, blockId: p.blockId, moduleTitle: p.moduleTitle, lessonTitle: p.lessonTitle, pageTitle: p.pageTitle });
 const secondsToNextMonth = nowMs => { const d = new Date(nowMs); return Math.max(1, Math.ceil((Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) - nowMs) / 1000)); };
+
+/**
+ * H7-3b-2 — the request's READ CACHE: every document and listing is read from storage at most once per request, and each caller gets its
+ * own copy. The exam lock and the similarity check read the same class documents, assignments and own submissions: through this cache
+ * the similarity check adds no storage operation to the request. A failed read stays failed for the rest of the request (fail closed
+ * twice, never a retry that could read a different state).
+ */
+function requestReadCache(base) {
+  const docs = new Map(), lists = new Map();
+  const copy = v => (v === null || v === undefined ? v : structuredClone(v));
+  const once = (map, key, read) => { if (!map.has(key)) map.set(key, Promise.resolve().then(read)); return map.get(key).then(copy); };
+  return {
+    downloadJsonOrNull: (container, name) => once(docs, String(name), () => base.downloadJsonOrNull(container, name)),
+    listJson: (container, prefix) => once(lists, String(prefix), () => base.listJson(container, prefix)),
+    mapConcurrent: base.mapConcurrent, getReadConcurrency: base.getReadConcurrency
+  };
+}
 
 async function readBody(request) {
   let body;
@@ -91,10 +113,10 @@ async function handler(request, deps = {}, obs = null) {
   const d = isDoc(deps) ? deps : {};
   const log = (event, fields) => { try { if (obs && typeof obs.logInfo === "function") obs.logInfo(event, fields); } catch { /* logging never changes the answer */ } };
   const now = () => (d.now ? d.now() : Date.now());
-  const readers = {
+  const readers = requestReadCache({
     downloadJsonOrNull: d.downloadJsonOrNull || storage.downloadJsonOrNull, listJson: d.listJson || storage.listJson,
     mapConcurrent: d.mapConcurrent || storage.mapConcurrent, getReadConcurrency: d.getReadConcurrency || storage.getReadConcurrency
-  };
+  });
   const writers = { mutateJsonWithRetry: d.mutateJsonWithRetry || storage.mutateJsonWithRetry, now };
   const env = d.env || process.env;
 
@@ -104,6 +126,15 @@ async function handler(request, deps = {}, obs = null) {
   const container = sess.container;
   const student = sess.student;
 
+  // 1b. L2: the student's own token, before any costly read. A refusal is not counted (counting is a write to the month's shared counters).
+  let first;
+  try { first = await spendAskToken(container, "student", String(student.userId || ""), writers); } catch { log("assistant.refused", { outcome: "ASSISTANT_UNAVAILABLE", counted: false }); return unavailable(); }
+  if (!first.allowed) {
+    const retryAfterSeconds = Math.max(1, Number(first.retryAfterSeconds) || 1);
+    log("assistant.refused", { outcome: "ASSISTANT_LIMIT", counted: false });
+    return refuse(429, "ASSISTANT_LIMIT", { reason: "STUDENT", retryAfterSeconds }, { "Retry-After": String(retryAfterSeconds) });
+  }
+
   // 2. the body
   const parsed = await readBody(request);
   if (parsed.error) return refuse(400, parsed.error);
@@ -111,10 +142,15 @@ async function handler(request, deps = {}, obs = null) {
 
   // From here every answer is counted (codes only, best-effort).
   const month = monthOf(now());
-  const count = async (outcome, sources = []) => {
-    try { await recordAskOutcome(container, { month, outcome, sources }, writers); } catch { log("assistant.usage.unrecorded", { outcome }); }
+  const count = async (outcome, sources = [], reasons = []) => {
+    try { await recordAskOutcome(container, { month, outcome, sources, reasons }, writers); } catch { log("assistant.usage.unrecorded", { outcome }); }
   };
-  const refuseCounted = async (outcome, response) => { await count(outcome); log("assistant.refused", { outcome }); return response; };
+  // RF1: a refusal may carry fixed reason codes (the similarity check's basis or its unknown reason): counted and logged, never text
+  const refuseCounted = async (outcome, response, reasons = []) => {
+    await count(outcome, [], reasons);
+    log("assistant.refused", reasons.length ? { outcome, reasons } : { outcome });
+    return response;
+  };
 
   // 3. the class that offers this book to the student (from the student's own document)
   let classroom;
@@ -132,6 +168,14 @@ async function handler(request, deps = {}, obs = null) {
   const lock = await decideAssistantExamLock({ container, student, nowMs: now() }, readers);
   if (!lock || lock.locked !== false) return refuseCounted("ASSISTANT_EXAM_LOCK", refuse(403, "ASSISTANT_EXAM_LOCK"));
 
+  // 5b. the similarity check against the assignments open for this student (the same reads as the lock, from the request's cache)
+  const similarity = await decideAssignmentSimilarity({ container, student, question, nowMs: now() }, readers);
+  if (!similarity || similarity.open !== true) {
+    if (similarity && similarity.code === SIMILAR_CODE) return refuseCounted("ASSISTANT_SIMILAR_TO_ASSIGNMENT", refuse(403, "ASSISTANT_SIMILAR_TO_ASSIGNMENT"), Array.isArray(similarity.basis) ? [...similarity.basis] : []);
+    const why = "SIMILARITY_" + String(similarity && similarity.reason || "STORAGE_ERROR");
+    return refuseCounted("ASSISTANT_SIMILARITY_UNKNOWN", unavailable(), REASONS.includes(why) ? [why] : ["SIMILARITY_STORAGE_ERROR"]);
+  }
+
   // 6. the class's entitlement to the course, and the modules published to it: the ONLY search scope
   const course = await classCourseDecision(container, classroom, courseId, readers, env);
   if (!course || !course.ok) {
@@ -141,12 +185,12 @@ async function handler(request, deps = {}, obs = null) {
   const moduleIds = getVisibleLearningModuleIds(classroom, courseId);
   if (!moduleIds.length) return refuseCounted("ASSISTANT_BOOK_UNAVAILABLE", refuse(403, "ASSISTANT_BOOK_UNAVAILABLE"));
 
-  // 7. the per-student and per-class limits
+  // 7. the per-class limit (the student's token was spent in 1b)
   let limits;
-  try { limits = await reserveAskLimits(container, { studentId: String(student.userId || ""), classId: classroom.classId }, writers); } catch { return refuseCounted("ASSISTANT_UNAVAILABLE", unavailable()); }
+  try { limits = await spendAskToken(container, "class", classroom.classId, writers); } catch { return refuseCounted("ASSISTANT_UNAVAILABLE", unavailable()); }
   if (!limits.allowed) {
     const retryAfterSeconds = Math.max(1, Number(limits.retryAfterSeconds) || 1);
-    return refuseCounted("ASSISTANT_LIMIT", refuse(429, "ASSISTANT_LIMIT", { reason: limits.scope === "class" ? "CLASS" : "STUDENT", retryAfterSeconds }, { "Retry-After": String(retryAfterSeconds) }));
+    return refuseCounted("ASSISTANT_LIMIT", refuse(429, "ASSISTANT_LIMIT", { reason: "CLASS", retryAfterSeconds }, { "Retry-After": String(retryAfterSeconds) }));
   }
 
   const requestId = (d.randomId || crypto.randomUUID)();
