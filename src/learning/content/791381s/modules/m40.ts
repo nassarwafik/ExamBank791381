@@ -118,7 +118,7 @@ const content: ContentModule = {
           id: "791381s-m40-l02-p02", title: "حماية الجهاز Device Security", order: 2, revision: true, source: src(73, 75),
           blocks: [
             {
-              id: "m40-l02-p02-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "متى؟", style: "strong" }, { text: " في كل جهاز حقيقي: نحمي الدخول القريب (Console)، والدخول عن بُعد (VTY)، ووضع الإعدادات." }],
+              id: "m40-l02-p02-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "متى؟", style: "strong" }, { text: " في كل جهاز حقيقي: نحمي الدخول القريب (Console)، والدخول عن بُعد (VTY)، والوضع المتقدّم (\u2066Router#\u2069)." }],
             },
             {
               id: "m40-l02-p02-c1", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
@@ -139,7 +139,7 @@ const content: ContentModule = {
               id: "m40-l02-p02-tb1", origin: "teacher-enrichment", type: "table", caption: "شرح الأوامر", headers: ["الأمر","ماذا يفعل؟"],
               columnDirs: ["ltr","rtl"],
               rows: [
-                ["enable secret","كلمة مرور لوضع الإعدادات، مخزّنة بشكل آمن"],
+                ["enable secret","كلمة مرور للوضع المتقدّم (\u2066Router#\u2069)، مخزّنة بشكل آمن"],
                 ["line console 0","الدخول بالكابل"],
                 ["line vty 0 4","الدخول عن بُعد، خمس جلسات معًا"],
                 ["login","يجعل الجهاز يطلب كلمة المرور"],
@@ -221,8 +221,8 @@ const content: ContentModule = {
             },
             {
               id: "m40-l02-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "ordering", prompt: "رتّب خطوات إعداد SSH:", items: [{"id":"i2","text":"ip domain-name school.local"},{"id":"i1","text":"hostname R1"},{"id":"i4","text":"transport input ssh"},{"id":"i3","text":"crypto key generate rsa"}], order: ["i1","i2","i3","i4"],
-                feedback: { explanation: "المفتاح يحتاج اسم الجهاز واسم المجال قبله. والسماح على VTY في النهاية." } },
+              question: { kind: "ordering", prompt: "رتّب الأوامر كما في مثال هذه الصفحة:", items: [{"id":"i2","text":"ip domain-name school.local"},{"id":"i1","text":"hostname R1"},{"id":"i4","text":"transport input ssh"},{"id":"i3","text":"crypto key generate rsa"}], order: ["i1","i2","i3","i4"],
+                feedback: { explanation: "في المثال: اسم الجهاز، ثم اسم المجال، ثم المفتاح الذي يحتاج الاسمين، ثم السماح على VTY." } },
               reviewPageId: "791381s-m35-l01-p06",
             },
           ],
@@ -245,7 +245,17 @@ const content: ContentModule = {
               ].join("\n"),
             },
             {
-              id: "m40-l02-p04-tb1", origin: "teacher-enrichment", type: "table", caption: "ماذا يحدث عند المخالفة؟", headers: ["الوضع","يمنع الغريب؟","يسجّل المخالفة؟","يغلق المنفذ؟"],
+              id: "m40-l02-p04-tb1", origin: "teacher-enrichment", type: "table", caption: "شرح الأوامر", headers: ["الأمر","ماذا يفعل؟"],
+              columnDirs: ["ltr","rtl"],
+              rows: [
+                ["switchport port-security","يشغّل الحماية على المنفذ"],
+                ["maximum 1","جهاز واحد فقط على المنفذ"],
+                ["mac-address sticky","يتعلّم عنوان MAC لأول جهاز ويحفظه في الإعدادات الحالية"],
+                ["violation restrict","يمنع الغريب ويسجّل المخالفة، والمنفذ يبقى مفتوحًا"],
+              ],
+            },
+            {
+              id: "m40-l02-p04-tb2", origin: "teacher-enrichment", type: "table", caption: "ماذا يحدث عند المخالفة؟", headers: ["الوضع","يمنع الغريب؟","يسجّل المخالفة؟","يغلق المنفذ؟"],
               columnDirs: ["ltr","rtl","rtl","rtl"],
               rows: [
                 ["protect","نعم","لا","لا"],
@@ -360,7 +370,7 @@ const content: ContentModule = {
               ].join("\n"),
             },
             {
-              id: "m40-l03-p02-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "نكتب نفس الأسطر على الطرف الآخر من الكابل (SW2). وعلى بعض السويتشات (مثل 3560) نكتب قبل السطر الأول: " }, { text: "switchport trunk encapsulation dot1q", style: "code" }, { text: "." }],
+              id: "m40-l03-p02-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "نكتب نفس الأسطر على الطرف الآخر من الكابل (SW2). وعلى بعض السويتشات (مثل 3560) نكتب داخل المنفذ، قبل الأمر " }, { text: "switchport mode trunk", style: "code" }, { text: "، هذا الأمر: " }, { text: "switchport trunk encapsulation dot1q", style: "code" }, { text: "." }],
             },
             {
               id: "m40-l03-p02-tb1", origin: "teacher-enrichment", type: "table", caption: "شرح الأوامر", headers: ["الأمر","ماذا يفعل؟"],
@@ -398,6 +408,9 @@ const content: ContentModule = {
               id: "m40-l03-p03-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "متى؟", style: "strong" }, { text: " عندما يكون عندنا عدة سويتشات ونريد كتابة قائمة VLAN مرة واحدة." }],
             },
             {
+              id: "m40-l03-p03-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "قبل البداية:", style: "strong" }, { text: " الوصلة بين السويتشين يجب أن تكون Trunk، واسم المجال وكلمة المرور متطابقين تمامًا على الجهازين." }],
+            },
+            {
               id: "m40-l03-p03-h1", origin: "teacher-enrichment", type: "heading", level: 3, text: "على سويتش Server",
             },
             {
@@ -408,6 +421,7 @@ const content: ContentModule = {
                 "SW1(config)# vtp password cisco",
                 "SW1(config)# vlan 10",
                 "SW1(config-vlan)# name MNG",
+                "SW1(config-vlan)# exit",
               ].join("\n"),
             },
             {
@@ -630,8 +644,8 @@ const content: ContentModule = {
             },
             {
               id: "m40-l04-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "multipleChoice", prompt: "كتبنا أمر PAT ونسينا كلمة overload. ماذا يحدث؟", options: [{ id: "a", text: "لا فرق" }, { id: "b", text: "يتوقّف الراوتر" }, { id: "c", text: "جهاز واحد فقط يستطيع الخروج في نفس الوقت", correct: true }, { id: "d", text: "تصبح العناوين الداخلية عامة" }],
-                feedback: { explanation: "overload يسمح بالمشاركة عن طريق أرقام المنافذ. بدونها كل عنوان عام لجهاز واحد." } },
+              question: { kind: "multipleChoice", prompt: "ما وظيفة كلمة overload في أمر PAT؟", options: [{ id: "a", text: "تزيد سرعة الواجهة" }, { id: "b", text: "تسمح لأجهزة كثيرة بالخروج بعنوان عام واحد", correct: true }, { id: "c", text: "تعطي كل جهاز عنوانًا عامًا خاصًا به" }, { id: "d", text: "تمنع الدخول من الإنترنت" }],
+                feedback: { explanation: "overload يسمح بالمشاركة عن طريق أرقام المنافذ: عنوان عام واحد لأجهزة كثيرة." } },
               reviewPageId: "791381s-m36-l01-p01",
             },
           ],
@@ -791,32 +805,35 @@ const content: ContentModule = {
               id: "m40-l05-p04-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "متى؟", style: "strong" }, { text: " عندما نريد السماح أو المنع حسب العنوان أو الخدمة." }],
             },
             {
-              id: "m40-l05-p04-h1", origin: "teacher-enrichment", type: "heading", level: 3, text: "Standard: منع شبكة كاملة",
+              id: "m40-l05-p04-h1", origin: "teacher-enrichment", type: "heading", level: 3, text: "Standard: منع الشبكة 192.168.2.0 من الوصول إلى شبكتنا",
             },
             {
               id: "m40-l05-p04-c1", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
                 "R1# configure terminal",
                 "R1(config)# access-list 10 deny 192.168.2.0 0.0.0.255",
                 "R1(config)# access-list 10 permit any",
-                "R1(config)# interface g0/1",
+                "R1(config)# interface g0/0",
                 "R1(config-if)# ip access-group 10 out",
               ].join("\n"),
             },
             {
-              id: "m40-l05-p04-h2", origin: "teacher-enrichment", type: "heading", level: 3, text: "Extended: منع الويب فقط",
+              id: "m40-l05-p04-h2", origin: "teacher-enrichment", type: "heading", level: 3, text: "Extended: منع الويب فقط عن أجهزة شبكتنا 192.168.1.0",
             },
             {
               id: "m40-l05-p04-c2", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
                 "R1# configure terminal",
-                "R1(config)# access-list 100 deny tcp 192.168.2.0 0.0.0.255 any eq 80",
-                "R1(config)# access-list 100 deny tcp 192.168.2.0 0.0.0.255 any eq 443",
+                "R1(config)# access-list 100 deny tcp 192.168.1.0 0.0.0.255 any eq 80",
+                "R1(config)# access-list 100 deny tcp 192.168.1.0 0.0.0.255 any eq 443",
                 "R1(config)# access-list 100 permit ip any any",
                 "R1(config)# interface g0/0",
                 "R1(config-if)# ip access-group 100 in",
               ].join("\n"),
             },
             {
-              id: "m40-l05-p04-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "ترتيب الأجزاء في Extended:", style: "strong" }, { text: " الرقم، ثم permit أو deny، ثم البروتوكول، ثم المصدر، ثم الهدف، ثم " }, { text: "eq", style: "code" }, { text: " ورقم المنفذ." }],
+              id: "m40-l05-p04-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "أين نضع القائمة؟", style: "strong" }, { text: " في المثالين الواجهة g0/0 موصولة بشبكتنا 192.168.1.0. قائمة Standard نضعها قريبًا من الهدف، وقائمة Extended قريبًا من المصدر." }],
+            },
+            {
+              id: "m40-l05-p04-n2", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "ترتيب الأجزاء في Extended:", style: "strong" }, { text: " الرقم، ثم permit أو deny، ثم البروتوكول، ثم المصدر، ثم الهدف، ثم " }, { text: "eq", style: "code" }, { text: " ورقم المنفذ." }],
             },
             {
               id: "m40-l05-p04-tb1", origin: "teacher-enrichment", type: "table", caption: "شرح الأوامر", headers: ["الأمر","ماذا يفعل؟"],
