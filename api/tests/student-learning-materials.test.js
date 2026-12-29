@@ -212,7 +212,9 @@ describe("learning-materials-catalog — teacher catalog endpoint", () => {
       { moduleId: "791381s-m35", title: "التوجيه والأمان", order: 35 },
       { moduleId: "791381s-m36", title: "الخدمات والأوامر", order: 36 },
       { moduleId: "791381s-m37", title: "ابنِ الشبكة", order: 37 },   // the practice module «ابنِ الشبكة» (owner decision 2026-11-26)
-      { moduleId: "791381s-m38", title: "ابنِ الشبكة: التوجيه والأمان", order: 38 }   // «ابنِ الشبكة: التوجيه والأمان» (lab mode)
+      { moduleId: "791381s-m38", title: "ابنِ الشبكة: التوجيه والأمان", order: 38 },   // «ابنِ الشبكة: التوجيه والأمان» (lab mode)
+      // added revision material (SNET2, docs/enterprise-snet2-quick-revision.md), not a section of the printed booklet; publishable, NEVER auto-published to any class.
+      { moduleId: "791381s-m39", title: "المراجعة السريعة", order: 39 }
     ] }, { courseId: "899371", title: "أسس علم الحاسوب", subject: "علم الحاسوب", modules: [
       // 899371 P2: the C# question bank, an independent third course — listed = publishable, never auto-visible.
       { moduleId: "899371-m00", title: "افتتاحية", order: 0 },
