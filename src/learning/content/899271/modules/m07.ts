@@ -682,7 +682,7 @@ const m07: ContentModule = {
                   "text": "مثال: للغة "
                 },
                 {
-                  "text": "L\u00a0=\u00a0{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}",
+                  "text": "L\u00a0=\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
@@ -863,14 +863,14 @@ const m07: ContentModule = {
                   "text": " (بإعطاء مثال مضاد): نتأمل اللغتين "
                 },
                 {
-                  "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                  "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "L2\u00a0=\u00a0{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}",
+                  "text": "L2\u00a0=\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -909,7 +909,7 @@ const m07: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{ab}\u00a0⊆\u00a0{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069"
+                    "text": "\u2066{ab}\u00a0⊆\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "o2",
@@ -1205,14 +1205,14 @@ const m07: ContentModule = {
                       "text": " نُخرج كل الانتقالات التي كانت تخرج من حالات البداية الأصلية: لكل انتقال "
                     },
                     {
-                      "text": "q0\u00a0-a→\u00a0qt",
+                      "text": "q0\u00a0-\u2060a→\u00a0qt",
                       "dir": "ltr"
                     },
                     {
                       "text": " نضيف الانتقال "
                     },
                     {
-                      "text": "q0new\u00a0-a→\u00a0qt",
+                      "text": "q0new\u00a0-\u2060a→\u00a0qt",
                       "dir": "ltr"
                     },
                     {
@@ -3418,14 +3418,14 @@ const m07: ContentModule = {
                   "text": " "
                 },
                 {
-                  "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                  "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "L2\u00a0=\u00a0{bⁿaⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                  "text": "L2\u00a0=\u00a0{bⁿaⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -3562,7 +3562,7 @@ const m07: ContentModule = {
                 "prompt": "\u2066(1)\u2069 إذا كانت \u2066L1\u00a0∪\u00a0L2\u2069 منتظمة، فإن L1 و L2 منتظمتان.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "مثال مضاد: \u2066L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069، و L2 هي المتمّمة \u2066L̄1\u2069. الاتحاد هو كل الكلمات فوق \u2066{a,\u00a0b}\u2069، وهي لغة منتظمة. لكن L1 غير منتظمة."
+                  "explanation": "مثال مضاد: \u2066L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069، و L2 هي المتمّمة \u2066L̄1\u2069. الاتحاد هو كل الكلمات فوق \u2066{a,\u00a0b}\u2069، وهي لغة منتظمة. لكن L1 غير منتظمة."
                 }
               },
               "origin": "teacher-enrichment",
@@ -3607,7 +3607,7 @@ const m07: ContentModule = {
                 "prompt": "\u2066(4)\u2069 إذا كانت L1 منتظمة و L2 غير منتظمة، فإن \u2066L1\u00a0·\u00a0L2\u2069 غير منتظمة.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "مثال مضاد: L1 كل الكلمات فوق \u2066{a,\u00a0b}\u2069، و \u2066L2\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069. الكلمة الفارغة في L2، لذلك كل كلمة w هي \u2066w\u00a0·\u00a0ε\u2069، أي إن \u2066L1\u00a0·\u00a0L2\u2069 هي كل الكلمات. وهي لغة منتظمة. (L2 غير منتظمة بالبرهان نفسه الذي رأيناه في الوحدة 6.)"
+                  "explanation": "مثال مضاد: L1 كل الكلمات فوق \u2066{a,\u00a0b}\u2069، و \u2066L2\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069. الكلمة الفارغة في L2، لذلك كل كلمة w هي \u2066w\u00a0·\u00a0ε\u2069، أي إن \u2066L1\u00a0·\u00a0L2\u2069 هي كل الكلمات. وهي لغة منتظمة. (L2 غير منتظمة بالبرهان نفسه الذي رأيناه في الوحدة 6.)"
                 }
               },
               "origin": "teacher-enrichment",
@@ -3626,21 +3626,21 @@ const m07: ContentModule = {
                   "text": " نبرهن أن "
                 },
                 {
-                  "text": "L\u00a0=\u00a0{w\u00a0|\u00a0#a(w)\u00a0=\u00a0#b(w)}",
+                  "text": "L\u00a0=\u00a0{w\u00a0|\u2060\u00a0#a(w)\u00a0=\u00a0#b(w)}",
                   "dir": "ltr"
                 },
                 {
                   "text": " غير منتظمة. نقاطعها مع اللغة المنتظمة "
                 },
                 {
-                  "text": "{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}",
+                  "text": "{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
                   "text": ". النتيجة هي "
                 },
                 {
-                  "text": "{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}",
+                  "text": "{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
@@ -5145,7 +5145,7 @@ const m07: ContentModule = {
                       "text": ": نجرّب الأماكن الخمسة في الجدول. القسمة "
                     },
                     {
-                      "text": "ba\u00a0|\u00a0ab",
+                      "text": "ba\u00a0|\u2060\u00a0ab",
                       "dir": "ltr"
                     },
                     {
@@ -5253,14 +5253,14 @@ const m07: ContentModule = {
                       "text": ": القسمة "
                     },
                     {
-                      "text": "bba\u00a0|\u00a0aabb",
+                      "text": "bba\u00a0|\u2060\u00a0aabb",
                       "dir": "ltr"
                     },
                     {
                       "text": " تصلح، وكذلك "
                     },
                     {
-                      "text": "bbaa\u00a0|\u00a0abb",
+                      "text": "bbaa\u00a0|\u2060\u00a0abb",
                       "dir": "ltr"
                     },
                     {
@@ -5341,27 +5341,27 @@ const m07: ContentModule = {
               ],
               "rows": [
                 [
-                  "\u2066ε\u00a0|\u00a0baab\u2069",
+                  "\u2066ε\u00a0|\u2060\u00a0baab\u2069",
                   "لا",
                   "لا"
                 ],
                 [
-                  "\u2066b\u00a0|\u00a0aab\u2069",
+                  "\u2066b\u00a0|\u2060\u00a0aab\u2069",
                   "لا",
                   "نعم"
                 ],
                 [
-                  "\u2066ba\u00a0|\u00a0ab\u2069",
+                  "\u2066ba\u00a0|\u2060\u00a0ab\u2069",
                   "نعم",
                   "نعم"
                 ],
                 [
-                  "\u2066baa\u00a0|\u00a0b\u2069",
+                  "\u2066baa\u00a0|\u2060\u00a0b\u2069",
                   "نعم",
                   "لا"
                 ],
                 [
-                  "\u2066baab\u00a0|\u00a0ε\u2069",
+                  "\u2066baab\u00a0|\u2060\u00a0ε\u2069",
                   "لا",
                   "لا"
                 ]
@@ -5384,22 +5384,22 @@ const m07: ContentModule = {
               ],
               "rows": [
                 [
-                  "\u2066ε\u00a0|\u00a0bab\u2069",
+                  "\u2066ε\u00a0|\u2060\u00a0bab\u2069",
                   "لا",
                   "لا"
                 ],
                 [
-                  "\u2066b\u00a0|\u00a0ab\u2069",
+                  "\u2066b\u00a0|\u2060\u00a0ab\u2069",
                   "لا",
                   "نعم"
                 ],
                 [
-                  "\u2066ba\u00a0|\u00a0b\u2069",
+                  "\u2066ba\u00a0|\u2060\u00a0b\u2069",
                   "نعم",
                   "لا"
                 ],
                 [
-                  "\u2066bab\u00a0|\u00a0ε\u2069",
+                  "\u2066bab\u00a0|\u2060\u00a0ε\u2069",
                   "لا",
                   "لا"
                 ]
@@ -5590,7 +5590,7 @@ const m07: ContentModule = {
                   "c5": "g2"
                 },
                 "feedback": {
-                  "explanation": "الكلمة في \u2066R(L)\u00a0·\u00a0L\u2069 تبدأ بـ b، ثم كتلة a فيها حرفان على الأقل، ثم تنتهي بـ \u2066b\u2069. \u2066bbaab\u2069 تنقسم \u2066bba\u00a0|\u00a0ab\u2069، و baaab تنقسم \u2066ba\u00a0|\u00a0aab\u2069. أما bab ففي وسطها a واحدة، و aabb تبدأ بـ a، و baa لا تنتهي بـ b.",
+                  "explanation": "الكلمة في \u2066R(L)\u00a0·\u00a0L\u2069 تبدأ بـ b، ثم كتلة a فيها حرفان على الأقل، ثم تنتهي بـ \u2066b\u2069. \u2066bbaab\u2069 تنقسم \u2066bba\u00a0|\u2060\u00a0ab\u2069، و baaab تنقسم \u2066ba\u00a0|\u2060\u00a0aab\u2069. أما bab ففي وسطها a واحدة، و aabb تبدأ بـ a، و baa لا تنتهي بـ b.",
                   "hints": [
                     "جرّب كل مكان للقسمة: هل الجزء الأول b ثم a، والثاني a ثم b؟"
                   ]
@@ -5626,28 +5626,28 @@ const m07: ContentModule = {
                   "text": "الأوتومات "
                 },
                 {
-                  "text": "q0\u00a0-a→\u00a0q1",
+                  "text": "q0\u00a0-\u2060a→\u00a0q1",
                   "dir": "ltr"
                 },
                 {
                   "text": "، "
                 },
                 {
-                  "text": "q0\u00a0-b→\u00a0q0",
+                  "text": "q0\u00a0-\u2060b→\u00a0q0",
                   "dir": "ltr"
                 },
                 {
                   "text": "، "
                 },
                 {
-                  "text": "q1\u00a0-a→\u00a0q1",
+                  "text": "q1\u00a0-\u2060a→\u00a0q1",
                   "dir": "ltr"
                 },
                 {
                   "text": "، "
                 },
                 {
-                  "text": "q1\u00a0-b→\u00a0q0",
+                  "text": "q1\u00a0-\u2060b→\u00a0q0",
                   "dir": "ltr"
                 },
                 {
@@ -5705,28 +5705,28 @@ const m07: ContentModule = {
                       "text": "نعكس الأسهم: "
                     },
                     {
-                      "text": "q1\u00a0-a→\u00a0q0",
+                      "text": "q1\u00a0-\u2060a→\u00a0q0",
                       "dir": "ltr"
                     },
                     {
                       "text": "، "
                     },
                     {
-                      "text": "q0\u00a0-b→\u00a0q0",
+                      "text": "q0\u00a0-\u2060b→\u00a0q0",
                       "dir": "ltr"
                     },
                     {
                       "text": "، "
                     },
                     {
-                      "text": "q1\u00a0-a→\u00a0q1",
+                      "text": "q1\u00a0-\u2060a→\u00a0q1",
                       "dir": "ltr"
                     },
                     {
                       "text": "، "
                     },
                     {
-                      "text": "q0\u00a0-b→\u00a0q1",
+                      "text": "q0\u00a0-\u2060b→\u00a0q1",
                       "dir": "ltr"
                     },
                     {
@@ -5755,14 +5755,14 @@ const m07: ContentModule = {
                       "text": ": "
                     },
                     {
-                      "text": "q0new\u00a0-a→\u00a0q0",
+                      "text": "q0new\u00a0-\u2060a→\u00a0q0",
                       "dir": "ltr"
                     },
                     {
                       "text": " و "
                     },
                     {
-                      "text": "q0new\u00a0-a→\u00a0q1",
+                      "text": "q0new\u00a0-\u2060a→\u00a0q1",
                       "dir": "ltr"
                     },
                     {
@@ -6270,7 +6270,7 @@ const m07: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "مثال: \u2066L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069 و L2 كل الكلمات فوق \u2066{a,\u00a0b}\u2069. الاتحاد هو كل الكلمات، وهو منتظم، لكن L1 غير منتظمة.",
+                  "explanation": "مثال: \u2066L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069 و L2 كل الكلمات فوق \u2066{a,\u00a0b}\u2069. الاتحاد هو كل الكلمات، وهو منتظم، لكن L1 غير منتظمة.",
                   "hints": [
                     "جرّب أن تكون L2 كل الكلمات."
                   ]

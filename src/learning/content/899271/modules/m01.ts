@@ -183,7 +183,7 @@ const m01: ContentModule = {
                       "text": "تقرأ لغة مكتوبة مثل "
                     },
                     {
-                      "text": "{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}",
+                      "text": "{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}",
                       "dir": "ltr"
                     },
                     {
@@ -643,11 +643,11 @@ const m01: ContentModule = {
                 ],
                 [
                   "مجموعات غير منتهية",
-                  "\u2066L\u00a0=\u00a0{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}\u2069"
+                  "\u2066L\u00a0=\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}\u2069"
                 ],
                 [
                   "",
-                  "\u2066L\u00a0=\u00a0{abᵐ\u00a0|\u00a0m\u00a0≥\u00a00}\u2069"
+                  "\u2066L\u00a0=\u00a0{abᵐ\u00a0|\u2060\u00a0m\u00a0≥\u00a00}\u2069"
                 ]
               ],
               "origin": "book"
@@ -823,7 +823,7 @@ const m01: ContentModule = {
                   "text": " داخل القوسين يُقرأ «بحيث»: "
                 },
                 {
-                  "text": "{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}",
+                  "text": "{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
@@ -1153,14 +1153,14 @@ const m01: ContentModule = {
                   "text": " = عدد الرموز في الكلمة. نرمز له: "
                 },
                 {
-                  "text": "|w|",
+                  "text": "|\u2060w|",
                   "dir": "ltr"
                 },
                 {
                   "text": ". مثلًا: "
                 },
                 {
-                  "text": "|aab|\u00a0=\u00a03",
+                  "text": "|\u2060aab|\u2060\u00a0=\u00a03",
                   "dir": "ltr"
                 }
               ],
@@ -1196,7 +1196,7 @@ const m01: ContentModule = {
                   },
                   {
                     "id": "l4",
-                    "text": "\u2066|w|\u2069"
+                    "text": "\u2066|\u2060w|\u2069"
                   }
                 ],
                 "right": [
@@ -1224,7 +1224,7 @@ const m01: ContentModule = {
                   "l4": "r4"
                 },
                 "feedback": {
-                  "explanation": "نبدأ بالرموز \u2066(Σ)\u2069، ومنها نكتب كلمات \u2066(w)\u2069، ومجموعة كلمات هي لغة \u2066(L)\u2069. الطول \u2066|w|\u2069 عدد وليس كلمة.",
+                  "explanation": "نبدأ بالرموز \u2066(Σ)\u2069، ومنها نكتب كلمات \u2066(w)\u2069، ومجموعة كلمات هي لغة \u2066(L)\u2069. الطول \u2066|\u2060w|\u2069 عدد وليس كلمة.",
                   "hints": [
                     "ابدأ بالطول: هو الوحيد الذي نتيجته عدد."
                   ]
@@ -1630,7 +1630,7 @@ const m01: ContentModule = {
                   "text": "ب. أقصر بادئة لأي كلمة هي الكلمة الفارغة \u2066ε\u2069. وأطول بادئة لأي كلمة هي الكلمة نفسها: 01102."
                 },
                 {
-                  "text": "د. \u2066|w|\u00a0=\u00a0|01102|\u00a0=\u00a05\u2069"
+                  "text": "د. \u2066|\u2060w|\u2060\u00a0=\u00a0|\u206001102|\u2060\u00a0=\u00a05\u2069"
                 }
               ],
               "result": "البندان أ و ج: أجب عنهما في التمرينين أسفل الصفحة.",
@@ -1774,7 +1774,7 @@ const m01: ContentModule = {
                   "id": "i1",
                   "text": [
                     {
-                      "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                      "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                       "dir": "ltr"
                     }
                   ]
@@ -1783,7 +1783,7 @@ const m01: ContentModule = {
                   "id": "i2",
                   "text": [
                     {
-                      "text": "L2\u00a0=\u00a0{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}",
+                      "text": "L2\u00a0=\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}",
                       "dir": "ltr"
                     }
                   ]
@@ -1792,7 +1792,7 @@ const m01: ContentModule = {
                   "id": "i3",
                   "text": [
                     {
-                      "text": "L3\u00a0=\u00a0{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}",
+                      "text": "L3\u00a0=\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}",
                       "dir": "ltr"
                     }
                   ]
@@ -2301,7 +2301,7 @@ const m01: ContentModule = {
                       "text": "نجمعهما: "
                     },
                     {
-                      "text": "L\u00a0=\u00a0{aⁿb\u00a0|\u00a0n\u00a0≥\u00a01}",
+                      "text": "L\u00a0=\u00a0{aⁿb\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                       "dir": "ltr"
                     },
                     {
@@ -2341,7 +2341,7 @@ const m01: ContentModule = {
               ],
               "result": [
                 {
-                  "text": "L\u00a0=\u00a0{aⁿb\u00a0|\u00a0n\u00a0≥\u00a01}",
+                  "text": "L\u00a0=\u00a0{aⁿb\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -2831,7 +2831,7 @@ const m01: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "\u2066|abba|\u00a0=\u00a04\u2069: أربعة رموز \u2066a\u2069، \u2066b\u2069، \u2066b\u2069، \u2066a\u2069."
+                  "explanation": "\u2066|\u2060abba|\u2060\u00a0=\u00a04\u2069: أربعة رموز \u2066a\u2069، \u2066b\u2069، \u2066b\u2069، \u2066a\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2845,7 +2845,7 @@ const m01: ContentModule = {
                 "prompt": "الكلمة الفارغة \u2066ε\u2069 كلمة طولها 0.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "\u2066ε\u2069 كلمة بلا رموز، فطولها \u2066|ε|\u00a0=\u00a00\u2069."
+                  "explanation": "\u2066ε\u2069 كلمة بلا رموز، فطولها \u2066|\u2060ε|\u2060\u00a0=\u00a00\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2888,7 +2888,7 @@ const m01: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "classify",
-                "prompt": "صنّف كل كلمة: هل تنتمي إلى اللغة \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069؟",
+                "prompt": "صنّف كل كلمة: هل تنتمي إلى اللغة \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069؟",
                 "groups": [
                   {
                     "id": "g1",
@@ -3010,7 +3010,7 @@ const m01: ContentModule = {
                   },
                   {
                     "id": "l4",
-                    "text": "\u2066|w|\u2069"
+                    "text": "\u2066|\u2060w|\u2069"
                   },
                   {
                     "id": "l5",
@@ -3047,7 +3047,7 @@ const m01: ContentModule = {
                   "l5": "r5"
                 },
                 "feedback": {
-                  "explanation": "\u2066Σ\u2069 الأبجدية، \u2066ε\u2069 الكلمة الفارغة (طولها 0)، ∅ المجموعة الخالية (لا عناصر فيها)، \u2066|w|\u2069 طول الكلمة، \u2066⊆\u2069 مجموعة جزئية."
+                  "explanation": "\u2066Σ\u2069 الأبجدية، \u2066ε\u2069 الكلمة الفارغة (طولها 0)، ∅ المجموعة الخالية (لا عناصر فيها)، \u2066|\u2060w|\u2069 طول الكلمة، \u2066⊆\u2069 مجموعة جزئية."
                 }
               },
               "origin": "teacher-enrichment"
@@ -3154,7 +3154,7 @@ const m01: ContentModule = {
                       "text": " سلسلة منتهية ومرتّبة من رموز الأبجدية، وطولها "
                     },
                     {
-                      "text": "|w|",
+                      "text": "|\u2060w|",
                       "dir": "ltr"
                     },
                     {

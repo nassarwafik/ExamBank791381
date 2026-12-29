@@ -127,7 +127,7 @@ const m08: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "لماذا لا يوجد أوتومات منتهٍ يقبل \u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069؟",
+                "prompt": "لماذا لا يوجد أوتومات منتهٍ يقبل \u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -610,7 +610,7 @@ const m08: ContentModule = {
               "type": "example",
               "mode": "solved",
               "title": "مثال",
-              "prompt": "ابنِ أوتومات مكدّس حتميًا للغة \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a00\u00a0≤\u00a0n}\u2069.",
+              "prompt": "ابنِ أوتومات مكدّس حتميًا للغة \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a00\u00a0≤\u00a0n}\u2069.",
               "steps": [
                 {
                   "text": "q0 حالة قبول لأن \u2066ε\u2069 في اللغة."
@@ -1586,7 +1586,7 @@ const m08: ContentModule = {
               "id": "m08-l02-p04-b01",
               "type": "heading",
               "level": 2,
-              "text": "\u2066L\u00a0=\u00a0{aⁿ⁺¹bⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069",
+              "text": "\u2066L\u00a0=\u00a0{aⁿ⁺¹bⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069",
               "origin": "teacher-enrichment"
             },
             {
@@ -2219,7 +2219,7 @@ const m08: ContentModule = {
                   "id": "i1",
                   "text": [
                     {
-                      "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a00\u00a0≤\u00a0n}",
+                      "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a00\u00a0≤\u00a0n}",
                       "dir": "ltr"
                     }
                   ]
@@ -2228,7 +2228,7 @@ const m08: ContentModule = {
                   "id": "i2",
                   "text": [
                     {
-                      "text": "L2\u00a0=\u00a0{aⁿ⁺¹bⁿ\u00a0|\u00a00\u00a0≤\u00a0n}",
+                      "text": "L2\u00a0=\u00a0{aⁿ⁺¹bⁿ\u00a0|\u2060\u00a00\u00a0≤\u00a0n}",
                       "dir": "ltr"
                     }
                   ]
@@ -2237,7 +2237,7 @@ const m08: ContentModule = {
                   "id": "i3",
                   "text": [
                     {
-                      "text": "L3\u00a0=\u00a0{aⁿbⁿ⁺¹\u00a0|\u00a00\u00a0≤\u00a0n}",
+                      "text": "L3\u00a0=\u00a0{aⁿbⁿ⁺¹\u00a0|\u2060\u00a00\u00a0≤\u00a0n}",
                       "dir": "ltr"
                     }
                   ]
@@ -2246,7 +2246,7 @@ const m08: ContentModule = {
                   "id": "i4",
                   "text": [
                     {
-                      "text": "L4\u00a0=\u00a0{a²ⁿbⁿ\u00a0|\u00a00\u00a0≤\u00a0n}",
+                      "text": "L4\u00a0=\u00a0{a²ⁿbⁿ\u00a0|\u2060\u00a00\u00a0≤\u00a0n}",
                       "dir": "ltr"
                     }
                   ]
@@ -2255,7 +2255,7 @@ const m08: ContentModule = {
                   "id": "i5",
                   "text": [
                     {
-                      "text": "L5\u00a0=\u00a0{aⁿb²ⁿ\u00a0|\u00a00\u00a0≤\u00a0n}",
+                      "text": "L5\u00a0=\u00a0{aⁿb²ⁿ\u00a0|\u2060\u00a00\u00a0≤\u00a0n}",
                       "dir": "ltr"
                     }
                   ]
@@ -2303,23 +2303,23 @@ const m08: ContentModule = {
                 "left": [
                   {
                     "id": "l1",
-                    "text": "\u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "l2",
-                    "text": "\u2066{aⁿ⁺¹bⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿ⁺¹bⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "l3",
-                    "text": "\u2066{aⁿbⁿ⁺¹\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿbⁿ⁺¹\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "l4",
-                    "text": "\u2066{a²ⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{a²ⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "l5",
-                    "text": "\u2066{aⁿb²ⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿb²ⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   }
                 ],
                 "right": [
@@ -2380,7 +2380,7 @@ const m08: ContentModule = {
               "type": "example",
               "mode": "solved",
               "title": "تمرين ج",
-              "prompt": "ابنِ أوتومات مكدّس حتميًا للغة \u2066L\u00a0=\u00a0{(ab)ⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069.",
+              "prompt": "ابنِ أوتومات مكدّس حتميًا للغة \u2066L\u00a0=\u00a0{(ab)ⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069.",
               "steps": [
                 {
                   "text": "q0 حالة قبول لأن \u2066ε\u2069 في اللغة."
@@ -2716,7 +2716,7 @@ const m08: ContentModule = {
                   "text": "طُلب من طالبة أوتومات مكدّس للغة "
                 },
                 {
-                  "text": "{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                  "text": "{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -3046,7 +3046,7 @@ const m08: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{a²ⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069.",
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{a²ⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069.",
                   "machine": "PDA",
                   "alphabet": [
                     "a",
@@ -3193,7 +3193,7 @@ const m08: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{aⁿbᵐ\u00a0|\u00a0m\u00a0>\u00a0n\u00a0≥\u00a00}\u2069.",
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{aⁿbᵐ\u00a0|\u2060\u00a0m\u00a0>\u00a0n\u00a0≥\u00a00}\u2069.",
                   "machine": "PDA",
                   "alphabet": [
                     "a",
@@ -3354,7 +3354,7 @@ const m08: ContentModule = {
                   "text": "ابنِ أوتومات مكدّس حتميًا للغة "
                 },
                 {
-                  "text": "L5\u00a0=\u00a0{aⁿb²ⁿ\u00a0|\u00a00\u00a0≤\u00a0n}",
+                  "text": "L5\u00a0=\u00a0{aⁿb²ⁿ\u00a0|\u2060\u00a00\u00a0≤\u00a0n}",
                   "dir": "ltr"
                 },
                 {
@@ -4003,11 +4003,11 @@ const m08: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069"
+                    "text": "\u2066{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{aⁿbᵐ\u00a0|\u00a0n\u00a0>\u00a0m\u00a0≥\u00a01}\u2069",
+                    "text": "\u2066{aⁿbᵐ\u00a0|\u2060\u00a0n\u00a0>\u00a0m\u00a0≥\u00a01}\u2069",
                     "correct": true
                   },
                   {
@@ -4020,7 +4020,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "المقارنة \u2066n\u00a0>\u00a0m\u2069 تحتاج إلى عدّ بلا حدّ. في \u2066{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069 لا مقارنة: يكفي أن نعرف هل بدأت b.",
+                  "explanation": "المقارنة \u2066n\u00a0>\u00a0m\u2069 تحتاج إلى عدّ بلا حدّ. في \u2066{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069 لا مقارنة: يكفي أن نعرف هل بدأت b.",
                   "hints": [
                     "في أي لغة نقارن عددين بلا حدّ؟"
                   ]
@@ -4619,7 +4619,7 @@ const m08: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{aⁿb²ⁿ\u00a0|\u00a00\u00a0≤\u00a0n}\u2069: لكل a اثنان من b.",
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{aⁿb²ⁿ\u00a0|\u2060\u00a00\u00a0≤\u00a0n}\u2069: لكل a اثنان من b.",
                   "machine": "PDA",
                   "alphabet": [
                     "a",
@@ -4724,7 +4724,7 @@ const m08: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{(ab)ⁿbⁿ\u00a0|\u00a00\u00a0≤\u00a0n}\u2069 (تمرين ج من الشرائح).",
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{(ab)ⁿbⁿ\u00a0|\u2060\u00a00\u00a0≤\u00a0n}\u2069 (تمرين ج من الشرائح).",
                   "machine": "PDA",
                   "alphabet": [
                     "a",

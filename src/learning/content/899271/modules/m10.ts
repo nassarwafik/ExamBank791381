@@ -127,7 +127,7 @@ const m10: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "هل يوجد أوتومات مكدّس يقبل \u2066{aⁿbⁿcⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069؟",
+                "prompt": "هل يوجد أوتومات مكدّس يقبل \u2066{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -657,7 +657,7 @@ const m10: ContentModule = {
               "type": "example",
               "mode": "solved",
               "title": "مثال: بناء آلة تورنغ تميّز لغة",
-              "prompt": "للغة \u2066L\u00a0=\u00a0{awb\u00a0|\u00a0w\u00a0فوق\u00a0{a,b}}\u2069 ابنِ آلة تورنغ تميّز L.",
+              "prompt": "للغة \u2066L\u00a0=\u00a0{awb\u00a0|\u2060\u00a0w\u00a0فوق\u00a0{a,b}}\u2069 ابنِ آلة تورنغ تميّز L.",
               "steps": [
                 {
                   "text": "q0: الرمز الأول يجب أن يكون \u2066a\u2069: \u2066a/a,R\u2069 إلى q1."
@@ -757,7 +757,7 @@ const m10: ContentModule = {
               "type": "example",
               "mode": "practice",
               "title": "ابنِ آلة تورنغ لـ \u2066(ab)ⁿ\u2069 — تدريب من كتاب «النماذج الحسابية»",
-              "prompt": "ابنِ آلة تورنغ تقبل اللغة التالية فوق \u2066{a,b}\u2069: \u2066L\u00a0=\u00a0{(ab)ⁿ\u00a0|\u00a0n\u00a0>\u00a00}\u2069.",
+              "prompt": "ابنِ آلة تورنغ تقبل اللغة التالية فوق \u2066{a,b}\u2069: \u2066L\u00a0=\u00a0{(ab)ⁿ\u00a0|\u2060\u00a0n\u00a0>\u00a00}\u2069.",
               "steps": [],
               "origin": "book"
             },
@@ -772,7 +772,7 @@ const m10: ContentModule = {
                   "id": "s1",
                   "text": [
                     {
-                      "text": "q0\u00a0-a/a,R→\u00a0q1\u00a0-b/b,R→\u00a0q2",
+                      "text": "q0\u00a0-\u2060a/a,R→\u00a0q1\u00a0-\u2060b/b,R→\u00a0q2",
                       "dir": "ltr"
                     },
                     {
@@ -980,7 +980,7 @@ const m10: ContentModule = {
               "id": "m10-l02-p02-b01",
               "type": "example",
               "mode": "practice",
-              "title": "ابنِ آلة تورنغ لتمييز اللغة: \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069",
+              "title": "ابنِ آلة تورنغ لتمييز اللغة: \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069",
               "steps": [],
               "origin": "book"
             },
@@ -1263,7 +1263,7 @@ const m10: ContentModule = {
               "id": "m10-l02-p03-b02",
               "type": "example",
               "mode": "practice",
-              "title": "ابنِ آلة تورنغ لتمييز اللغة: \u2066L\u00a0=\u00a0{aⁿbⁿcⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069",
+              "title": "ابنِ آلة تورنغ لتمييز اللغة: \u2066L\u00a0=\u00a0{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069",
               "steps": [],
               "origin": "book"
             },
@@ -1594,7 +1594,7 @@ const m10: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم آلة تورنغ تقبل اللغة \u2066{aⁿb²ⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069. الكلمة مكتوبة بعد ├، والرأس على أول رمز.",
+                  "intro": "صمّم آلة تورنغ تقبل اللغة \u2066{aⁿb²ⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069. الكلمة مكتوبة بعد ├، والرأس على أول رمز.",
                   "machine": "TM",
                   "alphabet": [
                     "a",
@@ -3638,7 +3638,7 @@ const m10: ContentModule = {
                   "text": "ابنِ آلة تورنغ تقبل "
                 },
                 {
-                  "text": "L\u00a0=\u00a0{w\u00a0|\u00a0w\u00a0=\u00a0R(w)}",
+                  "text": "L\u00a0=\u00a0{w\u00a0|\u2060\u00a0w\u00a0=\u00a0R(w)}",
                   "dir": "ltr"
                 },
                 {
@@ -5249,15 +5249,15 @@ const m10: ContentModule = {
                 "items": [
                   {
                     "id": "c1",
-                    "text": "\u2066{w\u00a0|\u00a0w\u00a0تحوي\u00a0aa}\u2069"
+                    "text": "\u2066{w\u00a0|\u2060\u00a0w\u00a0تحوي\u00a0aa}\u2069"
                   },
                   {
                     "id": "c2",
-                    "text": "\u2066{aⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "c3",
-                    "text": "\u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "c4",
@@ -5265,7 +5265,7 @@ const m10: ContentModule = {
                   },
                   {
                     "id": "c5",
-                    "text": "\u2066{aⁿbⁿcⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   }
                 ],
                 "assign": {
@@ -5380,7 +5380,7 @@ const m10: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم آلة تورنغ تقبل اللغة \u2066{awb\u00a0|\u00a0w\u00a0∈\u00a0{a,b}*}\u2069: الكلمات التي تبدأ بـ a وتنتهي بـ b. الكلمة مكتوبة بعد ├، والرأس على أول رموزها.",
+                  "intro": "صمّم آلة تورنغ تقبل اللغة \u2066{awb\u00a0|\u2060\u00a0w\u00a0∈\u00a0{a,b}*}\u2069: الكلمات التي تبدأ بـ a وتنتهي بـ b. الكلمة مكتوبة بعد ├، والرأس على أول رموزها.",
                   "machine": "TM",
                   "alphabet": [
                     "a",
@@ -5477,7 +5477,7 @@ const m10: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم آلة تورنغ تقبل اللغة \u2066{(ab)ⁿ\u00a0|\u00a0n\u00a0>\u00a00}\u2069.",
+                  "intro": "صمّم آلة تورنغ تقبل اللغة \u2066{(ab)ⁿ\u00a0|\u2060\u00a0n\u00a0>\u00a00}\u2069.",
                   "machine": "TM",
                   "alphabet": [
                     "a",
@@ -5566,7 +5566,7 @@ const m10: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم آلة تورنغ تقبل اللغة \u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069 دون مكدّس: علّم على الشريط ما عالجته.",
+                  "intro": "صمّم آلة تورنغ تقبل اللغة \u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069 دون مكدّس: علّم على الشريط ما عالجته.",
                   "machine": "TM",
                   "alphabet": [
                     "a",

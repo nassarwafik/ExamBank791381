@@ -113,7 +113,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "هل الكلمة aaabb تنتمي إلى اللغة \u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069؟",
+                "prompt": "هل الكلمة aaabb تنتمي إلى اللغة \u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -428,7 +428,7 @@ const m06: ContentModule = {
                   "text": " وليست قاعدة: "
                 },
                 {
-                  "text": "{aⁿbᵐ\u00a0|\u00a0n\u00a0+\u00a0m\u00a0زوجي}",
+                  "text": "{aⁿbᵐ\u00a0|\u2060\u00a0n\u00a0+\u00a0m\u00a0زوجي}",
                   "dir": "ltr"
                 },
                 {
@@ -449,7 +449,7 @@ const m06: ContentModule = {
                   "text": " وهي منتظمة، لأنه يكفي تذكّر زوجي أو فردي. وبالعكس، "
                 },
                 {
-                  "text": "{aᵏ\u00a0|\u00a0k\u00a0=\u00a0n²}",
+                  "text": "{aᵏ\u00a0|\u2060\u00a0k\u00a0=\u00a0n²}",
                   "dir": "ltr"
                 },
                 {
@@ -463,7 +463,7 @@ const m06: ContentModule = {
               "type": "example",
               "mode": "practice",
               "title": "أمثلة: منتظمة أم غير منتظمة؟",
-              "prompt": "أمامك 4 لغات. لكل لغة حدّد هل هي منتظمة أم غير منتظمة، وعلّل: \u2066L1\u00a0=\u00a0{aⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069، \u2066L2 = {aⁿbⁿ | 100 ≥ n ≥ 0}\u2069، \u2066L3\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069، \u2066L4 = {w | w فوق {a,b}، #a(w) < #b(w)}\u2069.",
+              "prompt": "أمامك 4 لغات. لكل لغة حدّد هل هي منتظمة أم غير منتظمة، وعلّل: \u2066L1\u00a0=\u00a0{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069، \u2066L2 = {aⁿbⁿ | 100 ≥ n ≥ 0}\u2069، \u2066L3\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069، \u2066L4 = {w | w فوق {a,b}، #a(w) < #b(w)}\u2069.",
               "steps": [],
               "origin": "book"
             },
@@ -815,23 +815,23 @@ const m06: ContentModule = {
                 "items": [
                   {
                     "id": "c1",
-                    "text": "\u2066{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "c2",
-                    "text": "\u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "c3",
-                    "text": "\u2066{aⁿbⁿ\u00a0|\u00a00\u00a0≤\u00a0n\u00a0≤\u00a03}\u2069"
+                    "text": "\u2066{aⁿbⁿ\u00a0|\u2060\u00a00\u00a0≤\u00a0n\u00a0≤\u00a03}\u2069"
                   },
                   {
                     "id": "c4",
-                    "text": "\u2066{a²ⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{a²ⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "c5",
-                    "text": "\u2066{w\u00a0|\u00a0#a(w)\u00a0=\u00a0#b(w)}\u2069"
+                    "text": "\u2066{w\u00a0|\u2060\u00a0#a(w)\u00a0=\u00a0#b(w)}\u2069"
                   }
                 ],
                 "assign": {
@@ -842,7 +842,7 @@ const m06: ContentModule = {
                   "c5": "g2"
                 },
                 "feedback": {
-                  "explanation": "في \u2066{aⁿbⁿ\u00a0|\u00a00\u00a0≤\u00a0n\u00a0≤\u00a03}\u2069 أربع كلمات فقط، وكل لغة منتهية منتظمة. \u2066a²ⁿ\u2069 تحتاج أن نتذكّر زوجي أو فردي فقط. المساواة بلا حدّ تحتاج عدًّا بلا حدّ.",
+                  "explanation": "في \u2066{aⁿbⁿ\u00a0|\u2060\u00a00\u00a0≤\u00a0n\u00a0≤\u00a03}\u2069 أربع كلمات فقط، وكل لغة منتهية منتظمة. \u2066a²ⁿ\u2069 تحتاج أن نتذكّر زوجي أو فردي فقط. المساواة بلا حدّ تحتاج عدًّا بلا حدّ.",
                   "hints": [
                     "اسأل: هل يكفي أن نتذكّر معلومة من عدد محدود من الإمكانات؟",
                     "إحدى اللغات فيها 4 كلمات فقط."
@@ -856,7 +856,7 @@ const m06: ContentModule = {
         },
         {
           "id": "899271-m06-l02-p02",
-          "title": "البرهان: \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069 غير منتظمة",
+          "title": "البرهان: \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069 غير منتظمة",
           "order": 2,
           "source": {
             "kind": "book",
@@ -889,7 +889,7 @@ const m06: ContentModule = {
                   "text": " اللغة "
                 },
                 {
-                  "text": "L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                  "text": "L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -954,7 +954,7 @@ const m06: ContentModule = {
                       "text": "نتأمل المجموعة غير المنتهية "
                     },
                     {
-                      "text": "W\u00a0=\u00a0{aⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                      "text": "W\u00a0=\u00a0{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                       "dir": "ltr"
                     },
                     {
@@ -1393,7 +1393,7 @@ const m06: ContentModule = {
                   "text": "نفرض أن L منتظمة، إذن يوجد أوتومات منتهٍ حتمي A يقبل L."
                 },
                 {
-                  "text": "نتأمل المجموعة غير المنتهية \u2066W\u00a0=\u00a0{aⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069، وهي مجموعة بادئات لكلمات L."
+                  "text": "نتأمل المجموعة غير المنتهية \u2066W\u00a0=\u00a0{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069، وهي مجموعة بادئات لكلمات L."
                 },
                 {
                   "text": "بما أن W غير منتهية و A منتهٍ، توجد كلمتان \u2066wi\u00a0=\u00a0aⁱ\u2069 و \u2066wj\u00a0=\u00a0aʲ\u00a0(i\u00a0≠\u00a0j)\u2069 يصل الأوتومات بعدهما إلى الحالة نفسها q."
@@ -1422,7 +1422,7 @@ const m06: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "\u2066L\u00a0=\u00a0{aⁿb²ⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069. البادئتان \u2066aⁱ\u2069 و \u2066aʲ\u00a0‏(i\u00a0≠\u00a0j)\u2069 تصلان إلى الحالة نفسها. أي لاحقة تعطي التناقض؟",
+                "prompt": "\u2066L\u00a0=\u00a0{aⁿb²ⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069. البادئتان \u2066aⁱ\u2069 و \u2066aʲ\u00a0‏(i\u00a0≠\u00a0j)\u2069 تصلان إلى الحالة نفسها. أي لاحقة تعطي التناقض؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1483,7 +1483,7 @@ const m06: ContentModule = {
                   "text": "، ونرى من أين تأتي كل خطوة. المثال: "
                 },
                 {
-                  "text": "L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                  "text": "L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -1508,7 +1508,7 @@ const m06: ContentModule = {
                 ],
                 [
                   "2. كلمتان في حالة واحدة",
-                  "\u2066W\u00a0=\u00a0{aⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069. توجد في W كلمتان مختلفتان \u2066aⁱ\u2069 و \u2066aʲ\u2069 يصل A بعدهما إلى الحالة نفسها q.",
+                  "\u2066W\u00a0=\u00a0{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069. توجد في W كلمتان مختلفتان \u2066aⁱ\u2069 و \u2066aʲ\u2069 يصل A بعدهما إلى الحالة نفسها q.",
                   "عدد كلمات W غير منتهٍ، وعدد الحالات منتهٍ."
                 ],
                 [
@@ -1803,7 +1803,7 @@ const m06: ContentModule = {
                   "text": "المطلوب: برهن أن "
                 },
                 {
-                  "text": "L\u00a0=\u00a0{aⁿb²ⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                  "text": "L\u00a0=\u00a0{aⁿb²ⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -2104,7 +2104,7 @@ const m06: ContentModule = {
                       "text": "نختار "
                     },
                     {
-                      "text": "W\u00a0=\u00a0{aⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                      "text": "W\u00a0=\u00a0{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                       "dir": "ltr"
                     },
                     {
@@ -2277,7 +2277,7 @@ const m06: ContentModule = {
                   "text": "برهن أن "
                 },
                 {
-                  "text": "L\u00a0=\u00a0{aⁿbᵐ\u00a0|\u00a0n\u00a0>\u00a0m\u00a0≥\u00a00}",
+                  "text": "L\u00a0=\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n\u00a0>\u00a0m\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
@@ -2350,7 +2350,7 @@ const m06: ContentModule = {
                       "text": "نختار "
                     },
                     {
-                      "text": "W\u00a0=\u00a0{aⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                      "text": "W\u00a0=\u00a0{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                       "dir": "ltr"
                     },
                     {
@@ -2638,7 +2638,7 @@ const m06: ContentModule = {
                       "text": "نختار "
                     },
                     {
-                      "text": "W\u00a0=\u00a0{aⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                      "text": "W\u00a0=\u00a0{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                       "dir": "ltr"
                     },
                     {
@@ -2826,7 +2826,7 @@ const m06: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "L\u00a0=\u00a0{aᵏ\u00a0|\u00a0k\u00a0=\u00a0n²،\u00a0n\u00a0≥\u00a01}",
+                  "text": "L\u00a0=\u00a0{aᵏ\u00a0|\u2060\u00a0k\u00a0=\u00a0n²،\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -3185,7 +3185,7 @@ const m06: ContentModule = {
                       "text": "نختار "
                     },
                     {
-                      "text": "W\u00a0=\u00a0{aⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                      "text": "W\u00a0=\u00a0{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                       "dir": "ltr"
                     },
                     {
@@ -3355,14 +3355,14 @@ const m06: ContentModule = {
                   "text": "اللغة "
                 },
                 {
-                  "text": "{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}",
+                  "text": "{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
                   "text": " منتظمة، و "
                 },
                 {
-                  "text": "{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}",
+                  "text": "{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
@@ -3478,7 +3478,7 @@ const m06: ContentModule = {
                       "text": " مثلًا في "
                     },
                     {
-                      "text": "{aⁿbᵐ\u00a0|\u00a0n\u00a0+\u00a0m\u00a0زوجي}",
+                      "text": "{aⁿbᵐ\u00a0|\u2060\u00a0n\u00a0+\u00a0m\u00a0زوجي}",
                       "dir": "ltr"
                     },
                     {
@@ -3687,11 +3687,11 @@ const m06: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069"
+                    "text": "\u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066{aⁿbᵐ\u00a0|\u00a0n\u00a0>\u00a0m\u00a0≥\u00a01}\u2069"
+                    "text": "\u2066{aⁿbᵐ\u00a0|\u2060\u00a0n\u00a0>\u00a0m\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "o4",
@@ -3729,12 +3729,12 @@ const m06: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{aⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069",
+                    "text": "\u2066{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069"
+                    "text": "\u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "o4",
@@ -3764,7 +3764,7 @@ const m06: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في برهان أن \u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069 غير منتظمة وصلت \u2066aⁱ\u2069 و \u2066aʲ\u2069 إلى الحالة نفسها، و \u2066i\u00a0≠\u00a0j\u2069. ماذا نضيف إلى الاثنتين كي نصل إلى تناقض؟",
+                "prompt": "في برهان أن \u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069 غير منتظمة وصلت \u2066aⁱ\u2069 و \u2066aʲ\u2069 إلى الحالة نفسها، و \u2066i\u00a0≠\u00a0j\u2069. ماذا نضيف إلى الاثنتين كي نصل إلى تناقض؟",
                 "options": [
                   {
                     "id": "o1",
@@ -3807,7 +3807,7 @@ const m06: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "هل اللغة \u2066{aⁿbⁿ\u00a0|\u00a01\u00a0≤\u00a0n\u00a0≤\u00a05}\u2069 منتظمة؟",
+                "prompt": "هل اللغة \u2066{aⁿbⁿ\u00a0|\u2060\u00a01\u00a0≤\u00a0n\u00a0≤\u00a05}\u2069 منتظمة؟",
                 "options": [
                   {
                     "id": "o1",
@@ -3824,7 +3824,7 @@ const m06: ContentModule = {
                   },
                   {
                     "id": "o4",
-                    "text": "نعم، لأن \u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069 منتظمة"
+                    "text": "نعم، لأن \u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069 منتظمة"
                   }
                 ],
                 "feedback": {
@@ -3853,7 +3853,7 @@ const m06: ContentModule = {
                 ],
                 [
                   "متوسط",
-                  "البرهان: \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069 غير منتظمة · قالب البرهان وتمرين"
+                  "البرهان: \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069 غير منتظمة · قالب البرهان وتمرين"
                 ],
                 [
                   "متقدم",
@@ -3987,11 +3987,11 @@ const m06: ContentModule = {
                 "items": [
                   {
                     "id": "c1",
-                    "text": "\u2066{aⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "c2",
-                    "text": "\u2066{aⁿbⁿ\u00a0|\u00a050\u00a0≥\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿbⁿ\u00a0|\u2060\u00a050\u00a0≥\u00a0n\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "c3",
@@ -3999,15 +3999,15 @@ const m06: ContentModule = {
                   },
                   {
                     "id": "c4",
-                    "text": "\u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "c5",
-                    "text": "\u2066{aⁿb²ⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069"
+                    "text": "\u2066{aⁿb²ⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "c6",
-                    "text": "\u2066{w\u00a0|\u00a0#a(w)\u00a0=\u00a0#b(w)}\u2069"
+                    "text": "\u2066{w\u00a0|\u2060\u00a0#a(w)\u00a0=\u00a0#b(w)}\u2069"
                   }
                 ],
                 "assign": {
@@ -4033,7 +4033,7 @@ const m06: ContentModule = {
                 "prompt": "كل لغة غير منتهية هي لغة غير منتظمة.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "\u2066{aⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069 غير منتهية لكنها منتظمة: حالة واحدة عليها حلقة a."
+                  "explanation": "\u2066{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069 غير منتهية لكنها منتظمة: حالة واحدة عليها حلقة a."
                 }
               },
               "origin": "teacher-enrichment"
@@ -4058,7 +4058,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في البرهان على أن \u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069 غير منتظمة، لماذا توجد كلمتان في W تصلان إلى الحالة نفسها؟",
+                "prompt": "في البرهان على أن \u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069 غير منتظمة، لماذا توجد كلمتان في W تصلان إلى الحالة نفسها؟",
                 "options": [
                   {
                     "id": "o1",
@@ -4734,7 +4734,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في البرهان، وصلت البادئتان \u2066a²\u2069 و \u2066a⁵\u2069 إلى الحالة نفسها. أي بقية تعطي تناقضًا في اللغة \u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069؟",
+                "prompt": "في البرهان، وصلت البادئتان \u2066a²\u2069 و \u2066a⁵\u2069 إلى الحالة نفسها. أي بقية تعطي تناقضًا في اللغة \u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069؟",
                 "options": [
                   {
                     "id": "o1",

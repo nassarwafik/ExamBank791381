@@ -18,7 +18,7 @@ const { modules, raw } = buildCourse() as { modules: { lessons: { pages: Page[] 
 const pages = modules.flatMap(m => m.lessons.flatMap(l => l.pages));
 const checks = raw.map(r => r.block).filter(b => isCheckBlock(b.id));
 const asks = (b: Block) => b.type === "practice" || b.type === "practice-table" || /-design$/.test(b.simulationType ?? "");
-const bare = (s: string) => s.replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/\u00a0/g, " ");   // EDU-17: a short run keeps its spaces from breaking (U+00A0)
+const bare = (s: string) => s.replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");   // EDU-17: a short run keeps its spaces from breaking (U+00A0, and U+2060 after «|» and «-»)
 const right = (q: Q) => q.options!.filter(o => o.correct).map(o => o.text);
 
 describe("EDU-07 — where the checks are", () => {

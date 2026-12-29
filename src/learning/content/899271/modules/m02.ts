@@ -1210,7 +1210,7 @@ const m02: ContentModule = {
                   "text": " التي طولها زوجي: "
                 },
                 {
-                  "text": "L\u00a0=\u00a0{w\u00a0|\u00a0|w|\u00a0%\u00a02\u00a0=\u00a00}",
+                  "text": "L\u00a0=\u00a0{w\u00a0|\u2060\u00a0|\u2060w|\u2060\u00a0%\u00a02\u00a0=\u00a00}",
                   "dir": "ltr"
                 },
                 {
@@ -1367,7 +1367,7 @@ const m02: ContentModule = {
               "title": "هل الكلمة 011 في اللغة؟",
               "steps": [
                 {
-                  "text": "نعرض المسار: \u2066q0\u00a0-0→\u00a0q1\u00a0-1→\u00a0q0\u00a0-1→\u00a0q1\u2069"
+                  "text": "نعرض المسار: \u2066q0\u00a0-\u20600→\u00a0q1\u00a0-\u20601→\u00a0q0\u00a0-\u20601→\u00a0q1\u2069"
                 }
               ],
               "result": "قراءة الكلمة تنتهي في حالة ليست حالة قبول، لذلك الكلمة ليست في اللغة.",
@@ -1629,7 +1629,7 @@ const m02: ContentModule = {
                       "text": ": "
                     },
                     {
-                      "text": "q0\u00a0-b→\u00a0q1",
+                      "text": "q0\u00a0-\u2060b→\u00a0q1",
                       "dir": "ltr"
                     },
                     {
@@ -1643,7 +1643,7 @@ const m02: ContentModule = {
                       "text": ": "
                     },
                     {
-                      "text": "q0\u00a0-a→\u00a0q0\u00a0-b→\u00a0q1",
+                      "text": "q0\u00a0-\u2060a→\u00a0q0\u00a0-\u2060b→\u00a0q1",
                       "dir": "ltr"
                     },
                     {
@@ -1657,7 +1657,7 @@ const m02: ContentModule = {
                       "text": ": "
                     },
                     {
-                      "text": "q0\u00a0-a→\u00a0q0\u00a0-b→\u00a0q1\u00a0-b→\u00a0q1",
+                      "text": "q0\u00a0-\u2060a→\u00a0q0\u00a0-\u2060b→\u00a0q1\u00a0-\u2060b→\u00a0q1",
                       "dir": "ltr"
                     },
                     {
@@ -2768,7 +2768,7 @@ const m02: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "\u2066q0\u00a0-b→\u00a0q2\u2069، ثم q2 حلقة ذاتية على a و \u2066b\u2069: \u2066q2\u00a0-a→\u00a0q2\u00a0-b→\u00a0q2\u2069. \u2066q2\u2069 حالة المصيدة."
+                  "explanation": "\u2066q0\u00a0-\u2060b→\u00a0q2\u2069، ثم q2 حلقة ذاتية على a و \u2066b\u2069: \u2066q2\u00a0-\u2060a→\u00a0q2\u00a0-\u2060b→\u00a0q2\u2069. \u2066q2\u2069 حالة المصيدة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2782,7 +2782,7 @@ const m02: ContentModule = {
                 "prompt": "الأوتومات أعلاه يقبل الكلمة aab.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "\u2066q0\u00a0-a→\u00a0q1\u00a0-a→\u00a0q1\u00a0-b→\u00a0q1\u2069، و q1 حالة قبول."
+                  "explanation": "\u2066q0\u00a0-\u2060a→\u00a0q1\u00a0-\u2060a→\u00a0q1\u00a0-\u2060b→\u00a0q1\u2069، و q1 حالة قبول."
                 }
               },
               "origin": "teacher-enrichment"

@@ -22,7 +22,7 @@ import { isSynonymBlock } from "../automata-course/synonyms.mjs";   // EDU-17: t
 type Block = { id: string; type: string; origin: string; kind?: string; title?: string; spans?: { text: string }[]; rows?: string[][]; caption?: string };
 type Page = { id: string; title: string; blocks: Block[]; source: { sourceNote?: string; exam?: string; pdfPageStart: number } };
 type Module = { id: string; title: string; lessons: { title: string; pages: Page[] }[] };
-const bare = (s: string) => s.replace(/[\u2066-\u2069]/g, "").replace(/\u00a0/g, " ");   // EDU-17: a short run keeps its spaces from breaking (U+00A0)
+const bare = (s: string) => s.replace(/[\u2066-\u2069]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");   // EDU-17: a short run keeps its spaces from breaking (U+00A0, and U+2060 after «|» and «-»)
 const course = await loadCourse("899271b");
 const modules: Module[] = buildCourse(course).modules;
 const pages = (m: Module) => m.lessons.flatMap(l => l.pages);

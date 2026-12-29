@@ -10,7 +10,7 @@ import { readStagedHelp } from "../../src/learning/activities/stagedHelp";
 
 type Page = { id: string; title: string; blocks: { type: string; guidedType?: string; config?: object }[] };
 const bodies = (book: string) => readdirSync("api/src/data/learning-content/" + book).flatMap(f => (JSON.parse(readFileSync(`api/src/data/learning-content/${book}/${f}`, "utf8")) as { lessons: { pages: Page[] }[] }).lessons.flatMap(l => l.pages));
-const bare = (s: string) => s.replace(/[\u2066-\u2069]/g, "").replace(/\u00a0/g, " ");   // EDU-17: a short run keeps its spaces from breaking (U+00A0)
+const bare = (s: string) => s.replace(/[\u2066-\u2069]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");   // EDU-17: a short run keeps its spaces from breaking (U+00A0, and U+2060 after «|» and «-»)
 const teach = new Map(bodies("899271").map(p => [p.id.replace("899271-", ""), p])), exam = bodies("899271b");
 const titles = PAGE_TITLES as Record<string, string>, paths = PATHS as Record<string, string[]>, closer = CLOSER as Record<string, Record<number, string>>;
 const lessons = LESSONS as Record<string, string[]>, help = HELP as Record<string, string[]>;

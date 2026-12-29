@@ -19,7 +19,7 @@ type Page = { id: string; title: string; blocks: Block[] };
 type Unit = { n: number; lessons: { pages: Page[] }[] };
 const course = await loadCourse("899271b");
 const pagesOf = (c: unknown) => (buildCourse(c) as { modules: { lessons: { pages: Page[] }[] }[] }).modules.flatMap(m => m.lessons.flatMap(l => l.pages));
-const pages = pagesOf(course), bare = (s: string) => s.replace(/[\u2066-\u2069`]/g, "").replace(/\u00a0/g, " ");   // EDU-17: a short run keeps its spaces from breaking (U+00A0)
+const pages = pagesOf(course), bare = (s: string) => s.replace(/[\u2066-\u2069`]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");   // EDU-17: a short run keeps its spaces from breaking (U+00A0, and U+2060 after «|» and «-»)
 const isAnswer = (b: Block) => b.type === "practice" || b.simulationType === "automaton-design" || b.simulationType === "machine-design";
 const asked = pages.filter(p => p.blocks.some(isAnswer));
 const helpOf = (p: Page) => p.blocks.find(b => b.guidedType === "staged-help")!;

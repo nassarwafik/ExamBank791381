@@ -86,10 +86,11 @@ const SIMPLE = /^[A-Za-z0-9]+(?: [A-Za-z]+)*$/;
 // EDU-17 (docs/enterprise-edu17-books-quick-fixes.md §4) — a short run of notation stays on one line: on a phone `(q0, p0)` was broken at its
 // space, and the second line showed «(p0» with its bracket turned. Inside a run of up to SHORT_RUN characters every space becomes a no-break
 // space (U+00A0). Search and the assistant's index read it as a space (NFKC in searchNormalize.ts); a longer run may still wrap, or it would
-// widen the screen.
-export const NBSP = "\u00a0", SHORT_RUN = 24;
+// widen the screen. A no-break space does not hold after «|» or «-» (Unicode lets a line break there, and Chromium does: «{aⁿ |» then
+// «n ≥ 1}»), so a word joiner (U+2060, invisible, removed by the search with every format character) follows each of them in a short run.
+export const NBSP = "\u00a0", WJ = "\u2060", SHORT_RUN = 24;
 /** The run with no place to break when it is short. */
-export const unbroken = text => ([...text].length <= SHORT_RUN ? text.replace(/ /g, NBSP) : text);
+export const unbroken = text => ([...text.replaceAll(WJ, "")].length <= SHORT_RUN ? text.replace(/ /g, NBSP).replace(/([|-])(?=[^\u2060])/g, "$1" + WJ) : text);
 /**
  * The text with its notation isolated; unchanged when the browser already shows it in order. Marks already in the text are placed anew: the
  * exam books' helpers isolate a whole back-ticked piece, its Arabic word included («ادفع a,⏊/S» was shown with the word at the wrong end).
@@ -137,4 +138,4 @@ const keepShort = v => (typeof v === "string" ? (v.includes(LRI) ? v.replace(RUN
 /** A block as the reader gets it: every plain text a student reads, with its notation isolated. */
 export const isolateBlock = block => (block.type === "code" ? block : keepShort(walk(block, "")));
 /** The escapes of the generated files, so the invisible marks can be seen in a review. */
-export const escapeMarks = text => text.replaceAll(LRI, "\\u2066").replaceAll(PDI, "\\u2069").replaceAll(NBSP, "\\u00a0");
+export const escapeMarks = text => text.replaceAll(LRI, "\\u2066").replaceAll(PDI, "\\u2069").replaceAll(NBSP, "\\u00a0").replaceAll(WJ, "\\u2060");

@@ -20,7 +20,7 @@ type Lesson = { id: string; title: string; pages: Page[] };
 const lessonsOf = (book: string): Lesson[] => readdirSync("api/src/data/learning-content/" + book).sort()
   .flatMap(f => (JSON.parse(readFileSync(`api/src/data/learning-content/${book}/${f}`, "utf8")) as { lessons: Lesson[] }).lessons);
 const pagesOf = (book: string) => lessonsOf(book).flatMap(l => l.pages);
-const bare = (s: string) => s.replace(/[\u2066-\u2069]/g, "").replace(/\u00a0/g, " ");
+const bare = (s: string) => s.replace(/[\u2066-\u2069]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");
 const words = (x: unknown) => normalizeSearchText(bare(JSON.stringify(x)));
 type Pair = { book: string; exam: string; en: string; bookKey: string; examKey: string; bookStems: string[]; examStems: string[] };
 const pairs = SYNONYMS as Pair[];
@@ -90,7 +90,9 @@ describe("EDU-17 §2 — one table of the terms in each book, and the search kno
 });
 
 describe("EDU-17 §4 — a short run of notation stays on one line", () => {
-  const SPACE = / /;
+  // a place a line may break at: a space, or after «|» and «-» without a word joiner (U+2060) — Chromium broke «{aⁿ | n ≥ 1}» after «|»
+  const SPACE = / |[|-](?!\u2060)./u;
+  const size = (s: string) => [...s.replace(/\u2060/g, "")].length;
   /** Every string served for both books, with where it was found. */
   const served = () => {
     const out: [string, string][] = [];
@@ -105,26 +107,26 @@ describe("EDU-17 §4 — a short run of notation stays on one line", () => {
     }
     return out;
   };
-  it("no isolated run of up to " + 24 + " characters has a space to break at", () => {
+  it("no isolated run of up to " + 24 + " characters has a place to break at", () => {
     expect(SHORT_RUN).toBe(24);
     const strings = served(), bad: string[] = [];
     let runs = 0;
     for (const [at, s] of strings) for (const m of s.matchAll(/\u2066([^\u2066\u2069]*)\u2069/g)) {
-      if ([...m[1]].length > SHORT_RUN) continue;
+      if (size(m[1]) > SHORT_RUN) continue;
       runs++;
       if (SPACE.test(m[1])) bad.push(at + ": " + m[1]);
     }
     expect(runs).toBeGreaterThan(2000);
     expect(bad.slice(0, 10)).toEqual([]);
   });
-  it("no short left-to-right piece of a sentence has a space to break at, such as (q0, p0)", () => {
+  it("no short left-to-right piece of a sentence has a place to break at, such as (q0, p0)", () => {
     const bad: string[] = [];
     let pieces = 0;
     const walk = (v: unknown) => {
       if (Array.isArray(v)) v.forEach(walk);
       else if (v && typeof v === "object") {
         const o = v as { text?: unknown; dir?: unknown };
-        if (typeof o.text === "string" && o.dir === "ltr" && [...o.text].length <= SHORT_RUN) { pieces++; if (SPACE.test(o.text)) bad.push(o.text); }
+        if (typeof o.text === "string" && o.dir === "ltr" && size(o.text) <= SHORT_RUN) { pieces++; if (SPACE.test(o.text)) bad.push(o.text); }
         Object.values(v).forEach(walk);
       }
     };
@@ -132,11 +134,13 @@ describe("EDU-17 §4 — a short run of notation stays on one line", () => {
     expect(pieces).toBeGreaterThan(1000);
     expect(bad.slice(0, 10)).toEqual([]);
     expect(JSON.stringify(lessonsOf("899271b"))).toContain('"text":"{0,\u00a01}","dir":"ltr"');
+    expect(JSON.stringify(lessonsOf("899271"))).toContain('"text":"W\u00a0=\u00a0{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}","dir":"ltr"');
   });
   it("a long run still breaks where it must, and the search reads a kept space as a space", () => {
     const long = "L = {aⁿbᵐcᵏ | n, m, k ≥ 1, n + m = k}";
     expect(isolate(long)).toBe("\u2066" + long + "\u2069");
     expect(normalizeSearchText("(q0,\u00a0p0)")).toBe(normalizeSearchText("(q0, p0)"));
+    expect(normalizeSearchText("q0\u00a0-\u2060a→\u00a0q1")).toBe(normalizeSearchText("q0 -a→ q1"));
   });
 });
 

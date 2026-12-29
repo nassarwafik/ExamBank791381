@@ -22,7 +22,7 @@ type Page = { id: string; title: string; blocks: Block[] };
 const pagesOf = (course: string): Page[] => fs.readdirSync(path.join(DATA, "learning-content", course)).filter(f => /-m\d+\.json$/.test(f)).sort()
   .flatMap(f => json(`learning-content/${course}/${f}`).lessons.flatMap((l: { pages: Page[] }) => l.pages));
 const BOOK = pagesOf("899271"), EXAMS = pagesOf("899271b");
-const bare = (s: string) => s.replace(/[\u2066\u2069]/g, "").replace(/\u00a0/g, " ");   // EDU-17: a short run keeps its spaces from breaking (U+00A0)
+const bare = (s: string) => s.replace(/[\u2066\u2069]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");   // EDU-17: a short run keeps its spaces from breaking (U+00A0, and U+2060 after «|» and «-»)
 const page = (id: string) => [...BOOK, ...EXAMS].find(p => p.id === id)!;
 /** All the text of a page as one string, spans joined, without the marks. */
 const textOf = (v: unknown): string => {

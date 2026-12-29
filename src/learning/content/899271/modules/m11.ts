@@ -117,7 +117,7 @@ const m11: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ما أضعف نموذج يكفي للغة \u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069؟",
+                "prompt": "ما أضعف نموذج يكفي للغة \u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1783,10 +1783,10 @@ const m11: ContentModule = {
                   "text": "أمثلة لكلمات أخرى في اللغة: \u2066abccabbbcab\u2069، \u2066abcbcabb\u2069، \u2066ababb\u2069."
                 },
                 {
-                  "text": "يجب أن تبدأ الكلمة بـ ab: بداية بناء المسار لبقية الكلمات (\u2066q0\u00a0-a→\u00a0q1\u2069، ثم فرعان بـ b). «جدار» لا يجوز الرجوع خلفه، وإلا نسينا أن الكلمة بدأت بـ ab."
+                  "text": "يجب أن تبدأ الكلمة بـ ab: بداية بناء المسار لبقية الكلمات (\u2066q0\u00a0-\u2060a→\u00a0q1\u2069، ثم فرعان بـ b). «جدار» لا يجوز الرجوع خلفه، وإلا نسينا أن الكلمة بدأت بـ ab."
                 },
                 {
-                  "text": "نبني مسارًا لأقصر كلمة \u2066abb\u2069: \u2066q1\u00a0-b→\u00a0q3\u00a0-b→\u00a0q2\u2069."
+                  "text": "نبني مسارًا لأقصر كلمة \u2066abb\u2069: \u2066q1\u00a0-\u2060b→\u00a0q3\u00a0-\u2060b→\u00a0q2\u2069."
                 },
                 {
                   "text": "معالجة الكلمات من الشكل \u2066abwabb\u2069: \u2066q4\u2069 (حلقة \u2066a,b,c\u2069) ثم a إلى q5 ثم b إلى q3."
@@ -2443,7 +2443,7 @@ const m11: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ما أبسط آلة تكفي للغة \u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069؟",
+                "prompt": "ما أبسط آلة تكفي للغة \u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -2482,7 +2482,7 @@ const m11: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ما أبسط آلة تكفي للغة \u2066{aⁿbⁿcⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069؟",
+                "prompt": "ما أبسط آلة تكفي للغة \u2066{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -2606,7 +2606,7 @@ const m11: ContentModule = {
                       "text": "كل لغة منتهية منتظمة، لكن "
                     },
                     {
-                      "text": "{aⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                      "text": "{aⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                       "dir": "ltr"
                     },
                     {
@@ -2621,7 +2621,7 @@ const m11: ContentModule = {
                       "text": "كل لغة منتظمة خالية من السياق (مكدّس لا نستعمله)، لكن "
                     },
                     {
-                      "text": "{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                      "text": "{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                       "dir": "ltr"
                     },
                     {
@@ -2636,7 +2636,7 @@ const m11: ContentModule = {
                       "text": "كل لغة خالية من السياق تميّزها آلة تورنغ، لكن "
                     },
                     {
-                      "text": "{aⁿbⁿcⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                      "text": "{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                       "dir": "ltr"
                     },
                     {
@@ -2690,7 +2690,7 @@ const m11: ContentModule = {
                 "items": [
                   {
                     "id": "c1",
-                    "text": "\u2066{w\u00a0|\u00a0|w|\u00a0زوجي}\u2069"
+                    "text": "\u2066{w\u00a0|\u2060\u00a0|\u2060w|\u2060\u00a0زوجي}\u2069"
                   },
                   {
                     "id": "c2",
@@ -2698,15 +2698,15 @@ const m11: ContentModule = {
                   },
                   {
                     "id": "c3",
-                    "text": "\u2066{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   },
                   {
                     "id": "c4",
-                    "text": "\u2066{aⁿbᶠᵒᵒ⁽ⁿ⁾\u00a0|\u00a0n\u00a0>\u00a00}\u2069"
+                    "text": "\u2066{aⁿbᶠᵒᵒ⁽ⁿ⁾\u00a0|\u2060\u00a0n\u00a0>\u00a00}\u2069"
                   },
                   {
                     "id": "c5",
-                    "text": "\u2066{aⁿbⁿcⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069"
+                    "text": "\u2066{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a00}\u2069"
                   }
                 ],
                 "assign": {

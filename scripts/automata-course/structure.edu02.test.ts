@@ -14,7 +14,7 @@ type Lesson = { id: string; title: string; order: number; pages: Page[] };
 type Module = { id: string; title: string; lessons: Lesson[] };
 const built = buildCourse() as unknown as { modules: Module[]; raw: { block: Block }[] };
 const plain = (v: unknown): string => JSON.stringify(v).replace(/[\u2066-\u2069]/g, "");
-const bare = (s: string) => s.replace(/[\u2066-\u2069]/g, "").replace(/\u00a0/g, " ");   // EDU-17: a short run keeps its spaces from breaking (U+00A0)
+const bare = (s: string) => s.replace(/[\u2066-\u2069]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");   // EDU-17: a short run keeps its spaces from breaking (U+00A0, and U+2060 after «|» and «-»)
 type Frame = { exam: [string, string, string, string][]; prior: [string, string][]; check: [string, string[], string]; ready: [string, string[], string] };
 const frame = FRAME as unknown as Record<number, Frame>;
 const pagesOf = (m: Module) => m.lessons.flatMap(l => l.pages);

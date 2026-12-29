@@ -376,7 +376,7 @@ const m04: ContentModule = {
               "type": "example",
               "mode": "solved",
               "title": "مثال 1 (ب)",
-              "prompt": "معطاة اللغات: \u2066L1\u00a0=\u00a0{aab,\u00a0bb,\u00a0ab}\u2069، \u2066L2\u00a0=\u00a0{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}\u2069. احسب \u2066L1\u00a0∩\u00a0L2\u2069 و \u2066L1\u00a0∪\u00a0L2\u2069.",
+              "prompt": "معطاة اللغات: \u2066L1\u00a0=\u00a0{aab,\u00a0bb,\u00a0ab}\u2069، \u2066L2\u00a0=\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}\u2069. احسب \u2066L1\u00a0∩\u00a0L2\u2069 و \u2066L1\u00a0∪\u00a0L2\u2069.",
               "steps": [
                 {
                   "text": "كل كلمات L1 من الشكل \u2066aⁿbᵐ\u2069 (\u2066aab\u2069: \u2066n=2\u2069، \u2066m=1\u2069؛ \u2066bb\u2069: \u2066n=0\u2069، \u2066m=2\u2069؛ \u2066ab\u2069: \u2066n=m=1\u2069)، أي \u2066L1\u00a0⊆\u00a0L2\u2069."
@@ -429,21 +429,21 @@ const m04: ContentModule = {
                   "text": "معطاة اللغات: "
                 },
                 {
-                  "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                  "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
                   "text": "، "
                 },
                 {
-                  "text": "L2\u00a0=\u00a0{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}",
+                  "text": "L2\u00a0=\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
                   "text": "، "
                 },
                 {
-                  "text": "L3\u00a0=\u00a0{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}",
+                  "text": "L3\u00a0=\u00a0{aⁿbᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
@@ -928,7 +928,7 @@ const m04: ContentModule = {
                       "text": " الانتقال "
                     },
                     {
-                      "text": "qi\u00a0-a→\u00a0qt",
+                      "text": "qi\u00a0-\u2060a→\u00a0qt",
                       "dir": "ltr"
                     },
                     {
@@ -949,7 +949,7 @@ const m04: ContentModule = {
                       "text": " الانتقال "
                     },
                     {
-                      "text": "pj\u00a0-a→\u00a0pm",
+                      "text": "pj\u00a0-\u2060a→\u00a0pm",
                       "dir": "ltr"
                     },
                     {
@@ -963,7 +963,7 @@ const m04: ContentModule = {
                       "text": " الانتقال "
                     },
                     {
-                      "text": "(qi,\u00a0pj)\u00a0-a→\u00a0(qt,\u00a0pm)",
+                      "text": "(qi,\u00a0pj)\u00a0-\u2060a→\u00a0(qt,\u00a0pm)",
                       "dir": "ltr"
                     },
                     {
@@ -2866,7 +2866,7 @@ const m04: ContentModule = {
                   "text": " عنده: "
                 },
                 {
-                  "text": "q0\u00a0-a→\u00a0q1",
+                  "text": "q0\u00a0-\u2060a→\u00a0q1",
                   "dir": "ltr"
                 },
                 {
@@ -2887,7 +2887,7 @@ const m04: ContentModule = {
                   "text": " عنده: "
                 },
                 {
-                  "text": "p0\u00a0-b→\u00a0p1",
+                  "text": "p0\u00a0-\u2060b→\u00a0p1",
                   "dir": "ltr"
                 },
                 {
@@ -3467,14 +3467,14 @@ const m04: ContentModule = {
                       "text": "): "
                     },
                     {
-                      "text": "q0\u00a0-a→\u00a0q1",
+                      "text": "q0\u00a0-\u2060a→\u00a0q1",
                       "dir": "ltr"
                     },
                     {
                       "text": " (قبول، حلقة)، "
                     },
                     {
-                      "text": "q0\u00a0-b→\u00a0q2",
+                      "text": "q0\u00a0-\u2060b→\u00a0q2",
                       "dir": "ltr"
                     },
                     {

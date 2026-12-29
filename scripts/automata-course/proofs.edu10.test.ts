@@ -37,7 +37,7 @@ const modules = (course: string) => Object.values(course === "899271"
   : import.meta.glob("../../src/learning/content/899271b/modules/*.ts", { import: "default", eager: true })) as Module[];
 const pages = (course: string) => modules(course).flatMap(m => m.lessons.flatMap(l => l.pages));
 const isWriting = (b: Block) => b.type === "guided" && b.guidedType === "write-reasoning";
-const plain = (v: unknown): string => JSON.stringify(v).replace(/\\u206[69]|[\u2066\u2069]/g, "").replace(/\u00a0/g, " ");   // EDU-17: U+00A0 in a short run
+const plain = (v: unknown): string => JSON.stringify(v).replace(/\\u206[69]|[\u2066\u2069]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");   // EDU-17: U+00A0 in a short run
 const bare = (s: string) => s.normalize("NFD").replace(/[\u064b-\u0652\u0670]/g, "").normalize("NFC");
 const words = (alphabet: string, n: number) => { let last = [""]; const all = [""]; for (let i = 0; i < n; i++) { last = last.flatMap(w => [...alphabet].map(c => w + c)); all.push(...last); } return all; };
 
@@ -51,7 +51,7 @@ describe("the irregularity proofs of unit 6", () => {
   it("where only i ≠ j is assumed the suffix also works for i > j; n > m and n² need i < j, and their pages say so", () => {
     const both = (p: Irregular) => { for (let i = 1; i <= 8; i++) for (let j = 1; j <= 8; j++) if (i !== j && p.lang(p.W(i) + p.suffix(i)) === p.lang(p.W(j) + p.suffix(i))) return false; return true; };
     expect(Object.entries(IRREGULAR).filter(([, p]) => both(p)).map(([n]) => n)).toEqual(["aⁿb²ⁿ", "#a = #b", "w c wᴿ"]);
-    const page = (t: string) => plain(pages("899271").find(p => plain(p.title).includes(t))!.blocks).replace(/\u00a0/g, " ");
+    const page = (t: string) => plain(pages("899271").find(p => plain(p.title).includes(t))!.blocks).replace(/\u00a0/g, " ").replace(/\u2060/g, "");
     expect(page("n > m")).toContain("i < j");
     expect(page("k = n²")).toContain("i < j");
   });

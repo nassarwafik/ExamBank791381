@@ -1494,7 +1494,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "899271-m06-l02-p02",
-              "title": "البرهان: \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069 غير منتظمة",
+              "title": "البرهان: \u2066L\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069 غير منتظمة",
               "order": 2,
               "source": {
                 "kind": "book",

@@ -691,7 +691,7 @@ const m09: ContentModule = {
                   "text": "نعود إلى المرآة غير المعلّمة "
                 },
                 {
-                  "text": "L\u00a0=\u00a0{wR(w)\u00a0|\u00a0w\u00a0∈\u00a0{a,b}*}",
+                  "text": "L\u00a0=\u00a0{wR(w)\u00a0|\u2060\u00a0w\u00a0∈\u00a0{a,b}*}",
                   "dir": "ltr"
                 },
                 {
@@ -1744,7 +1744,7 @@ const m09: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{aⁿbⁿ⁺ᵐcᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069.",
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{aⁿbⁿ⁺ᵐcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069.",
                   "machine": "PDA",
                   "alphabet": [
                     "a",
@@ -2022,14 +2022,14 @@ const m09: ContentModule = {
                   "text": " (بإعطاء مثال مضاد): نتأمل "
                 },
                 {
-                  "text": "L1\u00a0=\u00a0{aⁿbⁿcⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
+                  "text": "L1\u00a0=\u00a0{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "L2\u00a0=\u00a0{aⁿbⁿcᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}",
+                  "text": "L2\u00a0=\u00a0{aⁿbⁿcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -2106,7 +2106,7 @@ const m09: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "لماذا اللغة \u2066{aⁿbⁿcᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069 خالية من السياق؟",
+                "prompt": "لماذا اللغة \u2066{aⁿbⁿcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069 خالية من السياق؟",
                 "options": [
                   {
                     "id": "o1",
@@ -2193,7 +2193,7 @@ const m09: ContentModule = {
                   "text": " لنفرض أن لدينا اللغتين "
                 },
                 {
-                  "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a00\u00a0≤\u00a0n}",
+                  "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a00\u00a0≤\u00a0n}",
                   "dir": "ltr"
                 },
                 {
@@ -2501,14 +2501,14 @@ const m09: ContentModule = {
                   "text": " (بإعطاء مثال مضاد): "
                 },
                 {
-                  "text": "L1\u00a0=\u00a0{aⁿbⁿcᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}",
+                  "text": "L1\u00a0=\u00a0{aⁿbⁿcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "L2\u00a0=\u00a0{aⁿbᵐcᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}",
+                  "text": "L2\u00a0=\u00a0{aⁿbᵐcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -2557,7 +2557,7 @@ const m09: ContentModule = {
                   "text": " وجود ثلاث قوى ليس هو السبب. "
                 },
                 {
-                  "text": "{aⁿbᵐcⁿ⁺ᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}",
+                  "text": "{aⁿbᵐcⁿ⁺ᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
@@ -2796,7 +2796,7 @@ const m09: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "\u2066L1\u00a0=\u00a0{aⁿbⁿcᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069 و \u2066L2\u00a0=\u00a0{aⁿbᵐcᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069. أي كلمة في \u2066L1\u00a0∩\u00a0L2\u2069؟",
+                "prompt": "\u2066L1\u00a0=\u00a0{aⁿbⁿcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069 و \u2066L2\u00a0=\u00a0{aⁿbᵐcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069. أي كلمة في \u2066L1\u00a0∩\u00a0L2\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -3014,7 +3014,7 @@ const m09: ContentModule = {
                   "text": "ابنِ أوتومات مكدّس حتميًا للغة "
                 },
                 {
-                  "text": "{wcR(w)\u00a0|\u00a0w\u00a0فوق\u00a0{a,b}}",
+                  "text": "{wcR(w)\u00a0|\u2060\u00a0w\u00a0فوق\u00a0{a,b}}",
                   "dir": "ltr"
                 },
                 {
@@ -3577,20 +3577,20 @@ const m09: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{aⁿbⁿcⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069"
+                    "text": "\u2066{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{aⁿbⁿcᵏ\u00a0|\u00a0n,\u00a0k\u00a0≥\u00a01}\u2069",
+                    "text": "\u2066{aⁿbⁿcᵏ\u00a0|\u2060\u00a0n,\u00a0k\u00a0≥\u00a01}\u2069",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066{aⁿbⁿcⁿdⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069"
+                    "text": "\u2066{aⁿbⁿcⁿdⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "\u2066{aⁿbᵐcⁿdᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069"
+                    "text": "\u2066{aⁿbᵐcⁿdᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069"
                   }
                 ],
                 "feedback": {
@@ -3620,12 +3620,12 @@ const m09: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{aⁿbⁿcⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069",
+                    "text": "\u2066{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{aⁿbⁿcᵏ\u00a0|\u00a0n,\u00a0k\u00a0≥\u00a01}\u2069"
+                    "text": "\u2066{aⁿbⁿcᵏ\u00a0|\u2060\u00a0n,\u00a0k\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "o3",
@@ -3633,7 +3633,7 @@ const m09: ContentModule = {
                   },
                   {
                     "id": "o4",
-                    "text": "\u2066{aⁿbᵐcᵏ\u00a0|\u00a0n,\u00a0m,\u00a0k\u00a0≥\u00a01}\u2069"
+                    "text": "\u2066{aⁿbᵐcᵏ\u00a0|\u2060\u00a0n,\u00a0m,\u00a0k\u00a0≥\u00a01}\u2069"
                   }
                 ],
                 "feedback": {
@@ -3917,7 +3917,7 @@ const m09: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "اللغة \u2066{aⁿbⁿcⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069 خالية من السياق.",
+                "prompt": "اللغة \u2066{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069 خالية من السياق.",
                 "answer": false,
                 "feedback": {
                   "explanation": "العدد n يلزم مرتين: مع b ثم مع c. بعد مقارنة a بـ b يفرغ المكدّس ولا يبقى فيه العدد. أما \u2066aⁿbᵐcⁿ⁺ᵐ\u2069 فيكفيها مكدّس واحد، مع أن فيها ثلاث قوى."
@@ -4278,7 +4278,7 @@ const m09: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{wcR(w)\u00a0|\u00a0w\u00a0فوق\u00a0{a,\u00a0b}}\u2069: كلمة، ثم c، ثم الكلمة معكوسة.",
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{wcR(w)\u00a0|\u2060\u00a0w\u00a0فوق\u00a0{a,\u00a0b}}\u2069: كلمة، ثم c، ثم الكلمة معكوسة.",
                   "machine": "PDA",
                   "alphabet": [
                     "a",
@@ -4671,7 +4671,7 @@ const m09: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "الكلمة الفارغة \u2066ε\u2069 في اللغة \u2066{a²ⁿbᵐcᵏ\u00a0|\u00a0k\u00a0<\u00a0n\u00a0+\u00a0m}\u2069.",
+                "prompt": "الكلمة الفارغة \u2066ε\u2069 في اللغة \u2066{a²ⁿbᵐcᵏ\u00a0|\u2060\u00a0k\u00a0<\u00a0n\u00a0+\u00a0m}\u2069.",
                 "answer": false,
                 "feedback": {
                   "explanation": "\u2066n\u00a0=\u00a0m\u00a0=\u00a0k\u00a0=\u00a00\u2069 يعطي \u20660\u00a0<\u00a00\u2069، وهذا غير صحيح: \u2066ε\u2069 ليست في اللغة، و q0 ليست حالة قبول."
