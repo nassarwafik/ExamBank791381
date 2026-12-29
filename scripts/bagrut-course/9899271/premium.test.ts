@@ -2,6 +2,7 @@
 // exam — never in it.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 // @ts-expect-error — plain ESM authoring tools, untyped on purpose.
 import { COURSE, EXAMS, LAYER, UNITS } from "./index.mjs";
 // @ts-expect-error — as above.
@@ -36,6 +37,13 @@ describe("DS4 — the layer of the exam book", () => {
       for (const b of now) if (!old.has(b.id)) expect(b.id).toMatch(/-[hk]\d\d$/);
       for (const b of now) if (/-[hk]\d\d$/.test(b.id)) expect(b.origin, b.id).toBe("teacher-enrichment");
     });
+  });
+  // The hashes were taken from the text published on `main` before this series (09d5b6fe). A deliberate correction of the exam's text
+  // changes its page's line here, in a commit that says why.
+  it("the published text of the exams is pinned, page by page", () => {
+    const pinned = JSON.parse(readFileSync(new URL("./exam-text.sha256.json", import.meta.url), "utf8")) as Record<string, string>;
+    const now = Object.fromEntries(after.map(p => [p.id, createHash("sha256").update(JSON.stringify(p.blocks.filter(b => b.origin === "book"))).digest("hex")]));
+    expect(now).toEqual(pinned);
   });
   it("every program of the layer printed, with real C# and with the interpreter, what the page says", () => {
     const proofs = JSON.parse(readFileSync(new URL("./premium-proofs.json", import.meta.url), "utf8")) as Record<string, { out: string; error?: string }>;
