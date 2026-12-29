@@ -24,6 +24,9 @@ export function examPage(units, from) {
   for (const [li, l] of (unit?.lessons ?? []).entries()) for (const [pi, p] of l.pages.entries()) if (p.title === item || p.title.startsWith(item + " — ")) return { id: "m" + pad(unit.n) + "-l" + pad(li + 1) + "-p" + pad(pi + 1), pdf: p.pdf, page: p };
   throw new Error("a training question follows no exam question: " + from);
 }
+/** Exam pages whose own title says what a training page asks («السؤال 9 — الأمر ipconfig /all»): the button «راجع في الكتاب» prints the title before
+ *  the answer, so these pages only name the exam question (its number) in their source line. help.bnet3.test.ts finds such a page. */
+export const TITLE_TELLS = new Set(["m12-l17-p02", "m12-l18-p03", "m12-l33-p03"]);
 const levelOf = (exams, help, from) => { const { id } = examPage(exams, from); return help[id.slice(0, 3)]?.[id.slice(4)]?.level ?? 2; };
 export const TRAIN_UNIT = 12;
 export const trainPageId = (topic, i = 0) => "m" + TRAIN_UNIT + "-l" + pad(ORDER_OF_TOPICS.filter(t => TRAIN[t]).indexOf(topic) + 2) + "-p" + pad(i + 1);
@@ -38,7 +41,7 @@ export function trainUnit(exams, help) {
     const last = q.blocks.findLastIndex(b => b.type === "practice");
     if (last < 0) throw new Error("a training page without an answer: " + q.title);
     return { title: "تدريب " + (i + 1) + " — " + q.title, pdf: src.pdf, from: q.from, own: true, revision: true, keywords: keywordsOf(t),
-      blocks: q.blocks.map((b, k) => ({ ...b, origin: "teacher-enrichment", ...(b.type === "practice" ? { studyEligible: false } : {}), ...(k === last ? { reviewPageId: "791381b-" + src.id } : {}) })) };
+      blocks: q.blocks.map((b, k) => ({ ...b, origin: "teacher-enrichment", ...(b.type === "practice" ? { studyEligible: false } : {}), ...(k === last && !TITLE_TELLS.has(trainPageId(t, i)) ? { reviewPageId: "791381b-" + src.id } : {}) })) };
   }) }));
   // the guide: which exam questions ask each topic, by year, and where its training is
   const byTopic = {};

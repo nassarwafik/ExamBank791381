@@ -18,7 +18,8 @@ import { courseIndex } from "../../../../api/src/lib/assistant/retrieval-index.j
 type Block = { id: string; type: string; _own?: string; guidedType?: string; origin?: string; revision?: true };
 type Page = { id: string; title: string; blocks: Block[] };
 const course = await loadCourse("791381b");
-const pages = (buildCourse(course) as { modules: { lessons: { pages: Page[] }[] }[] }).modules.flatMap(m => m.lessons.flatMap(l => l.pages));
+const modules = (buildCourse(course) as { modules: { lessons: { pages: Page[] }[] }[] }).modules;
+const pages = modules.flatMap(m => m.lessons.flatMap(l => l.pages));
 const asked = pages.filter(p => p.blocks.some(b => b.type === "practice"));
 const bare = (s: string) => s.replace(/[\u2066-\u2069`]/g, "");
 // Words the check stops at that tell nothing: the question prints «VLANs», and «واحد» is in a title of the teaching book.
@@ -43,7 +44,8 @@ describe("791381b — BNET3: the staged help", () => {
     }
   });
   it("tells no answer of its page", () => {
-    const told = asked.flatMap(p => (leaksOf(p) as [string, string][]).map(([no, what]) => p.id + " " + (NO_LEAK.includes(p.id + " " + what) ? "" : no + " «" + what + "»"))).filter(s => s.includes("«"));
+    const titles = new Map(modules.flatMap(m => m.lessons.flatMap(l => l.pages.map(p => [p.id, p.title] as const))));   // the button «راجع في الكتاب» prints one
+    const told = asked.flatMap(p => (leaksOf(p, titles) as [string, string][]).map(([no, what]) => p.id + " " + (NO_LEAK.includes(p.id + " " + what) ? "" : no + " «" + what + "»"))).filter(s => s.includes("«"));
     expect(told).toEqual([]);
   });
   it("no two pages share a hint: each is written for its question", () => {
