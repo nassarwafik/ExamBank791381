@@ -10,7 +10,7 @@ const m07: ContentModule = {
   "id": "9899271-m07",
   "title": "امتحان تجريبي 4",
   "shortTitle": "تجريبي 4",
-  "description": "امتحان تجريبي (ليس بجروت رسميًّا) لنموذج 899271، من إعداد GOOL وGuyAI، مترجم من العبريّة. الفصل الأوّل — مبنى المعطيات: الأسئلة 1–3. لكل سؤال أسئلة فحص فورية وبرنامج حلّ كامل تجرّبه في محرّر ⁦C#⁩.",
+  "description": "امتحان تجريبي (ليس بجروت رسميًّا) لنموذج 899271، من إعداد GOOL وGuyAI، مترجم من العبريّة. الفصل الأوّل — مبنى المعطيات: الأسئلة 1–3. لكل سؤال أسئلة فحص فورية وبرنامج حلّ كامل تجرّبه في محرّر \u2066C#\u2069.",
   "order": 7,
   "lessons": [
     {
@@ -117,14 +117,21 @@ const m07: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " إذا كانت خاطئة، ومعها الإجابة الصحيحة والشرح. في آخر كل سؤال "
+                  "text": " إذا كانت خاطئة، ومعها الإجابة الصحيحة والشرح. بعد أسئلة الفحص اكتب حلّك بنفسك. إذا احتجت إلى مساعدة اضغط «أعطني تلميحًا». ثم اضغط «الحل»: فيه الشرح و"
                 },
                 {
-                  "text": "برنامج حلّ كامل",
+                  "text": "برنامج كامل",
                   "style": "strong"
                 },
                 {
-                  "text": ": اضغط «افتح في محرر C#» لتشغيله وتجربته وتغييره. حاول أن تكتب حلّك بنفسك قبل أن تقرأ البرنامج. الحلول "
+                  "text": "، ويمكنك أن تفتحه في محرّر C# وتغييره. في آخر الصفحة "
+                },
+                {
+                  "text": "سؤال مشابه",
+                  "style": "strong"
+                },
+                {
+                  "text": " من إعداد الكتاب، وهو ليس سؤال بجروت. الحلول "
                 },
                 {
                   "text": "حل مقترح",
@@ -357,6 +364,37 @@ const m07: ContentModule = {
             "sourceNote": "علم الحاسوب، نموذج 899271، الفصل الأوّل: مبنى المعطيات — امتحان تجريبي 4"
           },
           "blocks": [
+            {
+              "id": "m07-l02-p01-h01",
+              "type": "table",
+              "headers": [
+                "بطاقة السؤال",
+                ""
+              ],
+              "rows": [
+                [
+                  "المصدر",
+                  "امتحان تجريبي 4، السؤال 1 (تجريبي، ليس بجروت رسميًّا)"
+                ],
+                [
+                  "الموضوع",
+                  "الدور: مجموع كل ما قبل المكان"
+                ],
+                [
+                  "المهارات",
+                  "عدّ الأماكن أثناء المرور، جمع القيم أثناء المرور، الحفاظ على الدور"
+                ],
+                [
+                  "المستوى (تقدير الكتاب)",
+                  "متوسط"
+                ],
+                [
+                  "راجع قبل الحل",
+                  "في كتاب «مبنى المعطيات»: الوحدة 5، صفحة «مجموع القيم والبحث عن قيمة»؛ الوحدة 5، صفحة «من يفقد القيم ومن يحافظ عليها؟»؛ الوحدة 2، صفحة «أفكار لتحسين النجاعة»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m07-l02-p01-b01",
               "type": "text",
@@ -753,15 +791,63 @@ const m07: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m07-l02-p01-h02",
+              "type": "heading",
+              "level": 3,
+              "text": "قبل أن تكتب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p01-h03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ارسم الدَّوْر. تحت كل حدّ اكتب مجموع كل الحدود التي قبله، بلا قيمته هو. تحت الحدّ الأول اكتب 0."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p01-h04",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "الدَّوْر الذي في السؤال: القيمة 3 في الرأس",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "queue",
+                    "label": "\u2066q\u2069",
+                    "items": [
+                      3,
+                      3,
+                      6,
+                      5,
+                      17,
+                      2,
+                      36
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: دور من الرأس إلى النهاية: 3، 3، 6، 5، 17، 2، 36 (\u2066q\u2069)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m07-l02-p01-b11",
               "type": "practice",
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "الحدّ في المكان 2 في الدَّوْر أعلاه (القيمة 3) هو «جولة حاسمة».",
+                "prompt": "في الدَّوْر \u20665, 2, 7, 14\u2069 الحدّان في المكانين 3 و 4 هما «جولتان حاسمتان».",
                 "answer": true,
                 "feedback": {
-                  "explanation": "قبل المكان 2 يوجد حدّ واحد فقط، قيمته 3. مجموع الحدود التي قبله إذن 3، وهي قيمة الحدّ في المكان 2.\nإذن هو «جولة حاسمة». الحدّ الأوّل وحده هو الذي لا يكون «جولة حاسمة» أبدًا."
+                  "explanation": "المكان 3: مجموع ما قبله \u20665 + 2 = 7\u2069، وقيمته 7. إذن هو «جولة حاسمة».\nالمكان 4: مجموع كل ما قبله \u20665 + 2 + 7 = 14\u2069، وقيمته 14. إذن هو أيضًا «جولة حاسمة».\nالمكان 2 ليس كذلك: قبله 5 وقيمته 2."
                 }
               },
               "origin": "teacher-enrichment"
@@ -772,28 +858,28 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ماذا تُعيد ⁦IsDecisive(q, 7)⁩ للدَّوْر أعلاه؟",
+                "prompt": "ماذا تُعيد \u2066IsDecisive(q, 5)\u2069 للدَّوْر \u20662, 2, 4, 1, 9\u2069؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. ⁦false⁩، لأنّ الحدّ الأخير في الدَّوْر ليس «جولة حاسمة»"
+                    "text": "أ. \u2066false\u2069، لأنّ الحدّ الأخير في الدَّوْر ليس «جولة حاسمة»"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. ⁦false⁩، لأنّ ⁦2 + 17 ≠ 36⁩"
+                    "text": "ب. \u2066false\u2069، لأنّ مجموع الحدّين السابقين \u20664 + 1\u2069 لا يساوي 9"
                   },
                   {
                     "id": "o3",
-                    "text": "ج. ⁦true⁩، لأنّ 36 أكبر من كل الحدود التي قبله"
+                    "text": "ج. \u2066true\u2069، لأنّ 9 أكبر من كل حدّ من الحدود التي قبله"
                   },
                   {
                     "id": "o4",
-                    "text": "د. ⁦true⁩، لأنّ ⁦3 + 3 + 6 + 5 + 17 + 2 = 36⁩",
+                    "text": "د. \u2066true\u2069، لأنّ مجموع كل الحدود التي قبله \u20662 + 2 + 4 + 1\u2069 هو 9",
                     "correct": true
                   }
                 ],
                 "feedback": {
-                  "explanation": "التعريف يستثني الحدّ الأوّل فقط، لا الأخير. نجمع كل الحدود التي قبل المكان 7:\n⁦3 + 3 + 6 + 5 + 17 + 2 = 36⁩، وهذه قيمة الحدّ في المكان 7، إذن تُعيد true.\n(لا نجمع الحدّين المجاورين فقط، ولا نقارن بالأكبر.)"
+                  "explanation": "التعريف يستثني الحدّ الأوّل فقط، لا الأخير. نجمع كل الحدود التي قبل المكان 5:\n\u20662 + 2 + 4 + 1 = 9\u2069، وهذه قيمة الحدّ في المكان 5، إذن تُعيد true.\n(لا نجمع الحدّين المجاورين فقط، ولا نقارن بالأكبر.)"
                 }
               },
               "origin": "teacher-enrichment"
@@ -804,28 +890,28 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "كيف نحسب في ⁦IsDecisive⁩ مجموع الحدود التي قبل المكان ⁦m⁩ ونحافظ على الدَّوْر؟",
+                "prompt": "أيّ طريقة مسموحة في هذا البند تحسب في \u2066IsDecisive\u2069 مجموع الحدود التي قبل المكان \u2066m\u2069 وتحافظ على الدَّوْر؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. نستعمل ⁦q.Head()⁩ ⁦m⁩ مرّات"
+                    "text": "أ. نستدعي \u2066q.Head()\u2069 عددًا من المرّات يساوي \u2066m − 1\u2069، ونضيف كل مرّة القيمة التي أعادتها إلى المجموع"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. ننقل كل الحدود من ⁦q⁩ إلى دَوْر مساعد واحدًا واحدًا، ونجمع في الطريق قيم الأماكن 1 حتى ⁦m − 1⁩ ونحفظ قيمة المكان ⁦m⁩، ثم نُعيد كل الحدود إلى ⁦q⁩",
+                    "text": "ب. ننقل كل الحدود إلى دَوْر مساعد، ونجمع في الطريق ما قبل المكان \u2066m\u2069، ثم نُعيد كل الحدود إلى \u2066q\u2069",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "ج. نُخرج الحدود حتى المكان ⁦m⁩ فقط، ثم نُرجعها إلى رأس الدَّوْر"
+                    "text": "ج. ننقل الحدود التي قبل المكان \u2066m\u2069 فقط إلى دَوْر مساعد ونجمعها، ثم نُعيد هذه الحدود إلى \u2066q\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "د. ننقل الدَّوْر إلى قائمة مرتبطة ونجمع فيها"
+                    "text": "د. ننقل كل الحدود إلى قائمة مرتبطة، ونجمع فيها ما قبل المكان \u2066m\u2069، ثم نُعيد كل الحدود إلى \u2066q\u2069"
                   }
                 ],
                 "feedback": {
-                  "explanation": "⁦Head()⁩ تُعيد دائمًا نفس الحدّ (الرأس) ولا تتقدّم في الدَّوْر.\nلا يمكن إرجاع حدّ إلى رأس الدَّوْر: ⁦Insert⁩ تُدخل في النهاية فقط. لذلك ننقل كل الحدود إلى دَوْر مساعد ثم نُعيدها كلّها بنفس الترتيب.\nوالقائمة المرتبطة (والمصفوفة) ممنوعة في هذا البند."
+                  "explanation": "\u2066Head()\u2069 تُعيد دائمًا نفس الحدّ (الرأس) ولا تتقدّم في الدَّوْر.\nإذا أخرجنا جزءًا من الحدود فقط ثم أعدناه، يدخل في نهاية الدَّوْر، بعد الحدود التي بقيت، فيتغيّر الترتيب.\nلذلك ننقل كل الحدود إلى دَوْر مساعد ثم نُعيدها كلّها بنفس الترتيب.\nوالقائمة المرتبطة (والمصفوفة) ممنوعة في هذا البند."
                 }
               },
               "origin": "teacher-enrichment"
@@ -836,10 +922,10 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "كم «جولة حاسمة» يوجد في الدَّوْر أعلاه؟",
-                "answer": "4",
+                "prompt": "كم «جولة حاسمة» يوجد في الدَّوْر \u20664, 4, 8, 3, 19, 5, 40\u2069 (الرأس هو أوّل 4)؟",
+                "answer": "3",
                 "feedback": {
-                  "explanation": "نجمع الحدود من الرأس ونقارن كل حدّ بمجموع ما قبله:\nالمكان 2: المجموع قبله 3، القيمة 3 — حاسمة. المكان 3: المجموع 6، القيمة 6 — حاسمة.\nالمكان 4: المجموع 12، القيمة 5 — لا. المكان 5: المجموع 17، القيمة 17 — حاسمة.\nالمكان 6: المجموع 34، القيمة 2 — لا. المكان 7: المجموع 36، القيمة 36 — حاسمة.\nالمجموع: 4 «جولات حاسمة» (الأماكن 2، 3، 5، 7)."
+                  "explanation": "نجمع الحدود من الرأس ونقارن كل حدّ بمجموع ما قبله:\nالمكان 2: المجموع قبله 4، القيمة 4 — حاسمة. المكان 3: المجموع 8، القيمة 8 — حاسمة.\nالمكان 4: المجموع 16، القيمة 3 — لا. المكان 5: المجموع 19، القيمة 19 — حاسمة.\nالمكان 6: المجموع 38، القيمة 5 — لا. المكان 7: المجموع 43، القيمة 40 — لا.\nالمجموع: 3 «جولات حاسمة» (الأماكن 2، 3، 5)."
                 }
               },
               "origin": "teacher-enrichment"
@@ -850,7 +936,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "في ⁦AtLeast⁩ يمكن أن نتوقّف ونُعيد ⁦true⁩ حالما نعدّ ⁦k⁩ «جولات حاسمة»، بدون أن نمرّ على بقيّة الدَّوْر.",
+                "prompt": "في \u2066AtLeast\u2069 يمكن أن نتوقّف ونُعيد \u2066true\u2069 حالما نعدّ \u2066k\u2069 «جولات حاسمة»، بدون أن نمرّ على بقيّة الدَّوْر.",
                 "answer": true,
                 "feedback": {
                   "explanation": "السؤال هو «على الأقلّ k»، فإذا وجدنا k جولات حاسمة فالجواب true مهما كان في بقيّة الدَّوْر.\nوفي هذا البند لا حاجة للحفاظ على الدَّوْر، فلا يضرّ أن نتوقّف في الوسط."
@@ -862,94 +948,465 @@ const m07: ContentModule = {
               "id": "m07-l02-p01-b16",
               "type": "heading",
               "level": 3,
-              "text": "الحل المقترح: برنامج كامل",
+              "text": "اكتب حلّك، ثم افتح الحل",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p01-b17",
+              "id": "m07-l02-p01-b18",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال 1",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نُخرج الحدّ "
+                    },
+                    {
+                      "text": "x",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ونزيد المكان "
+                    },
+                    {
+                      "text": "pos",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "في المكان "
+                    },
+                    {
+                      "text": "m",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نقارن "
+                    },
+                    {
+                      "text": "x",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مع "
+                    },
+                    {
+                      "text": "sum",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". في هذه اللحظة يحتوي "
+                    },
+                    {
+                      "text": "sum",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " على كل الحدود التي قبله فقط."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "بعد المقارنة نضيف "
+                    },
+                    {
+                      "text": "x",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " إلى "
+                    },
+                    {
+                      "text": "sum",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، وندخله إلى الدَّوْر المساعد. نتابع حتى يفرغ "
+                    },
+                    {
+                      "text": "q",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "نُعيد كل الحدود إلى "
+                    },
+                    {
+                      "text": "q",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". الترتيب لم يتغيّر، لأن كل الحدود خرجت ثم عادت."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "الحدّ الأول حالة خاصة، لذلك نشترط "
+                    },
+                    {
+                      "text": "m > 1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "في البند ب نمرّ مرة واحدة ونعدّ. عندما نصل إلى "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نُعيد "
+                    },
+                    {
+                      "text": "true",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " فورًا، لأنه يجوز أن يتغيّر الدَّوْر."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "// IsDecisive: هل الحدّ في المكان m «جولة حاسمة»؟ الدَّوْر يبقى كما كان\npublic static bool IsDecisive(Queue<int> q, int m)\n{\n    Queue<int> temp = new Queue<int>();\n    int pos = 0, sum = 0;\n    bool result = false;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        pos++;                              // مكان الحدّ الذي أخرجناه\n        if (pos == m)\n            result = m > 1 && x == sum;     // sum هنا مجموع كل الحدود التي قبله\n        sum += x;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())                 // نُعيد الحدود بنفس الترتيب\n        q.Insert(temp.Remove());\n    return result;\n}\n\n// AtLeast: هل في الدَّوْر k «جولات حاسمة» على الأقلّ؟ (الدَّوْر قد يفرغ)\npublic static bool AtLeast(Queue<int> q, int k)\n{\n    int pos = 0, sum = 0, count = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        pos++;\n        if (pos > 1 && x == sum)\n        {\n            count++;\n            if (count >= k)\n                return true;                // وجدنا k: لا حاجة للمتابعة\n        }\n        sum += x;\n    }\n    return false;\n}\n\n// دَوْر الامتحان من جديد (AtLeast تُفرغ الدَّوْر)\nstatic Queue<int> Example()\n{\n    Queue<int> q = new Queue<int>();\n    int[] values = { 3, 3, 6, 5, 17, 2, 36 };\n    for (int i = 0; i < values.Length; i++)\n        q.Insert(values[i]);\n    return q;\n}\n\nstatic void Main()\n{\n    Queue<int> q = Example();\n    Console.WriteLine(\"IsDecisive(q, 1) = \" + IsDecisive(q, 1));\n    Console.WriteLine(\"IsDecisive(q, 3) = \" + IsDecisive(q, 3));\n    Console.WriteLine(\"IsDecisive(q, 4) = \" + IsDecisive(q, 4));\n    Console.WriteLine(\"IsDecisive(q, 5) = \" + IsDecisive(q, 5));\n    Console.WriteLine(\"IsDecisive(q, 7) = \" + IsDecisive(q, 7));\n    Console.WriteLine(\"الدَّوْر بعد الاستدعاءات: \" + q);\n    Console.WriteLine(\"AtLeast(q, 4) = \" + AtLeast(Example(), 4));\n    Console.WriteLine(\"AtLeast(q, 2) = \" + AtLeast(Example(), 2));\n    Console.WriteLine(\"AtLeast(q, 5) = \" + AtLeast(Example(), 5));\n}",
+                "trace": {
+                  "code": "public static bool IsDecisive(Queue<int> q, int m)\n{\n    Queue<int> temp = new Queue<int>();\n    int pos = 0, sum = 0;\n    bool result = false;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        pos++;                              // مكان الحدّ الذي أخرجناه\n        if (pos == m)\n            result = m > 1 && x == sum;     // sum هنا مجموع كل الحدود التي قبله\n        sum += x;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())                 // نُعيد الحدود بنفس الترتيب\n        q.Insert(temp.Remove());\n    return result;\n}",
+                  "program": "public static bool IsDecisive(Queue<int> q, int m)\n{\n    Queue<int> temp = new Queue<int>();\n    int pos = 0, sum = 0;\n    bool result = false;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        pos++;                              // مكان الحدّ الذي أخرجناه\n        if (pos == m)\n            result = m > 1 && x == sum;     // sum هنا مجموع كل الحدود التي قبله\n        sum += x;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())                 // نُعيد الحدود بنفس الترتيب\n        q.Insert(temp.Remove());\n    return result;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(3);\n    q.Insert(3);\n    q.Insert(6);\n    Console.WriteLine(IsDecisive(q, 3));\n    Console.WriteLine(q);\n}",
+                  "given": "الدَّوْر `q = [3,3,6]` و `m = 3`.",
+                  "out": "True\n[3,3,6]\n",
+                  "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsDecisive\` مع \`q\` = الدور \`[3,3,6]\`، \`m = 3\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"queue","items":["3","3","6"]}]},
+{"l":3,"n":"ننشئ دورًا فارغًا باسم \`temp\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"queue","items":["3","3","6"]},{"id":2,"k":"queue","items":[]}]},
+{"l":4,"n":"\`pos = 0\`. \`sum = 0\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"0"}],["sum",{"t":"v","s":"0"}]]}]},
+{"l":5,"n":"\`result = false\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"0"}],["sum",{"t":"v","s":"0"}],["result",{"t":"v","s":"false"}]]}]},
+{"l":6,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"نُخرج \`3\` من رأس الدور \`q\`. \`x = 3\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"0"}],["sum",{"t":"v","s":"0"}],["result",{"t":"v","s":"false"}],["x",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"queue","items":["3","6"]},{"id":2,"k":"queue","items":[]}]},
+{"l":9,"n":"قيمة \`pos\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"1"}],["sum",{"t":"v","s":"0"}],["result",{"t":"v","s":"false"}],["x",{"t":"v","s":"3"}]]}]},
+{"l":10,"n":"الشرط \`pos == m\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":12,"n":"قيمة \`sum\` كانت \`0\` وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"1"}],["sum",{"t":"v","s":"3"}],["result",{"t":"v","s":"false"}],["x",{"t":"v","s":"3"}]]}]},
+{"l":13,"n":"نُدخل \`3\` إلى نهاية الدور \`temp\`.","o":0,"h":[{"id":1,"k":"queue","items":["3","6"]},{"id":2,"k":"queue","items":["3"]}]},
+{"l":6,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"1"}],["sum",{"t":"v","s":"3"}],["result",{"t":"v","s":"false"}]]}]},
+{"l":8,"n":"نُخرج \`3\` من رأس الدور \`q\`. \`x = 3\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"1"}],["sum",{"t":"v","s":"3"}],["result",{"t":"v","s":"false"}],["x",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"queue","items":["6"]},{"id":2,"k":"queue","items":["3"]}]},
+{"l":9,"n":"قيمة \`pos\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"2"}],["sum",{"t":"v","s":"3"}],["result",{"t":"v","s":"false"}],["x",{"t":"v","s":"3"}]]}]},
+{"l":10,"n":"الشرط \`pos == m\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":12,"n":"قيمة \`sum\` كانت \`3\` وتصبح \`6\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"2"}],["sum",{"t":"v","s":"6"}],["result",{"t":"v","s":"false"}],["x",{"t":"v","s":"3"}]]}]},
+{"l":13,"n":"نُدخل \`3\` إلى نهاية الدور \`temp\`.","o":0,"h":[{"id":1,"k":"queue","items":["6"]},{"id":2,"k":"queue","items":["3","3"]}]},
+{"l":6,"n":"الشرط \`!q.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"2"}],["sum",{"t":"v","s":"6"}],["result",{"t":"v","s":"false"}]]}]},
+{"l":8,"n":"نُخرج \`6\` من رأس الدور \`q\`. \`x = 6\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"2"}],["sum",{"t":"v","s":"6"}],["result",{"t":"v","s":"false"}],["x",{"t":"v","s":"6"}]]}],"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":["3","3"]}]},
+{"l":9,"n":"قيمة \`pos\` تزيد بواحد وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"3"}],["sum",{"t":"v","s":"6"}],["result",{"t":"v","s":"false"}],["x",{"t":"v","s":"6"}]]}]},
+{"l":10,"n":"الشرط \`pos == m\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":11,"n":"\`result = true\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"3"}],["sum",{"t":"v","s":"6"}],["result",{"t":"v","s":"true"}],["x",{"t":"v","s":"6"}]]}]},
+{"l":12,"n":"قيمة \`sum\` كانت \`6\` وتصبح \`12\`.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"3"}],["sum",{"t":"v","s":"12"}],["result",{"t":"v","s":"true"}],["x",{"t":"v","s":"6"}]]}]},
+{"l":13,"n":"نُدخل \`6\` إلى نهاية الدور \`temp\`.","o":0,"h":[{"id":1,"k":"queue","items":[]},{"id":2,"k":"queue","items":["3","3","6"]}]},
+{"l":6,"n":"الشرط \`!q.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]},{"name":"IsDecisive","vars":[["q",{"t":"ref","id":1}],["m",{"t":"v","s":"3"}],["temp",{"t":"ref","id":2}],["pos",{"t":"v","s":"3"}],["sum",{"t":"v","s":"12"}],["result",{"t":"v","s":"true"}]]}]},
+{"l":15,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":16,"n":"نُخرج \`3\` من رأس الدور \`temp\`. نُدخل \`3\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"queue","items":["3"]},{"id":2,"k":"queue","items":["3","6"]}]},
+{"l":15,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":16,"n":"نُخرج \`3\` من رأس الدور \`temp\`. نُدخل \`3\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"queue","items":["3","3"]},{"id":2,"k":"queue","items":["6"]}]},
+{"l":15,"n":"الشرط \`!temp.IsEmpty()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":16,"n":"نُخرج \`6\` من رأس الدور \`temp\`. نُدخل \`6\` إلى نهاية الدور \`q\`.","o":0,"h":[{"id":1,"k":"queue","items":["3","3","6"]},{"id":2,"k":"queue","items":[]}]},
+{"l":15,"n":"الشرط \`!temp.IsEmpty()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":17,"n":"العملية \`IsDecisive\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. نطبع: \`[3,3,6]\`. انتهى التنفيذ.","o":13,"f":[{"name":"Main","vars":[["q",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"queue","items":["3","3","6"]}]}
+]`)
+                },
+                "hints": [
+                  "عندما تُخرج حدًّا من الدَّوْر، ماذا يجب أن يكون في المتغيّر `sum`؟ هل يحتوي على قيمة هذا الحدّ؟",
+                  "في البند أ لا تتوقف في الوسط. ماذا يحدث لترتيب الدَّوْر إذا بقيت فيه حدود لم تخرج؟",
+                  "في البند ب لا حاجة إلى البند أ. المرور الواحد يعرف في كل لحظة المكان والمجموع، فيكفي أن تعدّ."
+                ],
+                "after": [
+                  {
+                    "kind": "queue",
+                    "label": "\u2066q\u2069 بعد \u2066IsDecisive\u2069: كما كان",
+                    "items": [
+                      3,
+                      3,
+                      6,
+                      5,
+                      17,
+                      2,
+                      36
+                    ]
+                  }
+                ],
+                "efficiency": "نسمّي عدد الحدود `n`. تمرّ `IsDecisive` على الدَّوْر مرتين، ذهابًا وعودة: `O(n)`. تمرّ `AtLeast` مرة واحدة على الأكثر: `O(n)`. لو استدعينا `IsDecisive` لكل مكان لحصلنا على `O(n²)`.",
+                "tests": [
+                  {
+                    "given": "دَوْر السؤال، `m = 5`",
+                    "result": "`True ↵ [3,3,6,5,17,2,36]`"
+                  },
+                  {
+                    "given": "المكان الأول: `m = 1`",
+                    "result": "`False ↵ [3,3,6,5,17,2,36]`"
+                  },
+                  {
+                    "given": "دَوْر بحدّ واحد: `[4]`، `m = 1`",
+                    "result": "`False ↵ [4]`"
+                  },
+                  {
+                    "given": "`AtLeast` مع دَوْر فارغ، `k = 1`",
+                    "result": "`False`"
+                  },
+                  {
+                    "given": "`AtLeast` مع `[1,1,2,4]`، `k = 3` ثم `k = 4`",
+                    "result": "`True ↵ False`"
+                  }
+                ],
+                "mistakes": [
+                  "إضافة `x` إلى `sum` قبل المقارنة: عندها نقارن الحدّ بمجموع يحتوي عليه، وهذا المجموع أكبر منه دائمًا، ما عدا في المكان الأول.",
+                  "كتابة `return` في وسط المرور في البند أ: الحدود التي خرجت لا تعود إلى الدَّوْر.",
+                  "نسيان الحدّ الأول: عندما `m = 1` يجب أن يكون الجواب دائمًا `false`.",
+                  "مقارنة الحدّ بالحدّ الذي قبله فقط، بدل مجموع كل الحدود التي قبله."
+                ],
+                "alternative": {
+                  "why": "نحلّ البند ب بواسطة البند أ. أولًا نحسب طول الدَّوْر، ثم نستدعي `IsDecisive` لكل مكان. الحل صحيح، لكنه يمرّ على كل الدَّوْر من جديد لكل مكان: `O(n²)` بدل `O(n)`.",
+                  "code": "public static bool AtLeastByA(Queue<int> q, int k)\n{\n    Queue<int> temp = new Queue<int>();\n    int n = 0, count = 0;\n    while (!q.IsEmpty())\n    {\n        temp.Insert(q.Remove());\n        n++;\n    }\n    for (int m = 1; m <= n; m++)\n    {\n        if (IsDecisive(temp, m))\n            count++;\n    }\n    return count >= k;\n}"
+                },
+                "runs": true
+              },
+              "fallback": {
+                "text": "حل السؤال: نُخرج الحدّ x ونزيد المكان pos. في المكان m نقارن x مع sum. في هذه اللحظة يحتوي sum على كل الحدود التي قبله فقط. بعد المقارنة نضيف x إلى sum، وندخله إلى الدَّوْر المساعد. نتابع حتى يفرغ q. نُعيد كل الحدود إلى q. الترتيب لم يتغيّر، لأن كل الحدود خرجت ثم عادت. الحدّ الأول حالة خاصة، لذلك نشترط m > 1. في البند ب نمرّ مرة واحدة ونعدّ. عندما نصل إلى k نُعيد true فورًا، لأنه يجوز أن يتغيّر الدَّوْر."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p01-h05",
+              "type": "heading",
+              "level": 2,
+              "text": "سؤال مشابه من إعداد الكتاب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p01-h06",
               "type": "callout",
-              "kind": "tip",
-              "title": "فكرة الحل",
+              "kind": "warning",
+              "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "أ.",
-                  "style": "strong"
-                },
+                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p01-h07",
+              "type": "heading",
+              "level": 3,
+              "text": "مستوى البجروت — الحساب صار سالبًا",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p01-h08",
+              "type": "text",
+              "spans": [
                 {
-                  "text": " نمرّ على الدَّوْر كلّه: كل حدّ نُخرجه ونعدّ مكانه؛ في المكان "
-                },
-                {
-                  "text": "m",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " نقارن قيمته بمجموع الحدود التي قبله ("
-                },
-                {
-                  "text": "sum",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ")، ثم نضيفه إلى "
-                },
-                {
-                  "text": "sum",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " وإلى دَوْر مساعد. في النهاية نُعيد كل الحدود إلى "
+                  "text": "في الدَّوْر "
                 },
                 {
                   "text": "q",
                   "dir": "ltr"
                 },
                 {
-                  "text": ". "
-                },
-                {
-                  "text": "ب.",
-                  "style": "strong"
-                },
-                {
-                  "text": " لا حاجة للحفاظ على الدَّوْر، فنمرّ عليه مرّة واحدة: نُخرج حدًّا حدًّا، نعدّ كل حدّ (ليس الأوّل) قيمته تساوي مجموع ما قبله، ونتوقّف عندما نصل إلى "
-                },
-                {
-                  "text": "k",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". يمكن أيضًا استدعاء "
-                },
-                {
-                  "text": "IsDecisive",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " لكل مكان، لكنّ ذلك يمرّ على الدَّوْر مرّة لكل مكان: "
-                },
-                {
-                  "text": "O(n²)",
-                  "dir": "ltr"
-                },
-                {
-                  "text": " بدل "
-                },
-                {
-                  "text": "O(n)",
-                  "dir": "ltr"
-                },
-                {
-                  "text": ". اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": " كل حركات حساب في البنك، بالترتيب. عدد موجب هو إيداع، وعدد سالب هو سحب. يبدأ الحساب من 0. اكتب عملية تُعيد مكان أول حركة صار الرصيد بعدها سالبًا. إذا لم يصبح الرصيد سالبًا أبدًا تُعيد العملية 0. يجب أن يبقى الدَّوْر كما كان."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p01-b18",
+              "id": "m07-l02-p01-h09",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// IsDecisive: هل الحدّ في المكان m «جولة حاسمة»؟ الدَّوْر يبقى كما كان\npublic static bool IsDecisive(Queue<int> q, int m)\n{\n    Queue<int> temp = new Queue<int>();\n    int pos = 0, sum = 0;\n    bool result = false;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        pos++;                              // مكان الحدّ الذي أخرجناه\n        if (pos == m)\n            result = m > 1 && x == sum;     // sum هنا مجموع كل الحدود التي قبله\n        sum += x;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())                 // نُعيد الحدود بنفس الترتيب\n        q.Insert(temp.Remove());\n    return result;\n}\n\n// AtLeast: هل في الدَّوْر k «جولات حاسمة» على الأقلّ؟ (الدَّوْر قد يفرغ)\npublic static bool AtLeast(Queue<int> q, int k)\n{\n    int pos = 0, sum = 0, count = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        pos++;\n        if (pos > 1 && x == sum)\n        {\n            count++;\n            if (count >= k)\n                return true;                // وجدنا k: لا حاجة للمتابعة\n        }\n        sum += x;\n    }\n    return false;\n}\n\n// دَوْر الامتحان من جديد (AtLeast تُفرغ الدَّوْر)\nstatic Queue<int> Example()\n{\n    Queue<int> q = new Queue<int>();\n    int[] values = { 3, 3, 6, 5, 17, 2, 36 };\n    foreach (int v in values)\n        q.Insert(v);\n    return q;\n}\n\nstatic void Main()\n{\n    Queue<int> q = Example();\n    Console.WriteLine(\"IsDecisive(q, 1) = \" + IsDecisive(q, 1));\n    Console.WriteLine(\"IsDecisive(q, 3) = \" + IsDecisive(q, 3));\n    Console.WriteLine(\"IsDecisive(q, 4) = \" + IsDecisive(q, 4));\n    Console.WriteLine(\"IsDecisive(q, 5) = \" + IsDecisive(q, 5));\n    Console.WriteLine(\"IsDecisive(q, 7) = \" + IsDecisive(q, 7));\n    Console.WriteLine(\"الدَّوْر بعد الاستدعاءات: \" + q);\n    Console.WriteLine(\"AtLeast(q, 4) = \" + AtLeast(Example(), 4));\n    Console.WriteLine(\"AtLeast(q, 2) = \" + AtLeast(Example(), 2));\n    Console.WriteLine(\"AtLeast(q, 5) = \" + AtLeast(Example(), 5));\n}",
+              "code": "public static int FirstOverdraft(Queue<int> q)",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p01-h10",
+              "type": "table",
+              "headers": [
+                "",
+                "التفصيل"
+              ],
+              "rows": [
+                [
+                  "المعطى",
+                  "دَوْر حركات \u2066q\u2069، وقد يكون فارغًا."
+                ],
+                [
+                  "المطلوب",
+                  "مكان الحركة (الأماكن تبدأ من 1)، أو 0."
+                ],
+                [
+                  "هل يجب أن يبقى المبنى الأصلي؟",
+                  "نعم، يجب أن يعود كما كان."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p01-h11",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "المثال",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "queue",
+                    "label": "المثال: الجواب 4، فالرصيد صار \u2066-10\u2069",
+                    "items": [
+                      100,
+                      -40,
+                      20,
+                      -90,
+                      50
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: دور من الرأس إلى النهاية: 100، -40، 20، -90، 50 (المثال: الجواب 4، فالرصيد صار \u2066-10\u2069)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p01-h12",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل: الحساب صار سالبًا",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "نُخرج كل حركة، ونزيد المكان، ونضيف الحركة إلى الرصيد "
+                    },
+                    {
+                      "text": "sum",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "إذا كان الرصيد سالبًا ولم نجد مكانًا قبل ذلك ("
+                    },
+                    {
+                      "text": "found == 0",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ")، نحفظ المكان."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "ندخل كل حركة إلى دَوْر مساعد، ونتابع حتى النهاية كي نحافظ على الترتيب."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "نُعيد الحركات إلى "
+                    },
+                    {
+                      "text": "q",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ونُعيد "
+                    },
+                    {
+                      "text": "found",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static int FirstOverdraft(Queue<int> q)\n{\n    Queue<int> temp = new Queue<int>();\n    int pos = 0, sum = 0, found = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        pos++;\n        sum += x;\n        if (sum < 0 && found == 0)\n            found = pos;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n    return found;\n}",
+                "hints": [
+                  "هل يكفي أن تنظر إلى حركة واحدة، أم تحتاج إلى مجموع كل ما سبق؟",
+                  "عندما تجد المكان احفظه في متغيّر، ولا تتوقف. لماذا؟"
+                ],
+                "efficiency": "`O(n)` حيث `n` عدد الحركات: كل حركة تخرج وتدخل مرتين.",
+                "tests": [
+                  {
+                    "given": "دَوْر فارغ",
+                    "result": "`0`"
+                  },
+                  {
+                    "given": "الرصيد يصل إلى 0 فقط: `[30,-30]`",
+                    "result": "`0`"
+                  },
+                  {
+                    "given": "سالب مرتين: `[-5,10,-20]`",
+                    "result": "`1`"
+                  }
+                ],
+                "mistakes": [
+                  "نسيان الشرط `found == 0`: نحصل على آخر مكان بدل أول مكان.",
+                  "إعادة المكان في وسط المرور: يفقد الدَّوْر حركاته الأولى."
+                ]
+              },
+              "fallback": {
+                "text": "حل السؤال: نُخرج كل حركة، ونزيد المكان، ونضيف الحركة إلى الرصيد sum. إذا كان الرصيد سالبًا ولم نجد مكانًا قبل ذلك (found == 0)، نحفظ المكان. ندخل كل حركة إلى دَوْر مساعد، ونتابع حتى النهاية كي نحافظ على الترتيب. نُعيد الحركات إلى q ونُعيد found."
+              },
               "origin": "teacher-enrichment"
             }
           ]
@@ -965,6 +1422,37 @@ const m07: ContentModule = {
             "sourceNote": "علم الحاسوب، نموذج 899271، الفصل الأوّل: مبنى المعطيات — امتحان تجريبي 4"
           },
           "blocks": [
+            {
+              "id": "m07-l02-p02-h01",
+              "type": "table",
+              "headers": [
+                "بطاقة السؤال",
+                ""
+              ],
+              "rows": [
+                [
+                  "المصدر",
+                  "امتحان تجريبي 4، السؤال 2 (تجريبي، ليس بجروت رسميًّا)"
+                ],
+                [
+                  "الموضوع",
+                  "مصفوفة كائنات وبناء سلسلة حلقات من الأسماء"
+                ],
+                [
+                  "المهارات",
+                  "عملية داخل فئة، الجزء المستعمل من مصفوفة، إيجاد القيمة الكبرى، بناء سلسلة بترتيب معيّن"
+                ],
+                [
+                  "المستوى (تقدير الكتاب)",
+                  "متوسط"
+                ],
+                [
+                  "راجع قبل الحل",
+                  "في كتاب «مبنى المعطيات»: الوحدة 3، صفحة «عمليات تبني سلسلة: \u2066ToNode\u2069»؛ الوحدة 3، صفحة «آخر خلية والإضافة في النهاية: \u2066GetLastPos\u2069 و \u2066Append\u2069»؛ الوحدة 3، صفحة «قالب التمشيط: طباعة، طول، مجموع، بحث»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m07-l02-p02-b01",
               "type": "text",
@@ -1255,12 +1743,69 @@ const m07: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m07-l02-p02-h02",
+              "type": "heading",
+              "level": 3,
+              "text": "قبل أن تكتب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p02-h03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ارسم المصفوفة "
+                },
+                {
+                  "text": "arr",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، واكتب تحت كل عدّاء عدد ركضاته السريعة عندما "
+                },
+                {
+                  "text": "limit = 50",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". ثم ارسم السلسلة المطلوبة، وانتبه إلى ترتيب الأسماء."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p02-h04",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "مثال الامتحان: السلسلة المطلوبة عندما \u2066limit = 50\u2069",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "chain",
+                    "label": "الترتيب كما في المصفوفة",
+                    "items": [
+                      "Dana",
+                      "Yael"
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: سلسلة خلايا: Dana ← Yael ← null (الترتيب كما في المصفوفة)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m07-l02-p02-b07",
               "type": "practice",
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "بالنسبة لـ ⁦limit = 50⁩، كم ركضة سريعة لـ ⁦Omer⁩؟",
+                "prompt": "بالنسبة لـ \u2066limit = 50\u2069، كم ركضة سريعة لـ \u2066Omer\u2069؟",
                 "answer": "1",
                 "feedback": {
                   "explanation": "أزمنة Omer: 50، 46، 51. «أصغر تمامًا من 50» تعني: 50 نفسها لا تُعدّ.\nفقط 46 أصغر من 50، إذن ركضة سريعة واحدة."
@@ -1274,20 +1819,20 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ماذا تُعيد ⁦CountBelow(45)⁩ للعدّاءة ⁦Yael⁩؟",
+                "prompt": "ماذا تُعيد \u2066CountBelow(53)\u2069 للعدّاءة \u2066Yael\u2069؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. 1"
+                    "text": "أ. 4"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. 0",
+                    "text": "ب. 3",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "ج. 3"
+                    "text": "ج. 27"
                   },
                   {
                     "id": "o4",
@@ -1295,7 +1840,7 @@ const m07: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "أزمنة Yael: 45، 58، 49، 47، 60، 53. أصغر زمن هو 45، و 45 ليس أصغر تمامًا من 45.\nإذن لا توجد ولا ركضة أصغر من 45: تُعيد 0. ولهذا تُعيد ⁦BestRunners(arr, 45)⁩ القيمة null: لا أحد عنده ركضة سريعة."
+                  "explanation": "أزمنة Yael: 45، 58، 49، 47، 60، 53. الأزمنة الأصغر تمامًا من 53 هي 45 و 49 و 47. إذن تُعيد 3.\n53 نفسها لا تُعدّ، فالجواب ليس 4.\nالمصفوفة فيها 30 خليّة، و 24 خليّة منها لم تُستعمل وقيمتها 0. من يمرّ على كل الخلايا يعدّ الأصفار أيضًا ويحصل على 27. لذلك نمرّ على \u2066amount\u2069 خلايا فقط."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1306,24 +1851,24 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "أيّ طريقة صحيحة لبناء السلسلة في ⁦BestRunners⁩؟",
+                "prompt": "أيّ طريقة صحيحة لبناء السلسلة في \u2066BestRunners\u2069؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. مرور واحد: نضيف إلى السلسلة كل عدّاء عدد ركضاته السريعة أكبر من 0"
+                    "text": "أ. مرور واحد: نضيف إلى السلسلة كل عدّاء عدد ركضاته السريعة أكبر من 0، بترتيب المصفوفة"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. نرتّب المصفوفة حسب عدد الركضات السريعة ونأخذ العدّاء الأوّل فقط"
+                    "text": "ب. نرتّب المصفوفة من الأكبر إلى الأصغر حسب عدد الركضات السريعة، ونأخذ العدّاء الأوّل فقط"
                   },
                   {
                     "id": "o3",
-                    "text": "ج. مروران: في الأوّل نجد أكبر عدد ركضات سريعة ⁦max⁩؛ إذا كان 0 نُعيد null، وإلّا نمرّ ثانية ونضيف كل عدّاء ⁦CountBelow(limit) == max⁩، بترتيب المصفوفة",
+                    "text": "ج. مروران: نجد أكبر عدد ركضات سريعة، ثم نأخذ بترتيب المصفوفة كل عدّاء له هذا العدد",
                     "correct": true
                   },
                   {
                     "id": "o4",
-                    "text": "د. نضيف كل عدّاء إلى بداية السلسلة كلّما وجدنا عددًا أكبر من كل ما قبله"
+                    "text": "د. مرور واحد: نضيف إلى السلسلة كل عدّاء عدد ركضاته السريعة أكبر من عدد كل من قبله"
                   }
                 ],
                 "feedback": {
@@ -1338,10 +1883,10 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "إذا كان أكبر عدد ركضات سريعة في النادي هو 0، تُعيد ⁦BestRunners⁩ القيمة ⁦null⁩.",
+                "prompt": "كتب طالب \u2066BestRunners\u2069 ونسي أن يفحص إذا كان \u2066max\u2069 يساوي 0. في نادٍ لا توجد فيه أيّ ركضة سريعة، تُعيد عمليّته سلسلة فيها أسماء كل العدّائين.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "هذا بالضبط ما يقوله الامتحان: إذا لم تكن لأيّ عدّاء ركضة سريعة، تُعيد العمليّة null.\nبدون هذا الفحص كانت كل الأسماء تدخل السلسلة (لكل واحد 0 = max)، وهذا خطأ."
+                  "explanation": "لا توجد ركضة سريعة، إذن \u2066max\u2069 يساوي 0، وعدد الركضات السريعة لكل عدّاء هو 0 أيضًا.\nكل عدّاء يحقّق الشرط «عدده يساوي max»، فيدخل اسمه السلسلة. هذا خطأ: يجب أن تُعيد العمليّة null."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1350,87 +1895,472 @@ const m07: ContentModule = {
               "id": "m07-l02-p02-b11",
               "type": "heading",
               "level": 3,
-              "text": "الحل المقترح: برنامج كامل",
+              "text": "اكتب حلّك، ثم افتح الحل",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p02-b12",
+              "id": "m07-l02-p02-b13",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال 2",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "في "
+                    },
+                    {
+                      "text": "CountBelow",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نمرّ على الخلايا من 0 حتى "
+                    },
+                    {
+                      "text": "amount - 1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " فقط، ونعدّ كل زمن أصغر من "
+                    },
+                    {
+                      "text": "limit",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "في "
+                    },
+                    {
+                      "text": "BestRunners",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نمرّ على المصفوفة ونجد "
+                    },
+                    {
+                      "text": "max",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، أكبر عدد ركضات سريعة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "إذا كان "
+                    },
+                    {
+                      "text": "max",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " صفرًا نُعيد "
+                    },
+                    {
+                      "text": "null",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": لا توجد أي ركضة سريعة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "نمرّ مرة ثانية من آخر المصفوفة إلى أولها. كل عدّاء عدده يساوي "
+                    },
+                    {
+                      "text": "max",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نضيف اسمه في بداية السلسلة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "الاسم الأول في المصفوفة يُضاف أخيرًا، فيصبح أول السلسلة. هكذا نحافظ على ترتيب المصفوفة."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public class Runner\n{\n    private string name;\n    private int[] times = new int[30];\n    private int amount;\n\n    public Runner(string name, int[] t)\n    {\n        this.name = name;\n        for (int i = 0; i < t.Length; i++)\n            times[i] = t[i];\n        amount = t.Length;\n    }\n    public string GetName() { return name; }\n    public int[] GetTimes() { return times; }\n    public int GetAmount() { return amount; }\n\n    // أ: عدد الركضات التي زمنها أصغر تمامًا من limit\n    public int CountBelow(int limit)\n    {\n        int count = 0;\n        for (int i = 0; i < amount; i++)\n        {\n            if (times[i] < limit)\n                count++;\n        }\n        return count;\n    }\n}\n\npublic class Program\n{\n    // ب: أسماء العدّائين أصحاب أكبر عدد ركضات سريعة، بترتيب المصفوفة\n    public static Node<string> BestRunners(Runner[] arr, int limit)\n    {\n        int max = 0;\n        for (int i = 0; i < arr.Length; i++)\n            max = Math.Max(max, arr[i].CountBelow(limit));\n        if (max == 0)\n            return null;                     // لا توجد ولا ركضة سريعة\n        Node<string> result = null;\n        for (int i = arr.Length - 1; i >= 0; i--)    // من الآخر إلى الأوّل\n        {\n            if (arr[i].CountBelow(limit) == max)\n                result = new Node<string>(arr[i].GetName(), result);\n        }\n        return result;\n    }\n\n    static string ShowNames(Node<string> lst)\n    {\n        string s = \"\";\n        while (lst != null)\n        {\n            s += lst.GetValue() + \" → \";\n            lst = lst.GetNext();\n        }\n        return s + \"null\";\n    }\n\n    static void Main()\n    {\n        Runner[] club = {\n            new Runner(\"Dana\", new int[] { 52, 49, 47, 55, 48 }),\n            new Runner(\"Omer\", new int[] { 50, 46, 51 }),\n            new Runner(\"Yael\", new int[] { 45, 58, 49, 47, 60, 53 }),\n            new Runner(\"Noam\", new int[] { 61, 57 })\n        };\n        for (int i = 0; i < club.Length; i++)\n            Console.WriteLine(club[i].GetName() + \": CountBelow(50) = \" + club[i].CountBelow(50));\n        Console.WriteLine(\"Yael: CountBelow(45) = \" + club[2].CountBelow(45));\n        Console.WriteLine(\"BestRunners(arr, 50): \" + ShowNames(BestRunners(club, 50)));\n        Console.WriteLine(\"BestRunners(arr, 45): \" + ShowNames(BestRunners(club, 45)));\n    }\n}",
+                "trace": {
+                  "code": "public static Node<string> BestRunners(Runner[] arr, int limit)\n{\n    int max = 0;\n    for (int i = 0; i < arr.Length; i++)\n        max = Math.Max(max, arr[i].CountBelow(limit));\n    if (max == 0)\n        return null;                     // لا توجد ولا ركضة سريعة\n    Node<string> result = null;\n    for (int i = arr.Length - 1; i >= 0; i--)    // من الآخر إلى الأوّل\n    {\n        if (arr[i].CountBelow(limit) == max)\n            result = new Node<string>(arr[i].GetName(), result);\n    }\n    return result;\n}",
+                  "program": "public class Program\n{\n    public static Node<string> BestRunners(Runner[] arr, int limit)\n    {\n        int max = 0;\n        for (int i = 0; i < arr.Length; i++)\n            max = Math.Max(max, arr[i].CountBelow(limit));\n        if (max == 0)\n            return null;                     // لا توجد ولا ركضة سريعة\n        Node<string> result = null;\n        for (int i = arr.Length - 1; i >= 0; i--)    // من الآخر إلى الأوّل\n        {\n            if (arr[i].CountBelow(limit) == max)\n                result = new Node<string>(arr[i].GetName(), result);\n        }\n        return result;\n    }\n\n    public class Runner\n    {\n        private string name;\n        private int[] times = new int[30];\n        private int amount;\n\n        public Runner(string name, int[] t)\n        {\n            this.name = name;\n            for (int i = 0; i < t.Length; i++)\n                times[i] = t[i];\n            amount = t.Length;\n        }\n        public string GetName() { return name; }\n        public int[] GetTimes() { return times; }\n        public int GetAmount() { return amount; }\n\n        // أ: عدد الركضات التي زمنها أصغر تمامًا من limit\n        public int CountBelow(int limit)\n        {\n            int count = 0;\n            for (int i = 0; i < amount; i++)\n            {\n                if (times[i] < limit)\n                    count++;\n            }\n            return count;\n        }\n    }\n\n    static void Main()\n    {\n        Runner[] arr = new Runner[] { new Runner(\"A\", new int[] { 49 }), new Runner(\"B\", new int[] { 60 }), new Runner(\"C\", new int[] { 48 }) };\n        Node<string> lst = BestRunners(arr, 50);\n        Console.WriteLine(lst.GetValue() + \" \" + lst.GetNext().GetValue());\n    }\n}",
+                  "given": "ثلاثة عدّائين، لكل واحد ركضة واحدة: `A` زمنه 49، `B` زمنه 60، `C` زمنه 48. القيمة `limit = 50`.",
+                  "out": "A C\n",
+                  "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`BestRunners\` مع \`arr = {(A, System.Array, 1), (B, System.Array, 1), (C, System.Array, 1)}\`، \`limit = 50\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}]]}],"h":[{"id":3,"k":"obj","type":"Runner","fields":[["name",{"t":"v","s":"\\"A\\""}],["times",{"t":"arr","items":["49","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"]}],["amount",{"t":"v","s":"1"}]]},{"id":6,"k":"obj","type":"Runner","fields":[["name",{"t":"v","s":"\\"B\\""}],["times",{"t":"arr","items":["60","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"]}],["amount",{"t":"v","s":"1"}]]},{"id":9,"k":"obj","type":"Runner","fields":[["name",{"t":"v","s":"\\"C\\""}],["times",{"t":"arr","items":["48","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"]}],["amount",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"\`max = 0\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"\`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"0"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"الشرط \`i < arr.Length\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":5,"n":"\`max = 1\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"قيمة \`i\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}],["i",{"t":"v","s":"1"}]]}]},
+{"l":4,"n":"الشرط \`i < arr.Length\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":5,"n":"\`max = 1\`.","o":0},
+{"l":4,"n":"قيمة \`i\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}],["i",{"t":"v","s":"2"}]]}]},
+{"l":4,"n":"الشرط \`i < arr.Length\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":5,"n":"\`max = 1\`.","o":0},
+{"l":4,"n":"قيمة \`i\` تزيد بواحد وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}],["i",{"t":"v","s":"3"}]]}]},
+{"l":4,"n":"الشرط \`i < arr.Length\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":6,"n":"الشرط \`max == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}]]}]},
+{"l":8,"n":"\`result\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}],["result",{"t":"null"}]]}]},
+{"l":9,"n":"\`i = 2\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}],["result",{"t":"null"}],["i",{"t":"v","s":"2"}]]}]},
+{"l":9,"n":"الشرط \`i >= 0\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":11,"n":"الشرط \`arr[i].CountBelow(limit) == max\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"ننشئ خلية جديدة قيمتها \`C\`، وبعدها \`null\`. \`result\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}],["result",{"t":"ref","id":11}],["i",{"t":"v","s":"2"}]]}],"h":[{"id":3,"k":"obj","type":"Runner","fields":[["name",{"t":"v","s":"\\"A\\""}],["times",{"t":"arr","items":["49","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"]}],["amount",{"t":"v","s":"1"}]]},{"id":6,"k":"obj","type":"Runner","fields":[["name",{"t":"v","s":"\\"B\\""}],["times",{"t":"arr","items":["60","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"]}],["amount",{"t":"v","s":"1"}]]},{"id":9,"k":"obj","type":"Runner","fields":[["name",{"t":"v","s":"\\"C\\""}],["times",{"t":"arr","items":["48","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"]}],["amount",{"t":"v","s":"1"}]]},{"id":11,"k":"node","v":"C","next":null}]},
+{"l":9,"n":"قيمة \`i\` تنقص بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}],["result",{"t":"ref","id":11}],["i",{"t":"v","s":"1"}]]}]},
+{"l":9,"n":"الشرط \`i >= 0\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":11,"n":"الشرط \`arr[i].CountBelow(limit) == max\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":9,"n":"قيمة \`i\` تنقص بواحد وتصبح \`0\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}],["result",{"t":"ref","id":11}],["i",{"t":"v","s":"0"}]]}]},
+{"l":9,"n":"الشرط \`i >= 0\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":11,"n":"الشرط \`arr[i].CountBelow(limit) == max\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"ننشئ خلية جديدة قيمتها \`A\`، تشير إلى الخلية التي قيمتها \`C\`. \`result\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}],["result",{"t":"ref","id":12}],["i",{"t":"v","s":"0"}]]}],"h":[{"id":3,"k":"obj","type":"Runner","fields":[["name",{"t":"v","s":"\\"A\\""}],["times",{"t":"arr","items":["49","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"]}],["amount",{"t":"v","s":"1"}]]},{"id":6,"k":"obj","type":"Runner","fields":[["name",{"t":"v","s":"\\"B\\""}],["times",{"t":"arr","items":["60","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"]}],["amount",{"t":"v","s":"1"}]]},{"id":9,"k":"obj","type":"Runner","fields":[["name",{"t":"v","s":"\\"C\\""}],["times",{"t":"arr","items":["48","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"]}],["amount",{"t":"v","s":"1"}]]},{"id":11,"k":"node","v":"C","next":null},{"id":12,"k":"node","v":"A","next":11}]},
+{"l":9,"n":"قيمة \`i\` تنقص بواحد وتصبح \`-1\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}],["result",{"t":"ref","id":12}],["i",{"t":"v","s":"-1"}]]}]},
+{"l":9,"n":"الشرط \`i >= 0\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":14,"n":"العملية \`BestRunners\` تُعيد الخلية التي قيمتها \`A\`.","o":0,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}]]},{"name":"BestRunners","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["limit",{"t":"v","s":"50"}],["max",{"t":"v","s":"1"}],["result",{"t":"ref","id":12}]]}]},
+{"l":0,"n":"نطبع: \`A C\`. انتهى التنفيذ.","o":4,"f":[{"name":"Main","vars":[["arr",{"t":"arr","items":["(A, System.Array, 1)","(B, System.Array, 1)","(C, System.Array, 1)"]}],["lst",{"t":"ref","id":12}]]}]}
+]`)
+                },
+                "hints": [
+                  "كم خليّة في المصفوفة `times` فيها أزمنة حقيقية؟ أي صفة تخبرك بذلك؟",
+                  "متى تعرف أن عدّاءً هو الأفضل: لحظة وصولك إليه، أم بعد أن رأيت الجميع؟",
+                  "الإضافة في بداية السلسلة سهلة، لكنها تعكس الترتيب. من أي طرف تمرّ على المصفوفة كي يخرج الترتيب الصحيح؟"
+                ],
+                "after": [
+                  {
+                    "kind": "chain",
+                    "label": "السلسلة المُعادة لمثال الامتحان، \u2066limit = 50\u2069",
+                    "items": [
+                      "Dana",
+                      "Yael"
+                    ]
+                  }
+                ],
+                "efficiency": "نسمّي عدد العدّائين `n`. في `CountBelow` حتى 30 خطوة، وهذا عدد ثابت: `O(1)`. تستدعيها `BestRunners` مرتين لكل عدّاء: `O(n)`.",
+                "tests": [
+                  {
+                    "given": "نادي السؤال، `limit = 50`",
+                    "result": "`Dana → Yael → null`"
+                  },
+                  {
+                    "given": "نادي السؤال، `limit = 45`",
+                    "result": "`null`"
+                  },
+                  {
+                    "given": "كل العدّائين متساوون",
+                    "result": "`A → B → C → null`"
+                  },
+                  {
+                    "given": "الأفضل وحده في النهاية",
+                    "result": "`B → null`"
+                  },
+                  {
+                    "given": "مصفوفة فارغة",
+                    "result": "`null`"
+                  }
+                ],
+                "mistakes": [
+                  "المرور حتى `times.Length` بدل `amount`: الخلايا التي لم تُستعمل قيمتها 0، فتُعدّ ركضات سريعة.",
+                  "إضافة الأسماء في بداية السلسلة مع مرور من أول المصفوفة: نحصل على `Yael → Dana`، والترتيب معكوس.",
+                  "عدم فحص `max == 0`: كل العدّائين يدخلون السلسلة، والمطلوب `null`.",
+                  "حفظ اسم واحد فقط مع الأكبر: عندما يتساوى عدّاءان نخسر أحدهما."
+                ],
+                "alternative": {
+                  "why": "نمرّ على المصفوفة من أولها ونضيف كل اسم في نهاية السلسلة. نحفظ مؤشّرًا `last` على الحلقة الأخيرة كي لا نبحث عنها كل مرة. الحلقة الأولى حالة خاصة. الدرجة تبقى `O(n)`.",
+                  "code": "public static Node<string> BestRunnersAppend(Runner[] arr, int limit)\n{\n    int max = 0;\n    for (int i = 0; i < arr.Length; i++)\n        max = Math.Max(max, arr[i].CountBelow(limit));\n    if (max == 0)\n        return null;\n    Node<string> first = null, last = null;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        if (arr[i].CountBelow(limit) == max)\n        {\n            Node<string> cell = new Node<string>(arr[i].GetName());\n            if (first == null)\n                first = cell;\n            else\n                last.SetNext(cell);\n            last = cell;\n        }\n    }\n    return first;\n}"
+                },
+                "runs": true
+              },
+              "fallback": {
+                "text": "حل السؤال: في CountBelow نمرّ على الخلايا من 0 حتى amount - 1 فقط، ونعدّ كل زمن أصغر من limit. في BestRunners نمرّ على المصفوفة ونجد max، أكبر عدد ركضات سريعة. إذا كان max صفرًا نُعيد null: لا توجد أي ركضة سريعة. نمرّ مرة ثانية من آخر المصفوفة إلى أولها. كل عدّاء عدده يساوي max نضيف اسمه في بداية السلسلة. الاسم الأول في المصفوفة يُضاف أخيرًا، فيصبح أول السلسلة. هكذا نحافظ على ترتيب المصفوفة."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p02-h05",
+              "type": "heading",
+              "level": 2,
+              "text": "سؤال مشابه من إعداد الكتاب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p02-h06",
               "type": "callout",
-              "kind": "tip",
-              "title": "فكرة الحل",
+              "kind": "warning",
+              "title": "ليس سؤال بجروت",
               "spans": [
                 {
-                  "text": "أ.",
-                  "style": "strong"
+                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p02-h07",
+              "type": "heading",
+              "level": 3,
+              "text": "مستوى البجروت — خطوط الحافلات المنتظمة",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p02-h08",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في الفئة "
                 },
                 {
-                  "text": " نمرّ على الخلايا 0 حتى "
-                },
-                {
-                  "text": "amount − 1",
+                  "text": "Bus",
                   "dir": "ltr"
                 },
                 {
-                  "text": " فقط، ونعدّ كل زمن أصغر من "
+                  "text": " ثلاث صفات: اسم الخط "
+                },
+                {
+                  "text": "line",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، والمصفوفة "
+                },
+                {
+                  "text": "riders",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " بكِبَر 24 فيها عدد الركّاب في كل رحلة، وعدد الرحلات "
+                },
+                {
+                  "text": "trips",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". الأعداد محفوظة من بداية المصفوفة. خط «منتظم» هو خط فيه الفرق بين كل رحلتين متتاليتين لا يزيد عن "
                 },
                 {
                   "text": "limit",
                   "dir": "ltr"
                 },
                 {
-                  "text": ". "
-                },
-                {
-                  "text": "ب.",
-                  "style": "strong"
-                },
-                {
-                  "text": " مرور أوّل يجد أكبر عدد ركضات سريعة "
-                },
-                {
-                  "text": "max",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "؛ إذا كان 0 نُعيد "
+                  "text": ". اكتب عملية تُعيد سلسلة فيها أسماء الخطوط المنتظمة، بترتيب المصفوفة. إذا لم يوجد خط كهذا تُعيد "
                 },
                 {
                   "text": "null",
                   "dir": "ltr"
                 },
                 {
-                  "text": ". مرور ثانٍ من "
+                  "text": ". مثال: في الخط "
                 },
                 {
-                  "text": "آخر",
-                  "style": "strong"
-                },
-                {
-                  "text": " المصفوفة إلى أوّلها: كل عدّاء له "
-                },
-                {
-                  "text": "max",
+                  "text": "7A",
                   "dir": "ltr"
                 },
                 {
-                  "text": " ركضات سريعة نضيفه في "
+                  "text": " ثلاث رحلات: 20، 25، 23. أكبر فرق هو 5. في الخط "
                 },
                 {
-                  "text": "بداية",
-                  "style": "strong"
+                  "text": "12",
+                  "dir": "ltr"
                 },
                 {
-                  "text": " السلسلة، فيبقى ترتيب المصفوفة. اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": " ثلاث رحلات: 40، 10، 12. أكبر فرق هو 30. مع "
+                },
+                {
+                  "text": "limit = 5",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " يدخل السلسلة الخط "
+                },
+                {
+                  "text": "7A",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فقط."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p02-b13",
+              "id": "m07-l02-p02-h09",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public class Runner\n{\n    private string name;\n    private int[] times = new int[30];\n    private int amount;\n\n    public Runner(string name, int[] t)\n    {\n        this.name = name;\n        for (int i = 0; i < t.Length; i++)\n            times[i] = t[i];\n        amount = t.Length;\n    }\n    public string GetName() { return name; }\n    public int[] GetTimes() { return times; }\n    public int GetAmount() { return amount; }\n\n    // أ: عدد الركضات التي زمنها أصغر تمامًا من limit\n    public int CountBelow(int limit)\n    {\n        int count = 0;\n        for (int i = 0; i < amount; i++)\n        {\n            if (times[i] < limit)\n                count++;\n        }\n        return count;\n    }\n}\n\npublic class Program\n{\n    // ب: أسماء العدّائين أصحاب أكبر عدد ركضات سريعة، بترتيب المصفوفة\n    public static Node<string> BestRunners(Runner[] arr, int limit)\n    {\n        int max = 0;\n        for (int i = 0; i < arr.Length; i++)\n            max = Math.Max(max, arr[i].CountBelow(limit));\n        if (max == 0)\n            return null;                     // لا توجد ولا ركضة سريعة\n        Node<string> result = null;\n        for (int i = arr.Length - 1; i >= 0; i--)    // من الآخر إلى الأوّل\n        {\n            if (arr[i].CountBelow(limit) == max)\n                result = new Node<string>(arr[i].GetName(), result);\n        }\n        return result;\n    }\n\n    static string ShowNames(Node<string> lst)\n    {\n        string s = \"\";\n        while (lst != null)\n        {\n            s += lst.GetValue() + \" → \";\n            lst = lst.GetNext();\n        }\n        return s + \"null\";\n    }\n\n    static void Main()\n    {\n        Runner[] club = {\n            new Runner(\"Dana\", new int[] { 52, 49, 47, 55, 48 }),\n            new Runner(\"Omer\", new int[] { 50, 46, 51 }),\n            new Runner(\"Yael\", new int[] { 45, 58, 49, 47, 60, 53 }),\n            new Runner(\"Noam\", new int[] { 61, 57 })\n        };\n        foreach (Runner r in club)\n            Console.WriteLine(r.GetName() + \": CountBelow(50) = \" + r.CountBelow(50));\n        Console.WriteLine(\"Yael: CountBelow(45) = \" + club[2].CountBelow(45));\n        Console.WriteLine(\"BestRunners(arr, 50): \" + ShowNames(BestRunners(club, 50)));\n        Console.WriteLine(\"BestRunners(arr, 45): \" + ShowNames(BestRunners(club, 45)));\n    }\n}",
+              "code": "public class Bus\n{\n    private string line;\n    private int[] riders = new int[24];\n    private int trips;\n    public Bus(string line, int[] r)\n    {\n        this.line = line;\n        for (int i = 0; i < r.Length; i++)\n            riders[i] = r[i];\n        trips = r.Length;\n    }\n    public string GetLine() { return line; }\n    public int[] GetRiders() { return riders; }\n    public int GetTrips() { return trips; }\n}\n\npublic static Node<string> SteadyLines(Bus[] arr, int limit)",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p02-h10",
+              "type": "table",
+              "headers": [
+                "",
+                "التفصيل"
+              ],
+              "rows": [
+                [
+                  "المعطى",
+                  "مصفوفة خطوط \u2066arr\u2069، وعدد \u2066limit\u2069 أكبر من 0 أو يساويه."
+                ],
+                [
+                  "المطلوب",
+                  "سلسلة أسماء، أو \u2066null\u2069."
+                ],
+                [
+                  "هل يجب أن يبقى المبنى الأصلي؟",
+                  "نعم، يجب أن يعود كما كان."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p02-h11",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "المثال: النتيجة مع \u2066limit = 5\u2069",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "chain",
+                    "label": "السلسلة المُعادة",
+                    "items": [
+                      "7A"
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: سلسلة خلايا: 7A ← null (السلسلة المُعادة)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p02-h12",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل: خطوط الحافلات المنتظمة",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "العملية المساعدة "
+                    },
+                    {
+                      "text": "IsSteady",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تقارن كل رحلة بالتي بعدها، من 0 حتى "
+                    },
+                    {
+                      "text": "trips - 2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". فرق أكبر من "
+                    },
+                    {
+                      "text": "limit",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " يكفي كي نُعيد "
+                    },
+                    {
+                      "text": "false",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". "
+                    },
+                    {
+                      "text": "Math.Abs",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تُعيد القيمة المطلقة، أي العدد بلا إشارة ناقص."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "نمرّ على المصفوفة من آخرها إلى أولها."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "كل خط منتظم نضيف اسمه في بداية السلسلة، فيبقى الترتيب كما في المصفوفة."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static bool IsSteady(Bus b, int limit)\n{\n    int[] r = b.GetRiders();\n    for (int i = 0; i < b.GetTrips() - 1; i++)\n    {\n        if (Math.Abs(r[i] - r[i + 1]) > limit)\n            return false;\n    }\n    return true;\n}\n\npublic static Node<string> SteadyLines(Bus[] arr, int limit)\n{\n    Node<string> result = null;\n    for (int i = arr.Length - 1; i >= 0; i--)\n    {\n        if (IsSteady(arr[i], limit))\n            result = new Node<string>(arr[i].GetLine(), result);\n    }\n    return result;\n}",
+                "hints": [
+                  "كم فرقًا يوجد بين `trips` رحلات؟ أين يجب أن يتوقف المرور؟",
+                  "اكتب عملية مساعدة تفحص خطًّا واحدًا. بعدها يبقى فقط بناء السلسلة."
+                ],
+                "efficiency": "`O(n)` حيث `n` عدد الخطوط: في كل خط حتى 23 مقارنة، وهذا عدد ثابت.",
+                "tests": [
+                  {
+                    "given": "لا يوجد خط منتظم",
+                    "result": "`null`"
+                  },
+                  {
+                    "given": "خط فيه رحلة واحدة: لا يوجد فرق",
+                    "result": "`8 → null`"
+                  },
+                  {
+                    "given": "كل الخطوط منتظمة: يبقى ترتيب المصفوفة",
+                    "result": "`1 → 2 → 3 → null`"
+                  }
+                ],
+                "mistakes": [
+                  "المرور حتى `trips - 1`: نقارن الرحلة الأخيرة بخلية لم تُستعمل، قيمتها 0.",
+                  "نسيان `Math.Abs`: انخفاض كبير في عدد الركّاب لا يُكتشف."
+                ]
+              },
+              "fallback": {
+                "text": "حل السؤال: العملية المساعدة IsSteady تقارن كل رحلة بالتي بعدها، من 0 حتى trips - 2. فرق أكبر من limit يكفي كي نُعيد false. Math.Abs تُعيد القيمة المطلقة، أي العدد بلا إشارة ناقص. نمرّ على المصفوفة من آخرها إلى أولها. كل خط منتظم نضيف اسمه في بداية السلسلة، فيبقى الترتيب كما في المصفوفة."
+              },
               "origin": "teacher-enrichment"
             }
           ]
@@ -1446,6 +2376,37 @@ const m07: ContentModule = {
             "sourceNote": "علم الحاسوب، نموذج 899271، الفصل الأوّل: مبنى المعطيات — امتحان تجريبي 4"
           },
           "blocks": [
+            {
+              "id": "m07-l02-p03-h01",
+              "type": "table",
+              "headers": [
+                "بطاقة السؤال",
+                ""
+              ],
+              "rows": [
+                [
+                  "المصدر",
+                  "امتحان تجريبي 4، السؤال 3 (تجريبي، ليس بجروت رسميًّا)"
+                ],
+                [
+                  "الموضوع",
+                  "شجرة ثنائية: تتبّع عملية فيها جمع وطرح، وعملية تفحص كل العقد"
+                ],
+                [
+                  "المهارات",
+                  "تتبّع تراجعية على شجرة، بناء شجرة تعطي نتيجة مطلوبة، قيمة منطقية مع \u2066||\u2069، شرح عمل العملية بالكلمات"
+                ],
+                [
+                  "المستوى (تقدير الكتاب)",
+                  "صعب"
+                ],
+                [
+                  "راجع قبل الحل",
+                  "في كتاب «مبنى المعطيات»: الوحدة 6، صفحة «المبنى التراجعي: مجموع القيم وعدد الخلايا»؛ الوحدة 6، صفحة «ثلاث طرق للتمشيط بحسب العمق»؛ الوحدة 1، صفحة «أنواع العمليات التراجعية»"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m07-l02-p03-b01",
               "type": "text",
@@ -1693,15 +2654,124 @@ const m07: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m07-l02-p03-h02",
+              "type": "heading",
+              "level": 3,
+              "text": "قبل أن تتتبّع",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p03-h03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ارسم كل شجرة من جديد على ورقة، ودوائرها كبيرة. ابدأ من الأوراق، واكتب داخل كل دائرة ما تُعيده "
+                },
+                {
+                  "text": "Zig",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " لها. لا تكتب قيمة لعقدة قبل أن تكتب قيمة ابنيها."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p03-h04",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "الشجرات الثلاث في السؤال",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "tree",
+                    "label": "البند أ (1)",
+                    "tree": [
+                      8,
+                      [
+                        3,
+                        1,
+                        null
+                      ],
+                      [
+                        6,
+                        4,
+                        2
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "tree",
+                    "label": "البند أ (2)",
+                    "tree": [
+                      5,
+                      [
+                        2,
+                        null,
+                        [
+                          7,
+                          3,
+                          1
+                        ]
+                      ],
+                      [
+                        9,
+                        8,
+                        [
+                          4,
+                          null,
+                          0
+                        ]
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "tree",
+                    "label": "البند ب (1)",
+                    "tree": [
+                      4,
+                      [
+                        1,
+                        6,
+                        null
+                      ],
+                      [
+                        8,
+                        [
+                          5,
+                          9,
+                          7
+                        ],
+                        [
+                          0,
+                          null,
+                          3
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: شجرة ثنائية (البند أ (1))؛ شجرة ثنائية (البند أ (2))؛ شجرة ثنائية (البند ب (1))."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m07-l02-p03-b09",
               "type": "practice",
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "(أ 1) ماذا تُعيد ⁦Zig⁩ للشجرة الأولى (الجذر 8)؟",
+                "prompt": "(أ 1) ماذا تُعيد \u2066Zig\u2069 للشجرة الأولى (الجذر 8)؟",
                 "answer": "1",
                 "feedback": {
-                  "explanation": "ورقة (عقدة بدون أبناء) تُعيد 1. عقدة أخرى: Zig للابن الأيسر ناقص Zig للابن الأيمن (ابن غير موجود لا يُحسب).\nالأوراق 1، 4، 2 تُعيد كل واحدة 1.\nالعقدة 3: لها ابن أيسر فقط: ⁦0 + 1 = 1⁩.\nالعقدة 6: ⁦Zig(4) − Zig(2) = 1 − 1 = 0⁩.\nالجذر 8: ⁦Zig(3) − Zig(6) = 1 − 0 = 1⁩. إذن تُعيد 1."
+                  "explanation": "ورقة (عقدة بدون أبناء) تُعيد 1. عقدة أخرى: Zig للابن الأيسر ناقص Zig للابن الأيمن (ابن غير موجود لا يُحسب).\nالأوراق 1، 4، 2 تُعيد كل واحدة 1.\nالعقدة 3: لها ابن أيسر فقط: \u20660 + 1 = 1\u2069.\nالعقدة 6: \u2066Zig(4) − Zig(2) = 1 − 1 = 0\u2069.\nالجذر 8: \u2066Zig(3) − Zig(6) = 1 − 0 = 1\u2069. إذن تُعيد 1."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1712,14 +2782,14 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "(أ 2) ماذا تُعيد ⁦Zig⁩ للشجرة الثانية (الجذر 5)؟",
+                "prompt": "(أ 2) ماذا تُعيد \u2066Zig\u2069 للشجرة الثانية (الجذر 5)؟",
                 "answer": "-2",
                 "accept": [
                   "−2",
                   "- 2"
                 ],
                 "feedback": {
-                  "explanation": "الأوراق 3، 1، 8، 0 تُعيد كل واحدة 1.\nالعقدة 7: ⁦Zig(3) − Zig(1) = 1 − 1 = 0⁩.\nالعقدة 2: لها ابن أيمن فقط: ⁦0 − Zig(7) = 0 − 0 = 0⁩.\nالعقدة 4: لها ابن أيمن فقط: ⁦0 − Zig(0) = 0 − 1 = -1⁩.\nالعقدة 9: ⁦Zig(8) − Zig(4) = 1 − (-1) = 2⁩.\nالجذر 5: ⁦Zig(2) − Zig(9) = 0 − 2 = -2⁩. إذن تُعيد ⁦-2⁩."
+                  "explanation": "الأوراق 3، 1، 8، 0 تُعيد كل واحدة 1.\nالعقدة 7: \u2066Zig(3) − Zig(1) = 1 − 1 = 0\u2069.\nالعقدة 2: لها ابن أيمن فقط: \u20660 − Zig(7) = 0 − 0 = 0\u2069.\nالعقدة 4: لها ابن أيمن فقط: \u20660 − Zig(0) = 0 − 1 = -1\u2069.\nالعقدة 9: \u2066Zig(8) − Zig(4) = 1 − (-1) = 2\u2069.\nالجذر 5: \u2066Zig(2) − Zig(9) = 0 − 2 = -2\u2069. إذن تُعيد \u2066-2\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1730,10 +2800,10 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "(أ 3) ما هو العدد الأكبر الذي يمكن أن تُعيده ⁦Zig⁩ لشجرة فيها 6 عقد؟",
+                "prompt": "(أ 3) ما هو العدد الأكبر الذي يمكن أن تُعيده \u2066Zig\u2069 لشجرة فيها 6 عقد؟",
                 "answer": "3",
                 "feedback": {
-                  "explanation": "كل ورقة تُضيف 1 أو تطرح 1 من النتيجة، فالنتيجة لا تتعدّى عدد الأوراق. في شجرة ثنائيّة فيها 6 عقد يوجد 3 أوراق على الأكثر.\nشجرة تُعيد 3 (العقد مرقّمة 1–6): الجذر 1؛ ابنه الأيسر 2 (ورقة) وابنه الأيمن 3. للعقدة 3: ابن أيسر 4 وابن أيمن 5 (ورقة). للعقدة 4: ابن أيمن فقط 6 (ورقة).\nالحساب: ⁦Zig(4) = 0 − 1 = -1⁩، ⁦Zig(3) = Zig(4) − Zig(5) = -1 − 1 = -2⁩، ⁦Zig(1) = Zig(2) − Zig(3) = 1 − (-2) = 3⁩.\nالبرنامج في آخر الصفحة يفحص أيضًا كل الشجرات الـ 132 التي فيها 6 عقد: الأكبر 3."
+                  "explanation": "كل ورقة تُضيف 1 أو تطرح 1 من النتيجة، فالنتيجة لا تتعدّى عدد الأوراق. في شجرة ثنائيّة فيها 6 عقد يوجد 3 أوراق على الأكثر: 4 أوراق تحتاج إلى 3 عقد أخرى على الأقلّ، أي 7 عقد.\nشجرة تُعيد 3 (العقد مرقّمة 1–6): الجذر 1؛ ابنه الأيسر 2 (ورقة) وابنه الأيمن 3. للعقدة 3: ابن أيسر 4 وابن أيمن 5 (ورقة). للعقدة 4: ابن أيمن فقط 6 (ورقة).\nالحساب: \u2066Zig(4) = 0 − 1 = -1\u2069، \u2066Zig(3) = Zig(4) − Zig(5) = -1 − 1 = -2\u2069، \u2066Zig(1) = Zig(2) − Zig(3) = 1 − (-2) = 3\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1744,14 +2814,14 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "(أ 4) ما هو العدد الأصغر الذي يمكن أن تُعيده ⁦Zig⁩ لشجرة فيها 6 عقد؟",
+                "prompt": "(أ 4) ما هو العدد الأصغر الذي يمكن أن تُعيده \u2066Zig\u2069 لشجرة فيها 6 عقد؟",
                 "answer": "-3",
                 "accept": [
                   "−3",
                   "- 3"
                 ],
                 "feedback": {
-                  "explanation": "مثل البند (أ 3): النتيجة لا تقلّ عن سالب عدد الأوراق، أي ⁦-3⁩.\nشجرة تُعيد ⁦-3⁩: الجذر 1؛ ابنه الأيسر 2 وابنه الأيمن 3 (ورقة). للعقدة 2: ابن أيسر 4 وابن أيمن 5 (ورقة). للعقدة 4: ابن أيمن فقط 6 (ورقة).\nالحساب: ⁦Zig(4) = 0 − 1 = -1⁩، ⁦Zig(2) = Zig(4) − Zig(5) = -1 − 1 = -2⁩، ⁦Zig(1) = Zig(2) − Zig(3) = -2 − 1 = -3⁩."
+                  "explanation": "مثل البند (أ 3): النتيجة لا تقلّ عن سالب عدد الأوراق، أي \u2066-3\u2069.\nشجرة تُعيد \u2066-3\u2069: الجذر 1؛ ابنه الأيسر 2 وابنه الأيمن 3 (ورقة). للعقدة 2: ابن أيسر 4 وابن أيمن 5 (ورقة). للعقدة 4: ابن أيمن فقط 6 (ورقة).\nالحساب: \u2066Zig(4) = 0 − 1 = -1\u2069، \u2066Zig(2) = Zig(4) − Zig(5) = -1 − 1 = -2\u2069، \u2066Zig(1) = Zig(2) − Zig(3) = -2 − 1 = -3\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1762,11 +2832,11 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(أ 5) ماذا تُعيد ⁦Zig⁩ لشجرة غير فارغة؟",
+                "prompt": "(أ 5) ماذا تُعيد \u2066Zig\u2069 لشجرة غير فارغة؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. عدد أوراق الشجرة"
+                    "text": "أ. عدد كل الأوراق في الشجرة، في أيّ جانب كانت، لأنّ كل ورقة تُعيد 1"
                   },
                   {
                     "id": "o2",
@@ -1774,16 +2844,16 @@ const m07: ContentModule = {
                   },
                   {
                     "id": "o3",
-                    "text": "ج. مجموع قيم الأوراق، بإشارات متناوبة"
+                    "text": "ج. مجموع قيم الأوراق: نضيف قيمة كل ورقة هي ابن أيسر، ونطرح قيمة كل ورقة هي ابن أيمن"
                   },
                   {
                     "id": "o4",
-                    "text": "د. عدد الأوراق التي نصل إليها من الجذر بعدد زوجيّ من الخطوات إلى اليمين، ناقص عدد الأوراق التي نصل إليها بعدد فرديّ من الخطوات إلى اليمين",
+                    "text": "د. عدد الأوراق التي في مسارها عدد زوجيّ من الخطوات يمينًا، ناقص عدد الأوراق الأخرى",
                     "correct": true
                   }
                 ],
                 "feedback": {
-                  "explanation": "كل ورقة تُعيد 1. هذه الـ 1 تصعد إلى الجذر: الخطوة من ابن أيسر لا تغيّر الإشارة، والخطوة من ابن أيمن تقلب الإشارة.\nإذن ورقة في مسارها من الجذر عدد زوجيّ من الخطوات إلى اليمين تُضيف 1، وورقة بعدد فرديّ تطرح 1. القيم في العقد لا تُستعمل أبدًا.\n«الأوراق في اليسار ناقص الأوراق في اليمين» غير صحيح: في الشجرة الثانية في كل جانب ورقتان، والنتيجة ⁦-2⁩ وليست 0."
+                  "explanation": "كل ورقة تُعيد 1. هذه الـ 1 تصعد إلى الجذر: الخطوة من ابن أيسر لا تغيّر الإشارة، والخطوة من ابن أيمن تقلب الإشارة.\nإذن ورقة في مسارها من الجذر عدد زوجيّ من الخطوات إلى اليمين تُضيف 1، وورقة بعدد فرديّ تطرح 1. القيم في العقد لا تُستعمل أبدًا.\n«الأوراق في اليسار ناقص الأوراق في اليمين» غير صحيح: في الشجرة الثانية في كل جانب ورقتان، والنتيجة \u2066-2\u2069 وليست 0."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1946,28 +3016,28 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(ب 1) ماذا تُعيد ⁦Zag⁩ للشجرة أعلاه؟",
+                "prompt": "(ب 1) ماذا تُعيد \u2066Zag\u2069 للشجرة أعلاه؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "أ. ⁦false⁩، لأنّ ⁦Zig⁩ للجذر 4 تُعيد 0"
+                    "text": "أ. \u2066false\u2069، لأنّ \u2066Zig\u2069 للجذر 4 تُعيد 0"
                   },
                   {
                     "id": "o2",
-                    "text": "ب. ⁦true⁩، لأنّ ⁦Zig⁩ للجذر 4 تُعيد قيمة سالبة"
+                    "text": "ب. \u2066true\u2069، لأنّ \u2066Zig\u2069 للجذر 4 تُعيد قيمة سالبة"
                   },
                   {
                     "id": "o3",
-                    "text": "ج. ⁦true⁩، لأنّ ⁦Zig⁩ للعقدة 0 تُعيد ⁦-1⁩",
+                    "text": "ج. \u2066true\u2069، لأنّ \u2066Zig\u2069 للعقدة 0 تُعيد \u2066-1\u2069",
                     "correct": true
                   },
                   {
                     "id": "o4",
-                    "text": "د. ⁦false⁩، لأنّه لا توجد في الشجرة قيمة سالبة"
+                    "text": "د. \u2066false\u2069، لأنّه لا توجد في الشجرة قيمة سالبة"
                   }
                 ],
                 "feedback": {
-                  "explanation": "قيم Zig للعقد: الأوراق 6، 9، 7، 3 تُعيد 1. العقدة 1: ⁦1⁩. العقدة 5: ⁦1 − 1 = 0⁩. العقدة 0 (ابن أيمن فقط): ⁦0 − 1 = -1⁩. العقدة 8: ⁦0 − (-1) = 1⁩. الجذر 4: ⁦1 − 1 = 0⁩.\nالتتبّع: في الجذر 4، ⁦Zig = 0⁩ ليست سالبة، فنفحص الشجرة الفرعيّة اليسرى. في العقدة 1، ⁦Zig = 1⁩؛ في العقدة 6، ⁦Zig = 1⁩، وابناها null فتُعيد false. إذن الجانب الأيسر كلّه يُعيد false.\nننتقل إلى الشجرة الفرعيّة اليمنى: في العقدة 8، ⁦Zig = 1⁩؛ في العقدة 5، ⁦Zig = 0⁩، وأوراقها 9 و 7 تُعيد false. في العقدة 0، ⁦Zig = -1⁩، وهي سالبة، فتُعيد true.\nإذن تُعيد Zag للجذر 4 القيمة true. (قيمة العقدة 0 لا علاقة لها: Zig لا تقرأ القيم.)"
+                  "explanation": "قيم Zig للعقد: الأوراق 6، 9، 7، 3 تُعيد 1. العقدة 1: \u20661\u2069. العقدة 5: \u20661 − 1 = 0\u2069. العقدة 0 (ابن أيمن فقط): \u20660 − 1 = -1\u2069. العقدة 8: \u20660 − (-1) = 1\u2069. الجذر 4: \u20661 − 1 = 0\u2069.\nالتتبّع: في الجذر 4، \u2066Zig = 0\u2069 ليست سالبة، فنفحص الشجرة الفرعيّة اليسرى. في العقدة 1، \u2066Zig = 1\u2069؛ في العقدة 6، \u2066Zig = 1\u2069، وابناها null فتُعيد false. إذن الجانب الأيسر كلّه يُعيد false.\nننتقل إلى الشجرة الفرعيّة اليمنى: في العقدة 8، \u2066Zig = 1\u2069؛ في العقدة 5، \u2066Zig = 0\u2069، وأوراقها 9 و 7 تُعيد false. في العقدة 0، \u2066Zig = -1\u2069، وهي سالبة، فتُعيد true.\nإذن تُعيد Zag للجذر 4 القيمة true. (قيمة العقدة 0 لا علاقة لها: Zig لا تقرأ القيم.)"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1978,10 +3048,10 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "⁦Zag⁩ تُعيد ⁦true⁩ إذا وفقط إذا وُجدت في الشجرة عقدة واحدة على الأقلّ تُعيد لها ⁦Zig⁩ قيمة سالبة.",
+                "prompt": "\u2066Zag\u2069 تُعيد \u2066true\u2069 إذا وفقط إذا وُجدت في الشجرة عقدة واحدة على الأقلّ تُعيد لها \u2066Zig\u2069 قيمة سالبة.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "Zag تفحص كل عقدة: إذا كانت Zig لها سالبة تُعيد true، وإلّا تفحص الشجرتين الفرعيّتين (بـ ⁦||⁩).\nإذا لم توجد أيّ عقدة كهذه، تصل كل الاستدعاءات إلى null وتُعيد false."
+                  "explanation": "Zag تفحص كل عقدة: إذا كانت Zig لها سالبة تُعيد true، وإلّا تفحص الشجرتين الفرعيّتين (بـ \u2066||\u2069).\nإذا لم توجد أيّ عقدة كهذه، تصل كل الاستدعاءات إلى null وتُعيد false."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1992,10 +3062,10 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "(ب 2) شجرة فيها 4 عقد، كل عقدة فيها هي الابن الأيسر للعقدة التي قبلها (سلسلة نحو اليسار)، تُعيد لها ⁦Zag⁩ القيمة ⁦false⁩ — أي نتيجة معاكسة للبند ب(1).",
-                "answer": true,
+                "prompt": "(ب 2) شجرة فيها 4 عقد، كل عقدة فيها (عدا الجذر) هي الابن الأيمن للعقدة التي قبلها، هي جواب صحيح لهذا البند.",
+                "answer": false,
                 "feedback": {
-                  "explanation": "في سلسلة نحو اليسار لا توجد أيّ خطوة إلى اليمين: الورقة الوحيدة تُعيد 1، وكل عقدة فوقها تُعيد ⁦0 + 1 = 1⁩.\nإذن Zig لا تُعيد قيمة سالبة لأيّ عقدة، و Zag تُعيد false. هذا عكس النتيجة true في البند ب(1).\nمثال آخر: شجرة كاملة فيها 7 عقد: Zig لكل عقدة 1 أو 0، فـ Zag تُعيد false."
+                  "explanation": "الورقة تُعيد 1. العقدة التي فوقها لها ابن أيمن فقط، فتُعيد \u20660 − 1 = -1\u2069. هذه قيمة سالبة.\nإذن Zag تُعيد true، وهي نفس نتيجة البند ب(1)، وليست معاكسة لها.\nجواب صحيح: سلسلة من 4 عقد نحو اليسار. لا توجد فيها أيّ خطوة إلى اليمين، فكل عقدة تُعيد 1، و Zag تُعيد false.\nمثال آخر: شجرة كاملة فيها 7 عقد: Zig لكل عقدة 1 أو 0، فـ Zag تُعيد false."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2004,62 +3074,773 @@ const m07: ContentModule = {
               "id": "m07-l02-p03-b22",
               "type": "heading",
               "level": 3,
-              "text": "الحل المقترح: برنامج كامل",
+              "text": "اكتب حلّك، ثم افتح الحل",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p03-b23",
-              "type": "callout",
-              "kind": "tip",
-              "title": "جرّبوا بأنفسكم",
-              "spans": [
+              "id": "m07-l02-p03-b24",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل السؤال 3",
+              "steps": [
                 {
-                  "text": "البرنامج التالي يبني الشجرات الثلاث من الامتحان ويشغّل عليها "
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "ورقة تُعيد 1. كل عقدة أخرى: نتيجة الابن الأيسر ناقص نتيجة الابن الأيمن. ابن غير موجود لا يضيف شيئًا."
+                    }
+                  ]
                 },
                 {
-                  "text": "Zig",
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "الشجرة الأولى: 3 تُعيد 1، و 6 تُعيد 0، والجذر يُعيد "
+                    },
+                    {
+                      "text": "1 − 0 = 1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "الشجرة الثانية: 7 تُعيد 0، و 2 تُعيد 0، و 4 تُعيد "
+                    },
+                    {
+                      "text": "-1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، و 9 تُعيد 2، والجذر يُعيد "
+                    },
+                    {
+                      "text": "0 − 2 = -2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "في 6 عقد يوجد 3 أوراق على الأكثر، وكل ورقة تضيف 1 أو تطرح 1. لذلك الأكبر 3 والأصغر "
+                    },
+                    {
+                      "text": "-3",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، والشجرتان في الرسم تحقّقان ذلك."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "الشرح: كل خطوة إلى اليمين تقلب الإشارة. تُعيد "
+                    },
+                    {
+                      "text": "Zig",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عدد الأوراق التي في طريقها عدد زوجي من الخطوات يمينًا، ناقص عدد باقي الأوراق."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "Zag",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تبحث عن عقدة تُعيد لها "
+                    },
+                    {
+                      "text": "Zig",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " عددًا سالبًا. في الشجرة الثالثة العقدة 0 تُعيد "
+                    },
+                    {
+                      "text": "-1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، فالنتيجة "
+                    },
+                    {
+                      "text": "true",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s7",
+                  "text": [
+                    {
+                      "text": "في البند ب (2) نرسم شجرة بلا عقدة كهذه. مثلًا سلسلة من 4 عقد نحو اليسار: كل عقدة تُعيد 1، فالنتيجة "
+                    },
+                    {
+                      "text": "false",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s8",
+                  "text": [
+                    {
+                      "text": "جرّب «تشغيل مرئي» في المحرّر كي ترى الاستدعاءات واحدًا واحدًا."
+                    }
+                  ]
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static int Zig(BinNode<int> tree)\n{\n    if (tree.GetLeft() == null && tree.GetRight() == null)\n        return 1;                                   // ورقة\n    int sum = 0;\n    if (tree.GetLeft() != null)\n        sum = sum + Zig(tree.GetLeft());            // الابن الأيسر: نفس الإشارة\n    if (tree.GetRight() != null)\n        sum = sum - Zig(tree.GetRight());           // الابن الأيمن: الإشارة تنقلب\n    return sum;\n}\n\npublic static bool Zag(BinNode<int> tree)\n{\n    if (tree == null)\n        return false;\n    if (Zig(tree) < 0)\n        return true;\n    return Zag(tree.GetLeft()) || Zag(tree.GetRight());\n}\n\n// اختصار لبناء عقدة: ابن أيسر، قيمة، ابن أيمن\nstatic BinNode<int> N(BinNode<int> left, int value, BinNode<int> right)\n{\n    return new BinNode<int>(left, value, right);\n}\nstatic BinNode<int> Leaf(int value) { return new BinNode<int>(value); }\n\nstatic void Main()\n{\n    BinNode<int> t1 = N(N(Leaf(1), 3, null), 8, N(Leaf(4), 6, Leaf(2)));\n    BinNode<int> t2 = N(N(null, 2, N(Leaf(3), 7, Leaf(1))), 5, N(Leaf(8), 9, N(null, 4, Leaf(0))));\n    BinNode<int> t3 = N(N(Leaf(6), 1, null), 4, N(N(Leaf(9), 5, Leaf(7)), 8, N(null, 0, Leaf(3))));\n    Console.WriteLine(\"أ(1) Zig = \" + Zig(t1));\n    Console.WriteLine(\"أ(2) Zig = \" + Zig(t2));\n\n    BinNode<int> big = N(Leaf(2), 1, N(N(null, 4, Leaf(6)), 3, Leaf(5)));\n    BinNode<int> small = N(N(N(null, 4, Leaf(6)), 2, Leaf(5)), 1, Leaf(3));\n    Console.WriteLine(\"أ(3) Zig = \" + Zig(big));\n    Console.WriteLine(\"أ(4) Zig = \" + Zig(small));\n\n    Console.WriteLine(\"ب(1) Zag = \" + Zag(t3));\n    BinNode<int> chain = N(N(N(Leaf(4), 3, null), 2, null), 1, null);   // سلسلة نحو اليسار\n    Console.WriteLine(\"ب(2) Zag = \" + Zag(chain));\n}",
+                "trace": {
+                  "code": "public static int Zig(BinNode<int> tree)\n{\n    if (tree.GetLeft() == null && tree.GetRight() == null)\n        return 1;                                   // ورقة\n    int sum = 0;\n    if (tree.GetLeft() != null)\n        sum = sum + Zig(tree.GetLeft());            // الابن الأيسر: نفس الإشارة\n    if (tree.GetRight() != null)\n        sum = sum - Zig(tree.GetRight());           // الابن الأيمن: الإشارة تنقلب\n    return sum;\n}",
+                  "program": "public static int Zig(BinNode<int> tree)\n{\n    if (tree.GetLeft() == null && tree.GetRight() == null)\n        return 1;                                   // ورقة\n    int sum = 0;\n    if (tree.GetLeft() != null)\n        sum = sum + Zig(tree.GetLeft());            // الابن الأيسر: نفس الإشارة\n    if (tree.GetRight() != null)\n        sum = sum - Zig(tree.GetRight());           // الابن الأيمن: الإشارة تنقلب\n    return sum;\n}\n\nstatic void Main()\n{\n    BinNode<int> t = new BinNode<int>(new BinNode<int>(null, 2, new BinNode<int>(new BinNode<int>(3), 7, new BinNode<int>(1))), 5, new BinNode<int>(new BinNode<int>(8), 9, new BinNode<int>(null, 4, new BinNode<int>(0))));\n    Console.WriteLine(Zig(t));\n}",
+                  "given": "الشجرة الثانية من البند أ (2)، والجذر 5.",
+                  "out": "-2\n",
+                  "flow": {
+                    "calls": [
+                      [
+                        1,
+                        2
+                      ],
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      null,
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4,
+                        6
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      null,
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      null,
+                      [
+                        1,
+                        2
+                      ],
+                      null,
+                      [
+                        1,
+                        2,
+                        7
+                      ],
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        7,
+                        8
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        7
+                      ],
+                      null,
+                      [
+                        1,
+                        2,
+                        7,
+                        9
+                      ],
+                      null,
+                      null,
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        7,
+                        9,
+                        10
+                      ],
+                      null,
+                      null,
+                      [
+                        1,
+                        2,
+                        7,
+                        9
+                      ],
+                      null,
+                      [
+                        1,
+                        2,
+                        7
+                      ],
+                      null,
+                      [
+                        1,
+                        2
+                      ],
+                      null,
+                      [
+                        1
+                      ]
+                    ],
+                    "returns": [
+                      [
+                        15,
+                        "1"
+                      ],
+                      [
+                        20,
+                        "1"
+                      ],
+                      [
+                        22,
+                        "0"
+                      ],
+                      [
+                        24,
+                        "0"
+                      ],
+                      [
+                        33,
+                        "1"
+                      ],
+                      [
+                        43,
+                        "1"
+                      ],
+                      [
+                        45,
+                        "-1"
+                      ],
+                      [
+                        47,
+                        "2"
+                      ],
+                      [
+                        49,
+                        "-2"
+                      ]
+                    ]
+                  },
+                  "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Zig\` مع \`tree\` = الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}]]}],"h":[{"id":1,"k":"bin","v":"3","l":null,"r":null},{"id":2,"k":"bin","v":"1","l":null,"r":null},{"id":3,"k":"bin","v":"7","l":1,"r":2},{"id":4,"k":"bin","v":"2","l":null,"r":3},{"id":5,"k":"bin","v":"8","l":null,"r":null},{"id":6,"k":"bin","v":"0","l":null,"r":null},{"id":7,"k":"bin","v":"4","l":null,"r":6},{"id":8,"k":"bin","v":"9","l":5,"r":7},{"id":9,"k":"bin","v":"5","l":4,"r":8}]},
+{"l":3,"n":"الشرط \`tree.GetLeft() == null && tree.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`sum = 0\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]}]},
+{"l":6,"n":"الشرط \`tree.GetLeft() != null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Zig\` مع \`tree\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":4}]]}]},
+{"l":3,"n":"الشرط \`tree.GetLeft() == null && tree.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`sum = 0\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":4}],["sum",{"t":"v","s":"0"}]]}]},
+{"l":6,"n":"الشرط \`tree.GetLeft() != null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"الشرط \`tree.GetRight() != null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Zig\` مع \`tree\` = الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":4}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":3}]]}]},
+{"l":3,"n":"الشرط \`tree.GetLeft() == null && tree.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`sum = 0\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":4}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"0"}]]}]},
+{"l":6,"n":"الشرط \`tree.GetLeft() != null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Zig\` مع \`tree\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":4}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط \`tree.GetLeft() == null && tree.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Zig\` تُعيد \`1\`.","o":0},
+{"l":7,"n":"\`sum = 1\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":4}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"1"}]]}]},
+{"l":8,"n":"الشرط \`tree.GetRight() != null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Zig\` مع \`tree\` = الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":4}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"1"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`tree.GetLeft() == null && tree.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Zig\` تُعيد \`1\`.","o":0},
+{"l":9,"n":"\`sum = 0\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":4}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":3}],["sum",{"t":"v","s":"0"}]]}]},
+{"l":10,"n":"العملية \`Zig\` تُعيد \`0\`.","o":0},
+{"l":9,"n":"\`sum = 0\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":4}],["sum",{"t":"v","s":"0"}]]}]},
+{"l":10,"n":"العملية \`Zig\` تُعيد \`0\`.","o":0},
+{"l":7,"n":"\`sum = 0\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]}]},
+{"l":8,"n":"الشرط \`tree.GetRight() != null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Zig\` مع \`tree\` = الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":8}]]}]},
+{"l":3,"n":"الشرط \`tree.GetLeft() == null && tree.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`sum = 0\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":8}],["sum",{"t":"v","s":"0"}]]}]},
+{"l":6,"n":"الشرط \`tree.GetLeft() != null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Zig\` مع \`tree\` = الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":8}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":5}]]}]},
+{"l":3,"n":"الشرط \`tree.GetLeft() == null && tree.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Zig\` تُعيد \`1\`.","o":0},
+{"l":7,"n":"\`sum = 1\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":8}],["sum",{"t":"v","s":"1"}]]}]},
+{"l":8,"n":"الشرط \`tree.GetRight() != null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Zig\` مع \`tree\` = الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":8}],["sum",{"t":"v","s":"1"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":7}]]}]},
+{"l":3,"n":"الشرط \`tree.GetLeft() == null && tree.GetRight() == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`sum = 0\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":8}],["sum",{"t":"v","s":"1"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":7}],["sum",{"t":"v","s":"0"}]]}]},
+{"l":6,"n":"الشرط \`tree.GetLeft() != null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"الشرط \`tree.GetRight() != null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Zig\` مع \`tree\` = الخلية التي قيمتها \`0\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":8}],["sum",{"t":"v","s":"1"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":7}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":6}]]}]},
+{"l":3,"n":"الشرط \`tree.GetLeft() == null && tree.GetRight() == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Zig\` تُعيد \`1\`.","o":0},
+{"l":9,"n":"\`sum = -1\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":8}],["sum",{"t":"v","s":"1"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":7}],["sum",{"t":"v","s":"-1"}]]}]},
+{"l":10,"n":"العملية \`Zig\` تُعيد \`-1\`.","o":0},
+{"l":9,"n":"\`sum = 2\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"0"}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":8}],["sum",{"t":"v","s":"2"}]]}]},
+{"l":10,"n":"العملية \`Zig\` تُعيد \`2\`.","o":0},
+{"l":9,"n":"\`sum = -2\`.","o":0,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]},{"name":"Zig","vars":[["tree",{"t":"ref","id":9}],["sum",{"t":"v","s":"-2"}]]}]},
+{"l":10,"n":"العملية \`Zig\` تُعيد \`-2\`.","o":0},
+{"l":0,"n":"نطبع: \`-2\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["t",{"t":"ref","id":9}]]}]}
+]`)
+                },
+                "hints": [
+                  "انظر إلى `Zig`: في أي سطر تُستعمل قيمة العقدة؟ ماذا يعني هذا للتتبّع؟",
+                  "في البندين (3) و (4): أي عقد تساهم في النتيجة؟ كم عقدة كهذه يمكن أن تكون في شجرة من 6 عقد؟ اختر لكل واحدة الطريق الذي يعطيها الإشارة التي تريدها.",
+                  "في `Zag` انتبه إلى الترتيب: أولًا العقدة نفسها، ثم كل الشجرة اليسرى، ثم اليمنى. متى يتوقف الفحص؟"
+                ],
+                "after": [
+                  {
+                    "kind": "tree",
+                    "label": "البند أ (3): \u2066Zig\u2069 تُعيد 3",
+                    "tree": [
+                      1,
+                      2,
+                      [
+                        3,
+                        [
+                          4,
+                          null,
+                          6
+                        ],
+                        5
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "tree",
+                    "label": "البند أ (4): \u2066Zig\u2069 تُعيد \u2066-3\u2069",
+                    "tree": [
+                      1,
+                      [
+                        2,
+                        [
+                          4,
+                          null,
+                          6
+                        ],
+                        5
+                      ],
+                      3
+                    ]
+                  },
+                  {
+                    "kind": "tree",
+                    "label": "البند ب (2): \u2066Zag\u2069 تُعيد \u2066false\u2069",
+                    "tree": [
+                      1,
+                      [
+                        2,
+                        [
+                          3,
+                          4,
+                          null
+                        ],
+                        null
+                      ],
+                      null
+                    ]
+                  }
+                ],
+                "efficiency": "نسمّي عدد العقد `n`. تزور `Zig` كل عقدة مرة واحدة: `O(n)`. أما `Zag` فقد تستدعي `Zig` لكل عقدة. أسوأ حالة هي سلسلة نحو اليسار: `n + (n − 1) + … + 1`، إذن `O(n²)`.",
+                "tests": [
+                  {
+                    "given": "شجرات السؤال: `Zig` ثم `Zig` ثم `Zag`",
+                    "result": "`1 ↵ -2 ↵ True`"
+                  },
+                  {
+                    "given": "عقدة واحدة: `Zig` ثم `Zag`",
+                    "result": "`1 ↵ False`"
+                  },
+                  {
+                    "given": "جذر مع ابن أيمن فقط: `Zig` ثم `Zag`",
+                    "result": "`-1 ↵ True`"
+                  },
+                  {
+                    "given": "خطوتان إلى اليمين: `Zig` ثم `Zag`",
+                    "result": "`1 ↵ True`"
+                  },
+                  {
+                    "given": "`Zag` لشجرة فارغة (`null`)",
+                    "result": "`False`"
+                  }
+                ],
+                "mistakes": [
+                  "جمع قيم العقد: `Zig` لا تستدعي `GetValue` أبدًا. القيم في الرسم لا تؤثّر.",
+                  "طرح عدد سالب بالخطأ: `1 − (-1)` هو 2، وليس 0.",
+                  "إعطاء ابن غير موجود النتيجة 1: هو لا يُستدعى، فلا يضيف ولا يطرح.",
+                  "إيقاف `Zag` عند الجذر لأن نتيجته ليست سالبة: يجب أن نفحص كل الشجرة.",
+                  "إيقاف `Zag` عند أول `false`: مع `||` يتوقف الفحص فقط عند أول `true`."
+                ],
+                "alternative": {
+                  "why": "نفس نتيجة `Zig` بطريقة أخرى: الإشارة تنزل مع الاستدعاء. الجذر يبدأ مع 1، وكل خطوة إلى اليمين تقلب الإشارة، والورقة تُعيد إشارتها. هكذا نرى بوضوح لماذا يهمّ فقط عدد الخطوات إلى اليمين.",
+                  "code": "public static int ZigDown(BinNode<int> tree, int sign)\n{\n    if (tree == null)\n        return 0;\n    if (!tree.HasLeft() && !tree.HasRight())\n        return sign;\n    return ZigDown(tree.GetLeft(), sign) + ZigDown(tree.GetRight(), -sign);\n}"
+                },
+                "runs": true
+              },
+              "fallback": {
+                "text": "حل السؤال: ورقة تُعيد 1. كل عقدة أخرى: نتيجة الابن الأيسر ناقص نتيجة الابن الأيمن. ابن غير موجود لا يضيف شيئًا. الشجرة الأولى: 3 تُعيد 1، و 6 تُعيد 0، والجذر يُعيد 1 − 0 = 1. الشجرة الثانية: 7 تُعيد 0، و 2 تُعيد 0، و 4 تُعيد -1، و 9 تُعيد 2، والجذر يُعيد 0 − 2 = -2. في 6 عقد يوجد 3 أوراق على الأكثر، وكل ورقة تضيف 1 أو تطرح 1. لذلك الأكبر 3 والأصغر -3، والشجرتان في الرسم تحقّقان ذلك. الشرح: كل خطوة إلى اليمين تقلب الإشارة. تُعيد Zig عدد الأوراق التي في طريقها عدد زوجي من الخطوات يمينًا، ناقص عدد باقي الأوراق. Zag تبحث عن عقدة تُعيد لها Zig عددًا سالبًا. في الشجرة الثالثة العقدة 0 تُعيد -1، فالنتيجة true. في البند ب (2) نرسم شجرة بلا عقدة كهذه. مثلًا سلسلة من 4 عقد نحو اليسار: كل عقدة تُعيد 1، فالنتيجة false. جرّب «تشغيل مرئي» في المحرّر كي ترى الاستدعاءات واحدًا واحدًا."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p03-h05",
+              "type": "heading",
+              "level": 2,
+              "text": "سؤال مشابه من إعداد الكتاب",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p03-h06",
+              "type": "callout",
+              "kind": "warning",
+              "title": "ليس سؤال بجروت",
+              "spans": [
+                {
+                  "text": "كتبنا هذا السؤال للتدريب على الفكرة نفسها."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p03-h07",
+              "type": "heading",
+              "level": 3,
+              "text": "مستوى البجروت — الميزان المائل",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p03-h08",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "أمامك العمليتان "
+                },
+                {
+                  "text": "Size",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "Zag",
+                  "text": "Hidden",
                   "dir": "ltr"
                 },
                 {
-                  "text": "، ويبني شجرتَي البندين (أ 3) و(أ 4) وسلسلة البند (ب 2). للتحقّق فقط، يمرّ أيضًا على "
+                  "text": ". (1) ماذا يطبع السطر "
                 },
                 {
-                  "text": "كل",
-                  "style": "strong"
-                },
-                {
-                  "text": " الشجرات الثنائيّة التي فيها 6 عقد ("
-                },
-                {
-                  "text": "List",
+                  "text": "Console.WriteLine(Hidden(t))",
                   "dir": "ltr"
                 },
                 {
-                  "text": " هنا أداة فحص، لا جزء من الحل) ويطبع أكبر وأصغر قيمة لـ "
+                  "text": " للشجرة التي في الرسم؟ اعرض التتبّع، ولا حاجة إلى تتبّع "
                 },
                 {
-                  "text": "Zig",
+                  "text": "Size",
                   "dir": "ltr"
                 },
                 {
-                  "text": ". في المحرّر جرّبوا «تشغيل مرئي» لتروا الاستدعاءات التراجعيّة."
+                  "text": ". (2) اشرح في جملة واحدة ماذا تُعيد "
+                },
+                {
+                  "text": "Hidden",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". (3) اكتب عملية "
+                },
+                {
+                  "text": "IsTilted",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تُعيد "
+                },
+                {
+                  "text": "true",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " إذا وُجدت في الشجرة عقدة واحدة على الأقل، فيها الفرق بين عدد العقد في اليسار وعدد العقد في اليمين أكبر من "
+                },
+                {
+                  "text": "k",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". يجب أن تتوقف العملية عندما تجد عقدة كهذه."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p03-b24",
+              "id": "m07-l02-p03-h09",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public static int Zig(BinNode<int> tree)\n{\n    if (tree.GetLeft() == null && tree.GetRight() == null)\n        return 1;                                   // ورقة\n    int sum = 0;\n    if (tree.GetLeft() != null)\n        sum = sum + Zig(tree.GetLeft());            // الابن الأيسر: نفس الإشارة\n    if (tree.GetRight() != null)\n        sum = sum - Zig(tree.GetRight());           // الابن الأيمن: الإشارة تنقلب\n    return sum;\n}\n\npublic static bool Zag(BinNode<int> tree)\n{\n    if (tree == null)\n        return false;\n    if (Zig(tree) < 0)\n        return true;\n    return Zag(tree.GetLeft()) || Zag(tree.GetRight());\n}\n\n// اختصار لبناء عقدة: ابن أيسر، قيمة، ابن أيمن\nstatic BinNode<int> N(BinNode<int> left, int value, BinNode<int> right)\n{\n    return new BinNode<int>(left, value, right);\n}\nstatic BinNode<int> Leaf(int value) { return new BinNode<int>(value); }\n\n// للتحقّق فقط: كل الشجرات الثنائيّة التي فيها n عقد\nstatic List<BinNode<int>> AllTrees(int n)\n{\n    List<BinNode<int>> res = new List<BinNode<int>>();\n    if (n == 0) { res.Add(null); return res; }\n    for (int l = 0; l < n; l++)\n        foreach (BinNode<int> left in AllTrees(l))\n            foreach (BinNode<int> right in AllTrees(n - 1 - l))\n                res.Add(N(left, 0, right));\n    return res;\n}\n\nstatic void Main()\n{\n    BinNode<int> t1 = N(N(Leaf(1), 3, null), 8, N(Leaf(4), 6, Leaf(2)));\n    BinNode<int> t2 = N(N(null, 2, N(Leaf(3), 7, Leaf(1))), 5, N(Leaf(8), 9, N(null, 4, Leaf(0))));\n    BinNode<int> t3 = N(N(Leaf(6), 1, null), 4, N(N(Leaf(9), 5, Leaf(7)), 8, N(null, 0, Leaf(3))));\n    Console.WriteLine(\"أ(1) Zig = \" + Zig(t1));\n    Console.WriteLine(\"أ(2) Zig = \" + Zig(t2));\n\n    BinNode<int> big = N(Leaf(2), 1, N(N(null, 4, Leaf(6)), 3, Leaf(5)));\n    BinNode<int> small = N(N(N(null, 4, Leaf(6)), 2, Leaf(5)), 1, Leaf(3));\n    Console.WriteLine(\"أ(3) Zig = \" + Zig(big));\n    Console.WriteLine(\"أ(4) Zig = \" + Zig(small));\n\n    int max = int.MinValue, min = int.MaxValue, count = 0;\n    foreach (BinNode<int> t in AllTrees(6))\n    {\n        int z = Zig(t);\n        max = Math.Max(max, z);\n        min = Math.Min(min, z);\n        count++;\n    }\n    Console.WriteLine(\"كل الشجرات بـ 6 عقد: \" + count + \"، الأكبر \" + max + \"، الأصغر \" + min);\n\n    Console.WriteLine(\"ب(1) Zag = \" + Zag(t3));\n    BinNode<int> chain = N(N(N(Leaf(4), 3, null), 2, null), 1, null);   // سلسلة نحو اليسار\n    Console.WriteLine(\"ب(2) Zag = \" + Zag(chain));\n}",
+              "code": "public static int Size(BinNode<int> t)\n{\n    if (t == null)\n        return 0;\n    return 1 + Size(t.GetLeft()) + Size(t.GetRight());\n}\n\npublic static int Hidden(BinNode<int> t)\n{\n    if (t == null)\n        return 0;\n    int d = Math.Abs(Size(t.GetLeft()) - Size(t.GetRight()));\n    int m = Math.Max(Hidden(t.GetLeft()), Hidden(t.GetRight()));\n    return Math.Max(d, m);\n}\n\npublic static bool IsTilted(BinNode<int> t, int k)",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p03-h10",
+              "type": "table",
+              "headers": [
+                "",
+                "التفصيل"
+              ],
+              "rows": [
+                [
+                  "المعطى",
+                  "شجرة ثنائية \u2066t\u2069، وقد تكون فارغة، وعدد \u2066k\u2069 أكبر من 0 أو يساويه."
+                ],
+                [
+                  "المطلوب",
+                  "\u2066true\u2069 إذا وُجدت عقدة كهذه، وإلا \u2066false\u2069."
+                ],
+                [
+                  "هل يجب أن يبقى المبنى الأصلي؟",
+                  "نعم، يجب أن يعود كما كان."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p03-h11",
+              "type": "interactive-diagram",
+              "interactionType": "ds-figure",
+              "version": 1,
+              "title": "المثال",
+              "capabilities": {
+                "fullscreen": true
+              },
+              "config": {
+                "panels": [
+                  {
+                    "kind": "tree",
+                    "label": "المثال",
+                    "tree": [
+                      5,
+                      [
+                        3,
+                        [
+                          8,
+                          1,
+                          [
+                            4,
+                            6,
+                            null
+                          ]
+                        ],
+                        null
+                      ],
+                      [
+                        7,
+                        2,
+                        9
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "fallback": {
+                "text": "رسم: شجرة ثنائية (المثال)."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l02-p03-h12",
+              "type": "guided",
+              "guidedType": "ds-solution",
+              "version": 1,
+              "title": "حل: الميزان المائل",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "Size",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تُعيد عدد العقد في الشجرة. "
+                    },
+                    {
+                      "text": "Math.Abs",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تُعيد القيمة المطلقة، أي العدد بلا إشارة ناقص."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "الجذر 5: في اليسار 5 عقد وفي اليمين 3، والفرق 2. العقدة 3: في اليسار 4 عقد وفي اليمين 0، والفرق 4. العقدة 8: 1 و 2، والفرق 1. العقدة 4: الفرق 1. الباقي 0. يُطبع 4."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "الشرح: "
+                    },
+                    {
+                      "text": "Hidden",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تُعيد أكبر فرق، بين كل عقد الشجرة، بين عدد العقد في اليسار وعدد العقد في اليمين."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "في "
+                    },
+                    {
+                      "text": "IsTilted",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": شجرة فارغة تُعيد "
+                    },
+                    {
+                      "text": "false",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". إذا كان الفرق في العقدة أكبر من "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نُعيد "
+                    },
+                    {
+                      "text": "true",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". وإلا نفحص اليسار ثم اليمين."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "يُطبع 4، بسبب العقدة 3."
+                }
+              ],
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "code": "public static bool IsTilted(BinNode<int> t, int k)\n{\n    if (t == null)\n        return false;\n    if (Math.Abs(Size(t.GetLeft()) - Size(t.GetRight())) > k)\n        return true;\n    return IsTilted(t.GetLeft(), k) || IsTilted(t.GetRight(), k);\n}",
+                "hints": [
+                  "لكل عقدة اكتب عددين: كم عقدة تحتها في اليسار، وكم عقدة تحتها في اليمين؟",
+                  "العقدة التي فيها أكبر فرق ليست دائمًا الجذر.",
+                  "في `IsTilted` افحص العقدة أولًا، ثم استعمل `||` بين الشجرتين الفرعيتين."
+                ],
+                "efficiency": "`O(n²)` في أسوأ حالة، حيث `n` عدد العقد: الشجرة على شكل سلسلة و `k` كبير، فلا تتوقف العملية مبكرًا. من كل عقدة تمرّ `Size` على كل ما تحتها.",
+                "tests": [
+                  {
+                    "given": "شجرة فارغة، `k = 0`",
+                    "result": "`0 ↵ False`"
+                  },
+                  {
+                    "given": "ورقة واحدة، `k = 0`",
+                    "result": "`0 ↵ False`"
+                  },
+                  {
+                    "given": "الفرق في الجذر 0، لكنه 1 تحته: `k = 0`",
+                    "result": "`1 ↵ True`"
+                  }
+                ],
+                "mistakes": [
+                  "فحص الجذر فقط: في المثال الفرق في الجذر 2، والجواب 4.",
+                  "الخلط بين عدد العقد وعدد المستويات: `Size` تعدّ العقد."
+                ]
+              },
+              "fallback": {
+                "text": "حل السؤال: Size تُعيد عدد العقد في الشجرة. Math.Abs تُعيد القيمة المطلقة، أي العدد بلا إشارة ناقص. الجذر 5: في اليسار 5 عقد وفي اليمين 3، والفرق 2. العقدة 3: في اليسار 4 عقد وفي اليمين 0، والفرق 4. العقدة 8: 1 و 2، والفرق 1. العقدة 4: الفرق 1. الباقي 0. يُطبع 4. الشرح: Hidden تُعيد أكبر فرق، بين كل عقد الشجرة، بين عدد العقد في اليسار وعدد العقد في اليمين. في IsTilted: شجرة فارغة تُعيد false. إذا كان الفرق في العقدة أكبر من k نُعيد true. وإلا نفحص اليسار ثم اليمين."
+              },
               "origin": "teacher-enrichment"
             }
           ]

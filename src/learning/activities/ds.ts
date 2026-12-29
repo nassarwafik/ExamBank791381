@@ -663,16 +663,18 @@ export function readDsFigure(config: unknown): DsFigure | null {
  *  contain, and the trace of the solution. DS2 adds: `hints` (before the button, one at a time), the structures `after` the run, the
  *  `tests` (an input and what the solution gave for it), the `efficiency` and its reason, common `mistakes`, and an `alternative`.
  *  All optional; every text may hold `code` runs. */
-export type DsSolution = { code?: string; checklist: string[]; trace?: DsTrace; hints?: string[]; after?: DsPanel[]; tests?: { given: string; result: string }[]; efficiency?: string; mistakes?: string[]; alternative?: { why: string; code?: string } };
+/** DS4: `runs` = `code` is a whole program (it holds its own `Main`), so the window opens it in the C# editor too. */
+export type DsSolution = { code?: string; runs?: true; checklist: string[]; trace?: DsTrace; hints?: string[]; after?: DsPanel[]; tests?: { given: string; result: string }[]; efficiency?: string; mistakes?: string[]; alternative?: { why: string; code?: string } };
 /** A whole program of an exam question is longer than a traced one. */
 const SOLUTION_LINES = 160;
-const SOLUTION_KEYS = new Set(["code", "checklist", "trace", "hints", "after", "tests", "efficiency", "mistakes", "alternative"]);
+const SOLUTION_KEYS = new Set(["code", "runs", "checklist", "trace", "hints", "after", "tests", "efficiency", "mistakes", "alternative"]);
 export function readDsSolution(config: unknown): DsSolution | null {
   const c = rec(config ?? {});
   if (Object.keys(c).some(k => !SOLUTION_KEYS.has(k))) return null;
   const code = (v: unknown) => isStr(v) && !!v.trim() && v.split("\n").length <= SOLUTION_LINES;
   const texts = (v: unknown, max: number): v is string[] => Array.isArray(v) && v.length > 0 && v.length <= max && v.every(t => isStr(t) && t.length > 0 && t.length <= 600);
   if (c.code !== undefined && !code(c.code)) return null;
+  if (c.runs !== undefined && (c.runs !== true || !isStr(c.code) || !/\bstatic\s+void\s+Main\s*\(/.test(c.code))) return null;
   const checklist = c.checklist ?? [];
   if (!Array.isArray(checklist) || checklist.length > 12 || !checklist.every(t => isStr(t) && t.length > 0 && t.length <= 400)) return null;
   let trace: DsTrace | undefined;
@@ -693,5 +695,5 @@ export function readDsSolution(config: unknown): DsSolution | null {
     if (!texts([a.why], 1) || (a.code !== undefined && !code(a.code))) return null;
     more.alternative = { why: a.why as string, ...(isStr(a.code) ? { code: a.code } : {}) };
   }
-  return { ...(isStr(c.code) ? { code: c.code } : {}), checklist: checklist as string[], ...(trace ? { trace } : {}), ...more };
+  return { ...(isStr(c.code) ? { code: c.code } : {}), ...(c.runs === true ? { runs: true as const } : {}), checklist: checklist as string[], ...(trace ? { trace } : {}), ...more };
 }

@@ -60,7 +60,8 @@ if (process.argv[1] && process.argv[1].endsWith("prove-bagrut-csharp.mjs")) {
   const { UNITS } = await loadCourse(id);
   const tools = dotnet();
   let ok = 0, bad = 0, random = 0;
-  for (const u of UNITS) for (const l of u.lessons) for (const p of l.pages) for (const b of p.blocks) {
+  for (const u of UNITS) for (const l of u.lessons) for (const p of l.pages) for (const x of p.blocks) {
+    const b = x._program ?? x;   // DS4: a program shown in a «الحل» window keeps its authored block here
     if (b.type !== "code" || b.origin !== "teacher-enrichment" || !("_expect" in b)) continue;
     const r = runProgram(b.code, b._stdin, tools, id);
     const where = u.title + " · " + p.title;
