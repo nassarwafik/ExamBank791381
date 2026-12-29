@@ -9072,9 +9072,2911 @@ const m01: ContentModule = {
    ]
   },
   {
+   "id": "899271d-m01-l95",
+   "title": "بنك التمارين",
+   "order": 9,
+   "pages": [
+    {
+     "id": "899271d-m01-l95-p91",
+     "title": "مبتدئ: مرور على مصفوفة",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 7,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الأول «العمليات التراجعية»"
+     },
+     "learningObjective": "أن تكتب عمليات تراجعية قصيرة تمرّ على مصفوفة من أولها إلى آخرها.",
+     "keywords": [
+      "بنك التمارين",
+      "عدّ",
+      "أصغر قيمة",
+      "بحث"
+     ],
+     "blocks": [
+      {
+       "id": "m01-l95-p91-b01",
+       "type": "callout",
+       "kind": "warning",
+       "title": "كيف تعمل مع البنك؟",
+       "spans": [
+        {
+         "text": "اكتب الحل في دفترك أو في محرّر "
+        },
+        {
+         "text": "C#",
+         "dir": "ltr"
+        },
+        {
+         "text": ". إن توقّفت، خذ تلميحًا واحدًا وحاول من جديد. افتح «الحل» في النهاية فقط. درجة النجاعة "
+        },
+        {
+         "text": "O",
+         "dir": "ltr"
+        },
+        {
+         "text": " تُشرح في الوحدة 2: إن لم تصل إليها بعد، اقرأ عدد الاستدعاءات فقط."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — عدّ القيم الزوجية",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تراجعية تعدّ القيم الزوجية في المصفوفة، من الخلية "
+        },
+        {
+         "text": "i",
+         "dir": "ltr"
+        },
+        {
+         "text": " حتى النهاية. الاستدعاء الأول: "
+        },
+        {
+         "text": "CountEven(A, 0)",
+         "dir": "ltr"
+        },
+        {
+         "text": ". مثال: في "
+        },
+        {
+         "text": "{3, 8, 5, 2}",
+         "dir": "ltr"
+        },
+        {
+         "text": " قيمتان زوجيتان."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int CountEven(int[] A, int i)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b05",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "مصفوفة أعداد صحيحة \u2066A\u2069، قد تكون فارغة، ورقم خلية \u2066i\u2069"
+        ],
+        [
+         "المطلوب",
+         "عدد القيم الزوجية من الخلية \u2066i\u2069 حتى النهاية"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. نقرأ القيم فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: عدّ القيم الزوجية",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "شرط التوقّف: "
+          },
+          {
+           "text": "i",
+           "dir": "ltr"
+          },
+          {
+           "text": " وصلت إلى طول المصفوفة. لا توجد قيم، فنعيد 0."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نحسب في "
+          },
+          {
+           "text": "rest",
+           "dir": "ltr"
+          },
+          {
+           "text": " عدد القيم الزوجية بعد الخلية "
+          },
+          {
+           "text": "i",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كانت "
+          },
+          {
+           "text": "A[i]",
+           "dir": "ltr"
+          },
+          {
+           "text": " زوجية نعيد "
+          },
+          {
+           "text": "rest + 1",
+           "dir": "ltr"
+          },
+          {
+           "text": "، وإلا نعيد "
+          },
+          {
+           "text": "rest",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int CountEven(int[] A, int i)\n{\n    if (i == A.Length) return 0;\n    int rest = CountEven(A, i + 1);\n    if (A[i] % 2 == 0) return rest + 1;\n    return rest;\n}",
+        "trace": {
+         "code": "public static int CountEven(int[] A, int i)\n{\n    if (i == A.Length) return 0;\n    int rest = CountEven(A, i + 1);\n    if (A[i] % 2 == 0) return rest + 1;\n    return rest;\n}",
+         "program": "public static int CountEven(int[] A, int i)\n{\n    if (i == A.Length) return 0;\n    int rest = CountEven(A, i + 1);\n    if (A[i] % 2 == 0) return rest + 1;\n    return rest;\n}\n\nstatic void Main()\n{\n    int[] A = { 3, 8, 5, 2 };\n    Console.Write(CountEven(A, 0));\n}",
+         "given": "المصفوفة `A = {3, 8, 5, 2}`، والاستدعاء `CountEven(A, 0)`.",
+         "out": "2",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            10,
+            "0"
+           ],
+           [
+            13,
+            "1"
+           ],
+           [
+            16,
+            "1"
+           ],
+           [
+            19,
+            "2"
+           ],
+           [
+            22,
+            "2"
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CountEven\` مع \`A = {3, 8, 5, 2}\`، \`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","8","5","2"]}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"0"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`i == A.Length\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountEven\` مع \`A = {3, 8, 5, 2}\`، \`i = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","8","5","2"]}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`i == A.Length\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountEven\` مع \`A = {3, 8, 5, 2}\`، \`i = 2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","8","5","2"]}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"1"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"2"}]]}]},
+{"l":3,"n":"الشرط \`i == A.Length\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountEven\` مع \`A = {3, 8, 5, 2}\`، \`i = 3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","8","5","2"]}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"1"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"2"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"3"}]]}]},
+{"l":3,"n":"الشرط \`i == A.Length\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`CountEven\` مع \`A = {3, 8, 5, 2}\`، \`i = 4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","8","5","2"]}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"1"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"2"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"3"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"4"}]]}]},
+{"l":3,"n":"الشرط \`i == A.Length\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":3,"n":"العملية \`CountEven\` تُعيد \`0\`.","o":0},
+{"l":4,"n":"\`rest = 0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","8","5","2"]}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"1"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"2"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"3"}],["rest",{"t":"v","s":"0"}]]}]},
+{"l":5,"n":"الشرط \`A[i] % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":5,"n":"العملية \`CountEven\` تُعيد \`1\`.","o":0},
+{"l":4,"n":"\`rest = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","8","5","2"]}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"1"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"2"}],["rest",{"t":"v","s":"1"}]]}]},
+{"l":5,"n":"الشرط \`A[i] % 2 == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`CountEven\` تُعيد \`1\`.","o":0},
+{"l":4,"n":"\`rest = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","8","5","2"]}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"1"}],["rest",{"t":"v","s":"1"}]]}]},
+{"l":5,"n":"الشرط \`A[i] % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":5,"n":"العملية \`CountEven\` تُعيد \`2\`.","o":0},
+{"l":4,"n":"\`rest = 2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","8","5","2"]}]]},{"name":"CountEven","vars":[["A",{"t":"arr","items":["3","8","5","2"]}],["i",{"t":"v","s":"0"}],["rest",{"t":"v","s":"2"}]]}]},
+{"l":5,"n":"الشرط \`A[i] % 2 == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`CountEven\` تُعيد \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`2\` (بلا سطر جديد). انتهى التنفيذ.","o":1,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","8","5","2"]}]]}]}
+]`)
+        },
+        "hints": [
+         "إذا لم تبقَ خلايا، كم قيمة زوجية فيها؟",
+         "احسب أولًا كم قيمة زوجية في الخلايا التي بعد `i`.",
+         "الجواب هو ما وجدته في الباقي، أو أكثر منه بواحد: بحسب `A[i]`."
+        ],
+        "efficiency": "`O(n)`: استدعاء لكل خلية واستدعاء لشرط التوقّف، أي `n + 1` استدعاءً، وفي كل واحد عدد ثابت من الخطوات.",
+        "tests": [
+         {
+          "given": "مصفوفة فارغة",
+          "result": "`0`"
+         },
+         {
+          "given": "قيمة واحدة فردية `{7}`",
+          "result": "`0`"
+         },
+         {
+          "given": "`{0, -4}`: صفر وعدد سالب",
+          "result": "`2`"
+         }
+        ],
+        "mistakes": [
+         "شرط التوقّف `i == A.Length - 1`: لا نفحص الخلية الأخيرة.",
+         "نستدعي العملية ولا نحفظ ما تعيده، فيضيع العدد."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: شرط التوقّف: i وصلت إلى طول المصفوفة. لا توجد قيم، فنعيد 0. نحسب في rest عدد القيم الزوجية بعد الخلية i. إذا كانت A[i] زوجية نعيد rest + 1، وإلا نعيد rest."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — أصغر قيمة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تراجعية تعيد أصغر قيمة في المصفوفة، من الخلية "
+        },
+        {
+         "text": "i",
+         "dir": "ltr"
+        },
+        {
+         "text": " حتى النهاية. مثال: في "
+        },
+        {
+         "text": "{6, 2, 9, 4}",
+         "dir": "ltr"
+        },
+        {
+         "text": " أصغر قيمة هي 2."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int MinFrom(int[] A, int i)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "مصفوفة أعداد صحيحة فيها خلية واحدة على الأقل، ورقم خلية \u2066i\u2069 موجود فيها"
+        ],
+        [
+         "المطلوب",
+         "أصغر قيمة من الخلية \u2066i\u2069 حتى النهاية"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b11",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أصغر قيمة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "شرط التوقّف: بقيت خلية واحدة، الأخيرة. قيمتها هي الأصغر."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نحسب في "
+          },
+          {
+           "text": "rest",
+           "dir": "ltr"
+          },
+          {
+           "text": " أصغر قيمة بين الخلايا التي بعد "
+          },
+          {
+           "text": "i",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نقارن "
+          },
+          {
+           "text": "A[i]",
+           "dir": "ltr"
+          },
+          {
+           "text": " مع "
+          },
+          {
+           "text": "rest",
+           "dir": "ltr"
+          },
+          {
+           "text": " ونعيد الأصغر بينهما."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int MinFrom(int[] A, int i)\n{\n    if (i == A.Length - 1) return A[i];\n    int rest = MinFrom(A, i + 1);\n    if (A[i] < rest) return A[i];\n    return rest;\n}",
+        "trace": {
+         "code": "public static int MinFrom(int[] A, int i)\n{\n    if (i == A.Length - 1) return A[i];\n    int rest = MinFrom(A, i + 1);\n    if (A[i] < rest) return A[i];\n    return rest;\n}",
+         "program": "public static int MinFrom(int[] A, int i)\n{\n    if (i == A.Length - 1) return A[i];\n    int rest = MinFrom(A, i + 1);\n    if (A[i] < rest) return A[i];\n    return rest;\n}\n\nstatic void Main()\n{\n    int[] A = { 6, 2, 9, 4 };\n    Console.Write(MinFrom(A, 0));\n}",
+         "given": "المصفوفة `A = {6, 2, 9, 4}`، والاستدعاء `MinFrom(A, 0)`.",
+         "out": "2",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            8,
+            "4"
+           ],
+           [
+            11,
+            "4"
+           ],
+           [
+            14,
+            "2"
+           ],
+           [
+            17,
+            "2"
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`MinFrom\` مع \`A = {6, 2, 9, 4}\`، \`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["6","2","9","4"]}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"0"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`i == A.Length - 1\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`MinFrom\` مع \`A = {6, 2, 9, 4}\`، \`i = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["6","2","9","4"]}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"0"}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`i == A.Length - 1\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`MinFrom\` مع \`A = {6, 2, 9, 4}\`، \`i = 2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["6","2","9","4"]}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"0"}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"1"}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"2"}]]}]},
+{"l":3,"n":"الشرط \`i == A.Length - 1\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`MinFrom\` مع \`A = {6, 2, 9, 4}\`، \`i = 3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["6","2","9","4"]}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"0"}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"1"}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"2"}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"3"}]]}]},
+{"l":3,"n":"الشرط \`i == A.Length - 1\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":3,"n":"العملية \`MinFrom\` تُعيد \`4\`.","o":0},
+{"l":4,"n":"\`rest = 4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["6","2","9","4"]}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"0"}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"1"}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"2"}],["rest",{"t":"v","s":"4"}]]}]},
+{"l":5,"n":"الشرط \`A[i] < rest\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`MinFrom\` تُعيد \`4\`.","o":0},
+{"l":4,"n":"\`rest = 4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["6","2","9","4"]}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"0"}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"1"}],["rest",{"t":"v","s":"4"}]]}]},
+{"l":5,"n":"الشرط \`A[i] < rest\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":5,"n":"العملية \`MinFrom\` تُعيد \`2\`.","o":0},
+{"l":4,"n":"\`rest = 2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["6","2","9","4"]}]]},{"name":"MinFrom","vars":[["A",{"t":"arr","items":["6","2","9","4"]}],["i",{"t":"v","s":"0"}],["rest",{"t":"v","s":"2"}]]}]},
+{"l":5,"n":"الشرط \`A[i] < rest\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`MinFrom\` تُعيد \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`2\` (بلا سطر جديد). انتهى التنفيذ.","o":1,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["6","2","9","4"]}]]}]}
+]`)
+        },
+        "hints": [
+         "في أي مصفوفة تعرف أصغر قيمة بلا مقارنة؟",
+         "افترض أنك تعرف أصغر قيمة بين الخلايا التي بعد `i`. كم مقارنة تبقى؟"
+        ],
+        "efficiency": "`O(n)`: لكل خلية استدعاء واحد ومقارنة واحدة على الأكثر.",
+        "tests": [
+         {
+          "given": "قيمة واحدة `{5}`",
+          "result": "`5`"
+         },
+         {
+          "given": "كل القيم متساوية `{3, 3, 3}`",
+          "result": "`3`"
+         },
+         {
+          "given": "الأصغر في النهاية `{4, 1, -6}`",
+          "result": "`-6`"
+         }
+        ],
+        "mistakes": [
+         "نعيد 0 لمصفوفة فارغة: عندها يصير 0 أصغر من كل القيم الموجبة، والجواب خاطئ.",
+         "نستدعي `MinFrom(A, i + 1)` مرتين، مرة للمقارنة ومرة للإعادة: عدد الاستدعاءات يتضاعف عند كل خلية. احفظ القيمة في `rest`."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: شرط التوقّف: بقيت خلية واحدة، الأخيرة. قيمتها هي الأصغر. نحسب في rest أصغر قيمة بين الخلايا التي بعد i. نقارن A[i] مع rest ونعيد الأصغر بينهما."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b12",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — أين توجد القيمة؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b13",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تراجعية تبحث عن القيمة "
+        },
+        {
+         "text": "k",
+         "dir": "ltr"
+        },
+        {
+         "text": " وتعيد رقم أول خلية توجد فيها. إن لم توجد، تعيد "
+        },
+        {
+         "text": "-1",
+         "dir": "ltr"
+        },
+        {
+         "text": ". الاستدعاء الأول: "
+        },
+        {
+         "text": "IndexOf(A, k, 0)",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b14",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int IndexOf(int[] A, int k, int i)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b15",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "مصفوفة أعداد صحيحة \u2066A\u2069، والقيمة \u2066k\u2069، ورقم الخلية \u2066i\u2069 التي نبدأ منها"
+        ],
+        [
+         "المطلوب",
+         "رقم أول خلية فيها \u2066k\u2069، أو \u2066-1\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p91-b16",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أين توجد القيمة؟",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "شرط توقّف أول: انتهت الخلايا ولم نجد، فنعيد "
+          },
+          {
+           "text": "-1",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "شرط توقّف ثانٍ: القيمة في الخلية "
+          },
+          {
+           "text": "i",
+           "dir": "ltr"
+          },
+          {
+           "text": "، فنعيد "
+          },
+          {
+           "text": "i",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "وإلا نكمل البحث من الخلية التالية ونعيد الجواب كما هو."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int IndexOf(int[] A, int k, int i)\n{\n    if (i == A.Length) return -1;\n    if (A[i] == k) return i;\n    return IndexOf(A, k, i + 1);\n}",
+        "trace": {
+         "code": "public static int IndexOf(int[] A, int k, int i)\n{\n    if (i == A.Length) return -1;\n    if (A[i] == k) return i;\n    return IndexOf(A, k, i + 1);\n}",
+         "program": "public static int IndexOf(int[] A, int k, int i)\n{\n    if (i == A.Length) return -1;\n    if (A[i] == k) return i;\n    return IndexOf(A, k, i + 1);\n}\n\nstatic void Main()\n{\n    int[] A = { 4, 9, 2, 9 };\n    Console.Write(IndexOf(A, 9, 0));\n}",
+         "given": "المصفوفة `A = {4, 9, 2, 9}`، ونبحث عن 9.",
+         "out": "1",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            6,
+            "1"
+           ],
+           [
+            7,
+            "1"
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IndexOf\` مع \`A = {4, 9, 2, 9}\`، \`k = 9\`، \`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","9","2","9"]}]]},{"name":"IndexOf","vars":[["A",{"t":"arr","items":["4","9","2","9"]}],["k",{"t":"v","s":"9"}],["i",{"t":"v","s":"0"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`i == A.Length\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`A[i] == k\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`IndexOf\` مع \`A = {4, 9, 2, 9}\`، \`k = 9\`، \`i = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","9","2","9"]}]]},{"name":"IndexOf","vars":[["A",{"t":"arr","items":["4","9","2","9"]}],["k",{"t":"v","s":"9"}],["i",{"t":"v","s":"0"}]]},{"name":"IndexOf","vars":[["A",{"t":"arr","items":["4","9","2","9"]}],["k",{"t":"v","s":"9"}],["i",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`i == A.Length\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`A[i] == k\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`IndexOf\` تُعيد \`1\`.","o":0},
+{"l":5,"n":"العملية \`IndexOf\` تُعيد \`1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","9","2","9"]}]]},{"name":"IndexOf","vars":[["A",{"t":"arr","items":["4","9","2","9"]}],["k",{"t":"v","s":"9"}],["i",{"t":"v","s":"0"}]]}]},
+{"l":0,"n":"نطبع: \`1\` (بلا سطر جديد). انتهى التنفيذ.","o":1,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","9","2","9"]}]]}]}
+]`)
+        },
+        "hints": [
+         "توجد حالتان نتوقّف فيهما. ما هما؟",
+         "أي حالة نفحص أولًا حتى لا نقرأ خلية غير موجودة؟"
+        ],
+        "efficiency": "`O(n)` في أسوأ حالة، حين لا توجد القيمة ونمرّ على كل الخلايا. في أحسن حالة القيمة في الخلية الأولى: استدعاء واحد.",
+        "tests": [
+         {
+          "given": "مصفوفة فارغة",
+          "result": "`-1`"
+         },
+         {
+          "given": "القيمة غير موجودة: 5 في `{4, 9}`",
+          "result": "`-1`"
+         },
+         {
+          "given": "القيمة في الخلية الأخيرة: 2 في `{4, 9, 2}`",
+          "result": "`2`"
+         }
+        ],
+        "mistakes": [
+         "نقرأ `A[i]` قبل فحص النهاية: خطأ `IndexOutOfRangeException` عندما لا توجد القيمة.",
+         "نعيد `k` بدل `i`: المطلوب رقم الخلية، لا القيمة."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: شرط توقّف أول: انتهت الخلايا ولم نجد، فنعيد -1. شرط توقّف ثانٍ: القيمة في الخلية i، فنعيد i. وإلا نكمل البحث من الخلية التالية ونعيد الجواب كما هو."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m01-l95-p92",
+     "title": "متوسط: مصفوفات ونصوص وأعداد",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 7,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الأول «العمليات التراجعية»"
+     },
+     "learningObjective": "أن تكتب عمليات تراجعية تفحص الجيران، وتبني نصًّا جديدًا، وتجمع النتيجة في بارامتر.",
+     "keywords": [
+      "بنك التمارين",
+      "معدّل",
+      "تناوب",
+      "إدخال بشرط",
+      "عكس عدد"
+     ],
+     "blocks": [
+      {
+       "id": "m01-l95-p92-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — معدّل القيم",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تعيد معدّل قيم المصفوفة. يجب أن يُحسب المجموع بشكل تراجعي. يجوز أن تكتب عملية مساعدة. لمصفوفة فارغة أعد 0."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static double Average(int[] A)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "مصفوفة أعداد صحيحة \u2066A\u2069، قد تكون فارغة"
+        ],
+        [
+         "المطلوب",
+         "معدّل القيم، عدد من نوع \u2066double\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b05",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: معدّل القيم",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "العملية المساعدة "
+          },
+          {
+           "text": "SumFrom",
+           "dir": "ltr"
+          },
+          {
+           "text": " تجمع القيم بشكل تراجعي."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "العملية "
+          },
+          {
+           "text": "Average",
+           "dir": "ltr"
+          },
+          {
+           "text": " ليست تراجعية: تفحص المصفوفة الفارغة، تطلب المجموع، ثم تقسم مرة واحدة."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نحوّل المجموع إلى "
+          },
+          {
+           "text": "double",
+           "dir": "ltr"
+          },
+          {
+           "text": " قبل القسمة، حتى لا يضيع الكسر."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static double Average(int[] A)\n{\n    if (A.Length == 0) return 0;\n    return (double)SumFrom(A, 0) / A.Length;\n}\npublic static int SumFrom(int[] A, int i)\n{\n    if (i == A.Length) return 0;\n    return A[i] + SumFrom(A, i + 1);\n}",
+        "trace": {
+         "code": "public static double Average(int[] A)\n{\n    if (A.Length == 0) return 0;\n    return (double)SumFrom(A, 0) / A.Length;\n}\npublic static int SumFrom(int[] A, int i)\n{\n    if (i == A.Length) return 0;\n    return A[i] + SumFrom(A, i + 1);\n}",
+         "program": "public static double Average(int[] A)\n{\n    if (A.Length == 0) return 0;\n    return (double)SumFrom(A, 0) / A.Length;\n}\npublic static int SumFrom(int[] A, int i)\n{\n    if (i == A.Length) return 0;\n    return A[i] + SumFrom(A, i + 1);\n}\n\nstatic void Main()\n{\n    int[] A = { 4, 7, 8 };\n    Console.Write(Average(A));\n}",
+         "given": "المصفوفة `A = {4, 7, 8}`.",
+         "out": "6.333333333333333",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            10,
+            "0"
+           ],
+           [
+            11,
+            "8"
+           ],
+           [
+            12,
+            "15"
+           ],
+           [
+            13,
+            "19"
+           ],
+           [
+            14,
+            "6.333333333333333"
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Average\` مع \`A = {4, 7, 8}\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"Average","vars":[["A",{"t":"arr","items":["4","7","8"]}]]}],"h":[]},
+{"l":3,"n":"الشرط \`A.Length == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"تبدأ العملية \`SumFrom\` مع \`A = {4, 7, 8}\`، \`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"Average","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"0"}]]}]},
+{"l":8,"n":"الشرط \`i == A.Length\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"تبدأ العملية \`SumFrom\` مع \`A = {4, 7, 8}\`، \`i = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"Average","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"0"}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"1"}]]}]},
+{"l":8,"n":"الشرط \`i == A.Length\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"تبدأ العملية \`SumFrom\` مع \`A = {4, 7, 8}\`، \`i = 2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"Average","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"0"}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"1"}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"2"}]]}]},
+{"l":8,"n":"الشرط \`i == A.Length\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"تبدأ العملية \`SumFrom\` مع \`A = {4, 7, 8}\`، \`i = 3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"Average","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"0"}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"1"}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"2"}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"3"}]]}]},
+{"l":8,"n":"الشرط \`i == A.Length\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"العملية \`SumFrom\` تُعيد \`0\`.","o":0},
+{"l":9,"n":"العملية \`SumFrom\` تُعيد \`8\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"Average","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"0"}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"1"}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"2"}]]}]},
+{"l":9,"n":"العملية \`SumFrom\` تُعيد \`15\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"Average","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"0"}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"1"}]]}]},
+{"l":9,"n":"العملية \`SumFrom\` تُعيد \`19\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"Average","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"SumFrom","vars":[["A",{"t":"arr","items":["4","7","8"]}],["i",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"العملية \`Average\` تُعيد \`6.333333333333333\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","7","8"]}]]},{"name":"Average","vars":[["A",{"t":"arr","items":["4","7","8"]}]]}]},
+{"l":0,"n":"نطبع: \`6.333333333333333\` (بلا سطر جديد). انتهى التنفيذ.","o":17,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["4","7","8"]}]]}]}
+]`)
+        },
+        "hints": [
+         "هل تستطيع أن تعرف معدّل المصفوفة من معدّل بقية المصفوفة فقط؟ ما الذي ينقصك؟",
+         "المجموع سهل بشكل تراجعي. اكتبه في عملية مساعدة.",
+         "القسمة تحدث مرة واحدة فقط، بعد أن ينتهي الجمع."
+        ],
+        "efficiency": "`O(n)`: المجموع يحتاج إلى `n + 1` استدعاءً، والقسمة خطوة واحدة.",
+        "tests": [
+         {
+          "given": "مصفوفة فارغة",
+          "result": "`0`"
+         },
+         {
+          "given": "قيمة واحدة `{6}`",
+          "result": "`6`"
+         },
+         {
+          "given": "`{1, 2}`: معدّل غير صحيح",
+          "result": "`1.5`"
+         }
+        ],
+        "mistakes": [
+         "نقسم في كل استدعاء: لا نحصل على المعدّل.",
+         "نكتب `SumFrom(A, 0) / A.Length` بلا `(double)`: قسمة أعداد صحيحة، والكسر يضيع.",
+         "ننسى المصفوفة الفارغة: قسمة على 0."
+        ],
+        "alternative": {
+         "why": "نجمع في بارامتر أثناء النزول، ونقسم في شرط التوقّف. الاستدعاء الأول: `Average(A, 0, 0)`.",
+         "code": "public static double Average(int[] A, int i, int sum)\n{\n    if (A.Length == 0) return 0;\n    if (i == A.Length) return (double)sum / A.Length;\n    return Average(A, i + 1, sum + A[i]);\n}"
+        }
+       },
+       "fallback": {
+        "text": "حل السؤال: العملية المساعدة SumFrom تجمع القيم بشكل تراجعي. العملية Average ليست تراجعية: تفحص المصفوفة الفارغة، تطلب المجموع، ثم تقسم مرة واحدة. نحوّل المجموع إلى double قبل القسمة، حتى لا يضيع الكسر."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b06",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — هل الإشارات متناوبة؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b07",
+       "type": "text",
+       "spans": [
+        {
+         "text": "مصفوفة «متناوبة» هي مصفوفة يكون فيها كل جارين بإشارتين مختلفتين: أحدهما موجب والآخر سالب. اكتب عملية تراجعية تفحص ذلك من الخلية "
+        },
+        {
+         "text": "i",
+         "dir": "ltr"
+        },
+        {
+         "text": " حتى النهاية. مثال: "
+        },
+        {
+         "text": "{3, -1, 7, -2}",
+         "dir": "ltr"
+        },
+        {
+         "text": " متناوبة، و"
+        },
+        {
+         "text": "{3, -1, -7}",
+         "dir": "ltr"
+        },
+        {
+         "text": " ليست متناوبة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b08",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool Alternates(int[] A, int i)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b09",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "مصفوفة أعداد صحيحة \u2066A\u2069، ورقم خلية \u2066i\u2069"
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 إذا كانت متناوبة من الخلية \u2066i\u2069، وإلا \u2066false\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. الصفر ليس موجبًا ولا سالبًا: إذا كان لأحد الجارين القيمة 0 فالجواب \u2066false\u2069."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b10",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: هل الإشارات متناوبة؟",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "شرط توقّف: لا توجد جارة للخلية "
+          },
+          {
+           "text": "i",
+           "dir": "ltr"
+          },
+          {
+           "text": "، فلا يوجد زوج يخالف الشرط. نعيد "
+          },
+          {
+           "text": "true",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "شرط توقّف: إحدى القيمتين 0، أو للقيمتين الإشارة نفسها. نعيد "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "وإلا نفحص بقية الأزواج من "
+          },
+          {
+           "text": "i + 1",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool Alternates(int[] A, int i)\n{\n    if (i >= A.Length - 1) return true;\n    if (A[i] == 0 || A[i + 1] == 0) return false;\n    if ((A[i] > 0) == (A[i + 1] > 0)) return false;\n    return Alternates(A, i + 1);\n}",
+        "trace": {
+         "code": "public static bool Alternates(int[] A, int i)\n{\n    if (i >= A.Length - 1) return true;\n    if (A[i] == 0 || A[i + 1] == 0) return false;\n    if ((A[i] > 0) == (A[i + 1] > 0)) return false;\n    return Alternates(A, i + 1);\n}",
+         "program": "public static bool Alternates(int[] A, int i)\n{\n    if (i >= A.Length - 1) return true;\n    if (A[i] == 0 || A[i + 1] == 0) return false;\n    if ((A[i] > 0) == (A[i + 1] > 0)) return false;\n    return Alternates(A, i + 1);\n}\n\nstatic void Main()\n{\n    int[] A = { 3, -1, 7, 2 };\n    Console.Write(Alternates(A, 0));\n}",
+         "given": "المصفوفة `A = {3, -1, 7, 2}`.",
+         "out": "False",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            12,
+            "false"
+           ],
+           [
+            13,
+            "false"
+           ],
+           [
+            14,
+            "false"
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Alternates\` مع \`A = {3, -1, 7, 2}\`، \`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}]]},{"name":"Alternates","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}],["i",{"t":"v","s":"0"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`i >= A.Length - 1\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`A[i] == 0 || A[i + 1] == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`(A[i] > 0) == (A[i + 1] > 0)\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Alternates\` مع \`A = {3, -1, 7, 2}\`، \`i = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}]]},{"name":"Alternates","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}],["i",{"t":"v","s":"0"}]]},{"name":"Alternates","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}],["i",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`i >= A.Length - 1\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`A[i] == 0 || A[i + 1] == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`(A[i] > 0) == (A[i + 1] > 0)\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Alternates\` مع \`A = {3, -1, 7, 2}\`، \`i = 2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}]]},{"name":"Alternates","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}],["i",{"t":"v","s":"0"}]]},{"name":"Alternates","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}],["i",{"t":"v","s":"1"}]]},{"name":"Alternates","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}],["i",{"t":"v","s":"2"}]]}]},
+{"l":3,"n":"الشرط \`i >= A.Length - 1\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`A[i] == 0 || A[i + 1] == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`(A[i] > 0) == (A[i + 1] > 0)\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":5,"n":"العملية \`Alternates\` تُعيد \`false\`.","o":0},
+{"l":6,"n":"العملية \`Alternates\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}]]},{"name":"Alternates","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}],["i",{"t":"v","s":"0"}]]},{"name":"Alternates","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}],["i",{"t":"v","s":"1"}]]}]},
+{"l":6,"n":"العملية \`Alternates\` تُعيد \`false\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}]]},{"name":"Alternates","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}],["i",{"t":"v","s":"0"}]]}]},
+{"l":0,"n":"نطبع: \`False\` (بلا سطر جديد). انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["3","-1","7","2"]}]]}]}
+]`)
+        },
+        "hints": [
+         "كم خلية نحتاج حتى يكون هناك جاران؟",
+         "قارن الخلية `i` بجارتها فقط. من يفحص بقية الأزواج؟"
+        ],
+        "efficiency": "`O(n)` في أسوأ حالة: المصفوفة متناوبة، فنفحص كل الأزواج وعددها `n - 1`. نتوقّف قبل ذلك عند أول زوج يخالف الشرط.",
+        "tests": [
+         {
+          "given": "مصفوفة فارغة",
+          "result": "`True`"
+         },
+         {
+          "given": "قيمة واحدة `{-4}`",
+          "result": "`True`"
+         },
+         {
+          "given": "`{5, 0, 5}`: فيها صفر",
+          "result": "`False`"
+         },
+         {
+          "given": "الخلل في آخر زوج `{1, -1, -2}`",
+          "result": "`False`"
+         }
+        ],
+        "mistakes": [
+         "شرط التوقّف `i == A.Length`: نقرأ `A[i + 1]` بعد نهاية المصفوفة.",
+         "نعيد `true` عند أول زوج سليم. زوج سليم واحد لا يكفي، وزوج مخالف واحد يكفي للجواب `false`."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: شرط توقّف: لا توجد جارة للخلية i، فلا يوجد زوج يخالف الشرط. نعيد true. شرط توقّف: إحدى القيمتين 0، أو للقيمتين الإشارة نفسها. نعيد false. وإلا نفحص بقية الأزواج من i + 1."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b11",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — إضافة رمز بعد رمز",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b12",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تراجعية تعيد نصًّا جديدًا: بعد كل ظهور للرمز "
+        },
+        {
+         "text": "ch",
+         "dir": "ltr"
+        },
+        {
+         "text": " يأتي الرمز "
+        },
+        {
+         "text": "extra",
+         "dir": "ltr"
+        },
+        {
+         "text": ". مثال: للنص "
+        },
+        {
+         "text": "banana",
+         "dir": "ltr"
+        },
+        {
+         "text": " والرمز "
+        },
+        {
+         "text": "a",
+         "dir": "ltr"
+        },
+        {
+         "text": " والرمز "
+        },
+        {
+         "text": "*",
+         "dir": "ltr"
+        },
+        {
+         "text": " نحصل على "
+        },
+        {
+         "text": "ba*na*na*",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b13",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static string AddAfter(string str, char ch, char extra)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b14",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "نص \u2066str\u2069، قد يكون فارغًا، والرمزان \u2066ch\u2069 و \u2066extra\u2069"
+        ],
+        [
+         "المطلوب",
+         "نص جديد فيه الرموز المضافة"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تبني نصًّا جديدًا."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b15",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: إضافة رمز بعد رمز",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "شرط التوقّف: نص فارغ، نعيد نصًّا فارغًا."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نحسب في "
+          },
+          {
+           "text": "rest",
+           "dir": "ltr"
+          },
+          {
+           "text": " النتيجة لبقية النص."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نضع الرمز الأول قبل "
+          },
+          {
+           "text": "rest",
+           "dir": "ltr"
+          },
+          {
+           "text": ". إذا كان يساوي "
+          },
+          {
+           "text": "ch",
+           "dir": "ltr"
+          },
+          {
+           "text": " نضع "
+          },
+          {
+           "text": "extra",
+           "dir": "ltr"
+          },
+          {
+           "text": " بينهما."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static string AddAfter(string str, char ch, char extra)\n{\n    if (str == \"\") return \"\";\n    string rest = AddAfter(str.Substring(1), ch, extra);\n    if (str[0] == ch)\n        return str[0].ToString() + extra.ToString() + rest;\n    return str[0].ToString() + rest;\n}",
+        "trace": {
+         "code": "public static string AddAfter(string str, char ch, char extra)\n{\n    if (str == \"\") return \"\";\n    string rest = AddAfter(str.Substring(1), ch, extra);\n    if (str[0] == ch)\n        return str[0].ToString() + extra.ToString() + rest;\n    return str[0].ToString() + rest;\n}",
+         "program": "public static string AddAfter(string str, char ch, char extra)\n{\n    if (str == \"\") return \"\";\n    string rest = AddAfter(str.Substring(1), ch, extra);\n    if (str[0] == ch)\n        return str[0].ToString() + extra.ToString() + rest;\n    return str[0].ToString() + rest;\n}\n\nstatic void Main()\n{\n    Console.Write(AddAfter(\"aba\", 'a', '*'));\n}",
+         "given": "النص `aba`، نضيف `*` بعد كل `a`.",
+         "out": "a*ba*",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            8,
+            "\"\""
+           ],
+           [
+            11,
+            "\"a*\""
+           ],
+           [
+            14,
+            "\"ba*\""
+           ],
+           [
+            17,
+            "\"a*ba*\""
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`AddAfter\` مع \`str = \\"aba\\"\`، \`ch = 'a'\`، \`extra = '*'\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"aba\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`str == \\"\\"\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`AddAfter\` مع \`str = \\"ba\\"\`، \`ch = 'a'\`، \`extra = '*'\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"aba\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"ba\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]}]},
+{"l":3,"n":"الشرط \`str == \\"\\"\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`AddAfter\` مع \`str = \\"a\\"\`، \`ch = 'a'\`، \`extra = '*'\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"aba\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"ba\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"a\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]}]},
+{"l":3,"n":"الشرط \`str == \\"\\"\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`AddAfter\` مع \`str = \\"\\"\`، \`ch = 'a'\`، \`extra = '*'\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"aba\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"ba\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"a\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]}]},
+{"l":3,"n":"الشرط \`str == \\"\\"\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":3,"n":"العملية \`AddAfter\` تُعيد \`\\"\\"\`.","o":0},
+{"l":4,"n":"\`rest = \\"\\"\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"aba\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"ba\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"a\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}],["rest",{"t":"v","s":"\\"\\""}]]}]},
+{"l":5,"n":"الشرط \`str[0] == ch\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`AddAfter\` تُعيد \`\\"a*\\"\`.","o":0},
+{"l":4,"n":"\`rest = \\"a*\\"\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"aba\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}]]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"ba\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}],["rest",{"t":"v","s":"\\"a*\\""}]]}]},
+{"l":5,"n":"الشرط \`str[0] == ch\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"العملية \`AddAfter\` تُعيد \`\\"ba*\\"\`.","o":0},
+{"l":4,"n":"\`rest = \\"ba*\\"\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"AddAfter","vars":[["str",{"t":"v","s":"\\"aba\\""}],["ch",{"t":"v","s":"'a'"}],["extra",{"t":"v","s":"'*'"}],["rest",{"t":"v","s":"\\"ba*\\""}]]}]},
+{"l":5,"n":"الشرط \`str[0] == ch\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`AddAfter\` تُعيد \`\\"a*ba*\\"\`.","o":0},
+{"l":0,"n":"نطبع: \`a*ba*\` (بلا سطر جديد). انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[]}]}
+]`)
+        },
+        "hints": [
+         "ماذا نعيد لنص فارغ؟",
+         "افترض أن بقية النص صارت جاهزة. ما الذي نضعه قبلها؟",
+         "أمام الباقي نضع رمزًا واحدًا أو رمزين، بحسب الرمز الأول."
+        ],
+        "efficiency": "`n + 1` استدعاءً لنص طوله `n`. لكن `Substring` وضمّ النصوص ينسخان رموزًا كثيرة في كل استدعاء، فعدد الخطوات الكلي `O(n²)`.",
+        "tests": [
+         {
+          "given": "نص فارغ",
+          "result": "نص فارغ"
+         },
+         {
+          "given": "`xyz`: الرمز `a` غير موجود",
+          "result": "`xyz`"
+         },
+         {
+          "given": "`aa`: كل الرموز متساوية",
+          "result": "`a*a*`"
+         }
+        ],
+        "mistakes": [
+         "نضيف `extra` إلى `str` ثم نستدعي العملية على النص الجديد: إذا كان `extra` يساوي `ch` لا تتوقّف الاستدعاءات.",
+         "نضع الرمز الأول بعد `rest`: يخرج النص معكوسًا."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: شرط التوقّف: نص فارغ، نعيد نصًّا فارغًا. نحسب في rest النتيجة لبقية النص. نضع الرمز الأول قبل rest. إذا كان يساوي ch نضع extra بينهما."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b16",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — عكس منازل عدد",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b17",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تراجعية تعيد العدد بعد عكس ترتيب منازله. النتيجة تُجمع في البارامتر "
+        },
+        {
+         "text": "result",
+         "dir": "ltr"
+        },
+        {
+         "text": "، والاستدعاء الأول: "
+        },
+        {
+         "text": "ReverseNum(n, 0)",
+         "dir": "ltr"
+        },
+        {
+         "text": ". مثال: للعدد 472 نحصل على 274."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b18",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int ReverseNum(int n, int result)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b19",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "عدد صحيح \u2066n >= 0\u2069 فيه 9 منازل على الأكثر، و\u2066result\u2069 قيمته 0 في الاستدعاء الأول"
+        ],
+        [
+         "المطلوب",
+         "العدد بمنازل معكوسة"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. المعطى عدد، والعملية تعمل على نسخة منه."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p92-b20",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: عكس منازل عدد",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نأخذ من "
+          },
+          {
+           "text": "n",
+           "dir": "ltr"
+          },
+          {
+           "text": " منزلة الآحاد "
+          },
+          {
+           "text": "n % 10",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نضيفها إلى يمين "
+          },
+          {
+           "text": "result",
+           "dir": "ltr"
+          },
+          {
+           "text": ": نضرب "
+          },
+          {
+           "text": "result",
+           "dir": "ltr"
+          },
+          {
+           "text": " في 10 ثم نجمع المنزلة."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نكمل مع "
+          },
+          {
+           "text": "n / 10",
+           "dir": "ltr"
+          },
+          {
+           "text": ". عندما يصير "
+          },
+          {
+           "text": "n",
+           "dir": "ltr"
+          },
+          {
+           "text": " صفرًا تكون النتيجة جاهزة في "
+          },
+          {
+           "text": "result",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int ReverseNum(int n, int result)\n{\n    if (n == 0) return result;\n    return ReverseNum(n / 10, result * 10 + n % 10);\n}",
+        "trace": {
+         "code": "public static int ReverseNum(int n, int result)\n{\n    if (n == 0) return result;\n    return ReverseNum(n / 10, result * 10 + n % 10);\n}",
+         "program": "public static int ReverseNum(int n, int result)\n{\n    if (n == 0) return result;\n    return ReverseNum(n / 10, result * 10 + n % 10);\n}\n\nstatic void Main()\n{\n    Console.Write(ReverseNum(472, 0));\n}",
+         "given": "الاستدعاء `ReverseNum(472, 0)`.",
+         "out": "274",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            8,
+            "274"
+           ],
+           [
+            9,
+            "274"
+           ],
+           [
+            10,
+            "274"
+           ],
+           [
+            11,
+            "274"
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`ReverseNum\` مع \`n = 472\`، \`result = 0\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"472"}],["result",{"t":"v","s":"0"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`n == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`ReverseNum\` مع \`n = 47\`، \`result = 2\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"472"}],["result",{"t":"v","s":"0"}]]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"47"}],["result",{"t":"v","s":"2"}]]}]},
+{"l":3,"n":"الشرط \`n == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`ReverseNum\` مع \`n = 4\`، \`result = 27\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"472"}],["result",{"t":"v","s":"0"}]]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"47"}],["result",{"t":"v","s":"2"}]]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"4"}],["result",{"t":"v","s":"27"}]]}]},
+{"l":3,"n":"الشرط \`n == 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`ReverseNum\` مع \`n = 0\`، \`result = 274\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"472"}],["result",{"t":"v","s":"0"}]]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"47"}],["result",{"t":"v","s":"2"}]]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"4"}],["result",{"t":"v","s":"27"}]]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"0"}],["result",{"t":"v","s":"274"}]]}]},
+{"l":3,"n":"الشرط \`n == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":3,"n":"العملية \`ReverseNum\` تُعيد \`274\`.","o":0},
+{"l":4,"n":"العملية \`ReverseNum\` تُعيد \`274\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"472"}],["result",{"t":"v","s":"0"}]]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"47"}],["result",{"t":"v","s":"2"}]]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"4"}],["result",{"t":"v","s":"27"}]]}]},
+{"l":4,"n":"العملية \`ReverseNum\` تُعيد \`274\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"472"}],["result",{"t":"v","s":"0"}]]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"47"}],["result",{"t":"v","s":"2"}]]}]},
+{"l":4,"n":"العملية \`ReverseNum\` تُعيد \`274\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"ReverseNum","vars":[["n",{"t":"v","s":"472"}],["result",{"t":"v","s":"0"}]]}]},
+{"l":0,"n":"نطبع: \`274\` (بلا سطر جديد). انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[]}]}
+]`)
+        },
+        "hints": [
+         "في `result` العدد 27، ونريد أن نضع بعده المنزلة 4. أي حساب يعطي 274؟",
+         "ما المنزلة التي نأخذها من `n` في كل استدعاء؟ وماذا يبقى منه؟"
+        ],
+        "efficiency": "استدعاء لكل منزلة واستدعاء لشرط التوقّف. عدد المنازل ينمو مثل `log n`، فالنجاعة بالنسبة إلى قيمة العدد `O(log n)`.",
+        "tests": [
+         {
+          "given": "`n = 0`",
+          "result": "`0`"
+         },
+         {
+          "given": "منزلة واحدة: 8",
+          "result": "`8`"
+         },
+         {
+          "given": "`n = 120`: الصفر يصير في اليسار ولا يظهر",
+          "result": "`21`"
+         }
+        ],
+        "mistakes": [
+         "نكتب `result + n % 10` بلا ضرب في 10: نحصل على مجموع المنازل.",
+         "نعيد `n` في شرط التوقّف بدل `result`: الجواب 0 دائمًا."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نأخذ من n منزلة الآحاد n % 10. نضيفها إلى يمين result: نضرب result في 10 ثم نجمع المنزلة. نكمل مع n / 10. عندما يصير n صفرًا تكون النتيجة جاهزة في result."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m01-l95-p93",
+     "title": "متقدّم ومستوى البجروت",
+     "order": 3,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 7,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الأول «العمليات التراجعية»"
+     },
+     "learningObjective": "أن تحلّ مسائل على معطيين معًا، وأن تجمع بين كتابة عمليتين وتحليل عدد الاستدعاءات.",
+     "keywords": [
+      "بنك التمارين",
+      "دمج",
+      "بحث ثنائي",
+      "مستوى البجروت",
+      "تتبّع"
+     ],
+     "blocks": [
+      {
+       "id": "m01-l95-p93-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "أسئلة «مستوى البجروت» كتبناها بأسلوب أسئلة الامتحان. هي "
+        },
+        {
+         "text": "ليست",
+         "style": "strong"
+        },
+        {
+         "text": " أسئلة رسمية."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — دمج نصّين مرتّبين",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "رموز كل نص من النصّين مرتّبة ترتيبًا تصاعديًا. اكتب عملية تراجعية تعيد نصًّا واحدًا مرتّبًا فيه كل الرموز. مثال: من "
+        },
+        {
+         "text": "ace",
+         "dir": "ltr"
+        },
+        {
+         "text": " و "
+        },
+        {
+         "text": "bcz",
+         "dir": "ltr"
+        },
+        {
+         "text": " نحصل على "
+        },
+        {
+         "text": "abccez",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static string Merge(string a, string b)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b05",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "نصّان مرتّبان تصاعديًا، وقد يكون أحدهما أو كلاهما فارغًا"
+        ],
+        [
+         "المطلوب",
+         "نص جديد مرتّب فيه رموز النصّين كلها"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تبني نصًّا جديدًا."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: دمج نصّين مرتّبين",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "شرط توقّف: أحد النصّين فارغ. الجواب هو النص الآخر كما هو."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نقارن الرمز الأول في كل نص. الأصغر بينهما هو أول رمز في النتيجة."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "ندمج ما بقي: النص الذي أخذنا منه بلا رمزه الأول، والنص الآخر كاملًا."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static string Merge(string a, string b)\n{\n    if (a == \"\") return b;\n    if (b == \"\") return a;\n    if (a[0] <= b[0])\n        return a[0].ToString() + Merge(a.Substring(1), b);\n    return b[0].ToString() + Merge(a, b.Substring(1));\n}",
+        "trace": {
+         "code": "public static string Merge(string a, string b)\n{\n    if (a == \"\") return b;\n    if (b == \"\") return a;\n    if (a[0] <= b[0])\n        return a[0].ToString() + Merge(a.Substring(1), b);\n    return b[0].ToString() + Merge(a, b.Substring(1));\n}",
+         "program": "public static string Merge(string a, string b)\n{\n    if (a == \"\") return b;\n    if (b == \"\") return a;\n    if (a[0] <= b[0])\n        return a[0].ToString() + Merge(a.Substring(1), b);\n    return b[0].ToString() + Merge(a, b.Substring(1));\n}\n\nstatic void Main()\n{\n    Console.Write(Merge(\"ac\", \"bcz\"));\n}",
+         "given": "النصّان `ac` و `bcz`.",
+         "out": "abccz",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            14,
+            "\"cz\""
+           ],
+           [
+            15,
+            "\"ccz\""
+           ],
+           [
+            16,
+            "\"bccz\""
+           ],
+           [
+            17,
+            "\"abccz\""
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Merge\` مع \`a = \\"ac\\"\`، \`b = \\"bcz\\"\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"ac\\""}],["b",{"t":"v","s":"\\"bcz\\""}]]}],"h":[]},
+{"l":3,"n":"الشرط \`a == \\"\\"\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`b == \\"\\"\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`a[0] <= b[0]\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Merge\` مع \`a = \\"c\\"\`، \`b = \\"bcz\\"\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"ac\\""}],["b",{"t":"v","s":"\\"bcz\\""}]]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"c\\""}],["b",{"t":"v","s":"\\"bcz\\""}]]}]},
+{"l":3,"n":"الشرط \`a == \\"\\"\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`b == \\"\\"\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`a[0] <= b[0]\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Merge\` مع \`a = \\"c\\"\`، \`b = \\"cz\\"\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"ac\\""}],["b",{"t":"v","s":"\\"bcz\\""}]]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"c\\""}],["b",{"t":"v","s":"\\"bcz\\""}]]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"c\\""}],["b",{"t":"v","s":"\\"cz\\""}]]}]},
+{"l":3,"n":"الشرط \`a == \\"\\"\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`b == \\"\\"\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`a[0] <= b[0]\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Merge\` مع \`a = \\"\\"\`، \`b = \\"cz\\"\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"ac\\""}],["b",{"t":"v","s":"\\"bcz\\""}]]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"c\\""}],["b",{"t":"v","s":"\\"bcz\\""}]]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"c\\""}],["b",{"t":"v","s":"\\"cz\\""}]]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"\\""}],["b",{"t":"v","s":"\\"cz\\""}]]}]},
+{"l":3,"n":"الشرط \`a == \\"\\"\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":3,"n":"العملية \`Merge\` تُعيد \`\\"cz\\"\`.","o":0},
+{"l":6,"n":"العملية \`Merge\` تُعيد \`\\"ccz\\"\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"ac\\""}],["b",{"t":"v","s":"\\"bcz\\""}]]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"c\\""}],["b",{"t":"v","s":"\\"bcz\\""}]]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"c\\""}],["b",{"t":"v","s":"\\"cz\\""}]]}]},
+{"l":7,"n":"العملية \`Merge\` تُعيد \`\\"bccz\\"\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"ac\\""}],["b",{"t":"v","s":"\\"bcz\\""}]]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"c\\""}],["b",{"t":"v","s":"\\"bcz\\""}]]}]},
+{"l":6,"n":"العملية \`Merge\` تُعيد \`\\"abccz\\"\`.","o":0,"f":[{"name":"Main","vars":[]},{"name":"Merge","vars":[["a",{"t":"v","s":"\\"ac\\""}],["b",{"t":"v","s":"\\"bcz\\""}]]}]},
+{"l":0,"n":"نطبع: \`abccz\` (بلا سطر جديد). انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[]}]}
+]`)
+        },
+        "hints": [
+         "أي رمز سيكون الأول في النتيجة؟ بين كم رمز نختار؟",
+         "بعد أن أخذت الرمز الأصغر، من أي نص تحذفه؟ وماذا يحدث للنص الآخر؟",
+         "إذا انتهى أحد النصّين، ما الجواب؟"
+        ],
+        "efficiency": "كل استدعاء يأخذ رمزًا واحدًا، فعدد الاستدعاءات لا يزيد على `n + m + 1` (طولا النصّين `n` و `m`). النسخ في `Substring` يزيد عدد الخطوات الكلي إلى `O((n + m)²)`. دمج مصفوفتين بإندكسين، في الوحدة 2، يحتاج إلى `O(n + m)` فقط.",
+        "tests": [
+         {
+          "given": "نصّان فارغان",
+          "result": "نص فارغ"
+         },
+         {
+          "given": "`a` فارغ و `b` هو `xy`",
+          "result": "`xy`"
+         },
+         {
+          "given": "رموز متساوية: `aa` و `a`",
+          "result": "`aaa`"
+         }
+        ],
+        "mistakes": [
+         "عند التساوي نأخذ الرمزين ونكتب واحدًا فقط: يضيع رمز.",
+         "نقرأ `a[0]` قبل أن نفحص هل النص فارغ: خطأ وقت التشغيل."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: شرط توقّف: أحد النصّين فارغ. الجواب هو النص الآخر كما هو. نقارن الرمز الأول في كل نص. الأصغر بينهما هو أول رمز في النتيجة. ندمج ما بقي: النص الذي أخذنا منه بلا رمزه الأول، والنص الآخر كاملًا."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — بحث يقسم المجال",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "المصفوفة مرتّبة ترتيبًا تصاعديًا. اكتب عملية تراجعية تبحث عن "
+        },
+        {
+         "text": "k",
+         "dir": "ltr"
+        },
+        {
+         "text": " في المجال من "
+        },
+        {
+         "text": "s",
+         "dir": "ltr"
+        },
+        {
+         "text": " إلى "
+        },
+        {
+         "text": "e",
+         "dir": "ltr"
+        },
+        {
+         "text": ". في كل استدعاء افحص الخلية الوسطى، ثم أكمل في نصف واحد فقط."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int Find(int[] A, int k, int s, int e)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "مصفوفة مرتّبة تصاعديًا، القيمة \u2066k\u2069، وبداية المجال ونهايته"
+        ],
+        [
+         "المطلوب",
+         "رقم خلية فيها \u2066k\u2069، أو \u2066-1\u2069"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b11",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: بحث يقسم المجال",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "شرط توقّف: "
+          },
+          {
+           "text": "s > e",
+           "dir": "ltr"
+          },
+          {
+           "text": ". المجال فارغ والقيمة غير موجودة."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نفحص الخلية الوسطى. إذا كانت القيمة فيها نعيد رقمها."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كانت القيمة الوسطى أصغر من "
+          },
+          {
+           "text": "k",
+           "dir": "ltr"
+          },
+          {
+           "text": " نكمل في النصف الأيمن من "
+          },
+          {
+           "text": "m + 1",
+           "dir": "ltr"
+          },
+          {
+           "text": "، وإلا في النصف الأيسر حتى "
+          },
+          {
+           "text": "m - 1",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int Find(int[] A, int k, int s, int e)\n{\n    if (s > e) return -1;\n    int m = (s + e) / 2;\n    if (A[m] == k) return m;\n    if (A[m] < k) return Find(A, k, m + 1, e);\n    return Find(A, k, s, m - 1);\n}",
+        "trace": {
+         "code": "public static int Find(int[] A, int k, int s, int e)\n{\n    if (s > e) return -1;\n    int m = (s + e) / 2;\n    if (A[m] == k) return m;\n    if (A[m] < k) return Find(A, k, m + 1, e);\n    return Find(A, k, s, m - 1);\n}",
+         "program": "public static int Find(int[] A, int k, int s, int e)\n{\n    if (s > e) return -1;\n    int m = (s + e) / 2;\n    if (A[m] == k) return m;\n    if (A[m] < k) return Find(A, k, m + 1, e);\n    return Find(A, k, s, m - 1);\n}\n\nstatic void Main()\n{\n    int[] A = { 2, 5, 8, 12, 20, 31 };\n    Console.Write(Find(A, 20, 0, 5));\n}",
+         "given": "المصفوفة `A = {2, 5, 8, 12, 20, 31}`، ونبحث عن 20.",
+         "out": "4",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           null,
+           null,
+           null,
+           [
+            1,
+            2
+           ],
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            9,
+            "4"
+           ],
+           [
+            10,
+            "4"
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Find\` مع \`A = {2, 5, 8, 12, 20, 31}\`، \`k = 20\`، \`s = 0\`، \`e = 5\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}]]},{"name":"Find","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}],["k",{"t":"v","s":"20"}],["s",{"t":"v","s":"0"}],["e",{"t":"v","s":"5"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`s > e\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"\`m = 2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}]]},{"name":"Find","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}],["k",{"t":"v","s":"20"}],["s",{"t":"v","s":"0"}],["e",{"t":"v","s":"5"}],["m",{"t":"v","s":"2"}]]}]},
+{"l":5,"n":"الشرط \`A[m] == k\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"الشرط \`A[m] < k\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Find\` مع \`A = {2, 5, 8, 12, 20, 31}\`، \`k = 20\`، \`s = 3\`، \`e = 5\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}]]},{"name":"Find","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}],["k",{"t":"v","s":"20"}],["s",{"t":"v","s":"0"}],["e",{"t":"v","s":"5"}],["m",{"t":"v","s":"2"}]]},{"name":"Find","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}],["k",{"t":"v","s":"20"}],["s",{"t":"v","s":"3"}],["e",{"t":"v","s":"5"}]]}]},
+{"l":3,"n":"الشرط \`s > e\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"\`m = 4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}]]},{"name":"Find","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}],["k",{"t":"v","s":"20"}],["s",{"t":"v","s":"0"}],["e",{"t":"v","s":"5"}],["m",{"t":"v","s":"2"}]]},{"name":"Find","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}],["k",{"t":"v","s":"20"}],["s",{"t":"v","s":"3"}],["e",{"t":"v","s":"5"}],["m",{"t":"v","s":"4"}]]}]},
+{"l":5,"n":"الشرط \`A[m] == k\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":5,"n":"العملية \`Find\` تُعيد \`4\`.","o":0},
+{"l":6,"n":"العملية \`Find\` تُعيد \`4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}]]},{"name":"Find","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}],["k",{"t":"v","s":"20"}],["s",{"t":"v","s":"0"}],["e",{"t":"v","s":"5"}],["m",{"t":"v","s":"2"}]]}]},
+{"l":0,"n":"نطبع: \`4\` (بلا سطر جديد). انتهى التنفيذ.","o":1,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","5","8","12","20","31"]}]]}]}
+]`)
+        },
+        "hints": [
+         "كيف يبدو المجال عندما لا تبقى فيه خلايا؟ ما العلاقة بين `s` و `e`؟",
+         "القيمة الوسطى أصغر من `k`. أي نصف لا يمكن أن توجد فيه `k`؟",
+         "الخلية الوسطى فُحصت، فلا تُدخلها في المجال الجديد."
+        ],
+        "efficiency": "`O(log n)`: كل استدعاء يحذف نصف المجال على الأقل. لمصفوفة طولها 1000 تكفي 10 استدعاءات تفحص خلية، ومعها استدعاء أخير إذا لم توجد القيمة.",
+        "tests": [
+         {
+          "given": "مصفوفة فارغة: `Find(A, 3, 0, -1)`",
+          "result": "`-1`"
+         },
+         {
+          "given": "القيمة في الخلية الأولى: 2 في `{2, 5, 8}`",
+          "result": "`0`"
+         },
+         {
+          "given": "القيمة غير موجودة: 6 في `{2, 5, 8}`",
+          "result": "`-1`"
+         }
+        ],
+        "mistakes": [
+         "نكمل من `m` بدل `m + 1`: مع مجال من خليتين يبقى المجال كما هو، ولا تتوقّف الاستدعاءات.",
+         "نستعمل العملية على مصفوفة غير مرتّبة: قد نحذف النصف الذي توجد فيه القيمة.",
+         "نستدعي العملية على النصفين معًا: الجواب صحيح، لكن النجاعة تعود إلى `O(n)`."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: شرط توقّف: s > e. المجال فارغ والقيمة غير موجودة. نفحص الخلية الوسطى. إذا كانت القيمة فيها نعيد رقمها. إذا كانت القيمة الوسطى أصغر من k نكمل في النصف الأيمن من m + 1، وإلا في النصف الأيسر حتى m - 1."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b12",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — أعداد صاعدة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b13",
+       "type": "text",
+       "spans": [
+        {
+         "text": "عدد طبيعي هو «صاعد» إذا كانت كل منزلة فيه أكبر من المنزلة التي على يسارها. مثال: 1359 صاعد، و 1339 ليس صاعدًا، وعدد من منزلة واحدة صاعد. (أ) اكتب عملية تراجعية "
+        },
+        {
+         "text": "IsRising",
+         "dir": "ltr"
+        },
+        {
+         "text": " تفحص هل العدد صاعد. (ب) اكتب عملية تراجعية "
+        },
+        {
+         "text": "CountRising",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعدّ الأعداد الصاعدة في مصفوفة من الخلية "
+        },
+        {
+         "text": "i",
+         "dir": "ltr"
+        },
+        {
+         "text": " حتى النهاية، واستعمل فيها العملية من البند (أ). (ج) ما أكبر عدد من المنازل يمكن أن يكون في عدد صاعد أكبر من 0؟ علّل."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b14",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool IsRising(int n)\npublic static int CountRising(int[] A, int i)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b15",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "(أ) عدد صحيح \u2066n >= 0\u2069. (ب) مصفوفة أعداد صحيحة غير سالبة ورقم خلية"
+        ],
+        [
+         "المطلوب",
+         "(أ) \u2066true\u2069 أو \u2066false\u2069. (ب) عدد الأعداد الصاعدة"
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b16",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أعداد صاعدة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "(أ) شرط توقّف: منزلة واحدة، نعيد "
+          },
+          {
+           "text": "true",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "(أ) نقارن منزلة الآحاد "
+          },
+          {
+           "text": "n % 10",
+           "dir": "ltr"
+          },
+          {
+           "text": " بالتي على يسارها "
+          },
+          {
+           "text": "n / 10 % 10",
+           "dir": "ltr"
+          },
+          {
+           "text": ". إذا لم تكن أكبر منها نعيد "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": "، وإلا نفحص "
+          },
+          {
+           "text": "n / 10",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "(ب) نحسب عدد الأعداد الصاعدة في بقية المصفوفة، ونضيف 1 إذا أعادت "
+          },
+          {
+           "text": "IsRising(A[i])",
+           "dir": "ltr"
+          },
+          {
+           "text": " القيمة "
+          },
+          {
+           "text": "true",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "(ج) المنازل كلها مختلفة وتكبر من اليسار إلى اليمين. الرقم 0 لا يمكن أن يكون في اليسار، فتبقى الأرقام من 1 إلى 9: تسع منازل، والعدد هو 123456789."
+          }
+         ]
+        }
+       ],
+       "result": [
+        {
+         "text": "البند (ج): 9 منازل."
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool IsRising(int n)\n{\n    if (n < 10) return true;\n    if (n % 10 <= n / 10 % 10) return false;\n    return IsRising(n / 10);\n}\npublic static int CountRising(int[] A, int i)\n{\n    if (i == A.Length) return 0;\n    int rest = CountRising(A, i + 1);\n    if (IsRising(A[i])) return rest + 1;\n    return rest;\n}",
+        "checklist": [
+         "عملية منفصلة لكل بند، والثانية تستدعي الأولى.",
+         "المقارنة `<=`: منزلتان متساويتان تخالفان التعريف.",
+         "شرط توقّف يعمل لمصفوفة فارغة."
+        ],
+        "trace": {
+         "code": "public static bool IsRising(int n)\n{\n    if (n < 10) return true;\n    if (n % 10 <= n / 10 % 10) return false;\n    return IsRising(n / 10);\n}\npublic static int CountRising(int[] A, int i)\n{\n    if (i == A.Length) return 0;\n    int rest = CountRising(A, i + 1);\n    if (IsRising(A[i])) return rest + 1;\n    return rest;\n}",
+         "program": "public static bool IsRising(int n)\n{\n    if (n < 10) return true;\n    if (n % 10 <= n / 10 % 10) return false;\n    return IsRising(n / 10);\n}\npublic static int CountRising(int[] A, int i)\n{\n    if (i == A.Length) return 0;\n    int rest = CountRising(A, i + 1);\n    if (IsRising(A[i])) return rest + 1;\n    return rest;\n}\n\nstatic void Main()\n{\n    int[] A = { 135, 40, 7 };\n    Console.Write(CountRising(A, 0));\n}",
+         "given": "المصفوفة `A = {135, 40, 7}`.",
+         "out": "2",
+         "flow": {
+          "calls": [
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           [
+            1,
+            2,
+            3,
+            4,
+            6
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            3,
+            4
+           ],
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            1,
+            2,
+            3,
+            7
+           ],
+           null,
+           null,
+           null,
+           [
+            1,
+            2,
+            3
+           ],
+           null,
+           [
+            1,
+            2
+           ],
+           [
+            1,
+            2,
+            8
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            8,
+            9
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            8,
+            9,
+            10
+           ],
+           null,
+           null,
+           [
+            1,
+            2,
+            8,
+            9
+           ],
+           [
+            1,
+            2,
+            8
+           ],
+           [
+            1,
+            2
+           ],
+           null,
+           [
+            1
+           ]
+          ],
+          "returns": [
+           [
+            8,
+            "0"
+           ],
+           [
+            12,
+            "true"
+           ],
+           [
+            14,
+            "1"
+           ],
+           [
+            19,
+            "false"
+           ],
+           [
+            21,
+            "1"
+           ],
+           [
+            31,
+            "true"
+           ],
+           [
+            32,
+            "true"
+           ],
+           [
+            33,
+            "true"
+           ],
+           [
+            35,
+            "2"
+           ]
+          ]
+         },
+         "steps": JSON.parse(`[
+{"l":7,"n":"تبدأ العملية \`CountRising\` مع \`A = {135, 40, 7}\`، \`i = 0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}]]}],"h":[]},
+{"l":9,"n":"الشرط \`i == A.Length\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`CountRising\` مع \`A = {135, 40, 7}\`، \`i = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"1"}]]}]},
+{"l":9,"n":"الشرط \`i == A.Length\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`CountRising\` مع \`A = {135, 40, 7}\`، \`i = 2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"1"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"2"}]]}]},
+{"l":9,"n":"الشرط \`i == A.Length\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`CountRising\` مع \`A = {135, 40, 7}\`، \`i = 3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"1"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"2"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"3"}]]}]},
+{"l":9,"n":"الشرط \`i == A.Length\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"العملية \`CountRising\` تُعيد \`0\`.","o":0},
+{"l":10,"n":"\`rest = 0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"1"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"2"}],["rest",{"t":"v","s":"0"}]]}]},
+{"l":1,"n":"تبدأ العملية \`IsRising\` مع \`n = 7\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"1"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"2"}],["rest",{"t":"v","s":"0"}]]},{"name":"IsRising","vars":[["n",{"t":"v","s":"7"}]]}]},
+{"l":3,"n":"الشرط \`n < 10\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":3,"n":"العملية \`IsRising\` تُعيد \`true\`.","o":0},
+{"l":11,"n":"الشرط \`IsRising(A[i])\` صحيح: ننفّذ ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"1"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"2"}],["rest",{"t":"v","s":"0"}]]}]},
+{"l":11,"n":"العملية \`CountRising\` تُعيد \`1\`.","o":0},
+{"l":10,"n":"\`rest = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"1"}],["rest",{"t":"v","s":"1"}]]}]},
+{"l":1,"n":"تبدأ العملية \`IsRising\` مع \`n = 40\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"1"}],["rest",{"t":"v","s":"1"}]]},{"name":"IsRising","vars":[["n",{"t":"v","s":"40"}]]}]},
+{"l":3,"n":"الشرط \`n < 10\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`n % 10 <= n / 10 % 10\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`IsRising\` تُعيد \`false\`.","o":0},
+{"l":11,"n":"الشرط \`IsRising(A[i])\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"1"}],["rest",{"t":"v","s":"1"}]]}]},
+{"l":12,"n":"العملية \`CountRising\` تُعيد \`1\`.","o":0},
+{"l":10,"n":"\`rest = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}],["rest",{"t":"v","s":"1"}]]}]},
+{"l":1,"n":"تبدأ العملية \`IsRising\` مع \`n = 135\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}],["rest",{"t":"v","s":"1"}]]},{"name":"IsRising","vars":[["n",{"t":"v","s":"135"}]]}]},
+{"l":3,"n":"الشرط \`n < 10\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`n % 10 <= n / 10 % 10\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`IsRising\` مع \`n = 13\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}],["rest",{"t":"v","s":"1"}]]},{"name":"IsRising","vars":[["n",{"t":"v","s":"135"}]]},{"name":"IsRising","vars":[["n",{"t":"v","s":"13"}]]}]},
+{"l":3,"n":"الشرط \`n < 10\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":4,"n":"الشرط \`n % 10 <= n / 10 % 10\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`IsRising\` مع \`n = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}],["rest",{"t":"v","s":"1"}]]},{"name":"IsRising","vars":[["n",{"t":"v","s":"135"}]]},{"name":"IsRising","vars":[["n",{"t":"v","s":"13"}]]},{"name":"IsRising","vars":[["n",{"t":"v","s":"1"}]]}]},
+{"l":3,"n":"الشرط \`n < 10\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":3,"n":"العملية \`IsRising\` تُعيد \`true\`.","o":0},
+{"l":5,"n":"العملية \`IsRising\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}],["rest",{"t":"v","s":"1"}]]},{"name":"IsRising","vars":[["n",{"t":"v","s":"135"}]]},{"name":"IsRising","vars":[["n",{"t":"v","s":"13"}]]}]},
+{"l":5,"n":"العملية \`IsRising\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}],["rest",{"t":"v","s":"1"}]]},{"name":"IsRising","vars":[["n",{"t":"v","s":"135"}]]}]},
+{"l":11,"n":"الشرط \`IsRising(A[i])\` صحيح: ننفّذ ما بعد \`if\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]},{"name":"CountRising","vars":[["A",{"t":"arr","items":["135","40","7"]}],["i",{"t":"v","s":"0"}],["rest",{"t":"v","s":"1"}]]}]},
+{"l":11,"n":"العملية \`CountRising\` تُعيد \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`2\` (بلا سطر جديد). انتهى التنفيذ.","o":1,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["135","40","7"]}]]}]}
+]`)
+        },
+        "hints": [
+         "كيف تصل إلى منزلة الآحاد؟ وكيف تصل إلى المنزلة التي على يسارها؟",
+         "في البند (ب) لا تفحص منازل. اسأل العملية الأولى عن كل خلية.",
+         "في البند (ج): كم رقمًا مختلفًا يمكن أن يظهر؟ وهل يمكن أن يبدأ العدد بالرقم 0؟"
+        ],
+        "efficiency": "في `IsRising` استدعاء لكل منزلة على الأكثر. في عدد من نوع `int` لا يوجد أكثر من 10 منازل، فالعمل على كل خلية ثابت، والعملية `CountRising` نجاعتها `O(n)` حيث `n` طول المصفوفة.",
+        "tests": [
+         {
+          "given": "مصفوفة فارغة",
+          "result": "`0`"
+         },
+         {
+          "given": "منزلتان متساويتان: `IsRising(1339)`",
+          "result": "`False`"
+         },
+         {
+          "given": "`IsRising(0)`",
+          "result": "`True`"
+         },
+         {
+          "given": "كل الأعداد صاعدة `{5, 12, 789}`",
+          "result": "`3`"
+         }
+        ],
+        "mistakes": [
+         "نكتب `n / 10` بدل `n / 10 % 10`: نقارن منزلة بعدد كامل.",
+         "نكتب فحص المنازل من جديد داخل `CountRising` بدل استدعاء `IsRising`."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: (أ) شرط توقّف: منزلة واحدة، نعيد true. (أ) نقارن منزلة الآحاد n % 10 بالتي على يسارها n / 10 % 10. إذا لم تكن أكبر منها نعيد false، وإلا نفحص n / 10. (ب) نحسب عدد الأعداد الصاعدة في بقية المصفوفة، ونضيف 1 إذا أعادت IsRising(A[i]) القيمة true. (ج) المنازل كلها مختلفة وتكبر من اليسار إلى اليمين. الرقم 0 لا يمكن أن يكون في اليسار، فتبقى الأرقام من 1 إلى 9: تسع منازل، والعدد هو 123456789."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b17",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — تتبّع: ماذا تفعل العملية؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b18",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اقرأ العملية "
+        },
+        {
+         "text": "Secret",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم أجب عن الأسئلة الثلاثة. الاستدعاء الأول دائمًا "
+        },
+        {
+         "text": "Secret(A, 0, A.Length - 1)",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b19",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int Secret(int[] A, int s, int e)\n{\n    if (s > e) return 0;\n    if (A[s] == A[e])\n        return Secret(A, s + 1, e - 1);\n    return 1 + Secret(A, s + 1, e - 1);\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b20",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "ماذا يعيد الاستدعاء الأول للمصفوفة \u2066A = {4, 1, 6, 1, 9, 4}\u2069؟",
+        "answer": "2",
+        "feedback": {
+         "explanation": "الأزواج: 4 مع 4 متساويان. 1 مع 9 مختلفان، نضيف 1. 6 مع 1 مختلفان، نضيف 1. المجموع 2.",
+         "hints": [
+          "اكتب الأزواج التي تقارنها العملية: الأولى مع الأخيرة، ثم الثانية مع التي قبل الأخيرة.",
+          "متى يزيد الجواب بواحد؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b21",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "كم مرة تُستدعى \u2066Secret\u2069 للمصفوفة نفسها، مع الاستدعاء الأول؟",
+        "answer": "4",
+        "feedback": {
+         "explanation": "ثلاثة أزواج، ثم استدعاء أخير فيه \u2066s = 3\u2069 و \u2066e = 2\u2069 ويتحقّق شرط التوقّف.",
+         "hints": [
+          "كم زوجًا في مصفوفة من 6 خلايا؟ وماذا يحدث بعد الزوج الأخير؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m01-l95-p93-b22",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "متى تعيد \u2066Secret\u2069 القيمة 0؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "عندما تكون المصفوفة مرتّبة"
+         },
+         {
+          "id": "o2",
+          "text": "عندما تكون كل القيم متساوية فقط"
+         },
+         {
+          "id": "o3",
+          "text": "عندما لا توجد في المصفوفة قيمة تتكرّر"
+         },
+         {
+          "id": "o4",
+          "text": "عندما تُقرأ المصفوفة من الجهتين بالقيم نفسها",
+          "correct": true
+         }
+        ],
+        "feedback": {
+         "explanation": "العملية تعدّ الأزواج المختلفة بين الطرفين. النتيجة 0 تعني أن كل زوج متساوٍ، مثل \u2066{1, 2, 1}\u2069. هذه المصفوفة ليست مرتّبة، وقيمها ليست كلها متساوية، وفيها قيمة تتكرّر، ومع ذلك النتيجة 0."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "899271d-m01-l06",
    "title": "أسئلة وتمارين",
-   "order": 9,
+   "order": 10,
    "pages": [
     {
      "id": "899271d-m01-l06-p01",

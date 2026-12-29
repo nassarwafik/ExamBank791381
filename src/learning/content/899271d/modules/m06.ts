@@ -9663,9 +9663,2871 @@ const m06: ContentModule = {
    ]
   },
   {
+   "id": "899271d-m06-l95",
+   "title": "بنك التمارين",
+   "order": 9,
+   "pages": [
+    {
+     "id": "899271d-m06-l95-p91",
+     "title": "مبتدئ",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تكتب عمليات قصيرة تعدّ وتبحث وتفحص شرطًا على كل خلية.",
+     "keywords": [
+      "بنك التمارين",
+      "عدّ",
+      "أصغر ورقة",
+      "ابن واحد"
+     ],
+     "blocks": [
+      {
+       "id": "m06-l95-p91-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب كل حل في دفترك أو في محرر C# أولًا. إذا توقّفت، افتح تلميحًا "
+        },
+        {
+         "text": "واحدًا",
+         "style": "strong"
+        },
+        {
+         "text": " وجرّب من جديد قبل أن تفتح الحل."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — كم مرة تظهر القيمة؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تتلقّى شجرة ثنائية وقيمة "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": "، وتعيد عدد الخلايا التي قيمتها "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int CountValue(BinNode<int> bt, int x)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b05",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية \u2066bt\u2069 (قد تكون فارغة) وعدد صحيح \u2066x\u2069."
+        ],
+        [
+         "المطلوب",
+         "عدد الخلايا التي قيمتها \u2066x\u2069. إذا لم تظهر القيمة: 0."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b06",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           4,
+           [
+            7,
+            4,
+            2
+           ],
+           [
+            4,
+            null,
+            9
+           ]
+          ],
+          "label": "للقيمة \u2066x = 4\u2069 الجواب 3",
+          "hi": [
+           "",
+           "LL",
+           "R"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (للقيمة \u2066x = 4\u2069 الجواب 3)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b07",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: كم مرة تظهر القيمة؟",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الشجرة الفارغة تعيد 0."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نجمع عدد مرات الظهور في الجهتين."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كانت قيمة الخلية الحالية "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " نضيف 1."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "نكمل إلى الأبناء حتى إذا وجدنا القيمة، لأنّنا نعدّ ولا نبحث فقط."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int CountValue(BinNode<int> bt, int x)\n{\n    if (bt == null)\n        return 0;\n    int count = CountValue(bt.GetLeft(), x) + CountValue(bt.GetRight(), x);\n    if (bt.GetValue() == x)\n        count++;\n    return count;\n}",
+        "hints": [
+         "ماذا تعيد العملية لشجرة فارغة؟",
+         "كل خلية تجمع ما يعيده ابناها. ماذا تضيف هي، ومتى؟",
+         "هل تتوقّف حين تجد القيمة؟ قد تظهر مرة أخرى تحتها."
+        ],
+        "efficiency": "`O(n)`: كل خلية تُفحص مرة واحدة، حتى إذا وجدنا القيمة في الجذر.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "`0`"
+         },
+         {
+          "given": "القيمة غير موجودة: `x = 10`",
+          "result": "`0`"
+         },
+         {
+          "given": "ثلاث خلايا قيمتها كلها 6، و `x = 6`",
+          "result": "`3`"
+         }
+        ],
+        "mistakes": [
+         "كتابة `return 1;` عند أول ظهور: نخسر كل ما تحت الخلية."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الشجرة الفارغة تعيد 0. نجمع عدد مرات الظهور في الجهتين. إذا كانت قيمة الخلية الحالية x نضيف 1. نكمل إلى الأبناء حتى إذا وجدنا القيمة، لأنّنا نعدّ ولا نبحث فقط."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b08",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — أصغر ورقة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b09",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تتلقّى شجرة ثنائية "
+        },
+        {
+         "text": "غير فارغة",
+         "style": "strong"
+        },
+        {
+         "text": " وتعيد أصغر قيمة من بين قيم "
+        },
+        {
+         "text": "الأوراق",
+         "style": "strong"
+        },
+        {
+         "text": " فقط."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b10",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int MinLeaf(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b11",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية \u2066bt\u2069 غير فارغة."
+        ],
+        [
+         "المطلوب",
+         "أصغر قيمة مخزّنة في ورقة."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b12",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           2,
+           [
+            9,
+            6,
+            null
+           ],
+           [
+            1,
+            8,
+            5
+           ]
+          ],
+          "label": "الأوراق 6 و8 و5: الجواب 5. الخلية 1 ليست ورقة",
+          "hi": [
+           "LL",
+           "RL",
+           "RR"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (الأوراق 6 و8 و5: الجواب 5. الخلية 1 ليست ورقة)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b13",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: أصغر ورقة",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الورقة تعيد قيمتها: هذا شرط التوقّف."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "خلية لها ابن واحد: الجواب هو جواب هذا الابن."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "خلية لها ابنان: الجواب هو الأصغر من بين جوابي الجهتين."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "لا نستدعي العملية أبدًا على "
+          },
+          {
+           "text": "null",
+           "dir": "ltr"
+          },
+          {
+           "text": "، لأنّ الشجرة الفارغة ليس فيها ورقة."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int MinLeaf(BinNode<int> bt)\n{\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue();\n    if (!bt.HasLeft())\n        return MinLeaf(bt.GetRight());\n    if (!bt.HasRight())\n        return MinLeaf(bt.GetLeft());\n    return Math.Min(MinLeaf(bt.GetLeft()), MinLeaf(bt.GetRight()));\n}",
+        "hints": [
+         "ما الجواب إذا كان الجذر نفسه ورقة؟",
+         "إذا كان للخلية ابن واحد فقط، من أين يأتي الجواب؟",
+         "هناك أربع حالات: ورقة، ابن أيمن فقط، ابن أيسر فقط، ابنان."
+        ],
+        "efficiency": "`O(n)`: يجب أن نصل إلى كل ورقة، وللوصول إليها نمرّ على كل الخلايا.",
+        "tests": [
+         {
+          "given": "خلية واحدة قيمتها 7",
+          "result": "`7`"
+         },
+         {
+          "given": "شجرة مائلة: 1 ثم 3 ثم 9، والورقة 9",
+          "result": "`9`"
+         },
+         {
+          "given": "الأوراق سالبة: `-2` و `-6`",
+          "result": "`-6`"
+         }
+        ],
+        "mistakes": [
+         "إعادة 0 للشجرة الفارغة: يصير 0 أصغر من كل ورقة موجبة، فيخرج جواب غير موجود في الشجرة.",
+         "مقارنة قيمة الأب أيضًا: المطلوب الأوراق فقط."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الورقة تعيد قيمتها: هذا شرط التوقّف. خلية لها ابن واحد: الجواب هو جواب هذا الابن. خلية لها ابنان: الجواب هو الأصغر من بين جوابي الجهتين. لا نستدعي العملية أبدًا على null، لأنّ الشجرة الفارغة ليس فيها ورقة."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b14",
+       "type": "heading",
+       "level": 3,
+       "text": "مبتدئ — لا أحد له ابن واحد",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b15",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تفحص هل كل خلية في الشجرة هي ورقة أو لها ابنان. إذا وُجدت خلية لها ابن واحد فقط تعيد العملية "
+        },
+        {
+         "text": "false",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b16",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool NoSingleChild(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b17",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية \u2066bt\u2069 (قد تكون فارغة)."
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 إذا لم توجد خلية لها ابن واحد فقط. للشجرة الفارغة \u2066true\u2069."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b18",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "مثالان",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           5,
+           3,
+           [
+            7,
+            6,
+            8
+           ]
+          ],
+          "label": "الجواب \u2066true\u2069"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           5,
+           3,
+           [
+            7,
+            null,
+            8
+           ]
+          ],
+          "label": "الجواب \u2066false\u2069 بسبب الخلية 7",
+          "hi": [
+           "R"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (الجواب \u2066true\u2069)؛ شجرة ثنائية (الجواب \u2066false\u2069 بسبب الخلية 7)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b19",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: لا أحد له ابن واحد",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الشجرة الفارغة تعيد "
+          },
+          {
+           "text": "true",
+           "dir": "ltr"
+          },
+          {
+           "text": ": لا توجد خلية تخالف الشرط."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "للخلية ابن واحد فقط حين تختلف "
+          },
+          {
+           "text": "HasLeft()",
+           "dir": "ltr"
+          },
+          {
+           "text": " عن "
+          },
+          {
+           "text": "HasRight()",
+           "dir": "ltr"
+          },
+          {
+           "text": ". نعيد "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": " فورًا."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كانت الخلية سليمة نفحص الجهتين ونركّب بالعلامة "
+          },
+          {
+           "text": "&&",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool NoSingleChild(BinNode<int> bt)\n{\n    if (bt == null)\n        return true;\n    if (bt.HasLeft() != bt.HasRight())\n        return false;\n    return NoSingleChild(bt.GetLeft()) && NoSingleChild(bt.GetRight());\n}",
+        "hints": [
+         "هذا سؤال «هل كل الخلايا …؟». بأي علامة نركّب جواب الجهتين؟",
+         "متى يكون للخلية ابن واحد فقط؟ قارن بين `HasLeft()` و `HasRight()`.",
+         "إذا اختلف جواب العمليتين فالخلية هي السبب، ولا حاجة إلى أن نكمل."
+        ],
+        "efficiency": "`O(n)` في أسوأ الحالات: إذا كانت الشجرة سليمة نفحص كل خلاياها. إذا وجدنا خلية مخالفة نتوقّف قبل ذلك.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "`True`"
+         },
+         {
+          "given": "خلية واحدة",
+          "result": "`True`"
+         },
+         {
+          "given": "جذر له ابن أيسر فقط",
+          "result": "`False`"
+         }
+        ],
+        "mistakes": [
+         "التركيب بالعلامة `||`: جهة واحدة سليمة تخفي خطأ في الجهة الأخرى."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الشجرة الفارغة تعيد true: لا توجد خلية تخالف الشرط. للخلية ابن واحد فقط حين تختلف HasLeft() عن HasRight(). نعيد false فورًا. إذا كانت الخلية سليمة نفحص الجهتين ونركّب بالعلامة &&."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b20",
+       "type": "heading",
+       "level": 3,
+       "text": "تتبّع: من يُطبع أولًا؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b21",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void Go(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    Go(bt.GetRight());\n    Go(bt.GetLeft());\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b22",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "الشجرة \u2066bt\u2069",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           1,
+           [
+            2,
+            4,
+            5
+           ],
+           [
+            3,
+            null,
+            6
+           ]
+          ],
+          "label": "",
+          "pointers": [
+           [
+            "bt",
+            ""
+           ]
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p91-b23",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "ماذا تطبع \u2066Go(bt)\u2069 للشجرة التي في الرسم؟ القيم مكتوبة من اليسار.",
+        "options": [
+         {
+          "id": "o1",
+          "text": "\u2066[1,2,4,5,3,6]\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[4,5,2,6,3,1]\u2069"
+         },
+         {
+          "id": "o3",
+          "text": "\u2066[1,3,6,2,5,4]\u2069",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "\u2066[6,3,1,5,2,4]\u2069"
+         }
+        ],
+        "feedback": {
+         "explanation": "الأب يُطبع أولًا كما في \u2066Preorder\u2069، لكنّ الجهة اليمنى قبل اليسرى: 1، ثم 3 وابنها 6، ثم 2، ثم 5 قبل 4.",
+         "hints": [
+          "في أي ترتيب كُتبت الأوامر الثلاثة؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m06-l95-p92",
+     "title": "متوسط: حساب وفحص",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تركّب أكثر من نتيجة في عملية واحدة، وأن تقارن كل أب بابنيه.",
+     "keywords": [
+      "بنك التمارين",
+      "متوسط القيم",
+      "تناوب",
+      "زوجي وفردي"
+     ],
+     "blocks": [
+      {
+       "id": "m06-l95-p92-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — متوسط القيم",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تعيد متوسط القيم في شجرة ثنائية، على شكل "
+        },
+        {
+         "text": "double",
+         "dir": "ltr"
+        },
+        {
+         "text": ". للشجرة الفارغة تعيد 0. يجوز أن تكتب عمليات مساعدة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static double Average(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية \u2066bt\u2069 (قد تكون فارغة)."
+        ],
+        [
+         "المطلوب",
+         "مجموع القيم مقسومًا على عدد الخلايا، مع الكسر."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           5,
+           [
+            3,
+            1,
+            null
+           ],
+           9
+          ],
+          "label": "المجموع 18 والعدد 4: المتوسط \u20664.5\u2069"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (المجموع 18 والعدد 4: المتوسط \u20664.5\u2069)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: متوسط القيم",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نحسب المجموع بعملية تراجعية وعدد الخلايا بعملية ثانية."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نعالج الشجرة الفارغة أولًا، حتى لا نقسم على 0."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نحوّل المجموع إلى "
+          },
+          {
+           "text": "double",
+           "dir": "ltr"
+          },
+          {
+           "text": " قبل القسمة."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "العملية "
+          },
+          {
+           "text": "Average",
+           "dir": "ltr"
+          },
+          {
+           "text": " نفسها "
+          },
+          {
+           "text": "ليست تراجعية",
+           "style": "strong"
+          },
+          {
+           "text": ": هي تستدعي العمليتين مرة واحدة على كل الشجرة."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int Sum(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    return bt.GetValue() + Sum(bt.GetLeft()) + Sum(bt.GetRight());\n}\n\npublic static int Count(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    return 1 + Count(bt.GetLeft()) + Count(bt.GetRight());\n}\n\npublic static double Average(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    return (double)Sum(bt) / Count(bt);\n}",
+        "hints": [
+         "أي عددين تحتاج لحساب المتوسط؟ عندك عمليتان من الدرس تحسبانهما.",
+         "لماذا لا يكفي أن نأخذ متوسط الجهتين؟ جرّب جهة فيها خلية وجهة فيها ثلاث.",
+         "القسمة بين `int` و `int` تهمل الكسر. ماذا يجب أن تفعل قبل القسمة؟"
+        ],
+        "efficiency": "`O(n)`: تمشيطان كاملان، الأول للمجموع والثاني للعدد. زيارة كل خلية مرتين تبقى خطية.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "`0`"
+         },
+         {
+          "given": "خلية واحدة قيمتها 7",
+          "result": "`7`"
+         },
+         {
+          "given": "القيمتان `-3` و 4",
+          "result": "`0.5`"
+         }
+        ],
+        "mistakes": [
+         "كتابة `Sum(bt) / Count(bt)` بلا تحويل: الجواب 4 بدل `4.5`.",
+         "حساب متوسط متوسطي الجهتين: جهة فيها خلية واحدة تأخذ وزن جهة فيها خلايا كثيرة."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نحسب المجموع بعملية تراجعية وعدد الخلايا بعملية ثانية. نعالج الشجرة الفارغة أولًا، حتى لا نقسم على 0. نحوّل المجموع إلى double قبل القسمة. العملية Average نفسها ليست تراجعية: هي تستدعي العمليتين مرة واحدة على كل الشجرة."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — تناوب زوجي وفردي",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "شجرة "
+        },
+        {
+         "text": "متناوبة",
+         "style": "strong"
+        },
+        {
+         "text": " هي شجرة يختلف فيها كل أب عن كل ابن له: إذا كان الأب زوجيًا فابناه فرديان، وإذا كان فرديًا فابناه زوجيان. اكتب عملية تفحص هل الشجرة متناوبة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool IsAlternating(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية \u2066bt\u2069 (قد تكون فارغة)."
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 إذا كانت متناوبة. الشجرة الفارغة وشجرة من خلية واحدة متناوبتان."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "مثالان",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           4,
+           [
+            3,
+            8,
+            2
+           ],
+           [
+            7,
+            null,
+            6
+           ]
+          ],
+          "label": "متناوبة"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           4,
+           [
+            3,
+            8,
+            5
+           ],
+           7
+          ],
+          "label": "ليست متناوبة: 3 و5 فرديان",
+          "hi": [
+           "L",
+           "LR"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (متناوبة)؛ شجرة ثنائية (ليست متناوبة: 3 و5 فرديان)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p92-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: تناوب زوجي وفردي",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الشجرة الفارغة تعيد "
+          },
+          {
+           "text": "true",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نحفظ في "
+          },
+          {
+           "text": "even",
+           "dir": "ltr"
+          },
+          {
+           "text": " هل قيمة الخلية زوجية."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "لكل ابن موجود: إذا كان جوابه مثل جواب الأب فالشجرة ليست متناوبة."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "إذا نجحت الخلية نفحص الجهتين بالعلامة "
+          },
+          {
+           "text": "&&",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool IsAlternating(BinNode<int> bt)\n{\n    if (bt == null)\n        return true;\n    bool even = bt.GetValue() % 2 == 0;\n    if (bt.HasLeft() && (bt.GetLeft().GetValue() % 2 == 0) == even)\n        return false;\n    if (bt.HasRight() && (bt.GetRight().GetValue() % 2 == 0) == even)\n        return false;\n    return IsAlternating(bt.GetLeft()) && IsAlternating(bt.GetRight());\n}",
+        "hints": [
+         "من يقارن من؟ هل تحتاج الخلية أن تعرف أباها؟",
+         "الأب يفحص ابنيه، بشرط أنّهما موجودان.",
+         "احفظ في متغيّر `bool` هل الأب زوجي، وقارنه بالجواب نفسه عند كل ابن."
+        ],
+        "efficiency": "`O(n)`: كل خلية تقارن نفسها بابنين على الأكثر، أي بعدد ثابت من الأوامر.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "`True`"
+         },
+         {
+          "given": "خلية واحدة",
+          "result": "`True`"
+         },
+         {
+          "given": "كل القيم 2",
+          "result": "`False`"
+         },
+         {
+          "given": "أعداد سالبة: الأب `-3` وابناه `-2` و 4",
+          "result": "`True`"
+         }
+        ],
+        "mistakes": [
+         "فحص الفردي بالشرط `% 2 == 1`: في C# باقي قسمة عدد سالب فردي على 2 هو `-1`، فالشرط يفشل. الأسلم `% 2 != 0`.",
+         "قراءة قيمة الابن قبل فحص `HasLeft()`: خطأ في التشغيل عند الأوراق."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الشجرة الفارغة تعيد true. نحفظ في even هل قيمة الخلية زوجية. لكل ابن موجود: إذا كان جوابه مثل جواب الأب فالشجرة ليست متناوبة. إذا نجحت الخلية نفحص الجهتين بالعلامة &&."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m06-l95-p93",
+     "title": "متوسط: تغيير الشكل",
+     "order": 3,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تضيف خلايا إلى شجرة أو تحذفها بحسب شرط، وأن تعرف كيف تتغيّر الشجرة الأصلية.",
+     "keywords": [
+      "بنك التمارين",
+      "إدخال بحسب شرط",
+      "حذف بحسب شرط",
+      "SetLeft",
+      "SetRight"
+     ],
+     "blocks": [
+      {
+       "id": "m06-l95-p93-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — ابن جديد لمن ينقصه ابن",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تمرّ على الشجرة: كل خلية لها "
+        },
+        {
+         "text": "ابن واحد فقط",
+         "style": "strong"
+        },
+        {
+         "text": " تأخذ ابنًا جديدًا قيمته 0 في الجهة الناقصة. الأوراق لا تتغيّر."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void AddMissingChild(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية \u2066bt\u2069 (قد تكون فارغة)."
+        ],
+        [
+         "المطلوب",
+         "العملية لا تعيد شيئًا. في النهاية لا توجد خلية لها ابن واحد فقط."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. العملية تضيف خلايا إلى الشجرة نفسها، والقيم القديمة تبقى في أماكنها."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           5,
+           [
+            3,
+            1,
+            null
+           ],
+           [
+            8,
+            null,
+            [
+             6,
+             4,
+             2
+            ]
+           ]
+          ],
+          "label": "قبل: ينقص ابن عند 3 وعند 8",
+          "hi": [
+           "L",
+           "R"
+          ]
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           5,
+           [
+            3,
+            1,
+            0
+           ],
+           [
+            8,
+            0,
+            [
+             6,
+             4,
+             2
+            ]
+           ]
+          ],
+          "label": "بعد: ابنان جديدان قيمتهما 0",
+          "hi": [
+           "LR",
+           "RL"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (قبل: ينقص ابن عند 3 وعند 8)؛ شجرة ثنائية (بعد: ابنان جديدان قيمتهما 0)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: ابن جديد لمن ينقصه ابن",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الشجرة الفارغة: لا شيء نفعله."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نعالج الجهتين بشكل تراجعي."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كان الأيسر موجودًا والأيمن ناقصًا نضيف ابنًا أيمن قيمته 0، وبالعكس."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "الجذر لا يتبدّل أبدًا، لذلك لا نعيد شيئًا."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void AddMissingChild(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    AddMissingChild(bt.GetLeft());\n    AddMissingChild(bt.GetRight());\n    if (bt.HasLeft() && !bt.HasRight())\n        bt.SetRight(new BinNode<int>(0));\n    else if (!bt.HasLeft() && bt.HasRight())\n        bt.SetLeft(new BinNode<int>(0));\n}",
+        "hints": [
+         "كيف تفرّق بين ورقة وخلية لها ابن واحد؟",
+         "هناك حالتان للابن الناقص. ماذا تفعل في كل واحدة؟",
+         "هل يمكن أن يُحذف الجذر أو يتبدّل؟ لا. لذلك يكفي `void`."
+        ],
+        "efficiency": "`O(n)`: كل خلية أصلية تُزار مرة واحدة، والإضافة `O(1)`.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "تبقى فارغة"
+         },
+         {
+          "given": "خلية واحدة",
+          "result": "لا تتغيّر: الورقة لا ينقصها شيء"
+         },
+         {
+          "given": "الجذر 5 وله ابن أيمن 9 فقط",
+          "result": "يصير للجذر ابن أيسر قيمته 0"
+         }
+        ],
+        "mistakes": [
+         "إضافة ابن كلما كان `!bt.HasLeft()`: هكذا تأخذ الأوراق أبناء أيضًا."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الشجرة الفارغة: لا شيء نفعله. نعالج الجهتين بشكل تراجعي. إذا كان الأيسر موجودًا والأيمن ناقصًا نضيف ابنًا أيمن قيمته 0، وبالعكس. الجذر لا يتبدّل أبدًا، لذلك لا نعيد شيئًا."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متوسط — حذف أوراق قيمتها \u2066x\u2069",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تحذف من الشجرة كل "
+        },
+        {
+         "text": "ورقة",
+         "style": "strong"
+        },
+        {
+         "text": " قيمتها "
+        },
+        {
+         "text": "x",
+         "dir": "ltr"
+        },
+        {
+         "text": "، وتعيد جذر الشجرة بعد الحذف. خلية صارت ورقة "
+        },
+        {
+         "text": "بسبب الحذف",
+         "style": "strong"
+        },
+        {
+         "text": " لا تُحذف."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static BinNode<int> RemoveLeavesWith(BinNode<int> bt, int x)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية \u2066bt\u2069 (قد تكون فارغة) وعدد \u2066x\u2069."
+        ],
+        [
+         "المطلوب",
+         "جذر الشجرة بعد الحذف. قد تصير الشجرة فارغة، وعندها تعيد \u2066null\u2069."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "لا، يجوز أن يتغيّر. الأوراق التي قيمتها \u2066x\u2069 تُحذف من الشجرة نفسها. نستدعي هكذا: \u2066bt = RemoveLeavesWith(bt, x);\u2069."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           2,
+           [
+            2,
+            2,
+            null
+           ],
+           [
+            7,
+            2,
+            5
+           ]
+          ],
+          "label": "قبل: \u2066x = 2\u2069",
+          "hi": [
+           "LL",
+           "RL"
+          ]
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           2,
+           2,
+           [
+            7,
+            null,
+            5
+           ]
+          ],
+          "label": "بعد: الخلية 2 في اليسار صارت ورقة، لكنّها بقيت"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (قبل: \u2066x = 2\u2069)؛ شجرة ثنائية (بعد: الخلية 2 في اليسار صارت ورقة، لكنّها بقيت)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p93-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: حذف أوراق قيمتها \u2066x\u2069",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الشجرة الفارغة تعيد "
+          },
+          {
+           "text": "null",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "ورقة قيمتها "
+          },
+          {
+           "text": "x",
+           "dir": "ltr"
+          },
+          {
+           "text": " تعيد "
+          },
+          {
+           "text": "null",
+           "dir": "ltr"
+          },
+          {
+           "text": "، فينفصل أبوها عنها."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "نفحص "
+          },
+          {
+           "text": "قبل",
+           "style": "strong"
+          },
+          {
+           "text": " الاستدعاءين، حتى لا نحذف خلية صارت ورقة الآن."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "كل خلية أخرى تربط ما أعاده ابناها، ثم تعيد نفسها."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static BinNode<int> RemoveLeavesWith(BinNode<int> bt, int x)\n{\n    if (bt == null)\n        return null;\n    if (!bt.HasLeft() && !bt.HasRight() && bt.GetValue() == x)\n        return null;\n    bt.SetLeft(RemoveLeavesWith(bt.GetLeft(), x));\n    bt.SetRight(RemoveLeavesWith(bt.GetRight(), x));\n    return bt;\n}",
+        "hints": [
+         "ماذا تعيد العملية لخلية يجب حذفها؟",
+         "من يغيّر المؤشّر إلى الخلية المحذوفة؟",
+         "متى تفحص: قبل أن تنزل إلى الأبناء أم بعد أن تعود؟ اقرأ الجملة الأخيرة في السؤال."
+        ],
+        "efficiency": "`O(n)`: كل خلية مرة واحدة، والحذف نفسه تغيير مؤشّر واحد.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "تبقى فارغة"
+         },
+         {
+          "given": "خلية واحدة قيمتها 2، و `x = 2`",
+          "result": "تصير الشجرة فارغة"
+         },
+         {
+          "given": "القيمة غير موجودة: `x = 100`",
+          "result": "لا تتغيّر الشجرة"
+         },
+         {
+          "given": "`x` موجود في خلية داخلية فقط: `x = 7`",
+          "result": "لا تتغيّر الشجرة: 7 ليست ورقة"
+         }
+        ],
+        "mistakes": [
+         "استدعاء العملية بلا حفظ الجواب: إذا حُذف الجذر يبقى `bt` يشير إلى الخلية القديمة.",
+         "كتابة `bt = null;` داخل العملية: هذا يغيّر نسخة المؤشّر فقط."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الشجرة الفارغة تعيد null. ورقة قيمتها x تعيد null، فينفصل أبوها عنها. نفحص قبل الاستدعاءين، حتى لا نحذف خلية صارت ورقة الآن. كل خلية أخرى تربط ما أعاده ابناها، ثم تعيد نفسها."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m06-l95-p94",
+     "title": "متقدّم",
+     "order": 4,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تعمل على شجرتين معًا، وأن تستعمل الارتفاع والمستويات في عملية جديدة.",
+     "keywords": [
+      "بنك التمارين",
+      "دمج شجرتين",
+      "شجرة متوازنة",
+      "مجموع مستوى",
+      "نجاعة"
+     ],
+     "blocks": [
+      {
+       "id": "m06-l95-p94-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — دمج شجرتين",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "نضع شجرة فوق شجرة: خليتان في "
+        },
+        {
+         "text": "المكان نفسه",
+         "style": "strong"
+        },
+        {
+         "text": " تصيران خلية قيمتها مجموعهما. خلية موجودة في شجرة واحدة فقط تبقى كما هي. اكتب عملية تبني شجرة الدمج دون أن تغيّر الشجرتين. يجوز استعمال "
+        },
+        {
+         "text": "CopyTree",
+         "dir": "ltr"
+        },
+        {
+         "text": " من الدرس."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static BinNode<int> MergeTrees(BinNode<int> t1, BinNode<int> t2)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b04",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرتان \u2066t1\u2069 و \u2066t2\u2069. قد تكون إحداهما فارغة أو كلتاهما."
+        ],
+        [
+         "المطلوب",
+         "جذر شجرة جديدة، كل خلاياها جديدة."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. الشجرتان لا تتغيّران، والنتيجة لا تشترك معهما في أي خلية."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b05",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           1,
+           [
+            3,
+            5,
+            null
+           ],
+           2
+          ],
+          "label": "\u2066t1\u2069"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           2,
+           1,
+           [
+            4,
+            null,
+            7
+           ]
+          ],
+          "label": "\u2066t2\u2069"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           3,
+           [
+            4,
+            5,
+            null
+           ],
+           [
+            6,
+            null,
+            7
+           ]
+          ],
+          "label": "النتيجة"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (\u2066t1\u2069)؛ شجرة ثنائية (\u2066t2\u2069)؛ شجرة ثنائية (النتيجة)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b06",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: دمج شجرتين",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "إذا كانت إحدى الشجرتين فارغة نعيد "
+          },
+          {
+           "text": "نسخة",
+           "style": "strong"
+          },
+          {
+           "text": " من الثانية. إذا كانتا فارغتين تعيد "
+          },
+          {
+           "text": "CopyTree",
+           "dir": "ltr"
+          },
+          {
+           "text": " القيمة "
+          },
+          {
+           "text": "null",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "إذا وُجد الجذران نبني خلية جديدة قيمتها المجموع."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "ابنها الأيسر هو دمج الشجرتين اليسريين، وابنها الأيمن دمج اليمنيين."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static BinNode<int> MergeTrees(BinNode<int> t1, BinNode<int> t2)\n{\n    if (t1 == null)\n        return CopyTree(t2);\n    if (t2 == null)\n        return CopyTree(t1);\n    return new BinNode<int>(MergeTrees(t1.GetLeft(), t2.GetLeft()),\n                            t1.GetValue() + t2.GetValue(),\n                            MergeTrees(t1.GetRight(), t2.GetRight()));\n}",
+        "hints": [
+         "كم حالة هناك للجذرين: كلاهما موجود، واحد فقط، لا أحد؟",
+         "إذا كانت `t1` فارغة، هل يجوز أن نعيد `t2` نفسها؟ فكّر في كلمة «جديدة».",
+         "حين يوجد الجذران: القيمة مجموعهما، والابن الأيسر هو دمج الابنين الأيسرين."
+        ],
+        "efficiency": "`O(n + m)`، حيث `n` و `m` عدد خلايا الشجرتين: كل خلية تُجمع مرة واحدة أو تُنسخ مرة واحدة.",
+        "tests": [
+         {
+          "given": "الشجرتان فارغتان",
+          "result": "شجرة فارغة"
+         },
+         {
+          "given": "`t1` فارغة و `t2` جذرها 2 وابناه 1 و4",
+          "result": "نسخة من `t2`. غيّرنا جذر النتيجة إلى 50، و `t2` لم تتغيّر"
+         },
+         {
+          "given": "خليتان: 5 و `-5`",
+          "result": "خلية واحدة قيمتها 0"
+         }
+        ],
+        "mistakes": [
+         "كتابة `return t2;` حين تكون `t1` فارغة: النتيجة تشترك مع `t2` في خلايا، وتغيير واحدة يغيّر الأخرى.",
+         "إضافة قيم `t2` إلى `t1` بالأمر `SetValue`: الشجرة الأصلية ضاعت."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: إذا كانت إحدى الشجرتين فارغة نعيد نسخة من الثانية. إذا كانتا فارغتين تعيد CopyTree القيمة null. إذا وُجد الجذران نبني خلية جديدة قيمتها المجموع. ابنها الأيسر هو دمج الشجرتين اليسريين، وابنها الأيمن دمج اليمنيين."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b07",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — هل الشجرة متوازنة؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b08",
+       "type": "text",
+       "spans": [
+        {
+         "text": "نسمّي الشجرة "
+        },
+        {
+         "text": "متوازنة",
+         "style": "strong"
+        },
+        {
+         "text": " إذا كان الفرق بين ارتفاع الشجرة الفرعية اليسرى وارتفاع اليمنى 1 على الأكثر، عند "
+        },
+        {
+         "text": "كل",
+         "style": "strong"
+        },
+        {
+         "text": " خلية. اكتب عملية تفحص ذلك. يجوز استعمال "
+        },
+        {
+         "text": "Height",
+         "dir": "ltr"
+        },
+        {
+         "text": " من الوحدة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b09",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool IsBalanced(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b10",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية \u2066bt\u2069 (قد تكون فارغة). ارتفاع الشجرة الفارغة \u2066-1\u2069."
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 إذا كانت متوازنة. الشجرة الفارغة متوازنة."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b11",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "مثالان",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           5,
+           [
+            3,
+            1,
+            null
+           ],
+           8
+          ],
+          "label": "متوازنة"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           5,
+           [
+            3,
+            [
+             2,
+             1,
+             null
+            ],
+            null
+           ],
+           [
+            8,
+            null,
+            [
+             9,
+             null,
+             10
+            ]
+           ]
+          ],
+          "label": "ليست متوازنة: الخلل عند 3 وعند 8",
+          "hi": [
+           "L",
+           "R"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (متوازنة)؛ شجرة ثنائية (ليست متوازنة: الخلل عند 3 وعند 8)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b12",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: هل الشجرة متوازنة؟",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الشجرة الفارغة متوازنة."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نحسب ارتفاع الجهتين. لابن غير موجود الارتفاع "
+          },
+          {
+           "text": "-1",
+           "dir": "ltr"
+          },
+          {
+           "text": "، فلا نحتاج حالة خاصّة."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا كان الفرق أكبر من 1 نعيد "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": ". العملية "
+          },
+          {
+           "text": "Math.Abs",
+           "dir": "ltr"
+          },
+          {
+           "text": " تعطي الفرق بلا إشارة: "
+          },
+          {
+           "text": "Math.Abs(-2)",
+           "dir": "ltr"
+          },
+          {
+           "text": " هو 2."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "نفحص الجهتين بشكل تراجعي، لأنّ الخلل قد يكون في الأسفل."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool IsBalanced(BinNode<int> bt)\n{\n    if (bt == null)\n        return true;\n    int hl = Height(bt.GetLeft());\n    int hr = Height(bt.GetRight());\n    if (Math.Abs(hl - hr) > 1)\n        return false;\n    return IsBalanced(bt.GetLeft()) && IsBalanced(bt.GetRight());\n}",
+        "hints": [
+         "هل يكفي أن نفحص الجذر؟ انظر إلى الرسم الثاني.",
+         "ماذا يعيد `Height` لابن غير موجود؟ هل تحتاج حالة خاصّة؟",
+         "افحص الخلية الحالية، ثم اطلب الشيء نفسه من الجهتين."
+        ],
+        "efficiency": "`O(n²)` هو حدّ أعلى بسيط: عند كل خلية نستدعي `Height`، وهي تمرّ على كل ما تحتها. الخلايا السفلى تُزار من جديد عند كل أب فوقها.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "`True`"
+         },
+         {
+          "given": "خليتان: جذر وابن أيسر",
+          "result": "`True`"
+         },
+         {
+          "given": "ثلاث خلايا في مسار واحد",
+          "result": "`False`"
+         }
+        ],
+        "mistakes": [
+         "فحص الجذر فقط: في الرسم الثاني ارتفاع الجهتين متساوٍ، ومع ذلك الشجرة غير متوازنة."
+        ],
+        "alternative": {
+         "why": "نحسب الارتفاع مرة واحدة ونحمل معه خبر الخلل: القيمة `-2` تعني «وجدنا خلية غير متوازنة». كل خلية تُزار مرة واحدة، فتصير النجاعة `O(n)`.",
+         "code": "// تعيد ارتفاع الشجرة، أو -2 إذا وجدت فيها خلية غير متوازنة\npublic static int HeightOrFail(BinNode<int> bt)\n{\n    if (bt == null)\n        return -1;\n    int hl = HeightOrFail(bt.GetLeft());\n    int hr = HeightOrFail(bt.GetRight());\n    if (hl == -2 || hr == -2 || Math.Abs(hl - hr) > 1)\n        return -2;\n    return 1 + Math.Max(hl, hr);\n}\n\npublic static bool IsBalanced(BinNode<int> bt)\n{\n    return HeightOrFail(bt) != -2;\n}"
+        }
+       },
+       "fallback": {
+        "text": "حل السؤال: الشجرة الفارغة متوازنة. نحسب ارتفاع الجهتين. لابن غير موجود الارتفاع -1، فلا نحتاج حالة خاصّة. إذا كان الفرق أكبر من 1 نعيد false. العملية Math.Abs تعطي الفرق بلا إشارة: Math.Abs(-2) هو 2. نفحص الجهتين بشكل تراجعي، لأنّ الخلل قد يكون في الأسفل."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b13",
+       "type": "heading",
+       "level": 3,
+       "text": "متقدّم — المستوى ذو المجموع الأكبر",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b14",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تعيد "
+        },
+        {
+         "text": "أكبر مجموع",
+         "style": "strong"
+        },
+        {
+         "text": " لقيم مستوى واحد في الشجرة. استعن بدور، ومُرّ على الشجرة مرة واحدة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int MaxLevelSum(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b16",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية \u2066bt\u2069 غير فارغة."
+        ],
+        [
+         "المطلوب",
+         "أكبر مجموع من بين مجاميع المستويات."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. الدور يحفظ مؤشّرات إلى الخلايا، والشجرة لا تتغيّر."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b17",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           6,
+           [
+            9,
+            1,
+            2
+           ],
+           [
+            4,
+            null,
+            3
+           ]
+          ],
+          "label": "المجاميع: 6، ثم 13، ثم 6. الجواب 13",
+          "hi": [
+           "L",
+           "R"
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (المجاميع: 6، ثم 13، ثم 6. الجواب 13)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p94-b18",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: المستوى ذو المجموع الأكبر",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "نمشّط بمساعدة دور، ومع العدّادين "
+          },
+          {
+           "text": "now",
+           "dir": "ltr"
+          },
+          {
+           "text": " و "
+          },
+          {
+           "text": "next",
+           "dir": "ltr"
+          },
+          {
+           "text": " لنعرف حدود المستوى."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نجمع في "
+          },
+          {
+           "text": "sum",
+           "dir": "ltr"
+          },
+          {
+           "text": " قيم المستوى الحالي."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "حين ينتهي المستوى نقارن "
+          },
+          {
+           "text": "sum",
+           "dir": "ltr"
+          },
+          {
+           "text": " مع "
+          },
+          {
+           "text": "max",
+           "dir": "ltr"
+          },
+          {
+           "text": "، ثم نصفّر "
+          },
+          {
+           "text": "sum",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "نبدأ "
+          },
+          {
+           "text": "max",
+           "dir": "ltr"
+          },
+          {
+           "text": " من قيمة الجذر، وهي مجموع المستوى 0. هكذا تنجح العملية مع القيم السالبة."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int MaxLevelSum(BinNode<int> bt)\n{\n    Queue<BinNode<int>> q = new Queue<BinNode<int>>();\n    q.Insert(bt);\n    int max = bt.GetValue();\n    int now = 1, next = 0, sum = 0;\n    while (!q.IsEmpty())\n    {\n        BinNode<int> t = q.Remove();\n        sum += t.GetValue();\n        now--;\n        if (t.HasLeft())\n        {\n            q.Insert(t.GetLeft());\n            next++;\n        }\n        if (t.HasRight())\n        {\n            q.Insert(t.GetRight());\n            next++;\n        }\n        if (now == 0) // انتهى المستوى\n        {\n            max = Math.Max(max, sum);\n            now = next;\n            next = 0;\n            sum = 0;\n        }\n    }\n    return max;\n}",
+        "hints": [
+         "كيف تعرف أنّ المستوى انتهى؟ ارجع إلى `PrintLevels`.",
+         "بدل أن تطبع القيمة أضفها إلى متغيّر. متى تصفّره؟",
+         "بأي قيمة تبدأ `max` إذا كانت كل القيم سالبة؟"
+        ],
+        "efficiency": "`O(n)`: كل خلية تدخل الدور وتخرج منه مرة واحدة. استدعاء `SumLevel` لكل مستوى قد يصل إلى `O(n²)` في شجرة على شكل سلسلة.",
+        "tests": [
+         {
+          "given": "خلية واحدة قيمتها 7",
+          "result": "`7`"
+         },
+         {
+          "given": "كل القيم سالبة: `-5` وابناه `-1` و `-1`",
+          "result": "`-2`"
+         },
+         {
+          "given": "شجرة مائلة: 1 ثم 2 ثم 9",
+          "result": "`9`"
+         }
+        ],
+        "mistakes": [
+         "البدء من `max = 0`: لشجرة كل قيمها سالبة يخرج 0، وليس لأي مستوى هذا المجموع.",
+         "نسيان `sum = 0;` بعد كل مستوى: نجمع كل ما سبق."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: نمشّط بمساعدة دور، ومع العدّادين now و next لنعرف حدود المستوى. نجمع في sum قيم المستوى الحالي. حين ينتهي المستوى نقارن sum مع max، ثم نصفّر sum. نبدأ max من قيمة الجذر، وهي مجموع المستوى 0. هكذا تنجح العملية مع القيم السالبة."
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m06-l95-p95",
+     "title": "مستوى البجروت",
+     "order": 5,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 243,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل السادس «الأشجار الثنائية»"
+     },
+     "learningObjective": "أن تحلّ سؤالًا مركّبًا: شجرة مع سلسلة، تعريف جديد، وتحليل نجاعة.",
+     "keywords": [
+      "بنك التمارين",
+      "مستوى البجروت",
+      "سلسلة الأوراق",
+      "شجرة مجاميع",
+      "تتبّع"
+     ],
+     "blocks": [
+      {
+       "id": "m06-l95-p95-b01",
+       "type": "text",
+       "spans": [
+        {
+         "text": "أسئلة كتبناها بأسلوب أسئلة الامتحان. هي "
+        },
+        {
+         "text": "ليست",
+         "style": "strong"
+        },
+        {
+         "text": " أسئلة رسمية."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b02",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — سلسلة الأوراق",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "اكتب عملية تبني سلسلة خلايا فيها قيم "
+        },
+        {
+         "text": "أوراق",
+         "style": "strong"
+        },
+        {
+         "text": " الشجرة، من الورقة التي في أقصى اليسار إلى الورقة التي في أقصى اليمين. المطلوب نجاعة "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": ". يجوز أن تكتب عملية مساعدة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static Node<int> LeavesChain(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b05",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية \u2066bt\u2069 (قد تكون فارغة)."
+        ],
+        [
+         "المطلوب",
+         "رأس سلسلة جديدة فيها قيم الأوراق. للشجرة الفارغة \u2066null\u2069."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. الشجرة لا تتغيّر، والسلسلة خلاياها جديدة."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b06",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "المثال: قبل وبعد",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           7,
+           [
+            4,
+            2,
+            [
+             8,
+             5,
+             null
+            ]
+           ],
+           [
+            9,
+            null,
+            6
+           ]
+          ],
+          "label": "الأوراق من اليسار: 2 ثم 5 ثم 6",
+          "hi": [
+           "LL",
+           "LRL",
+           "RR"
+          ]
+         },
+         {
+          "kind": "chain",
+          "items": [
+           2,
+           5,
+           6
+          ],
+          "pointers": [
+           [
+            "Head",
+            0
+           ]
+          ],
+          "label": "السلسلة المطلوبة"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (الأوراق من اليسار: 2 ثم 5 ثم 6)؛ سلسلة خلايا: 2 ← 5 ← 6 ← null (السلسلة المطلوبة)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b07",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: سلسلة الأوراق",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الإضافة إلى بداية السلسلة نجاعتها "
+          },
+          {
+           "text": "O(1)",
+           "dir": "ltr"
+          },
+          {
+           "text": "، لكنّها تعكس الترتيب."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "لذلك نزور الأوراق من "
+          },
+          {
+           "text": "اليمين إلى اليسار",
+           "style": "strong"
+          },
+          {
+           "text": ": آخر ورقة نضيفها هي أول ورقة في السلسلة."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "العملية المساعدة تعيد دائمًا رأس السلسلة بعد الإضافة، ونمرّر هذا الرأس إلى الجهة التالية."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "شجرة فارغة لا تضيف شيئًا: تعيد الرأس كما تلقّته."
+          }
+         ]
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "// تضيف أوراق الشجرة إلى بداية السلسلة Head، وتعيد الرأس الجديد\npublic static Node<int> AddLeaves(BinNode<int> bt, Node<int> Head)\n{\n    if (bt == null)\n        return Head;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return new Node<int>(bt.GetValue(), Head);\n    Head = AddLeaves(bt.GetRight(), Head);\n    return AddLeaves(bt.GetLeft(), Head);\n}\n\npublic static Node<int> LeavesChain(BinNode<int> bt)\n{\n    return AddLeaves(bt, null);\n}",
+        "hints": [
+         "الإضافة إلى نهاية سلسلة تحتاج مؤشّرًا إلى آخرها. أي إضافة أسهل؟",
+         "إذا أضفنا دائمًا إلى **بداية** السلسلة، أي ورقة يجب أن نضيف أولًا؟",
+         "العملية المساعدة تتلقّى شجرة ورأس سلسلة، وتعيد الرأس الجديد. ابدأ بالجهة اليمنى، ثم انتقل إلى اليسرى."
+        ],
+        "efficiency": "`O(n)`: كل خلية في الشجرة تُزار مرة واحدة، وكل إضافة `O(1)`. لو مشينا كل مرة إلى نهاية السلسلة لوصلنا إلى `O(n²)`.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "سلسلة فارغة (`null`)"
+         },
+         {
+          "given": "خلية واحدة قيمتها 8",
+          "result": "`[8]`"
+         },
+         {
+          "given": "شجرة مائلة: 5 ثم 3 ثم 1",
+          "result": "`[1]`"
+         }
+        ],
+        "mistakes": [
+         "زيارة اليسار أولًا مع الإضافة إلى البداية: تخرج السلسلة معكوسة، 6 ثم 5 ثم 2.",
+         "استدعاء `AddLeaves` بلا حفظ ما تعيده: أوراق الجهة اليمنى تضيع."
+        ]
+       },
+       "fallback": {
+        "text": "حل السؤال: الإضافة إلى بداية السلسلة نجاعتها O(1)، لكنّها تعكس الترتيب. لذلك نزور الأوراق من اليمين إلى اليسار: آخر ورقة نضيفها هي أول ورقة في السلسلة. العملية المساعدة تعيد دائمًا رأس السلسلة بعد الإضافة، ونمرّر هذا الرأس إلى الجهة التالية. شجرة فارغة لا تضيف شيئًا: تعيد الرأس كما تلقّته."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b08",
+       "type": "heading",
+       "level": 3,
+       "text": "مستوى البجروت — شجرة مجاميع",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b09",
+       "type": "text",
+       "spans": [
+        {
+         "text": "شجرة مجاميع",
+         "style": "strong"
+        },
+        {
+         "text": " هي شجرة كل خلية داخلية فيها قيمتها تساوي "
+        },
+        {
+         "text": "مجموع قيم كل الخلايا التي تحتها",
+         "style": "strong"
+        },
+        {
+         "text": ". أ. اكتب عملية تفحص هل الشجرة شجرة مجاميع. ب. ما نجاعة حلّك إذا كانت الشجرة على شكل سلسلة؟ علّل."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b10",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool IsSumTree(BinNode<int> bt)",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b11",
+       "type": "table",
+       "headers": [
+        "",
+        "التفصيل"
+       ],
+       "rows": [
+        [
+         "المعطى",
+         "شجرة ثنائية \u2066bt\u2069 (قد تكون فارغة)."
+        ],
+        [
+         "المطلوب",
+         "\u2066true\u2069 إذا كانت شجرة مجاميع. الشجرة الفارغة وشجرة من خلية واحدة هما شجرتا مجاميع."
+        ],
+        [
+         "هل يجب أن يبقى المبنى الأصلي؟",
+         "نعم، يجب أن يعود كما كان. العملية تقرأ فقط."
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b12",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "مثالان",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           20,
+           [
+            6,
+            2,
+            4
+           ],
+           [
+            4,
+            null,
+            4
+           ]
+          ],
+          "label": "شجرة مجاميع: تحت الجذر \u20666+2+4+4+4 = 20\u2069"
+         },
+         {
+          "kind": "tree",
+          "tree": [
+           12,
+           [
+            6,
+            2,
+            4
+           ],
+           6
+          ],
+          "label": "ليست شجرة مجاميع: تحت الجذر \u20666+2+4+6 = 18\u2069، وقيمته 12",
+          "hi": [
+           ""
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية (شجرة مجاميع: تحت الجذر \u20666+2+4+4+4 = 20\u2069)؛ شجرة ثنائية (ليست شجرة مجاميع: تحت الجذر \u20666+2+4+6 = 18\u2069، وقيمته 12)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b13",
+       "type": "guided",
+       "guidedType": "ds-solution",
+       "version": 1,
+       "title": "حل: شجرة مجاميع",
+       "steps": [
+        {
+         "id": "s1",
+         "text": [
+          {
+           "text": "الشجرة الفارغة والورقة: "
+          },
+          {
+           "text": "true",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s2",
+         "text": [
+          {
+           "text": "نقارن قيمة الخلية بمجموع الشجرة اليسرى زائد مجموع اليمنى."
+          }
+         ]
+        },
+        {
+         "id": "s3",
+         "text": [
+          {
+           "text": "إذا اختلفا نعيد "
+          },
+          {
+           "text": "false",
+           "dir": "ltr"
+          },
+          {
+           "text": ". وإلا نفحص الجهتين بالعلامة "
+          },
+          {
+           "text": "&&",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "s4",
+         "text": [
+          {
+           "text": "البند ب: في سلسلة من "
+          },
+          {
+           "text": "n",
+           "dir": "ltr"
+          },
+          {
+           "text": " خلايا الجذر يجمع "
+          },
+          {
+           "text": "n - 1",
+           "dir": "ltr"
+          },
+          {
+           "text": " خلايا، والتالي "
+          },
+          {
+           "text": "n - 2",
+           "dir": "ltr"
+          },
+          {
+           "text": "، وهكذا. المجموع حوالي "
+          },
+          {
+           "text": "n²/2",
+           "dir": "ltr"
+          },
+          {
+           "text": "، أي "
+          },
+          {
+           "text": "O(n²)",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        }
+       ],
+       "result": [
+        {
+         "text": "ب. "
+        },
+        {
+         "text": "O(n²)",
+         "dir": "ltr"
+        },
+        {
+         "text": ": كل خلية تجمع من جديد كل ما تحتها."
+        }
+       ],
+       "capabilities": {
+        "interactive": true
+       },
+       "config": {
+        "code": "public static int Sum(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    return bt.GetValue() + Sum(bt.GetLeft()) + Sum(bt.GetRight());\n}\n\npublic static bool IsSumTree(BinNode<int> bt)\n{\n    if (bt == null || (!bt.HasLeft() && !bt.HasRight()))\n        return true;\n    if (bt.GetValue() != Sum(bt.GetLeft()) + Sum(bt.GetRight()))\n        return false;\n    return IsSumTree(bt.GetLeft()) && IsSumTree(bt.GetRight());\n}",
+        "hints": [
+         "«كل الخلايا التي تحتها» ليس «ابناها فقط». أي عملية جاهزة تجمع كل قيم شجرة؟",
+         "ما الذي يجب أن ينجح: الخلية وحدها، أم الخلية والجهتان؟",
+         "احسب مجموع الشجرة اليسرى ومجموع اليمنى، وقارن. ثم اسأل السؤال نفسه عن كل جهة."
+        ],
+        "efficiency": "`O(n²)` في أسوأ الحالات، أي حين تكون الشجرة على شكل سلسلة وكل الخلايا سليمة.",
+        "tests": [
+         {
+          "given": "شجرة فارغة",
+          "result": "`True`"
+         },
+         {
+          "given": "الجذر 9 وله ابن أيسر 9 فقط",
+          "result": "`True`"
+         },
+         {
+          "given": "الجذر سليم والخلل في الأسفل",
+          "result": "`False`"
+         },
+         {
+          "given": "كل القيم 0",
+          "result": "`True`"
+         }
+        ],
+        "mistakes": [
+         "مقارنة الأب بقيمتي ابنيه فقط: في الرسم الثاني الجذر 12 يساوي مجموع ابنيه 6 و6، لكنّه لا يساوي مجموع كل ما تحته."
+        ],
+        "alternative": {
+         "why": "إذا عرفنا أنّ جهة هي شجرة مجاميع وجذرها ليس ورقة، فمجموعها كلها **ضعف** قيمة جذرها: القيمة نفسها، وكل ما تحتها يساويها. نفحص الجهتين أولًا، ثم نحسب المجموع في `O(1)`. النجاعة `O(n)`.",
+         "code": "// مجموع قيم شجرة نعرف أنّها شجرة مجاميع\npublic static int Total(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue();\n    return 2 * bt.GetValue();\n}\n\npublic static bool IsSumTree(BinNode<int> bt)\n{\n    if (bt == null || (!bt.HasLeft() && !bt.HasRight()))\n        return true;\n    if (!IsSumTree(bt.GetLeft()) || !IsSumTree(bt.GetRight()))\n        return false;\n    return bt.GetValue() == Total(bt.GetLeft()) + Total(bt.GetRight());\n}"
+        }
+       },
+       "fallback": {
+        "text": "حل السؤال: الشجرة الفارغة والورقة: true. نقارن قيمة الخلية بمجموع الشجرة اليسرى زائد مجموع اليمنى. إذا اختلفا نعيد false. وإلا نفحص الجهتين بالعلامة &&. البند ب: في سلسلة من n خلايا الجذر يجمع n - 1 خلايا، والتالي n - 2، وهكذا. المجموع حوالي n²/2، أي O(n²)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b14",
+       "type": "heading",
+       "level": 3,
+       "text": "تتبّع: مهمّة عملية مجهولة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b15",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int What(BinNode<int> bt, int x)\n{\n    if (bt == null)\n        return 0;\n    if (bt.GetValue() > x)\n        return 1 + What(bt.GetLeft(), bt.GetValue())\n                 + What(bt.GetRight(), bt.GetValue());\n    return What(bt.GetLeft(), x) + What(bt.GetRight(), x);\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b16",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "الشجرة \u2066bt\u2069: كل القيم موجبة",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "tree",
+          "tree": [
+           5,
+           [
+            3,
+            8,
+            4
+           ],
+           [
+            7,
+            6,
+            [
+             2,
+             null,
+             9
+            ]
+           ]
+          ],
+          "label": "",
+          "pointers": [
+           [
+            "bt",
+            ""
+           ]
+          ]
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: شجرة ثنائية."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b17",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "ماذا يعيد الاستدعاء \u2066What(bt, 0)\u2069 للشجرة التي في الرسم؟",
+        "answer": "4",
+        "feedback": {
+         "explanation": "الجذر 5 يُعدّ. في اليسار 3 لا يُعدّ، و8 يُعدّ لأنّه أكبر من 5، و4 لا. في اليمين 7 يُعدّ، و6 لا، و2 لا، و9 يُعدّ لأنّه أكبر من 7.",
+         "hints": [
+          "البارامتر \u2066x\u2069 يحمل شيئًا من الخلايا التي في الأعلى. ما هو؟",
+          "اكتب قيمة \u2066x\u2069 بجانب كل خلية قبل أن تعدّ."
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m06-l95-p95-b18",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "ما مهمّة \u2066What(bt, 0)\u2069 لشجرة كل قيمها موجبة؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "تعدّ الخلايا التي قيمتها أكبر من قيمة أبيها المباشر فقط"
+         },
+         {
+          "id": "o2",
+          "text": "تعدّ الخلايا التي قيمتها أكبر من الجذر"
+         },
+         {
+          "id": "o3",
+          "text": "تعدّ الخلايا التي قيمتها أكبر من قيم كل الخلايا التي فوقها",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "تعيد طول أطول مسار تصاعدي في الشجرة"
+         }
+        ],
+        "feedback": {
+         "explanation": "\u2066x\u2069 هو أكبر قيمة في الخلايا التي فوق الخلية الحالية. الخلية 4 أكبر من أبيها 3، لكنّها لا تُعدّ لأنّ 5 فوقها أكبر منها. والجذر نفسه يُعدّ، فالمقارنة ليست به."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "899271d-m06-l07",
    "title": "أسئلة وتمارين",
-   "order": 9,
+   "order": 10,
    "pages": [
     {
      "id": "899271d-m06-l07-p01",
