@@ -731,10 +731,10 @@ const content: ContentModule = {
       id: "791381s-m41-l07", title: "تحدٍّ سريع", order: 7,
       pages: [
         {
-          id: "791381s-m41-l07-p01", title: "تحدٍّ 1: أساسيات (5 دقائق)", order: 1, revision: true, source: src(1, 34),
+          id: "791381s-m41-l07-p01", title: "تحدٍّ 1: أساسيات (6 دقائق)", order: 1, revision: true, source: src(1, 34),
           blocks: [
             {
-              id: "m41-l07-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "ستة أسئلة. ضع ساعة أمامك وحاول أن تنهيها في خمس دقائق." }],
+              id: "m41-l07-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "ستة أسئلة. ضع ساعة أمامك وحاول أن تنهيها في ست دقائق." }],
             },
             {
               id: "m41-l07-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -775,7 +775,7 @@ const content: ContentModule = {
           ],
         },
         {
-          id: "791381s-m41-l07-p02", title: "تحدٍّ 2: السويتش والخدمات (5 دقائق)", order: 2, revision: true, source: src(41, 75),
+          id: "791381s-m41-l07-p02", title: "تحدٍّ 2: السويتش والخدمات (6 دقائق)", order: 2, revision: true, source: src(41, 75),
           blocks: [
             {
               id: "m41-l07-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -816,7 +816,7 @@ const content: ContentModule = {
           ],
         },
         {
-          id: "791381s-m41-l07-p03", title: "تحدٍّ 3: التوجيه والأمان (5 دقائق)", order: 3, revision: true, source: src(78, 93),
+          id: "791381s-m41-l07-p03", title: "تحدٍّ 3: التوجيه والأمان (6 دقائق)", order: 3, revision: true, source: src(78, 93),
           blocks: [
             {
               id: "m41-l07-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
