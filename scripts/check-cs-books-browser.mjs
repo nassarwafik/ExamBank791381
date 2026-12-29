@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // CS5 — the C# books (899371, 899371b) in a REAL Chromium on the production build, next to the REAL API in process
 // (browser-harness/learning-l8-api.cjs). Certification only; it needs no Docker and no .NET.
-//   node scripts/check-cs-books-browser.mjs <courseId> [--axe id,id] [--shots id,id] [--sweep regex]
+//   node scripts/check-cs-books-browser.mjs <courseId> [--axe id,id] [--shots id,id] [--sweep regex] [--reveal id]
 //   --sweep  every page whose id matches, at each width: no page overflow, no error, no block that fell back to its unavailable text
+//   --reveal a question page of 899371b: no program in any answer of the API before the last question is answered, then the solution (SHOT_DIR: its picture)
 //   --axe    these pages at each width, light and dark: axe-core (WCAG 2.1 A/AA) and, on touch widths, 44 px targets in the page
 // Tools: the global `playwright`, AXE_CORE_DIR; WIDTHS (default 360,768,1366,1920); SHOT_DIR receives screenshots.
 import fs from "node:fs";
@@ -80,6 +81,22 @@ if (has("axe")) {
     await ctx.close();
   } }));
   console.log("axe done");
+}
+if (has("reveal")) for (const w of WIDTHS) {
+  const { ctx, page } = await session(w), seen = [];
+  page.on("response", async r => { if (r.url().includes("/api/")) seen.push(await r.text().catch(() => "")); });
+  await open(page, arg("reveal"));
+  await page.waitForTimeout(500);
+  if (!seen.some(t => t.includes(arg("reveal")))) fail(w + "px: the page's body was not seen");
+  if (seen.some(t => t.includes("static void Main") || t.includes("```"))) fail(w + "px: a program reached the browser before the answer");
+  const last = page.locator(".learning-reader-practice").last();
+  await last.getByRole("radio").first().click();
+  try { await page.locator(".learning-reader-solution pre").first().waitFor({ timeout: 8000 }); } catch { fail(w + "px: no solution after the last answer"); }
+  const r = await overflowing(page);
+  if (r.over > 0) fail(w + "px: overflow with the solution open " + r.over + "px");
+  if (process.env.SHOT_DIR) await page.locator(".learning-reader-solution").screenshot({ path: path.join(process.env.SHOT_DIR, "reveal-" + w + ".png") });
+  console.log(w + "px: solution shown, " + await page.locator(".learning-reader-solution pre").count() + " program(s), " + await page.locator(".learning-reader-cases li").count() + " case(s)");
+  await ctx.close();
 }
 if (has("shots")) for (const w of WIDTHS) {
   const { ctx, page } = await session(w);
