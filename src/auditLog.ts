@@ -32,6 +32,8 @@ const ACTION_LABELS: Record<string, string> = {
   "student.setActive": "تفعيل / تعطيل حساب طالب",
   "student.update": "تعديل بيانات طالب",
   "student.delete": "حذف طالب",
+  // PR-15 (owner decision ق10): the system finished removing a deleted student's identity number and name from the stored documents.
+  "student.identityRemoved": "إزالة هوية طالب محذوف",
   "assignment.archive": "أرشفة واجب",
   "assignment.restore": "استعادة واجب",
   "assignment.purge": "حذف واجب نهائيًا",

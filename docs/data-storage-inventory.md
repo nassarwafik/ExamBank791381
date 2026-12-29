@@ -133,7 +133,7 @@ between them, `platform-storage.js:61`, `:117`). **create-only**: `If-None-Match
 | Access revision | `platform/access/revisions/<revisionId>.json` | yes | owner | create-only, immutable | kept (history) |
 | School | `platform/schools/<sch_…>.json` | yes | owner | create-only; CAS | — |
 | Class | `platform/classes/<classId>.json` | yes | `ownerId` | create-only with request key (D3), CAS | archive / graduate; no delete action (`manage-classrooms.js:680`) |
-| Student (user) | `platform/users/<uuid>.json` | yes (membership) | `ownerId`, home `classId` | CAS | hard delete leaves submissions (§7) |
+| Student (user) | `platform/users/<uuid>.json` | yes (membership) | `ownerId`, home `classId` | CAS | hard delete leaves submissions, without identity since PR-15 (§7) |
 | Student auth | `platform/auth/<sha256(identity)>.json` | yes (login) | — | create-only, compensated | deleted with the student |
 | Roster index | `classroom.studentIds` (in the class) | **no** — display count | — | CAS, repairable | — |
 | Assignment | `platform/assignments/<uuid>.json` | yes (incl. `examSnapshot`) | class `ownerId` | create-only with request key (`docs/data-integrity-assignment-create.md`), a plain write without one (older clients); CAS + per-assignment lease for lifecycle | archive / purge |
@@ -149,6 +149,7 @@ between them, `platform-storage.js:61`, `:117`). **create-only**: `If-None-Match
 | Teacher audit | `platform/audit/<ISO>-<rand>.json`, `platform/audit-index/<teacher>/…` | yes | actor / `forTeacher` | unique name, overwrite-free in practice | **≥ 400 days, never deleted** (D17) |
 | Owner audit | `platform/owner-audit/…` | yes | owner | as above; strict for D14 | **≥ 400 days, never deleted** |
 | Messages | `platform/messages/{direct,announcements,shared}/…` | yes | class / student | create-only sequence; edit by CAS | purge on student delete |
+| Deleted student identity removal record | `platform/privacy/deleted-students/<studentId>.json` | yes (a removal still owed; no name, no identity number) | — | written before the core delete (failure refuses it); progress by CAS; claimed by deleting it (`deleted-student-identity.js`) | removed when the removal completes |
 | Notifications | `platform/notifications/{class,student,read-state}/…` | yes | class / student | create-only sequence; read state CAS | — |
 | Assignment notification outbox | `platform/assignment-notification-outbox/<classId>/<assignmentId>.json` | yes (a class notification still owed; identifiers only) | class (repaired only by the creating teacher, in their space) | create-only before the assignment; claim by CAS (30 s); removed ETag-conditionally once delivered or no longer owed (`assignment-notification-outbox.js`, `docs/data-integrity-assignment-notifications.md`) | removed when delivered / cancelled; an orphan after 10 min |
 | Learning progress etc. | `platform/learning-{progress,practice,study,annotations}/<studentId>…` | yes | student → class | CAS | — |
@@ -204,9 +205,11 @@ harmless, repairable state:
 - **Assignment create had no request key** at a37fd35b: a retry after a lost response created a second copy in the same class
   (`manage-assignments.js:171`, `src/assignments/useAssignmentsController.ts:191-196`). Reproduced and fixed with the class-create
   pattern (`docs/data-integrity-assignment-create.md`); a client without a key still gets the old behaviour.
-- **Personal data is denormalized.** The student document keeps the identity number (`code`, `identityNumber`), and each
-  submission copies it as `studentCode` with `studentName` (`student-submission.js:70`). A hard-deleted student's
-  submissions stay (`docs/enterprise-classes-students-hardening.md`, known limitations).
+- **Personal data is denormalized.** The student document keeps the identity number (`code`, `identityNumber`). Submissions
+  created before PR-15 copied it as `studentCode` with `studentName`; new submissions no longer do. Since PR-15 a hard delete
+  removes both from the student's submissions, live game entries and feed events and keeps the marks, through a durable record
+  `platform/privacy/deleted-students/<studentId>.json` (`docs/enterprise-pr15-deleted-student-data.md`). Students deleted before
+  PR-15 are not migrated.
 - **Backups** depend on Azure settings the owner turns on (`docs/operations-backup-restore.md`); the repository cannot tell
   whether they are on.
 - **Protection inventory (DR1).** The prefixes the API writes, classified for restore (source of truth, regenerable or

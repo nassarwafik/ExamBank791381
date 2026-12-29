@@ -15,6 +15,9 @@ describe("auditActionLabel", () => {
     expect(auditActionLabel("student.bulkImport")).toBe("استيراد طلاب");
     expect(auditActionLabel("assignment.manualGradeOverride")).toBe("حفظ تصحيح");
   });
+  it("PR-15: the completion of a deleted student's identity removal has an Arabic label", () => {
+    expect(auditActionLabel("student.identityRemoved")).toBe("إزالة هوية طالب محذوف");
+  });
   it("falls back to the raw action string for an unknown action (never invents a label)", () => {
     expect(auditActionLabel("some.unknownEvent")).toBe("some.unknownEvent");
   });

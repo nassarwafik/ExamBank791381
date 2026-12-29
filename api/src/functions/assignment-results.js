@@ -65,7 +65,8 @@ function teacherEndIdentity(a,b){
 }
 const SAFE_ID=/^[A-Za-z0-9_-]{1,128}$/;
 function httpError(status,message){const err=new Error(message);err.httpStatus=status;return err}
-function defaultSub(id,studentId,a,student){return {schemaVersion:1,assignmentId:id,studentId,classId:a.classId,studentCode:String(student.code||""),studentName:String(student.displayName||""),allowedAttempts:null,draftAnswers:{},attempts:[],activeAttempt:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}}
+// PR-15 (review fix 1): no copy of the identity number or the name in a new submission (see student-submission.js defaultSubmission).
+function defaultSub(id,studentId,a){return {schemaVersion:1,assignmentId:id,studentId,classId:a.classId,allowedAttempts:null,draftAnswers:{},attempts:[],activeAttempt:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}}
 // Validate teacher + assignment + that the student belongs to the assignment's class. Returns
 // { a, student, name } or { error:{status,error} }.
 async function loadTarget(dl,c,id,studentId){
@@ -147,7 +148,7 @@ async function handler(request,deps={},obs=null){
    let reminded=0,alreadyToday=0,notNeeded=0,failed=0;
    for(let i=0;i<users.length;i++){
     const u=users[i],s=subs[i],attempts=Array.isArray(s?.attempts)?s.attempts:[];
-    const ts=timerState(a,s||defaultSub(id,u.userId,a,u),nowMs);
+    const ts=timerState(a,s||defaultSub(id,u.userId,a),nowMs);
     if(attempts.length>0||ts.isClosed||ts.availability==="scheduled"){notNeeded++;continue}
     const r=await recordEventSafely(c,{scope:"student",studentId:u.userId,type:"assignment_reminder",dedupeKey:"reminder:"+id+":"+u.userId+":"+day,data:{assignmentId:id,assignmentTitle:a.title,dueAt:ts.effectiveDueAt||a.dueAt||""}},deps,obs);
     if(r&&r.recorded)reminded++;else if(r&&r.duplicate)alreadyToday++;else failed++;
@@ -190,7 +191,7 @@ async function handler(request,deps={},obs=null){
    const {a,student,name}=t;let snap=null,finalAllowed=null,retryGranted=false;
    try{
     await mut(c,name,current=>{
-     const doc=current||defaultSub(a.assignmentId,student.userId,a,student);
+     const doc=current||defaultSub(a.assignmentId,student.userId,a);
      const used=Array.isArray(doc.attempts)?doc.attempts.length:0,base=Math.max(1,Number(a.maxAttempts||1));
      const allowedBefore=timerState(a,doc).allowedAttempts;                  // effective allowance before this commit
      // An active attempt already occupies the next slot (it is not yet in attempts.length), so to grant a
@@ -231,7 +232,7 @@ async function handler(request,deps={},obs=null){
    let snap=null,prevOverride=null;
    try{
     await mut(c,name,current=>{
-     const doc=current||defaultSub(a.assignmentId,student.userId,a,student);
+     const doc=current||defaultSub(a.assignmentId,student.userId,a);
      prevOverride=doc.dueAtOverride?String(doc.dueAtOverride):null;
      doc.dueAtOverride=nextOverride;doc.updatedAt=new Date().toISOString();snap=lifecycle(a,doc);
      return doc;
@@ -269,7 +270,7 @@ async function handler(request,deps={},obs=null){
    let snap=null,finalAllowed=null,reopenChanged=false;
    try{
     await mut(c,name,current=>{
-     const doc=current||defaultSub(a.assignmentId,student.userId,a,student);
+     const doc=current||defaultSub(a.assignmentId,student.userId,a);
      if(activeAttemptOf(doc)){const err=new Error("لا يمكن إعادة الفتح أثناء وجود محاولة نشطة للطالب.");err.httpStatus=409;throw err} // race backstop
      const before=timerState(a,doc,Date.now());                               // student-facing state before this commit
      const used=Array.isArray(doc.attempts)?doc.attempts.length:0,base=Math.max(1,Number(a.maxAttempts||1));

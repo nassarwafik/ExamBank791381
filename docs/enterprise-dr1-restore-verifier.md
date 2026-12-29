@@ -116,6 +116,7 @@
 | `bank/platform/messages/read-state/` | مؤشرات قراءة الرسائل | مصدر الحقيقة | منخفضة | مستند | مقارنة وتبديل | نعم | `lib/message-read-state.js` |
 | `bank/platform/messages/send-keys/` | مفاتيح منع تكرار إرسال الرسالة | تشغيلي | منخفضة | مستند | مختلط | نعم | `lib/message-send-key.js` |
 | `bank/platform/messages/purge/` | سجلات حذف رسائل الطلاب المحذوفين الجارية | تشغيلي | متوسطة | مستند | استبدال | لا | `lib/student-messaging-purge.js` |
+| `bank/platform/privacy/deleted-students/` | سجلات إزالة هوية الطلاب المحذوفين الجارية، بلا اسم ولا رقم هوية (PR-15). ضياعها يترك الهوية في المستندات، فلا تُتجاهل | مصدر الحقيقة | عالية | مستند | مختلط | نعم | `lib/deleted-student-identity.js` |
 | `bank/platform/notifications/` | إشعارات الصف والطالب وحالة قراءتها | مصدر الحقيقة | متوسطة | مستند | مختلط | نعم | `lib/notification-events.js` |
 | `bank/platform/push/students/` | اشتراكات الإشعارات على أجهزة الطالب | مصدر الحقيقة | منخفضة | مستند | مقارنة وتبديل | نعم | `lib/push-subscriptions.js` |
 | `bank/platform/push/endpoints/` | مالك كل عنوان إشعار | مصدر الحقيقة | منخفضة | مستند | مقارنة وتبديل | نعم | `lib/push-subscriptions.js` |
