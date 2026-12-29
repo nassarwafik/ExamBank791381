@@ -205,6 +205,7 @@ export default function ProjectStudentDetail({ token, projectCode, classId, stud
   }
   useLayoutEffect(() => {
     contextRef.current = contextKey;
+    requestSeq.current += 1;                                                   // a previous selection's read can no longer touch loading / error
     pendingRef.current = new Set();
     savingRef.current = false;
   }, [contextKey]);
