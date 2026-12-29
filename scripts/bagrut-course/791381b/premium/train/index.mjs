@@ -25,7 +25,8 @@ export function examPage(units, from) {
   throw new Error("a training question follows no exam question: " + from);
 }
 /** Exam pages whose own title says what a training page asks («السؤال 9 — الأمر ipconfig /all»): the button «راجع في الكتاب» prints the title before
- *  the answer, so these pages only name the exam question (its number) in their source line. help.bnet3.test.ts finds such a page. */
+ *  the answer, so these pages only name the exam question (its number) in their source line. help.bnet3.test.ts finds the printed
+ *  answer in a title; a title that only describes it was found by reading. */
 export const TITLE_TELLS = new Set(["m12-l02-p02", "m12-l09-p01", "m12-l12-p03", "m12-l17-p02", "m12-l18-p03", "m12-l22-p02", "m12-l24-p01", "m12-l29-p03", "m12-l30-p02", "m12-l33-p03"]);
 const levelOf = (exams, help, from) => { const { id } = examPage(exams, from); return help[id.slice(0, 3)]?.[id.slice(4)]?.level ?? 2; };
 export const TRAIN_UNIT = 12;
@@ -85,10 +86,10 @@ export const trainingFor = (exams, help) => {
     const { id } = examPage(exams, q.from), topic = help[id.slice(0, 3)]?.[id.slice(4)]?.topic;
     if (!own.has(id) || (own.get(id).t !== topic && t === topic)) own.set(id, { t, i });
   }
-  return (id, topic) => { const at = own.get(id); return at && !TRAINING_TITLE_TELLS.has(id) ? trainPageId(at.t, at.i) : trainPageId(topic); };
+  return (id, topic) => { const at = own.get(id); return at ? trainPageId(at.t, TRAINING_TITLE_TELLS.has(id) ? 0 : at.i) : trainPageId(topic); };
 };
-/** Exam questions that the title of their own training page would help to answer: they lead to the first page of the topic. */
-export const TRAINING_TITLE_TELLS = new Set(["m04-l04-p04", "m07-l03-p24", "m08-l03-p08", "m08-l03-p12", "m09-l03-p15", "m09-l03-p18"]);
+/** Exam questions that the title of their own training page would help to answer: they lead to the first page of that training's topic. */
+export const TRAINING_TITLE_TELLS = new Set(["m04-l03-p06", "m04-l04-p04", "m07-l03-p24", "m08-l03-p08", "m08-l03-p12", "m09-l03-p15", "m09-l03-p18"]);
 export const withTrainingLinks = (exams, help, to = trainingFor(exams, help)) => exams.map(u => ({ ...u, lessons: u.lessons.map((l, li) => ({ ...l, pages: l.pages.map((p, pi) => {
   const e = help["m" + pad(u.n)]?.["l" + pad(li + 1) + "-p" + pad(pi + 1)];
   if (!e) return p;

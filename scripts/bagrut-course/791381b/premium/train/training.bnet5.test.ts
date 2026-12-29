@@ -51,7 +51,8 @@ describe("791381b — BNET5: the training by pattern", () => {
       const name = "على نمط: " + unitTitle(p.id) + "، " + p.title.split(" — ")[0];
       const own = questions.flatMap(l => l.pages).filter(q => q.source.sourceNote!.replace(/[\u2066-\u2069]/g, "").endsWith(name));
       const first = "791381b-" + trainPageId(topicOf(p.id)!);
-      if (own.length && !(TRAINING_TITLE_TELLS as Set<string>).has(p.id.slice(8))) { expect(own.map(q => q.id), b.id).toContain(b.reviewPageId); exact++; }
+      if (own.length && (TRAINING_TITLE_TELLS as Set<string>).has(p.id.slice(8))) expect(own.map(q => q.id.replace(/-p\d+$/, "-p01")), b.id).toContain(b.reviewPageId);
+      else if (own.length) { expect(own.map(q => q.id), b.id).toContain(b.reviewPageId); exact++; }
       else expect(b.reviewPageId, b.id).toBe(first);
       linked++;
     }
