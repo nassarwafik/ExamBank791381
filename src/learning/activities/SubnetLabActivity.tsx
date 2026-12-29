@@ -67,11 +67,11 @@ function Solve({ cfg, onStep }: { cfg: ReturnType<typeof readConfig>; onStep: (n
 
 function explain(s: Subnet, ip: number) {
   const o = s.octet, value = Number(s.ip.split(".")[o]), start = Number(s.network.split(".")[o]), hostBits = 32 - s.prefix, maskOctet = Number(s.mask.split(".")[o]);
-  const order = ["الأولى", "الثانية", "الثالثة", "الرابعة"][o];
+  const order = ["الأول", "الثاني", "الثالث", "الرابع"][o];
   return [
-    { title: "القناع", body: <>البادئة <L>{"/" + s.prefix}</L> تعني {s.prefix} بِتّات للشبكة و{hostBits} للأجهزة. القناع <L>{s.mask}</L>.</> },
-    { title: "الخانة المهمة", body: <>هي الخانة {order}، وقيمة القناع فيها <L>{maskOctet}</L>. القفزة بين الشبكات: <L>{`256 - ${maskOctet} = ${s.block}`}</L>.</> },
-    { title: "عنوان الشبكة", body: <>في الخانة {order} القيمة <L>{value}</L>. أكبر مضاعف للعدد {s.block} لا يزيد عنها هو <L>{start}</L>، وما بعدها أصفار: <L>{s.network}</L>.
+    { title: "القناع", body: <>البادئة <L>{"/" + s.prefix}</L> تعني أن عدد بِتّات الشبكة {s.prefix} وعدد بِتّات الأجهزة {hostBits}. القناع <L>{s.mask}</L>.</> },
+    { title: "القسم المهمّ", body: <>هو القسم {order}، وقيمة القناع فيه <L>{maskOctet}</L>. القفزة بين الشبكات: <L>{`256 - ${maskOctet} = ${s.block}`}</L>.</> },
+    { title: "عنوان الشبكة", body: <>في القسم {order} القيمة <L>{value}</L>. أكبر مضاعف للعدد {s.block} لا يزيد عنها هو <L>{start}</L>، والأقسام التي بعده أصفار: <L>{s.network}</L>.
       <div className="netlab-scroll" role="region" aria-label="الحساب بالثنائي" tabIndex={0}><table className="netlab-table" dir="ltr"><tbody>
         {[["IP", ip], ["Mask", maskOf(s.prefix)], ["AND", parseIpv4(s.network)!]].map(([name, n]) => <tr key={name}><th scope="row">{name}</th><td>{ipv4(n as number).split(".").map(x => binary(Number(x))).join(".")}</td></tr>)}
       </tbody></table></div></> },
@@ -100,7 +100,7 @@ function Try({ prefixes, onCheck }: { prefixes: readonly number[]; onCheck: (ok:
           return (
             <div key={k}>
               <label className="netlab-field">{name}<input dir="ltr" inputMode="decimal" autoComplete="off" spellCheck={false} value={said[k] ?? ""} onChange={e => { setSaid({ ...said, [k]: e.target.value }); setChecked(false); }} /></label>
-              {checked && v && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}>{ok ? "✓ صحيح" : <>✕ {mistakeOf(s, k, v) ?? "راجع القفزة بين الشبكات: " + s.block + " في الخانة " + (s.octet + 1) + "."}</>}</p>}
+              {checked && v && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}>{ok ? "✓ صحيح" : <>✕ {mistakeOf(s, k, v) ?? "راجع القفزة بين الشبكات: " + s.block + " في القسم " + (s.octet + 1) + "."}</>}</p>}
             </div>
           );
         })}

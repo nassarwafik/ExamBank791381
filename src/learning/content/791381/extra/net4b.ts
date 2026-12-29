@@ -205,7 +205,7 @@ const ospf = flow(
         repair: { symptom: "ping بين الراوترين ينجح، ولا يظهر أيّ مسار O، و show ip ospf neighbor فارغ.", cause: "الوصلة نفسها كُتبت في منطقتين مختلفتين.", commands: ["R2(config)# router ospf 1", "R2(config-router)# no network 10.0.0.0 0.0.0.3 area 1", "R2(config-router)# network 10.0.0.0 0.0.0.3 area 0", "R2(config-router)# end", "R2# show ip ospf neighbor"], check: "تظهر الجيرة بالحالة FULL، وسطر O في show ip route." },
       },
     ],
-    challenge: ask("في R1 كُتب router ospf 1، وفي R2 كُتب router ospf 5، والمنطقة 0 في الاثنين. هل يصبحان جارين؟", ["نعم", "لا"], 0, "رقم العملية محلّي. المنطقة متطابقة، وهذا هو الشرط."),
+    challenge: ask("في R1 كُتب router ospf 1، وفي R2 كُتب router ospf 5، والمنطقة 0 في الاثنين. هل يصبحان جارين؟", ["نعم", "لا"], 0, "رقم العملية محلّي. المنطقة متطابقة، وهذا ما يلزم مع توافق الشبكة والمؤقّتات."),
     limits: "حُذفت مراحل وسطى من تبادل قواعد البيانات، والأوصاف مختصرة.",
   });
 

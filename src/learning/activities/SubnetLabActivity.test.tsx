@@ -37,6 +37,13 @@ describe("the arithmetic", () => {
       expect(s.ip).toMatch(/^(10|172\.(1[6-9]|2\d|3[01])|192\.168)\./);
     }
   });
+  it("on /8, /16 and /24 the octet that counts is the mask's last 255, and its networks step by 1", () => {
+    expect([8, 16, 24, 25].map(p => { const s = at("10.20.30.40", p); return [s.octet, s.block]; })).toEqual([[0, 1], [1, 1], [2, 1], [3, 128]]);
+  });
+  it("never tells a /24 that it is not a /24", () => {
+    expect(mistakeOf(at("192.168.232.3", 24), "network", "192.168.0.0")).toBeNull();
+    expect(mistakeOf(at("192.168.232.3", 26), "network", "192.168.0.0")).toContain("ليس ‎/24");
+  });
   it("names the known mistakes", () => {
     const s = at("192.168.1.70", 26);
     expect(mistakeOf(s, "hosts", "64")).toContain("اطرح 2");
