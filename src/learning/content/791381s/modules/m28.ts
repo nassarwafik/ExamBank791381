@@ -76,6 +76,10 @@ const m28: ContentModule = {
               ],
             },
             {
+              id: "m28-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الخريطة الكاملة هي لمنطقة الراوتر (area). إذا كانت في الشبكة منطقة واحدة، area 0، فهي خريطة الشبكة كلها." }],
+            },
+            {
               id: "m28-l01-p01-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [
                 { text: "OSPF " },
@@ -167,7 +171,7 @@ const m28: ContentModule = {
               id: "m28-l01-p03-sim-r1", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "مثال موجّه: OSPF على R1",
-              description: "أنت في وضع الإعداد العام للراوتر R1. نفّذ سطور صندوق الكتاب بالترتيب؛ لاحظ تغيّر الموجّه إلى R1(config-router)# بعد السطر الأول. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
+              description: "أنت في وضع الإعداد العام للراوتر R1. نفّذ سطور صندوق الكتاب بالترتيب؛ لاحظ تغيّر الموجّه إلى \u2066R1(config-router)#\u2069 بعد السطر الأول. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               source: src(85, 86),
               capabilities: { fullscreen: true, reset: true, interactive: true },
               fallback: { text: "على R1: router ospf 1 ثم network 192.168.1.0 0.0.0.255 area 0 ثم network 10.0.0.0 0.0.0.3 area 0." },
@@ -178,7 +182,7 @@ const m28: ContentModule = {
                 startMode: "global",
                 intro: "أنت في وضع الإعداد العام للراوتر R1. فعّل OSPF ثم أعلن الشبكتين المتصلتين به.",
                 steps: [
-                  { id: "s1", instruction: "فعّل OSPF برقم العملية 1", expect: { command: "router", args: { protocol: "ospf", number: 1 } }, success: "✓ أحسنت، أنت الآن في وضع إعداد التوجيه R1(config-router)#", hints: ["السطر ① في صندوق الكتاب.", "الأمر يبدأ بـ router ospf."] },
+                  { id: "s1", instruction: "فعّل OSPF برقم العملية 1", expect: { command: "router", args: { protocol: "ospf", number: 1 } }, success: "✓ أحسنت، أنت الآن في وضع إعداد التوجيه \u2066R1(config-router)#\u2069", hints: ["السطر ① في صندوق الكتاب.", "الأمر يبدأ بـ router ospf."] },
                   { id: "s2", instruction: "أعلن الشبكة الأولى 192.168.1.0 (الشبكة 24/) في area 0", expect: { command: "network", args: { form: "ospf", address: "192.168.1.0", wildcard: "0.0.0.255", area: 0 } }, success: "✓ أحسنت، أعلنت شبكة R1 الأولى", hints: ["السطر ② في صندوق الكتاب.", "network ثم الشبكة ثم Wildcard 0.0.0.255 ثم area 0."] },
                   { id: "s3", instruction: "أعلن الشبكة المشتركة 10.0.0.0 (الشبكة 30/) في area 0", expect: { command: "network", args: { form: "ospf", address: "10.0.0.0", wildcard: "0.0.0.3", area: 0 } }, success: "✓ أحسنت، أعلنت الشبكة المشتركة بين الراوترين", hints: ["السطر ③ في صندوق الكتاب.", "Wildcard للشبكة 30/ هو 0.0.0.3."] },
                 ],
@@ -241,6 +245,10 @@ const m28: ContentModule = {
                 { text: " نفسها في الراوترين حتى تتبادل الراوترات المعلومات." },
               ],
             },
+            {
+              id: "m28-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "حتى يصبح الراوتران جارين يجب أن تتساوى أيضًا الشبكة والقناع ومؤقّتات Hello وDead. ويجب أن " }, { text: "يختلف", style: "strong" }, { text: " رقم الراوتر (Router ID). أما رقم العملية في " }, { text: "router ospf 1", style: "code" }, { text: " فهو محلي ويمكن أن يختلف." }],
+            },
             { id: "m28-l01-p04-wildcard-h", type: "heading", origin: "book", level: 4, text: "كيف نحسب Wildcard؟" },
             {
               id: "m28-l01-p04-wildcard-rule", type: "text", origin: "book",
@@ -273,6 +281,10 @@ const m28: ContentModule = {
                 { text: "network", style: "strong" },
                 { text: " يعلن عن شبكة متصلة بالراوتر. في OSPF نكتب: الشبكة + Wildcard + area." },
               ],
+            },
+            {
+              id: "m28-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "للفحص:", style: "strong" }, { text: " " }, { text: "show ip ospf neighbor", style: "code" }, { text: " يعرض الجيران، و" }, { text: "show ip route", style: "code" }, { text: " يعرض الشبكات البعيدة بالحرف O. ولحساب Wildcard نطرح كل خانة من 255: القناع " }, { text: "255.255.255.192", style: "code" }, { text: " يصبح " }, { text: "0.0.0.63", style: "code" }, { text: "." }],
             },
           ],
         },
@@ -340,7 +352,7 @@ const m28: ContentModule = {
                 kind: "ordering", prompt: "رتّب أوامر R1 كما في صندوق الكتاب:",
                 items: [{ id: "net30", text: "network 10.0.0.0 0.0.0.3 area 0" }, { id: "router", text: "router ospf 1" }, { id: "net24", text: "network 192.168.1.0 0.0.0.255 area 0" }],
                 order: ["router", "net24", "net30"],
-                feedback: { explanation: "① router ospf 1: تفعيل OSPF برقم العملية 1. ② network 192.168.1.0 0.0.0.255 area 0: إعلان الشبكة الأولى. ③ network 10.0.0.0 0.0.0.3 area 0: إعلان الشبكة المشتركة بين الراوترين." },
+                feedback: { explanation: "① router ospf 1: تفعيل OSPF برقم العملية 1. ② network 192.168.1.0 0.0.0.255 area 0: إعلان الشبكة الأولى. ③ network 10.0.0.0 0.0.0.3 area 0: إعلان الشبكة المشتركة بين الراوترين. في الراوتر الحقيقي يأتي router ospf 1 أولًا، أما ترتيب سطري network بينهما فلا يغيّر النتيجة." },
               },
             },
             {

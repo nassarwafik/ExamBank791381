@@ -71,6 +71,10 @@ const m04: ContentModule = {
               columnDirs: ["rtl", "ltr", "ltr", "ltr", "rtl", "rtl"],
             },
             {
+              id: "m04-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الرقم 127 غير موجود في الجدول لأنه محجوز للجهاز نفسه (Localhost). وما بعد 223 لا نعطيه لأجهزة: من 224 إلى 239 للبث المجموعي (Class D)، ومن 240 محجوز (Class E)." }],
+            },
+            {
               id: "m04-l01-p01-v-classes", type: "visual", origin: "teacher-enrichment",
               visualId: "791381/m08/address-classes", motion: true,
               source: src(14, 15),
@@ -214,6 +218,10 @@ const m04: ContentModule = {
               ],
             },
             {
+              id: "m04-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "إذا لم يقف القناع عند خانة كاملة", style: "strong" }, { text: " نحوّل الخانة الأخيرة إلى ثنائي ونعدّ الآحاد. مثال: " }, { text: "255.255.255.240", style: "code" }, { text: "، والرقم 240 هو " }, { text: "11110000", style: "code" }, { text: " وفيه 4 آحاد، إذن القناع " }, { text: "/28", style: "code" }, { text: ". يبقى 4 بتات للأجهزة: " }, { text: "16 − 2 = 14", style: "code" }, { text: " جهازًا." }],
+            },
+            {
               id: "m04-l01-p04-table", type: "table", origin: "book",
               headers: ["الصيغة", "قناع الشبكة", "عدد بتات الشبكة", "عدد الأجهزة تقريبًا"],
               rows: [
@@ -222,6 +230,10 @@ const m04: ContentModule = {
                 ["/24", "255.255.255.0", "24", "254"],
               ],
               columnDirs: ["ltr", "ltr", "rtl", "rtl"],
+            },
+            {
+              id: "m04-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "من أين يأتي عدد الأجهزة؟", style: "strong" }, { text: " بتات الجهاز = 32 ناقص الرقم بعد الشرطة. عدد الأجهزة = 2 أس بتات الجهاز، ناقص 2 (عنوان الشبكة وعنوان البث). مثال " }, { text: "/24", style: "code" }, { text: ": يبقى 8 بتات، إذن " }, { text: "256 − 2 = 254", style: "code" }, { text: " جهازًا. ومع " }, { text: "/16", style: "code" }, { text: " العدد 65,534." }],
             },
             {
               id: "m04-l01-p04-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
@@ -343,6 +355,10 @@ const m04: ContentModule = {
               spans: [{ text: "البوابة الافتراضية هي غالبًا عنوان الراوتر. وظيفتها: إخراج البيانات من الشبكة المحلية إلى الإنترنت أو إلى شبكة أخرى.", style: "strong" }],
             },
             {
+              id: "m04-l01-p07-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "البوابة هي عنوان منفذ الراوتر " }, { text: "داخل شبكة الحاسوب نفسها", style: "strong" }, { text: ". في الشبكة " }, { text: "192.168.10.0/24", style: "code" }, { text: " يمكن أن تكون " }, { text: "192.168.10.1", style: "code" }, { text: "، ولا يمكن أن تكون عنوان الشبكة " }, { text: "192.168.10.0", style: "code" }, { text: " ولا عنوان البث " }, { text: "192.168.10.255", style: "code" }, { text: "." }],
+            },
+            {
               id: "m04-l01-p07-route", type: "text", origin: "book",
               spans: [{ text: "عندما يكون الهدف خارج الشبكة المحلية (مثل موقع في الإنترنت)، يرسل الحاسوب الرسالة إلى البوابة، والبوابة تكمل الطريق." }],
             },
@@ -355,7 +371,7 @@ const m04: ContentModule = {
               id: "m04-l01-p07-gateway-flow", type: "animation", origin: "teacher-enrichment",
               animationType: "gateway-flow", version: 1,
               title: "كل ما يخرج من الشبكة يمرّ عبر البوابة",
-              description: "اختر الوجهة ثم اضغط «أرسل البيانات»: داخل الشبكة المحلية تبقى البيانات في الشبكة، أما إلى الإنترنت فيرسلها الحاسوب إلى البوابة (الراوتر) والبوابة تكمل الطريق.",
+              description: "اختر الوجهة ثم اضغط «أرسل البيانات»: داخل الشبكة المحلية تبقى البيانات في الشبكة، أما إلى الإنترنت فيرسلها الحاسوب إلى البوابة (الراوتر) والبوابة تكمل الطريق. هذه شبكة أخرى غير مثال الصفحة السابقة: هنا العنوان 192.168.1.1 هو للراوتر.",
               source: src(18),
               capabilities: { fullscreen: true, replay: true, reset: true, animated: true, interactive: true },
               fallback: { text: "الشبكة المحلية (حاسوبان متصلان بـ Switch) ← Router وهو البوابة 192.168.1.1 ← الإنترنت. عندما يكون الهدف خارج الشبكة المحلية يرسل الحاسوب الرسالة إلى البوابة، والبوابة تكمل الطريق." },

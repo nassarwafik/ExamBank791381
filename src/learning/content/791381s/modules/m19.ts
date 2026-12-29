@@ -64,6 +64,10 @@ const m19: ContentModule = {
               spans: [{ text: "بدون Trunk نحتاج كابلًا منفصلًا لكل VLAN بين السويتشات! مع Trunk يكفي كابل واحد، وكل حزمة تحمل Tag حتى نعرف لأي VLAN تنتمي." }],
             },
             {
+              id: "m19-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "إلا إطارات الـ " }, { text: "Native VLAN", style: "strong" }, { text: " (في الأصل VLAN 1): تمرّ على Trunk بلا Tag، كما في الوحدة 17." }],
+            },
+            {
               id: "m19-l01-p01-drawing", type: "diagram", origin: "book",
               src: "/learning-assets/791381s/0f0bef0d5c1e9e49.png",
               alt: "مربعان «Switch 1» و«Switch 2» يصل بينهما كابل عريض فيه ثلاثة خطوط (متصل، ومتقطع، ومنقّط)، وفوقه عبارة «كابل واحد Trunk»، وتحته مفتاح الخطوط: «VLAN 10━» و«VLAN 20╍» و«VLAN 30┈».",
@@ -157,6 +161,10 @@ const m19: ContentModule = {
               code: "① Switch(config)# interface range f0/23-24\n② Switch(config-if-range)# switchport mode trunk",
             },
             {
+              id: "m19-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "هذا الصندوق يكفي للسويتش Sw1. أما Sw2 فله منفذ Trunk ثالث حسب الجدول، لذلك نكتب عليه: " }, { text: "interface range f0/22-24", style: "code" }, { text: " ثم " }, { text: "switchport mode trunk", style: "code" }, { text: "." }],
+            },
+            {
               id: "m19-l01-p03-steps", type: "list", origin: "book", variant: "ordered",
               items: [
                 { id: "m19-l01-p03-s1", text: [{ text: "نختار المنفذين F0/23 و F0/24 معًا." }] },
@@ -198,6 +206,10 @@ const m19: ContentModule = {
                 { text: "لن تمرّ VLAN", style: "strong" },
                 { text: " بينهما. يجب أن يكون الإعداد متّفقًا من الجهتين." },
               ],
+            },
+            {
+              id: "m19-l01-p03-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "المقصود أن الإعداد يصبح خاطئًا: إذا كان أحد الطرفين Trunk والآخر Access، تمرّ شبكة واحدة على الأكثر بلا Tag وقد تختلط الشبكات. لذلك نكتب " }, { text: "switchport mode trunk", style: "code" }, { text: " على الطرفين دائمًا، ونفحص بـ " }, { text: "show interfaces trunk", style: "code" }, { text: "." }],
             },
           ],
         },
@@ -320,6 +332,10 @@ const m19: ContentModule = {
                 },
               ],
             },
+            {
+              id: "m19-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "وفي كل حاسوب نكتب " }, { text: "البوابة = عنوان المنفذ الفرعي لشبكته", style: "strong" }, { text: ". مثال: حاسوب في VLAN 10 بوابته " }, { text: "192.168.10.254", style: "code" }, { text: "." }],
+            },
           ],
         },
         {
@@ -351,6 +367,10 @@ const m19: ContentModule = {
                 { id: "m19-l01-p06-s5", text: [{ text: "يربطه بـ VLAN 20." }] },
                 { id: "m19-l01-p06-s6", text: [{ text: "عنوان Gateway لأجهزة VLAN 20." }] },
               ],
+            },
+            {
+              id: "m19-l01-p06-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الترتيب مهم:", style: "strong" }, { text: " " }, { text: "encapsulation dot1Q", style: "code" }, { text: " أولًا ثم " }, { text: "ip address", style: "code" }, { text: "، وإلا يرفض الراوتر العنوان. والمنفذ الأصلي g0/0 لا يأخذ عنوان IP. والرقم بعد dot1Q هو رقم الـ VLAN، أما الرقم بعد النقطة فهو اسم للمنفذ فقط." }],
             },
             {
               id: "m19-l01-p06-sim-subif", type: "simulation", origin: "teacher-enrichment",
@@ -474,9 +494,9 @@ const m19: ContentModule = {
             {
               id: "m19-l02-p01-q01", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
-                kind: "multipleChoice", prompt: "على رابط Trunk، لماذا تحمل كل حزمة Tag؟",
+                kind: "multipleChoice", prompt: "على رابط Trunk، لماذا تحمل الحزم Tag؟",
                 options: [{ id: "a", text: "لتسريع الحزمة" }, { id: "b", text: "حتى نعرف لأي VLAN تنتمي", correct: true }, { id: "c", text: "لتشفير البيانات" }, { id: "d", text: "لتغيير عنوان الجهاز" }],
-                feedback: { explanation: "مع Trunk يكفي كابل واحد، وكل حزمة تحمل Tag حتى نعرف لأي VLAN تنتمي." },
+                feedback: { explanation: "مع Trunk يكفي كابل واحد، والحزمة تحمل Tag حتى نعرف لأي VLAN تنتمي. حزم الـ Native VLAN وحدها تمرّ بدون Tag." },
               },
             },
             {
@@ -516,7 +536,7 @@ const m19: ContentModule = {
             },
             {
               id: "m19-l02-p01-q06", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "يكفي أن نكتب أوامر Trunk على سويتش واحد فقط من السويتشين المتصلين.", answer: false, feedback: { explanation: "نكتب الأوامر على كل سويتش في منافذ الربط بين السويتشات، ومهم أن يكون المنفذ المقابل في السويتش الآخر Trunk أيضًا." } },
+              question: { kind: "trueFalse", prompt: "الطريقة الصحيحة: نكتب switchport mode trunk على طرف واحد من الكابل، ونترك الطرف الآخر Access.", answer: false, feedback: { explanation: "نكتب الأوامر على كل سويتش في منافذ الربط بين السويتشات، ومهم أن يكون المنفذ المقابل في السويتش الآخر Trunk أيضًا." } },
             },
             {
               id: "m19-l02-p01-q07", type: "practice", origin: "teacher-enrichment", reveal: true,

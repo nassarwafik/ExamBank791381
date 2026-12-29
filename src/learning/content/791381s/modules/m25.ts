@@ -39,6 +39,10 @@ const m25: ContentModule = {
               unitLabel: "الدفعة الخامسة + مراجعة · كتاب ص 192–206", unitNumber: "25", title: "مرجع أوامر Cisco",
               subtitle: "كل الأوامر المهمة في مكان واحد، مرتّبة حسب الموضوع.",
             },
+            {
+              id: "m25-l00-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "في هذا المرجع أهم الأوامر، وتنقصه أوامر شرحناها في وحداتها: DHCP في الوحدة 22، و" }, { text: "password", style: "code" }, { text: " مع " }, { text: "login", style: "code" }, { text: " والحفظ في الوحدة 24، و" }, { text: "vtp domain", style: "code" }, { text: " في الوحدة 18." }],
+            },
           ],
         },
       ],
@@ -105,16 +109,16 @@ const m25: ContentModule = {
               description: "ابدأ من وضع المستخدم ونفّذ الأسطر الستة في صندوق الكتاب بالترتيب، ولاحظ تغيّر الموجّه. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               source: src(76, 77),
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "enable ثم configure terminal ثم hostname SW1 ثم banner motd #Authorized only# ثم interface g0/0 ثم no shutdown." },
+              fallback: { text: "enable ثم configure terminal ثم hostname SW1 ثم \u2066banner motd #Authorized only#\u2069 ثم interface g0/0 ثم no shutdown." },
               config: EX({
                 kind: "guided",
                 device: "switch",
-                intro: "أنت في وضع المستخدم (Switch>). نفّذ أسطر صندوق الكتاب بالترتيب.",
+                intro: "أنت في وضع المستخدم (\u2066Switch>\u2069). نفّذ أسطر صندوق الكتاب بالترتيب.",
                 steps: [
-                  { id: "s1", instruction: "ادخل إلى الوضع المتقدّم", expect: { command: "enable" }, success: "✓ أحسنت، الموجّه الآن Switch#", hints: ["السطر ① في صندوق الكتاب.", "كلمة واحدة تبدأ بـ en."] },
-                  { id: "s2", instruction: "ادخل إلى وضع الإعدادات", expect: { command: "configure-terminal" }, success: "✓ أحسنت، الموجّه الآن Switch(config)#", hints: ["السطر ② في صندوق الكتاب.", "كلمتان: configure ثم terminal."] },
+                  { id: "s1", instruction: "ادخل إلى الوضع المتقدّم", expect: { command: "enable" }, success: "✓ أحسنت، الموجّه الآن \u2066Switch#\u2069", hints: ["السطر ① في صندوق الكتاب.", "كلمة واحدة تبدأ بـ en."] },
+                  { id: "s2", instruction: "ادخل إلى وضع الإعدادات", expect: { command: "configure-terminal" }, success: "✓ أحسنت، الموجّه الآن \u2066Switch(config)#\u2069", hints: ["السطر ② في صندوق الكتاب.", "كلمتان: configure ثم terminal."] },
                   { id: "s3", instruction: "غيّر اسم الجهاز إلى SW1", expect: { command: "hostname", args: { name: "SW1" } }, success: "✓ أحسنت — لاحظ أن الموجّه أصبح SW1", hints: ["السطر ③ في صندوق الكتاب.", "يبدأ بـ hostname ويليه الاسم."] },
-                  { id: "s4", instruction: "أضف الرسالة Authorized only بين علامتي #", expect: { command: "banner-motd", args: { text: "Authorized only" } }, hints: ["السطر ④ في صندوق الكتاب.", "banner motd ثم #Authorized only#."] },
+                  { id: "s4", instruction: "أضف الرسالة Authorized only بين علامتي #", expect: { command: "banner-motd", args: { text: "Authorized only" } }, hints: ["السطر ④ في صندوق الكتاب.", "\u2066banner motd #Authorized only#\u2069"] },
                   { id: "s5", instruction: "اختر المنفذ g0/0", expect: { command: "interface", args: { interfaces: ["g0/0"] } }, success: "✓ أحسنت، أنت الآن داخل المنفذ", hints: ["السطر ⑤ في صندوق الكتاب.", "يبدأ بـ interface ويليه اسم المنفذ."] },
                   { id: "s6", instruction: "شغّل المنفذ", expect: { command: "no-shutdown" }, hints: ["السطر ⑥ في صندوق الكتاب.", "كلمتان: no ثم shutdown."] },
                 ],
@@ -151,6 +155,10 @@ const m25: ContentModule = {
                 ["", "service password-encryption", "تشفير كلمات المرور العادية"],
               ],
               columnDirs: ["rtl", "ltr", "rtl"],
+            },
+            {
+              id: "m25-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الأمران " }, { text: "line console 0", style: "code" }, { text: " و" }, { text: "line vty 0 4", style: "code" }, { text: " " }, { text: "يفتحان إعدادات الخط فقط", style: "strong" }, { text: ". الحماية تتمّ بعد سطرين: " }, { text: "password", style: "code" }, { text: " ثم " }, { text: "login", style: "code" }, { text: ". وفي الجدول أوامر من أوضاع مختلفة: " }, { text: "switchport", style: "code" }, { text: " داخل المنفذ، و" }, { text: "encapsulation", style: "code" }, { text: " داخل المنفذ الفرعي، والباقي في وضع الإعدادات العامة." }],
             },
             {
               id: "m25-l01-p02-sim-portsec", type: "simulation", origin: "teacher-enrichment",
@@ -223,6 +231,10 @@ const m25: ContentModule = {
               ],
               columnDirs: ["ltr", "rtl"],
             },
+            {
+              id: "m25-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "كتابتان للأمر نفسه: " }, { text: "show mac address-table", style: "code" }, { text: " في الأجهزة الحديثة، و" }, { text: "show mac-address-table", style: "code" }, { text: " في القديمة." }],
+            },
           ],
         },
         {
@@ -280,7 +292,7 @@ const m25: ContentModule = {
             {
               id: "m25-l02-p01-q02", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
-                kind: "multipleChoice", prompt: "ماذا يفعل الأمر banner motd #Authorized only#؟",
+                kind: "multipleChoice", prompt: "ماذا يفعل الأمر \u2066banner motd #Authorized only#\u2069؟",
                 options: [{ id: "a", text: "يغيّر اسم الجهاز" }, { id: "b", text: "يضيف رسالة تظهر عند الدخول للجهاز", correct: true }, { id: "c", text: "يشغّل المنفذ" }, { id: "d", text: "يحفظ الإعدادات" }],
                 feedback: { explanation: "banner motd: يضيف رسالة تظهر عند الدخول للجهاز (بين علامتي #)." },
               },
@@ -288,9 +300,9 @@ const m25: ContentModule = {
             {
               id: "m25-l02-p01-q03", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
-                kind: "multipleChoice", prompt: "بعد الأمر Switch(config)# hostname SW1، كيف يصبح الموجّه؟",
+                kind: "multipleChoice", prompt: "بعد الأمر \u2066Switch(config)#\u2069 hostname SW1، كيف يصبح الموجّه؟",
                 options: [{ id: "a", text: "Switch(config)#" }, { id: "b", text: "SW1>" }, { id: "c", text: "Switch#" }, { id: "d", text: "SW1(config)#", correct: true }],
-                feedback: { explanation: "hostname: يغيّر اسم الجهاز — لاحظ أن الموجّه أصبح SW1، فالسطر التالي في الصندوق يبدأ بـ SW1(config)#." },
+                feedback: { explanation: "hostname: يغيّر اسم الجهاز — لاحظ أن الموجّه أصبح SW1، فالسطر التالي في الصندوق يبدأ بـ \u2066SW1(config)#\u2069." },
               },
             },
             {

@@ -45,7 +45,7 @@ const TRUNK = build({
     "على كل سويتش: interface g0/1 ثم switchport mode trunk.",
     "منافذ الحواسيب: interface f0/1 ثم switchport mode access ثم switchport access vlan 10.",
   ],
-  explanation: "الـ Trunk يحمل أكثر من VLAN على كابل واحد بين سويتشين، ويضع على كل إطار علامة (Tag) برقم الـ VLAN. لذلك يصل PC1 إلى PC2 وهما على سويتشين مختلفين، ولا يصل إلى PC3 الموجود معه على السويتش نفسه.",
+  explanation: "الـ Trunk يحمل أكثر من VLAN على كابل واحد بين سويتشين، ويضع على إطارات كل VLAN علامة (Tag) برقمها، ما عدا الـ Native VLAN. لذلك يصل PC1 إلى PC2 وهما على سويتشين مختلفين، ولا يصل إلى PC3 الموجود معه على السويتش نفسه. وضعنا PC3 في الشبكة نفسها عمدًا لنرى أن الـ VLAN هي التي تفصل. في الواقع لكل VLAN شبكة خاصة بها.",
   solution: {
     config: net([dev("sw1", "switch", 0.25, 0.42), dev("sw2", "switch", 0.75, 0.42), dev("pc1", "pc", 0.1, 0.88), dev("pc2", "pc", 0.75, 0.88), dev("pc3", "pc", 0.4, 0.88)],
       [cable(1, "sw1", "g0/1", "sw2", "g0/1"), cable(2, "sw1", "f0/1", "pc1", "eth0"), cable(3, "sw2", "f0/1", "pc2", "eth0"), cable(4, "sw1", "f0/2", "pc3", "eth0")]),
@@ -135,12 +135,14 @@ const PORTSEC = build({
     { id: "max", label: "SW1: جهاز واحد فقط على f0/1 (maximum 1)", weight: 1, kind: "switch.portSecurityMaximum", deviceId: "sw1", interface: "f0/1", value: 1 },
     { id: "sticky", label: "SW1: Sticky MAC على f0/1", weight: 1, kind: "switch.portSecuritySticky", deviceId: "sw1", interface: "f0/1", value: true },
     { id: "viol", label: "SW1: المخالفة على f0/1 = restrict", weight: 1, kind: "switch.portSecurityViolation", deviceId: "sw1", interface: "f0/1", value: "restrict" },
+    { id: "sticky2", label: "SW1: Sticky MAC على f0/2", weight: 1, kind: "switch.portSecuritySticky", deviceId: "sw1", interface: "f0/2", value: true },
+    { id: "viol2", label: "SW1: المخالفة على f0/2 = restrict", weight: 1, kind: "switch.portSecurityViolation", deviceId: "sw1", interface: "f0/2", value: "restrict" },
     reach("ping", "PC1 ما زال يصل إلى PC2", "pc1", "pc2"),
   ],
   hints: [
     "Port Security يعمل على منفذ access فقط: interface f0/1 ثم switchport mode access أولًا.",
     "ثم: switchport port-security ثم switchport port-security maximum 1 ثم switchport port-security mac-address sticky ثم switchport port-security violation restrict.",
-    "كرّر الأوامر على f0/2 (يكفي أن تشغّل switchport port-security هناك).",
+    "كرّر الأوامر الخمسة نفسها على f0/2: switchport mode access ثم port-security ثم maximum 1 ثم mac-address sticky ثم violation restrict.",
   ],
   explanation: "Port Security يحدّد عدد الأجهزة (عناوين MAC) المسموح بها على المنفذ. sticky يحفظ عنوان الجهاز الأول، وrestrict يمنع أي جهاز غريب ويسجّل المخالفة بدون أن يغلق المنفذ (shutdown يغلقه).",
   solution: {
@@ -150,7 +152,7 @@ const PORTSEC = build({
       ip("pc1", "192.168.1.1"), ip("pc2", "192.168.1.2"),
       ...cli("switch.command", "sw1", [...enter,
         "interface f0/1", "switchport mode access", "switchport port-security", "switchport port-security maximum 1", "switchport port-security mac-address sticky", "switchport port-security violation restrict", "exit",
-        "interface f0/2", "switchport mode access", "switchport port-security", "end"]),
+        "interface f0/2", "switchport mode access", "switchport port-security", "switchport port-security maximum 1", "switchport port-security mac-address sticky", "switchport port-security violation restrict", "end"]),
     ],
   },
 });
@@ -176,7 +178,7 @@ const PASSWORDS = build({
     "line console 0 ثم password Cisco123 ثم login ثم exit. وكذلك: line vty 0 4 ثم password Cisco123 ثم login ثم exit.",
     "في النهاية: service password-encryption — تشفّر كلمات المرور المكتوبة في الإعدادات.",
   ],
-  explanation: "enable secret تحمي الدخول إلى الوضع المميّز وتُحفظ مشفّرة. كلمة مرور Console تحمي الدخول بالكابل المباشر، وكلمة مرور VTY تحمي الدخول عن بُعد (Telnet / SSH). service password-encryption يمنع قراءة كلمات المرور من ملف الإعدادات.",
+  explanation: "enable secret تحمي الدخول إلى الوضع المميّز وتُحفظ مشفّرة. كلمة مرور Console تحمي الدخول بالكابل المباشر، وكلمة مرور VTY مع login تحمي الدخول عن بُعد بـ Telnet. أما SSH فيحتاج أيضًا اسم مستخدم و login local. service password-encryption يمنع قراءة كلمات المرور من ملف الإعدادات.",
   solution: {
     config: net([dev("r1", "router", 0.5, 0.1), dev("sw1", "switch", 0.5, 0.42), dev("pc1", "pc", 0.5, 0.88)],
       [cable(1, "r1", "g0/0", "sw1", "g0/1"), cable(2, "sw1", "f0/1", "pc1", "eth0")]),
@@ -193,7 +195,7 @@ const DHCP_SERVER = build({
   id: "m37-l03-p01-build-dhcp-server", title: "ابنِ الشبكة: خادم DHCP في الشبكة",
   description: "ابنِ شبكة فيها خادم Server يوزّع العناوين على الحواسيب، ثم اضغط «تحقّق من شبكتي».",
   fallback: "SW1 وSRV1 = 192.168.1.2 (static) وPC1 وPC2؛ SRV1 ← Services ← DHCP: On، Default Gateway 192.168.1.1، DNS 192.168.1.2، Start IP 192.168.1.100، القناع 255.255.255.0، العدد 50؛ PC1 وPC2 في وضع DHCP.",
-  intro: "ابنِ سويتشًا SW1 وخادمًا SRV1 وحاسوبين PC1 وPC2، وصِل الجميع بالسويتش. أعطِ الخادم عنوانًا ثابتًا 192.168.1.2 (القناع 255.255.255.0). شغّل على الخادم خدمة DHCP: البوابة 192.168.1.1، وخادم DNS هو 192.168.1.2، وأول عنوان يوزّعه 192.168.1.100، والقناع 255.255.255.0، وعدد العناوين 50. ثم اجعل PC1 وPC2 يأخذان عنوانيهما بـ DHCP.",
+  intro: "ابنِ سويتشًا SW1 وخادمًا SRV1 وحاسوبين PC1 وPC2، وصِل الجميع بالسويتش. أعطِ الخادم عنوانًا ثابتًا 192.168.1.2 (القناع 255.255.255.0). شغّل على الخادم خدمة DHCP: البوابة 192.168.1.1، وخادم DNS هو 192.168.1.2، وأول عنوان يوزّعه 192.168.1.100، والقناع 255.255.255.0، وعدد العناوين 50. ثم اجعل PC1 وPC2 يأخذان عنوانيهما بـ DHCP. لا يوجد راوتر في هذا التمرين، لذلك لن ينجح ping إلى 192.168.1.1، وهذا طبيعي.",
   kinds: ["switch", "pc", "server"],
   checks: [
     { id: "srv", label: "في الشبكة خادم SRV1", kind: "build.device", deviceId: "srv1", deviceKind: "server" },
@@ -241,7 +243,7 @@ const DMZ = build({
     "الخادم في شبكة أخرى، فيحتاج بوابة: 172.16.1.1 (عنوان g0/1).",
     "في خدمات SRV1: HTTP ← On.",
   ],
-  explanation: "الـ DMZ شبكة منفصلة للخوادم التي يزورها الآخرون. الراوتر (وعادة جدار حماية) يفصلها عن الشبكة الداخلية، فإن اختُرق الخادم بقيت الشبكة الداخلية محمية. الحاسوب يصل إلى الخادم عبر الراوتر لأنهما في شبكتين مختلفتين.",
+  explanation: "الـ DMZ شبكة منفصلة للخوادم التي يزورها الآخرون. الفصل هو الخطوة الأولى فقط، لأن الراوتر وحده يمرّر البيانات في الاتجاهين. الحماية نفسها تأتي من جدار حماية أو ACL يمنع الخادم من بدء اتصال مع الشبكة الداخلية. الحاسوب يصل إلى الخادم عبر الراوتر لأنهما في شبكتين مختلفتين.",
   solution: {
     config: net([dev("r1", "router", 0.5, 0.1), dev("sw1", "switch", 0.25, 0.42), dev("pc1", "pc", 0.25, 0.88), dev("srv1", "server", 0.75, 0.78)],
       [cable(1, "r1", "g0/0", "sw1", "g0/1"), cable(2, "sw1", "f0/1", "pc1", "eth0"), cable(3, "r1", "g0/1", "srv1", "eth0")]),
@@ -302,7 +304,7 @@ const m37: ContentModule = {
           PORTSEC,
         ]),
         page("791381s-m37-l02-p02", "احمِ الراوتر بكلمات المرور", 2, 73, ["enable secret", "line console", "line vty", "service password-encryption"], [
-          howTo("m37-l02-p02-how", ["كلمات المرور تُكتب في وضع configure terminal.", "جرّب show running-config لترى الإعدادات."]),
+          howTo("m37-l02-p02-how", ["enable secret تُكتب في وضع الإعدادات العامة. وكلمتا مرور Console وVTY تُكتبان بعد line console 0 وline vty 0 4.", "جرّب show running-config لترى الإعدادات."]),
           PASSWORDS,
         ]),
       ],

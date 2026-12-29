@@ -84,6 +84,10 @@ const m06: ContentModule = {
                 { id: "m06-l01-p01-c2", term: "Mesh · عقدة لعقدة", text: [{ text: "كل جهاز يتصل بكل جهاز آخر في الشبكة." }] },
               ],
             },
+            {
+              id: "m06-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الاختصار P2P هنا يعني " }, { text: "Point-to-Point", style: "strong" }, { text: ": خط مباشر بين جهازين. وفي البجروت يظهر أيضًا " }, { text: "Peer-to-Peer", style: "strong" }, { text: "، وهو شيء آخر: شبكة بلا خادم مركزي، وكل حاسوب فيها خادم وزبون معًا. وحسنة Mesh أن فيه طرقًا بديلة إذا انقطع خط، وعيبه كثرة الكوابل." }],
+            },
           ],
         },
         {
@@ -132,6 +136,10 @@ const m06: ContentModule = {
             {
               id: "m06-l01-p03-intro", type: "text", origin: "book",
               spans: [{ text: "هذه الأشكال تستعمل جهازًا مركزيًا مثل السويتش. إذا تعطّل حاسوب واحد، تبقى باقي الأجهزة تعمل بشكل عادي." }],
+            },
+            {
+              id: "m06-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "عيب شكل Star:", style: "strong" }, { text: " إذا تعطّل السويتش المركزي لا تستطيع الأجهزة الموصولة به أن تتواصل. وفي شكل Bus إذا انقطع الخط المشترك تتعطّل الشبكة." }],
             },
             {
               id: "m06-l01-p03-drawing", type: "diagram", origin: "book",

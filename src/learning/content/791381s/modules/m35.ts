@@ -182,6 +182,10 @@ const m35: ContentModule = {
               ].join("\n"),
             },
             {
+              id: "m35-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "في " }, { text: "router ospf 1", style: "code" }, { text: " الرقم محلي ويمكن أن يختلف بين الراوترات. وفي " }, { text: "router eigrp 100", style: "code" }, { text: " الرقم هو AS " }, { text: "ويجب أن يكون نفسه", style: "strong" }, { text: " على كل الراوترات." }],
+            },
+            {
               id: "m35-l01-p03-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "تحدّي الأمر: OSPF ثم EIGRP كما في الصندوق",
@@ -198,7 +202,7 @@ const m35: ContentModule = {
                 steps: [
                   { id: "s1", instruction: "فعّل OSPF بالعملية رقم 1", expect: { command: "router", args: { protocol: "ospf", number: 1 } }, hints: ["السطر ① في الصندوق.", "router ospf 1."] },
                   { id: "s2", instruction: "أعلن الشبكة 192.168.1.0 مع Wildcard 0.0.0.255 في area 0", expect: { condition: { kind: "routing", protocol: "ospf", prop: "network", value: "192.168.1.0 0.0.0.255 area 0" } }, hints: ["السطر ② في الصندوق.", "network ثم الشبكة ثم Wildcard ثم area 0."] },
-                  { id: "s3", instruction: "فعّل EIGRP بالرقم 100", expect: { command: "router", args: { protocol: "eigrp", number: 100 } }, hints: ["السطر ③ يبدأ من R(config)#: اخرج أولًا بـ exit.", "router eigrp 100."] },
+                  { id: "s3", instruction: "فعّل EIGRP بالرقم 100", expect: { command: "router", args: { protocol: "eigrp", number: 100 } }, hints: ["السطر ③ يبدأ من \u2066R(config)#\u2069: اخرج أولًا بـ exit.", "router eigrp 100."] },
                   { id: "s4", instruction: "أعلن الشبكة 192.168.1.0 مع Wildcard 0.0.0.255", expect: { condition: { kind: "routing", protocol: "eigrp", prop: "network", value: "192.168.1.0 0.0.0.255" } }, hints: ["السطر ④ في الصندوق.", "network 192.168.1.0 0.0.0.255 — بلا area في EIGRP."] },
                 ],
                 completion: "✓ أحسنت، نفّذت أسطر الصندوق الأربعة. وفي EIGRP يمكن كتابة Wildcard بعد الشبكة أو تركه.",
@@ -284,6 +288,10 @@ const m35: ContentModule = {
               ],
             },
             {
+              id: "m35-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "عناوين sticky تُكتب في الإعداد الحالي فقط. حتى تبقى بعد إعادة التشغيل نكتب " }, { text: "copy running-config startup-config", style: "code" }, { text: "." }],
+            },
+            {
               id: "m35-l01-p05-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "مثال موجّه: أسطر Port Security الخمسة",
@@ -357,6 +365,10 @@ const m35: ContentModule = {
               ],
             },
             {
+              id: "m35-l01-p06-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الأمر " }, { text: "service password-encryption", style: "code" }, { text: " يخفي كلمات المرور عن النظر فقط، ويمكن فكّها. لذلك نستعمل " }, { text: "enable secret", style: "code" }, { text: " للوضع المتقدّم." }],
+            },
+            {
               id: "m35-l01-p06-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "مهمّة: حماية الوصول كما في الصندوق",
@@ -388,6 +400,10 @@ const m35: ContentModule = {
                 { text: "SSH", style: "strong" },
                 { text: " بديل آمن ومشفّر لـ Telnet لتسجيل الدخول إلى السويتش أو الراوتر عبر الشبكة (المنفذ 22)." },
               ],
+            },
+            {
+              id: "m35-l01-p06-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الأسطر أعلاه تكفي لـ Telnet. " }, { text: "لتشغيل SSH نكتب بالترتيب:", style: "strong" }, { text: " " }, { text: "hostname R1", style: "code" }, { text: " ثم " }, { text: "ip domain-name school.local", style: "code" }, { text: " ثم " }, { text: "crypto key generate rsa", style: "code" }, { text: " ثم " }, { text: "username admin secret Admin123", style: "code" }, { text: " ثم " }, { text: "line vty 0 4", style: "code" }, { text: " ثم " }, { text: "login local", style: "code" }, { text: " ثم " }, { text: "transport input ssh", style: "code" }, { text: "." }],
             },
           ],
         },
@@ -424,6 +440,10 @@ const m35: ContentModule = {
                 { id: "m35-l01-p07-s3", text: [{ text: "Extended: السماح للشبكة بالتصفّح HTTP إلى أي وجهة." }] },
                 { id: "m35-l01-p07-s4", text: [{ text: "تطبيقها على الواجهة للبيانات الداخلة." }] },
               ],
+            },
+            {
+              id: "m35-l01-p07-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "في آخر كل قائمة سطر مخفي يمنع الباقي. لذلك القائمة 100 تسمح بـ HTTP فقط، وتمنع DNS وHTTPS وping. للسماح بالباقي نضيف: " }, { text: "access-list 100 permit ip any any", style: "code" }, { text: "." }],
             },
             {
               id: "m35-l01-p07-sim", type: "simulation", origin: "teacher-enrichment",
