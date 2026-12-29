@@ -5,7 +5,7 @@
 import { describe, it, expect } from "vitest";
 import { COURSE_CONTENT_MODULE_IDS } from "../content/registry";
 import { loadBundledModuleContent } from "../content/bundledModules";
-import { hintLadder, type ContentBlock } from "../content/types";
+import { hintLadder, type ContentBlock, type PracticeFeedback } from "../content/types";
 import { practiceQuestionKey, practiceTableKey, type StudyActivityKey } from "./eligibility";
 // @ts-expect-error — the API handler and fixture are untyped CommonJS modules, used here on purpose to run the real server.
 import { handler } from "../../../api/src/functions/learning-study.js";
