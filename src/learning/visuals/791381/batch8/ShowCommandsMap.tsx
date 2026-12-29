@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, End, Frame, Start } from "../../kit";
 
 /**
  * «أوامر الفحص المهمة» (Book 791381, PDF 198) — a decision map: «ماذا أريد أن أفحص؟» (Arabic, right) leads to one of
@@ -11,24 +12,23 @@ const GROUPS: [string, string, string, string[]][] = [
   ["config", "Config", "إعدادات الجهاز", ["show interfaces", "show running-config", "show startup-config"]],
   ["routing-services", "Routing & Services", "التوجيه والخدمات", ["show arp", "show cdp neighbors", "show ip route", "show ip dhcp pool"]],
 ];
-export default function ShowCommandsMap({ ariaLabel, className }: LearningVisualProps) {
+export default function ShowCommandsMap(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 298"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-node-label" x="352" y="10" textAnchor="end" dominantBaseline="central" style={{ fontSize: 14 }}>ماذا أريد أن أفحص؟</text>
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 298">
+      <End x={352} y={10} s={14}>ماذا أريد أن أفحص؟</End>
       {GROUPS.map(([key, title, ask, cmds], i) => {
         const y = 24 + i * 69;
         return (
           <g key={key} data-group={key}>
-            <rect className="eb-visual-seg is-v6" x="4" y={y} width="352" height="63" rx="7" />
-            <text className="eb-visual-node-label" x="14" y={y + 13} dominantBaseline="central">{title}</text>
-            <text className="eb-visual-node-label" x="346" y={y + 13} textAnchor="end" dominantBaseline="central">{ask}</text>
+            <Box c="seg is-v6" x={4} y={y} w={352} h={63} r={7} />
+            <Start x={14} y={y + 13}>{title}</Start>
+            <End x={346} y={y + 13}>{ask}</End>
             {cmds.map((c, j) => c && (
-              <text key={c} className="eb-visual-token" x={14 + (j % 2) * 172} y={y + 33 + Math.floor(j / 2) * 18} dominantBaseline="central" style={{ fontSize: 11.5 }}>{c}</text>
+              <Start key={c} c="token" x={14 + (j % 2) * 172} y={y + 33 + Math.floor(j / 2) * 18} s={11.5}>{c}</Start>
             ))}
           </g>
         );
       })}
-    </svg>
+    </Frame>
   );
 }

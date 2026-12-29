@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Cell, Frame, Txt } from "../../kit";
 
 /**
  * «فئات العناوين» (Book 791381, PDF 35) — the class is decided by the FIRST octet only: A = 1–126, B = 128–191,
@@ -14,26 +15,24 @@ const BANDS = [
   { a: 192, b: 223, label: "C", cls: "is-c", fill: "var(--eb-success-tx)" },
 ];
 
-export default function AddressClasses({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+export default function AddressClasses({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 186"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-caption-svg" x="190" y="20" textAnchor="middle" style={{ fontSize: 14 }}>ننظر إلى الرقم الأول من اليسار فقط</text>
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 186">
+      <Base c="caption-svg" x={190} y={20} s={14}>ننظر إلى الرقم الأول من اليسار فقط</Base>
       {/* the example address: its first octet stands over its place on the line */}
-      <text className="eb-visual-token" x={px(172) + 16} y="54" textAnchor="end" style={{ fontSize: 17 }}>172</text>
-      <text className="eb-visual-token" x={px(172) + 17} y="54" textAnchor="start" style={{ fontSize: 14, fill: "var(--eb-muted)" }}>.20.5.9</text>
+      <Txt c="token" x={px(172) + 16} y={54} textAnchor="end" s={17}>172</Txt>
+      <Txt c="token" x={px(172) + 17} y={54} textAnchor="start" s={14} f="muted">.20.5.9</Txt>
       <path className={"eb-visual-dot" + (reducedMotion ? "" : " eb-visual-pin-anim")} d={`M ${px(172)} ${Y - 4} l -9 -18 h 18 Z`} />
       {BANDS.map((bd, i) => {
         const x = px(bd.a), w = px(bd.b) - px(bd.a);
         return (
           <g key={i}>
-            <rect className={"eb-visual-band " + bd.cls} x={x} y={Y} width={w} height={H} rx="5" style={{ fill: bd.fill }} />
-            <text className="eb-visual-band-label" x={x + w / 2} y={Y + H / 2} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 18 }}>{bd.label}</text>
-            <text className="eb-visual-tick" x={x + w / 2} y={Y + H + 20} textAnchor="middle" style={{ fontSize: 13, fill: "var(--eb-text)" }}>{`${bd.a}–${bd.b}`}</text>
+            <Cell c={"band " + bd.cls} x={x} y={Y} w={w} h={H} r={5} style={{ fill: bd.fill }} t="band-label" s={18}>{bd.label}</Cell>
+            <Base c="tick" x={x + w / 2} y={Y + H + 20} s={13} f="text">{`${bd.a}–${bd.b}`}</Base>
           </g>
         );
       })}
-      <text className="eb-visual-caption-svg" x="190" y="177" textAnchor="middle" style={{ fontSize: 13 }}>172 بين 128 و 191، إذًا الفئة B</text>
-    </svg>
+      <Base c="caption-svg" x={190} y={177} s={13}>172 بين 128 و 191، إذًا الفئة B</Base>
+    </Frame>
   );
 }

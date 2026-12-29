@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Cell, Frame, Group, Mid, Msg, Stroke } from "../../kit";
 
 /**
  * «SSL / TLS و HTTPS» (Book 791381, PDF 114) — SSL/TLS protects the communication between the browser and the server;
@@ -8,29 +9,27 @@ import type { LearningVisualProps } from "../../types";
  * channel. No TLS handshake, certificate, cipher-suite or key detail (not on this page).
  */
 const Y = 58;
-export default function HttpsSecureChannel({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+export default function HttpsSecureChannel({ reducedMotion, ...svg }: LearningVisualProps) {
   const chip = (x: number, w: number, label: string, cls: string) => (
-    <g><rect className={"eb-visual-seg " + cls} x={x} y="104" width={w} height="40" rx="7" /><text className="eb-visual-token" x={x + w / 2} y="124" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 17 }}>{label}</text></g>
+    <g><Cell c={"seg " + cls} x={x} y={104} w={w} h={40} r={7} t="token" s={17}>{label}</Cell></g>
   );
-  const sign = (x: number, s: string) => <text className="eb-visual-row-label" x={x} y="124" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 20 }}>{s}</text>;
+  const sign = (x: number, s: string) => <Mid c="row-label" x={x} y={124} s={20}>{s}</Mid>;
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 152"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 152">
       {/* secure channel */}
-      <text className="eb-visual-node-label" x="190" y="22" textAnchor="middle" style={{ fontSize: 15 }}>قناة محميّة (SSL/TLS)</text>
-      <rect data-secure="1" className="eb-visual-seg is-v4" x="76" y={Y - 20} width="228" height="40" rx="6" style={{ strokeWidth: 2.5 }} />
+      <Base x={190} y={22} s={15}>قناة محميّة (SSL/TLS)</Base>
+      <Box data-secure="1" c="seg is-v4" x={76} y={Y - 20} w={228} h={40} r={6} style={{ strokeWidth: 2.5 }} />
       {!reducedMotion ? (
-        <g className="eb-visual-packet"><rect x="-9" y="-7" width="18" height="14" rx="3" /><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" path={`M 78 ${Y} L 302 ${Y}`} /></g>
+        <Group c="packet"><Msg /><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" path={`M 78 ${Y} L 302 ${Y}`} /></Group>
       ) : (
-        <rect className="eb-visual-packet-static" x="126" y={Y - 7} width="18" height="14" rx="3" />
+        <Box c="packet-static" x={126} y={Y - 7} w={18} h={14} r={3} />
       )}
       {/* the lock of the channel */}
-      <path d={`M 183 ${Y - 2} v -5 a 7 7 0 0 1 14 0 v 5`} fill="none" style={{ stroke: "var(--eb-primary)", strokeWidth: 3 }} />
-      <rect className="eb-visual-router" x="178" y={Y - 3} width="24" height="16" rx="3" />
+      <Stroke d={`M 183 ${Y - 2} v -5 a 7 7 0 0 1 14 0 v 5`} style={{ stroke: "var(--eb-primary)", strokeWidth: 3 }} />
+      <Box c="router" x={178} y={Y - 3} w={24} h={16} r={3} />
       {([["المتصفّح", 48], ["الخادم", 332]] as const).map(([l, x]) => (
         <g key={l}>
-          <rect className="eb-visual-node" x={x - 42} y={Y - 26} width="84" height="52" rx="8" />
-          <text className="eb-visual-node-label" x={x} y={Y} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 16 }}>{l}</text>
+          <Cell c="node" x={x - 42} y={Y - 26} w={84} h={52} s={16}>{l}</Cell>
         </g>
       ))}
       {/* the conceptual equation HTTP + security = HTTPS */}
@@ -39,6 +38,6 @@ export default function HttpsSecureChannel({ ariaLabel, reducedMotion, className
       {chip(130, 108, "SSL/TLS", "is-v4")}
       {sign(254, "=")}
       {chip(270, 104, "HTTPS", "is-v4")}
-    </svg>
+    </Frame>
   );
 }
