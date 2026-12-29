@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // BNET4 (docs/enterprise-bnet-excellence.md) — a drawing with `zoom`: «تكبير الرسم» opens the same picture larger, and after a judged answer the
 // drawing is offered beside the worked solution. A drawing without it keeps the Reader's markup.
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup, within, act } from "@testing-library/react";
 import LearningPageRenderer, { type ReaderPageHeader } from "./LearningPageRenderer";
@@ -65,5 +66,15 @@ describe("BNET4 — the drawing of a question", () => {
     fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(button);
+  });
+  it("every drawing of the exam book asks for the zoom", () => {
+    const dir = "api/src/data/learning-content/791381b/", files = readdirSync(dir);
+    const drawings = files.flatMap(f => (JSON.parse(readFileSync(dir + f, "utf8")) as { lessons: { pages: ContentPage[] }[] }).lessons.flatMap(l => l.pages.flatMap(p => p.blocks.filter(b => b.type === "diagram")))) as DiagramBlock[];
+    expect(drawings.length).toBeGreaterThan(40);
+    expect(drawings.filter(d => !d.zoom).map(d => d.id)).toEqual([]);
+  });
+  it("on paper an open window is hidden only over the Reader: a report printed from its own window elsewhere stays", () => {
+    const css = readFileSync("src/learning/reader/reader-print-l5.css", "utf8");
+    for (const rule of css.match(/^.*\.eb-dialog-root.*$/gm) ?? [""]) expect(rule).toMatch(/^ *body:has\(\.learning-reader\) /);
   });
 });
