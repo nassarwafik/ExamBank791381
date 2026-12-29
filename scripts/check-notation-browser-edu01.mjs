@@ -5,7 +5,7 @@
 // the page's text that holds two Latin letters / digits or more, the first one must be painted to the LEFT of the last one. (A range of
 // numbers «6–8» is written from right to left in an Arabic sentence, on purpose.) EDU-17 (docs/enterprise-edu17-books-quick-fixes.md §4): a
 // short run of notation (an isolated run or an inline left-to-right piece of up to 24 characters, such as «(q0, p0)») must be painted on ONE
-// line — broken, its parenthesis was shown reversed on a phone. Exit 1 on a reversed token, a broken short run, a page that does not open,
+// line (a span or a code of its own, or a run between LRI and PDI) — broken, its parenthesis was shown reversed on a phone. Exit 1 on a reversed token, a broken short run, a page that does not open,
 // or a page wider than the screen.
 import fs from "node:fs";
 import http from "node:http";
@@ -72,7 +72,7 @@ function measure() {
       if (lines(r.getClientRects()) > 1) broken.push(m[1]);
     }
   }
-  for (const el of root.querySelectorAll("code[dir=ltr]")) {
+  for (const el of root.querySelectorAll(":is(code, span, bdi)[dir=ltr]")) {
     const t = el.textContent ?? "";
     if ([...t].length <= 24 && /\s/.test(t.trim()) && lines(el.getClientRects()) > 1) broken.push(t);
   }
