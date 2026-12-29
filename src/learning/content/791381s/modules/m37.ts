@@ -271,7 +271,11 @@ const m37: ContentModule = {
       pages: [
         page("791381s-m37-l00-p01", "ابنِ الشبكة بنفسك", 1, 44, ["ابنِ الشبكة", "مختبر الشبكات", "تمارين"], [
           note("m37-l00-p01-about", "ابنِ الشبكة", "سبعة تحديات من الكتاب الملخّص. في كل تمرين تبدأ بشبكة فارغة: تضيف الأجهزة، وتصلها بالكوابل، وتبرمجها كما في Packet Tracer. عندما تنتهي، اضغط «تحقّق من شبكتي»: الخادم يفحص شبكتك ويعلّم كل هدف بـ ✓ أو ✕."),
-          note("m37-l00-p01-steps", "كيف أعمل في المختبر؟", "1. أضف الأجهزة بالأزرار (+ راوتر، + سويتش، + حاسوب…). 2. صِل كابلًا في «توصيل كابل»: اختر الجهاز والمنفذ من الجهتين ثم «صِل». 3. اختر جهازًا لبرمجته: سطر الأوامر للراوتر والسويتش، وIP Configuration والخدمات للحاسوب والخادم. 4. جرّب بنفسك ping وshow vlan brief، ثم اضغط «تحقّق من شبكتي». 5. ظهرت العلامة ✕؟ افحص بالترتيب: الكابل والمنفذ، ثم العنوان والقناع والبوابة، ثم show vlan brief أو show interfaces trunk في السويتش، أو show ip interface brief في الراوتر. أصلح هدفًا واحدًا، ثم افحص من جديد."),
+          note("m37-l00-p01-steps", "كيف أعمل في المختبر؟", "1. أضف الأجهزة بالأزرار (+ راوتر، + سويتش، + حاسوب…). 2. صِل كابلًا في «توصيل كابل»: اختر الجهاز والمنفذ من الجهتين ثم «صِل». 3. اختر جهازًا لبرمجته: سطر الأوامر للراوتر والسويتش، وIP Configuration والخدمات للحاسوب والخادم. 4. جرّب بنفسك ping وshow vlan brief، ثم اضغط «تحقّق من شبكتي»."),
+          {
+            id: "m37-l00-p01-rv1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification",
+            spans: [{ text: "ظهرت العلامة ✕؟ افحص بالترتيب: الكابل والمنفذ، ثم العنوان والقناع والبوابة، ثم show vlan brief أو show interfaces trunk في السويتش، أو show ip interface brief في الراوتر. أصلح هدفًا واحدًا، ثم افحص من جديد." }],
+          },
           note("m37-l00-p01-note", "تذكّر", "أسماء الأجهزة في الأهداف (PC1، SW1، R1…) هي الأسماء التي يعطيها المختبر بالترتيب. إذا حذفت جهازًا وأضفته من جديد قد يأخذ رقمًا آخر — عندها اضغط «ابدأ من جديد». شبكتك تُحفظ تلقائيًا في هذا المتصفح."),
         ]),
       ],
@@ -282,7 +286,11 @@ const m37: ContentModule = {
       order: 1,
       pages: [
         page("791381s-m37-l01-p01", "VLAN على سويتشين بـ Trunk", 1, 54, ["Trunk", "VLAN", "switchport mode trunk"], [
-          howTo("m37-l01-p01-how", ["الـ VLAN تُنشأ على كل سويتش تمرّ به.", "الكابل بين السويتشين يكون Trunk.", "وضعنا PC3 في نفس شبكة IP عمدًا، حتى نرى أن الـ VLAN هي التي تفصل. في الواقع لكل VLAN شبكة IP خاصة بها."]),
+          howTo("m37-l01-p01-how", ["الـ VLAN تُنشأ على كل سويتش تمرّ به.", "الكابل بين السويتشين يكون Trunk."]),
+          {
+            id: "m37-l01-p01-rv9", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification",
+            spans: [{ text: "وضعنا PC3 في نفس شبكة IP عمدًا، حتى نرى أن الـ VLAN هي التي تفصل. في الواقع لكل VLAN شبكة IP خاصة بها." }],
+          },
           {
             id: "m37-l01-p01-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
                 "PC1            PC3        PC2",
@@ -368,7 +376,7 @@ const m37: ContentModule = {
           },
           VTP,
           {
-            id: "m37-l01-p03-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " VTP يحتاج ثلاثة أشياء متطابقة: Trunk، واسم المجال، وكلمة المرور. وهو ينقل قائمة VLAN، ولا ينقل ربط المنافذ." }],
+            id: "m37-l01-p03-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " VTP يحتاج Trunk بين السويتشين، واسم المجال نفسه على الاثنين. كلمة المرور اختيارية: إذا كتبناها، نكتبها نفسها على الاثنين. وهو ينقل قائمة VLAN، ولا ينقل ربط المنافذ." }],
           },
         ]),
       ],
@@ -403,7 +411,7 @@ const m37: ContentModule = {
           },
           PORTSEC,
           {
-            id: "m37-l02-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " الحماية لا تعمل إلا بعد كتابة السطر " }, { text: "switchport port-security", style: "code" }, { text: " وحده." }],
+            id: "m37-l02-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " أسطر maximum و sticky و violation لا تشغّل الحماية. الذي يشغّلها هو السطر " }, { text: "switchport port-security", style: "code" }, { text: " بلا أي كلمة بعده." }],
           },
         ]),
         page("791381s-m37-l02-p02", "احمِ الراوتر بكلمات المرور", 2, 73, ["enable secret", "line console", "line vty", "service password-encryption"], [
@@ -470,7 +478,11 @@ const m37: ContentModule = {
           },
         ]),
         page("791381s-m37-l03-p02", "خادم ويب في المنطقة العازلة DMZ", 2, 59, ["DMZ", "HTTP", "Router"], [
-          howTo("m37-l03-p02-how", ["الـ DMZ شبكة منفصلة على منفذ آخر في الراوتر.", "كل جهاز يحتاج بوابة للوصول إلى الشبكة الأخرى.", "انتبه: هنا نبني التقسيم فقط. في الواقع نضيف جدار حماية أو ACL يمنع خادم الـ DMZ من الدخول إلى الشبكة الداخلية."]),
+          howTo("m37-l03-p02-how", ["الـ DMZ شبكة منفصلة على منفذ آخر في الراوتر.", "كل جهاز يحتاج بوابة للوصول إلى الشبكة الأخرى."]),
+          {
+            id: "m37-l03-p02-rv9", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification",
+            spans: [{ text: "انتبه: هنا نبني التقسيم فقط. في الواقع نضيف جدار حماية أو ACL يمنع خادم الـ DMZ من الدخول إلى الشبكة الداخلية." }],
+          },
           {
             id: "m37-l03-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
                 "PC1 -- [SW1] -- g0/0[R1]g0/1 -- SRV1",

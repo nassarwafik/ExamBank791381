@@ -373,7 +373,7 @@ const m02: ContentModule = {
             },
             {
               id: "m02-l01-p08-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "انتبه إلى السطرين الأخيرين: الطريقتان فيهما متبادلتان.", style: "strong" }, { text: " الصحيح: من الثنائي إلى Hex نقسّم إلى مجموعات من 4 بدءًا من اليمين ثم نستعمل الجدول. ومن Hex إلى الثنائي نكتب كل رمز Hex كأربعة بتات." }],
+              spans: [{ text: "انتبه إلى السطرين الأخيرين: الطريقتان فيهما متبادلتان.", style: "strong" }, { text: " الصحيح في الجدول التالي." }],
             },
             {
               id: "m02-l01-p08-rv1", origin: "teacher-enrichment", revision: true, type: "table", caption: "الطريقتان الصحيحتان", headers: ["التحويل","الطريقة"],

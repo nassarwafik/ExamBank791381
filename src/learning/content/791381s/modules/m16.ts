@@ -285,7 +285,8 @@ const m16: ContentModule = {
               id: "m16-l01-p05-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
                 "VLAN Name     Status  Ports",
                 "1    default  active  Fa0/11, Fa0/12",
-                "10   MNG      active  Fa0/1, Fa0/2",
+                "10   MNG      active  Fa0/1, Fa0/2, Fa0/3, Fa0/4, Fa0/5",
+                "                      Fa0/6, Fa0/7, Fa0/8, Fa0/9, Fa0/10",
               ].join("\n"),
             },
             {

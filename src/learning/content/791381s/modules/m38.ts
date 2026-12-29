@@ -412,10 +412,10 @@ const m38: ContentModule = {
           },
             {
               id: "m38-l02-p01-rv4", origin: "teacher-enrichment", revision: true, type: "list", variant: "ordered", title: "المهمة خطوة بخطوة", items: [
-                { id: "i1", text: [{ text: "صِل الأجهزة بـ R1، واكتب العناوين من الجدول، ثم " }, { text: "no shutdown", style: "code" }, { text: " على كل واجهة." }] },
-                { id: "i2", text: [{ text: "شغّل HTTP على SRV1، وافحص أن ping يعمل من PC1 ومن PC2." }] },
-                { id: "i3", text: [{ text: "على R1: " }, { text: "access-list 10 permit 192.168.1.0 0.0.0.255", style: "code" }, { text: "." }] },
-                { id: "i4", text: [{ text: "ادخل إلى " }, { text: "interface g0/2", style: "code" }, { text: "، واكتب " }, { text: "ip access-group 10 out", style: "code" }, { text: "." }] },
+                { id: "i1", text: [{ text: "صِل الأجهزة بـ R1، واكتب العناوين من الجدول. عنوان كل واجهة في R1 هو بوابة الجهاز الموصول بها." }] },
+                { id: "i2", text: [{ text: "شغّل الواجهات الثلاث، وشغّل HTTP على SRV1، وافحص أن ping يعمل من PC1 ومن PC2." }] },
+                { id: "i3", text: [{ text: "على R1: اكتب القائمة رقم 10، وفيها سطر permit واحد لشبكة الإدارة." }] },
+                { id: "i4", text: [{ text: "طبّقها على الواجهة القريبة من الخادم. فكّر: " }, { text: "in", style: "code" }, { text: " أم " }, { text: "out", style: "code" }, { text: "؟" }] },
                 { id: "i5", text: [{ text: "افحص: PC1 يصل إلى SRV1، و PC2 لا يصل إليه." }] },
               ],
             },
@@ -430,7 +430,7 @@ const m38: ContentModule = {
             id: "m38-l02-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للحفظ:", style: "strong" }, { text: " Standard قرب الهدف. وفي آخر كل قائمة منع مخفي، لذلك مُنع PC2 بلا سطر deny." }],
           },
         ]),
-        page("791381s-m38-l02-p02", "Extended ACL — بلا ويب للطلاب", 2, 90, [howTo("m38-l02-p02-how", ["eq 80 يحدد الويب فقط.", "لا تنسَ السماح بالباقي في السطر الأخير: permit ip any any.", "Extended: قريبًا من المصدر."]),
+        page("791381s-m38-l02-p02", "Extended ACL — بلا ويب للطلاب", 2, 90, [howTo("m38-l02-p02-how", ["eq 80 يحدد الويب فقط.", "Extended: قريبًا من المصدر."]),
           {
             id: "m38-l02-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
                 "PC1 -- g0/0[R1]g0/2 -- SRV1",
@@ -452,11 +452,12 @@ const m38: ContentModule = {
           },
             {
               id: "m38-l02-p02-rv4", origin: "teacher-enrichment", revision: true, type: "list", variant: "ordered", title: "المهمة خطوة بخطوة", items: [
-                { id: "i1", text: [{ text: "ابنِ الشبكة، واكتب العناوين من الجدول، وشغّل HTTP على SRV1." }] },
-                { id: "i2", text: [{ text: "على R1: " }, { text: "access-list 110 deny tcp 192.168.2.0 0.0.0.255 host 192.168.3.100 eq 80", style: "code" }, { text: "." }] },
-                { id: "i3", text: [{ text: "ثم " }, { text: "access-list 110 permit ip any any", style: "code" }, { text: "." }] },
-                { id: "i4", text: [{ text: "ادخل إلى " }, { text: "interface g0/1", style: "code" }, { text: "، واكتب " }, { text: "ip access-group 110 in", style: "code" }, { text: "." }] },
-                { id: "i5", text: [{ text: "افحص: PC2 يعمل ping إلى SRV1 لكنه لا يفتح موقعه، و PC1 يفتح الموقع." }] },
+                { id: "i1", text: [{ text: "ابنِ الشبكة، واكتب العناوين من الجدول. عنوان كل واجهة في R1 هو بوابة الجهاز الموصول بها." }] },
+                { id: "i2", text: [{ text: "شغّل الواجهات الثلاث، وشغّل HTTP على SRV1." }] },
+                { id: "i3", text: [{ text: "على R1: اكتب القائمة رقم 110. السطر الأول يمنع شبكة الطلاب من منفذ الويب على الخادم." }] },
+                { id: "i4", text: [{ text: "أضف سطرًا أخيرًا يسمح بكل الباقي، لأن في آخر القائمة منعًا مخفيًا." }] },
+                { id: "i5", text: [{ text: "طبّقها على واجهة الطلاب. فكّر: " }, { text: "in", style: "code" }, { text: " أم " }, { text: "out", style: "code" }, { text: "؟" }] },
+                { id: "i6", text: [{ text: "افحص: PC2 يعمل ping إلى SRV1 لكنه لا يفتح موقعه، و PC1 يفتح الموقع." }] },
               ],
             },
           {
@@ -477,7 +478,11 @@ const m38: ContentModule = {
       title: "NAT و IPv6",
       order: 3,
       pages: [
-        page("791381s-m38-l03-p01", "Static NAT — نشر خادم للإنترنت", 1, 109, [howTo("m38-l03-p01-how", ["Static NAT: عنوان خاص ↔ عنوان عام ثابت.", "جرّب show ip nat translations.", "لإخراج أجهزة كثيرة بعنوان واحد نستعمل PAT: القائمة access-list 1 تحدّد الأجهزة، وكلمة overload في أمر ip nat inside source تشغّله. الأوامر كاملة في مرجع Cisco."]),
+        page("791381s-m38-l03-p01", "Static NAT — نشر خادم للإنترنت", 1, 109, [howTo("m38-l03-p01-how", ["Static NAT: عنوان خاص ↔ عنوان عام ثابت.", "جرّب show ip nat translations."]),
+          {
+            id: "m38-l03-p01-rv9", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification",
+            spans: [{ text: "لإخراج أجهزة كثيرة بعنوان واحد نستعمل PAT: القائمة access-list 1 تحدّد الأجهزة، وكلمة overload في أمر ip nat inside source تشغّله. الأوامر كاملة في مرجع Cisco." }],
+          },
           {
             id: "m38-l03-p01-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
                 "SRV1 -- g0/0[R1]s0/0/0",
@@ -502,10 +507,10 @@ const m38: ContentModule = {
             {
               id: "m38-l03-p01-rv4", origin: "teacher-enrichment", revision: true, type: "list", variant: "ordered", title: "المهمة خطوة بخطوة", items: [
                 { id: "i1", text: [{ text: "اكتب العناوين من الجدول، و " }, { text: "clock rate 64000", style: "code" }, { text: " على R1 s0/0/0، وشغّل كل الواجهات." }] },
-                { id: "i2", text: [{ text: "على R2: " }, { text: "ip route 203.0.113.0 255.255.255.0 200.0.0.1", style: "code" }, { text: "." }] },
-                { id: "i3", text: [{ text: "على R1: " }, { text: "ip route 0.0.0.0 0.0.0.0 200.0.0.2", style: "code" }, { text: "." }] },
-                { id: "i4", text: [{ text: "على R1: " }, { text: "ip nat inside source static 192.168.1.100 203.0.113.10", style: "code" }, { text: "." }] },
-                { id: "i5", text: [{ text: "على R1: " }, { text: "ip nat inside", style: "code" }, { text: " في g0/0، و " }, { text: "ip nat outside", style: "code" }, { text: " في s0/0/0." }] },
+                { id: "i2", text: [{ text: "على R2: مسار ثابت إلى الكتلة العامة 203.0.113.0/24 نحو R1." }] },
+                { id: "i3", text: [{ text: "على R1: مسار افتراضي نحو R2." }] },
+                { id: "i4", text: [{ text: "على R1: اربط عنوان الخادم الخاص بالعنوان العام 203.0.113.10 بأمر Static NAT." }] },
+                { id: "i5", text: [{ text: "على R1: حدّد أي واجهة هي inside وأي واجهة هي outside." }] },
                 { id: "i6", text: [{ text: "شغّل HTTP على SRV1، وافتح الموقع 203.0.113.10 من PC1، ثم افحص بـ " }, { text: "show ip nat translations", style: "code" }, { text: "." }] },
               ],
             },
@@ -545,11 +550,11 @@ const m38: ContentModule = {
           },
             {
               id: "m38-l03-p02-rv4", origin: "teacher-enrichment", revision: true, type: "list", variant: "ordered", title: "المهمة خطوة بخطوة", items: [
-                { id: "i1", text: [{ text: "على كل راوتر: " }, { text: "ipv6 unicast-routing", style: "code" }, { text: "." }] },
-                { id: "i2", text: [{ text: "اكتب عناوين الواجهات من الجدول بالأمر " }, { text: "ipv6 address", style: "code" }, { text: "، ثم " }, { text: "no shutdown", style: "code" }, { text: "." }] },
+                { id: "i1", text: [{ text: "شغّل توجيه IPv6 على كل راوتر." }] },
+                { id: "i2", text: [{ text: "اكتب عناوين الواجهات من الجدول، وشغّل الواجهات." }] },
                 { id: "i3", text: [{ text: "اكتب عنوان كل حاسوب وبوابته." }] },
-                { id: "i4", text: [{ text: "على R1: " }, { text: "ipv6 route 2001:db8:2::/64 2001:db8:12::2", style: "code" }, { text: "." }] },
-                { id: "i5", text: [{ text: "على R2: " }, { text: "ipv6 route 2001:db8:1::/64 2001:db8:12::1", style: "code" }, { text: "." }] },
+                { id: "i4", text: [{ text: "على R1: مسار ثابت إلى شبكة PC2 نحو R2." }] },
+                { id: "i5", text: [{ text: "على R2: مسار ثابت إلى شبكة PC1 نحو R1." }] },
                 { id: "i6", text: [{ text: "افحص بـ ping من PC1 إلى 2001:db8:2::10." }] },
               ],
             },
