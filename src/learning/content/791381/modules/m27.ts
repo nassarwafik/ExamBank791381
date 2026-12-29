@@ -137,7 +137,7 @@ const m27: ContentModule = {
               visualId: "791381/m27/static-route-path", motion: true,
               source: src(211),
               title: "مخطط: المسار الثابت يحدّده المدير",
-              alt: "مخطط متحرّك: مدير الشبكة يحدّد مسارًا ثابتًا يدويًا من الراوتر إلى الشبكة الهدف، مسار واحد ثابت بلا سلوك بروتوكول ديناميكي.",
+              alt: "مخطط متحرّك: مدير الشبكة يكتب على الراوتر أمر المسار الثابت إلى الشبكة 192.168.2.0/24 عبر 10.0.0.2، فتمرّ الحزمة عبر الراوتر المجاور 10.0.0.2 إلى الشبكة الهدف 192.168.2.0.",
               caption: "‏التوجيه الثابت: المدير يحدّد المسار يدويًا نحو الشبكة الهدف.",
             },
             {
@@ -200,8 +200,8 @@ const m27: ContentModule = {
               visualId: "791381/m27/routing-update-types", motion: true,
               source: src(212),
               title: "مخطط: Distance Vector مقابل Link-State",
-              alt: "مخطط متحرّك يقارن Distance Vector الذي يرسل تحديثات دورية (مثل EIGRP) بـ Link-State الذي يرسل تحديثًا عند التغيير ويبني خريطة كاملة (مثل OSPF).",
-              caption: "‏Distance Vector يرسل دوريًا · Link-State يرسل عند التغيير.",
+              alt: "مقارنة: RIP يرسل تحديثًا كل 30 ثانية، و EIGRP المتطوّر و OSPF يرسلان عند التغيير فقط، وفي Link-State يبني كل راوتر خريطة كاملة للشبكة.",
+              caption: "‏RIP يرسل دوريًا · OSPF و EIGRP يرسلان عند التغيير.",
             },
             {
               id: "m27-l01-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",

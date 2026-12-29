@@ -194,7 +194,7 @@ const m26: ContentModule = {
               visualId: "791381/m26/hdlc-vs-metro", motion: false,
               source: src(209),
               title: "مخطط: HDLC مقابل Metro Ethernet",
-              alt: "مخطط مقارنة كما في الكتاب: HDLC بروتوكول لربط الأجهزة عبر خطوط WAN، و Metro Ethernet يربط مواقع متعددة داخل مدينة بسرعة واستقرار وسهولة توسعة.",
+              alt: "مخطط مقارنة: HDLC يربط راوترين عبر خط WAN من نوع Serial، و Metro Ethernet يربط ثلاثة فروع في مدينة عبر شبكة المزوّد.",
               caption: "‏HDLC يربط الأجهزة عبر خطوط WAN · Metro Ethernet يربط مواقع المدينة.",
             },
             {

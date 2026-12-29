@@ -103,13 +103,13 @@ describe("Batch 4 — stp-loop-blocking (PDF 102): one path blocked, packet stay
     for (const sw of ["SW1", "SW2", "SW3"]) expect(t).toContain(sw);
     expect(t).toContain("منفذ محظور");
   });
-  it("the traveling packet path visits only the active tree (SW1→SW2→SW3), never the blocked SW3↔SW1 link", () => {
+  it("the traveling packet path visits only the active tree (SW2→SW1→SW3), never the blocked SW2↔SW3 link", () => {
     const { container } = render(<StpLoopBlocking ariaLabel="x" reducedMotion={false} />);
     const m = container.querySelector("animateMotion")!;
     const path = m.getAttribute("path")!;
-    // active tree = SW1(190,42) → SW2(66,156) → SW3(314,156); the blocked link would be SW3(314,156)→SW1(190,42)
-    expect(path).toBe("M 190 42 L 66 156 L 314 156");
-    expect(path).not.toContain("314 156 L 190 42");   // never closes the loop over the blocked link
+    // active tree = SW2(66,156) → SW1(190,42) → SW3(314,156); the blocked link is SW2–SW3, as the page says (NET3)
+    expect(path).toBe("M 66 156 L 190 42 L 314 156");
+    expect(path).not.toContain("66 156 L 314 156");   // never closes the loop over the blocked link
   });
 });
 
