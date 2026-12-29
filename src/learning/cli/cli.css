@@ -53,7 +53,10 @@
 .learning-cli-status code{ font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
 
 @media (max-width: 480px){
-  .learning-cli-liveprompt{ max-width:40%; }
+  /* NET6 — the whole prompt is read on a phone («Router(dhcp-config)#» names the mode); a long one leaves the next line to the input */
+  .learning-cli-inputrow{ flex-wrap:wrap; }
+  .learning-cli-liveprompt{ max-width:100%; }
+  .learning-cli-input{ flex:1 1 8rem; }
   .learning-cli-screen{ max-height:220px; }
 }
 
