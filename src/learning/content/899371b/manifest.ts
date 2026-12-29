@@ -33,7 +33,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 1,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل",
+                "exam": "official"
               }
             }
           ]
@@ -51,7 +52,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 2,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل",
+                "exam": "official"
               }
             },
             {
@@ -62,7 +64,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 3,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل",
+                "exam": "official"
               }
             },
             {
@@ -73,7 +76,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 3,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل",
+                "exam": "official"
               }
             }
           ]
@@ -91,7 +95,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 4,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل",
+                "exam": "official"
               }
             },
             {
@@ -102,7 +107,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 5,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل",
+                "exam": "official"
               }
             },
             {
@@ -113,7 +119,92 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 6,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل",
+                "exam": "official"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371b-m04-l04",
+          "title": "تدريب مشابه",
+          "order": 4,
+          "pages": [
+            {
+              "id": "899371b-m04-l04-p01",
+              "title": "خريطة الأسئلة: الموضوع والمستوى",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 1,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+              }
+            },
+            {
+              "id": "899371b-m04-l04-p02",
+              "title": "تدريب على السؤال 1 — نقاط الفوز المتتالي",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 2,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+              }
+            },
+            {
+              "id": "899371b-m04-l04-p03",
+              "title": "تدريب على السؤال 2 — أكبر صعود متواصل",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 3,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+              }
+            },
+            {
+              "id": "899371b-m04-l04-p04",
+              "title": "تدريب على السؤال 3 — أرقام متناوبة: زوجيّ وفرديّ",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 3,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+              }
+            },
+            {
+              "id": "899371b-m04-l04-p05",
+              "title": "تدريب على السؤال 4 — الفئة Tank (خزّان ماء)",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 4,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+              }
+            },
+            {
+              "id": "899371b-m04-l04-p06",
+              "title": "تدريب على السؤال 5 — الفئة Guide (مرشد سياحيّ)",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 5,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
+              }
+            },
+            {
+              "id": "899371b-m04-l04-p07",
+              "title": "تدريب على السؤال 6 — نصّ توأم ونصّ توأم مضاعف",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 6,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2026 — موعد بديل"
               }
             }
           ]
@@ -139,7 +230,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 1,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025",
+                "exam": "official"
               }
             }
           ]
@@ -157,7 +249,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 2,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025",
+                "exam": "official"
               }
             },
             {
@@ -168,7 +261,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 3,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025",
+                "exam": "official"
               }
             },
             {
@@ -179,7 +273,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 4,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025",
+                "exam": "official"
               }
             }
           ]
@@ -197,7 +292,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 5,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025",
+                "exam": "official"
               }
             },
             {
@@ -208,7 +304,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 6,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025",
+                "exam": "official"
               }
             },
             {
@@ -219,7 +316,92 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 7,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025",
+                "exam": "official"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371b-m02-l04",
+          "title": "تدريب مشابه",
+          "order": 4,
+          "pages": [
+            {
+              "id": "899371b-m02-l04-p01",
+              "title": "خريطة الأسئلة: الموضوع والمستوى",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 1,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+              }
+            },
+            {
+              "id": "899371b-m02-l04-p02",
+              "title": "تدريب على السؤال 1 — تتبّع العمليّة Riddle",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 2,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+              }
+            },
+            {
+              "id": "899371b-m02-l04-p03",
+              "title": "تدريب على السؤال 2 — تحميل شاحنة من الطرفين",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 3,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+              }
+            },
+            {
+              "id": "899371b-m02-l04-p04",
+              "title": "تدريب على السؤال 3 — العدد الذي يقبل القسمة على كل أرقامه",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 4,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+              }
+            },
+            {
+              "id": "899371b-m02-l04-p05",
+              "title": "تدريب على السؤال 4 — الفئة Booking (حجز غرفة دراسة)",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 5,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+              }
+            },
+            {
+              "id": "899371b-m02-l04-p06",
+              "title": "تدريب على السؤال 5 — الفئتان Recipe و Cookbook",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 6,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
+              }
+            },
+            {
+              "id": "899371b-m02-l04-p07",
+              "title": "تدريب على السؤال 6 — تقسيم الطلّاب إلى مجموعات",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 7,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2025"
               }
             }
           ]
@@ -245,7 +427,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 1,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024",
+                "exam": "official"
               }
             }
           ]
@@ -263,7 +446,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 2,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024",
+                "exam": "official"
               }
             },
             {
@@ -274,7 +458,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 3,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024",
+                "exam": "official"
               }
             },
             {
@@ -285,7 +470,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 4,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024",
+                "exam": "official"
               }
             }
           ]
@@ -303,7 +489,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 5,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024",
+                "exam": "official"
               }
             },
             {
@@ -314,7 +501,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 6,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024",
+                "exam": "official"
               }
             },
             {
@@ -325,7 +513,92 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 7,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024",
+                "exam": "official"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371b-m01-l04",
+          "title": "تدريب مشابه",
+          "order": 4,
+          "pages": [
+            {
+              "id": "899371b-m01-l04-p01",
+              "title": "خريطة الأسئلة: الموضوع والمستوى",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 1,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+              }
+            },
+            {
+              "id": "899371b-m01-l04-p02",
+              "title": "تدريب على السؤال 1 — عدّاد على منزلة الآحاد",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 2,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+              }
+            },
+            {
+              "id": "899371b-m01-l04-p03",
+              "title": "تدريب على السؤال 2 — آخر المشاهدات",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 3,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+              }
+            },
+            {
+              "id": "899371b-m01-l04-p04",
+              "title": "تدريب على السؤال 3 — سحب بطاقات بلا تكرار",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 4,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+              }
+            },
+            {
+              "id": "899371b-m01-l04-p05",
+              "title": "تدريب على السؤال 4 — الفئة Parcel (طرد بريد)",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 5,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+              }
+            },
+            {
+              "id": "899371b-m01-l04-p06",
+              "title": "تدريب على السؤال 5 — الفئة Runner (عدّاء)",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 6,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
+              }
+            },
+            {
+              "id": "899371b-m01-l04-p07",
+              "title": "تدريب على السؤال 6 — طول الطريق إلى رقم واحد",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 7,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2024"
               }
             }
           ]
@@ -351,7 +624,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 1,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023",
+                "exam": "official"
               }
             }
           ]
@@ -369,7 +643,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 2,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023",
+                "exam": "official"
               }
             },
             {
@@ -380,7 +655,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 3,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023",
+                "exam": "official"
               }
             },
             {
@@ -391,7 +667,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 4,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023",
+                "exam": "official"
               }
             }
           ]
@@ -409,7 +686,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 5,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023",
+                "exam": "official"
               }
             },
             {
@@ -420,7 +698,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 6,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023",
+                "exam": "official"
               }
             },
             {
@@ -431,7 +710,92 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 7,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023",
+                "exam": "official"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371b-m03-l04",
+          "title": "تدريب مشابه",
+          "order": 4,
+          "pages": [
+            {
+              "id": "899371b-m03-l04-p01",
+              "title": "خريطة الأسئلة: الموضوع والمستوى",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 1,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+              }
+            },
+            {
+              "id": "899371b-m03-l04-p02",
+              "title": "تدريب على السؤال 1 — حلقة تمرّ من النهاية إلى البداية",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 2,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+              }
+            },
+            {
+              "id": "899371b-m03-l04-p03",
+              "title": "تدريب على السؤال 2 — فحص شحنة بطّاريّات",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 3,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+              }
+            },
+            {
+              "id": "899371b-m03-l04-p04",
+              "title": "تدريب على السؤال 3 — بطاقة فحص المصعد",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 4,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+              }
+            },
+            {
+              "id": "899371b-m03-l04-p05",
+              "title": "تدريب على السؤال 4 — الفئة Playlist (قائمة أغانٍ)",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 5,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+              }
+            },
+            {
+              "id": "899371b-m03-l04-p06",
+              "title": "تدريب على السؤال 5 — الفئتان TempRange و Medicine",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 6,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
+              }
+            },
+            {
+              "id": "899371b-m03-l04-p07",
+              "title": "تدريب على السؤال 6 — شيفرة القضبان",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 7,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — بجروت صيف 2023"
               }
             }
           ]
@@ -457,7 +821,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 1,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)",
+                "exam": "mock"
               }
             }
           ]
@@ -475,7 +840,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 2,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)",
+                "exam": "mock"
               }
             },
             {
@@ -486,7 +852,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 3,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)",
+                "exam": "mock"
               }
             },
             {
@@ -497,7 +864,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 4,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)",
+                "exam": "mock"
               }
             }
           ]
@@ -515,7 +883,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 5,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)",
+                "exam": "mock"
               }
             },
             {
@@ -526,7 +895,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 6,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)",
+                "exam": "mock"
               }
             },
             {
@@ -537,7 +907,92 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 7,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)",
+                "exam": "mock"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371b-m05-l04",
+          "title": "تدريب مشابه",
+          "order": 4,
+          "pages": [
+            {
+              "id": "899371b-m05-l04-p01",
+              "title": "خريطة الأسئلة: الموضوع والمستوى",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 1,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+              }
+            },
+            {
+              "id": "899371b-m05-l04-p02",
+              "title": "تدريب على السؤال 1 — كم هديّة نستطيع أن نشتري؟",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 2,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+              }
+            },
+            {
+              "id": "899371b-m05-l04-p03",
+              "title": "تدريب على السؤال 2 — أزواج من الطرفين",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 3,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+              }
+            },
+            {
+              "id": "899371b-m05-l04-p04",
+              "title": "تدريب على السؤال 3 — اشتراك في نادٍ رياضيّ",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 4,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+              }
+            },
+            {
+              "id": "899371b-m05-l04-p05",
+              "title": "تدريب على السؤال 4 — قائمة أغانٍ ومشغّل",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 5,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+              }
+            },
+            {
+              "id": "899371b-m05-l04-p06",
+              "title": "تدريب على السؤال 5 — نسخ مقاطع فيديو إلى ذاكرة",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 6,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
+              }
+            },
+            {
+              "id": "899371b-m05-l04-p07",
+              "title": "تدريب على السؤال 6 — صفّ من أحجار الدومينو",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 7,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 1 (شباط 2025)"
               }
             }
           ]
@@ -563,7 +1018,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 1,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)",
+                "exam": "mock"
               }
             }
           ]
@@ -581,7 +1037,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 3,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)",
+                "exam": "mock"
               }
             },
             {
@@ -592,7 +1049,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 4,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)",
+                "exam": "mock"
               }
             },
             {
@@ -603,7 +1061,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 5,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)",
+                "exam": "mock"
               }
             }
           ]
@@ -621,7 +1080,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 6,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)",
+                "exam": "mock"
               }
             },
             {
@@ -632,7 +1092,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 8,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)",
+                "exam": "mock"
               }
             },
             {
@@ -643,7 +1104,92 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 10,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)",
+                "exam": "mock"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371b-m06-l04",
+          "title": "تدريب مشابه",
+          "order": 4,
+          "pages": [
+            {
+              "id": "899371b-m06-l04-p01",
+              "title": "خريطة الأسئلة: الموضوع والمستوى",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 1,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+              }
+            },
+            {
+              "id": "899371b-m06-l04-p02",
+              "title": "تدريب على السؤال 1 — قراءات العدّاد في أزواج",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 3,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+              }
+            },
+            {
+              "id": "899371b-m06-l04-p03",
+              "title": "تدريب على السؤال 2 — المصعد والوزن المسموح",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 4,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+              }
+            },
+            {
+              "id": "899371b-m06-l04-p04",
+              "title": "تدريب على السؤال 3 — أوراق النقد في الصرّاف",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 5,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+              }
+            },
+            {
+              "id": "899371b-m06-l04-p05",
+              "title": "تدريب على السؤال 4 — الفئتان Photo و Album (ألبوم صور)",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 6,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+              }
+            },
+            {
+              "id": "899371b-m06-l04-p06",
+              "title": "تدريب على السؤال 5 — الفئتان Plot و Field (حقل مزروع)",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 8,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
+              }
+            },
+            {
+              "id": "899371b-m06-l04-p07",
+              "title": "تدريب على السؤال 6 — أضواء لا يتكرّر لونها",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 10,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج امتحان (דוגמה)"
               }
             }
           ]
@@ -669,7 +1215,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 1,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2",
+                "exam": "mock"
               }
             }
           ]
@@ -687,7 +1234,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 2,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2",
+                "exam": "mock"
               }
             },
             {
@@ -698,7 +1246,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 3,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2",
+                "exam": "mock"
               }
             },
             {
@@ -709,7 +1258,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 4,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2",
+                "exam": "mock"
               }
             },
             {
@@ -720,7 +1270,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 5,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2",
+                "exam": "mock"
               }
             },
             {
@@ -731,7 +1282,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 6,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2",
+                "exam": "mock"
               }
             },
             {
@@ -742,7 +1294,92 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 7,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2",
+                "exam": "mock"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371b-m07-l03",
+          "title": "تدريب مشابه",
+          "order": 3,
+          "pages": [
+            {
+              "id": "899371b-m07-l03-p01",
+              "title": "خريطة الأسئلة: الموضوع والمستوى",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 1,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+              }
+            },
+            {
+              "id": "899371b-m07-l03-p02",
+              "title": "تدريب على السؤال 1 — تتبّع العمليّة Secret",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 2,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+              }
+            },
+            {
+              "id": "899371b-m07-l03-p03",
+              "title": "تدريب على السؤال 2 — المترجم على الطاولة المستديرة",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 3,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+              }
+            },
+            {
+              "id": "899371b-m07-l03-p04",
+              "title": "تدريب على السؤال 3 — فاتورة الماء بالشرائح",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 4,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+              }
+            },
+            {
+              "id": "899371b-m07-l03-p05",
+              "title": "تدريب على السؤال 4 — الفئة Charger (محطّة شحن سيّارات)",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 5,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+              }
+            },
+            {
+              "id": "899371b-m07-l03-p06",
+              "title": "تدريب على السؤال 5 — رحلة مشي في يومين",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 6,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
+              }
+            },
+            {
+              "id": "899371b-m07-l03-p07",
+              "title": "تدريب على السؤال 6 — الفئة Freezer (ثلّاجة تجميد)",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 7,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — امتحان تجريبي 2"
               }
             }
           ]
@@ -768,7 +1405,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 1,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات",
+                "exam": "mock"
               }
             }
           ]
@@ -786,7 +1424,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 3,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات",
+                "exam": "mock"
               }
             },
             {
@@ -797,7 +1436,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 5,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات",
+                "exam": "mock"
               }
             },
             {
@@ -808,7 +1448,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 6,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات",
+                "exam": "mock"
               }
             }
           ]
@@ -826,7 +1467,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 8,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات",
+                "exam": "mock"
               }
             },
             {
@@ -837,7 +1479,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 10,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات",
+                "exam": "mock"
               }
             },
             {
@@ -848,7 +1491,92 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 12,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات",
+                "exam": "mock"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371b-m08-l04",
+          "title": "تدريب مشابه",
+          "order": 4,
+          "pages": [
+            {
+              "id": "899371b-m08-l04-p01",
+              "title": "خريطة الأسئلة: الموضوع والمستوى",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 1,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+              }
+            },
+            {
+              "id": "899371b-m08-l04-p02",
+              "title": "تدريب على السؤال 1 — أزواج تعطي نفس المجموع",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 3,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+              }
+            },
+            {
+              "id": "899371b-m08-l04-p03",
+              "title": "تدريب على السؤال 2 — يوم الوصول إلى الهدف",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 5,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+              }
+            },
+            {
+              "id": "899371b-m08-l04-p04",
+              "title": "تدريب على السؤال 3 — زمن الطباعة بإصبع واحد",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 6,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+              }
+            },
+            {
+              "id": "899371b-m08-l04-p05",
+              "title": "تدريب على السؤال 4 — الفئة Product (تخفيض قبل انتهاء الصلاحيّة)",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 8,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+              }
+            },
+            {
+              "id": "899371b-m08-l04-p06",
+              "title": "تدريب على السؤال 5 — الفئة Printer (طابعات المدرسة)",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 10,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
+              }
+            },
+            {
+              "id": "899371b-m08-l04-p07",
+              "title": "تدريب على السؤال 6 — دائرة الحلوى",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 12,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 1: مصفوفات، نصوص وفئات"
               }
             }
           ]
@@ -874,7 +1602,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 1,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات",
+                "exam": "mock"
               }
             }
           ]
@@ -892,7 +1621,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 3,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات",
+                "exam": "mock"
               }
             },
             {
@@ -903,7 +1633,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 5,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات",
+                "exam": "mock"
               }
             },
             {
@@ -914,7 +1645,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 6,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات",
+                "exam": "mock"
               }
             }
           ]
@@ -932,7 +1664,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 10,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات",
+                "exam": "mock"
               }
             },
             {
@@ -943,7 +1676,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 12,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات",
+                "exam": "mock"
               }
             },
             {
@@ -954,7 +1688,92 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 14,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات",
+                "exam": "mock"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371b-m09-l04",
+          "title": "تدريب مشابه",
+          "order": 4,
+          "pages": [
+            {
+              "id": "899371b-m09-l04-p01",
+              "title": "خريطة الأسئلة: الموضوع والمستوى",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 1,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+              }
+            },
+            {
+              "id": "899371b-m09-l04-p02",
+              "title": "تدريب على السؤال 1 — حلقة من النهاية إلى البداية",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 3,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+              }
+            },
+            {
+              "id": "899371b-m09-l04-p03",
+              "title": "تدريب على السؤال 2 — رحلة المصعد",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 5,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+              }
+            },
+            {
+              "id": "899371b-m09-l04-p04",
+              "title": "تدريب على السؤال 3 — ماذا تبني العمليّة Short؟",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 6,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+              }
+            },
+            {
+              "id": "899371b-m09-l04-p05",
+              "title": "تدريب على السؤال 4 — الفئة Truck (أيّ شاحنة نختار؟)",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 10,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+              }
+            },
+            {
+              "id": "899371b-m09-l04-p06",
+              "title": "تدريب على السؤال 5 — الفئة Arrival (إنذار تأخير الحافلات)",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 12,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
+              }
+            },
+            {
+              "id": "899371b-m09-l04-p07",
+              "title": "تدريب على السؤال 6 — هل هذا وقت سليم؟",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 14,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 2: استقبال، نصوص وفئات"
               }
             }
           ]
@@ -980,7 +1799,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 1,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات",
+                "exam": "mock"
               }
             }
           ]
@@ -998,7 +1818,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 3,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات",
+                "exam": "mock"
               }
             },
             {
@@ -1009,7 +1830,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 5,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات",
+                "exam": "mock"
               }
             },
             {
@@ -1020,7 +1842,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 6,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات",
+                "exam": "mock"
               }
             }
           ]
@@ -1038,7 +1861,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 8,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات",
+                "exam": "mock"
               }
             },
             {
@@ -1049,7 +1873,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 10,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات",
+                "exam": "mock"
               }
             },
             {
@@ -1060,7 +1885,92 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "899371b",
                 "pdfPageStart": 12,
-                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+                "sourceNote": "علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات",
+                "exam": "mock"
+              }
+            }
+          ]
+        },
+        {
+          "id": "899371b-m10-l04",
+          "title": "تدريب مشابه",
+          "order": 4,
+          "pages": [
+            {
+              "id": "899371b-m10-l04-p01",
+              "title": "خريطة الأسئلة: الموضوع والمستوى",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 1,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+              }
+            },
+            {
+              "id": "899371b-m10-l04-p02",
+              "title": "تدريب على السؤال 1 — مقارنة خليّتين متجاورتين",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 3,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+              }
+            },
+            {
+              "id": "899371b-m10-l04-p03",
+              "title": "تدريب على السؤال 2 — حرف بين توأمين",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 5,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+              }
+            },
+            {
+              "id": "899371b-m10-l04-p04",
+              "title": "تدريب على السؤال 3 — إيجاد خطأ في عمليّة ⁦Flip⁩",
+              "order": 4,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 6,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+              }
+            },
+            {
+              "id": "899371b-m10-l04-p05",
+              "title": "تدريب على السؤال 4 — الفئة Pump (أسرع مضخّة)",
+              "order": 5,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 8,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+              }
+            },
+            {
+              "id": "899371b-m10-l04-p06",
+              "title": "تدريب على السؤال 5 — الفئة Seat (حجز مقاعد لمجموعة)",
+              "order": 6,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 10,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
+              }
+            },
+            {
+              "id": "899371b-m10-l04-p07",
+              "title": "تدريب على السؤال 6 — زوّار المتحف",
+              "order": 7,
+              "source": {
+                "kind": "book",
+                "sourceId": "899371b",
+                "pdfPageStart": 12,
+                "sourceNote": "صفحة من إعداد الكتاب، على سؤال من: علم الحاسوب، نموذج 899371 (النصّ بالعربية) — نموذج تدريب 3: نصوص، مصفوفات وروبوتات"
               }
             }
           ]

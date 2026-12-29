@@ -27,6 +27,10 @@ const CID = "899371";
 const server = apiRegistry as unknown as { listLearningModules: (c: string) => { moduleId: string; title: string; order: number }[] };
 // @ts-expect-error — plain ESM tool shared with the converter; untyped on purpose.
 import { PRACTICE_NOTE, GUIDED_NOTE } from "../../../../scripts/convert-899371.mjs";
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { SUPPORT_NOTE } from "../../../../scripts/899371-support/blocks.mjs";
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { NOTES } from "../../../../scripts/899371-support/notes.mjs";
 const BOOK_BLOCKS = new Set(["text", "heading", "list", "table", "code", "unit-opener", "diagram"]);
 const assetDir = fileURLToPath(new URL("../../../../api/src/data/content-assets/learning/" + CID + "/", import.meta.url));
 
@@ -35,7 +39,7 @@ async function loadAll(): Promise<ContentModule[]> {
   for (const m of manifest.modules) out.push(await loadBundledModuleContent(CID, m.id));
   return out;
 }
-const ENRICHMENT_NOTES = new Set([PRACTICE_NOTE, GUIDED_NOTE]);
+const ENRICHMENT_NOTES = new Set([PRACTICE_NOTE, GUIDED_NOTE, SUPPORT_NOTE]);
 const blocksOf = (mods: ContentModule[]) => mods.flatMap(m => m.lessons.flatMap(l => l.pages.flatMap(p => p.blocks.map(b => ({ page: p.id, enrichment: ENRICHMENT_NOTES.has(p.source?.sourceNote), note: p.source?.sourceNote, b })))));
 
 describe("899371 — identity and registration", () => {
@@ -60,20 +64,21 @@ describe("899371 — identity and registration", () => {
     ]);
   });
 
-  it("every chapter has its opener, its summary and its two assignments under the book's own table-of-contents names, then its exercises", () => {
+  it("every chapter has its opener, its summary and its two assignments under the book's own table-of-contents names, then its exercises, then (CS1) the levelled exercises and the review", () => {
+    const CS1 = ["تدريبات متدرّجة", "مراجعة الوحدة"];
     const lessons = manifest.modules.filter(m => m.order > 0 && m.order < 12).map(m => m.lessons.map(l => l.title));
     expect(lessons).toEqual([
-      ["افتتاحية الوحدة", "الطباعة والمتغيرات", "الوظيفة الأولى بيتية", "الوظيفة الأولى برمجة", "تدريبات الوحدة"],
-      ["افتتاحية الوحدة", "العوامل والتعابير المنطقية", "الوظيفة الثانية بيتية", "الوظيفة الثانية برمجة", "تدريبات الوحدة"],
-      ["افتتاحية الوحدة", "المكتبة الرياضية", "الوظيفة الثالثة بيتية", "الوظيفة الثالثة برمجة", "تدريبات الوحدة"],
-      ["افتتاحية الوحدة", "جملة الشرط", "الوظيفة الرابعة بيتية", "الوظيفة الرابعة برمجة", "تدريبات الوحدة"],
-      ["افتتاحية الوحدة", "جملة التكرار for", "الوظيفة الخامسة بيتية", "الوظيفة الخامسة برمجة", "تدريبات الوحدة"],
-      ["افتتاحية الوحدة", "جملة التكرار while", "الوظيفة السادسة بيتية", "الوظيفة السادسة برمجة", "تدريبات الوحدة"],
-      ["افتتاحية الوحدة", "العمليات", "الوظيفة السابعة بيتية", "الوظيفة السابعة برمجة", "تدريبات الوحدة"],
-      ["افتتاحية الوحدة", "النصوص", "الوظيفة الثامنة بيتية", "الوظيفة الثامنة برمجة", "تدريبات الوحدة"],
-      ["افتتاحية الوحدة", "المصفوفات", "الوظيفة التاسعة بيتية", "الوظيفة التاسعة برمجة", "تدريبات الوحدة"],
-      ["افتتاحية الوحدة", "مصفوفة ثنائية الابعاد", "الوظيفة العاشرة بيتية", "الوظيفة العاشرة برمجة", "تدريبات الوحدة"],
-      ["افتتاحية الوحدة", "الكائنات", "الوظيفة الحادية عشرة بيتية", "الوظيفة الحادية عشرة برمجة", "تدريبات الوحدة"],
+      ["افتتاحية الوحدة", "الطباعة والمتغيرات", "الوظيفة الأولى بيتية", "الوظيفة الأولى برمجة", "تدريبات الوحدة", ...CS1],
+      ["افتتاحية الوحدة", "العوامل والتعابير المنطقية", "الوظيفة الثانية بيتية", "الوظيفة الثانية برمجة", "تدريبات الوحدة", ...CS1],
+      ["افتتاحية الوحدة", "المكتبة الرياضية", "الوظيفة الثالثة بيتية", "الوظيفة الثالثة برمجة", "تدريبات الوحدة", ...CS1],
+      ["افتتاحية الوحدة", "جملة الشرط", "الوظيفة الرابعة بيتية", "الوظيفة الرابعة برمجة", "تدريبات الوحدة", ...CS1],
+      ["افتتاحية الوحدة", "جملة التكرار for", "الوظيفة الخامسة بيتية", "الوظيفة الخامسة برمجة", "تدريبات الوحدة", ...CS1],
+      ["افتتاحية الوحدة", "جملة التكرار while", "الوظيفة السادسة بيتية", "الوظيفة السادسة برمجة", "تدريبات الوحدة", ...CS1],
+      ["افتتاحية الوحدة", "العمليات", "الوظيفة السابعة بيتية", "الوظيفة السابعة برمجة", "تدريبات الوحدة", ...CS1],
+      ["افتتاحية الوحدة", "النصوص", "الوظيفة الثامنة بيتية", "الوظيفة الثامنة برمجة", "تدريبات الوحدة", ...CS1],
+      ["افتتاحية الوحدة", "المصفوفات", "الوظيفة التاسعة بيتية", "الوظيفة التاسعة برمجة", "تدريبات الوحدة", ...CS1],
+      ["افتتاحية الوحدة", "مصفوفة ثنائية الابعاد", "الوظيفة العاشرة بيتية", "الوظيفة العاشرة برمجة", "تدريبات الوحدة", ...CS1],
+      ["افتتاحية الوحدة", "الكائنات", "الوظيفة الحادية عشرة بيتية", "الوظيفة الحادية عشرة برمجة", "تدريبات الوحدة", ...CS1],
     ]);
     expect(manifest.modules.at(-1)!.lessons.map(l => l.title)).toEqual(["الكلمة الختامية"]);
   });
@@ -117,6 +122,7 @@ describe("899371 — identity and registration", () => {
         expect(p.source!.printedPage).toBe(p.source!.pdfPageStart);
         expect(p.source!.pdfPageStart).toBeGreaterThanOrEqual(3);
         expect(p.source!.pdfPageStart).toBeLessThanOrEqual(140);
+        if (/^(تدريبات متدرّجة|مراجعة الوحدة)$/.test(l.title) || p.title === "قبل أن تبدأ الوحدة" || /^مثال (بسيط ومثال متوسّط|متقدّم|بمستوى البجروت)$/.test(p.title)) { expect(p.source!.sourceNote).toBe(SUPPORT_NOTE); continue; }   // CS1
         if (l.title === "تدريبات الوحدة") expect(p.source!.sourceNote).toBe(PRACTICE_NOTE);
         else if (p.title.startsWith("نحلّ معًا: ")) expect(p.source!.sourceNote).toBe(GUIDED_NOTE);
         else expect(p.source!.sourceNote).toMatch(/^¶\d+(–\d+)?$/);
@@ -149,7 +155,7 @@ describe("899371 — the bodies", () => {
     expect(validateLearningCourseContent(content)).toEqual([]);
   }, 30000);
 
-  it("every block of a book page is a book block of a faithful type; the only enrichment is the exercise and walkthrough pages", async () => {
+  it("every block of a book page is a book block of a faithful type; the only enrichment is the exercise, walkthrough and (CS1) support pages", async () => {
     const all = blocksOf(await loadAll());
     expect(all.filter(x => !x.enrichment && x.b.origin === "book").length).toBe(1602);
     // the only enrichment on a book page: the 8 teacher clarifications of F9 / F15 and their 2 lists of choices (§18), the
@@ -158,7 +164,10 @@ describe("899371 — the bodies", () => {
     const added = all.filter(x => !x.enrichment && x.b.origin !== "book");
     const scenes = added.filter(x => x.b.type === "animation");
     const starters = added.filter(x => x.b.type === "code");
-    const clarifications = added.filter(x => x.b.type !== "animation" && x.b.type !== "code");
+    const notes = added.filter(x => x.b.id.endsWith("-note"));
+    expect(notes.map(x => x.b.id).sort()).toEqual(Object.keys(NOTES).map(k => k + "-note").sort());   // CS1: notes next to wrong or misleading places of the book
+    for (const { b } of notes) expect(b, b.id).toMatchObject({ type: "callout", kind: "clarification", origin: "teacher-enrichment" });
+    const clarifications = added.filter(x => x.b.type !== "animation" && x.b.type !== "code" && !x.b.id.endsWith("-note"));
     // exactly one per writing question of the P10 work list, on that question's page
     const worklist = JSON.parse(readFileSync(fileURLToPath(new URL("../../../../docs/enterprise-899371-learning/analysis/enrichment-worklist.json", import.meta.url)), "utf8")) as { questions: { solve?: string; pageId: string; number: number }[] };
     const want = worklist.questions.filter(q => q.solve).map(q => q.pageId + " " + q.pageId.slice(CID.length + 1) + "-solve-q" + q.number).sort();
@@ -180,7 +189,9 @@ describe("899371 — the bodies", () => {
     for (const { page, enrichment, note, b } of all) {
       const where = page + " / " + b.id;
       expect(b.id.startsWith(page.slice(CID.length + 1) + "-"), where).toBe(true);
+      if (note === SUPPORT_NOTE) { expect(b.origin, where).toBe("teacher-enrichment"); expect(b.id, where).toMatch(/-s\d\d$/); continue; }   // CS1 (support.cs1.test.ts)
       if (enrichment) { expect(b.origin, where).toBe("teacher-enrichment"); expect(note === PRACTICE_NOTE ? ["code", "practice"] : ["code", "guided", "simulation"], where).toContain(b.type); continue; }
+      if (b.origin !== "book" && b.id.endsWith("-note")) continue;               // a note of CS1
       if (b.origin !== "book" && /-(clarify|choices)$/.test(b.id)) continue;   // a teacher clarification (§18)
       if (b.origin !== "book" && /-scene-[a-z0-9-]+$/.test(b.id)) continue;      // an animated scene (enrichment P11)
       if (b.origin !== "book" && /-solve-q\d+$/.test(b.id)) continue;           // a writing question's starter (enrichment P14)
@@ -190,7 +201,7 @@ describe("899371 — the bodies", () => {
   }, 30000);
 
   it("every program is a C# code block shown left to right", async () => {
-    const code = blocksOf(await loadAll()).filter(x => x.b.type === "code").map(x => x.b as Extract<ContentBlock, { type: "code" }>);
+    const code = blocksOf(await loadAll()).filter(x => x.b.type === "code" && x.note !== SUPPORT_NOTE).map(x => x.b as Extract<ContentBlock, { type: "code" }>);
     expect(code.filter(c => c.origin === "book").length).toBe(224);
     expect(code.length).toBe(224 + 77 + 43 + 80);   // book, exercises, walkthroughs, and the starters of «حلّ وافحص» (P14)
     for (const c of code) expect([c.language, c.dir], c.id).toEqual(["csharp", "ltr"]);

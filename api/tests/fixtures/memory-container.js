@@ -1,7 +1,7 @@
 // Shared in-memory Azure-blob container mock for handler tests (Roadmap #18/#19/#20/#21).
 //
 // Implements the subset of the @azure/storage-blob container surface the platform code actually uses:
-// getBlobClient(name).download()/deleteIfExists(), getBlockBlobClient(name).upload(body, len, opts) with
+// getBlobClient(name).download()/getProperties()/deleteIfExists(), getBlockBlobClient(name).upload(body, len, opts) with
 // ETag-conditional writes (ifNoneMatch:"*" create-only, ifMatch:<etag> compare-and-set), and an async
 // listBlobsFlat({prefix}) iterator (each item with properties.etag, as Azure lists it). This lets tests drive the REAL handlers + the REAL platform-storage
 // optimistic-concurrency helpers (downloadJsonWithEtagOrNull / uploadJsonConditional / mutateJsonWithRetry)
@@ -68,6 +68,12 @@ function createMemoryContainer(seed = {}, hooks = {}) {
           const entry = store.get(name);
           if (!entry) throw conflict(404, "BlobNotFound");
           return { readableStreamBody: [Buffer.from(entry.content)], etag: entry.etag, contentType: entry.contentType || undefined };
+        },
+        // Phase H4-3 — like Azure's HEAD (Get Blob Properties): the current ETag and size, no body; a missing blob is a 404.
+        async getProperties() {
+          const entry = store.get(name);
+          if (!entry) throw conflict(404, "BlobNotFound");
+          return { etag: entry.etag, contentLength: entry.content.length, contentType: entry.contentType || undefined };
         },
         // Phase 15A — honours an If-Match condition like Azure: a changed ETag is a 412 ConditionNotMet, never a silent delete.
         async deleteIfExists(options = {}) {
