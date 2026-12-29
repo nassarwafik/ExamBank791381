@@ -18,7 +18,7 @@ type Page = { id: string; title: string; blocks: Block[] };
 const { modules, raw } = buildCourse() as { modules: { lessons: { pages: Page[] }[] }[]; raw: { pageId: string; block: Block }[] };
 const pages = modules.flatMap(m => m.lessons.flatMap(l => l.pages));
 const page = (id: string) => pages.find(p => p.id === "899271-" + id)!;
-const bare = (s: string) => s.replace(/[\u2066-\u2069\u200e\u200f]/g, "");
+const bare = (s: string) => s.replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/\u00a0/g, " ");   // EDU-17: a short run keeps its spaces from breaking (U+00A0)
 const machine = <M,>(pid: string, title: string) => page(pid).blocks.find(b => b.type === "simulation" && bare(b.title!).startsWith(title))!.config!.automaton as M;
 const draw = async (name: string) => { const C = (await resolveVisual("899271/" + name)!.load()).default, el = document.createElement("div"); el.innerHTML = renderToStaticMarkup(createElement(C, { ariaLabel: "x", reducedMotion: true })); return el; };
 const all = (el: Element, sel: string) => [...el.querySelectorAll(sel)];

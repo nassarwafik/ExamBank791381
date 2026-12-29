@@ -3,7 +3,9 @@
 //   npm run build && node scripts/check-notation-browser-edu01.mjs [widths, default 390,1366]
 // Each page is opened from the built app over the real API handlers (browser-harness/learning-l8-api.cjs, in memory). For every token of
 // the page's text that holds two Latin letters / digits or more, the first one must be painted to the LEFT of the last one. (A range of
-// numbers «6–8» is written from right to left in an Arabic sentence, on purpose.) Exit 1 on a reversed token, a page that does not open,
+// numbers «6–8» is written from right to left in an Arabic sentence, on purpose.) EDU-17 (docs/enterprise-edu17-books-quick-fixes.md §4): a
+// short run of notation (an isolated run or an inline left-to-right piece of up to 24 characters, such as «(q0, p0)») must be painted on ONE
+// line — broken, its parenthesis was shown reversed on a phone. Exit 1 on a reversed token, a broken short run, a page that does not open,
 // or a page wider than the screen.
 import fs from "node:fs";
 import http from "node:http";
@@ -57,8 +59,25 @@ function measure() {
       if (a.width && b.width && Math.abs(a.y - b.y) < 4 && a.x > b.x) reversed.push(m[0]);
     }
   }
+  // EDU-17 — a short run on more than one line
+  const broken = [];
+  const lines = rects => new Set([...rects].filter(r => r.width > 0.5 && r.height > 0.5).map(r => Math.round(r.top))).size;
+  const root = document.querySelector(".learning-reader-page");
+  const runs = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = runs.nextNode(); n; n = runs.nextNode()) {
+    if (n.parentElement.closest("svg")) continue;
+    for (const m of n.data.matchAll(/\u2066([^\u2066\u2069]*)\u2069/g)) {
+      if ([...m[1]].length > 24 || !/\s/.test(m[1].trim())) continue;
+      const r = document.createRange(); r.setStart(n, m.index + 1); r.setEnd(n, m.index + 1 + m[1].length);
+      if (lines(r.getClientRects()) > 1) broken.push(m[1]);
+    }
+  }
+  for (const el of root.querySelectorAll("code[dir=ltr]")) {
+    const t = el.textContent ?? "";
+    if ([...t].length <= 24 && /\s/.test(t.trim()) && lines(el.getClientRects()) > 1) broken.push(t);
+  }
   const de = document.documentElement;
-  return { reversed, overflow: de.scrollWidth - de.clientWidth };
+  return { reversed, broken, overflow: de.scrollWidth - de.clientWidth };
 }
 
 const browser = await chromium.launch();
@@ -81,7 +100,10 @@ await Promise.all(widths.map(async width => {
         await page.locator(".learning-reader-page").first().waitFor({ timeout: 20000 });
         await page.waitForFunction(() => !document.querySelector(".learning-reader-page [aria-busy=true]"), null, { timeout: 8000 }).catch(() => {});
         const r = await page.evaluate(measure);
-        if (r.reversed.length || r.overflow > 0) { bad++; console.log("✗", width, p.id, r.reversed.join(" "), r.overflow > 0 ? "overflow " + r.overflow : ""); }
+        if (r.reversed.length || r.broken.length || r.overflow > 0) {
+          bad++;
+          console.log("✗", width, p.id, r.reversed.join(" "), r.broken.length ? "broken: " + r.broken.join(" | ") : "", r.overflow > 0 ? "overflow " + r.overflow : "");
+        }
       } catch (e) { bad++; console.log("✗", width, p.id, String(e.message).split("\n")[0]); }
     }
     await context.close();

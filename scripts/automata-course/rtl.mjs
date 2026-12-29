@@ -83,6 +83,13 @@ export function runsOf(s) {
 }
 
 const SIMPLE = /^[A-Za-z0-9]+(?: [A-Za-z]+)*$/;
+// EDU-17 (docs/enterprise-edu17-books-quick-fixes.md §4) — a short run of notation stays on one line: on a phone `(q0, p0)` was broken at its
+// space, and the second line showed «(p0» with its bracket turned. Inside a run of up to SHORT_RUN characters every space becomes a no-break
+// space (U+00A0). Search and the assistant's index read it as a space (NFKC in searchNormalize.ts); a longer run may still wrap, or it would
+// widen the screen.
+export const NBSP = "\u00a0", SHORT_RUN = 24;
+/** The run with no place to break when it is short. */
+export const unbroken = text => ([...text].length <= SHORT_RUN ? text.replace(/ /g, NBSP) : text);
 /**
  * The text with its notation isolated; unchanged when the browser already shows it in order. Marks already in the text are placed anew: the
  * exam books' helpers isolate a whole back-ticked piece, its Arabic word included («ادفع a,⏊/S» was shown with the word at the wrong end).
@@ -95,7 +102,7 @@ export function isolate(authored) {
   runs.forEach(([a, b], i) => {
     const near = j => { const r = runs[j]; return !!r && !ARABIC.test((j < i ? s.slice(r[1], a) : s.slice(b, r[0])).replace(/[\u060c\u061b\u061f]/g, "")); };
     const text = s.slice(a, b);
-    out += s.slice(at, a) + (SIMPLE.test(text) && !near(i - 1) && !near(i + 1) ? text : LRI + text + PDI);
+    out += s.slice(at, a) + (SIMPLE.test(text) && !near(i - 1) && !near(i + 1) ? text : LRI + unbroken(text) + PDI);
     at = b;
   });
   return out + s.slice(at);
@@ -112,7 +119,7 @@ const shown = s => isolate(s.replace(/`([^`]+)`/g, "$1"));
 function walk(v, key) {
   if (Array.isArray(v)) return v.map(x => (typeof x === "string" ? (TEXT_LISTS.has(key) ? shown(x) : x) : walk(x, key)));
   if (!v || typeof v !== "object") return v;
-  if (typeof v.text === "string" && v.dir === "ltr") return v;
+  if (typeof v.text === "string" && v.dir === "ltr") return { ...v, text: unbroken(v.text) };   // EDU-17 — an inline left-to-right piece too
   const out = {};
   for (const [k, x] of Object.entries(v)) {
     if (SKIP.has(k)) out[k] = x;
@@ -122,7 +129,12 @@ function walk(v, key) {
   }
   return out;
 }
+// EDU-17 — a run isolated before this file (the exam books' helpers wrap a back-ticked piece, also in a text this file leaves as it is, such as
+// a simulator's fallback) is kept on one line too when it is short
+const RUN_MARKED = /\u2066([^\u2066\u2069]*)\u2069/g;
+const keepShort = v => (typeof v === "string" ? (v.includes(LRI) ? v.replace(RUN_MARKED, (_, run) => LRI + unbroken(run) + PDI) : v)
+  : Array.isArray(v) ? v.map(keepShort) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, keepShort(x)])) : v);
 /** A block as the reader gets it: every plain text a student reads, with its notation isolated. */
-export const isolateBlock = block => (block.type === "code" ? block : walk(block, ""));
+export const isolateBlock = block => (block.type === "code" ? block : keepShort(walk(block, "")));
 /** The escapes of the generated files, so the invisible marks can be seen in a review. */
-export const escapeMarks = text => text.replaceAll(LRI, "\\u2066").replaceAll(PDI, "\\u2069");
+export const escapeMarks = text => text.replaceAll(LRI, "\\u2066").replaceAll(PDI, "\\u2069").replaceAll(NBSP, "\\u00a0");

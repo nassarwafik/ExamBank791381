@@ -138,7 +138,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "أي كلمة فوق \u2066{a, b}\u2069 لا تبدأ بـ a؟",
+                "prompt": "أي كلمة فوق \u2066{a,\u00a0b}\u2069 لا تبدأ بـ a؟",
                 "options": [
                   {
                     "id": "o1",
@@ -181,7 +181,9 @@ const m07: ContentModule = {
           "keywords": [
             "متمّمة",
             "تسلسل",
-            "عكس"
+            "عكس",
+            "ربط",
+            "مقلوبة"
           ],
           "blocks": [
             {
@@ -226,7 +228,7 @@ const m07: ContentModule = {
                   "text": ". نرمز: "
                 },
                 {
-                  "text": "L1 ⊆ L2",
+                  "text": "L1\u00a0⊆\u00a0L2",
                   "dir": "ltr"
                 }
               ],
@@ -260,7 +262,7 @@ const m07: ContentModule = {
                   "text": " لغة فيها كل الكلمات الموجودة على الأقل في إحدى اللغتين: "
                 },
                 {
-                  "text": "L1 ∪ L2",
+                  "text": "L1\u00a0∪\u00a0L2",
                   "dir": "ltr"
                 },
                 {
@@ -288,7 +290,7 @@ const m07: ContentModule = {
                   "text": " لغة فيها كل الكلمات الموجودة في اللغتين معًا: "
                 },
                 {
-                  "text": "L1 ∩ L2",
+                  "text": "L1\u00a0∩\u00a0L2",
                   "dir": "ltr"
                 },
                 {
@@ -336,7 +338,7 @@ const m07: ContentModule = {
               "type": "visual",
               "visualId": "899271/u07/complement-venn",
               "alt": "مستطيل كل الكلمات فوق {a, b}؛ الدائرة L1 فيها a و ab؛ وكل ما خارجها مظلّل وهو المتمّمة، وفيه ε و b و aa و ba و abb وغيرها",
-              "title": "متمّمة \u2066L1 = {a, ab}\u2069",
+              "title": "متمّمة \u2066L1\u00a0=\u00a0{a,\u00a0ab}\u2069",
               "caption": "المظلّل هو المتمّمة: كل كلمة ليست في L1.",
               "origin": "teacher-enrichment"
             },
@@ -368,7 +370,7 @@ const m07: ContentModule = {
                   "text": " هو لغة كل الكلمات الناتجة من وصل كل كلمة من اللغة الأولى بكل كلمة من اللغة الثانية. نرمز: "
                 },
                 {
-                  "text": "L1 · L2",
+                  "text": "L1\u00a0·\u00a0L2",
                   "dir": "ltr"
                 }
               ],
@@ -422,7 +424,7 @@ const m07: ContentModule = {
             {
               "id": "m07-l01-p01-b07",
               "type": "table",
-              "caption": "مثال واحد لكل العمليات: \u2066L1 = {a, ab}\u2069 و \u2066L2 = {b, ab}\u2069",
+              "caption": "مثال واحد لكل العمليات: \u2066L1\u00a0=\u00a0{a,\u00a0ab}\u2069 و \u2066L2\u00a0=\u00a0{b,\u00a0ab}\u2069",
               "headers": [
                 "العملية",
                 "الكتابة",
@@ -431,28 +433,28 @@ const m07: ContentModule = {
               "rows": [
                 [
                   "الاتحاد",
-                  "\u2066L1 ∪ L2\u2069",
-                  "\u2066{a, b, ab}\u2069"
+                  "\u2066L1\u00a0∪\u00a0L2\u2069",
+                  "\u2066{a,\u00a0b,\u00a0ab}\u2069"
                 ],
                 [
                   "التقاطع",
-                  "\u2066L1 ∩ L2\u2069",
+                  "\u2066L1\u00a0∩\u00a0L2\u2069",
                   "\u2066{ab}\u2069"
                 ],
                 [
                   "التسلسل",
-                  "\u2066L1 · L2\u2069",
-                  "\u2066{ab, aab, abb, abab}\u2069"
+                  "\u2066L1\u00a0·\u00a0L2\u2069",
+                  "\u2066{ab,\u00a0aab,\u00a0abb,\u00a0abab}\u2069"
                 ],
                 [
                   "التسلسل بترتيب آخر",
-                  "\u2066L2 · L1\u2069",
-                  "\u2066{ba, aba, bab, abab}\u2069"
+                  "\u2066L2\u00a0·\u00a0L1\u2069",
+                  "\u2066{ba,\u00a0aba,\u00a0bab,\u00a0abab}\u2069"
                 ],
                 [
                   "العكس",
                   "\u2066R(L1)\u2069",
-                  "\u2066{a, ba}\u2069"
+                  "\u2066{a,\u00a0ba}\u2069"
                 ]
               ],
               "columnDirs": [
@@ -477,7 +479,7 @@ const m07: ContentModule = {
                   "text": " لغة غير منتهية: كل الكلمات فوق "
                 },
                 {
-                  "text": "{a, b}",
+                  "text": "{a,\u00a0b}",
                   "dir": "ltr"
                 },
                 {
@@ -526,19 +528,19 @@ const m07: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "\u2066L = {ab, aab}\u2069. ما هي \u2066R(L)\u2069؟",
+                "prompt": "\u2066L\u00a0=\u00a0{ab,\u00a0aab}\u2069. ما هي \u2066R(L)\u2069؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{ab, aab}\u2069"
+                    "text": "\u2066{ab,\u00a0aab}\u2069"
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{ba, aba}\u2069"
+                    "text": "\u2066{ba,\u00a0aba}\u2069"
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066{ba, baa}\u2069",
+                    "text": "\u2066{ba,\u00a0baa}\u2069",
                     "correct": true
                   }
                 ],
@@ -589,21 +591,21 @@ const m07: ContentModule = {
                   "text": "مثال: للكلمة "
                 },
                 {
-                  "text": "w = aab",
+                  "text": "w\u00a0=\u00a0aab",
                   "dir": "ltr"
                 },
                 {
                   "text": ": "
                 },
                 {
-                  "text": "w⁰ = ε",
+                  "text": "w⁰\u00a0=\u00a0ε",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "w³ = aabaabaab",
+                  "text": "w³\u00a0=\u00a0aabaabaab",
                   "dir": "ltr"
                 },
                 {
@@ -619,28 +621,28 @@ const m07: ContentModule = {
               "title": "مهم للتذكر",
               "spans": [
                 {
-                  "text": "w⁰ = ε",
+                  "text": "w⁰\u00a0=\u00a0ε",
                   "dir": "ltr"
                 },
                 {
                   "text": " · "
                 },
                 {
-                  "text": "w¹ = w",
+                  "text": "w¹\u00a0=\u00a0w",
                   "dir": "ltr"
                 },
                 {
                   "text": " · "
                 },
                 {
-                  "text": "(ab)³ ≠ a³b³",
+                  "text": "(ab)³\u00a0≠\u00a0a³b³",
                   "dir": "ltr"
                 },
                 {
                   "text": " · "
                 },
                 {
-                  "text": "a³b²a⁴ ≠ a⁷b²",
+                  "text": "a³b²a⁴\u00a0≠\u00a0a⁷b²",
                   "dir": "ltr"
                 }
               ],
@@ -656,14 +658,14 @@ const m07: ContentModule = {
                   "text": "عملية القوة تسلسل اللغة مع نفسها عددًا من المرات يساوي الأس. مهم للتذكر: "
                 },
                 {
-                  "text": "L⁰ = {ε}",
+                  "text": "L⁰\u00a0=\u00a0{ε}",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "L¹ = L",
+                  "text": "L¹\u00a0=\u00a0L",
                   "dir": "ltr"
                 },
                 {
@@ -680,7 +682,7 @@ const m07: ContentModule = {
                   "text": "مثال: للغة "
                 },
                 {
-                  "text": "L = {aⁿbᵐ | n, m ≥ 0}",
+                  "text": "L\u00a0=\u00a0{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
@@ -825,7 +827,7 @@ const m07: ContentModule = {
               "id": "m07-l02-p01-b04",
               "type": "heading",
               "level": 3,
-              "text": "اللغة الجزئية: \u2066L1 ⊆ L2\u2069",
+              "text": "اللغة الجزئية: \u2066L1\u00a0⊆\u00a0L2\u2069",
               "origin": "book"
             },
             {
@@ -861,14 +863,14 @@ const m07: ContentModule = {
                   "text": " (بإعطاء مثال مضاد): نتأمل اللغتين "
                 },
                 {
-                  "text": "L1 = {aⁿbⁿ | n ≥ 1}",
+                  "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "L2 = {aⁿbᵐ | n, m ≥ 1}",
+                  "text": "L2\u00a0=\u00a0{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -889,7 +891,7 @@ const m07: ContentModule = {
                   "text": " منتظمة، ويتحقق "
                 },
                 {
-                  "text": "L1 ⊆ L2",
+                  "text": "L1\u00a0⊆\u00a0L2",
                   "dir": "ltr"
                 },
                 {
@@ -907,7 +909,7 @@ const m07: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{ab} ⊆ {aⁿbᵐ | n, m ≥ 1}\u2069"
+                    "text": "\u2066{ab}\u00a0⊆\u00a0{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "o2",
@@ -1158,7 +1160,7 @@ const m07: ContentModule = {
               "id": "m07-l02-p02-b06",
               "type": "list",
               "variant": "ordered",
-              "title": "خطوات بناء أوتومات غير حتمي يقبل \u2066L1 ∪ L2\u2069",
+              "title": "خطوات بناء أوتومات غير حتمي يقبل \u2066L1\u00a0∪\u00a0L2\u2069",
               "items": [
                 {
                   "id": "i1",
@@ -1203,14 +1205,14 @@ const m07: ContentModule = {
                       "text": " نُخرج كل الانتقالات التي كانت تخرج من حالات البداية الأصلية: لكل انتقال "
                     },
                     {
-                      "text": "q0 -a→ qt",
+                      "text": "q0\u00a0-a→\u00a0qt",
                       "dir": "ltr"
                     },
                     {
                       "text": " نضيف الانتقال "
                     },
                     {
-                      "text": "q0new -a→ qt",
+                      "text": "q0new\u00a0-a→\u00a0qt",
                       "dir": "ltr"
                     },
                     {
@@ -1738,6 +1740,9 @@ const m07: ContentModule = {
             "pdfPageEnd": 6,
             "sourceNote": "اللقاء 4 · الشرائح 4–6"
           },
+          "keywords": [
+            "ربط"
+          ],
           "blocks": [
             {
               "id": "m07-l02-p04-b01",
@@ -1871,7 +1876,7 @@ const m07: ContentModule = {
                   "text": ". فـ "
                 },
                 {
-                  "text": "L1 · L2",
+                  "text": "L1\u00a0·\u00a0L2",
                   "dir": "ltr"
                 },
                 {
@@ -2042,7 +2047,7 @@ const m07: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "أوتومات التسلسل \u2066L1 · L2\u2069 (غير حتمي)",
+              "title": "أوتومات التسلسل \u2066L1\u00a0·\u00a0L2\u2069 (غير حتمي)",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -2146,7 +2151,7 @@ const m07: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "shortInput",
-                "prompt": "ما أقصر كلمة في \u2066L1 · L2\u2069 في المثال أعلاه؟",
+                "prompt": "ما أقصر كلمة في \u2066L1\u00a0·\u00a0L2\u2069 في المثال أعلاه؟",
                 "answer": "ab",
                 "feedback": {
                   "explanation": "أقصر كلمة تنتهي بـ a هي a، وأقصر كلمة تبدأ بـ b هي b. نصلهما بهذا الترتيب: ab.",
@@ -2172,7 +2177,8 @@ const m07: ContentModule = {
             "sourceNote": "اللقاء 4 · الشرائح 7–17"
           },
           "keywords": [
-            "أوتومات العكس"
+            "أوتومات العكس",
+            "مقلوبة"
           ],
           "blocks": [
             {
@@ -2581,7 +2587,7 @@ const m07: ContentModule = {
                   "text": "الطرح "
                 },
                 {
-                  "text": "L1 − L2",
+                  "text": "L1\u00a0−\u00a0L2",
                   "dir": "ltr"
                 },
                 {
@@ -2602,7 +2608,7 @@ const m07: ContentModule = {
                   "text": ") يساوي "
                 },
                 {
-                  "text": "L1 ∩ L̄2",
+                  "text": "L1\u00a0∩\u00a0L̄2",
                   "dir": "ltr"
                 },
                 {
@@ -2616,7 +2622,7 @@ const m07: ContentModule = {
               "type": "visual",
               "visualId": "899271/u07/difference-venn",
               "alt": "دائرتان متقاطعتان L1 و L2؛ المظلّل هو الجزء من L1 الذي ليس في L2",
-              "title": "\u2066L1 − L2\u2069",
+              "title": "\u2066L1\u00a0−\u00a0L2\u2069",
               "caption": "نأخذ L1 ونحذف منها كل كلمة موجودة في L2.",
               "origin": "teacher-enrichment"
             },
@@ -2625,7 +2631,7 @@ const m07: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "L1: تبدأ بـ \u2066a\u2069. \u2066‏L2\u2069: تنتهي بـ b. ما هي \u2066L1 − L2\u2069؟",
+                "prompt": "L1: تبدأ بـ \u2066a\u2069. \u2066‏L2\u2069: تنتهي بـ b. ما هي \u2066L1\u00a0−\u00a0L2\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -2642,9 +2648,9 @@ const m07: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "نأخذ كلمات L1 ونحذف منها ما هو في L2. هذا هو \u2066L1 ∩ L̄2\u2069: الشرط الأول يبقى، والثاني يُنفى.",
+                  "explanation": "نأخذ كلمات L1 ونحذف منها ما هو في L2. هذا هو \u2066L1\u00a0∩\u00a0L̄2\u2069: الشرط الأول يبقى، والثاني يُنفى.",
                   "hints": [
-                    "\u2066L1 − L2 = L1 ∩ L̄2\u2069. أي شرط ننفي؟"
+                    "\u2066L1\u00a0−\u00a0L2\u00a0=\u00a0L1\u00a0∩\u00a0L̄2\u2069. أي شرط ننفي؟"
                   ]
                 }
               },
@@ -2847,7 +2853,7 @@ const m07: ContentModule = {
                   "text": " كل الكلمات فوق "
                 },
                 {
-                  "text": "{a, b}",
+                  "text": "{a,\u00a0b}",
                   "dir": "ltr"
                 },
                 {
@@ -2934,7 +2940,7 @@ const m07: ContentModule = {
                       "text": "نربط: "
                     },
                     {
-                      "text": "L = A ∩ B̄",
+                      "text": "L\u00a0=\u00a0A\u00a0∩\u00a0B̄",
                       "dir": "ltr"
                     },
                     {
@@ -2984,7 +2990,7 @@ const m07: ContentModule = {
                       "text": " منتظمة. وهي منغلقة على التقاطع، إذن "
                     },
                     {
-                      "text": "L = A ∩ B̄",
+                      "text": "L\u00a0=\u00a0A\u00a0∩\u00a0B̄",
                       "dir": "ltr"
                     },
                     {
@@ -3091,19 +3097,19 @@ const m07: ContentModule = {
                 "right": [
                   {
                     "id": "r4",
-                    "text": "\u2066A ∩ B\u2069"
+                    "text": "\u2066A\u00a0∩\u00a0B\u2069"
                   },
                   {
                     "id": "r3",
-                    "text": "\u2066A ∪ B\u2069"
+                    "text": "\u2066A\u00a0∪\u00a0B\u2069"
                   },
                   {
                     "id": "r2",
-                    "text": "\u2066A ∩ B̄\u2069"
+                    "text": "\u2066A\u00a0∩\u00a0B̄\u2069"
                   },
                   {
                     "id": "r1",
-                    "text": "\u2066A · B\u2069"
+                    "text": "\u2066A\u00a0·\u00a0B\u2069"
                   }
                 ],
                 "pairs": {
@@ -3154,7 +3160,7 @@ const m07: ContentModule = {
               "type": "guided",
               "guidedType": "reveal",
               "version": 1,
-              "title": "نحلّ معًا: \u2066aⁿbᵐ\u2069 حيث \u2066n + m\u2069 زوجي",
+              "title": "نحلّ معًا: \u2066aⁿbᵐ\u2069 حيث \u2066n\u00a0+\u00a0m\u2069 زوجي",
               "prompt": [
                 {
                   "text": "برهن بخصائص الانغلاق أن "
@@ -3255,14 +3261,14 @@ const m07: ContentModule = {
                       "text": "حالة «زوجيان»: "
                     },
                     {
-                      "text": "A₀ · B₀",
+                      "text": "A₀\u00a0·\u00a0B₀",
                       "dir": "ltr"
                     },
                     {
                       "text": ". حالة «فرديان»: "
                     },
                     {
-                      "text": "A₁ · B₁",
+                      "text": "A₁\u00a0·\u00a0B₁",
                       "dir": "ltr"
                     },
                     {
@@ -3295,7 +3301,7 @@ const m07: ContentModule = {
                   "text": " منتظمة."
                 }
               ],
-              "explanation": "الخطأ الشائع: كتابة الحالة الأولى فقط. الكلمة ab في L (العددان فرديان)، وليست في \u2066A₀ · B₀\u2069. لذلك نفحص دائمًا: هل كل كلمات L موجودة في الطرف الثاني؟",
+              "explanation": "الخطأ الشائع: كتابة الحالة الأولى فقط. الكلمة ab في L (العددان فرديان)، وليست في \u2066A₀\u00a0·\u00a0B₀\u2069. لذلك نفحص دائمًا: هل كل كلمات L موجودة في الطرف الثاني؟",
               "origin": "teacher-enrichment"
             },
             {
@@ -3304,7 +3310,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "طالب كتب: \u2066L = A₀ · B₀\u2069. أي كلمة تبيّن أن المساواة خاطئة؟",
+                "prompt": "طالب كتب: \u2066L\u00a0=\u00a0A₀\u00a0·\u00a0B₀\u2069. أي كلمة تبيّن أن المساواة خاطئة؟",
                 "options": [
                   {
                     "id": "o1",
@@ -3325,7 +3331,7 @@ const m07: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "aaab فيها 3 مرات a ومرة واحدة b: المجموع 4 زوجي، فهي في L. لكنها ليست في \u2066A₀ · B₀\u2069، لأن 3 فردي. أما aabb و \u2066ε\u2069 فهما في الطرفين معًا، و aab ليست في أي منهما."
+                  "explanation": "aaab فيها 3 مرات a ومرة واحدة b: المجموع 4 زوجي، فهي في L. لكنها ليست في \u2066A₀\u00a0·\u00a0B₀\u2069، لأن 3 فردي. أما aabb و \u2066ε\u2069 فهما في الطرفين معًا، و aab ليست في أي منهما."
                 }
               },
               "origin": "teacher-enrichment",
@@ -3344,7 +3350,8 @@ const m07: ContentModule = {
             "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
           },
           "keywords": [
-            "مثال مضاد"
+            "مثال مضاد",
+            "مثال مناقض"
           ],
           "blocks": [
             {
@@ -3383,7 +3390,7 @@ const m07: ContentModule = {
                   "text": " "
                 },
                 {
-                  "text": "L1 ∩ L2",
+                  "text": "L1\u00a0∩\u00a0L2",
                   "dir": "ltr"
                 },
                 {
@@ -3411,14 +3418,14 @@ const m07: ContentModule = {
                   "text": " "
                 },
                 {
-                  "text": "L1 = {aⁿbⁿ | n ≥ 1}",
+                  "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "L2 = {bⁿaⁿ | n ≥ 1}",
+                  "text": "L2\u00a0=\u00a0{bⁿaⁿ\u00a0|\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -3453,7 +3460,7 @@ const m07: ContentModule = {
                   "text": "، فلا توجد كلمة مشتركة. إذن "
                 },
                 {
-                  "text": "L1 ∩ L2 = ∅",
+                  "text": "L1\u00a0∩\u00a0L2\u00a0=\u00a0∅",
                   "dir": "ltr"
                 },
                 {
@@ -3552,10 +3559,10 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "\u2066(1)\u2069 إذا كانت \u2066L1 ∪ L2\u2069 منتظمة، فإن L1 و L2 منتظمتان.",
+                "prompt": "\u2066(1)\u2069 إذا كانت \u2066L1\u00a0∪\u00a0L2\u2069 منتظمة، فإن L1 و L2 منتظمتان.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "مثال مضاد: \u2066L1 = {aⁿbⁿ | n ≥ 1}\u2069، و L2 هي المتمّمة \u2066L̄1\u2069. الاتحاد هو كل الكلمات فوق \u2066{a, b}\u2069، وهي لغة منتظمة. لكن L1 غير منتظمة."
+                  "explanation": "مثال مضاد: \u2066L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069، و L2 هي المتمّمة \u2066L̄1\u2069. الاتحاد هو كل الكلمات فوق \u2066{a,\u00a0b}\u2069، وهي لغة منتظمة. لكن L1 غير منتظمة."
                 }
               },
               "origin": "teacher-enrichment",
@@ -3582,10 +3589,10 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "\u2066(3)\u2069 إذا كانت L1 منتظمة و \u2066L1 ∩ L2\u2069 غير منتظمة، فإن L2 غير منتظمة.",
+                "prompt": "\u2066(3)\u2069 إذا كانت L1 منتظمة و \u2066L1\u00a0∩\u00a0L2\u2069 غير منتظمة، فإن L2 غير منتظمة.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "سبب عام: لو كانت L2 منتظمة، لكان التقاطع \u2066L1 ∩ L2\u2069 منتظمًا حسب الانغلاق. لكنه غير منتظم. إذن L2 غير منتظمة."
+                  "explanation": "سبب عام: لو كانت L2 منتظمة، لكان التقاطع \u2066L1\u00a0∩\u00a0L2\u2069 منتظمًا حسب الانغلاق. لكنه غير منتظم. إذن L2 غير منتظمة."
                 }
               },
               "origin": "teacher-enrichment",
@@ -3597,10 +3604,10 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "\u2066(4)\u2069 إذا كانت L1 منتظمة و L2 غير منتظمة، فإن \u2066L1 · L2\u2069 غير منتظمة.",
+                "prompt": "\u2066(4)\u2069 إذا كانت L1 منتظمة و L2 غير منتظمة، فإن \u2066L1\u00a0·\u00a0L2\u2069 غير منتظمة.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "مثال مضاد: L1 كل الكلمات فوق \u2066{a, b}\u2069، و \u2066L2 = {aⁿbⁿ | n ≥ 0}\u2069. الكلمة الفارغة في L2، لذلك كل كلمة w هي \u2066w · ε\u2069، أي إن \u2066L1 · L2\u2069 هي كل الكلمات. وهي لغة منتظمة. (L2 غير منتظمة بالبرهان نفسه الذي رأيناه في الوحدة 6.)"
+                  "explanation": "مثال مضاد: L1 كل الكلمات فوق \u2066{a,\u00a0b}\u2069، و \u2066L2\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}\u2069. الكلمة الفارغة في L2، لذلك كل كلمة w هي \u2066w\u00a0·\u00a0ε\u2069، أي إن \u2066L1\u00a0·\u00a0L2\u2069 هي كل الكلمات. وهي لغة منتظمة. (L2 غير منتظمة بالبرهان نفسه الذي رأيناه في الوحدة 6.)"
                 }
               },
               "origin": "teacher-enrichment",
@@ -3619,21 +3626,21 @@ const m07: ContentModule = {
                   "text": " نبرهن أن "
                 },
                 {
-                  "text": "L = {w | #a(w) = #b(w)}",
+                  "text": "L\u00a0=\u00a0{w\u00a0|\u00a0#a(w)\u00a0=\u00a0#b(w)}",
                   "dir": "ltr"
                 },
                 {
                   "text": " غير منتظمة. نقاطعها مع اللغة المنتظمة "
                 },
                 {
-                  "text": "{aⁿbᵐ | n, m ≥ 0}",
+                  "text": "{aⁿbᵐ\u00a0|\u00a0n,\u00a0m\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
                   "text": ". النتيجة هي "
                 },
                 {
-                  "text": "{aⁿbⁿ | n ≥ 0}",
+                  "text": "{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
@@ -3674,7 +3681,7 @@ const m07: ContentModule = {
                   "text": " هي لغة كل الكلمات فوق "
                 },
                 {
-                  "text": "{a, b}",
+                  "text": "{a,\u00a0b}",
                   "dir": "ltr"
                 },
                 {
@@ -3936,7 +3943,7 @@ const m07: ContentModule = {
                       "text": "كل الشروط معًا: "
                     },
                     {
-                      "text": "L = A ∩ B ∩ C̄",
+                      "text": "L\u00a0=\u00a0A\u00a0∩\u00a0B\u00a0∩\u00a0C̄",
                       "dir": "ltr"
                     },
                     {
@@ -3962,7 +3969,7 @@ const m07: ContentModule = {
               ],
               "result": [
                 {
-                  "text": "L = A ∩ B ∩ C̄",
+                  "text": "L\u00a0=\u00a0A\u00a0∩\u00a0B\u00a0∩\u00a0C̄",
                   "dir": "ltr"
                 },
                 {
@@ -3994,7 +4001,9 @@ const m07: ContentModule = {
           "keywords": [
             "نجمة",
             "تعبير منتظم",
-            "Kleene star"
+            "Kleene star",
+            "نظاميّة",
+            "انغلاق كلين"
           ],
           "blocks": [
             {
@@ -4019,7 +4028,7 @@ const m07: ContentModule = {
                   "text": ": شرائح الدورة لا تشرح النجمة، لكننا نكتب "
                 },
                 {
-                  "text": "{a, b}*",
+                  "text": "{a,\u00a0b}*",
                   "dir": "ltr"
                 },
                 {
@@ -4039,10 +4048,10 @@ const m07: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " \u2066(Kleene star)\u2069 تجمع كل قوى اللغة: "
+                  "text": " \u2066(Kleene\u00a0star)\u2069 تجمع كل قوى اللغة: "
                 },
                 {
-                  "text": "L* = L⁰ ∪ L¹ ∪ L² ∪ …",
+                  "text": "L*\u00a0=\u00a0L⁰\u00a0∪\u00a0L¹\u00a0∪\u00a0L²\u00a0∪\u00a0…",
                   "dir": "ltr"
                 },
                 {
@@ -4063,7 +4072,7 @@ const m07: ContentModule = {
               "type": "visual",
               "visualId": "899271/u07/kleene-star",
               "alt": "صفوف كلمات L* حيث L = {a, bb}: في L⁰ الكلمة ε؛ في L¹ الكلمتان a و bb؛ في L² الكلمات aa و abb و bba و bbbb؛ وهكذا بلا نهاية",
-              "title": "\u2066L*\u2069 حيث \u2066L = {a, bb}\u2069",
+              "title": "\u2066L*\u2069 حيث \u2066L\u00a0=\u00a0{a,\u00a0bb}\u2069",
               "caption": "النجمة تجمع كل الصفوف معًا، ومنها الصف الأول: \u2066ε\u2069.",
               "origin": "teacher-enrichment"
             },
@@ -4088,28 +4097,28 @@ const m07: ContentModule = {
                   "text": " دائمًا، لأن "
                 },
                 {
-                  "text": "L⁰ = {ε}",
+                  "text": "L⁰\u00a0=\u00a0{ε}",
                   "dir": "ltr"
                 },
                 {
                   "text": ". ولهذا "
                 },
                 {
-                  "text": "∅* = {ε}",
+                  "text": "∅*\u00a0=\u00a0{ε}",
                   "dir": "ltr"
                 },
                 {
                   "text": ". و "
                 },
                 {
-                  "text": "{a, b}*",
+                  "text": "{a,\u00a0b}*",
                   "dir": "ltr"
                 },
                 {
                   "text": " هي كل الكلمات فوق "
                 },
                 {
-                  "text": "{a, b}",
+                  "text": "{a,\u00a0b}",
                   "dir": "ltr"
                 },
                 {
@@ -4248,7 +4257,7 @@ const m07: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " \u2066(regular expression)\u2069 يصف لغة بالرموز وثلاث عمليات: الاتحاد والتسلسل والنجمة. كل تعبير منتظم يصف لغة منتظمة، ولكل لغة منتظمة تعبير يصفها."
+                  "text": " \u2066(regular\u00a0expression)\u2069 يصف لغة بالرموز وثلاث عمليات: الاتحاد والتسلسل والنجمة. كل تعبير منتظم يصف لغة منتظمة، ولكل لغة منتظمة تعبير يصفها."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -4266,25 +4275,25 @@ const m07: ContentModule = {
                 [
                   "\u2066a*b*\u2069",
                   "عدد من a ثم عدد من b",
-                  "\u2066ε, aab, b\u2069",
+                  "\u2066ε,\u00a0aab,\u00a0b\u2069",
                   "ba"
                 ],
                 [
                   "\u2066(ab)*\u2069",
                   "ab مكرّرة",
-                  "\u2066ε, ab, abab\u2069",
+                  "\u2066ε,\u00a0ab,\u00a0abab\u2069",
                   "aabb"
                 ],
                 [
-                  "\u2066a(a ∪ b)*\u2069",
+                  "\u2066a(a\u00a0∪\u00a0b)*\u2069",
                   "تبدأ بـ a",
-                  "\u2066a, abb\u2069",
+                  "\u2066a,\u00a0abb\u2069",
                   "\u2066ε\u2069"
                 ],
                 [
-                  "\u2066(a ∪ b)*aa(a ∪ b)*\u2069",
+                  "\u2066(a\u00a0∪\u00a0b)*aa(a\u00a0∪\u00a0b)*\u2069",
                   "تحوي aa",
-                  "\u2066aa, baab\u2069",
+                  "\u2066aa,\u00a0baab\u2069",
                   "aba"
                 ]
               ],
@@ -4302,7 +4311,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "أي كلمة ليست في \u2066{ab, b}*\u2069؟",
+                "prompt": "أي كلمة ليست في \u2066{ab,\u00a0b}*\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -4342,8 +4351,8 @@ const m07: ContentModule = {
       "order": 3,
       "pages": [
         {
-          "id": "899271-m07-l04-p01",
-          "title": "نحلّ معًا: نبني أوتومات عكس",
+          "id": "899271-m07-l04-p03",
+          "title": "نحلّ معًا: نحسب التسلسل والقوة والعكس",
           "order": 1,
           "source": {
             "kind": "book",
@@ -4351,6 +4360,1260 @@ const m07: ContentModule = {
             "pdfPageStart": 60,
             "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
           },
+          "keywords": [
+            "تسلسل",
+            "ربط",
+            "قوة",
+            "عكس",
+            "مقلوب",
+            "لغة منتهية"
+          ],
+          "blocks": [
+            {
+              "id": "m07-l04-p03-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "عمليات على لغتين منتهيتين، وفحص ادّعاء",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p03-b02",
+              "type": "table",
+              "headers": [
+                "قبل أن نبدأ",
+                ""
+              ],
+              "rows": [
+                [
+                  "كيف نقرأ السؤال؟",
+                  "كل عملية هنا تعطي مجموعة كلمات. نكتب الناتج كلمة كلمة، ولا نبني أوتومات."
+                ],
+                [
+                  "ما المعطى؟",
+                  "اللغتان \u2066L1\u00a0=\u00a0{a,\u00a0ab}\u2069 و \u2066L2\u00a0=\u00a0{ε,\u00a0b}\u2069، فوق الأبجدية \u2066{a,\u00a0b}\u2069."
+                ],
+                [
+                  "ما المطلوب؟",
+                  "نحسب \u2066L1\u00a0·\u00a0L2\u2069، و \u2066L2\u00a0·\u00a0L1\u2069، و \u2066L1²\u2069، و \u2066R(L1)\u2069، و \u2066∅\u00a0·\u00a0L1\u2069، و \u2066{ε}\u00a0·\u00a0L1\u2069. ثم نفحص الادّعاء \u2066R(L1 · L2) = R(L1) · R(L2)\u2069."
+                ],
+                [
+                  "كيف نختار الطريق؟",
+                  "التسلسل: نأخذ كل كلمة من اللغة الأولى ونصل بها كل كلمة من الثانية، بالترتيب. القوة: تسلسل اللغة مع نفسها. العكس: نعكس كل كلمة وحدها. الادّعاء: نحسب الطرفين على اللغتين نفسيهما ونقارن."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p03-b03",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نحلّ خطوة خطوة",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "L1\u00a0·\u00a0L2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": نكتب كل زوج بالترتيب: "
+                    },
+                    {
+                      "text": "a\u00a0·\u00a0ε\u00a0=\u00a0a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، "
+                    },
+                    {
+                      "text": "a\u00a0·\u00a0b\u00a0=\u00a0ab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، "
+                    },
+                    {
+                      "text": "ab\u00a0·\u00a0ε\u00a0=\u00a0ab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، "
+                    },
+                    {
+                      "text": "ab\u00a0·\u00a0b\u00a0=\u00a0abb",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". الكلمة "
+                    },
+                    {
+                      "text": "ab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ظهرت مرتين، وفي المجموعة نكتبها مرة واحدة: "
+                    },
+                    {
+                      "text": "L1\u00a0·\u00a0L2\u00a0=\u00a0{a,\u00a0ab,\u00a0abb}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "L2\u00a0·\u00a0L1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": الترتيب يتغيّر، فالكلمة من "
+                    },
+                    {
+                      "text": "L2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " أولًا: "
+                    },
+                    {
+                      "text": "L2 · L1 = {a, ab, ba, bab}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". "
+                    },
+                    {
+                      "text": "لماذا يختلف؟",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " في "
+                    },
+                    {
+                      "text": "L2\u00a0·\u00a0L1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تبدأ الكلمة بـ "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " أحيانًا، وفي "
+                    },
+                    {
+                      "text": "L1\u00a0·\u00a0L2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تبدأ دائمًا بـ "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "L1²\u00a0=\u00a0L1\u00a0·\u00a0L1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": كل كلمة من "
+                    },
+                    {
+                      "text": "L1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " يليها كل كلمة من "
+                    },
+                    {
+                      "text": "L1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": "
+                    },
+                    {
+                      "text": "L1² = {aa, aab, aba, abab}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". انتبه: "
+                    },
+                    {
+                      "text": "L1²",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ليست كلمات "
+                    },
+                    {
+                      "text": "L1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مكرّرة فقط ("
+                    },
+                    {
+                      "text": "aa",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "abab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ")، ففيها أيضًا "
+                    },
+                    {
+                      "text": "aab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "aba",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "R(L1)",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": نعكس كل كلمة وحدها: "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تبقى "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، و "
+                    },
+                    {
+                      "text": "ab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تصبح "
+                    },
+                    {
+                      "text": "ba",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". إذن "
+                    },
+                    {
+                      "text": "R(L1)\u00a0=\u00a0{a,\u00a0ba}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". لا نعكس ترتيب الكلمات في المجموعة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "∅\u00a0·\u00a0L1\u00a0=\u00a0∅",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": لا توجد كلمة في "
+                    },
+                    {
+                      "text": "∅",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نبدأ بها، فلا ينتج أي زوج. أما "
+                    },
+                    {
+                      "text": "{ε}\u00a0·\u00a0L1\u00a0=\u00a0L1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": نصل "
+                    },
+                    {
+                      "text": "ε",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " بكل كلمة، والوصل بكلمة طولها صفر لا يغيّر الكلمة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "الادّعاء: الطرف الأيسر "
+                    },
+                    {
+                      "text": "R(L1 · L2) = {a, ba, bba}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". الطرف الأيمن "
+                    },
+                    {
+                      "text": "R(L1) · R(L2) = {a, ab, ba, bab}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". الكلمة "
+                    },
+                    {
+                      "text": "ab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " في الأيمن وليست في الأيسر، إذن الادّعاء "
+                    },
+                    {
+                      "text": "غير صحيح",
+                      "style": "strong"
+                    },
+                    {
+                      "text": "، واللغتان L1 و L2 مثال مناقض."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "\u2066L1\u00a0·\u00a0L2\u00a0=\u00a0{a,\u00a0ab,\u00a0abb}\u2069، و \u2066L2 · L1 = {a, ab, ba, bab}\u2069، و \u2066L1² = {aa, aab, aba, abab}\u2069، و \u2066R(L1)\u00a0=\u00a0{a,\u00a0ba}\u2069، و \u2066∅\u00a0·\u00a0L1\u00a0=\u00a0∅\u2069، و \u2066{ε}\u00a0·\u00a0L1\u00a0=\u00a0L1\u2069. والادّعاء غير صحيح."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p03-b04",
+              "type": "table",
+              "caption": "كل أزواج \u2066L1\u00a0·\u00a0L2\u2069 بالترتيب",
+              "headers": [
+                "الكلمة من L1",
+                "الكلمة من L2",
+                "الناتج"
+              ],
+              "rows": [
+                [
+                  "a",
+                  "\u2066ε\u2069",
+                  "a"
+                ],
+                [
+                  "a",
+                  "b",
+                  "ab"
+                ],
+                [
+                  "ab",
+                  "\u2066ε\u2069",
+                  "ab"
+                ],
+                [
+                  "ab",
+                  "b",
+                  "abb"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p03-b05",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الترتيب الصحيح للعكس: "
+                },
+                {
+                  "text": "R(L1 · L2) = R(L2) · R(L1) = {a, ba, bba}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". عندما نعكس كلمة مركّبة من جزأين، يصبح الجزء الثاني أولًا."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p03-b06",
+              "type": "list",
+              "variant": "plain",
+              "title": "كيف نتحقّق؟",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "عدد الكلمات: في "
+                    },
+                    {
+                      "text": "L1\u00a0·\u00a0L2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لا يزيد على "
+                    },
+                    {
+                      "text": "2\u00a0×\u00a02\u00a0=\u00a04",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". حصلنا على 3، لأن "
+                    },
+                    {
+                      "text": "ab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " ظهرت من زوجين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "كل كلمة في "
+                    },
+                    {
+                      "text": "L1\u00a0·\u00a0L2",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تبدأ بكلمة من "
+                    },
+                    {
+                      "text": "L1",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، أي بـ "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "مع "
+                    },
+                    {
+                      "text": "∅",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لا ينتج شيء، كالضرب في صفر. ومع "
+                    },
+                    {
+                      "text": "{ε}",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لا يتغيّر شيء، كالضرب في واحد."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "لفحص ادّعاء «لكل اللغات» يكفي مثال مناقض واحد بلغات صغيرة. ولإثباته نحتاج سببًا عامًا."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p03-b07",
+              "type": "callout",
+              "kind": "warning",
+              "title": "أخطاء شائعة",
+              "spans": [
+                {
+                  "text": "كتابة "
+                },
+                {
+                  "text": "L1\u00a0∪\u00a0L2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " بدل "
+                },
+                {
+                  "text": "L1\u00a0·\u00a0L2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ": الاتحاد يجمع الكلمات، والتسلسل يصل كلمة بكلمة. نسيان "
+                },
+                {
+                  "text": "ε",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " من "
+                },
+                {
+                  "text": "L2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ": الزوج "
+                },
+                {
+                  "text": "a\u00a0·\u00a0ε",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " يعطي "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " نفسها. الخلط بين "
+                },
+                {
+                  "text": "∅",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "{ε}",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ": الأولى بلا كلمات، والثانية فيها كلمة واحدة طولها صفر. عكس ترتيب الكلمات في المجموعة بدل عكس كل كلمة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p03-b08",
+              "type": "callout",
+              "kind": "tip",
+              "title": "في الامتحان",
+              "spans": [
+                {
+                  "text": "يسمّي الامتحان التسلسل «الربط»، ويكتب عكس اللغة "
+                },
+                {
+                  "text": "Lᴿ",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " ويسمّيها اللغة «المقلوبة». المعنى واحد."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p03-q01",
+              "type": "practice",
+              "question": {
+                "kind": "shortInput",
+                "prompt": "\u2066L3\u00a0=\u00a0{b,\u00a0ba}\u2069 و \u2066L4\u00a0=\u00a0{ε,\u00a0a}\u2069. كم كلمة في \u2066L3\u00a0·\u00a0L4\u2069؟",
+                "answer": "3",
+                "feedback": {
+                  "explanation": "الأزواج: \u2066b\u00a0·\u00a0ε\u00a0=\u00a0b\u2069، و \u2066b\u00a0·\u00a0a\u00a0=\u00a0ba\u2069، و \u2066ba\u00a0·\u00a0ε\u00a0=\u00a0ba\u2069، و \u2066ba\u00a0·\u00a0a\u00a0=\u00a0baa\u2069. الكلمة ba ظهرت مرتين، فالناتج \u2066{b,\u00a0ba,\u00a0baa}\u2069: ثلاث كلمات.",
+                  "hints": [
+                    "اكتب الأزواج الأربعة بالترتيب، ثم احذف التكرار."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            }
+          ]
+        },
+        {
+          "id": "899271-m07-l04-p04",
+          "title": "نحلّ معًا: هل الكلمة في \u2066R(L)\u00a0·\u00a0L\u2069؟ أين نقسم؟",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 60,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+          },
+          "keywords": [
+            "تسلسل",
+            "ربط",
+            "عكس",
+            "مقلوب",
+            "أين نقسم"
+          ],
+          "blocks": [
+            {
+              "id": "m07-l04-p04-b01",
+              "type": "heading",
+              "level": 2,
+              "text": "نقرّر لكل كلمة: هل هي في \u2066R(L)\u00a0·\u00a0L\u2069؟",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p04-b02",
+              "type": "table",
+              "headers": [
+                "قبل أن نبدأ",
+                ""
+              ],
+              "rows": [
+                [
+                  "كيف نقرأ السؤال؟",
+                  "السؤال عن كلمات معيّنة، لا عن آلة. كلمة في التسلسل هي جزء أول من اللغة الأولى يليه جزء ثانٍ من اللغة الثانية."
+                ],
+                [
+                  "ما المعطى؟",
+                  "اللغة \u2066L = {aⁿbᵐ | n ≥ 1, m ≥ 1}\u2069 فوق الأبجدية \u2066{a,\u00a0b}\u2069، واللغة \u2066R(L)\u2069 هي كلمات L معكوسة: \u2066R(L) = {bᵐaⁿ | m ≥ 1, n ≥ 1}\u2069. الكلمات: \u2066baab\u2069، \u2066bab\u2069، \u2066bbaaabb\u2069، \u2066abab\u2069."
+                ],
+                [
+                  "ما المطلوب؟",
+                  "لكل كلمة: هل هي في \u2066R(L)\u00a0·\u00a0L\u2069؟ مع تعليل: أين نقسمها، أو لماذا لا توجد قسمة مناسبة."
+                ],
+                [
+                  "كيف نختار الطريق؟",
+                  "نجرّب كل مكان للقسمة. القسمة تصلح إذا كان الجزء الأول في \u2066R(L)\u2069 والجزء الثاني في L. قسمة واحدة صالحة تكفي لـ «نعم»، و «لا» تحتاج أن تفشل كل الأماكن."
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p04-b03",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "نحلّ خطوة خطوة",
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "شكل كلمات "
+                    },
+                    {
+                      "text": "R(L)",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مرة أو أكثر، ثم "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مرة أو أكثر. وشكل كلمات "
+                    },
+                    {
+                      "text": "L",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مرة أو أكثر، ثم "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " مرة أو أكثر."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "إذن كلمة في "
+                    },
+                    {
+                      "text": "R(L)\u00a0·\u00a0L",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تبدأ بـ "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ثم كتلة "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ثم تنتهي بـ "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". وكتلة "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " في الوسط تنقسم بين الجزأين، فيجب أن يكون فيها حرفان على الأقل."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "baab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": نجرّب الأماكن الخمسة في الجدول. القسمة "
+                    },
+                    {
+                      "text": "ba\u00a0|\u00a0ab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تصلح: "
+                    },
+                    {
+                      "text": "ba",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " في "
+                    },
+                    {
+                      "text": "R(L)",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "ab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " في "
+                    },
+                    {
+                      "text": "L",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". إذن "
+                    },
+                    {
+                      "text": "baab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "في",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " اللغة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "bab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": كتلة "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " في الوسط فيها حرف واحد. إذا أعطيناه للجزء الأول، يبدأ الجزء الثاني بـ "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". وإذا أعطيناه للثاني، ينتهي الأول بـ "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". لا قسمة تصلح، إذن "
+                    },
+                    {
+                      "text": "bab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "ليست في",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " اللغة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s5",
+                  "text": [
+                    {
+                      "text": "bbaaabb",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": القسمة "
+                    },
+                    {
+                      "text": "bba\u00a0|\u00a0aabb",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تصلح، وكذلك "
+                    },
+                    {
+                      "text": "bbaa\u00a0|\u00a0abb",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". يكفي أن نكتب قسمة واحدة."
+                    }
+                  ]
+                },
+                {
+                  "id": "s6",
+                  "text": [
+                    {
+                      "text": "abab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": كل كلمة في "
+                    },
+                    {
+                      "text": "R(L)",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تبدأ بـ "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، و "
+                    },
+                    {
+                      "text": "abab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تبدأ بـ "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ". إذن لا جزء أول مناسب، و "
+                    },
+                    {
+                      "text": "abab",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "ليست في",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " اللغة."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "baab: في اللغة، bab: ليست في اللغة، bbaaabb: في اللغة، abab: ليست في اللغة."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p04-b04",
+              "type": "table",
+              "caption": "كل أماكن القسمة للكلمة baab",
+              "headers": [
+                "القسمة",
+                "الجزء الأول في \u2066R(L)\u2069؟",
+                "الجزء الثاني في L؟"
+              ],
+              "rows": [
+                [
+                  "\u2066ε\u00a0|\u00a0baab\u2069",
+                  "لا",
+                  "لا"
+                ],
+                [
+                  "\u2066b\u00a0|\u00a0aab\u2069",
+                  "لا",
+                  "نعم"
+                ],
+                [
+                  "\u2066ba\u00a0|\u00a0ab\u2069",
+                  "نعم",
+                  "نعم"
+                ],
+                [
+                  "\u2066baa\u00a0|\u00a0b\u2069",
+                  "نعم",
+                  "لا"
+                ],
+                [
+                  "\u2066baab\u00a0|\u00a0ε\u2069",
+                  "لا",
+                  "لا"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "rtl",
+                "rtl"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p04-b05",
+              "type": "table",
+              "caption": "كل أماكن القسمة للكلمة bab: لا قسمة تصلح",
+              "headers": [
+                "القسمة",
+                "الجزء الأول في \u2066R(L)\u2069؟",
+                "الجزء الثاني في L؟"
+              ],
+              "rows": [
+                [
+                  "\u2066ε\u00a0|\u00a0bab\u2069",
+                  "لا",
+                  "لا"
+                ],
+                [
+                  "\u2066b\u00a0|\u00a0ab\u2069",
+                  "لا",
+                  "نعم"
+                ],
+                [
+                  "\u2066ba\u00a0|\u00a0b\u2069",
+                  "نعم",
+                  "لا"
+                ],
+                [
+                  "\u2066bab\u00a0|\u00a0ε\u2069",
+                  "لا",
+                  "لا"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "rtl",
+                "rtl"
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p04-b06",
+              "type": "list",
+              "variant": "plain",
+              "title": "كيف نتحقّق؟",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "لـ «نعم»: اكتب القسمة، وتحقّق من كل جزء وحده بشرط لغته."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "لـ «لا»: بيّن لماذا يفشل كل مكان، أو استعمل الشكل العام: تبدأ بـ "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، ثم كتلة "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " فيها حرفان على الأقل، ثم تنتهي بـ "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "تذكّر أن "
+                    },
+                    {
+                      "text": "n\u00a0≥\u00a01",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "m\u00a0≥\u00a01",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": لا جزء فارغ هنا، فالقسمة قبل الحرف الأول أو بعد الأخير لا تصلح."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p04-b07",
+              "type": "callout",
+              "kind": "warning",
+              "title": "أخطاء شائعة",
+              "spans": [
+                {
+                  "text": "الاكتفاء بقسمة واحدة فاشلة ثم كتابة «لا». يجب فحص كل الأماكن. نسيان أن الجزء الأول من "
+                },
+                {
+                  "text": "R(L)",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، أي معكوس، لا من "
+                },
+                {
+                  "text": "L",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " نفسها. اعتبار "
+                },
+                {
+                  "text": "bab",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " في اللغة لأنها «تبدأ بـ b وتنتهي بـ b». كتلة "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " يجب أن تنقسم بين الجزأين."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p04-b08",
+              "type": "list",
+              "variant": "plain",
+              "title": "كلمة أم آلة؟",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "لا نحتاج أوتومات لهذا السؤال: نفحص كل كلمة بالقسمة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "إذا طُلب أوتومات للغة كلها، فهناك نبني أوتومات العكس ثم أوتومات التسلسل (صفحتا «الانغلاق على العكس» و «الانغلاق على التسلسل»)."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p04-q01",
+              "type": "practice",
+              "question": {
+                "kind": "classify",
+                "prompt": "\u2066L = {aⁿbᵐ | n ≥ 1, m ≥ 1}\u2069. صنّف الكلمات: هل هي في \u2066R(L)\u00a0·\u00a0L\u2069؟",
+                "groups": [
+                  {
+                    "id": "g1",
+                    "text": "في \u2066R(L)\u00a0·\u00a0L\u2069"
+                  },
+                  {
+                    "id": "g2",
+                    "text": "ليست في \u2066R(L)\u00a0·\u00a0L\u2069"
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "c1",
+                    "text": "bbaab"
+                  },
+                  {
+                    "id": "c2",
+                    "text": "baaab"
+                  },
+                  {
+                    "id": "c3",
+                    "text": "bab"
+                  },
+                  {
+                    "id": "c4",
+                    "text": "aabb"
+                  },
+                  {
+                    "id": "c5",
+                    "text": "baa"
+                  }
+                ],
+                "assign": {
+                  "c1": "g1",
+                  "c2": "g1",
+                  "c3": "g2",
+                  "c4": "g2",
+                  "c5": "g2"
+                },
+                "feedback": {
+                  "explanation": "الكلمة في \u2066R(L)\u00a0·\u00a0L\u2069 تبدأ بـ b، ثم كتلة a فيها حرفان على الأقل، ثم تنتهي بـ \u2066b\u2069. \u2066bbaab\u2069 تنقسم \u2066bba\u00a0|\u00a0ab\u2069، و baaab تنقسم \u2066ba\u00a0|\u00a0aab\u2069. أما bab ففي وسطها a واحدة، و aabb تبدأ بـ a، و baa لا تنتهي بـ b.",
+                  "hints": [
+                    "جرّب كل مكان للقسمة: هل الجزء الأول b ثم a، والثاني a ثم b؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            }
+          ]
+        },
+        {
+          "id": "899271-m07-l04-p01",
+          "title": "نحلّ معًا: نبني أوتومات عكس",
+          "order": 3,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 60,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 60"
+          },
+          "keywords": [
+            "مقلوبة"
+          ],
           "blocks": [
             {
               "id": "m07-l04-p01-b01",
@@ -4363,28 +5626,28 @@ const m07: ContentModule = {
                   "text": "الأوتومات "
                 },
                 {
-                  "text": "q0 -a→ q1",
+                  "text": "q0\u00a0-a→\u00a0q1",
                   "dir": "ltr"
                 },
                 {
                   "text": "، "
                 },
                 {
-                  "text": "q0 -b→ q0",
+                  "text": "q0\u00a0-b→\u00a0q0",
                   "dir": "ltr"
                 },
                 {
                   "text": "، "
                 },
                 {
-                  "text": "q1 -a→ q1",
+                  "text": "q1\u00a0-a→\u00a0q1",
                   "dir": "ltr"
                 },
                 {
                   "text": "، "
                 },
                 {
-                  "text": "q1 -b→ q0",
+                  "text": "q1\u00a0-b→\u00a0q0",
                   "dir": "ltr"
                 },
                 {
@@ -4442,28 +5705,28 @@ const m07: ContentModule = {
                       "text": "نعكس الأسهم: "
                     },
                     {
-                      "text": "q1 -a→ q0",
+                      "text": "q1\u00a0-a→\u00a0q0",
                       "dir": "ltr"
                     },
                     {
                       "text": "، "
                     },
                     {
-                      "text": "q0 -b→ q0",
+                      "text": "q0\u00a0-b→\u00a0q0",
                       "dir": "ltr"
                     },
                     {
                       "text": "، "
                     },
                     {
-                      "text": "q1 -a→ q1",
+                      "text": "q1\u00a0-a→\u00a0q1",
                       "dir": "ltr"
                     },
                     {
                       "text": "، "
                     },
                     {
-                      "text": "q0 -b→ q1",
+                      "text": "q0\u00a0-b→\u00a0q1",
                       "dir": "ltr"
                     },
                     {
@@ -4492,14 +5755,14 @@ const m07: ContentModule = {
                       "text": ": "
                     },
                     {
-                      "text": "q0new -a→ q0",
+                      "text": "q0new\u00a0-a→\u00a0q0",
                       "dir": "ltr"
                     },
                     {
                       "text": " و "
                     },
                     {
-                      "text": "q0new -a→ q1",
+                      "text": "q0new\u00a0-a→\u00a0q1",
                       "dir": "ltr"
                     },
                     {
@@ -4613,7 +5876,7 @@ const m07: ContentModule = {
         {
           "id": "899271-m07-l04-p02",
           "title": "نحلّ معًا: الطرح بالتقاطع والمتمّمة",
-          "order": 2,
+          "order": 4,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -4626,7 +5889,7 @@ const m07: ContentModule = {
               "type": "guided",
               "guidedType": "reveal",
               "version": 1,
-              "title": "نحلّ معًا: \u2066L1 − L2\u2069",
+              "title": "نحلّ معًا: \u2066L1\u00a0−\u00a0L2\u2069",
               "prompt": [
                 {
                   "text": "L1",
@@ -4657,7 +5920,7 @@ const m07: ContentModule = {
                   "text": ". صف "
                 },
                 {
-                  "text": "L1 − L2",
+                  "text": "L1\u00a0−\u00a0L2",
                   "dir": "ltr"
                 },
                 {
@@ -4669,7 +5932,7 @@ const m07: ContentModule = {
                   "id": "s1",
                   "text": [
                     {
-                      "text": "L1 − L2",
+                      "text": "L1\u00a0−\u00a0L2",
                       "dir": "ltr"
                     },
                     {
@@ -4702,7 +5965,7 @@ const m07: ContentModule = {
                   "id": "s2",
                   "text": [
                     {
-                      "text": "L1 − L2 = L1 ∩ L̄2",
+                      "text": "L1\u00a0−\u00a0L2\u00a0=\u00a0L1\u00a0∩\u00a0L̄2",
                       "dir": "ltr"
                     },
                     {
@@ -4747,7 +6010,7 @@ const m07: ContentModule = {
               ],
               "result": [
                 {
-                  "text": "L1 − L2",
+                  "text": "L1\u00a0−\u00a0L2",
                   "dir": "ltr"
                 },
                 {
@@ -4857,20 +6120,20 @@ const m07: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "\u2066L1 = {a}\u2069 و \u2066L2 = {b, ab}\u2069. ما \u2066L1 · L2\u2069؟",
+                "prompt": "\u2066L1\u00a0=\u00a0{a}\u2069 و \u2066L2\u00a0=\u00a0{b,\u00a0ab}\u2069. ما \u2066L1\u00a0·\u00a0L2\u2069؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{ab, aab}\u2069",
+                    "text": "\u2066{ab,\u00a0aab}\u2069",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{ba, aba}\u2069"
+                    "text": "\u2066{ba,\u00a0aba}\u2069"
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066{a, b, ab}\u2069"
+                    "text": "\u2066{a,\u00a0b,\u00a0ab}\u2069"
                   },
                   {
                     "id": "o4",
@@ -4943,24 +6206,24 @@ const m07: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ما الذي يساوي \u2066L1 − L2\u2069؟",
+                "prompt": "ما الذي يساوي \u2066L1\u00a0−\u00a0L2\u2069؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066L1 ∩ L̄2\u2069",
+                    "text": "\u2066L1\u00a0∩\u00a0L̄2\u2069",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066L̄1 ∩ L2\u2069"
+                    "text": "\u2066L̄1\u00a0∩\u00a0L2\u2069"
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066L1 ∪ L̄2\u2069"
+                    "text": "\u2066L1\u00a0∪\u00a0L̄2\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "\u2066L̄1 ∪ L2\u2069"
+                    "text": "\u2066L̄1\u00a0∪\u00a0L2\u2069"
                   }
                 ],
                 "feedback": {
@@ -4986,7 +6249,7 @@ const m07: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "\u2066L1 ∪ L2\u2069 منتظمة. هل L1 منتظمة بالتأكيد؟",
+                "prompt": "\u2066L1\u00a0∪\u00a0L2\u2069 منتظمة. هل L1 منتظمة بالتأكيد؟",
                 "options": [
                   {
                     "id": "o1",
@@ -5007,7 +6270,7 @@ const m07: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "مثال: \u2066L1 = {aⁿbⁿ | n ≥ 1}\u2069 و L2 كل الكلمات فوق \u2066{a, b}\u2069. الاتحاد هو كل الكلمات، وهو منتظم، لكن L1 غير منتظمة.",
+                  "explanation": "مثال: \u2066L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u00a0n\u00a0≥\u00a01}\u2069 و L2 كل الكلمات فوق \u2066{a,\u00a0b}\u2069. الاتحاد هو كل الكلمات، وهو منتظم، لكن L1 غير منتظمة.",
                   "hints": [
                     "جرّب أن تكون L2 كل الكلمات."
                   ]
@@ -5063,7 +6326,7 @@ const m07: ContentModule = {
                   "text": " تقول هل "
                 },
                 {
-                  "text": "L1 = L2",
+                  "text": "L1\u00a0=\u00a0L2",
                   "dir": "ltr"
                 },
                 {
@@ -5086,7 +6349,7 @@ const m07: ContentModule = {
                       "text": "كل هذه الكلمات معًا هي "
                     },
                     {
-                      "text": "(L1 ∩ L̄2) ∪ (L̄1 ∩ L2)",
+                      "text": "(L1\u00a0∩\u00a0L̄2)\u00a0∪\u00a0(L̄1\u00a0∩\u00a0L2)",
                       "dir": "ltr"
                     },
                     {
@@ -5184,7 +6447,7 @@ const m07: ContentModule = {
                   "c6": "g2"
                 },
                 "feedback": {
-                  "explanation": "اللغات المنتظمة منغلقة على الاتحاد والتقاطع والتسلسل والعكس والمتمّمة. أما اللغة الجزئية من لغة منتظمة فقد لا تكون منتظمة: \u2066{aⁿbⁿ} ⊆ {aⁿbᵐ}\u2069."
+                  "explanation": "اللغات المنتظمة منغلقة على الاتحاد والتقاطع والتسلسل والعكس والمتمّمة. أما اللغة الجزئية من لغة منتظمة فقد لا تكون منتظمة: \u2066{aⁿbⁿ}\u00a0⊆\u00a0{aⁿbᵐ}\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -5216,7 +6479,7 @@ const m07: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "القوة تسلسل الكلمة مع نفسها: \u2066ab · ab = abab\u2069. انتبه: \u2066(ab)² ≠ a²b²\u2069."
+                  "explanation": "القوة تسلسل الكلمة مع نفسها: \u2066ab\u00a0·\u00a0ab\u00a0=\u00a0abab\u2069. انتبه: \u2066(ab)²\u00a0≠\u00a0a²b²\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -5227,10 +6490,10 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "\u2066L⁰ = ∅\u2069 لكل لغة L.",
+                "prompt": "\u2066L⁰\u00a0=\u00a0∅\u2069 لكل لغة L.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "\u2066L⁰ = {ε}\u2069: لغة فيها الكلمة الفارغة فقط، وليست اللغة الخالية."
+                  "explanation": "\u2066L⁰\u00a0=\u00a0{ε}\u2069: لغة فيها الكلمة الفارغة فقط، وليست اللغة الخالية."
                 }
               },
               "origin": "teacher-enrichment"
@@ -5496,28 +6759,28 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "\u2066R(L)\u2069 للغة \u2066L = {ab, abb, ε}\u2069؟",
+                "prompt": "\u2066R(L)\u2069 للغة \u2066L\u00a0=\u00a0{ab,\u00a0abb,\u00a0ε}\u2069؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{ba, bba, ε}\u2069",
+                    "text": "\u2066{ba,\u00a0bba,\u00a0ε}\u2069",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{ab, abb, ε}\u2069"
+                    "text": "\u2066{ab,\u00a0abb,\u00a0ε}\u2069"
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066{ba, abb}\u2069"
+                    "text": "\u2066{ba,\u00a0abb}\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "\u2066{ba, bba}\u2069"
+                    "text": "\u2066{ba,\u00a0bba}\u2069"
                   }
                 ],
                 "feedback": {
-                  "explanation": "نعكس كل كلمة: \u2066ab → ba\u2069، \u2066abb → bba\u2069، و \u2066ε\u2069 تبقى \u2066ε\u2069."
+                  "explanation": "نعكس كل كلمة: \u2066ab\u00a0→\u00a0ba\u2069، \u2066abb\u00a0→\u00a0bba\u2069، و \u2066ε\u2069 تبقى \u2066ε\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -5535,7 +6798,7 @@ const m07: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "اللغة L فوق \u2066{a, b}\u2069 هي كل الكلمات التي لا تحوي التسلسل ab. صمّم لها أوتومات منتهيًا حتميًا كاملًا (فكّر في أوتومات «تحوي ab» ثم في المتمّمة).",
+                  "intro": "اللغة L فوق \u2066{a,\u00a0b}\u2069 هي كل الكلمات التي لا تحوي التسلسل ab. صمّم لها أوتومات منتهيًا حتميًا كاملًا (فكّر في أوتومات «تحوي ab» ثم في المتمّمة).",
                   "machine": "DFA",
                   "alphabet": [
                     "a",
@@ -5628,7 +6891,7 @@ const m07: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "L هي كل الكلمات فوق \u2066{a, b}\u2069 التي تبدأ بـ aab. صمّم أوتومات منتهيًا غير حتمي يقبل عكس اللغة، أي \u2066Lᴿ\u2069: كل الكلمات التي تنتهي بـ baa.",
+                  "intro": "L هي كل الكلمات فوق \u2066{a,\u00a0b}\u2069 التي تبدأ بـ aab. صمّم أوتومات منتهيًا غير حتمي يقبل عكس اللغة، أي \u2066Lᴿ\u2069: كل الكلمات التي تنتهي بـ baa.",
                   "machine": "NFA",
                   "alphabet": [
                     "a",
@@ -5781,7 +7044,7 @@ const m07: ContentModule = {
                   "نحوّله إلى حتمي كامل أولًا"
                 ],
                 [
-                  "\u2066L1 · L2\u2069 هي نفسها \u2066L2 · L1\u2069",
+                  "\u2066L1\u00a0·\u00a0L2\u2069 هي نفسها \u2066L2\u00a0·\u00a0L1\u2069",
                   "الترتيب مهم: من اللغة الأولى ثم من الثانية"
                 ],
                 [
@@ -5797,7 +7060,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "L1 منتظمة و \u2066L1 ∪ L2\u2069 منتظمة. ماذا نعرف عن L2؟",
+                "prompt": "L1 منتظمة و \u2066L1\u00a0∪\u00a0L2\u2069 منتظمة. ماذا نعرف عن L2؟",
                 "options": [
                   {
                     "id": "o1",

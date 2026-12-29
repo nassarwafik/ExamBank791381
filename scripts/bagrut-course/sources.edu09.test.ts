@@ -14,11 +14,15 @@ import { isFigure, STAR_PAGE_ID } from "../automata-course/figures.mjs";   // ED
 import { WORKED_PAGE_IDS } from "../automata-course/worked.mjs";   // EDU-03: pages added at the end of lessons after this baseline
 import { isLevelBlock } from "../automata-course/levels.mjs";   // EDU-08: the pages of levels
 import { isGuideBlock } from "../automata-course/experience.mjs";   // EDU-15: the guide to the book
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { isWordOpsBlock } from "../automata-course/words-ops.mjs";   // EDU-17: two worked examples on words, pages of their own
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { isSynonymBlock } from "../automata-course/synonyms.mjs";   // EDU-17: the page of the terms
 
 type Block = { id: string; type: string; origin: string; kind?: string; title?: string; spans?: { text: string }[]; rows?: string[][]; caption?: string };
 type Page = { id: string; title: string; blocks: Block[]; source: { sourceNote?: string; exam?: string; pdfPageStart: number } };
 type Module = { id: string; title: string; lessons: { title: string; pages: Page[] }[] };
-const bare = (s: string) => s.replace(/[\u2066-\u2069]/g, "");
+const bare = (s: string) => s.replace(/[\u2066-\u2069]/g, "").replace(/\u00a0/g, " ");   // EDU-17: a short run keeps its spaces from breaking (U+00A0)
 const course = await loadCourse("899271b");
 const modules: Module[] = buildCourse(course).modules;
 const pages = (m: Module) => m.lessons.flatMap(l => l.pages);
@@ -127,7 +131,7 @@ describe("the Bagrut questions of 899271 come from the course's slides", () => {
     expect(text(bagrut[4].blocks.at(-1)!)).toContain("ليس سلّم تصحيح رسميًّا");
   });
   it("no published block id moved: without the six notes the ids and kinds are the baseline's", () => {
-    const ids = book.flatMap(pages).flatMap(p => p.blocks).filter(b => b.title !== "من أين هذا السؤال؟" && !/^m03-l02-p0[34]-/.test(b.id) /* the aa lesson (EDU-05) came through main later */ && !WORKED_PAGE_IDS.some(id => b.id.startsWith(id + "-")) && !isFrameBlock(b.id) && !isCheckBlock(b.id) && !isFigure(b.id) && !isLevelBlock(b.id) && !isGuideBlock(b.id) && !b.id.startsWith(STAR_PAGE_ID)).map(b => b.id + " " + b.type).sort();
+    const ids = book.flatMap(pages).flatMap(p => p.blocks).filter(b => b.title !== "من أين هذا السؤال؟" && !/^m03-l02-p0[34]-/.test(b.id) /* the aa lesson (EDU-05) came through main later */ && !WORKED_PAGE_IDS.some(id => b.id.startsWith(id + "-")) && !isFrameBlock(b.id) && !isCheckBlock(b.id) && !isFigure(b.id) && !isLevelBlock(b.id) && !isGuideBlock(b.id) && !b.id.startsWith(STAR_PAGE_ID) && !isWordOpsBlock(b.id) && !isSynonymBlock(b.id)).map(b => b.id + " " + b.type).sort();
     expect(createHash("sha256").update(ids.join("\n")).digest("hex")).toBe("473424c8067035327c857d35bf61f16f6c1ccd8a28c5f9c491cf953897762943");
   });
 });

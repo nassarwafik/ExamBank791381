@@ -166,7 +166,8 @@ const m05: ContentModule = {
           "keywords": [
             "أوتومات غير حتمي",
             "مسار",
-            "قبول"
+            "قبول",
+            "حالة متلقّية"
           ],
           "blocks": [
             {
@@ -218,7 +219,7 @@ const m05: ContentModule = {
                 },
                 {
                   "id": "i3",
-                  "term": "حالة البداية \u2066(q0 ∈ Q)\u2069",
+                  "term": "حالة البداية \u2066(q0\u00a0∈\u00a0Q)\u2069",
                   "text": [
                     {
                       "text": "الحالة التي يبدأ منها الأوتومات عملية الحساب."
@@ -227,7 +228,7 @@ const m05: ContentModule = {
                 },
                 {
                   "id": "i4",
-                  "term": "مجموعة حالات القبول \u2066(F ⊆ Q)\u2069",
+                  "term": "مجموعة حالات القبول \u2066(F\u00a0⊆\u00a0Q)\u2069",
                   "text": [
                     {
                       "text": "الحالات التي نصل إليها في نهاية قراءة الكلمات الصحيحة في اللغة."
@@ -403,7 +404,7 @@ const m05: ContentModule = {
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066{q0, q1}\u2069",
+                    "text": "\u2066{q0,\u00a0q1}\u2069",
                     "correct": true
                   }
                 ],
@@ -439,7 +440,7 @@ const m05: ContentModule = {
               "prompt": "ابنِ أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق الأبجدية \u2066{a,b}\u2069 التي فيها الرمز الثاني قبل الأخير b.",
               "steps": [
                 {
-                  "text": "في q0 نقرأ أي شيء. نخمّن أن b الحالي هو الثاني قبل الأخير: \u2066q0 -b→ q1\u2069، ثم رمز أخير واحد (a أو b) إلى q2."
+                  "text": "في q0 نقرأ أي شيء. نخمّن أن b الحالي هو الثاني قبل الأخير: \u2066q0\u00a0-b→\u00a0q1\u2069، ثم رمز أخير واحد (a أو b) إلى q2."
                 }
               ],
               "origin": "book"
@@ -519,7 +520,7 @@ const m05: ContentModule = {
               "prompt": "ابنِ أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق الأبجدية \u2066{a,b}\u2069 التي تحوي التسلسل aa.",
               "steps": [
                 {
-                  "text": "حلقة \u2066a,b\u2069 على q0 حتى «نخمّن» بداية \u2066aa\u2069: \u2066q0 -a→ q1 -a→ q2\u2069، و q2 حلقة \u2066a,b\u2069."
+                  "text": "حلقة \u2066a,b\u2069 على q0 حتى «نخمّن» بداية \u2066aa\u2069: \u2066q0\u00a0-a→\u00a0q1\u00a0-a→\u00a0q2\u2069، و q2 حلقة \u2066a,b\u2069."
                 }
               ],
               "origin": "book"
@@ -1002,7 +1003,7 @@ const m05: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "أضاف طالب إلى الحل 3 السهم \u2066q0 -b→ q1\u2069. أي كلمة ستُقبل خطأً؟",
+                "prompt": "أضاف طالب إلى الحل 3 السهم \u2066q0\u00a0-b→\u00a0q1\u2069. أي كلمة ستُقبل خطأً؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1053,7 +1054,7 @@ const m05: ContentModule = {
               "title": "الحل 4: تبدأ أو تنتهي بالتسلسل aa",
               "steps": [
                 {
-                  "text": "نعالج الكلمات التي تبدأ بـ \u2066aa\u2069: \u2066q0 -a→ q1 -a→ q2\u2069، و q2 حلقة \u2066a,b\u2069."
+                  "text": "نعالج الكلمات التي تبدأ بـ \u2066aa\u2069: \u2066q0\u00a0-a→\u00a0q1\u00a0-a→\u00a0q2\u2069، و q2 حلقة \u2066a,b\u2069."
                 },
                 {
                   "text": "نعالج الكلمات التي تنتهي بـ aa: حلقة على حالة، ثم a ثم a إلى حالة قبول."
@@ -1176,7 +1177,7 @@ const m05: ContentModule = {
                   "text": "في الحقيقة نتكلم عن كلمات من الشكل \u2066w₁cccw₂\u2069 (التسلسلان متداخلان) أو \u2066w₁ccw₂ccw₃\u2069."
                 },
                 {
-                  "text": "الفرع \u2066q1 → q2 → q3\u2069 يعالج ccc. الفرع \u2066q1 → q4 → q2 → q3\u2069 (وعلى q4 حلقة) يعالج cc ثم cc لاحقًا."
+                  "text": "الفرع \u2066q1\u00a0→\u00a0q2\u00a0→\u00a0q3\u2069 يعالج ccc. الفرع \u2066q1\u00a0→\u00a0q4\u00a0→\u00a0q2\u00a0→\u00a0q3\u2069 (وعلى q4 حلقة) يعالج cc ثم cc لاحقًا."
                 }
               ],
               "origin": "book"
@@ -1408,7 +1409,7 @@ const m05: ContentModule = {
                       "text": "حالة البداية "
                     },
                     {
-                      "text": "(q0 ∈ Q)",
+                      "text": "(q0\u00a0∈\u00a0Q)",
                       "dir": "ltr"
                     },
                     {
@@ -1765,11 +1766,11 @@ const m05: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "نحن في المجموعة \u2066{q0, q1}\u2069 ونقرأ a. إلى أي مجموعة ننتقل؟",
+                "prompt": "نحن في المجموعة \u2066{q0,\u00a0q1}\u2069 ونقرأ a. إلى أي مجموعة ننتقل؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{q0, q1}\u2069"
+                    "text": "\u2066{q0,\u00a0q1}\u2069"
                   },
                   {
                     "id": "o2",
@@ -1804,6 +1805,9 @@ const m05: ContentModule = {
             "pdfPageEnd": 29,
             "sourceNote": "اللقاء 3 · الشرائح 26–29"
           },
+          "keywords": [
+            "نهائي محدود"
+          ],
           "blocks": [
             {
               "id": "m05-l03-p02-b01",
@@ -2100,7 +2104,7 @@ const m05: ContentModule = {
                       "text": ". المجموعة "
                     },
                     {
-                      "text": "{q1, q2}",
+                      "text": "{q1,\u00a0q2}",
                       "dir": "ltr"
                     },
                     {
@@ -2129,7 +2133,7 @@ const m05: ContentModule = {
                       "text": "من "
                     },
                     {
-                      "text": "{q1, q2}",
+                      "text": "{q1,\u00a0q2}",
                       "dir": "ltr"
                     },
                     {
@@ -2171,7 +2175,7 @@ const m05: ContentModule = {
                       "text": ". النتيجة "
                     },
                     {
-                      "text": "{q1, q2}",
+                      "text": "{q1,\u00a0q2}",
                       "dir": "ltr"
                     },
                     {
@@ -2229,7 +2233,7 @@ const m05: ContentModule = {
                       "text": " حالة قبول. هنا "
                     },
                     {
-                      "text": "{q1, q2}",
+                      "text": "{q1,\u00a0q2}",
                       "dir": "ltr"
                     },
                     {
@@ -2264,7 +2268,7 @@ const m05: ContentModule = {
                   "text": "، "
                 },
                 {
-                  "text": "{q1, q2}",
+                  "text": "{q1,\u00a0q2}",
                   "dir": "ltr"
                 },
                 {
@@ -2299,13 +2303,13 @@ const m05: ContentModule = {
                 ],
                 [
                   "\u2066{q1}\u2069",
-                  "\u2066{q1, q2}\u2069",
+                  "\u2066{q1,\u00a0q2}\u2069",
                   "\u2066{q1}\u2069",
                   "لا"
                 ],
                 [
-                  "\u2066{q1, q2}\u2069",
-                  "\u2066{q1, q2}\u2069",
+                  "\u2066{q1,\u00a0q2}\u2069",
+                  "\u2066{q1,\u00a0q2}\u2069",
                   "\u2066{q1}\u2069",
                   "نعم"
                 ],
@@ -2682,7 +2686,7 @@ const m05: ContentModule = {
                   }
                 ],
                 [
-                  "\u2066{q0, q1}\u2069",
+                  "\u2066{q0,\u00a0q1}\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -2713,7 +2717,7 @@ const m05: ContentModule = {
                   }
                 ],
                 [
-                  "\u2066{q0, q1, q2}\u2069",
+                  "\u2066{q0,\u00a0q1,\u00a0q2}\u2069",
                   {
                     "kind": "select",
                     "options": [
@@ -2759,7 +2763,7 @@ const m05: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "لماذا \u2066{q0, q1, q2}\u2069 حالة قبول؟",
+                "prompt": "لماذا \u2066{q0,\u00a0q1,\u00a0q2}\u2069 حالة قبول؟",
                 "options": [
                   {
                     "id": "o1",
@@ -2809,7 +2813,7 @@ const m05: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "ارسم في دفترك أوتومات غير حتمي للكلمات فوق \u2066{a, b}\u2069 التي تنتهي بـ ab أو بـ ba. حوّله بجدول المجموعات، وابنِ هنا الأوتومات الحتمي الكامل.",
+                  "intro": "ارسم في دفترك أوتومات غير حتمي للكلمات فوق \u2066{a,\u00a0b}\u2069 التي تنتهي بـ ab أو بـ ba. حوّله بجدول المجموعات، وابنِ هنا الأوتومات الحتمي الكامل.",
                   "machine": "DFA",
                   "alphabet": [
                     "a",
@@ -3220,14 +3224,14 @@ const m05: ContentModule = {
                       "text": " بحيث "
                     },
                     {
-                      "text": "|x| ≤ 2",
+                      "text": "|x|\u00a0≤\u00a02",
                       "dir": "ltr"
                     },
                     {
                       "text": " و "
                     },
                     {
-                      "text": "|y| = 3",
+                      "text": "|y|\u00a0=\u00a03",
                       "dir": "ltr"
                     },
                     {
@@ -3345,6 +3349,9 @@ const m05: ContentModule = {
             "pdfPageStart": 80,
             "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 2 · الشريحة 80"
           },
+          "keywords": [
+            "نهائي محدود"
+          ],
           "blocks": [
             {
               "id": "m05-l06-p01-b01",
@@ -3371,7 +3378,7 @@ const m05: ContentModule = {
                   "text": "، "
                 },
                 {
-                  "text": "q0 -a→ q1 -a→ q2",
+                  "text": "q0\u00a0-a→\u00a0q1\u00a0-a→\u00a0q2",
                   "dir": "ltr"
                 },
                 {
@@ -3414,7 +3421,7 @@ const m05: ContentModule = {
                       "text": ": "
                     },
                     {
-                      "text": "{q0, q1}",
+                      "text": "{q0,\u00a0q1}",
                       "dir": "ltr"
                     },
                     {
@@ -3440,7 +3447,7 @@ const m05: ContentModule = {
                   "id": "s2",
                   "text": [
                     {
-                      "text": "{q0, q1}",
+                      "text": "{q0,\u00a0q1}",
                       "dir": "ltr"
                     },
                     {
@@ -3461,7 +3468,7 @@ const m05: ContentModule = {
                       "text": " إلى "
                     },
                     {
-                      "text": "q0, q1",
+                      "text": "q0,\u00a0q1",
                       "dir": "ltr"
                     },
                     {
@@ -3482,7 +3489,7 @@ const m05: ContentModule = {
                       "text": ": "
                     },
                     {
-                      "text": "{q0, q1, q2}",
+                      "text": "{q0,\u00a0q1,\u00a0q2}",
                       "dir": "ltr"
                     },
                     {
@@ -3508,7 +3515,7 @@ const m05: ContentModule = {
                   "id": "s3",
                   "text": [
                     {
-                      "text": "{q0, q1, q2}",
+                      "text": "{q0,\u00a0q1,\u00a0q2}",
                       "dir": "ltr"
                     },
                     {
@@ -3522,7 +3529,7 @@ const m05: ContentModule = {
                       "text": ": "
                     },
                     {
-                      "text": "{q0, q1, q2}",
+                      "text": "{q0,\u00a0q1,\u00a0q2}",
                       "dir": "ltr"
                     },
                     {
@@ -3564,7 +3571,7 @@ const m05: ContentModule = {
                       "text": ": "
                     },
                     {
-                      "text": "{q0, q2}",
+                      "text": "{q0,\u00a0q2}",
                       "dir": "ltr"
                     },
                     {
@@ -3576,7 +3583,7 @@ const m05: ContentModule = {
                   "id": "s4",
                   "text": [
                     {
-                      "text": "{q0, q2}",
+                      "text": "{q0,\u00a0q2}",
                       "dir": "ltr"
                     },
                     {
@@ -3590,7 +3597,7 @@ const m05: ContentModule = {
                       "text": ": "
                     },
                     {
-                      "text": "{q0, q1, q2}",
+                      "text": "{q0,\u00a0q1,\u00a0q2}",
                       "dir": "ltr"
                     },
                     {
@@ -3604,7 +3611,7 @@ const m05: ContentModule = {
                       "text": ": "
                     },
                     {
-                      "text": "{q0, q2}",
+                      "text": "{q0,\u00a0q2}",
                       "dir": "ltr"
                     },
                     {
@@ -3820,14 +3827,14 @@ const m05: ContentModule = {
                       "text": "، ثم «نخمّن»: "
                     },
                     {
-                      "text": "q0 -a→ q1",
+                      "text": "q0\u00a0-a→\u00a0q1",
                       "dir": "ltr"
                     },
                     {
                       "text": "، ثم رمزان أيًّا كانا: "
                     },
                     {
-                      "text": "q1 → q2 → q3",
+                      "text": "q1\u00a0→\u00a0q2\u00a0→\u00a0q3",
                       "dir": "ltr"
                     },
                     {
@@ -4225,20 +4232,20 @@ const m05: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{q0, q2}\u2069",
+                    "text": "\u2066{q0,\u00a0q2}\u2069",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066{q0, q1}\u2069"
+                    "text": "\u2066{q0,\u00a0q1}\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "\u2066{q0, q1, q2}\u2069"
+                    "text": "\u2066{q0,\u00a0q1,\u00a0q2}\u2069"
                   }
                 ],
                 "feedback": {
-                  "explanation": "بعد \u2066a\u2069: \u2066{q0, q1}\u2069. ثم بالرمز \u2066b\u2069: \u2066q0\u2069 تبقى في q0، و q1 تصل إلى q2.",
+                  "explanation": "بعد \u2066a\u2069: \u2066{q0,\u00a0q1}\u2069. ثم بالرمز \u2066b\u2069: \u2066q0\u2069 تبقى في q0، و q1 تصل إلى q2.",
                   "hints": [
                     "اكتب المجموعة بعد a أولًا، ثم حرّك كل حالة فيها."
                   ]
@@ -4281,7 +4288,7 @@ const m05: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "كل حالة إما في المجموعة أو ليست فيها: \u20662 · 2 · 2 = 8\u2069، والمجموعة الخالية واحدة منها.",
+                  "explanation": "كل حالة إما في المجموعة أو ليست فيها: \u20662\u00a0·\u00a02\u00a0·\u00a02\u00a0=\u00a08\u2069، والمجموعة الخالية واحدة منها.",
                   "hints": [
                     "لكل حالة اختياران: داخل المجموعة أو خارجها."
                   ]
@@ -4303,7 +4310,7 @@ const m05: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "حالة القبول الوحيدة هي q2. في جدول التحويل ظهرت: \u2066{q0}\u2069 و \u2066{q0, q1}\u2069 و \u2066{q0, q2}\u2069 و \u2066{q0, q1, q2}\u2069. كم منها حالة قبول في الحتمي؟",
+                "prompt": "حالة القبول الوحيدة هي q2. في جدول التحويل ظهرت: \u2066{q0}\u2069 و \u2066{q0,\u00a0q1}\u2069 و \u2066{q0,\u00a0q2}\u2069 و \u2066{q0,\u00a0q1,\u00a0q2}\u2069. كم منها حالة قبول في الحتمي؟",
                 "options": [
                   {
                     "id": "o1",
@@ -4324,7 +4331,7 @@ const m05: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "المجموعة حالة قبول إذا كانت فيها \u2066q2\u2069: \u2066{q0, q2}\u2069 و \u2066{q0, q1, q2}\u2069.",
+                  "explanation": "المجموعة حالة قبول إذا كانت فيها \u2066q2\u2069: \u2066{q0,\u00a0q2}\u2069 و \u2066{q0,\u00a0q1,\u00a0q2}\u2069.",
                   "hints": [
                     "ابحث عن q2 في كل مجموعة."
                   ]
@@ -4387,7 +4394,7 @@ const m05: ContentModule = {
                   "text": "» فوق "
                 },
                 {
-                  "text": "{a, b}",
+                  "text": "{a,\u00a0b}",
                   "dir": "ltr"
                 },
                 {
@@ -4439,7 +4446,7 @@ const m05: ContentModule = {
                       "text": "لكل رمز من الثلاثة إمكانيتان: "
                     },
                     {
-                      "text": "2³ = 8",
+                      "text": "2³\u00a0=\u00a08",
                       "dir": "ltr"
                     },
                     {
@@ -4556,7 +4563,7 @@ const m05: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{q0, q1}\u2069",
+                    "text": "\u2066{q0,\u00a0q1}\u2069",
                     "correct": true
                   },
                   {
@@ -4569,11 +4576,11 @@ const m05: ContentModule = {
                   },
                   {
                     "id": "o4",
-                    "text": "\u2066{q0, q1, q2}\u2069"
+                    "text": "\u2066{q0,\u00a0q1,\u00a0q2}\u2069"
                   }
                 ],
                 "feedback": {
-                  "explanation": "\u2066q0 -b→ q0\u2069 فقط. ثم \u2066a\u2069: \u2066q0 → q0\u2069 أو q1. المجموعة \u2066{q0, q1}\u2069."
+                  "explanation": "\u2066q0\u00a0-b→\u00a0q0\u2069 فقط. ثم \u2066a\u2069: \u2066q0\u00a0→\u00a0q0\u2069 أو q1. المجموعة \u2066{q0,\u00a0q1}\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -4825,16 +4832,16 @@ const m05: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{q0, q1, q2}\u2069",
+                    "text": "\u2066{q0,\u00a0q1,\u00a0q2}\u2069",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{q1, q2}\u2069"
+                    "text": "\u2066{q1,\u00a0q2}\u2069"
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066{q0, q1}\u2069"
+                    "text": "\u2066{q0,\u00a0q1}\u2069"
                   },
                   {
                     "id": "o4",
@@ -4842,7 +4849,7 @@ const m05: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "\u2066b\u2069: \u2066{q0, q1}\u2069. ثم b: من q0 إلى q0 و q1، ومن q1 إلى \u2066q2\u2069: \u2066{q0, q1, q2}\u2069."
+                  "explanation": "\u2066b\u2069: \u2066{q0,\u00a0q1}\u2069. ثم b: من q0 إلى q0 و q1، ومن q1 إلى \u2066q2\u2069: \u2066{q0,\u00a0q1,\u00a0q2}\u2069."
                 }
               },
               "origin": "teacher-enrichment"
@@ -4887,7 +4894,7 @@ const m05: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق \u2066{a, b}\u2069 التي تنتهي بـ ab.",
+                  "intro": "صمّم أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق \u2066{a,\u00a0b}\u2069 التي تنتهي بـ ab.",
                   "machine": "NFA",
                   "alphabet": [
                     "a",
@@ -4967,7 +4974,7 @@ const m05: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق \u2066{a, b}\u2069 التي الرمز الثالث من النهاية فيها هو a.",
+                  "intro": "صمّم أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق \u2066{a,\u00a0b}\u2069 التي الرمز الثالث من النهاية فيها هو a.",
                   "machine": "NFA",
                   "alphabet": [
                     "a",
@@ -5139,7 +5146,7 @@ const m05: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "بعد قراءة الكلمة كلها، الحالات الممكنة هي \u2066{q0, q2}\u2069، وحالة القبول هي q2. هل الكلمة مقبولة؟",
+                "prompt": "بعد قراءة الكلمة كلها، الحالات الممكنة هي \u2066{q0,\u00a0q2}\u2069، وحالة القبول هي q2. هل الكلمة مقبولة؟",
                 "options": [
                   {
                     "id": "o1",
