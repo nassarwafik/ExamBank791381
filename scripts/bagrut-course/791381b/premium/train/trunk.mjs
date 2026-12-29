@@ -17,7 +17,7 @@ export default [
     INPUT("نحن في المنفذ الذي نحو مفتاح الطابق الثاني. أكملوا الأمر الذي يحدّد وضعه: `SW-Hall(config-if)#` ثم …", "switchport mode trunk", `
       الفكرة: الأمر switchport mode يحدّد وضع المنفذ، وبعده نكتب اسم الوضع.
       1. في هذا الكابل تمرّ شبكتان، فالوضع trunk.
-      2. نكتب \`switchport mode trunk\` داخل المنفذ. من الآن يحمل كل إطار علامة برقم الـ VLAN.
+      2. نكتب \`switchport mode trunk\` داخل المنفذ. من الآن يحمل كل إطار علامة برقم الـ VLAN، ما عدا إطارات الـ native VLAN.
       الجواب: \`switchport mode trunk\`.`, ["switchport mode tr", "sw mode trunk", "sw mode tr", "sw mo tr"])],
     help: { skill: "اختيار وضع منفذ",
       hint: "الكابل مثل شارع: يوجد شارع تستعمله شبكة واحدة، وشارع تستعمله عدّة شبكات.",

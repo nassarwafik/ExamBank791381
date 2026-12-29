@@ -11237,7 +11237,7 @@ const m12: ContentModule = {
                   "sw mo tr"
                 ],
                 "feedback": {
-                  "explanation": "الفكرة: الأمر switchport mode يحدّد وضع المنفذ، وبعده نكتب اسم الوضع.\n1. في هذا الكابل تمرّ شبكتان، فالوضع trunk.\n2. نكتب ⁦switchport mode trunk⁩ داخل المنفذ. من الآن يحمل كل إطار علامة برقم الـ VLAN.\nالجواب: ⁦switchport mode trunk⁩.\n\nخطأ شائع: تعريف طرف واحد من الكابل. نكتب الأمر في المفتاح الثاني أيضًا.\n\nكيف تتحقّق؟ اكتب ⁦show interfaces trunk⁩: المنفذ يجب أن يظهر في القائمة مع الحالة trunking."
+                  "explanation": "الفكرة: الأمر switchport mode يحدّد وضع المنفذ، وبعده نكتب اسم الوضع.\n1. في هذا الكابل تمرّ شبكتان، فالوضع trunk.\n2. نكتب ⁦switchport mode trunk⁩ داخل المنفذ. من الآن يحمل كل إطار علامة برقم الـ VLAN، ما عدا إطارات الـ native VLAN.\nالجواب: ⁦switchport mode trunk⁩.\n\nخطأ شائع: تعريف طرف واحد من الكابل. نكتب الأمر في المفتاح الثاني أيضًا.\n\nكيف تتحقّق؟ اكتب ⁦show interfaces trunk⁩: المنفذ يجب أن يظهر في القائمة مع الحالة trunking."
                 }
               },
               "origin": "teacher-enrichment",
