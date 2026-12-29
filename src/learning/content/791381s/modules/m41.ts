@@ -212,35 +212,50 @@ const content: ContentModule = {
           id: "791381s-m41-l02-p01", title: "أكمل: أوامر السويتش", order: 1, revision: true, source: src(41, 55),
           blocks: [
             {
-              id: "m41-l02-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "كل سؤال فيه كلمة ناقصة مكان " }, { text: "____", style: "code" }, { text: ". اكتب الكلمة الناقصة فقط." }],
+              id: "m41-l02-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "في كل أمر كلمة ناقصة مكان الخط. اكتب الكلمة الناقصة فقط." }],
+            },
+            {
+              id: "m41-l02-p01-c1", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Switch(config)# ____ f0/1",
             },
             {
               id: "m41-l02-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "ندخل إلى المنفذ: \u2066Switch(config)# ____ f0/1\u2069", answer: "interface", accept: ["int"],
+              question: { kind: "shortInput", prompt: "ندخل إلى المنفذ. ما الكلمة الناقصة؟", answer: "interface", accept: ["int"],
                 feedback: { explanation: "interface ثم اسم المنفذ. الاختصار int مقبول." } },
               reviewPageId: "791381s-m15-l01-p04",
             },
             {
+              id: "m41-l02-p01-c2", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Switch(config-if)# switchport mode ____",
+            },
+            {
               id: "m41-l02-p01-q2", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "المنفذ لحاسوب: \u2066Switch(config-if)# switchport mode ____\u2069", answer: "access", accept: ["acc"],
+              question: { kind: "shortInput", prompt: "المنفذ لحاسوب. ما الكلمة الناقصة؟", answer: "access", accept: ["acc"],
                 feedback: { explanation: "access لجهاز واحد في VLAN واحدة. و trunk بين السويتشات." } },
               reviewPageId: "791381s-m16-l01-p04",
             },
             {
+              id: "m41-l02-p01-c3", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Switch(config-if)# switchport ____ vlan 10",
+            },
+            {
               id: "m41-l02-p01-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "نربطه بـ VLAN 10: \u2066Switch(config-if)# switchport ____ vlan 10\u2069", answer: "access", accept: ["acc"],
+              question: { kind: "shortInput", prompt: "نربطه بـ VLAN 10. ما الكلمة الناقصة؟", answer: "access", accept: ["acc"],
                 feedback: { explanation: "switchport access vlan 10 يضع المنفذ في VLAN 10." } },
               reviewPageId: "791381s-m16-l01-p04",
             },
             {
+              id: "m41-l02-p01-c4", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Switch(config-if)# switchport mode ____",
+            },
+            {
               id: "m41-l02-p01-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "المنفذ نحو سويتش آخر: \u2066Switch(config-if)# switchport mode ____\u2069", answer: "trunk",
+              question: { kind: "shortInput", prompt: "المنفذ نحو سويتش آخر. ما الكلمة الناقصة؟", answer: "trunk",
                 feedback: { explanation: "بين السويتشات نحتاج trunk ليحمل عدة VLAN." } },
               reviewPageId: "791381s-m19-l01-p03",
             },
             {
+              id: "m41-l02-p01-c5", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Switch# show ____ brief",
+            },
+            {
               id: "m41-l02-p01-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "نعرض قائمة VLAN: \u2066Switch# show ____ brief\u2069", answer: "vlan",
+              question: { kind: "shortInput", prompt: "نعرض قائمة VLAN. ما الكلمة الناقصة؟", answer: "vlan",
                 feedback: { explanation: "show vlan brief يعرض كل VLAN ومنافذ Access التابعة لها." } },
               reviewPageId: "791381s-m16-l01-p05",
             },
@@ -250,32 +265,47 @@ const content: ContentModule = {
           id: "791381s-m41-l02-p02", title: "أكمل: أوامر الراوتر", order: 2, revision: true, source: src(76, 86),
           blocks: [
             {
+              id: "m41-l02-p02-c1", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Router(config-if)# ____ shutdown",
+            },
+            {
               id: "m41-l02-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "نشغّل الواجهة: \u2066Router(config-if)# ____ shutdown\u2069", answer: "no",
+              question: { kind: "shortInput", prompt: "نشغّل الواجهة. ما الكلمة الناقصة؟", answer: "no",
                 feedback: { explanation: "no أمام الأمر يلغيه: no shutdown يلغي الإغلاق." } },
               reviewPageId: "791381s-m25-l01-p01",
             },
             {
+              id: "m41-l02-p02-c2", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "R1(config)# ip ____ 192.168.2.0 255.255.255.0 10.0.0.2",
+            },
+            {
               id: "m41-l02-p02-q2", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "مسار ثابت: \u2066R1(config)# ip ____ 192.168.2.0 255.255.255.0 10.0.0.2\u2069", answer: "route",
+              question: { kind: "shortInput", prompt: "مسار ثابت. ما الكلمة الناقصة؟", answer: "route",
                 feedback: { explanation: "ip route ثم الشبكة البعيدة، ثم قناعها، ثم الراوتر التالي." } },
               reviewPageId: "791381s-m27-l01-p03",
             },
             {
+              id: "m41-l02-p02-c3", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "R1(config-router)# network 192.168.1.0 0.0.0.255 ____ 0",
+            },
+            {
               id: "m41-l02-p02-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "مع OSPF: \u2066R1(config-router)# network 192.168.1.0 0.0.0.255 ____ 0\u2069", answer: "area",
+              question: { kind: "shortInput", prompt: "مع OSPF. ما الكلمة الناقصة؟", answer: "area",
                 feedback: { explanation: "OSPF يحتاج رقم المنطقة: area 0." } },
               reviewPageId: "791381s-m28-l01-p03",
             },
             {
+              id: "m41-l02-p02-c4", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "R1(config-router)# network 192.168.1.0 ____ area 0",
+            },
+            {
               id: "m41-l02-p02-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "الـ Wildcard للقناع 255.255.255.0 في OSPF: \u2066R1(config-router)# network 192.168.1.0 ____ area 0\u2069", answer: "0.0.0.255",
+              question: { kind: "shortInput", prompt: "الـ Wildcard للقناع 255.255.255.0 في OSPF. ما الكلمة الناقصة؟", answer: "0.0.0.255",
                 feedback: { explanation: "255 ناقص كل خانة: 0 ثم 0 ثم 0 ثم 255." } },
               reviewPageId: "791381s-m33-l01-p03",
             },
             {
+              id: "m41-l02-p02-c5", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Router(config-subif)# encapsulation dot1Q ____",
+            },
+            {
               id: "m41-l02-p02-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "واجهة فرعية لـ VLAN 20: \u2066Router(config-subif)# encapsulation dot1Q ____\u2069", answer: "20",
+              question: { kind: "shortInput", prompt: "واجهة فرعية لـ VLAN 20. ما الكلمة الناقصة؟", answer: "20",
                 feedback: { explanation: "الرقم بعد dot1Q هو رقم الـ VLAN." } },
               reviewPageId: "791381s-m19-l01-p06",
             },
@@ -285,32 +315,47 @@ const content: ContentModule = {
           id: "791381s-m41-l02-p03", title: "أكمل: الخدمات والحماية", order: 3, revision: true, source: src(67, 75),
           blocks: [
             {
+              id: "m41-l02-p03-c1", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "R1(dhcp-config)# ____ 192.168.1.1",
+            },
+            {
               id: "m41-l02-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "في DHCP، البوابة: \u2066R1(dhcp-config)# ____ 192.168.1.1\u2069", answer: "default-router",
+              question: { kind: "shortInput", prompt: "في DHCP، البوابة. ما الكلمة الناقصة؟", answer: "default-router",
                 feedback: { explanation: "default-router هو عنوان البوابة الذي تأخذه الأجهزة." } },
               reviewPageId: "791381s-m22-l01-p03",
             },
             {
+              id: "m41-l02-p03-c2", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "R1(config)# ip dhcp ____ LAN",
+            },
+            {
               id: "m41-l02-p03-q2", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "نبدأ مجموعة عناوين باسم LAN: \u2066R1(config)# ip dhcp ____ LAN\u2069", answer: "pool",
+              question: { kind: "shortInput", prompt: "نبدأ مجموعة عناوين باسم LAN. ما الكلمة الناقصة؟", answer: "pool",
                 feedback: { explanation: "ip dhcp pool ثم اسم المجموعة." } },
               reviewPageId: "791381s-m22-l01-p03",
             },
             {
+              id: "m41-l02-p03-c3", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Switch(config-if)# switchport ____",
+            },
+            {
               id: "m41-l02-p03-q3", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "نشغّل حماية المنفذ: \u2066Switch(config-if)# switchport ____\u2069", answer: "port-security",
+              question: { kind: "shortInput", prompt: "نشغّل حماية المنفذ. ما الكلمة الناقصة؟", answer: "port-security",
                 feedback: { explanation: "هذا السطر وحده يشغّل الحماية. وباقي الأسطر تضبطها." } },
               reviewPageId: "791381s-m23-l01-p03",
             },
             {
+              id: "m41-l02-p03-c4", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "R1(config-if)# ip ____ 100 in",
+            },
+            {
               id: "m41-l02-p03-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "نربط القائمة 100 بالواجهة: \u2066R1(config-if)# ip ____ 100 in\u2069", answer: "access-group",
+              question: { kind: "shortInput", prompt: "نربط القائمة 100 بالواجهة. ما الكلمة الناقصة؟", answer: "access-group",
                 feedback: { explanation: "access-group للواجهة، و access-class لخطوط VTY." } },
               reviewPageId: "791381s-m30-l01-p05",
             },
             {
+              id: "m41-l02-p03-c5", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "R1(config)# ip nat inside source list 1 interface g0/1 ____",
+            },
+            {
               id: "m41-l02-p03-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "PAT: \u2066R1(config)# ip nat inside source list 1 interface g0/1 ____\u2069", answer: "overload",
+              question: { kind: "shortInput", prompt: "PAT. ما الكلمة الناقصة؟", answer: "overload",
                 feedback: { explanation: "overload يسمح لأجهزة كثيرة أن تستعمل عنوانًا عامًا واحدًا." } },
               reviewPageId: "791381s-m36-l01-p01",
             },
