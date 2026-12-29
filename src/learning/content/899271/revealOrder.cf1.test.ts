@@ -25,7 +25,8 @@ function shown(b: ContentBlock): string {
   };
   walk(r);
   // EDU-01 — without the invisible direction marks (LRI / PDI): a sentence that must be hidden cannot pass because of one
-  return out.join(" ").replace(/[\u2066\u2069]/g, "");
+  // EDU-17 — and a space a short run keeps from breaking (U+00A0) read as a space, its word joiners (U+2060) dropped
+  return out.join(" ").replace(/[\u2066\u2069]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");
 }
 const isWindow = (b: ContentBlock) => b.type === "guided" && (b as { guidedType?: string }).guidedType === "ds-solution";
 const isStatement = (b: ContentBlock) => b.type === "example" && b.mode === "practice";

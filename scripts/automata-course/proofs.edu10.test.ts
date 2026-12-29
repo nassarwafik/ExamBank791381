@@ -13,6 +13,10 @@ import { isFigure, STAR_PAGE_ID } from "./figures.mjs";   // EDU-04: so has a fi
 import { WORKED_PAGE_IDS } from "./worked.mjs";   // EDU-03: pages added at the end of lessons after this baseline
 import { isLevelBlock } from "./levels.mjs";   // EDU-08: the pages of levels
 import { isGuideBlock } from "./experience.mjs";   // EDU-15: the guide to the book
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { isWordOpsBlock } from "./words-ops.mjs";   // EDU-17: two worked examples on words, pages of their own
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { isSynonymBlock } from "./synonyms.mjs";   // EDU-17: the page of the terms
 
 type Block = { id: string; type: string; guidedType?: string; config?: { kind?: string; terms?: string }; question?: { kind: string; prompt: string; options?: { id: string; text: string; correct?: boolean }[]; answer?: unknown; answers?: Record<string, string>; feedback: { explanation: string } }; [k: string]: unknown };
 type Page = { id: string; title: string; blocks: Block[]; source: { sourceNote: string } };
@@ -33,7 +37,7 @@ const modules = (course: string) => Object.values(course === "899271"
   : import.meta.glob("../../src/learning/content/899271b/modules/*.ts", { import: "default", eager: true })) as Module[];
 const pages = (course: string) => modules(course).flatMap(m => m.lessons.flatMap(l => l.pages));
 const isWriting = (b: Block) => b.type === "guided" && b.guidedType === "write-reasoning";
-const plain = (v: unknown): string => JSON.stringify(v).replace(/\\u206[69]|[\u2066\u2069]/g, "");
+const plain = (v: unknown): string => JSON.stringify(v).replace(/\\u206[69]|[\u2066\u2069]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");   // EDU-17: U+00A0 in a short run
 const bare = (s: string) => s.normalize("NFD").replace(/[\u064b-\u0652\u0670]/g, "").normalize("NFC");
 const words = (alphabet: string, n: number) => { let last = [""]; const all = [""]; for (let i = 0; i < n; i++) { last = last.flatMap(w => [...alphabet].map(c => w + c)); all.push(...last); } return all; };
 
@@ -47,7 +51,7 @@ describe("the irregularity proofs of unit 6", () => {
   it("where only i ≠ j is assumed the suffix also works for i > j; n > m and n² need i < j, and their pages say so", () => {
     const both = (p: Irregular) => { for (let i = 1; i <= 8; i++) for (let j = 1; j <= 8; j++) if (i !== j && p.lang(p.W(i) + p.suffix(i)) === p.lang(p.W(j) + p.suffix(i))) return false; return true; };
     expect(Object.entries(IRREGULAR).filter(([, p]) => both(p)).map(([n]) => n)).toEqual(["aⁿb²ⁿ", "#a = #b", "w c wᴿ"]);
-    const page = (t: string) => plain(pages("899271").find(p => plain(p.title).includes(t))!.blocks).replace(/\u00a0/g, " ");
+    const page = (t: string) => plain(pages("899271").find(p => plain(p.title).includes(t))!.blocks).replace(/\u00a0/g, " ").replace(/\u2060/g, "");
     expect(page("n > m")).toContain("i < j");
     expect(page("k = n²")).toContain("i < j");
   });
@@ -149,7 +153,7 @@ describe("«اكتب تعليلك أولًا» in the pages", () => {
   });
   it("no published id of 899271 moved: without the ten new pages the ids and kinds of blocks are the baseline's (899271b: course899271b.test.ts)", () => {
     const added = /^m06-l02-p0[4-9]-|^m07-l02-p(?:0[789]|10)-/, aaLesson = /^m03-l02-p0[34]-/;   // the aa lesson (EDU-05) came through main after this baseline
-    const all = served("899271").flatMap(p => p.blocks.filter(b => b.title !== "من أين هذا السؤال؟" /* EDU-09: a note after the last block */).map(b => b.id + ":" + b.type)), old = all.filter(x => !added.test(x) && !aaLesson.test(x) && !WORKED_PAGE_IDS.some(id => x.startsWith(id + "-")) && !isFrameBlock(x.split(":")[0]) && !isCheckBlock(x.split(":")[0]) && !isFigure(x.split(":")[0]) && !isLevelBlock(x) && !isGuideBlock(x) && !x.startsWith(STAR_PAGE_ID)).sort();
+    const all = served("899271").flatMap(p => p.blocks.filter(b => b.title !== "من أين هذا السؤال؟" /* EDU-09: a note after the last block */).map(b => b.id + ":" + b.type)), old = all.filter(x => !added.test(x) && !aaLesson.test(x) && !WORKED_PAGE_IDS.some(id => x.startsWith(id + "-")) && !isFrameBlock(x.split(":")[0]) && !isCheckBlock(x.split(":")[0]) && !isFigure(x.split(":")[0]) && !isLevelBlock(x) && !isGuideBlock(x) && !x.startsWith(STAR_PAGE_ID) && !isWordOpsBlock(x) && !isSynonymBlock(x)).sort();
     expect(new Set(served("899271").map(p => p.id).filter(id => added.test(id.slice("899271-".length) + "-"))).size).toBe(10);
     expect(old).toHaveLength(551);
     expect(createHash("sha256").update(old.join("\n")).digest("hex")).toBe("f26b9e13f2c62147723d466f6557be7b3c99021eb35dc410de730e2b362aa11f");

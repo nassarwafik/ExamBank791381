@@ -24,7 +24,7 @@ function courseMachines(): CourseMachine[] {
     const o = node as Block & Record<string, unknown>;
     if (o.simulationType === "automaton-trace" && o.config && typeof o.config === "object") {
       const read = readAutomatonConfig(o.config);
-      if (read) out.push({ id, title: typeof o.title === "string" ? o.title.replace(/[\u2066\u2069]/g, "") /* EDU-01: without the direction marks */ : "", config: o.config as Record<string, unknown>, machine: read.machine, words: read.words });
+      if (read) out.push({ id, title: typeof o.title === "string" ? o.title.replace(/[\u2066\u2069]/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "") /* EDU-01: without the direction marks; EDU-17: a kept space (U+00A0) read as a space, a word joiner (U+2060) dropped */ : "", config: o.config as Record<string, unknown>, machine: read.machine, words: read.words });
     }
     for (const [k, v] of Object.entries(o)) if (v && typeof v === "object") walk(v, id + "." + k);
   };
