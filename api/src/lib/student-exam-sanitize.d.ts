@@ -8,3 +8,5 @@ export function sanitizeQuestionForStudent(question: unknown, ctx?: unknown): Re
 export function sanitizePartForStudent(part: unknown): Record<string, unknown>;
 export function sanitizeFieldForStudent(field: unknown): Record<string, unknown>;
 export function sanitizeOptionForStudent(option: unknown): Record<string, unknown>;
+export function projectExamMetadataForStudent(metadata: unknown): Record<string, string>;
+export function isStudentHiddenKey(key: unknown): boolean;
