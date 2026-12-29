@@ -124,6 +124,7 @@ const content: ContentModule = {
                 { id: "i2", text: [{ text: "/8", style: "code" }, { text: " = 255.0.0.0، و " }, { text: "/16", style: "code" }, { text: " = 255.255.0.0، و " }, { text: "/24", style: "code" }, { text: " = 255.255.255.0." }] },
                 { id: "i3", text: [{ text: "عدد الأجهزة = 2 أس (بتات الجهاز) ناقص 2." }] },
                 { id: "i4", text: [{ text: "البوابة الافتراضية = عنوان الراوتر في نفس شبكة الجهاز." }] },
+                { id: "i5", text: [{ text: "قناع مثل " }, { text: "/26", style: "code" }, { text: ": القفزة = 256 − 192 = 64، فالشبكات تبدأ بـ 0 و 64 و 128 و 192." }] },
               ],
             },
             {
@@ -293,6 +294,9 @@ const content: ContentModule = {
               id: "m39-l03-p01-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " تنزيل ملف بـ TCP، ومكالمة صوتية مباشرة بـ UDP." }],
             },
             {
+              id: "m39-l03-p01-t4", origin: "teacher-enrichment", type: "text", spans: [{ text: "طبقات TCP/IP من الأعلى:", style: "strong" }, { text: " Application (تقابل 5 و 6 و 7)، ثم Transport (4)، ثم Internet (3)، ثم Network Access (1 و 2)." }],
+            },
+            {
               id: "m39-l03-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " الطبقات العليا الثلاث في OSI (5 و 6 و 7) تقابل طبقة واحدة في TCP/IP هي Application." }],
             },
             {
@@ -396,7 +400,7 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m39-l03-p04-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " راوتر بواجهتين، على كل واجهة سويتش فيه 4 حواسيب: مجالا بث." }],
+              id: "m39-l03-p04-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " راوتر بواجهتين. على الأولى سويتش فيه 4 حواسيب، وعلى الثانية Hub فيه 3 حواسيب. مجالات البث: 2، واحد لكل واجهة. مجالات التصادم: في السويتش 5 (4 حواسيب وكابل الراوتر)، ومع Hub مجال واحد. المجموع 6." }],
             },
             {
               id: "m39-l03-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " VLAN أيضًا تقسم مجال البث: كل VLAN مجال بث وحدها." }],
@@ -604,7 +608,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l04-p04-l1", origin: "teacher-enrichment", type: "list", variant: "plain", title: "قواعد أساسية", items: [
-                { id: "i1", text: [{ text: "Server يضيف ويحذف، و Client يستقبل فقط، و Transparent يمرّر ولا يطبّق." }] },
+                { id: "i1", text: [{ text: "Server يضيف ويحذف، و Client يستقبل فقط، و Transparent يضيف ويحذف على نفسه فقط، ويمرّر ما يصله ولا يطبّقه." }] },
                 { id: "i2", text: [{ text: "نفس اسم Domain ونفس كلمة المرور على الجميع." }] },
                 { id: "i3", text: [{ text: "يجب أن يكون الكابل بين السويتشات Trunk." }] },
               ],
@@ -917,9 +921,18 @@ const content: ContentModule = {
             },
             {
               id: "m39-l06-p01-l1", origin: "teacher-enrichment", type: "list", variant: "plain", title: "قواعد أساسية", items: [
-                { id: "i1", text: [{ text: "LAN ملك المؤسسة وسريعة، و WAN نستأجرها من شركة اتصالات." }] },
-                { id: "i2", text: [{ text: "Frame Relay و ATM قلّ استعمالهما اليوم." }] },
-                { id: "i3", text: [{ text: "HDLC بين راوترين من Cisco، و Metro Ethernet يوصل فروعًا في مدينة." }] },
+                { id: "i1", text: [{ text: "Frame Relay و ATM قلّ استعمالهما اليوم." }] },
+                { id: "i2", text: [{ text: "HDLC بين راوترين من Cisco، و Metro Ethernet يوصل فروعًا في مدينة." }] },
+              ],
+            },
+            {
+              id: "m39-l06-p01-tb1", origin: "teacher-enrichment", type: "table", caption: "LAN أم WAN؟", headers: ["وجه المقارنة","LAN","WAN"],
+              columnDirs: ["rtl","rtl","rtl"],
+              rows: [
+                ["المسافة","بيت أو مدرسة","مدن ودول"],
+                ["لمن؟","ملك المؤسسة","غالبًا نستأجرها من شركة"],
+                ["السرعة","عالية","أقل غالبًا"],
+                ["مثال","Ethernet و Wi-Fi","Metro Ethernet والإنترنت"],
               ],
             },
             {
@@ -1035,7 +1048,7 @@ const content: ContentModule = {
               ].join("\n"),
             },
             {
-              id: "m39-l06-p04-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " " }, { text: "O 192.168.2.0/24 [110/20] via 10.0.0.2", style: "code" }, { text: " يعني: تعلّمناه من OSPF، والقيمة 110 هي AD، و 20 هي Metric." }],
+              id: "m39-l06-p04-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "مثال:", style: "strong" }, { text: " " }, { text: "D 192.168.2.0/24 [90/3072] via 10.0.0.2", style: "code" }, { text: " يعني: تعلّمناه من EIGRP، والقيمة 90 هي AD، و 3072 هي Metric. لو كان من OSPF لبدأ بالحرف O وكانت القيمة 110." }],
             },
             {
               id: "m39-l06-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " E ليس رمز EIGRP. رمزه D." }],
@@ -1179,6 +1192,9 @@ const content: ContentModule = {
             {
               id: "m39-l07-p03-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m07/ipv4-vs-ipv6", title: "مخطط: مقارنة IPv4 و IPv6",
               alt: "مخطط يقارن عنوان IPv4 المكوّن من 4 مقاطع رقمية بعنوان IPv6 المكوّن من 8 مجموعات.",
+            },
+            {
+              id: "m39-l07-p03-t2", origin: "teacher-enrichment", type: "text", spans: [{ text: "عنوان يبدأ بـ fe80:", style: "strong" }, { text: " عنوان محلي (Link-local). يصنعه الجهاز وحده، ويعمل داخل شبكته فقط، ولا يخرج عبر الراوتر. نراه في مخرج " }, { text: "ipconfig /all", style: "code" }, { text: "." }],
             },
             {
               id: "m39-l07-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " لا نكتب " }, { text: "::", style: "code" }, { text: " مرتين في عنوان واحد، لأننا لن نعرف كم قسم أصفار في كل مكان." }],
@@ -1529,6 +1545,9 @@ const content: ContentModule = {
               id: "m39-l08-p01-t2", origin: "teacher-enrichment", type: "text", spans: [{ text: "للحفظ:", style: "strong" }, { text: " احفظ أرقام الأجهزة أولًا: كابل 1، سويتش 2، راوتر 3. ثم TCP في 4. للثلاث العليا فكّر من فوق: 7 البرنامج الذي تستعمله، 6 شكل البيانات وتشفيرها، 5 فتح الجلسة وإغلاقها." }],
             },
             {
+              id: "m39-l08-p01-t3", origin: "teacher-enrichment", type: "text", spans: [{ text: "ولترتيب الأسماء من 7 إلى 1 احفظ الحروف الأولى: " }, { text: "A P S T N D P", style: "code" }, { text: ". الحرف P يأتي مرتين: الأول Presentation في 6، والأخير Physical في 1." }],
+            },
+            {
               id: "m39-l08-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "matching", prompt: "صِل كل شيء برقم طبقته:",
                 left: [{"id":"l1","text":"Router"},{"id":"l2","text":"Switch"},{"id":"l3","text":"TCP"},{"id":"l4","text":"كابل"}],
@@ -1731,6 +1750,12 @@ const content: ContentModule = {
               id: "m39-l08-p06-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "كتبنا vlan 10 في \u2066Switch#\u2069 وظهرت رسالة خطأ. ما السبب؟", options: [{ id: "a", text: "رقم الـ VLAN خطأ" }, { id: "b", text: "نحن في الوضع الخطأ، نحتاج configure terminal أولًا", correct: true }, { id: "c", text: "السويتش معطّل" }, { id: "d", text: "يجب كتابة VLAN بحروف كبيرة" }],
                 feedback: { explanation: "إنشاء VLAN يتم في وضع الإعدادات العامة \u2066Switch(config)#\u2069." } },
+              reviewPageId: "791381s-m15-l01-p02",
+            },
+            {
+              id: "m39-l08-p06-q2", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "كتبنا configure terminal وظهرت الرسالة Invalid input detected. كان السطر يبدأ بـ \u2066Switch>\u2069. ما السبب؟", options: [{ id: "a", text: "الأمر غير موجود" }, { id: "b", text: "نحن في وضع المستخدم، ويجب أن نكتب enable أولًا", correct: true }, { id: "c", text: "كلمة المرور خاطئة" }, { id: "d", text: "يجب أن نكتب exit أولًا" }],
+                feedback: { explanation: "الأمر configure terminal يعمل فقط من \u2066Switch#\u2069." } },
               reviewPageId: "791381s-m15-l01-p02",
             },
           ],

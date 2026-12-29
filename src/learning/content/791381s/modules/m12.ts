@@ -180,6 +180,9 @@ const m12: ContentModule = {
               spans: [{ text: "يعمل STP " }, { text: "بين السويتشات فقط", style: "strong" }, { text: ": يُبقي طريقًا واحدًا فعّالًا ويوقف الطرق الزائدة حتى لا تحدث حلقة. وإذا انقطع الطريق يشغّل الاحتياطي. أما اختيار الطريق بين الشبكات فهو عمل الراوتر." }],
             },
             {
+              id: "m12-l01-p03-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "السويتشات تختار سويتشًا رئيسيًا اسمه Root Bridge. الفائز هو صاحب أصغر أولوية، وإذا تساوت الأولويات فصاحب أصغر عنوان MAC. الباقي في الوحدة 34." }],
+            },
+            {
               id: "m12-l01-p03-drawing", type: "diagram", origin: "book",
               src: "/learning-assets/791381s/7db59e6d3cc13c7d.png",
               alt: "مثلث من ثلاثة سويتشات: SW1 في الأعلى متصل بـ SW2 و SW3، والرابط بين SW2 و SW3 خط متقطّع عليه علامة ⊗ مع عبارة «رابط معطّل مؤقتًا ← لا حلقة».",

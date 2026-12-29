@@ -161,7 +161,7 @@ const content: ContentModule = {
               id: "m40-l02-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "ما الفرق بين enable password و enable secret؟", options: [{ id: "a", text: "لا فرق بينهما" }, { id: "b", text: "enable secret مخزّنة مشفّرة، وإذا وُجدت الاثنتان تعمل هي", correct: true }, { id: "c", text: "enable secret للكابل فقط" }, { id: "d", text: "enable password أقوى" }],
                 feedback: { explanation: "الجهاز يستعمل enable secret إذا وُجدت، وهي الأكثر أمانًا." } },
-              reviewPageId: "791381s-m24-l01-p04",
+              reviewPageId: "791381s-m24-l01-p05",
             },
           ],
         },
@@ -214,7 +214,7 @@ const content: ContentModule = {
               ].join("\n"),
             },
             {
-              id: "m40-l02-p03-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "من الحاسوب", style: "strong" }, { text: " نكتب في نافذة الأوامر: " }, { text: "ssh -l admin 192.168.1.1", style: "code" }, { text: ". وفي بعض نسخ Packet Tracer نكتب " }, { text: "crypto key generate rsa", style: "code" }, { text: " فقط، ثم ندخل الرقم 1024 عندما يسأل." }],
+              id: "m40-l02-p03-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "من الحاسوب", style: "strong" }, { text: " نكتب في نافذة الأوامر: " }, { text: "ssh -l admin 192.168.1.1", style: "code" }, { text: ". قبل ذلك يجب أن يكون لواجهة الراوتر هذا العنوان وأن تعمل. ويجب أن نكتب على الراوتر " }, { text: "enable secret class123", style: "code" }, { text: "، وإلا لا نستطيع الانتقال إلى " }, { text: "R1#", style: "code" }, { text: " بعد الدخول. وفي بعض نسخ Packet Tracer نكتب " }, { text: "crypto key generate rsa", style: "code" }, { text: " فقط، ثم ندخل الرقم 1024 عندما يسأل." }],
             },
             {
               id: "m40-l02-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " إذا لم نغيّر الاسم الأصلي " }, { text: "Router", style: "code" }, { text: "، يرفض الجهاز إنشاء المفتاح ويطلب تغيير الاسم." }],
@@ -275,9 +275,9 @@ const content: ContentModule = {
             },
             {
               id: "m40-l02-p04-d1", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
-                "Port Security         : Enabled",
-                "Port Status           : Secure-shutdown",
-                "Violation Mode        : Shutdown",
+                "Port Security : Enabled",
+                "Port Status : Secure-shutdown",
+                "Violation Mode : Shutdown",
                 "Maximum MAC Addresses : 1",
               ].join("\n"),
             },
@@ -420,7 +420,7 @@ const content: ContentModule = {
               id: "m40-l03-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "القائمة المسموحة 10,20. نريد إضافة 30 بدون إيقاف الباقي. ماذا نكتب؟", options: [{ id: "a", text: "switchport trunk allowed vlan 30" }, { id: "b", text: "switchport trunk allowed vlan add 30", correct: true }, { id: "c", text: "switchport access vlan 30" }, { id: "d", text: "vlan add 30" }],
                 feedback: { explanation: "كلمة add تضيف إلى القائمة. بدونها نستبدل القائمة." } },
-              reviewPageId: "791381s-m19-l01-p03",
+              reviewPageId: "791381s-m17-l01-p04",
             },
           ],
         },
@@ -475,6 +475,16 @@ const content: ContentModule = {
                 "SW2# show vtp status",
                 "SW2# show vlan brief",
               ].join("\n"),
+            },
+            {
+              id: "m40-l03-p03-d1", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "VTP Operating Mode     : Client",
+                "VTP Domain Name        : SCHOOL",
+                "Configuration Revision : 3",
+              ].join("\n"),
+            },
+            {
+              id: "m40-l03-p03-n2", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "نقرأ ثلاثة أشياء: الوضع، واسم المجال، ورقم المراجعة. يجب أن يتساوى رقم المراجعة على Server و Client." }],
             },
             {
               id: "m40-l03-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " سويتش قديم رقم المراجعة (Revision) عنده أكبر قد يمسح قائمة VLAN من كل الشبكة. اجعله Transparent قبل توصيله، ثم أعده." }],
@@ -979,7 +989,10 @@ const content: ContentModule = {
               ].join("\n"),
             },
             {
-              id: "m40-l05-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " الترتيب مهم. إذا كتبنا " }, { text: "permit ip any any", style: "code" }, { text: " أولًا، لا يصل الراوتر أبدًا إلى أسطر " }, { text: "deny", style: "code" }, { text: " بعده." }],
+              id: "m40-l05-p04-n3", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "لمنع ping فقط:", style: "strong" }, { text: " " }, { text: "access-list 100 deny icmp 192.168.1.0 0.0.0.255 any echo", style: "code" }, { text: " ثم " }, { text: "access-list 100 permit ip any any", style: "code" }, { text: ". لا نكتب " }, { text: "eq", style: "code" }, { text: "، لأن ICMP بلا منافذ." }],
+            },
+            {
+              id: "m40-l05-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " الترتيب مهم. إذا كتبنا " }, { text: "permit ip any any", style: "code" }, { text: " أولًا، لا يصل الراوتر أبدًا إلى أسطر " }, { text: "deny", style: "code" }, { text: " بعده. وكل سطر جديد يُضاف في آخر القائمة. لتصحيح الترتيب نحذف القائمة كلها بالأمر " }, { text: "no access-list 100", style: "code" }, { text: "، ثم نكتبها من جديد." }],
             },
             {
               id: "m40-l05-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1009,6 +1022,9 @@ const content: ContentModule = {
             },
             {
               id: "m40-l05-p05-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "clock rate", style: "code" }, { text: " نكتبه على جهة واحدة من الكابل فقط: جهة DCE. الجهة الثانية (DTE) بلا هذا السطر." }],
+            },
+            {
+              id: "m40-l05-p05-n2", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "على منفذ Serial في Cisco يعمل HDLC وحده. لاختيار PPP نكتب داخل المنفذ، على الطرفين: " }, { text: "encapsulation ppp", style: "code" }, { text: ". وللرجوع: " }, { text: "encapsulation hdlc", style: "code" }, { text: ". للفحص: " }, { text: "show interfaces s0/0/0", style: "code" }, { text: "، ونبحث عن كلمة Encapsulation." }],
             },
             {
               id: "m40-l05-p05-h2", origin: "teacher-enrichment", type: "heading", level: 3, text: "عناوين IPv6 ومسار ثابت",
@@ -1050,7 +1066,7 @@ const content: ContentModule = {
               id: "m40-l05-p05-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "ما الأمر الذي يشغّل توجيه IPv6 على الراوتر؟", answer: "ipv6 unicast-routing",
                 feedback: { explanation: "نكتبه مرة واحدة في وضع الإعدادات العامة." } },
-              reviewPageId: "791381s-m21-l01-p02",
+              reviewPageId: "791381s-m38-l03-p02",
             },
           ],
         },
@@ -1080,6 +1096,8 @@ const content: ContentModule = {
                 ["ما العناوين التي وزّعها DHCP؟","show ip dhcp binding"],
                 ["من جيران EIGRP؟","show ip eigrp neighbors"],
                 ["أي أجهزة Cisco موصولة بي مباشرة؟","show cdp neighbors"],
+                ["من هو Root Bridge؟ وأي منفذ يغلقه STP؟","show spanning-tree"],
+                ["أي منافذ السويتش موصولة؟ وفي أي VLAN؟","show interfaces status"],
                 ["ما التحويلات الحالية؟","show ip nat translations"],
                 ["كم حزمة طابقت كل سطر في ACL؟","show access-lists"],
                 ["من جيران OSPF؟","show ip ospf neighbor"],

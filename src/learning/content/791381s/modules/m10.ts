@@ -84,6 +84,9 @@ const m10: ContentModule = {
               id: "m10-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "العلامة — تعني: لا يستعمل TCP ولا UDP. و" }, { text: "SMTP يرسل البريد", style: "strong" }, { text: " من جهازك إلى الخادم أيضًا، وليس بين الخوادم فقط. والاستلام يكون بـ POP أو IMAP." }],
             },
+            {
+              id: "m10-l01-p01-clar4", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "كيف يعمل ARP؟", style: "strong" }, { text: " الجهاز يسأل الجميع برسالة بث: من عنده هذا العنوان IP؟ صاحب العنوان وحده يجيب، ويرسل عنوان MAC الخاص به." }],
+            },
             { id: "m10-l01-p01-rule-h", type: "heading", origin: "book", level: 4, text: "القاعدة" },
             {
               id: "m10-l01-p01-rule-1", type: "text", origin: "book",
@@ -288,7 +291,8 @@ const m10: ContentModule = {
               id: "m10-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
                 { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l03-p02" },
                 { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l01-p02" },
-                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p02" },
+                { id: "i3", text: [{ text: "بطاقة أرقام المنافذ" }], pageId: "791381s-m39-l08-p02" },
+                { id: "i4", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p02" },
               ],
             },
           ],

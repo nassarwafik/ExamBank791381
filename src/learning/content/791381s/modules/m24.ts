@@ -197,7 +197,7 @@ const m24: ContentModule = {
             },
             {
               id: "m24-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "في السويتش 16 خطًا، لذلك نرى أحيانًا " }, { text: "line vty 0 15", style: "code" }, { text: ". وحتى نصل إلى السويتش من بعيد يجب أن يكون له عنوان IP على " }, { text: "interface vlan 1", style: "code" }, { text: "." }],
+              spans: [{ text: "في السويتش 16 خطًا، لذلك نرى أحيانًا " }, { text: "line vty 0 15", style: "code" }, { text: ". وحتى نصل إلى السويتش من بعيد يجب أن يكون له عنوان IP على واجهة افتراضية (SVI)، مثل " }, { text: "interface vlan 1", style: "code" }, { text: " أو VLAN الإدارة كما في الوحدة 16." }],
             },
             {
               id: "m24-l01-p04-sim-vty", type: "simulation", origin: "teacher-enrichment",

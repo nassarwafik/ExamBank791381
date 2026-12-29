@@ -127,6 +127,9 @@ const m08: ContentModule = {
               spans: [{ text: "هذه القاعدة للأقنعة " }, { text: "/8", style: "code" }, { text: " و" }, { text: "/16", style: "code" }, { text: " و" }, { text: "/24", style: "code" }, { text: ". وعندما لا يعرف الجهاز شبكته بعد، مثل حاسوب يبحث عن خادم DHCP، يستعمل عنوان البث العام " }, { text: "255.255.255.255", style: "code" }, { text: "." }],
             },
             {
+              id: "m08-l01-p01-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "مع قناع آخر نضع 1 في كل بتات الجهاز. مثال: الشبكة " }, { text: "192.168.1.0/26", style: "code" }, { text: ": بقي 6 بتات للجهاز، فعنوان البث " }, { text: "192.168.1.63", style: "code" }, { text: ". الطريقة كاملة في صفحة «حساب الشبكة» في الاستعداد للامتحان." }],
+            },
+            {
               id: "m08-l01-p01-ip-table", type: "table", origin: "book",
               headers: ["عنوان الشبكة", "القناع", "عنوان البث"],
               rows: [

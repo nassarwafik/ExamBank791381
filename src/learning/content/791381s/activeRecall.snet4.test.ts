@@ -14,7 +14,7 @@ describe("791381s m41 — active recall", () => {
     for (const b of all) {
       expect(b.reveal, b.id).toBe(true);
       expect(b.question.feedback?.explanation, b.id).toBeTruthy();
-      expect(b.reviewPageId, b.id).toMatch(/^791381s-m\d\d-l01-p\d\d$/);
+      expect(b.reviewPageId, b.id).toMatch(/^791381s-(m\d\d-l01|m39-l07)-p\d\d$/);
     }
   });
 
@@ -43,6 +43,6 @@ describe("791381s m41 — active recall", () => {
     expect(answers).toEqual([String(0b11000000), (168).toString(2), String(0xff), String(2 ** (32 - 26) - 2), "255.255.255.128", "172.16.0.0", "192.168.5.255", "0.0.0." + (255 - 240), "2001:db8:0:a0::10"]);
     const exam = practice("حسابات من نوع البجروت").map(b => (b.question as { answer?: string }).answer);
     const smallest = [1, 2, 3, 4, 5, 6, 7, 8].find(bits => 2 ** bits - 2 >= 50)!;
-    expect(exam).toEqual([String(0xb7), (94).toString(16).toUpperCase(), (200).toString(2), String(32 - smallest), "192.168.1." + 2 * 64, String(80 / 8), undefined, "0001"]);
+    expect(exam).toEqual([String(0xb7), (94).toString(16).toUpperCase(), "2001:0db8:0000:0000:0000:0000:000a:0005", (200).toString(2), undefined, String(100 / 100 + 100 / 10), String(32 - smallest), "192.168.1." + 2 * 64, String(80 / 8), undefined]);
   });
 });

@@ -334,6 +334,9 @@ const m34: ContentModule = {
               spans: [{ text: "يصبح Root Bridge السويتش صاحب " }, { text: "أصغر Bridge ID", style: "strong" }, { text: ": الأولوية أولًا (32768 في الأصل)، وإذا تساوت يفوز أصغر عنوان MAC." }],
             },
             {
+              id: "m34-l01-p05-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للفحص: " }, { text: "show spanning-tree", style: "code" }, { text: "، والسطر " }, { text: "This bridge is the root", style: "code" }, { text: " يعني أن هذا السويتش هو Root. لنجعله Root نصغّر أولويته: " }, { text: "spanning-tree vlan 1 priority 4096", style: "code" }, { text: "." }],
+            },
+            {
               // ENRICHMENT: reuse of 791381/m16/stp-loop-blocking — generic SW1 / SW2 / SW3 loop with one redundant path blocked.
               id: "m34-l01-p05-v-stp", type: "visual", origin: "teacher-enrichment",
               visualId: "791381/m16/stp-loop-blocking", motion: true,
@@ -569,7 +572,9 @@ const m34: ContentModule = {
                 { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l07-p05" },
                 { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l03-p05" },
                 { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l02-p04" },
-                { id: "i4", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p06" },
+                { id: "i4", text: [{ text: "اقرأ الرسم: من هو Root Bridge؟" }], pageId: "791381s-m41-l08-p02" },
+                { id: "i5", text: [{ text: "أين الخطأ؟ السويتش" }], pageId: "791381s-m41-l03-p01" },
+                { id: "i6", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p06" },
               ],
             },
           ],

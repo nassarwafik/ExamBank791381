@@ -182,6 +182,17 @@ const m05: ContentModule = {
                 { text: " في الشبكات الحديثة بدل Hub." },
               ],
             },
+            {
+              id: "m05-l01-p02-rv1", origin: "teacher-enrichment", revision: true, type: "table", caption: "مثال: جدول MAC في السويتش", headers: ["المنفذ","عنوان MAC"],
+              columnDirs: ["ltr","ltr"], dir: "ltr",
+              rows: [
+                ["Fa0/1","AA:11"],
+                ["Fa0/2","BB:22"],
+              ],
+            },
+            {
+              id: "m05-l01-p02-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "إطار هدفه " }, { text: "BB:22", style: "code" }, { text: " يخرج من المنفذ " }, { text: "Fa0/2", style: "code" }, { text: " فقط. إطار هدفه " }, { text: "CC:33", style: "code" }, { text: " غير موجود في الجدول، فيخرج من كل المنافذ ما عدا المنفذ الذي دخل منه. العناوين هنا مختصرة للشرح." }],
+            },
           ],
         },
         {

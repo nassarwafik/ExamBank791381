@@ -79,7 +79,7 @@ const m13: ContentModule = {
             },
             {
               id: "m13-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "الفرق بين الاسمين المتشابهين: " }, { text: "Spoofing", style: "strong" }, { text: " هو تزييف الهوية، مثل عنوان المرسل. و" }, { text: "Phishing", style: "strong" }, { text: " هو خداع الإنسان ليعطي معلوماته، وكثيرًا ما يستعمل بريدًا مزيّفًا." }],
+              spans: [{ text: "الفرق بين الاسمين المتشابهين: " }, { text: "Spoofing", style: "strong" }, { text: " هو تزييف الهوية، مثل عنوان المرسل. و" }, { text: "Phishing", style: "strong" }, { text: " هو خداع الإنسان ليعطي معلوماته، وكثيرًا ما يستعمل بريدًا مزيّفًا. " }, { text: "البريد المزعج (Spam)", style: "strong" }, { text: ": رسائل كثيرة لم نطلبها، وغالبًا دعاية. " }, { text: "الفيروس (Virus)", style: "strong" }, { text: ": برنامج ضارّ يدخل الحاسوب وينتشر بنسخ نفسه." }],
             },
             {
               // ENRICHMENT: SVG of two table rows students often mix up — Session Hijacking seizes an already-open

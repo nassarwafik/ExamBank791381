@@ -202,6 +202,16 @@ const m25: ContentModule = {
                 { text: " متطابقًا بين الأجهزة." },
               ],
             },
+            {
+              id: "m25-l01-p02-rv1", origin: "teacher-enrichment", revision: true, type: "table", caption: "أين نكتب كل أمر؟", headers: ["الوضع","الأوامر"],
+              columnDirs: ["ltr","ltr"],
+              rows: [
+                ["(config)#","vlan 10, vtp mode, enable secret, interface, line"],
+                ["(config-if)#","switchport, ip address, shutdown"],
+                ["(config-subif)#","encapsulation dot1Q 10, ip address"],
+                ["(config-line)#","password, login"],
+              ],
+            },
           ],
         },
         {

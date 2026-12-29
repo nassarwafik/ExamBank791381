@@ -270,6 +270,15 @@ const m38: ContentModule = {
                 ["بوابة PC3","192.168.3.1"],
               ],
           },
+            {
+              id: "m38-l01-p01-rv4", origin: "teacher-enrichment", revision: true, type: "list", variant: "ordered", title: "المهمة خطوة بخطوة", items: [
+                { id: "i1", text: [{ text: "ابنِ السلسلة R1 ثم R2 ثم R3، ومعها PC1 و PC3 كما في الرسم." }] },
+                { id: "i2", text: [{ text: "أعطِ العناوين من الجدول. القناع 255.255.255.252 للروابط التسلسلية، و 255.255.255.0 للشبكات المحلية." }] },
+                { id: "i3", text: [{ text: "اكتب " }, { text: "clock rate 64000", style: "code" }, { text: " على R1 s0/0/0 وعلى R2 s0/0/1، وشغّل كل الواجهات." }] },
+                { id: "i4", text: [{ text: "على R1 و R3: مسار افتراضي نحو R2." }] },
+                { id: "i5", text: [{ text: "على R2: مسار ثابت إلى 192.168.1.0/24، ومسار ثابت إلى 192.168.3.0/24." }] },
+              ],
+            },
           {
             id: "m38-l01-p01-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر التوجيه الثابت" }], pageId: "791381s-m40-l05-p01" },
@@ -303,6 +312,14 @@ const m38: ContentModule = {
                 ["بوابة PC3","192.168.3.1"],
               ],
           },
+            {
+              id: "m38-l01-p02-rv4", origin: "teacher-enrichment", revision: true, type: "list", variant: "ordered", title: "المهمة خطوة بخطوة", items: [
+                { id: "i1", text: [{ text: "ابنِ السلسلة وأعطِ العناوين من الجدول." }] },
+                { id: "i2", text: [{ text: "اكتب " }, { text: "clock rate 64000", style: "code" }, { text: " على R1 s0/0/0 وعلى R2 s0/0/1، وشغّل كل الواجهات." }] },
+                { id: "i3", text: [{ text: "على كل راوتر: " }, { text: "router ospf 1", style: "code" }, { text: "، ثم أعلن كل شبكة موصولة به في " }, { text: "area 0", style: "code" }, { text: "." }] },
+                { id: "i4", text: [{ text: "افحص الجيران بالأمر " }, { text: "show ip ospf neighbor", style: "code" }, { text: "، ثم جرّب ping من PC1 إلى PC3." }] },
+              ],
+            },
           {
             id: "m38-l01-p02-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر OSPF" }], pageId: "791381s-m40-l05-p02" },
@@ -336,6 +353,14 @@ const m38: ContentModule = {
                 ["بوابة PC3","192.168.3.1"],
               ],
           },
+            {
+              id: "m38-l01-p03-rv4", origin: "teacher-enrichment", revision: true, type: "list", variant: "ordered", title: "المهمة خطوة بخطوة", items: [
+                { id: "i1", text: [{ text: "ابنِ السلسلة وأعطِ العناوين من الجدول." }] },
+                { id: "i2", text: [{ text: "اكتب " }, { text: "clock rate 64000", style: "code" }, { text: " على R1 s0/0/0 وعلى R2 s0/0/1، وشغّل كل الواجهات." }] },
+                { id: "i3", text: [{ text: "على كل راوتر: " }, { text: "router eigrp 20", style: "code" }, { text: "، ثم أعلن كل شبكة موصولة به، ثم " }, { text: "no auto-summary", style: "code" }, { text: "." }] },
+                { id: "i4", text: [{ text: "افحص الجيران بالأمر " }, { text: "show ip eigrp neighbors", style: "code" }, { text: "، ثم جرّب ping من PC1 إلى PC3." }] },
+              ],
+            },
           {
             id: "m38-l01-p03-rv3", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "نسيت أمرًا؟", items: [
                 { id: "i1", text: [{ text: "أوامر EIGRP" }], pageId: "791381s-m40-l05-p03" },
@@ -409,7 +434,7 @@ const m38: ContentModule = {
       title: "NAT و IPv6",
       order: 3,
       pages: [
-        page("791381s-m38-l03-p01", "Static NAT — نشر خادم للإنترنت", 1, 109, [howTo("m38-l03-p01-how", ["Static NAT: عنوان خاص ↔ عنوان عام ثابت.", "جرّب show ip nat translations."]),
+        page("791381s-m38-l03-p01", "Static NAT — نشر خادم للإنترنت", 1, 109, [howTo("m38-l03-p01-how", ["Static NAT: عنوان خاص ↔ عنوان عام ثابت.", "جرّب show ip nat translations.", "لإخراج أجهزة كثيرة بعنوان واحد نستعمل PAT: القائمة access-list 1 تحدّد الأجهزة، وكلمة overload في أمر ip nat inside source تشغّله. الأوامر كاملة في مرجع Cisco."]),
           {
             id: "m38-l03-p01-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
                 "SRV1 -- g0/0[R1]s0/0/0",

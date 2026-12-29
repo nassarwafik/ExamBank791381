@@ -389,7 +389,7 @@ const m29: ContentModule = {
                   { id: "lan", text: "network 192.168.2.0" },
                 ],
                 order: ["as", "lan", "link"],
-                feedback: { explanation: "صندوق R2: ① router eigrp 100 (نفس رقم AS)، ② network 192.168.2.0 (شبكة R2)، ③ network 10.0.0.0 (الشبكة المشتركة)." },
+                feedback: { explanation: "صندوق R2: ① router eigrp 100 (نفس رقم AS)، ② network 192.168.2.0 (شبكة R2)، ③ network 10.0.0.0 (الشبكة المشتركة). في الراوتر الحقيقي يأتي router eigrp أولًا، وترتيب سطري network لا يغيّر النتيجة." },
               },
             },
             {

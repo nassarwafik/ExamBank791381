@@ -74,8 +74,8 @@ const content: ContentModule = {
           id: "791381s-m42-l01-p03", title: "مسار 30 دقيقة", order: 3, revision: true, source: src(1, 93),
           blocks: [
             {
-              id: "m42-l01-p03-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اقرأ البطاقات (22 دقيقة)", items: [
-                { id: "i1", text: [{ text: "الفئات والقناع و CIDR" }], note: "دقيقتان", pageId: "791381s-m39-l01-p04" },
+              id: "m42-l01-p03-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اقرأ البطاقات (24 دقيقة)", items: [
+                { id: "i1", text: [{ text: "الفئات والقناع و CIDR" }], note: "3 دقائق", pageId: "791381s-m39-l01-p04" },
                 { id: "i2", text: [{ text: "الشبكات الافتراضية VLAN" }], note: "3 دقائق", pageId: "791381s-m39-l04-p02" },
                 { id: "i3", text: [{ text: "الـ Trunk و Router on a Stick" }], note: "3 دقائق", pageId: "791381s-m39-l04-p05" },
                 { id: "i4", text: [{ text: "بروتوكول DHCP" }], note: "دقيقتان", pageId: "791381s-m39-l05-p03" },
@@ -83,7 +83,7 @@ const content: ContentModule = {
                 { id: "i6", text: [{ text: "قوائم التحكم ACL" }], note: "3 دقائق", pageId: "791381s-m39-l06-p05" },
                 { id: "i7", text: [{ text: "التحويل NAT و PAT" }], note: "دقيقتان", pageId: "791381s-m39-l07-p09" },
                 { id: "i8", text: [{ text: "المنافذ المشهورة" }], note: "دقيقتان", pageId: "791381s-m39-l08-p02" },
-                { id: "i9", text: [{ text: "أوضاع Cisco CLI" }], note: "3 دقائق", pageId: "791381s-m39-l08-p06" },
+                { id: "i9", text: [{ text: "أوضاع Cisco CLI" }], note: "4 دقائق", pageId: "791381s-m39-l08-p06" },
               ],
             },
             {
@@ -103,25 +103,25 @@ const content: ContentModule = {
           id: "791381s-m42-l01-p04", title: "مسار ساعة واحدة", order: 4, revision: true, source: src(4, 93),
           blocks: [
             {
-              id: "m42-l01-p04-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الأعداد والعناوين (14 دقيقة)", items: [
+              id: "m42-l01-p04-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الأعداد والعناوين (15 دقيقة)", items: [
                 { id: "i1", text: [{ text: "الأعداد والتحويل" }], note: "دقيقتان", pageId: "791381s-m39-l01-p02" },
                 { id: "i2", text: [{ text: "عناوين IP" }], note: "دقيقتان", pageId: "791381s-m39-l01-p03" },
-                { id: "i3", text: [{ text: "الفئات والقناع و CIDR" }], note: "دقيقتان", pageId: "791381s-m39-l01-p04" },
+                { id: "i3", text: [{ text: "الفئات والقناع و CIDR" }], note: "3 دقائق", pageId: "791381s-m39-l01-p04" },
                 { id: "i4", text: [{ text: "حوّل واحسب" }], note: "8 دقائق", pageId: "791381s-m41-l06-p01" },
               ],
             },
             {
-              id: "m42-l01-p04-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الطبقات والبروتوكولات (7 دقائق)", items: [
-                { id: "i1", text: [{ text: "نموذج OSI ونموذج TCP/IP" }], note: "دقيقتان", pageId: "791381s-m39-l03-p01" },
+              id: "m42-l01-p04-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الطبقات والبروتوكولات (8 دقائق)", items: [
+                { id: "i1", text: [{ text: "نموذج OSI ونموذج TCP/IP" }], note: "3 دقائق", pageId: "791381s-m39-l03-p01" },
                 { id: "i2", text: [{ text: "بطاقات البروتوكولات والمنافذ" }], note: "5 دقائق", pageId: "791381s-m41-l01-p02" },
               ],
             },
             {
-              id: "m42-l01-p04-l3", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "السويتش (12 دقيقة)", items: [
+              id: "m42-l01-p04-l3", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "السويتش (13 دقيقة)", items: [
                 { id: "i1", text: [{ text: "الشبكات الافتراضية VLAN" }], note: "3 دقائق", pageId: "791381s-m39-l04-p02" },
                 { id: "i2", text: [{ text: "بروتوكول VTP" }], note: "دقيقتان", pageId: "791381s-m39-l04-p04" },
                 { id: "i3", text: [{ text: "الـ Trunk و Router on a Stick" }], note: "3 دقائق", pageId: "791381s-m39-l04-p05" },
-                { id: "i4", text: [{ text: "أين الخطأ؟ السويتش" }], note: "4 دقائق", pageId: "791381s-m41-l03-p01" },
+                { id: "i4", text: [{ text: "أين الخطأ؟ السويتش" }], note: "5 دقائق", pageId: "791381s-m41-l03-p01" },
               ],
             },
             {
@@ -159,19 +159,19 @@ const content: ContentModule = {
               id: "m42-l02-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "في كل وحدة: اقرأ البطاقة، ثم حلّ تدريبات الوحدة. إذا أخطأت كثيرًا، افتح دروس الوحدة قبل أن تتابع. جلسة واحدة في اليوم تكفي." }],
             },
             {
-              id: "m42-l02-p01-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 1: الأعداد والعناوين (63 دقيقة)", items: [
+              id: "m42-l02-p01-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 1: الأعداد والعناوين (64 دقيقة)", items: [
                 { id: "i1", text: [{ text: "بطاقة: أساسيات الشبكات" }], note: "دقيقتان", pageId: "791381s-m39-l01-p01" },
                 { id: "i2", text: [{ text: "تدريبات الوحدة 1" }], note: "14 دقيقة", pageId: "791381s-m01-l02-p01" },
                 { id: "i3", text: [{ text: "بطاقة: الأعداد والتحويل" }], note: "دقيقتان", pageId: "791381s-m39-l01-p02" },
                 { id: "i4", text: [{ text: "تدريبات الوحدة 2" }], note: "14 دقيقة", pageId: "791381s-m02-l02-p01" },
                 { id: "i5", text: [{ text: "بطاقة: عناوين IP" }], note: "دقيقتان", pageId: "791381s-m39-l01-p03" },
                 { id: "i6", text: [{ text: "تدريبات الوحدة 3" }], note: "14 دقيقة", pageId: "791381s-m03-l02-p01" },
-                { id: "i7", text: [{ text: "بطاقة: الفئات والقناع و CIDR" }], note: "دقيقتان", pageId: "791381s-m39-l01-p04" },
+                { id: "i7", text: [{ text: "بطاقة: الفئات والقناع و CIDR" }], note: "3 دقائق", pageId: "791381s-m39-l01-p04" },
                 { id: "i8", text: [{ text: "تدريبات الوحدة 4" }], note: "13 دقيقة", pageId: "791381s-m04-l02-p01" },
               ],
             },
             {
-              id: "m42-l02-p01-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 2: الأجهزة والطبقات (73 دقيقة)", items: [
+              id: "m42-l02-p01-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 2: الأجهزة والطبقات (74 دقيقة)", items: [
                 { id: "i1", text: [{ text: "بطاقة: أجهزة الشبكات" }], note: "دقيقتان", pageId: "791381s-m39-l02-p01" },
                 { id: "i2", text: [{ text: "تدريبات الوحدة 5" }], note: "14 دقيقة", pageId: "791381s-m05-l02-p01" },
                 { id: "i3", text: [{ text: "بطاقة: أشكال التوصيل" }], note: "دقيقتان", pageId: "791381s-m39-l02-p02" },
@@ -180,7 +180,7 @@ const content: ContentModule = {
                 { id: "i6", text: [{ text: "تدريبات الوحدة 7" }], note: "12 دقيقة", pageId: "791381s-m07-l02-p01" },
                 { id: "i7", text: [{ text: "بطاقة: أنواع الرسائل" }], note: "دقيقتان", pageId: "791381s-m39-l02-p04" },
                 { id: "i8", text: [{ text: "تدريبات الوحدة 8" }], note: "12 دقيقة", pageId: "791381s-m08-l02-p01" },
-                { id: "i9", text: [{ text: "بطاقة: OSI و TCP/IP" }], note: "دقيقتان", pageId: "791381s-m39-l03-p01" },
+                { id: "i9", text: [{ text: "بطاقة: OSI و TCP/IP" }], note: "3 دقائق", pageId: "791381s-m39-l03-p01" },
                 { id: "i10", text: [{ text: "تدريبات الوحدة 9" }], note: "14 دقيقة", pageId: "791381s-m09-l02-p01" },
               ],
             },
@@ -263,28 +263,30 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m42-l02-p03-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 8: OSPF و EIGRP و ACL (44 دقيقة)", items: [
+              id: "m42-l02-p03-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 8: OSPF و EIGRP و ACL (45 دقيقة)", items: [
                 { id: "i1", text: [{ text: "بطاقة: OSPF" }], note: "دقيقتان", pageId: "791381s-m39-l06-p03" },
                 { id: "i2", text: [{ text: "تدريبات الوحدة 28" }], note: "12 دقيقة", pageId: "791381s-m28-l02-p01" },
-                { id: "i3", text: [{ text: "بطاقة: EIGRP وجدول التوجيه" }], note: "دقيقتان", pageId: "791381s-m39-l06-p04" },
+                { id: "i3", text: [{ text: "بطاقة: EIGRP وجدول التوجيه" }], note: "3 دقائق", pageId: "791381s-m39-l06-p04" },
                 { id: "i4", text: [{ text: "تدريبات الوحدة 29" }], note: "12 دقيقة", pageId: "791381s-m29-l02-p01" },
                 { id: "i5", text: [{ text: "بطاقة: ACL" }], note: "3 دقائق", pageId: "791381s-m39-l06-p05" },
                 { id: "i6", text: [{ text: "تدريبات الوحدة 30" }], note: "13 دقيقة", pageId: "791381s-m30-l02-p01" },
               ],
             },
             {
-              id: "m42-l02-p03-l3", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "إضافة لمن يريد: مختبر (26 دقيقة)", items: [
-                { id: "i1", text: [{ text: "ابنِ الشبكة: ثلاثة راوترات مع OSPF" }], note: "26 دقيقة", pageId: "791381s-m38-l01-p02" },
+              id: "m42-l02-p03-l3", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "إضافة لمن يريد: مختبر (27 دقيقة)", items: [
+                { id: "i1", text: [{ text: "ابنِ الشبكة: ثلاثة راوترات مع OSPF" }], note: "27 دقيقة", pageId: "791381s-m38-l01-p02" },
               ],
             },
             {
-              id: "m42-l02-p03-l4", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 9: تلخيص واختبار (52 دقيقة)", items: [
+              id: "m42-l02-p03-l4", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 9: تلخيص واختبار (65 دقيقة)", items: [
                 { id: "i1", text: [{ text: "تدريبات الوحدة 36: الخدمات والأوامر" }], note: "26 دقيقة", pageId: "791381s-m36-l02-p01" },
                 { id: "i2", text: [{ text: "حساب الشبكة خطوة بخطوة" }], note: "5 دقائق", pageId: "791381s-m42-l05-p02" },
                 { id: "i3", text: [{ text: "تحدٍّ 1: أساسيات" }], note: "6 دقائق", pageId: "791381s-m41-l07-p01" },
                 { id: "i4", text: [{ text: "تحدٍّ 2: السويتش والخدمات" }], note: "6 دقائق", pageId: "791381s-m41-l07-p02" },
                 { id: "i5", text: [{ text: "تحدٍّ 3: التوجيه والأمان" }], note: "6 دقائق", pageId: "791381s-m41-l07-p03" },
-                { id: "i6", text: [{ text: "الأخطاء الشائعة: الأوامر" }], note: "3 دقائق", pageId: "791381s-m42-l04-p02" },
+                { id: "i6", text: [{ text: "أسئلة بجروت: أساسيات وأجهزة" }], note: "8 دقائق", pageId: "791381s-m41-l08-p01" },
+                { id: "i7", text: [{ text: "أسئلة بجروت: اقرأ الرسم والإعدادات" }], note: "5 دقائق", pageId: "791381s-m41-l08-p02" },
+                { id: "i8", text: [{ text: "الأخطاء الشائعة: الأوامر" }], note: "3 دقائق", pageId: "791381s-m42-l04-p02" },
               ],
             },
             {
@@ -310,11 +312,11 @@ const content: ContentModule = {
               id: "m42-l03-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "هذا المسار طويل. اقسمه إلى جلستين: اليوم القراءة، وغدًا التدريب." }],
             },
             {
-              id: "m42-l03-p01-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اليوم الأول: اقرأ واكتب بيدك (49 دقيقة)", items: [
-                { id: "i1", text: [{ text: "أوضاع CLI" }], note: "3 دقائق", pageId: "791381s-m39-l08-p06" },
+              id: "m42-l03-p01-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اليوم الأول: اقرأ واكتب بيدك (51 دقيقة)", items: [
+                { id: "i1", text: [{ text: "أوضاع CLI" }], note: "4 دقائق", pageId: "791381s-m39-l08-p06" },
                 { id: "i2", text: [{ text: "الإعداد الأساسي" }], note: "دقيقتان", pageId: "791381s-m40-l02-p01" },
                 { id: "i3", text: [{ text: "حماية الجهاز" }], note: "3 دقائق", pageId: "791381s-m40-l02-p02" },
-                { id: "i4", text: [{ text: "الدخول الآمن SSH" }], note: "3 دقائق", pageId: "791381s-m40-l02-p03" },
+                { id: "i4", text: [{ text: "الدخول الآمن SSH" }], note: "4 دقائق", pageId: "791381s-m40-l02-p03" },
                 { id: "i5", text: [{ text: "حماية المنافذ Port Security" }], note: "3 دقائق", pageId: "791381s-m40-l02-p04" },
                 { id: "i6", text: [{ text: "شبكات VLAN" }], note: "3 دقائق", pageId: "791381s-m40-l03-p01" },
                 { id: "i7", text: [{ text: "الـ Trunk" }], note: "3 دقائق", pageId: "791381s-m40-l03-p02" },
@@ -331,13 +333,14 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m42-l03-p01-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اليوم الثاني: تدرّب (47 دقيقة)", items: [
+              id: "m42-l03-p01-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اليوم الثاني: تدرّب (51 دقيقة)", items: [
                 { id: "i1", text: [{ text: "بطاقات: ما الأمر؟" }], note: "4 دقائق", pageId: "791381s-m41-l01-p06" },
                 { id: "i2", text: [{ text: "أكمل: أوامر السويتش" }], note: "6 دقائق", pageId: "791381s-m41-l02-p01" },
                 { id: "i3", text: [{ text: "أكمل: أوامر الراوتر" }], note: "6 دقائق", pageId: "791381s-m41-l02-p02" },
                 { id: "i4", text: [{ text: "أكمل: الخدمات والحماية" }], note: "5 دقائق", pageId: "791381s-m41-l02-p03" },
-                { id: "i5", text: [{ text: "أين الخطأ؟ الراوتر" }], note: "5 دقائق", pageId: "791381s-m41-l03-p02" },
-                { id: "i6", text: [{ text: "ابنِ الشبكة: VLAN على سويتشين" }], note: "21 دقيقة", pageId: "791381s-m37-l01-p01" },
+                { id: "i5", text: [{ text: "اكتب الإعداد كاملًا على ورقة" }], note: "4 دقائق", pageId: "791381s-m41-l02-p04" },
+                { id: "i6", text: [{ text: "أين الخطأ؟ الراوتر" }], note: "5 دقائق", pageId: "791381s-m41-l03-p02" },
+                { id: "i7", text: [{ text: "ابنِ الشبكة: VLAN على سويتشين" }], note: "21 دقيقة", pageId: "791381s-m37-l01-p01" },
               ],
             },
             {
@@ -360,11 +363,12 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m42-l03-p02-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "تدرّب (39 دقيقة)", items: [
+              id: "m42-l03-p02-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "تدرّب (48 دقيقة)", items: [
                 { id: "i1", text: [{ text: "حوّل واحسب" }], note: "8 دقائق", pageId: "791381s-m41-l06-p01" },
-                { id: "i2", text: [{ text: "أين الخطأ؟ عنوان الحاسوب" }], note: "4 دقائق", pageId: "791381s-m41-l03-p03" },
-                { id: "i3", text: [{ text: "تدريبات الوحدة 2" }], note: "14 دقيقة", pageId: "791381s-m02-l02-p01" },
-                { id: "i4", text: [{ text: "تدريبات الوحدة 4" }], note: "13 دقيقة", pageId: "791381s-m04-l02-p01" },
+                { id: "i2", text: [{ text: "حسابات من نوع البجروت" }], note: "9 دقائق", pageId: "791381s-m41-l06-p02" },
+                { id: "i3", text: [{ text: "أين الخطأ؟ عنوان الحاسوب" }], note: "4 دقائق", pageId: "791381s-m41-l03-p03" },
+                { id: "i4", text: [{ text: "تدريبات الوحدة 2" }], note: "14 دقيقة", pageId: "791381s-m02-l02-p01" },
+                { id: "i5", text: [{ text: "تدريبات الوحدة 4" }], note: "13 دقيقة", pageId: "791381s-m04-l02-p01" },
               ],
             },
             {
@@ -386,8 +390,8 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m42-l03-p03-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اكتشف الخطأ بنفسك (18 دقيقة)", items: [
-                { id: "i1", text: [{ text: "أين الخطأ؟ السويتش" }], note: "4 دقائق", pageId: "791381s-m41-l03-p01" },
+              id: "m42-l03-p03-l2", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اكتشف الخطأ بنفسك (19 دقيقة)", items: [
+                { id: "i1", text: [{ text: "أين الخطأ؟ السويتش" }], note: "5 دقائق", pageId: "791381s-m41-l03-p01" },
                 { id: "i2", text: [{ text: "أين الخطأ؟ الراوتر" }], note: "5 دقائق", pageId: "791381s-m41-l03-p02" },
                 { id: "i3", text: [{ text: "أين الخطأ؟ عنوان الحاسوب" }], note: "4 دقائق", pageId: "791381s-m41-l03-p03" },
                 { id: "i4", text: [{ text: "ماذا سيحدث؟" }], note: "5 دقائق", pageId: "791381s-m41-l04-p02" },
@@ -740,7 +744,7 @@ const content: ContentModule = {
                 { id: "u27", term: "27. مفاهيم التوجيه Routing", text: [{ text: "الدرس:", style: "strong" }, { text: " «Static Route — التوجيه الثابت» و «Administrative Distance و METRIC». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2021 — موعد العاجزين: السؤال 3 د، ثم بجروت صيف 2021: السؤال 6 ج." }], pageId: "791381s-m39-l06-p02" },
                 { id: "u28", term: "28. بروتوكول OSPF", text: [{ text: "الدرس:", style: "strong" }, { text: " «OSPF» و «مثال OSPF — تعريفات R1». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2023: السؤال 26، ثم بجروت صيف 2021: السؤال 6 أ." }], pageId: "791381s-m39-l06-p03" },
                 { id: "u29", term: "29. بروتوكول EIGRP وجدول التوجيه", text: [{ text: "الدرس:", style: "strong" }, { text: " «EIGRP» و «show ip route». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2019: السؤال 6 ب، ثم بجروت صيف 2020: السؤال 6." }], pageId: "791381s-m39-l06-p04" },
-                { id: "u30", term: "30. قوائم التحكم ACL", text: [{ text: "الدرس:", style: "strong" }, { text: " «Standard ACL» و «Standard ACL — أمثلة». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف موعد خاص 2022: السؤال 28، ثم بجروت صيف 2024: السؤال 26 ي د." }], pageId: "791381s-m39-l06-p05" },
+                { id: "u30", term: "30. قوائم التحكم ACL", text: [{ text: "الدرس:", style: "strong" }, { text: " «Standard ACL» و «Extended ACL». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف موعد خاص 2022: السؤال 28، ثم بجروت صيف 2024: السؤال 26 ي د." }], pageId: "791381s-m39-l06-p05" },
               ],
             },
             {
@@ -764,10 +768,12 @@ const content: ContentModule = {
             {
               id: "m42-l06-p06-l2", origin: "teacher-enrichment", type: "list", variant: "plain", title: "الوحدات 31–36 تلخّص ما سبق. ارجع إلى صفحات مواضيعها", items: [
                 { id: "i1", text: [{ text: "الأساسيات (31): المواضيع 1–8" }], pageId: "791381s-m42-l06-p01" },
-                { id: "i2", text: [{ text: "النماذج والعنونة (32 و 33): المواضيع 3 و 4 و 9 و 10" }], pageId: "791381s-m42-l06-p02" },
-                { id: "i3", text: [{ text: "التبديل (34): المواضيع 16–19" }], pageId: "791381s-m42-l06-p03" },
-                { id: "i4", text: [{ text: "الخدمات والحماية (35 و 36): المواضيع 21–24" }], pageId: "791381s-m42-l06-p04" },
-                { id: "i5", text: [{ text: "التوجيه (35): المواضيع 27–30" }], pageId: "791381s-m42-l06-p05" },
+                { id: "i2", text: [{ text: "النماذج والمصافحة (32 و 36): المواضيع 9 و 10 و 14" }], pageId: "791381s-m42-l06-p02" },
+                { id: "i3", text: [{ text: "العنونة (33): المواضيع 2 و 3 و 4 و 8" }], pageId: "791381s-m42-l06-p01" },
+                { id: "i4", text: [{ text: "الهجمات وأوامر CMD (35 و 36): المواضيع 11 و 13" }], pageId: "791381s-m42-l06-p02" },
+                { id: "i5", text: [{ text: "التبديل (34): المواضيع 16–19" }], pageId: "791381s-m42-l06-p03" },
+                { id: "i6", text: [{ text: "العنوان IPv6 والخدمات والحماية (33 و 35 و 36): المواضيع 21–24" }], pageId: "791381s-m42-l06-p04" },
+                { id: "i7", text: [{ text: "التوجيه (35): المواضيع 27–30" }], pageId: "791381s-m42-l06-p05" },
               ],
             },
             {

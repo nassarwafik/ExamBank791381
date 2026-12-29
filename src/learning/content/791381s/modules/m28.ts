@@ -296,6 +296,15 @@ const m28: ContentModule = {
             {
               id: "m28-l01-p04-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "في عمود State يجب أن نرى FULL. إذا كان الجدول فارغًا نفحص رقم area، والقناع، وهل الواجهة تعمل." }],
             },
+            {
+              id: "m28-l01-p04-rv2", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "R1# show ip route ospf",
+                "O 192.168.2.0/24 [110/2] via 10.0.0.2",
+              ].join("\n"),
+            },
+            {
+              id: "m28-l01-p04-clar4", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "R1 تعلّم شبكة R2 من OSPF. القيمة 110 هي AD، والقيمة 2 هي Cost." }],
+            },
           ],
         },
       ],

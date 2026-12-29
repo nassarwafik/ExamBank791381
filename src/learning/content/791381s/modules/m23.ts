@@ -163,7 +163,7 @@ const m23: ContentModule = {
             },
             {
               id: "m23-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "القيم الأصلية:", style: "strong" }, { text: " حتى إذا لم نكتب " }, { text: "maximum", style: "code" }, { text: " ولا " }, { text: "violation", style: "code" }, { text: "، يسمح المنفذ بجهاز واحد وتكون العقوبة shutdown. ويجب أن يكون المنفذ Access أولًا، وإلا يرفض السويتش الأمر." }],
+              spans: [{ text: "القيم الأصلية:", style: "strong" }, { text: " حتى إذا لم نكتب " }, { text: "maximum", style: "code" }, { text: " ولا " }, { text: "violation", style: "code" }, { text: "، يسمح المنفذ بجهاز واحد وتكون العقوبة shutdown. ويجب أن يكون المنفذ Access أولًا، وإلا يرفض السويتش الأمر وتظهر الرسالة " }, { text: "Command rejected: FastEthernet0/1 is a dynamic port", style: "code" }, { text: ". الحل: " }, { text: "switchport mode access", style: "code" }, { text: " ثم " }, { text: "switchport port-security", style: "code" }, { text: "." }],
             },
           ],
         },
