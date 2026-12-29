@@ -131,7 +131,28 @@ const m06: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى."
+                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى. "
+                },
+                {
+                  "text": "كلمات مختلفة لنفس الشيء:",
+                  "style": "strong"
+                },
+                {
+                  "text": " «الحلقة» أو «العقدة» في الامتحانات هي "
+                },
+                {
+                  "text": "الخلية",
+                  "style": "strong"
+                },
+                {
+                  "text": " في كتاب مبنى المعطيات، و«تعقيد زمن التشغيل» هو "
+                },
+                {
+                  "text": "درجة النجاعة",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -258,6 +279,13 @@ const m06: ContentModule = {
                   "text": " (الشجرة الثنائيّة: "
                 },
                 {
+                  "text": "GetValue",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
                   "text": "GetLeft",
                   "dir": "ltr"
                 },
@@ -266,6 +294,20 @@ const m06: ContentModule = {
                 },
                 {
                   "text": "GetRight",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetLeft",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetRight",
                   "dir": "ltr"
                 },
                 {
@@ -513,7 +555,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "الدَّوْر لا يجب الحفاظ عليه. أيّ طريقة صحيحة؟",
+                "prompt": "لا حاجة للحفاظ على الدَّوْر. أيّ طريقة صحيحة؟",
                 "options": [
                   {
                     "id": "o1",
@@ -530,11 +572,11 @@ const m06: ContentModule = {
                   },
                   {
                     "id": "o4",
-                    "text": "د. نعدّ عناصر الدَّوْر ونطرح منها عدد الرموز المتكرّرة"
+                    "text": "د. نعدّ عناصر الدَّوْر، ونطرح 1 عن كل رمز يظهر أكثر من مرّة"
                   }
                 ],
                 "feedback": {
-                  "explanation": "ظهورات نفس الرمز قد تكون بعيدة عن بعضها (7 في الأماكن 1 و 3 و 7)، فلا تكفي مقارنة الجيران.\nإذا أعدنا ظهورات x الأخرى إلى الدَّوْر، فسنُخرج x مرّة ثانية لاحقًا، ونجد أنّه لم يبقَ له ظهور آخر، فنعدّه منفردًا خطأً.\nلذلك نحذف كل ظهورات x عندما نفحصه، فيُفحص كل رمز مرّة واحدة فقط."
+                  "explanation": "ظهورات نفس الرمز قد تكون بعيدة عن بعضها (7 في الأماكن 1 و 3 و 7)، فلا تكفي مقارنة الجيران.\nإذا أعدنا ظهورات x الأخرى إلى الدَّوْر، فسنُخرج x مرّة ثانية لاحقًا، ونجد أنّه لم يبقَ له ظهور آخر، فنعدّه منفردًا خطأً.\nلذلك نحذف كل ظهورات x عندما نفحصه، فيُفحص كل رمز مرّة واحدة فقط.\nولا يكفي أن نطرح 1 عن كل رمز متكرّر: في المثال ⁦8 − 2 = 6⁩، والجواب الصحيح 3."
                 }
               },
               "origin": "teacher-enrichment"
@@ -637,7 +679,7 @@ const m06: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// CountSingles: عدد الرموز التي تظهر في الدَّوْر مرّة واحدة بالضبط (الدَّوْر لا يُحفظ)\nstatic int CountSingles(Queue<int> q)\n{\n    int singles = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        int same = 0;                       // ظهورات أخرى لـ x\n        Queue<int> temp = new Queue<int>();\n        while (!q.IsEmpty())\n        {\n            int y = q.Remove();\n            if (y == x)\n                same++;                     // نحذفها: لا نُعيدها\n            else\n                temp.Insert(y);\n        }\n        while (!temp.IsEmpty())\n            q.Insert(temp.Remove());\n        if (same == 0)\n            singles++;\n    }\n    return singles;\n}\n\nstatic Queue<int> Make(int[] values)\n{\n    Queue<int> q = new Queue<int>();\n    foreach (int v in values)\n        q.Insert(v);\n    return q;\n}\n\nstatic void Main()\n{\n    Queue<int> q = Make(new int[] { 7, 2, 7, 5, 9, 2, 7, 4 });\n    Console.WriteLine(\"q = \" + q);\n    Console.WriteLine(\"CountSingles(q) = \" + CountSingles(q));\n    Console.WriteLine(\"CountSingles([3,3,8,1,8]) = \" + CountSingles(Make(new int[] { 3, 3, 8, 1, 8 })));\n}",
+              "code": "// CountSingles: عدد الرموز التي تظهر في الدَّوْر مرّة واحدة بالضبط (الدَّوْر يفرغ في النهاية)\npublic static int CountSingles(Queue<int> q)\n{\n    int singles = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        int same = 0;                       // ظهورات أخرى لـ x\n        Queue<int> temp = new Queue<int>();\n        while (!q.IsEmpty())\n        {\n            int y = q.Remove();\n            if (y == x)\n                same++;                     // نحذفها: لا نُعيدها\n            else\n                temp.Insert(y);\n        }\n        while (!temp.IsEmpty())\n            q.Insert(temp.Remove());\n        if (same == 0)\n            singles++;\n    }\n    return singles;\n}\n\nstatic Queue<int> Make(int[] values)\n{\n    Queue<int> q = new Queue<int>();\n    foreach (int v in values)\n        q.Insert(v);\n    return q;\n}\n\nstatic void Main()\n{\n    Queue<int> q = Make(new int[] { 7, 2, 7, 5, 9, 2, 7, 4 });\n    Console.WriteLine(\"q = \" + q);\n    Console.WriteLine(\"CountSingles(q) = \" + CountSingles(q));\n    Console.WriteLine(\"CountSingles([3,3,8,1,8]) = \" + CountSingles(Make(new int[] { 3, 3, 8, 1, 8 })));\n}",
               "origin": "teacher-enrichment"
             }
           ]
@@ -750,7 +792,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "(1) ماذا تُعيد ⁦What(lst, 6)⁩؟",
+                "prompt": "(أ 1) ماذا تُعيد ⁦What(lst, 6)⁩؟",
                 "answer": "5",
                 "feedback": {
                   "explanation": "الحلقة 3 ليست 6، فتستدعي What لما بعدها، وكذلك 8 و 5 و 3.\nالحلقة الخامسة قيمتها 6: تُعيد 1 (ولا تستمرّ).\nفي الرجوع: الحلقة 3 (الرابعة) تُعيد ⁦1 + 1 = 2⁩، الحلقة 5 تُعيد 3، الحلقة 8 تُعيد 4، الحلقة 3 (الأولى) تُعيد 5."
@@ -778,7 +820,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(2) ماذا تفعل العمليّة ⁦What(lst, x)⁩؟",
+                "prompt": "(أ 2) ماذا تفعل العمليّة ⁦What(lst, x)⁩؟",
                 "options": [
                   {
                     "id": "o1",
@@ -810,7 +852,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(3) ما هي تعقيدات العمليّة ⁦What⁩ لسلسلة فيها ⁦n⁩ حلقات؟",
+                "prompt": "(أ 3) ما هي تعقيدات العمليّة ⁦What⁩ لسلسلة فيها ⁦n⁩ حلقات؟",
                 "options": [
                   {
                     "id": "o1",
@@ -916,7 +958,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "(1) ماذا تُعيد ⁦Guess(lst)⁩؟",
+                "prompt": "(ب 1) ماذا تُعيد ⁦Guess(lst)⁩؟",
                 "answer": "2",
                 "feedback": {
                   "explanation": "لكل حلقة، d هو بُعد الظهور التالي لنفس القيمة، أو 0 إذا لم تظهر القيمة بعدها.\nالحلقة الأولى، وقيمتها 3، تجد 3 التالية بعد 3 أماكن، إذن d يساوي 3.\nالحلقة الثانية، وقيمتها 8، تجد 8 التالية بعد 4 أماكن، إذن d يساوي 4.\nالحلقة الثالثة، وقيمتها 5، تجد 5 التالية بعد 5 أماكن، إذن d يساوي 5.\nالحلقة الرابعة، وقيمتها 3، لا تجد 3 بعدها، إذن d يساوي 0.\nالحلقة الخامسة، وقيمتها 6، تجد 6 التالية بعد مكانين، إذن d يساوي 2.\nالحلقات الثلاث الأخيرة لا تجد قيمتها بعدها، إذن d يساوي 0.\nGuess تُعيد أصغر d ليس 0: ⁦2⁩."
@@ -930,7 +972,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(2) ماذا تفعل العمليّة ⁦Guess⁩؟",
+                "prompt": "(ب 2) ماذا تفعل العمليّة ⁦Guess⁩؟",
                 "options": [
                   {
                     "id": "o1",
@@ -962,7 +1004,7 @@ const m06: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(3) ما هي تعقيدات العمليّة ⁦Guess⁩ لسلسلة فيها ⁦n⁩ حلقات؟",
+                "prompt": "(ب 3) ما هي تعقيدات العمليّة ⁦Guess⁩ لسلسلة فيها ⁦n⁩ حلقات؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1209,7 +1251,7 @@ const m06: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " (عقده ملوّنة بالرماديّ) ينزل يمينًا، ثم يسارًا، ثم يمينًا مرّة أخرى – فيه انعطافان. بالمقابل، هذه الشجرة هي «شجرة تعرّج 2» لأنّه لا يوجد فيها مسار فيه أكثر من انعطافين (وبنفس المقدار هي أيضًا «شجرة تعرّج 3»، و«شجرة تعرّج 4» وهكذا)."
+                  "text": " (عقده ملوّنة بالرماديّ) ينزل يمينًا، ثم يسارًا، ثم يمينًا مرّة أخرى – فيه انعطافان. بالمقابل، هذه الشجرة هي «شجرة تعرّج 2» لأنّه لا يوجد فيها مسار فيه أكثر من انعطافين (وبالطريقة نفسها هي أيضًا «شجرة تعرّج 3»، و«شجرة تعرّج 4» وهكذا)."
                 }
               ],
               "origin": "book"
@@ -1374,7 +1416,7 @@ const m06: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "العمليّة المساعدة تزور كل عقدة مرّة واحدة، وتعرف في كل عقدة اتّجاه الضلع الذي وصلنا به إليها وعدد الانعطافات حتى الآن.\nفي كل زيارة عمل ثابت، إذن ⁦O(n)⁩."
+                  "explanation": "العمليّة المساعدة تزور كل عقدة مرّة واحدة. تتلقّى اتّجاه الضلع الذي وصلنا به إلى العقدة، وتُعيد أكبر عدد انعطافات في مسار من هذه العقدة إلى ورقة.\nفي كل زيارة عمل ثابت، إذن ⁦O(n)⁩."
                 }
               },
               "origin": "teacher-enrichment"

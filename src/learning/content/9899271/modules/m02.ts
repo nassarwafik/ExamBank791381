@@ -124,7 +124,28 @@ const m02: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى."
+                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى. "
+                },
+                {
+                  "text": "كلمات مختلفة لنفس الشيء:",
+                  "style": "strong"
+                },
+                {
+                  "text": " «الحلقة» أو «العقدة» في الامتحانات هي "
+                },
+                {
+                  "text": "الخلية",
+                  "style": "strong"
+                },
+                {
+                  "text": " في كتاب مبنى المعطيات، و«تعقيد زمن التشغيل» هو "
+                },
+                {
+                  "text": "درجة النجاعة",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -251,6 +272,13 @@ const m02: ContentModule = {
                   "text": " (الشجرة الثنائيّة: "
                 },
                 {
+                  "text": "GetValue",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
                   "text": "GetLeft",
                   "dir": "ltr"
                 },
@@ -259,6 +287,20 @@ const m02: ContentModule = {
                 },
                 {
                   "text": "GetRight",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetLeft",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetRight",
                   "dir": "ltr"
                 },
                 {
@@ -509,7 +551,7 @@ const m02: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "نبني ⁦CreateUnion⁩ هكذا: نمرّ على كل أعداد ⁦lst1⁩ ثم على كل أعداد ⁦lst2⁩، ولكل عدد نفحص (بالمرور على القائمة الجديدة) هل هو موجود فيها، وإذا لم يكن نضيفه. في ⁦lst1⁩ توجد ⁦n⁩ حلقات وفي ⁦lst2⁩ توجد ⁦m⁩ حلقات. ما تعقيد العمليّة؟",
+                "prompt": "نبني ⁦CreateUnion⁩ هكذا: نمرّ على كل أعداد ⁦lst1⁩ ثم على كل أعداد ⁦lst2⁩، ولكل عدد نفحص (بالمرور على القائمة الجديدة) هل هو موجود فيها، وإذا لم يكن نضيفه. في ⁦lst1⁩ توجد ⁦n⁩ حلقات وفي ⁦lst2⁩ توجد ⁦m⁩ حلقات. ما تعقيد العمليّة في أسوأ الحالات، عندما تكون كل الأعداد مختلفة؟",
                 "options": [
                   {
                     "id": "o1",
@@ -551,7 +593,16 @@ const m02: ContentModule = {
                   "→ null",
                   "-> null",
                   "lst3 = null",
-                  "null (قائمة فارغة)"
+                  "null (قائمة فارغة)",
+                  "القائمة الفارغة",
+                  "قائمه فارغه",
+                  "قائمة فارغه",
+                  "سلسلة فارغة",
+                  "السلسلة الفارغة",
+                  "lst3→null",
+                  "lst3 -> null",
+                  "تعيد null",
+                  "تُعيد null"
                 ],
                 "feedback": {
                   "explanation": "لا يوجد أيّ عدد يظهر في القائمتين معًا، فحسب نصّ السؤال تُعاد قائمة فارغة.\nالقائمة الفارغة في ⁦C#⁩ هي توجيه null (لا توجد ولا حلقة)."
@@ -1769,7 +1820,7 @@ const m02: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public static bool Sod(BinNode<int> root, int num)\n{\n    if (root == null)\n        return false;\n    if (root.GetValue() == num)\n        return true;\n    return Sod(root.GetLeft(), num) || Sod(root.GetRight(), num);\n}\n\npublic static int Secret(BinNode<int> root, int x)\n{\n    if (!Sod(root, x))\n        return 0;                                   // لا يوجد x في هذه الشجرة الجزئيّة\n    if ((root.GetLeft() != null && root.GetLeft().GetValue() == x) ||\n        (root.GetRight() != null && root.GetRight().GetValue() == x))\n    {\n        return root.GetValue() + Secret(root.GetLeft(), x) +\n                                 Secret(root.GetRight(), x);   // هذه الحلقة أب لحلقة قيمتها x\n    }\n    return Secret(root.GetLeft(), x) + Secret(root.GetRight(), x);\n}\n\nstatic void Main()\n{\n    // بناء الشجرة التي في الامتحان\n    BinNode<int> n15a = new BinNode<int>(new BinNode<int>(15), 10, null);                  // 10 وابنه الأيسر 15\n    BinNode<int> n15b = new BinNode<int>(new BinNode<int>(10), 15, new BinNode<int>(5));   // 15 وابناه 10 و 5\n    BinNode<int> n20 = new BinNode<int>(n15a, 20, n15b);\n    BinNode<int> n25 = new BinNode<int>(null, 25, new BinNode<int>(15));\n    BinNode<int> root = new BinNode<int>(n20, 50, n25);\n\n    Console.WriteLine(\"Sod(root, 25) = \" + Sod(root, 25));\n    Console.WriteLine(\"Sod(root, 30) = \" + Sod(root, 30));\n    Console.WriteLine(\"Secret(root, 10) = \" + Secret(root, 10));\n    Console.WriteLine(\"Secret(root, 5)  = \" + Secret(root, 5));\n    Console.WriteLine(\"Secret(root, 20) = \" + Secret(root, 20));\n    Console.WriteLine(\"Secret(root, 25) = \" + Secret(root, 25));\n    Console.WriteLine(\"Secret(root, 15) = \" + Secret(root, 15));\n    Console.WriteLine(\"Secret(root, 50) = \" + Secret(root, 50));\n}",
+              "code": "public static bool Sod(BinNode<int> root, int num)\n{\n    if (root == null)\n        return false;\n    if (root.GetValue() == num)\n        return true;\n    return Sod(root.GetLeft(), num) || Sod(root.GetRight(), num);\n}\n\npublic static int Secret(BinNode<int> root, int x)\n{\n    if (!Sod(root, x))\n        return 0;                                   // لا يوجد x في هذه الشجرة الجزئيّة\n    if ((root.GetLeft() != null && root.GetLeft().GetValue() == x) ||\n        (root.GetRight() != null && root.GetRight().GetValue() == x))\n    {\n        return root.GetValue() + Secret(root.GetLeft(), x) +\n                                 Secret(root.GetRight(), x);   // هذه الحلقة أب لحلقة قيمتها x\n    }\n    return Secret(root.GetLeft(), x) + Secret(root.GetRight(), x);\n}\n\nstatic void Main()\n{\n    // بناء الشجرة التي في الامتحان\n    BinNode<int> n10 = new BinNode<int>(new BinNode<int>(15), 10, null);                  // 10 وابنه الأيسر 15\n    BinNode<int> n15 = new BinNode<int>(new BinNode<int>(10), 15, new BinNode<int>(5));   // 15 وابناه 10 و 5\n    BinNode<int> n20 = new BinNode<int>(n10, 20, n15);\n    BinNode<int> n25 = new BinNode<int>(null, 25, new BinNode<int>(15));\n    BinNode<int> root = new BinNode<int>(n20, 50, n25);\n\n    Console.WriteLine(\"Sod(root, 25) = \" + Sod(root, 25));\n    Console.WriteLine(\"Sod(root, 30) = \" + Sod(root, 30));\n    Console.WriteLine(\"Secret(root, 10) = \" + Secret(root, 10));\n    Console.WriteLine(\"Secret(root, 5)  = \" + Secret(root, 5));\n    Console.WriteLine(\"Secret(root, 20) = \" + Secret(root, 20));\n    Console.WriteLine(\"Secret(root, 25) = \" + Secret(root, 25));\n    Console.WriteLine(\"Secret(root, 15) = \" + Secret(root, 15));\n    Console.WriteLine(\"Secret(root, 50) = \" + Secret(root, 50));\n}",
               "origin": "teacher-enrichment"
             }
           ]

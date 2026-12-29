@@ -131,7 +131,28 @@ const m05: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى."
+                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى. "
+                },
+                {
+                  "text": "كلمات مختلفة لنفس الشيء:",
+                  "style": "strong"
+                },
+                {
+                  "text": " «الحلقة» أو «العقدة» في الامتحانات هي "
+                },
+                {
+                  "text": "الخلية",
+                  "style": "strong"
+                },
+                {
+                  "text": " في كتاب مبنى المعطيات، و«تعقيد زمن التشغيل» هو "
+                },
+                {
+                  "text": "درجة النجاعة",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -258,6 +279,13 @@ const m05: ContentModule = {
                   "text": " (الشجرة الثنائيّة: "
                 },
                 {
+                  "text": "GetValue",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
                   "text": "GetLeft",
                   "dir": "ltr"
                 },
@@ -266,6 +294,20 @@ const m05: ContentModule = {
                 },
                 {
                   "text": "GetRight",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetLeft",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetRight",
                   "dir": "ltr"
                 },
                 {
@@ -679,10 +721,18 @@ const m05: ContentModule = {
                   "30,7",
                   "30 7",
                   "[7,30]",
-                  "[30,7]"
+                  "[30,7]",
+                  "7، 30",
+                  "7،30",
+                  "30، 7",
+                  "30،7",
+                  "7 و 30",
+                  "7 و30",
+                  "30 و 7",
+                  "30 و7"
                 ],
                 "feedback": {
-                  "explanation": "المحطّة 7 قيست الآن 14، 14، 3: الفجوة ⁦14 − 3 = 11⁩. المحطّة 12: 7 كما كانت. المحطّة 30: 11.\nالمعدّل ⁦(11 + 7 + 11) / 3 = 29/3⁩، أي تقريبًا 9.67.\nالفجوات الأكبر من المعدّل: 11 (المحطّة 7) و 11 (المحطّة 30). أمّا فجوة المحطّة 12، وهي 7، فليست أكبر.\nالترتيب لا يهمّ."
+                  "explanation": "المحطّة 7 قيست الآن 14، 14، 3: الفجوة ⁦14 − 3 = 11⁩. المحطّة 12: 7 كما كانت. المحطّة 30: 11.\nالمعدّل ⁦(11 + 7 + 11) / 3 = 29/3⁩، أي تقريبًا 9.67.\nالفجوات الأكبر من المعدّل: 11 (المحطّة 7) و 11 (المحطّة 30). أمّا فجوة المحطّة 12، وهي 7، فليست أكبر.\nالترتيب لا يهمّ: 30 ثم 7 جواب صحيح أيضًا."
                 }
               },
               "origin": "teacher-enrichment"
@@ -903,7 +953,7 @@ const m05: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "public class Reading\n{\n    private int station;\n    private int temp;\n    public Reading(int station, int temp) { this.station = station; this.temp = temp; }\n    public int GetStation() { return station; }\n    public int GetTemp() { return temp; }\n    public void SetStation(int station) { this.station = station; }\n    public void SetTemp(int temp) { this.temp = temp; }\n    public override string ToString() { return \"(\" + station + \", \" + temp + \")\"; }\n}\n\npublic class Program\n{\n    // أ: لكل محطّة كائن واحد: (رقم المحطّة، فجوة الحرارة)\n    public static Queue<Reading> TempGaps(Queue<Reading> qRead)\n    {\n        Queue<Reading> result = new Queue<Reading>();\n        while (!qRead.IsEmpty())\n        {\n            Reading first = qRead.Remove();\n            int st = first.GetStation();\n            int min = first.GetTemp(), max = first.GetTemp();\n            Queue<Reading> rest = new Queue<Reading>();\n            while (!qRead.IsEmpty())\n            {\n                Reading r = qRead.Remove();\n                if (r.GetStation() == st)        // قياس آخر لنفس المحطّة: لا نُعيده\n                {\n                    if (r.GetTemp() < min) min = r.GetTemp();\n                    if (r.GetTemp() > max) max = r.GetTemp();\n                }\n                else\n                    rest.Insert(r);\n            }\n            while (!rest.IsEmpty())              // قياسات المحطّات الأخرى تعود\n                qRead.Insert(rest.Remove());\n            result.Insert(new Reading(st, max - min));\n        }\n        return result;\n    }\n\n    // ب: المحطّات التي فجوتها أكبر من معدّل الفجوات\n    public static Queue<int> Unstable(Queue<Reading> qRead)\n    {\n        Queue<Reading> gaps = TempGaps(qRead);\n        Queue<Reading> temp = new Queue<Reading>();\n        int sum = 0, count = 0;\n        while (!gaps.IsEmpty())\n        {\n            Reading r = gaps.Remove();\n            sum += r.GetTemp();\n            count++;\n            temp.Insert(r);\n        }\n        Queue<int> result = new Queue<int>();\n        while (!temp.IsEmpty())\n        {\n            Reading r = temp.Remove();\n            if (r.GetTemp() * count > sum)       // gap > sum / count بدون كسور\n                result.Insert(r.GetStation());\n        }\n        return result;\n    }\n\n    // دَوْر المثال (الرأس أوّلًا)، وقياس إضافيّ إذا طُلب\n    static Queue<Reading> Example(bool extra)\n    {\n        int[] st = { 7, 12, 30, 7, 12, 30, 12 };\n        int[] tp = { 14, 21, -2, 14, 25, 9, 18 };\n        Queue<Reading> q = new Queue<Reading>();\n        for (int i = 0; i < st.Length; i++)\n            q.Insert(new Reading(st[i], tp[i]));\n        if (extra)\n            q.Insert(new Reading(7, 3));\n        return q;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(\"qRead = \" + Example(false));\n        Console.WriteLine(\"TempGaps = \" + TempGaps(Example(false)));\n        Console.WriteLine(\"Unstable = \" + Unstable(Example(false)));\n        Console.WriteLine(\"مع (7, 3): Unstable = \" + Unstable(Example(true)));\n    }\n}",
+              "code": "public class Reading\n{\n    private int station;\n    private int temp;\n    public Reading(int station, int temp) { this.station = station; this.temp = temp; }\n    public int GetStation() { return station; }\n    public int GetTemp() { return temp; }\n    public void SetStation(int station) { this.station = station; }\n    public void SetTemp(int temp) { this.temp = temp; }\n    public override string ToString() { return \"(\" + station + \", \" + temp + \")\"; }\n}\n\npublic class Program\n{\n    // أ: لكل محطّة كائن واحد: (رقم المحطّة، فجوة الحرارة)؛ الدَّوْر qRead يفرغ\n    public static Queue<Reading> TempGaps(Queue<Reading> qRead)\n    {\n        Queue<Reading> result = new Queue<Reading>();\n        while (!qRead.IsEmpty())\n        {\n            Reading first = qRead.Remove();\n            int st = first.GetStation();\n            int min = first.GetTemp(), max = first.GetTemp();\n            Queue<Reading> rest = new Queue<Reading>();\n            while (!qRead.IsEmpty())\n            {\n                Reading r = qRead.Remove();\n                if (r.GetStation() == st)        // قياس آخر لنفس المحطّة: لا نُعيده\n                {\n                    if (r.GetTemp() < min) min = r.GetTemp();\n                    if (r.GetTemp() > max) max = r.GetTemp();\n                }\n                else\n                    rest.Insert(r);\n            }\n            while (!rest.IsEmpty())              // قياسات المحطّات الأخرى تعود\n                qRead.Insert(rest.Remove());\n            result.Insert(new Reading(st, max - min));\n        }\n        return result;\n    }\n\n    // ب: المحطّات التي فجوتها أكبر من معدّل الفجوات\n    public static Queue<int> Unstable(Queue<Reading> qRead)\n    {\n        Queue<Reading> gaps = TempGaps(qRead);\n        Queue<Reading> temp = new Queue<Reading>();\n        int sum = 0, count = 0;\n        while (!gaps.IsEmpty())\n        {\n            Reading r = gaps.Remove();\n            sum += r.GetTemp();\n            count++;\n            temp.Insert(r);\n        }\n        Queue<int> result = new Queue<int>();\n        while (!temp.IsEmpty())\n        {\n            Reading r = temp.Remove();\n            if (r.GetTemp() * count > sum)       // gap > sum / count بدون كسور\n                result.Insert(r.GetStation());\n        }\n        return result;\n    }\n\n    // دَوْر المثال (الرأس أوّلًا)، وقياس إضافيّ إذا طُلب\n    static Queue<Reading> Example(bool extra)\n    {\n        int[] st = { 7, 12, 30, 7, 12, 30, 12 };\n        int[] tp = { 14, 21, -2, 14, 25, 9, 18 };\n        Queue<Reading> q = new Queue<Reading>();\n        for (int i = 0; i < st.Length; i++)\n            q.Insert(new Reading(st[i], tp[i]));\n        if (extra)\n            q.Insert(new Reading(7, 3));\n        return q;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(\"qRead = \" + Example(false));\n        Console.WriteLine(\"TempGaps = \" + TempGaps(Example(false)));\n        Console.WriteLine(\"Unstable = \" + Unstable(Example(false)));\n        Console.WriteLine(\"مع (7, 3): Unstable = \" + Unstable(Example(true)));\n    }\n}",
               "origin": "teacher-enrichment"
             }
           ]
@@ -1210,7 +1260,7 @@ const m05: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "ملاحظتان: في هذه العمليّة لا يجب الحفاظ على السلسلة "
+                  "text": "ملاحظتان: في هذه العمليّة لا حاجة للحفاظ على السلسلة "
                 },
                 {
                   "text": "lst",
@@ -1744,6 +1794,7 @@ const m05: ContentModule = {
                   "64,16,8,4",
                   "64 16 8 4",
                   "64، 16، 8، 4",
+                  "64،16،8،4",
                   "[64,16,8,4]"
                 ],
                 "feedback": {
@@ -1837,14 +1888,28 @@ const m05: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " ونضاعفه ما دام "
+                  "text": " ونضاعفه ما دام ضعفه أصغر من "
                 },
                 {
-                  "text": "p * 2 < v",
+                  "text": "v",
                   "dir": "ltr"
                 },
                 {
-                  "text": ": هكذا نحصل على أكبر قوّة لـ 2 أصغر من "
+                  "text": " (في البرنامج: "
+                },
+                {
+                  "text": "p < v − p",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، لكي لا نتجاوز مدى "
+                },
+                {
+                  "text": "int",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "). هكذا نحصل على أكبر قوّة لـ 2 أصغر من "
                 },
                 {
                   "text": "v",
@@ -1942,7 +2007,7 @@ const m05: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// IsPowerOfTwo: معطاة في الامتحان، نطبّقها لكي يعمل البرنامج\npublic static bool IsPowerOfTwo(int num)\n{\n    while (num % 2 == 0)\n        num /= 2;\n    return num == 1;\n}\n\n// أ: فصل أكبر قوّة لـ 2 أصغر من قيمة الورقة\npublic static bool SplitPower(BinNode<int> tr)\n{\n    int v = tr.GetValue();\n    if (IsPowerOfTwo(v))\n        return false;\n    int p = 1;\n    while (p * 2 < v)                      // أكبر قوّة لـ 2 أصغر من v\n        p *= 2;\n    tr.SetLeft(new BinNode<int>(p));\n    tr.SetRight(new BinNode<int>(v - p));\n    return true;\n}\n\npublic static void Build(BinNode<int> tr)\n{\n    if (SplitPower(tr))\n    {\n        Build(tr.GetLeft());\n        Build(tr.GetRight());\n    }\n}\n\n// عرض الشجرة: قيمة(أيسر, أيمن)\nstatic string ShowTree(BinNode<int> t)\n{\n    if (t == null)\n        return \"null\";\n    if (!t.HasLeft() && !t.HasRight())\n        return \"\" + t.GetValue();\n    return t.GetValue() + \"(\" + ShowTree(t.GetLeft()) + \", \" + ShowTree(t.GetRight()) + \")\";\n}\n\n// عدد الأوراق\nstatic int Leaves(BinNode<int> t)\n{\n    if (!t.HasLeft() && !t.HasRight())\n        return 1;\n    return Leaves(t.GetLeft()) + Leaves(t.GetRight());\n}\n\nstatic void Main()\n{\n    int[] values = { 100, 6, 8, 50, 1 };\n    foreach (int v in values)\n    {\n        BinNode<int> t = new BinNode<int>(v);\n        bool r = SplitPower(t);\n        Console.WriteLine(\"SplitPower \" + v + \": \" + r + \"  \" + ShowTree(t));\n    }\n    BinNode<int> tr = new BinNode<int>(92);\n    Build(tr);\n    Console.WriteLine(\"Build(92): \" + ShowTree(tr));\n    BinNode<int> big = new BinNode<int>(255);\n    Build(big);\n    Console.WriteLine(\"Build(255): أوراق = \" + Leaves(big));\n}",
+              "code": "// IsPowerOfTwo: معطاة في الامتحان، نطبّقها لكي يعمل البرنامج\npublic static bool IsPowerOfTwo(int num)\n{\n    while (num % 2 == 0)\n        num /= 2;\n    return num == 1;\n}\n\n// أ: فصل أكبر قوّة لـ 2 أصغر من قيمة الورقة\npublic static bool SplitPower(BinNode<int> tr)\n{\n    int v = tr.GetValue();\n    if (IsPowerOfTwo(v))\n        return false;\n    int p = 1;\n    while (p < v - p)                      // ما دام ضعف p أصغر من v (بدون تجاوز مدى int)\n        p *= 2;\n    tr.SetLeft(new BinNode<int>(p));\n    tr.SetRight(new BinNode<int>(v - p));\n    return true;\n}\n\npublic static void Build(BinNode<int> tr)\n{\n    if (SplitPower(tr))\n    {\n        Build(tr.GetLeft());\n        Build(tr.GetRight());\n    }\n}\n\n// عرض الشجرة: قيمة(أيسر, أيمن)\nstatic string ShowTree(BinNode<int> t)\n{\n    if (t == null)\n        return \"null\";\n    if (!t.HasLeft() && !t.HasRight())\n        return \"\" + t.GetValue();\n    return t.GetValue() + \"(\" + ShowTree(t.GetLeft()) + \", \" + ShowTree(t.GetRight()) + \")\";\n}\n\n// عدد الأوراق\nstatic int Leaves(BinNode<int> t)\n{\n    if (!t.HasLeft() && !t.HasRight())\n        return 1;\n    return Leaves(t.GetLeft()) + Leaves(t.GetRight());\n}\n\nstatic void Main()\n{\n    int[] values = { 100, 6, 8, 50, 1, 1500000000 };\n    foreach (int v in values)\n    {\n        BinNode<int> t = new BinNode<int>(v);\n        bool r = SplitPower(t);\n        Console.WriteLine(\"SplitPower \" + v + \": \" + r + \"  \" + ShowTree(t));\n    }\n    BinNode<int> tr = new BinNode<int>(92);\n    Build(tr);\n    Console.WriteLine(\"Build(92): \" + ShowTree(tr));\n    BinNode<int> big = new BinNode<int>(255);\n    Build(big);\n    Console.WriteLine(\"Build(255): أوراق = \" + Leaves(big));\n}",
               "origin": "teacher-enrichment"
             }
           ]

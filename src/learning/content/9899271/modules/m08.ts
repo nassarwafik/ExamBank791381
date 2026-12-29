@@ -131,7 +131,28 @@ const m08: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى."
+                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى. "
+                },
+                {
+                  "text": "كلمات مختلفة لنفس الشيء:",
+                  "style": "strong"
+                },
+                {
+                  "text": " «الحلقة» أو «العقدة» في الامتحانات هي "
+                },
+                {
+                  "text": "الخلية",
+                  "style": "strong"
+                },
+                {
+                  "text": " في كتاب مبنى المعطيات، و«تعقيد زمن التشغيل» هو "
+                },
+                {
+                  "text": "درجة النجاعة",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -258,6 +279,13 @@ const m08: ContentModule = {
                   "text": " (الشجرة الثنائيّة: "
                 },
                 {
+                  "text": "GetValue",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
                   "text": "GetLeft",
                   "dir": "ltr"
                 },
@@ -266,6 +294,20 @@ const m08: ContentModule = {
                 },
                 {
                   "text": "GetRight",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetLeft",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetRight",
                   "dir": "ltr"
                 },
                 {
@@ -1591,7 +1633,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "«أكبر من 150» تعني أنّ Moon (طولها 150 بالضبط) لا تُحسب. الأغاني الطويلة: Rain، Echo، Blue، Fire، Wind، Sky — ستّ أغانٍ.\nنحذف الأخيرتين بينها: Wind و Sky. تبقى بالترتيب: Rain، Echo، Blue، Moon، Fire، والعمليّة تُعيد 2.\nالخيار الذي حُذفت فيه Moon يعامل 150 كأنّها أكبر من 150 — خطأ."
+                  "explanation": "«أكبر من 150» تعني أنّ Moon (طولها 150 بالضبط) لا تُحسب. الأغاني الطويلة: Rain، Echo، Blue، Fire، Wind، Sky — ستّ أغانٍ.\nنحذف الأخيرتين بينها: Wind و Sky. تبقى بالترتيب: Rain، Echo، Blue، Moon، Fire، والعمليّة تُعيد 2.\nالخيار الثاني يحذف ثلاث أغانٍ (Moon و Wind و Sky) مع أنّ ⁦n = 2⁩، ويحذف Moon مع أنّ طولها 150 ليس أكبر من 150."
                 }
               },
               "origin": "teacher-enrichment"

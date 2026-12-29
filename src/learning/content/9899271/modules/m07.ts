@@ -131,7 +131,28 @@ const m07: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى."
+                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى. "
+                },
+                {
+                  "text": "كلمات مختلفة لنفس الشيء:",
+                  "style": "strong"
+                },
+                {
+                  "text": " «الحلقة» أو «العقدة» في الامتحانات هي "
+                },
+                {
+                  "text": "الخلية",
+                  "style": "strong"
+                },
+                {
+                  "text": " في كتاب مبنى المعطيات، و«تعقيد زمن التشغيل» هو "
+                },
+                {
+                  "text": "درجة النجاعة",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -258,6 +279,13 @@ const m07: ContentModule = {
                   "text": " (الشجرة الثنائيّة: "
                 },
                 {
+                  "text": "GetValue",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
                   "text": "GetLeft",
                   "dir": "ltr"
                 },
@@ -266,6 +294,20 @@ const m07: ContentModule = {
                 },
                 {
                   "text": "GetRight",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetLeft",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetRight",
                   "dir": "ltr"
                 },
                 {
@@ -907,7 +949,7 @@ const m07: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// IsDecisive: هل الحدّ في المكان m «جولة حاسمة»؟ الدَّوْر يبقى كما كان\nstatic bool IsDecisive(Queue<int> q, int m)\n{\n    Queue<int> temp = new Queue<int>();\n    int pos = 0, sum = 0;\n    bool result = false;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        pos++;                              // مكان الحدّ الذي أخرجناه\n        if (pos == m)\n            result = m > 1 && x == sum;     // sum هنا مجموع كل الحدود التي قبله\n        sum += x;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())                 // نُعيد الحدود بنفس الترتيب\n        q.Insert(temp.Remove());\n    return result;\n}\n\n// AtLeast: هل في الدَّوْر k «جولات حاسمة» على الأقلّ؟ (الدَّوْر لا يُحفظ)\nstatic bool AtLeast(Queue<int> q, int k)\n{\n    int pos = 0, sum = 0, count = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        pos++;\n        if (pos > 1 && x == sum)\n        {\n            count++;\n            if (count >= k)\n                return true;                // وجدنا k: لا حاجة للمتابعة\n        }\n        sum += x;\n    }\n    return false;\n}\n\n// دَوْر الامتحان من جديد (AtLeast تُفرغ الدَّوْر)\nstatic Queue<int> Example()\n{\n    Queue<int> q = new Queue<int>();\n    int[] values = { 3, 3, 6, 5, 17, 2, 36 };\n    foreach (int v in values)\n        q.Insert(v);\n    return q;\n}\n\nstatic void Main()\n{\n    Queue<int> q = Example();\n    Console.WriteLine(\"IsDecisive(q, 1) = \" + IsDecisive(q, 1));\n    Console.WriteLine(\"IsDecisive(q, 3) = \" + IsDecisive(q, 3));\n    Console.WriteLine(\"IsDecisive(q, 4) = \" + IsDecisive(q, 4));\n    Console.WriteLine(\"IsDecisive(q, 5) = \" + IsDecisive(q, 5));\n    Console.WriteLine(\"IsDecisive(q, 7) = \" + IsDecisive(q, 7));\n    Console.WriteLine(\"الدَّوْر بعد الاستدعاءات: \" + q);\n    Console.WriteLine(\"AtLeast(q, 4) = \" + AtLeast(Example(), 4));\n    Console.WriteLine(\"AtLeast(q, 2) = \" + AtLeast(Example(), 2));\n    Console.WriteLine(\"AtLeast(q, 5) = \" + AtLeast(Example(), 5));\n}",
+              "code": "// IsDecisive: هل الحدّ في المكان m «جولة حاسمة»؟ الدَّوْر يبقى كما كان\npublic static bool IsDecisive(Queue<int> q, int m)\n{\n    Queue<int> temp = new Queue<int>();\n    int pos = 0, sum = 0;\n    bool result = false;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        pos++;                              // مكان الحدّ الذي أخرجناه\n        if (pos == m)\n            result = m > 1 && x == sum;     // sum هنا مجموع كل الحدود التي قبله\n        sum += x;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())                 // نُعيد الحدود بنفس الترتيب\n        q.Insert(temp.Remove());\n    return result;\n}\n\n// AtLeast: هل في الدَّوْر k «جولات حاسمة» على الأقلّ؟ (الدَّوْر قد يفرغ)\npublic static bool AtLeast(Queue<int> q, int k)\n{\n    int pos = 0, sum = 0, count = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        pos++;\n        if (pos > 1 && x == sum)\n        {\n            count++;\n            if (count >= k)\n                return true;                // وجدنا k: لا حاجة للمتابعة\n        }\n        sum += x;\n    }\n    return false;\n}\n\n// دَوْر الامتحان من جديد (AtLeast تُفرغ الدَّوْر)\nstatic Queue<int> Example()\n{\n    Queue<int> q = new Queue<int>();\n    int[] values = { 3, 3, 6, 5, 17, 2, 36 };\n    foreach (int v in values)\n        q.Insert(v);\n    return q;\n}\n\nstatic void Main()\n{\n    Queue<int> q = Example();\n    Console.WriteLine(\"IsDecisive(q, 1) = \" + IsDecisive(q, 1));\n    Console.WriteLine(\"IsDecisive(q, 3) = \" + IsDecisive(q, 3));\n    Console.WriteLine(\"IsDecisive(q, 4) = \" + IsDecisive(q, 4));\n    Console.WriteLine(\"IsDecisive(q, 5) = \" + IsDecisive(q, 5));\n    Console.WriteLine(\"IsDecisive(q, 7) = \" + IsDecisive(q, 7));\n    Console.WriteLine(\"الدَّوْر بعد الاستدعاءات: \" + q);\n    Console.WriteLine(\"AtLeast(q, 4) = \" + AtLeast(Example(), 4));\n    Console.WriteLine(\"AtLeast(q, 2) = \" + AtLeast(Example(), 2));\n    Console.WriteLine(\"AtLeast(q, 5) = \" + AtLeast(Example(), 5));\n}",
               "origin": "teacher-enrichment"
             }
           ]
@@ -1285,7 +1327,7 @@ const m07: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "لا نعرف أيّ عدّاء هو «الأفضل» قبل أن نرى المصفوفة كلّها، لذلك نجد أوّلًا الحدّ الأقصى max.\nثم نمرّ مرّة ثانية ونأخذ كل العدّائين الذين لهم max ركضات سريعة (قد يكون أكثر من واحد).\nلكي يبقى ترتيب المصفوفة: نضيف حلقة في نهاية السلسلة (بمؤشّر إلى الحلقة الأخيرة)، أو نمرّ على المصفوفة من آخرها ونضيف في بداية السلسلة.\nترتيب المصفوفة ممنوع تغييره، وأخذ عدّاء واحد يُضيّع الآخرين المتساوين معه."
+                  "explanation": "لا نعرف أيّ عدّاء هو «الأفضل» قبل أن نرى المصفوفة كلّها، لذلك نجد أوّلًا الحدّ الأقصى max.\nثم نمرّ مرّة ثانية ونأخذ كل العدّائين الذين لهم max ركضات سريعة (قد يكون أكثر من واحد).\nلكي يبقى ترتيب المصفوفة: نضيف حلقة في نهاية السلسلة (بمؤشّر إلى الحلقة الأخيرة)، أو نمرّ على المصفوفة من آخرها ونضيف في بداية السلسلة.\nإذا رتّبنا المصفوفة حسب عدد الركضات، يضيع ترتيب الظهور المطلوب. وأخذ عدّاء واحد يُضيّع الآخرين المتساوين معه."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1322,7 +1364,7 @@ const m07: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " حلقة على الخلايا 0 حتى "
+                  "text": " نمرّ على الخلايا 0 حتى "
                 },
                 {
                   "text": "amount − 1",
@@ -1656,7 +1698,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "(1) ماذا تُعيد ⁦Zig⁩ للشجرة الأولى (الجذر 8)؟",
+                "prompt": "(أ 1) ماذا تُعيد ⁦Zig⁩ للشجرة الأولى (الجذر 8)؟",
                 "answer": "1",
                 "feedback": {
                   "explanation": "ورقة (عقدة بدون أبناء) تُعيد 1. عقدة أخرى: Zig للابن الأيسر ناقص Zig للابن الأيمن (ابن غير موجود لا يُحسب).\nالأوراق 1، 4، 2 تُعيد كل واحدة 1.\nالعقدة 3: لها ابن أيسر فقط: ⁦0 + 1 = 1⁩.\nالعقدة 6: ⁦Zig(4) − Zig(2) = 1 − 1 = 0⁩.\nالجذر 8: ⁦Zig(3) − Zig(6) = 1 − 0 = 1⁩. إذن تُعيد 1."
@@ -1670,7 +1712,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "(2) ماذا تُعيد ⁦Zig⁩ للشجرة الثانية (الجذر 5)؟",
+                "prompt": "(أ 2) ماذا تُعيد ⁦Zig⁩ للشجرة الثانية (الجذر 5)؟",
                 "answer": "-2",
                 "accept": [
                   "−2",
@@ -1688,7 +1730,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "(3) ما هو العدد الأكبر الذي يمكن أن تُعيده ⁦Zig⁩ لشجرة فيها 6 عقد؟",
+                "prompt": "(أ 3) ما هو العدد الأكبر الذي يمكن أن تُعيده ⁦Zig⁩ لشجرة فيها 6 عقد؟",
                 "answer": "3",
                 "feedback": {
                   "explanation": "كل ورقة تُضيف 1 أو تطرح 1 من النتيجة، فالنتيجة لا تتعدّى عدد الأوراق. في شجرة ثنائيّة فيها 6 عقد يوجد 3 أوراق على الأكثر.\nشجرة تُعيد 3 (العقد مرقّمة 1–6): الجذر 1؛ ابنه الأيسر 2 (ورقة) وابنه الأيمن 3. للعقدة 3: ابن أيسر 4 وابن أيمن 5 (ورقة). للعقدة 4: ابن أيمن فقط 6 (ورقة).\nالحساب: ⁦Zig(4) = 0 − 1 = -1⁩، ⁦Zig(3) = Zig(4) − Zig(5) = -1 − 1 = -2⁩، ⁦Zig(1) = Zig(2) − Zig(3) = 1 − (-2) = 3⁩.\nالبرنامج في آخر الصفحة يفحص أيضًا كل الشجرات الـ 132 التي فيها 6 عقد: الأكبر 3."
@@ -1702,14 +1744,14 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "(4) ما هو العدد الأصغر الذي يمكن أن تُعيده ⁦Zig⁩ لشجرة فيها 6 عقد؟",
+                "prompt": "(أ 4) ما هو العدد الأصغر الذي يمكن أن تُعيده ⁦Zig⁩ لشجرة فيها 6 عقد؟",
                 "answer": "-3",
                 "accept": [
                   "−3",
                   "- 3"
                 ],
                 "feedback": {
-                  "explanation": "مثل البند (3): النتيجة لا تقلّ عن سالب عدد الأوراق، أي ⁦-3⁩.\nشجرة تُعيد ⁦-3⁩: الجذر 1؛ ابنه الأيسر 2 وابنه الأيمن 3 (ورقة). للعقدة 2: ابن أيسر 4 وابن أيمن 5 (ورقة). للعقدة 4: ابن أيمن فقط 6 (ورقة).\nالحساب: ⁦Zig(4) = 0 − 1 = -1⁩، ⁦Zig(2) = Zig(4) − Zig(5) = -1 − 1 = -2⁩، ⁦Zig(1) = Zig(2) − Zig(3) = -2 − 1 = -3⁩."
+                  "explanation": "مثل البند (أ 3): النتيجة لا تقلّ عن سالب عدد الأوراق، أي ⁦-3⁩.\nشجرة تُعيد ⁦-3⁩: الجذر 1؛ ابنه الأيسر 2 وابنه الأيمن 3 (ورقة). للعقدة 2: ابن أيسر 4 وابن أيمن 5 (ورقة). للعقدة 4: ابن أيمن فقط 6 (ورقة).\nالحساب: ⁦Zig(4) = 0 − 1 = -1⁩، ⁦Zig(2) = Zig(4) − Zig(5) = -1 − 1 = -2⁩، ⁦Zig(1) = Zig(2) − Zig(3) = -2 − 1 = -3⁩."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1720,7 +1762,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(5) ماذا تُعيد ⁦Zig⁩ لشجرة غير فارغة؟",
+                "prompt": "(أ 5) ماذا تُعيد ⁦Zig⁩ لشجرة غير فارغة؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1904,7 +1946,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "(1) ماذا تُعيد ⁦Zag⁩ للشجرة أعلاه؟",
+                "prompt": "(ب 1) ماذا تُعيد ⁦Zag⁩ للشجرة أعلاه؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1950,7 +1992,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "(2) شجرة فيها 4 عقد، كل عقدة فيها هي الابن الأيسر للعقدة التي قبلها (سلسلة نحو اليسار)، تُعيد لها ⁦Zag⁩ القيمة ⁦false⁩ — أي نتيجة معاكسة للبند ب(1).",
+                "prompt": "(ب 2) شجرة فيها 4 عقد، كل عقدة فيها هي الابن الأيسر للعقدة التي قبلها (سلسلة نحو اليسار)، تُعيد لها ⁦Zag⁩ القيمة ⁦false⁩ — أي نتيجة معاكسة للبند ب(1).",
                 "answer": true,
                 "feedback": {
                   "explanation": "في سلسلة نحو اليسار لا توجد أيّ خطوة إلى اليمين: الورقة الوحيدة تُعيد 1، وكل عقدة فوقها تُعيد ⁦0 + 1 = 1⁩.\nإذن Zig لا تُعيد قيمة سالبة لأيّ عقدة، و Zag تُعيد false. هذا عكس النتيجة true في البند ب(1).\nمثال آخر: شجرة كاملة فيها 7 عقد: Zig لكل عقدة 1 أو 0، فـ Zag تُعيد false."
@@ -1986,7 +2028,7 @@ const m07: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": "، ويبني شجرتَي البندين (3) و(4) وسلسلة البند ب(2). للتحقّق فقط، يمرّ أيضًا على "
+                  "text": "، ويبني شجرتَي البندين (أ 3) و(أ 4) وسلسلة البند (ب 2). للتحقّق فقط، يمرّ أيضًا على "
                 },
                 {
                   "text": "كل",
