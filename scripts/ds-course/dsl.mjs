@@ -55,6 +55,12 @@ const x = fn => (...a) => ADDED(fn(...a));
 // the same text helpers, for what the author adds
 export const XP = x(P), XH = x(H), XDEF = x(DEF), XNOTE = x(NOTE), XREM = x(REM), XTIP = x(TIP), XSUM = x(SUM), XLIST = x(LIST), XOL = x(OL), XTABLE = x(TABLE), XEX = x(EX);
 
+/**
+ * DS0 — a block added to a page that learners already have: it takes the id `…-c01` and no number, so the numbered blocks after it keep
+ * their ids (and the learners' answers). `key` = a letter other than b and two digits, unique on its page, never changed afterwards.
+ */
+export const ADD = (key, block) => ({ ...block, _own: key });
+
 /** Removes the common indentation of a template literal and its first / last blank lines. */
 export function dedent(text) {
   const lines = text.replace(/\t/g, "    ").split("\n");
@@ -151,24 +157,75 @@ function compact(steps, out) {
 }
 
 /**
+ * DS2 — the calls of a RECURSIVE run, for «شجرة الاستدعاءات»: per step the numbers of the calls on the stack (null = as the step
+ * before), and [step, value] for every step that returns one. A key of its own beside the steps, so a reader that does not know it
+ * reads the trace as before. Written only when a method ran inside itself.
+ */
+function flowOf(steps) {
+  const recursive = steps.some(s => { const names = s.frames.map(f => f.name); return new Set(names).size < names.length; });
+  if (!recursive) return null;
+  let last = null;
+  return {
+    calls: steps.map(s => { if (sameJson(s.calls, last)) return null; last = s.calls; return s.calls; }),
+    returns: steps.flatMap((s, i) => (s.ret === undefined ? [] : [[i, s.ret]])),
+  };
+}
+const flowConfig = steps => { const flow = flowOf(steps); return flow ? { flow } : {}; };
+
+/**
  * «تتبّع البرنامج على مبنى المعطيات» (simulation / ds-trace / v1) on a program. `given` says, in words, what the hidden driver
  * prepared (shown above the trace). CS-B2: `program` is the whole program for the C# editor (`editorSource`: the code, the hidden
  * helpers and the driver as Main). `max` = the longest trace allowed (default 150 steps; keep examples short). `quiet` = names
- * of helper operations that run without steps of their own (CopyStack, IsOpenBracket …).
+ * of helper operations that run without steps of their own (CopyStack, IsOpenBracket …). DS2: `cases` = the same code on other inputs
+ * ([{ label, run, given, stdin?, allowError? }] — an empty structure, one cell …), chosen in the player; `input` names the first one.
  */
-export function TRACE({ title, code, run: driver, lib, stdin, given, description, max = 150, allowError, quiet }) {
-  const prog = program({ code, run: driver, lib, stdin, allowError, quiet });
-  const r = execute(prog, max);
-  if (!r.steps.length) throw new Error("TRACE «" + title + "»: the program has no step in the shown code");
+export function TRACE({ title, code, run: driver, lib, stdin, given, description, max = 150, allowError, quiet, input, cases = [] }) {
+  const one = c => {
+    const prog = program({ code, run: c.run, lib, stdin: c.stdin, allowError: c.allowError, quiet });
+    const r = execute(prog, c.max ?? max);
+    if (!r.steps.length) throw new Error("TRACE «" + title + "»: the program has no step in the shown code");
+    return { prog, out: r.out, error: r.error, steps: r.steps.length, config: { code: prog.code, program: editorSource(prog), ...(c.given ? { given: c.given } : {}), ...(prog.stdin ? { stdin: prog.stdin } : {}), out: r.out, ...flowConfig(r.steps), steps: compact(r.steps, r.out) } };
+  };
+  const main = one({ run: driver, stdin, given, allowError });
+  if (cases.length && !input) throw new Error("TRACE «" + title + "»: with `cases`, `input` names the first input");
+  const more = cases.map(c => ({ label: c.label, ...one(c) }));
   return enr({
     type: "simulation", simulationType: "ds-trace", version: 1, title: iso(title ?? "تتبّع البرنامج خطوة بخطوة"),
     ...(description ? { description: iso(description) } : {}),
     capabilities: { fullscreen: true, reset: true, interactive: true },
-    config: { code: prog.code, program: editorSource(prog), ...(given ? { given } : {}), ...(prog.stdin ? { stdin: prog.stdin } : {}), out: r.out, steps: compact(r.steps, r.out) },
-    fallback: { text: "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (" + r.steps.length + " خطوة)" + (r.out.trim() ? "؛ ناتج البرنامج: " + r.out.trim().replace(/\n/g, " ↵ ") : "") + "." },
-    _prog: prog, _out: r.out, _error: r.error,
+    config: { ...main.config, ...(more.length ? { input, cases: more.map(({ label, config: { code: _same, ...c } }) => ({ label, ...c })) } : {}) },
+    fallback: { text: "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (" + main.steps + " خطوة)" + (main.out.trim() ? "؛ ناتج البرنامج: " + main.out.trim().replace(/\n/g, " ↵ ") : "") + "." },
+    _prog: main.prog, _out: main.out, _error: main.error, ...(more.length ? { _cases: more } : {}),
   });
 }
+/**
+ * DS2 — «منحنيات النموّ» (simulation / ds-growth / v1): how the number of operations of several programs grows with n. The counts are
+ * never typed: each program counts its own operations and prints them, and that very program is proven by the real C# compiler.
+ *   what      what is counted, in words («عدد المقارنات»)
+ *   ns        the sizes measured, ascending
+ *   programs  [{ name, order: "O(n)", code (a method `static … Name(int n)` that RETURNS its count), call: n => "CountX(" + n + ")" }]
+ */
+export function GROWTH({ title, description, what, ns, programs, note }) {
+  const series = programs.map(p => {
+    const method = /(\w+)\s*\(int n\)/.exec(p.code)?.[1];
+    const prog = program({ code: p.code, lib: p.lib, run: ns.map(n => "Console.WriteLine(" + (p.call ? p.call(n) : method + "(" + n + ")") + ");").join("\n"), quiet: [method, ...(p.quiet ?? [])] });
+    const r = execute(prog, 5000);
+    const counts = r.out.trim().split("\n").map(Number);
+    if (r.error || counts.length !== ns.length || !counts.every(c => Number.isInteger(c) && c >= 0)) throw new Error("GROWTH «" + title + "» / " + p.name + ": " + (r.error ?? r.out));
+    return { config: { name: p.name, order: p.order, code: prog.code, counts }, prog, out: r.out };
+  });
+  return enr({
+    type: "simulation", simulationType: "ds-growth", version: 1, title: iso(title), ...(description ? { description: iso(description) } : {}),
+    capabilities: { fullscreen: true, reset: true, interactive: true },
+    config: { what, ns, series: series.map(x => x.config), ...(note ? { note } : {}) },
+    fallback: { text: iso(what + " عند n = " + ns.at(-1) + ": " + series.map(x => x.config.name + " (" + x.config.order + ") " + x.config.counts.at(-1)).join("؛ ") + ".") },
+    _proves: series.map(x => ({ type: "output", prog: x.prog, out: x.out })),
+  });
+}
+/** Every traced program of an authored block: its own, and the ones of a trace's other inputs. `config` is what the activity reads. */
+export const tracedOf = b => (b._prog ? [{ prog: b._prog, config: b.simulationType === "ds-trace" ? b.config : b.config.trace }, ...(b._cases ?? [])] : []);
+/** Every program an authored block is proven with. */
+export const provesOf = b => [b._prove, ...(b._proves ?? [])].filter(Boolean);
 /** The output of a program (for writing an answer key from the run itself — still proven against real C#). */
 export const output = spec => execute(program(spec)).out;
 
@@ -246,7 +303,7 @@ export function FIG(title, panels, opts = {}) {
     ...(opts.description ? { description: iso(opts.description) } : {}),
     capabilities: { fullscreen: true },
     config: { panels: panels.map(p => (p.label ? { ...p, label: iso(p.label) } : p)) },
-    fallback: { text: opts.fallback ?? "رسم: " + panels.map(said).join("؛ ") + "." },
+    fallback: { text: iso(opts.fallback ?? "رسم: " + panels.map(said).join("؛ ") + ".") }   /* plain text: a caption's `code` must not show its marks */,
   });
 }
 
@@ -292,8 +349,16 @@ export function QH(n, level, title) {
  *              solution's code. The program is proven like every TRACE.
  *   prove      { code?, run, lib?, out } — when there is code but no trace: the program must print `out` (so no solution code
  *              is ever shown without having been compiled and run).
+ * DS2 adds:
+ *   hints        2–4 plain strings, from a nudge to almost the way, shown one at a time BEFORE the button
+ *   after        figure panels: the structures after the run
+ *   efficiency   the degree and its reason, in one or two sentences
+ *   tests        [{ given, run, out, lib?, allowError? }] — edge cases: each is run with the solution's code and must print `out`; the
+ *                table shows `given` and that output (`result` replaces the shown text, for an output that needs words)
+ *   mistakes     common mistakes, one sentence each
+ *   alternative  { why, code?, run?, lib?, out? } — another way; its code needs a `run` and its `out`
  */
-export function SOLUTION({ title = "الحل", steps, answer, code, checklist, trace, prove, note }) {
+export function SOLUTION({ title = "الحل", steps, answer, code, checklist, trace, prove, note, hints, after, efficiency, tests, mistakes, alternative, quiet, lib }) {
   if (!Array.isArray(steps) || !steps.length) throw new Error("SOLUTION «" + title + "»: at least one step");
   const shown = code ? dedent(code) : undefined;
   if (shown && !trace && !prove) throw new Error("SOLUTION «" + title + "»: code needs a `trace` or a `prove` (it must be compiled and run)");
@@ -302,16 +367,64 @@ export function SOLUTION({ title = "الحل", steps, answer, code, checklist, t
     const prog = program({ code: trace.code ?? code, run: trace.run, lib: trace.lib, stdin: trace.stdin, quiet: trace.quiet, allowError: trace.allowError });
     const r = execute(prog, trace.max ?? 150);
     if (!r.steps.length) throw new Error("SOLUTION «" + title + "»: the trace has no step in the shown code");
-    traced = { prog, out: r.out, config: { code: prog.code, program: editorSource(prog), ...(trace.given ? { given: trace.given } : {}), ...(prog.stdin ? { stdin: prog.stdin } : {}), out: r.out, steps: compact(r.steps, r.out) } };
+    traced = { prog, out: r.out, config: { code: prog.code, program: editorSource(prog), ...(trace.given ? { given: trace.given } : {}), ...(prog.stdin ? { stdin: prog.stdin } : {}), out: r.out, ...flowConfig(r.steps), steps: compact(r.steps, r.out) } };
   }
+  const proves = [];
+  const proven = (label, spec) => {
+    if (typeof spec.run !== "string" || typeof spec.out !== "string") throw new Error("SOLUTION «" + title + "» / " + label + ": needs `run` and `out`");
+    const p = { type: "output", prog: program({ code: spec.code ?? code, run: spec.run, lib: spec.lib ?? lib, quiet: spec.quiet ?? quiet, allowError: spec.allowError }), out: spec.out, loose: true };
+    const got = execute(p.prog, 2000).out;
+    if (bare(got).trim() !== bare(spec.out).trim()) throw new Error("SOLUTION «" + title + "» / " + label + ": the program prints " + JSON.stringify(got) + ", not " + JSON.stringify(spec.out));
+    proves.push(p);
+  };
+  for (const x of tests ?? []) proven("test " + x.given, x);
+  if (alternative?.code) proven("alternative", alternative);
+  const extra = {
+    ...(hints?.length ? { hints } : {}), ...(after?.length ? { after: after.map(p => (p.label ? { ...p, label: iso(p.label) } : p)) } : {}), ...(efficiency ? { efficiency } : {}),
+    ...(tests?.length ? { tests: tests.map(x => ({ given: x.given, result: x.result ?? "`" + x.out.trim().replace(/\n/g, " ↵ ") + "`" })) } : {}),
+    ...(mistakes?.length ? { mistakes } : {}), ...(alternative ? { alternative: { why: alternative.why, ...(alternative.code ? { code: dedent(alternative.code) } : {}) } } : {}),
+  };
   if (prove) proof = { type: "output", prog: program({ code: prove.code ?? code, run: prove.run, lib: prove.lib, stdin: prove.stdin, quiet: prove.quiet }), out: prove.out, loose: true };
   return enr({
     type: "guided", guidedType: "ds-solution", version: 1, title: iso(title),
     steps: steps.map((st, i) => ({ id: "s" + (i + 1), text: spans(st) })),
     ...(answer ? { result: spans(answer) } : {}), ...(note ? { explanation: plain(iso(note)) } : {}),
     capabilities: { interactive: true },
-    config: { ...(shown ? { code: shown } : {}), ...(checklist?.length ? { checklist } : {}), ...(traced ? { trace: traced.config } : {}) },
+    config: { ...(shown ? { code: shown } : {}), ...(checklist?.length ? { checklist } : {}), ...(traced ? { trace: traced.config } : {}), ...extra },
     fallback: { text: "حل السؤال: " + steps.map(plain).join(" ") },
-    ...(traced ? { _prog: traced.prog, _out: traced.out } : {}), ...(proof ? { _prove: proof } : {}),
+    ...(traced ? { _prog: traced.prog, _out: traced.out } : {}), ...(proof ? { _prove: proof } : {}), ...(proves.length ? { _proves: proves } : {}),
   });
+}
+
+// ── DS3: the exercise bank ───────────────────────────────────────────────────────────────────────────────────────────
+/** The four levels of the bank, easiest first. */
+export const BANK_LEVELS = ["مبتدئ", "متوسط", "متقدّم", "مستوى البجروت"];
+/**
+ * One writing exercise of the bank, as blocks: its heading, the task, the card (المعطى، المطلوب، الحفاظ على الأصل), the structures before
+ * and after on the example, and the «الحل» window with hints, solution, efficiency and edge cases (all of SOLUTION's options).
+ *   level  one of BANK_LEVELS · title · ask (inline markup) · signature (the C# header) · input, output (inline) ·
+ *   keep   true = the original must stay as it was · false = it may change (say how in `keepNote`)
+ *   before, after  figure panels of the example (after: what the learner compares with; omit when the output says it all)
+ */
+export function EXERCISE({ level, title, ask, signature, input, output, keep, keepNote, before, after, figure = "المثال: قبل وبعد", ...sol }) {
+  if (!BANK_LEVELS.includes(level)) throw new Error("EXERCISE «" + title + "»: the level is one of " + BANK_LEVELS.join(" / "));
+  for (const [k, v] of Object.entries({ ask, signature, input, output, efficiency: sol.efficiency })) if (typeof v !== "string" || !v) throw new Error("EXERCISE «" + title + "»: missing " + k);
+  if (!(sol.hints?.length >= 2)) throw new Error("EXERCISE «" + title + "»: two hints at least");
+  if (!(sol.tests?.length >= 2)) throw new Error("EXERCISE «" + title + "»: two edge cases at least");
+  if (typeof keep !== "boolean") throw new Error("EXERCISE «" + title + "»: say whether the original must be kept");
+  const panels = [...(before ?? []), ...(after ?? [])];
+  return [
+    enr({ type: "heading", level: 3, text: iso(level + " — " + title), _bank: { level } }),
+    XP(ask),
+    XCS(signature),
+    XTABLE(["", "التفصيل"], [["المعطى", input], ["المطلوب", output], ["هل يجب أن يبقى المبنى الأصلي؟", (keep ? "نعم، يجب أن يعود كما كان." : "لا، يجوز أن يتغيّر.") + (keepNote ? " " + keepNote : "")]]),
+    ...(panels.length ? [FIG(figure, panels)] : []),
+    SOLUTION({ title: "حل: " + title, ...sol }),
+  ];
+}
+/** The blocks of a page of the bank, checked to go from the easiest level to the hardest. */
+export function BANK(...exercises) {
+  const at = exercises.map(e => BANK_LEVELS.indexOf(e[0]._bank.level));
+  if (at.some((v, i) => i && v < at[i - 1])) throw new Error("BANK: the exercises go from the easiest level to the hardest");
+  return exercises.flat();
 }

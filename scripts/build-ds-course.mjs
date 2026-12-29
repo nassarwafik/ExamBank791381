@@ -8,11 +8,13 @@
 // authored order: `<id>-mNN-lNN-pNN`, block ids `mNN-lNN-pNN-bNN`), fills each page's source (the book pages it comes from, or
 // «إثراء» for an added page), drops the authoring-only fields (`_prog`, `_prove` …) and writes TypeScript modules in the same
 // JSON-literal style as the other generated courses. course899271d.test.ts runs `render()` and compares it with the files.
+import { sourceJson } from "./ds-course/source-json.mjs";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { COURSE, UNITS, CHAPTERS } from "./ds-course/index.mjs";
-import { iso, LRI, PDI } from "./ds-course/dsl.mjs";
+import { iso } from "./ds-course/dsl.mjs";
+import { EXTRA } from "./ds-course/extra/index.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pad = n => String(n).padStart(2, "0");
@@ -41,21 +43,84 @@ function clean(v) {
   return v;
 }
 
+// DS0 — what is ADDED to a published page or unit takes an id of its own and no number: the blocks, pages and lessons after it keep
+// their ids, so what a learner already saved under them still finds them (scripts/ds-course/stable-ids.test.ts).
+//   a block  ADD("c01", block)  → `…-pNN-c01`   (letters other than b, then two digits; unique on its page)
+//   a page   { num: 91, … }     → `…-lNN-p91`   (90–99)
+//   a lesson { num: 91, … }     → `mNN-l91`     (90–99)
+const OWN_ID = /^[ac-z]\d{2}$/;
+/** The id suffixes of siblings: `key(x)` is an own id, or undefined for a numbered sibling. */
+function numbering(list, prefix, own, where) {
+  let n = 0;
+  const ids = list.map(x => own(x) ?? prefix + pad(++n));
+  if (new Set(ids).size !== ids.length) throw new Error("two siblings share an id in " + where);
+  if (n > 89 && prefix !== "b") throw new Error("too many numbered siblings in " + where);
+  return ids;
+}
+const numOf = prefix => x => {
+  if (x.num === undefined) return undefined;
+  if (!Number.isInteger(x.num) || x.num < 90 || x.num > 99) throw new Error("an added page or lesson is numbered 90–99: " + x.num);
+  return prefix + x.num;
+};
+const ownOf = b => {
+  if (b._own !== undefined && !OWN_ID.test(b._own)) throw new Error("an added block's own id is a letter (not b) and two digits: " + b._own);
+  return b._own;
+};
+
+/**
+ * DS2 — the enrichment of a unit is authored beside it (scripts/ds-course/extra/uNN.mjs), never inside the book's text. A unit's list:
+ *   { lesson: { num: 9X, … } }                      a lesson, before the unit's last one («أسئلة وتمارين»)
+ *   { lesson: { num: 9X, … }, first: true }         a lesson before the first
+ *   { page: { num: 9X, … }, in: 4 }                 a page at the end of the unit's 4th published lesson (before «تدريبات الوحدة»)
+ *   { blocks: [ADD("d01", …)], in: [4, 1], after: "b07" }   blocks after a published block (or `after: "start"` / "end") of lesson 4 page 1
+ * Everything named here is a published number: it never changes, whatever is added.
+ */
+function withExtra(u) {
+  const items = EXTRA[u.n];
+  if (!items?.length) return u;
+  const lessons = u.lessons.map(l => ({ ...l, pages: l.pages.map(p => ({ ...p, blocks: [...p.blocks] })) }));
+  const published = lessons.map(l => ({ lesson: l, pages: [...l.pages] }));
+  const pageAt = ([l, p]) => { const page = published[l - 1]?.pages[p - 1]; if (!page) throw new Error("unit " + u.n + ": no published page " + l + "/" + p); return page; };
+  for (const x of items) {
+    if (x.lesson) lessons.splice(x.first ? 0 : lessons.length - 1, 0, x.lesson);
+    else if (x.page) {
+      const l = published[x.in - 1]?.lesson;
+      if (!l) throw new Error("unit " + u.n + ": no published lesson " + x.in);
+      l.pages.splice(l === published.at(-1).lesson ? l.pages.length - 1 : l.pages.length, 0, x.page);
+    } else {
+      const { blocks } = pageAt(x.in);
+      let at = x.after === "start" ? 0 : x.after === "end" ? blocks.length : -1;
+      if (at < 0) {
+        let n = 0;
+        at = blocks.findIndex(b => (b._own ?? "b" + pad(++n)) === x.after) + 1;
+        if (!at) throw new Error("unit " + u.n + ": no block " + x.after + " on page " + x.in.join("/"));
+      }
+      if (!x.blocks.every(b => b._own)) throw new Error("unit " + u.n + ": added blocks take ADD(\"d01\", …)");
+      blocks.splice(at, 0, ...x.blocks);
+    }
+  }
+  return { ...u, lessons };
+}
+
 /** The whole course: modules with numbered ids, plus the raw blocks (authoring fields kept) for the proof test. */
-export function buildCourse(units = UNITS) {
+export function buildCourse(authored = UNITS) {
+  const units = authored.map(withExtra);
   const modules = [], raw = [];
   units.forEach((u, ui) => {
     const mid = "m" + pad(u.n);
     // a unit's title is listed by the server registry and the library: plain words only (code such as Stack<T> would be reordered)
     for (const t of [u.title, u.short, u.description]) if (/[`<>]/.test(t ?? "")) throw new Error("unit " + u.n + ": no code in a unit's title / description: " + t);
+    const lids = numbering(u.lessons, "l", numOf("l"), mid);
     const lessons = u.lessons.map((l, li) => {
-      const lid = mid + "-l" + pad(li + 1);
+      const lid = mid + "-" + lids[li];
+      const pids = numbering(l.pages, "p", numOf("p"), lid);
       return {
         id: COURSE.id + "-" + lid, title: iso(l.title), order: li + 1,
         pages: l.pages.map((p, pi) => {
-          const pid = lid + "-p" + pad(pi + 1);
+          const pid = lid + "-" + pids[pi];
+          const bids = numbering(p.blocks, "b", ownOf, pid);
           const blocks = p.blocks.map((b, bi) => {
-            const id = pid + "-b" + pad(bi + 1);
+            const id = pid + "-" + bids[bi];
             raw.push({ unit: u.n, pageId: COURSE.id + "-" + pid, enrichmentPage: !p.src, block: { ...b, id } });
             return clean({ id, ...b });
           });
@@ -80,17 +145,6 @@ const HEADER = (what) => `// Learning Materials — «${COURSE.title}» (course 
 // "teacher-enrichment".
 `;
 
-/**
- * JSON for a generated source file: the invisible isolates are written as escapes, so a reviewer sees them; and the recorded steps
- * of a trace are written one step per line (a step is a snapshot of nested frames and objects: indented, a trace would be pages).
- */
-function json(v, indent) {
-  const steps = [];
-  const text = JSON.stringify(v, (key, value) => (key === "steps" && Array.isArray(value) && value.length && "l" in value[0] ? "__STEPS_" + (steps.push(value) - 1) + "__" : value), indent);
-  return text.replace(/"__STEPS_(\d+)__"/g, (_, i) => "[\n" + steps[Number(i)].map(st => JSON.stringify(st)).join(",\n") + "\n]")
-    .replaceAll(LRI, "\\u2066").replaceAll(PDI, "\\u2069");
-}
-
 /** The files the course consists of: path → text. */
 export function render() {
   const { modules } = buildCourse();
@@ -99,7 +153,7 @@ export function render() {
   modules.forEach((m, i) => {
     const name = "m" + pad(UNITS[i].n);
     files[`${dir}/modules/${name}.ts`] = HEADER(`unit ${UNITS[i].n} «${m.title}»`)
-      + `\nimport type { ContentModule } from "../../types";\n\nconst ${name}: ContentModule = ${json(m, 1)};\n\nexport default ${name};\n`;
+      + `\nimport type { ContentModule } from "../../types";\n\nconst ${name}: ContentModule = ${sourceJson(m, 1)};\n\nexport default ${name};\n`;
   });
   const manifest = {
     schemaVersion: "__SCHEMA__", courseId: COURSE.id, title: COURSE.title, direction: "rtl",
@@ -125,7 +179,7 @@ export function render() {
   files[`${dir}/manifest.ts`] = HEADER("content MANIFEST")
     + `//\n// ID policy: \`${COURSE.id}\` · \`${COURSE.id}-mNN\` · \`${COURSE.id}-mNN-lNN\` · \`${COURSE.id}-mNN-lNN-pNN\` — stable, never regenerated at runtime.\n`
     + `\nimport { LEARNING_CONTENT_SCHEMA_VERSION, type LearningCourseManifest } from "../types";\n\nconst manifest: LearningCourseManifest = `
-    + json(manifest, 2).replace('"__SCHEMA__"', "LEARNING_CONTENT_SCHEMA_VERSION") + `;\n\nexport default manifest;\n`;
+    + sourceJson(manifest, 2).replace('"__SCHEMA__"', "LEARNING_CONTENT_SCHEMA_VERSION") + `;\n\nexport default manifest;\n`;
   return files;
 }
 

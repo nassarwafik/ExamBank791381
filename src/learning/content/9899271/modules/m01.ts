@@ -131,7 +131,28 @@ const m01: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى."
+                  "text": " أعدّه المعلم، وهناك حلول صحيحة أخرى. "
+                },
+                {
+                  "text": "كلمات مختلفة لنفس الشيء:",
+                  "style": "strong"
+                },
+                {
+                  "text": " «الحلقة» أو «العقدة» في الامتحانات هي "
+                },
+                {
+                  "text": "الخلية",
+                  "style": "strong"
+                },
+                {
+                  "text": " في كتاب مبنى المعطيات، و«تعقيد زمن التشغيل» هو "
+                },
+                {
+                  "text": "درجة النجاعة",
+                  "style": "strong"
+                },
+                {
+                  "text": "."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -258,6 +279,13 @@ const m01: ContentModule = {
                   "text": " (الشجرة الثنائيّة: "
                 },
                 {
+                  "text": "GetValue",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
                   "text": "GetLeft",
                   "dir": "ltr"
                 },
@@ -266,6 +294,20 @@ const m01: ContentModule = {
                 },
                 {
                   "text": "GetRight",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetLeft",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، "
+                },
+                {
+                  "text": "SetRight",
                   "dir": "ltr"
                 },
                 {
@@ -1389,7 +1431,14 @@ const m01: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": ". اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": ". نعتمد على ما كُتب في السؤال: المريض "
+                },
+                {
+                  "text": "id",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " موجود في الدَّوْر. اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -1520,7 +1569,18 @@ const m01: ContentModule = {
                   "3 → 5 → 3 → 9 → 4",
                   "3->5->3->9->4",
                   "3, 5, 3, 9, 4, null",
-                  "3,5,3,9,4,null"
+                  "3,5,3,9,4,null",
+                  "3، 5، 3، 9، 4",
+                  "3،5،3،9،4",
+                  "3 ، 5 ، 3 ، 9 ، 4",
+                  "3 , 5 , 3 , 9 , 4",
+                  "3→5→3→9→4",
+                  "3 → 5 → 3 → 9 → 4 → null",
+                  "3→5→3→9→4→null",
+                  "3->5->3->9->4->null",
+                  "3 -> 5 -> 3 -> 9 -> 4",
+                  "3 -> 5 -> 3 -> 9 -> 4 -> null",
+                  "lst → 3 → 5 → 3 → 9 → 4 → null"
                 ],
                 "feedback": {
                   "explanation": "العمليّة تراجعيّة: تنزل أوّلًا حتى نهاية السلسلة، ثم تبني الجواب وهي ترجع من النهاية إلى البداية.\n⁦What(null, 1)⁩ تُعيد null.\nالحلقة 4: ليست 1، فتشير إلى null وتُعاد: 4.\nالحلقة 9: ليست 1، تشير إلى 4: 9 → 4.\nالحلقة 1 (الثانية): قيمتها 1، فتُعاد السلسلة التي بعدها كما هي: 9 → 4 (الحلقة 1 تُتخطّى).\nالحلقة 3: تشير إلى 9: 3 → 9 → 4.\nالحلقة 5: ⁦5 → 3 → 9 → 4⁩.\nالحلقة 3 (الأولى): ⁦3 → 5 → 3 → 9 → 4⁩.\nالحلقة 1 (الأولى): قيمتها 1، فتُعاد السلسلة التي بعدها: ⁦3 → 5 → 3 → 9 → 4⁩."
@@ -1555,7 +1615,7 @@ const m01: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "في كل حلقة قيمتها x تُعيد العمليّة ما بعدها، فلا تُربط هذه الحلقة بالسلسلة. وكل حلقة أخرى تُربط بالسلسلة التي بُنيت بعدها.\nالنتيجة: نفس السلسلة بنفس الترتيب، بدون كل الحلقات التي قيمتها x. العمليّة تُعيد الحلقة الأولى في السلسلة الجديدة (أو null إذا لم يبقَ شيء).\nفي المثال حُذفت الحلقتان اللتان قيمتهما 1."
+                  "explanation": "في كل حلقة قيمتها x تُعيد العمليّة ما بعدها، فلا تُربط هذه الحلقة بالسلسلة. وكل حلقة أخرى تُربط بالسلسلة التي بُنيت بعدها.\nالنتيجة: نفس السلسلة بنفس الترتيب، بدون كل الحلقات التي قيمتها x. العمليّة تُعيد الحلقة الأولى في السلسلة الجديدة (أو null إذا لم يبقَ شيء).\nفي المثال حُذفت الحلقتان اللتان قيمتهما 1.\nانتبهوا: العمليّة تغيّر السلسلة الأصليّة نفسها، والحلقة الأولى قد تُحذف. لذلك نحفظ ما تُعيده: ⁦lst = What(lst, x);⁩"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1694,7 +1754,18 @@ const m01: ContentModule = {
                   "1 → 3 → 5 → 9 → 4",
                   "1->3->5->9->4",
                   "1, 3, 5, 9, 4, null",
-                  "1,3,5,9,4,null"
+                  "1,3,5,9,4,null",
+                  "1، 3، 5، 9، 4",
+                  "1،3،5،9،4",
+                  "1 ، 3 ، 5 ، 9 ، 4",
+                  "1 , 3 , 5 , 9 , 4",
+                  "1→3→5→9→4",
+                  "1 → 3 → 5 → 9 → 4 → null",
+                  "1→3→5→9→4→null",
+                  "1->3->5->9->4->null",
+                  "1 -> 3 -> 5 -> 9 -> 4",
+                  "1 -> 3 -> 5 -> 9 -> 4 -> null",
+                  "lst → 1 → 3 → 5 → 9 → 4 → null"
                 ],
                 "feedback": {
                   "explanation": "في كل حلقة، What تحذف مما بعدها كل الحلقات التي لها نفس القيمة.\nالحلقة 1: نحذف 1 مما بعدها: 1 → 3 → 5 → 3 → 9 → 4.\nالحلقة 3: نحذف 3 مما بعدها: 1 → 3 → 5 → 9 → 4.\nالحلقة 5: لا يوجد 5 آخر. الحلقة 9: لا يوجد 9 آخر. الحلقة 4: لا شيء بعدها.\nالنتيجة: 1 → 3 → 5 → 9 → 4."
@@ -2087,7 +2158,7 @@ const m01: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": "؛ إذا توقّف الخطّ في كلها نضيف حلقة جديدة إلى بداية السلسلة (الترتيب لا يهمّ). اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
+                  "text": "؛ إذا توقّف الخطّ في كلها نضيف حلقة جديدة إلى بداية السلسلة (الترتيب لا يهمّ). نفترض أنّ في المصفوفة محطّة واحدة على الأقلّ. اكتبوا حلّكم أولًا في «محرّر C#» (شريط أدوات الكتاب) وجرّبوه، ثم قارنوه بالبرنامج التالي. اضغطوا «افتح في محرر C#» لتشغيله وتغييره."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -2561,7 +2632,7 @@ const m01: ContentModule = {
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "// أ: طول المتوالية الفرعيّة المعاكسة التي يبدؤها أو يُنهيها num، أو 1- إذا لم يظهر -num\npublic static int Width(Node<int> lst, int num)\n{\n    int pos = 1, numPos = 0, oppPos = 0;\n    Node<int> p = lst;                       // مؤشّر مساعد: السلسلة لا تتغيّر\n    while (p != null)\n    {\n        if (p.GetValue() == num) numPos = pos;\n        if (p.GetValue() == -num) oppPos = pos;\n        pos++;\n        p = p.GetNext();\n    }\n    if (oppPos == 0)\n        return -1;\n    return Math.Abs(oppPos - numPos) + 1;\n}\n\n// ب: طول المتوالية الفرعيّة المعاكسة الكبرى، أو 1- إذا لم توجد\npublic static int Longest(Node<int> lst)\n{\n    int max = -1;\n    Node<int> p = lst;\n    while (p != null)\n    {\n        int w = Width(lst, p.GetValue());\n        if (w > max)\n            max = w;\n        p = p.GetNext();\n    }\n    return max;\n}\n\n// بناء سلسلة حلقات من قيم بالترتيب، وعرضها\nstatic Node<int> Build(int[] values)\n{\n    Node<int> first = null;\n    for (int i = values.Length - 1; i >= 0; i--)\n        first = new Node<int>(values[i], first);\n    return first;\n}\n\nstatic string Show(Node<int> lst)\n{\n    string s = \"\";\n    while (lst != null)\n    {\n        s += lst.GetValue() + \" → \";\n        lst = lst.GetNext();\n    }\n    return s + \"null\";\n}\n\nstatic void Main()\n{\n    Node<int> lst = Build(new int[] { -9, -1, 1, 22, 10, -2, 9, -10, 4 });\n    Console.WriteLine(\"Width(lst, 9)  = \" + Width(lst, 9));\n    Console.WriteLine(\"Width(lst, -1) = \" + Width(lst, -1));\n    Console.WriteLine(\"Width(lst, 22) = \" + Width(lst, 22));\n    Console.WriteLine(\"Width(lst, 10) = \" + Width(lst, 10));\n    Console.WriteLine(\"Longest(lst)   = \" + Longest(lst));\n    Console.WriteLine(\"Longest(5 → 6 → 7) = \" + Longest(Build(new int[] { 5, 6, 7 })));\n}",
+              "code": "// أ: طول المتوالية الفرعيّة المعاكسة التي يبدؤها أو يُنهيها num، أو سالب واحد إذا لم يظهر المعاكس\npublic static int Width(Node<int> lst, int num)\n{\n    int pos = 1, numPos = 0, oppPos = 0;\n    Node<int> p = lst;                       // مؤشّر مساعد: السلسلة لا تتغيّر\n    while (p != null)\n    {\n        if (p.GetValue() == num) numPos = pos;\n        if (p.GetValue() == -num) oppPos = pos;\n        pos++;\n        p = p.GetNext();\n    }\n    if (oppPos == 0)\n        return -1;\n    return Math.Abs(oppPos - numPos) + 1;\n}\n\n// ب: طول المتوالية الفرعيّة المعاكسة الكبرى، أو سالب واحد إذا لم توجد\npublic static int Longest(Node<int> lst)\n{\n    int max = -1;\n    Node<int> p = lst;\n    while (p != null)\n    {\n        int w = Width(lst, p.GetValue());\n        if (w > max)\n            max = w;\n        p = p.GetNext();\n    }\n    return max;\n}\n\n// بناء سلسلة حلقات من قيم بالترتيب، وعرضها\nstatic Node<int> Build(int[] values)\n{\n    Node<int> first = null;\n    for (int i = values.Length - 1; i >= 0; i--)\n        first = new Node<int>(values[i], first);\n    return first;\n}\n\nstatic string Show(Node<int> lst)\n{\n    string s = \"\";\n    while (lst != null)\n    {\n        s += lst.GetValue() + \" → \";\n        lst = lst.GetNext();\n    }\n    return s + \"null\";\n}\n\nstatic void Main()\n{\n    Node<int> lst = Build(new int[] { -9, -1, 1, 22, 10, -2, 9, -10, 4 });\n    Console.WriteLine(\"Width(lst, 9)  = \" + Width(lst, 9));\n    Console.WriteLine(\"Width(lst, -1) = \" + Width(lst, -1));\n    Console.WriteLine(\"Width(lst, 22) = \" + Width(lst, 22));\n    Console.WriteLine(\"Width(lst, 10) = \" + Width(lst, 10));\n    Console.WriteLine(\"Longest(lst)   = \" + Longest(lst));\n    Console.WriteLine(\"Longest(5 → 6 → 7) = \" + Longest(Build(new int[] { 5, 6, 7 })));\n}",
               "origin": "teacher-enrichment"
             }
           ]

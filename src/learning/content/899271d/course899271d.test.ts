@@ -20,6 +20,7 @@ import { buildPageIndex } from "../../progress/buildPageIndex";
 import { courseThemeId } from "../../themes/courseTheme";
 import { productionActivityRegistry } from "../../activities/engine";
 import { builtinActivityRegistry } from "../../activities/builtins";
+import { readGrowth } from "../../activities/dsGrowth";
 import { readDsFigure, readDsLab, readDsSolution, readDsTrace } from "../../activities/ds";
 // @ts-expect-error — the server registry is an untyped CommonJS module; it is imported here on purpose to cross-check it.
 import * as apiRegistry from "../../../../api/src/lib/learning-materials-registry.js";
@@ -152,7 +153,7 @@ describe("899271d — the bodies", () => {
   }, 30000);
   it("every activity is a data-structure activity (or the guided walkthrough / a solution window) with a readable config and a fallback text", async () => {
     const blocks = pagesOf(await loadAll()).flatMap(p => p.blocks);
-    let traces = 0, labs = 0, figures = 0, solutions = 0;
+    let traces = 0, labs = 0, figures = 0, solutions = 0, growths = 0;
     for (const b of blocks) {
       if (b.type === "guided" && b.guidedType === "reveal") { expect(builtinActivityRegistry.resolve(b), b.id).toBeTruthy(); continue; }
       if (b.type === "guided") {   // the «الحل» button and its solution window
@@ -168,8 +169,10 @@ describe("899271d — the bodies", () => {
       if (b.type === "simulation" && b.simulationType === "ds-trace") { traces++; expect(readDsTrace(b.config), b.id).not.toBeNull(); }
       else if (b.type === "simulation" && b.simulationType === "ds-lab") { labs++; expect(readDsLab(b.config), b.id).not.toBeNull(); }
       else if (b.type === "interactive-diagram" && b.interactionType === "ds-figure") { figures++; expect(readDsFigure(b.config), b.id).not.toBeNull(); }
+      else if (b.type === "simulation" && b.simulationType === "ds-growth") { growths++; expect(readGrowth(b.config), b.id).not.toBeNull(); }   // DS2
       else throw new Error(b.id + ": an activity of another course");
     }
+    expect(growths).toBeGreaterThan(1);
     expect(traces).toBeGreaterThan(15);
     expect(labs).toBeGreaterThan(1);
     expect(figures).toBeGreaterThan(2);
