@@ -9,7 +9,7 @@ const { app } = require("@azure/functions");
 const { withObservability } = require("../lib/observability");
 const { requireTeacherSession } = require("../lib/teacher-session");
 const { requireCapability } = require("../lib/access/require-capability");   // Tadris+ P3-B
-const { getContainer, listJson, listBlobNames, downloadManyJson, getReadConcurrency, mapConcurrent } = require("../lib/platform-storage");
+const { getContainer, listBlobNames, downloadManyJson, getReadConcurrency, mapConcurrent } = require("../lib/platform-storage");
 const { normalizeClassStatus } = require("../lib/class-lifecycle");
 const { normalizeAssignmentStatus } = require("../lib/assignment-lifecycle");
 const { isStudentInClass, studentClassIds } = require("../lib/class-membership");   // Tadris+ P11-A: a student counts in every class of theirs
@@ -17,6 +17,9 @@ const { loadPublishedAssignmentsForClasses } = require("../lib/class-assignment-
 const { deriveAssignmentProgress } = require("../lib/assignment-progress");
 const { logReadCost } = require("../lib/read-cost-log");
 const { tenantOf, filterAccessible } = require("../lib/teacher-tenancy");
+// Phase H1-1 (PF-06) — the class and user documents (and the legacy published-assignment scan, which takes the same listJson) are still
+// listed on every request; an unchanged document comes from the shared ETag-verified cache (docs/enterprise-h1-1-teacher-reads-cache.md).
+const { listJsonCached } = require("../lib/classes-students-read-cache");
 
 const CP = "platform/classes/", UP = "platform/users/", SP = "platform/submissions/";
 
@@ -38,7 +41,7 @@ async function handler(request, deps = {}, obs = null) {
     const capabilityDenial = await requireCapability(auth, "assignment-progress.js", "*", deps, obs);   // Tadris+ P3-B
     if (capabilityDenial) return capabilityDenial;
     const container = deps.container || (deps.getContainer || getContainer)();
-    const lj = deps.listJson || listJson, nowMs = typeof deps.nowMs === "number" ? deps.nowMs : Date.now();
+    const lj = deps.listJson || listJsonCached, nowMs = typeof deps.nowMs === "number" ? deps.nowMs : Date.now();
     const [allClasses, users] = await Promise.all([lj(container, CP), lj(container, UP)]);
     const classes = filterAccessible(allClasses, tenantOf(auth.user));
     const activeIds = new Set(classes.filter(c => c && c.classId && normalizeClassStatus(c) === "active").map(c => String(c.classId)));
