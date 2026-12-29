@@ -48,6 +48,7 @@ const m02: ContentModule = {
           "id": "899371-m02-l00-p02",
           "title": "قبل أن تبدأ الوحدة",
           "order": 2,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -960,42 +961,6 @@ const m02: ContentModule = {
               ]
             },
             {
-              "id": "m02-l01-p02-b06-note",
-              "type": "callout",
-              "origin": "teacher-enrichment",
-              "kind": "clarification",
-              "title": "توضيح المعلم",
-              "spans": [
-                {
-                  "text": "انتبه إلى صفّ "
-                },
-                {
-                  "text": "||",
-                  "dir": "ltr",
-                  "style": "code"
-                },
-                {
-                  "text": ": الشرط "
-                },
-                {
-                  "text": "x > 0 || x < 10",
-                  "dir": "ltr",
-                  "style": "code"
-                },
-                {
-                  "text": " صحيح لكلّ عدد، لأنّ كلّ عدد يحقّق واحدًا من الشرطين على الأقلّ. لفحص أنّ العدد بين 0 و 10 نستعمل "
-                },
-                {
-                  "text": "&&",
-                  "dir": "ltr",
-                  "style": "code"
-                },
-                {
-                  "text": "."
-                }
-              ]
-            },
-            {
               "id": "m02-l01-p02-scene-logic-gates",
               "type": "animation",
               "origin": "teacher-enrichment",
@@ -1222,6 +1187,42 @@ const m02: ContentModule = {
                 "rtl",
                 "ltr",
                 "rtl"
+              ]
+            },
+            {
+              "id": "m02-l01-p02-b08-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "انتبه إلى صفّ "
+                },
+                {
+                  "text": "||",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في الجدول السابق: الشرط "
+                },
+                {
+                  "text": "x > 0 || x < 10",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " صحيح لكلّ عدد. لفحص أنّ العدد بين 0 و 10 نستعمل "
+                },
+                {
+                  "text": "&&",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
               ]
             }
           ]
@@ -2394,6 +2395,7 @@ const m02: ContentModule = {
           "id": "899371-m02-l01-p08",
           "title": "مثال بسيط ومثال متوسّط",
           "order": 8,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -2844,6 +2846,7 @@ const m02: ContentModule = {
           "id": "899371-m02-l01-p09",
           "title": "مثال متقدّم",
           "order": 9,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -3064,6 +3067,7 @@ const m02: ContentModule = {
           "id": "899371-m02-l01-p10",
           "title": "مثال بمستوى البجروت",
           "order": 10,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -4712,6 +4716,7 @@ const m02: ContentModule = {
           "title": "المستوى 1: مبتدئ",
           "order": 1,
           "layout": "practice",
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -4920,6 +4925,7 @@ const m02: ContentModule = {
           "title": "المستوى 2: متوسّط",
           "order": 2,
           "layout": "practice",
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -5215,6 +5221,7 @@ const m02: ContentModule = {
           "title": "المستوى 3: متقدّم",
           "order": 3,
           "layout": "practice",
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -5345,6 +5352,7 @@ const m02: ContentModule = {
           "title": "المستوى 4: بمستوى البجروت",
           "order": 4,
           "layout": "practice",
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -5509,6 +5517,7 @@ const m02: ContentModule = {
           "id": "899371-m02-l06-p01",
           "title": "أخطاء شائعة",
           "order": 1,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -5992,6 +6001,7 @@ const m02: ContentModule = {
           "id": "899371-m02-l06-p02",
           "title": "خلاصة الوحدة",
           "order": 2,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",

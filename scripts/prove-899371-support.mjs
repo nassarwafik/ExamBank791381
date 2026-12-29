@@ -65,11 +65,11 @@ export function judge(c, p) {
 }
 
 const USINGS = "global using global::System;\nglobal using global::System.Collections.Generic;\nglobal using global::System.IO;\nglobal using global::System.Linq;\n";
-function sdk() {
+export function sdk() {
   const line = execFileSync("dotnet", ["--list-sdks"], { encoding: "utf8" }).trim().split("\n").filter(l => l.startsWith("8.")).at(-1);
   if (!line) throw new Error("the .NET 8 SDK is needed");
   const m = line.match(/^(\S+) \[(.+)\]$/), packs = join(m[2], "../packs/Microsoft.NETCore.App.Ref"), ver = readdirSync(packs).filter(v => v.startsWith("8.")).sort().at(-1), dir = join(packs, ver, "ref/net8.0");
-  return { csc: join(m[2], m[1], "Roslyn/bincore/csc.dll"), refs: readdirSync(dir).filter(f => f.endsWith(".dll")).map(f => "-r:" + join(dir, f)) };
+  return { version: m[1], csc: join(m[2], m[1], "Roslyn/bincore/csc.dll"), refs: readdirSync(dir).filter(f => f.endsWith(".dll")).map(f => "-r:" + join(dir, f)) };
 }
 const exec = (args, input = "") => new Promise(done => {
   const c = spawn("dotnet", args, { env: { ...process.env, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: "1" } }); let out = "", err = "";
@@ -78,7 +78,7 @@ const exec = (args, input = "") => new Promise(done => {
   // an unhandled exception ends .NET with SIGABRT, the time-out with SIGKILL
   c.on("close", (code, signal) => { clearTimeout(t); done({ code: signal === "SIGABRT" ? 134 : code, out, err }); }); c.stdin.on("error", () => {}); c.stdin.end(input);
 });
-async function run(c, tools) {
+export async function run(c, tools) {
   const dir = mkdtempSync(join(tmpdir(), "cs1-"));
   try {
     writeFileSync(join(dir, "p.cs"), c.program); writeFileSync(join(dir, "u.cs"), USINGS);

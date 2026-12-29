@@ -111,7 +111,7 @@ export function addSupport(modules, support) {
     const made = supportPages(mNN, s, titles), toc = m.lessons.find(l => l.id.endsWith("-l01")).pages[0].source.pdfPageStart;
     const page = (lid, order, p) => {
       const short = lid.slice(7) + "-p" + pad(order);
-      return { id: "899371-" + short, title: p.title, order, ...(p.layout ? { layout: p.layout } : {}), source: { kind: "book", sourceId: "899371", pdfPageStart: toc, printedPage: toc, sourceNote: SUPPORT_NOTE },
+      return { id: "899371-" + short, title: p.title, order, ...(p.layout ? { layout: p.layout } : {}), revision: true, source: { kind: "book", sourceId: "899371", pdfPageStart: toc, printedPage: toc, sourceNote: SUPPORT_NOTE },
         blocks: p.blocks.map((b, i) => ({ id: short + "-s" + pad(i + 1), ...b })) };
     };
     const opener = m.lessons.find(l => l.id.endsWith("-l00"));

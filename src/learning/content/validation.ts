@@ -719,11 +719,14 @@ function checkStructured(
  * teacher-enrichment and at least one is an exercise (practice / practice-table).
  */
 function checkPageLayout(
-  page: { layout?: unknown },
+  page: { layout?: unknown; revision?: unknown },
   blocks: ContentBlock[],
   add: (c: ContentIssueCode, m: string, l?: Loc) => void,
   loc: Loc,
 ) {
+  // a revision page is added material only, so a page of the book can never leave the assistant's sources
+  if (page.revision !== undefined && (page.revision !== true || blocks.some(b => b?.origin !== "teacher-enrichment"))) add("invalid-page-layout", "a revision page is marked `true` and holds only teacher-enrichment blocks", loc);
+  if (blocks.some(b => b?.revision !== undefined && (b.revision !== true || b.origin !== "teacher-enrichment"))) add("invalid-page-layout", "only an added block may be a revision block, marked `true`", loc);
   if (page.layout === undefined) return;
   if (!(CONTENT_PAGE_LAYOUTS as readonly unknown[]).includes(page.layout)) { add("invalid-page-layout", "unknown page layout", loc); return; }
   if (page.layout !== "practice") return;

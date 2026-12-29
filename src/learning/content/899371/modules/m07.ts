@@ -48,6 +48,7 @@ const m07: ContentModule = {
           "id": "899371-m07-l00-p02",
           "title": "قبل أن تبدأ الوحدة",
           "order": 2,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -2538,6 +2539,7 @@ const m07: ContentModule = {
           "id": "899371-m07-l01-p11",
           "title": "مثال بسيط ومثال متوسّط",
           "order": 11,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -2962,6 +2964,7 @@ const m07: ContentModule = {
           "id": "899371-m07-l01-p12",
           "title": "مثال متقدّم",
           "order": 12,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -3217,6 +3220,7 @@ const m07: ContentModule = {
           "id": "899371-m07-l01-p13",
           "title": "مثال بمستوى البجروت",
           "order": 13,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -7028,6 +7032,7 @@ const m07: ContentModule = {
           "title": "المستوى 1: مبتدئ",
           "order": 1,
           "layout": "practice",
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -7244,6 +7249,7 @@ const m07: ContentModule = {
           "title": "المستوى 2: متوسّط",
           "order": 2,
           "layout": "practice",
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -7532,6 +7538,7 @@ const m07: ContentModule = {
           "title": "المستوى 3: متقدّم",
           "order": 3,
           "layout": "practice",
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -7680,6 +7687,7 @@ const m07: ContentModule = {
           "title": "المستوى 4: بمستوى البجروت",
           "order": 4,
           "layout": "practice",
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -7844,6 +7852,7 @@ const m07: ContentModule = {
           "id": "899371-m07-l06-p01",
           "title": "أخطاء شائعة",
           "order": 1,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
@@ -8343,6 +8352,7 @@ const m07: ContentModule = {
           "id": "899371-m07-l06-p02",
           "title": "خلاصة الوحدة",
           "order": 2,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371",
