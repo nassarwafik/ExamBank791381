@@ -1159,7 +1159,7 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l02-p01-h12",
+              "id": "m05-l02-p01-k01",
               "type": "text",
               "spans": [
                 {
@@ -1167,28 +1167,21 @@ const m05: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l02-p01-h13",
+              "id": "m05-l02-p01-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // دَوْر فارغ\n        Queue<Ride> q = new Queue<Ride>();\n\n        Console.WriteLine(NeedService(q, 10));\n        // المتوقّع:\n        //   []\n    }\n    {   // المجموع يساوي limit بالضبط: (5,4)، (5,6)\n        Queue<Ride> q = new Queue<Ride>();\n        q.Insert(new Ride(5, 4));\n        q.Insert(new Ride(5, 6));\n        Console.WriteLine(NeedService(q, 10));\n        // المتوقّع:\n        //   []\n    }\n    {   // كل الرحلات لدرّاجة واحدة\n        Queue<Ride> q = new Queue<Ride>();\n        q.Insert(new Ride(8, 5));\n        q.Insert(new Ride(8, 5));\n        q.Insert(new Ride(8, 5));\n        Console.WriteLine(NeedService(q, 10));\n        // المتوقّع:\n        //   [8]\n    }\n}",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    public class Ride\n    {\n        private int bike;\n        private int km;\n        public Ride(int bike, int km) { this.bike = bike; this.km = km; }\n        public int GetBike() { return bike; }\n        public int GetKm() { return km; }\n    }\n\n    static void Main()\n    {\n        {   // دَوْر فارغ\n            Queue<Ride> q = new Queue<Ride>();\n\n            Console.WriteLine(NeedService(q, 10));\n            // المتوقّع:\n            //   []\n        }\n        {   // المجموع يساوي limit بالضبط: (5,4)، (5,6)\n            Queue<Ride> q = new Queue<Ride>();\n            q.Insert(new Ride(5, 4));\n            q.Insert(new Ride(5, 6));\n            Console.WriteLine(NeedService(q, 10));\n            // المتوقّع:\n            //   []\n        }\n        {   // كل الرحلات لدرّاجة واحدة\n            Queue<Ride> q = new Queue<Ride>();\n            q.Insert(new Ride(8, 5));\n            q.Insert(new Ride(8, 5));\n            q.Insert(new Ride(8, 5));\n            Console.WriteLine(NeedService(q, 10));\n            // المتوقّع:\n            //   [8]\n        }\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l02-p01-h14",
+              "id": "m05-l02-p01-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -2269,7 +2262,7 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l02-p02-h12",
+              "id": "m05-l02-p02-k01",
               "type": "text",
               "spans": [
                 {
@@ -2277,28 +2270,21 @@ const m05: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l02-p02-h13",
+              "id": "m05-l02-p02-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> lst = null;\n        Console.WriteLine(BestShift(lst));\n        // المتوقّع:\n        //   -1\n    }\n    {   // صفر واحد: 5 → 0 → 9\n        Node<int> lst = new Node<int>(5, new Node<int>(0, new Node<int>(9)));\n        Console.WriteLine(BestShift(lst));\n        // المتوقّع:\n        //   -1\n    }\n    {   // صفران متلاصقان: 5 → 0 → 0 → 9\n        Node<int> lst = new Node<int>(5, new Node<int>(0, new Node<int>(0, new Node<int>(9))));\n        Console.WriteLine(BestShift(lst));\n        // المتوقّع:\n        //   0\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> lst = null;\n        Console.WriteLine(BestShift(lst));\n        // المتوقّع:\n        //   -1\n    }\n    {   // صفر واحد: 5 → 0 → 9\n        Node<int> lst = new Node<int>(5, new Node<int>(0, new Node<int>(9)));\n        Console.WriteLine(BestShift(lst));\n        // المتوقّع:\n        //   -1\n    }\n    {   // صفران متلاصقان: 5 → 0 → 0 → 9\n        Node<int> lst = new Node<int>(5, new Node<int>(0, new Node<int>(0, new Node<int>(9))));\n        Console.WriteLine(BestShift(lst));\n        // المتوقّع:\n        //   0\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l02-p02-h14",
+              "id": "m05-l02-p02-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -3402,7 +3388,7 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l02-p03-h12",
+              "id": "m05-l02-p03-k01",
               "type": "text",
               "spans": [
                 {
@@ -3410,28 +3396,21 @@ const m05: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l02-p03-h13",
+              "id": "m05-l02-p03-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // عدد أوّلي: 13\n        BinNode<int> tr = new BinNode<int>(13);\n        Console.WriteLine(BuildFactors(tr));\n        Console.WriteLine(tr.HasLeft());\n        // المتوقّع:\n        //   1\n        //   False\n    }\n    {   // أصغر عدد: 2\n        BinNode<int> tr = new BinNode<int>(2);\n        Console.WriteLine(BuildFactors(tr));\n        // المتوقّع:\n        //   1\n    }\n    {   // نفس العامل يتكرّر: 32\n        BinNode<int> tr = new BinNode<int>(32);\n        Console.WriteLine(BuildFactors(tr));\n        // المتوقّع:\n        //   5\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // عدد أوّلي: 13\n        BinNode<int> tr = new BinNode<int>(13);\n        Console.WriteLine(BuildFactors(tr));\n        Console.WriteLine(tr.HasLeft());\n        // المتوقّع:\n        //   1\n        //   False\n    }\n    {   // أصغر عدد: 2\n        BinNode<int> tr = new BinNode<int>(2);\n        Console.WriteLine(BuildFactors(tr));\n        // المتوقّع:\n        //   1\n    }\n    {   // نفس العامل يتكرّر: 32\n        BinNode<int> tr = new BinNode<int>(32);\n        Console.WriteLine(BuildFactors(tr));\n        // المتوقّع:\n        //   5\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m05-l02-p03-h14",
+              "id": "m05-l02-p03-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,

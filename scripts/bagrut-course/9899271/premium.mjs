@@ -10,7 +10,7 @@ import { XTABLE, XH, XNOTE, SOLUTION } from "../../ds-course/dsl.mjs";
 import { UNITS as DS_UNITS } from "./lessons-of-ds.mjs";
 
 export const LEVELS = ["متوسط", "متقدّم"];
-const own = b => ({ ...b, _own: "h" });
+const own = b => (b._own === "k" ? b : { ...b, _own: "h" });   // "k": the check program (DS6), numbered apart so no «h» id moves
 const isSolutionHead = b => b?.type === "heading" && b.text === "الحل المقترح: برنامج كامل";
 const isIdea = b => b?.type === "callout" && ["فكرة الحل", "جرّبوا بأنفسكم"].includes(b.title);
 const GONE = { _teacher: [] };   // a slot whose block left the page: it keeps its number (scripts/build-bagrut-course.mjs, BGB3 RF4)

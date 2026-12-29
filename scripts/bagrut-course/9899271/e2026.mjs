@@ -271,7 +271,14 @@ export default {
                 {
                     string s = "{";
                     for (int i = 0; i < 3; i++)
-                        s += (cubes[i] == null ? "null" : cubes[i].ToString()) + (i < 2 ? " " : "");
+                    {
+                        if (cubes[i] == null)
+                            s += "null";
+                        else
+                            s += cubes[i].ToString();
+                        if (i < 2)
+                            s += " ";
+                    }
                     return s + " count=" + count + "}";
                 }
             }

@@ -387,14 +387,7 @@ const m07: ContentModule = {
        "title": "القيم المتساوية",
        "spans": [
         {
-         "text": "الشرط كما كتبه الكتاب يسمح بالتساوي في الجهتين. لكن عملية الإدخال التي ستراها في الصفحة التالية تضع القيمة المساوية دائمًا في "
-        },
-        {
-         "text": "اليمين",
-         "style": "strong"
-        },
-        {
-         "text": ". في معظم أمثلة هذه الوحدة لا تتكرّر القيم. حين تتكرّر نعتمد قاعدة الإدخال: القيمة المساوية في اليمين."
+         "text": "في معظم أمثلة هذه الوحدة لا تتكرّر القيم. حين تتكرّر تطبّق عملية الإدخال في الصفحة التالية القاعدة التي رأيناها: القيمة المساوية تنزل إلى اليمين."
         }
        ],
        "origin": "teacher-enrichment"
@@ -2742,7 +2735,7 @@ const m07: ContentModule = {
        "title": "بكلمات أدقّ",
        "spans": [
         {
-         "text": "في الشجرة الكاملة كل مستوى فيه أكبر عدد ممكن من الخلايا، ربما باستثناء المستوى الأخير، وخلايا المستوى الأخير مرتّبة من اليسار بلا فراغات. لذلك يجوز أن تكون لخلية في المستوى "
+         "text": "في الشجرة الكاملة كل مستوى فيه أكبر عدد ممكن من الخلايا، ربما باستثناء المستوى الأخير، وخلايا المستوى الأخير مرتّبة من اليسار بلا فراغات. لذلك يجوز أن يكون لخلية في المستوى "
         },
         {
          "text": "قبل الأخير",
@@ -10481,7 +10474,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b07",
+       "id": "m07-l95-p91-k01",
        "type": "text",
        "spans": [
         {
@@ -10489,28 +10482,21 @@ const m07: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b08",
+       "id": "m07-l95-p91-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(SumLess(bt, 50));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // x = 10، أصغر قيمة في الشجرة\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(SumLess(bt, 10));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // x = 1000، أكبر من كل القيم\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(SumLess(bt, 1000));\n        Console.WriteLine();\n        // المتوقّع:\n        //   340\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(SumLess(bt, 50));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // x = 10، أصغر قيمة في الشجرة\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(SumLess(bt, 10));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // x = 1000، أكبر من كل القيم\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(SumLess(bt, 1000));\n        Console.WriteLine();\n        // المتوقّع:\n        //   340\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b09",
+       "id": "m07-l95-p91-b07",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10590,14 +10576,14 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b10",
+       "id": "m07-l95-p91-b08",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — إدخال بدون تراجعية",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b11",
+       "id": "m07-l95-p91-b09",
        "type": "text",
        "spans": [
         {
@@ -10614,7 +10600,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b12",
+       "id": "m07-l95-p91-b10",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10622,7 +10608,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b13",
+       "id": "m07-l95-p91-b11",
        "type": "table",
        "headers": [
         "",
@@ -10645,7 +10631,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b14",
+       "id": "m07-l95-p91-b12",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -10696,7 +10682,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b15",
+       "id": "m07-l95-p91-k03",
        "type": "text",
        "spans": [
         {
@@ -10704,28 +10690,35 @@ const m07: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع». الشجرة تُكتب هكذا: "
         },
         {
-         "text": "Main",
+         "text": "5(3,9)",
          "dir": "ltr"
         },
         {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " تعني أنّ قيمة الخلية 5، وابنها الأيسر 3، وابنها الأيمن 9. والعلامة "
+        },
+        {
+         "text": "-",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعني أنّه لا يوجد ابن (أو أنّ الشجرة فارغة)."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b16",
+       "id": "m07-l95-p91-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // خلية واحدة 50، ندخل 20\n        BinNode<int> bt = new BinNode<int>(50);\n        InsertLoop(bt, 20);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   50(20,-)\n    }\n    {   // خلية واحدة 50، ندخل 50\n        BinNode<int> bt = new BinNode<int>(50);\n        InsertLoop(bt, 50);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   50(-,50)\n    }\n    {   // سلسلة 1 ثم 2 ثم 3، ندخل 9\n        BinNode<int> bt = new BinNode<int>(null, 1, new BinNode<int>(null, 2, new BinNode<int>(3)));\n        InsertLoop(bt, 9);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1(-,2(-,3(-,9)))\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic string Show(BinNode<int> bt)\n{\n    if (bt == null)\n        return \"-\";\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue().ToString();\n    return bt.GetValue() + \"(\" + Show(bt.GetLeft()) + \",\" + Show(bt.GetRight()) + \")\";\n}\n\nstatic void Main()\n{\n    {   // خلية واحدة 50، ندخل 20\n        BinNode<int> bt = new BinNode<int>(50);\n        InsertLoop(bt, 20);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   50(20,-)\n    }\n    {   // خلية واحدة 50، ندخل 50\n        BinNode<int> bt = new BinNode<int>(50);\n        InsertLoop(bt, 50);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   50(-,50)\n    }\n    {   // سلسلة 1 ثم 2 ثم 3، ندخل 9\n        BinNode<int> bt = new BinNode<int>(null, 1, new BinNode<int>(null, 2, new BinNode<int>(3)));\n        InsertLoop(bt, 9);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1(-,2(-,3(-,9)))\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b17",
+       "id": "m07-l95-p91-b13",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10838,14 +10831,14 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b18",
+       "id": "m07-l95-p91-b14",
        "type": "heading",
        "level": 3,
        "text": "تتبّع: مهمّة عملية مجهولة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b19",
+       "id": "m07-l95-p91-b15",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10853,7 +10846,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b20",
+       "id": "m07-l95-p91-b16",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -10894,7 +10887,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b21",
+       "id": "m07-l95-p91-b17",
        "type": "practice",
        "question": {
         "kind": "shortInput",
@@ -10910,7 +10903,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p91-b22",
+       "id": "m07-l95-p91-b18",
        "type": "practice",
        "reveal": true,
        "question": {
@@ -10918,17 +10911,17 @@ const m07: ContentModule = {
         "prompt": "كل القيم في الشجرة موجبة. ما مهمّة \u2066What\u2069؟",
         "options": [
          {
+          "id": "o3",
+          "text": "تعيد أكبر قيمة أصغر من \u2066x\u2069، أو \u2066-1\u2069 إذا لم توجد",
+          "correct": true
+         },
+         {
           "id": "o1",
           "text": "تعيد أصغر قيمة في الشجرة أكبر من \u2066x\u2069"
          },
          {
           "id": "o2",
           "text": "تعيد \u2066x\u2069 إذا كانت موجودة، وإلا \u2066-1\u2069"
-         },
-         {
-          "id": "o3",
-          "text": "تعيد أكبر قيمة أصغر من \u2066x\u2069، أو \u2066-1\u2069 إذا لم توجد",
-          "correct": true
          },
          {
           "id": "o4",
@@ -11067,7 +11060,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b06",
+       "id": "m07-l95-p92-k01",
        "type": "text",
        "spans": [
         {
@@ -11075,28 +11068,21 @@ const m07: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b07",
+       "id": "m07-l95-p92-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // الجذر 5 وله ابن أيسر 3\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, null);\n        Console.Write(SecondLargest(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n    {   // الجذر 5 وله ابن أيمن 9\n        BinNode<int> bt = new BinNode<int>(null, 5, new BinNode<int>(9));\n        Console.Write(SecondLargest(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // سلسلة إلى اليسار: 9 ثم 6 ثم 2\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 6, null), 9, null);\n        Console.Write(SecondLargest(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   6\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // الجذر 5 وله ابن أيسر 3\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, null);\n        Console.Write(SecondLargest(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n    {   // الجذر 5 وله ابن أيمن 9\n        BinNode<int> bt = new BinNode<int>(null, 5, new BinNode<int>(9));\n        Console.Write(SecondLargest(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // سلسلة إلى اليسار: 9 ثم 6 ثم 2\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 6, null), 9, null);\n        Console.Write(SecondLargest(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   6\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b08",
+       "id": "m07-l95-p92-b06",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11171,14 +11157,14 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b09",
+       "id": "m07-l95-p92-b07",
        "type": "heading",
        "level": 3,
        "text": "متوسط — أقرب قيمة إلى \u2066x\u2069",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b10",
+       "id": "m07-l95-p92-b08",
        "type": "text",
        "spans": [
         {
@@ -11202,7 +11188,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b11",
+       "id": "m07-l95-p92-b09",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -11210,7 +11196,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b12",
+       "id": "m07-l95-p92-b10",
        "type": "table",
        "headers": [
         "",
@@ -11233,7 +11219,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b13",
+       "id": "m07-l95-p92-b11",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -11273,7 +11259,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b14",
+       "id": "m07-l95-p92-k03",
        "type": "text",
        "spans": [
         {
@@ -11281,28 +11267,21 @@ const m07: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b15",
+       "id": "m07-l95-p92-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // خلية واحدة 8، و x = 100\n        BinNode<int> bt = new BinNode<int>(8);\n        Console.Write(Closest(bt, 100));\n        Console.WriteLine();\n        // المتوقّع:\n        //   8\n    }\n    {   // x = 60 موجود في الشجرة\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(Closest(bt, 60));\n        Console.WriteLine();\n        // المتوقّع:\n        //   60\n    }\n    {   // x = 45: البعد نفسه عن 40 و50\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(Closest(bt, 45));\n        Console.WriteLine();\n        // المتوقّع:\n        //   40\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // خلية واحدة 8، و x = 100\n        BinNode<int> bt = new BinNode<int>(8);\n        Console.Write(Closest(bt, 100));\n        Console.WriteLine();\n        // المتوقّع:\n        //   8\n    }\n    {   // x = 60 موجود في الشجرة\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(Closest(bt, 60));\n        Console.WriteLine();\n        // المتوقّع:\n        //   60\n    }\n    {   // x = 45: البعد نفسه عن 40 و50\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(Closest(bt, 45));\n        Console.WriteLine();\n        // المتوقّع:\n        //   40\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b16",
+       "id": "m07-l95-p92-b12",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11415,14 +11394,14 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b17",
+       "id": "m07-l95-p92-b13",
        "type": "heading",
        "level": 3,
        "text": "متوسط — أسفل سلف مشترك",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b18",
+       "id": "m07-l95-p92-b14",
        "type": "text",
        "spans": [
         {
@@ -11439,7 +11418,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b19",
+       "id": "m07-l95-p92-b15",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -11447,7 +11426,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b20",
+       "id": "m07-l95-p92-b16",
        "type": "table",
        "headers": [
         "",
@@ -11470,7 +11449,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b21",
+       "id": "m07-l95-p92-b17",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -11510,7 +11489,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b22",
+       "id": "m07-l95-p92-k05",
        "type": "text",
        "spans": [
         {
@@ -11518,28 +11497,21 @@ const m07: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b23",
+       "id": "m07-l95-p92-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // قيمتان على جهتي الجذر: 10 و80\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(CommonAncestor(bt, 10, 80));\n        Console.WriteLine();\n        // المتوقّع:\n        //   50\n    }\n    {   // إحداهما سلف للثانية: 70 و60\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(CommonAncestor(bt, 70, 60));\n        Console.WriteLine();\n        // المتوقّع:\n        //   70\n    }\n    {   // القيمتان متساويتان: 40 و40\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(CommonAncestor(bt, 40, 40));\n        Console.WriteLine();\n        // المتوقّع:\n        //   40\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // قيمتان على جهتي الجذر: 10 و80\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(CommonAncestor(bt, 10, 80));\n        Console.WriteLine();\n        // المتوقّع:\n        //   50\n    }\n    {   // إحداهما سلف للثانية: 70 و60\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(CommonAncestor(bt, 70, 60));\n        Console.WriteLine();\n        // المتوقّع:\n        //   70\n    }\n    {   // القيمتان متساويتان: 40 و40\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        Console.Write(CommonAncestor(bt, 40, 40));\n        Console.WriteLine();\n        // المتوقّع:\n        //   40\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p92-b24",
+       "id": "m07-l95-p92-b18",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11772,7 +11744,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b06",
+       "id": "m07-l95-p93-k01",
        "type": "text",
        "spans": [
         {
@@ -11780,28 +11752,35 @@ const m07: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع». الشجرة تُكتب هكذا: "
         },
         {
-         "text": "Main",
+         "text": "5(3,9)",
          "dir": "ltr"
         },
         {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " تعني أنّ قيمة الخلية 5، وابنها الأيسر 3، وابنها الأيمن 9. والعلامة "
+        },
+        {
+         "text": "-",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعني أنّه لا يوجد ابن (أو أنّ الشجرة فارغة)."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b07",
+       "id": "m07-l95-p93-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        bt = DeleteGreater(bt, 5);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // x = 45: الجذر نفسه يُحذف\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        bt = DeleteGreater(bt, 45);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   30(10,40)\n    }\n    {   // x = 5: كل القيم أكبر\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        bt = DeleteGreater(bt, 5);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic string Show(BinNode<int> bt)\n{\n    if (bt == null)\n        return \"-\";\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue().ToString();\n    return bt.GetValue() + \"(\" + Show(bt.GetLeft()) + \",\" + Show(bt.GetRight()) + \")\";\n}\n\nstatic void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        bt = DeleteGreater(bt, 5);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // x = 45: الجذر نفسه يُحذف\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        bt = DeleteGreater(bt, 45);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   30(10,40)\n    }\n    {   // x = 5: كل القيم أكبر\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 50, new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80)));\n        bt = DeleteGreater(bt, 5);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b08",
+       "id": "m07-l95-p93-b06",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11893,14 +11872,14 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b09",
+       "id": "m07-l95-p93-b07",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — أصغر فرق بين قيمتين",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b10",
+       "id": "m07-l95-p93-b08",
        "type": "text",
        "spans": [
         {
@@ -11931,7 +11910,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b11",
+       "id": "m07-l95-p93-b09",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -11939,7 +11918,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b12",
+       "id": "m07-l95-p93-b10",
        "type": "table",
        "headers": [
         "",
@@ -11962,7 +11941,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b13",
+       "id": "m07-l95-p93-b11",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -12001,7 +11980,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b14",
+       "id": "m07-l95-p93-k03",
        "type": "text",
        "spans": [
         {
@@ -12009,28 +11988,21 @@ const m07: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b15",
+       "id": "m07-l95-p93-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // خليتان: 5 و9\n        BinNode<int> bt = new BinNode<int>(null, 5, new BinNode<int>(9));\n        Console.Write(MinDiff(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   4\n    }\n    {   // قيمة مكرّرة: 5 وابنها الأيمن 5\n        BinNode<int> bt = new BinNode<int>(null, 5, new BinNode<int>(5));\n        Console.Write(MinDiff(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // قيم سالبة: -10 و -4 و 1\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(-10), -4, new BinNode<int>(1));\n        Console.Write(MinDiff(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static int Size(BinNode<int> bt)\n{\n    if (bt == null) return 0;\n    return 1 + Size(bt.GetLeft()) + Size(bt.GetRight());\n}\n\nstatic int Inorder(BinNode<int> b, int[] arr, int i)\n{\n    if (b == null)\n        return i;\n    i = Inorder(b.GetLeft(), arr, i);\n    arr[i] = b.GetValue();\n    i++;\n    return Inorder(b.GetRight(), arr, i);\n}\n\nstatic void Main()\n{\n    {   // خليتان: 5 و9\n        BinNode<int> bt = new BinNode<int>(null, 5, new BinNode<int>(9));\n        Console.Write(MinDiff(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   4\n    }\n    {   // قيمة مكرّرة: 5 وابنها الأيمن 5\n        BinNode<int> bt = new BinNode<int>(null, 5, new BinNode<int>(5));\n        Console.Write(MinDiff(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // قيم سالبة: -10 و -4 و 1\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(-10), -4, new BinNode<int>(1));\n        Console.Write(MinDiff(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b16",
+       "id": "m07-l95-p93-b12",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -12100,14 +12072,14 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b17",
+       "id": "m07-l95-p93-b13",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — دمج شجرتي بحث",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b18",
+       "id": "m07-l95-p93-b14",
        "type": "text",
        "spans": [
         {
@@ -12145,7 +12117,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b19",
+       "id": "m07-l95-p93-b15",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -12153,7 +12125,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b20",
+       "id": "m07-l95-p93-b16",
        "type": "table",
        "headers": [
         "",
@@ -12176,7 +12148,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b21",
+       "id": "m07-l95-p93-b17",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -12229,7 +12201,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b22",
+       "id": "m07-l95-p93-k05",
        "type": "text",
        "spans": [
         {
@@ -12237,28 +12209,35 @@ const m07: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع». الشجرة تُكتب هكذا: "
         },
         {
-         "text": "Main",
+         "text": "5(3,9)",
          "dir": "ltr"
         },
         {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " تعني أنّ قيمة الخلية 5، وابنها الأيسر 3، وابنها الأيمن 9. والعلامة "
+        },
+        {
+         "text": "-",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعني أنّه لا يوجد ابن (أو أنّ الشجرة فارغة)."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b23",
+       "id": "m07-l95-p93-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // الشجرتان فارغتان\n        Console.Write(Show(MergeBST(null, null)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // t1 فارغة و t2 خلية واحدة 7\n        BinNode<int> t2 = new BinNode<int>(7);\n        Console.Write(Show(MergeBST(null, t2)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // كل قيم t1 أصغر: 1 و2، و t2 خلية 9\n        BinNode<int> t1 = new BinNode<int>(null, 1, new BinNode<int>(2));\n        BinNode<int> t2 = new BinNode<int>(9);\n        Console.Write(Show(MergeBST(t1, t2)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2(1,9)\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static int Size(BinNode<int> bt)\n{\n    if (bt == null) return 0;\n    return 1 + Size(bt.GetLeft()) + Size(bt.GetRight());\n}\n\nstatic int Inorder(BinNode<int> b, int[] arr, int i)\n{\n    if (b == null)\n        return i;\n    i = Inorder(b.GetLeft(), arr, i);\n    arr[i] = b.GetValue();\n    i++;\n    return Inorder(b.GetRight(), arr, i);\n}\n\npublic static BinNode<int> FromSorted(int[] A, int from, int to)\n{\n    if (from > to)\n        return null;\n    int mid = (from + to) / 2;\n    return new BinNode<int>(FromSorted(A, from, mid - 1),\n                            A[mid],\n                            FromSorted(A, mid + 1, to));\n}\n\nstatic string Show(BinNode<int> bt)\n{\n    if (bt == null)\n        return \"-\";\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue().ToString();\n    return bt.GetValue() + \"(\" + Show(bt.GetLeft()) + \",\" + Show(bt.GetRight()) + \")\";\n}\n\nstatic void Main()\n{\n    {   // الشجرتان فارغتان\n        Console.Write(Show(MergeBST(null, null)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // t1 فارغة و t2 خلية واحدة 7\n        BinNode<int> t2 = new BinNode<int>(7);\n        Console.Write(Show(MergeBST(null, t2)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // كل قيم t1 أصغر: 1 و2، و t2 خلية 9\n        BinNode<int> t1 = new BinNode<int>(null, 1, new BinNode<int>(2));\n        BinNode<int> t2 = new BinNode<int>(9);\n        Console.Write(Show(MergeBST(t1, t2)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   2(1,9)\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p93-b24",
+       "id": "m07-l95-p93-b18",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -12491,7 +12470,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b07",
+       "id": "m07-l95-p94-k01",
        "type": "text",
        "spans": [
         {
@@ -12499,28 +12478,35 @@ const m07: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع». الشجرة تُكتب هكذا: "
         },
         {
-         "text": "Main",
+         "text": "5(3,9)",
          "dir": "ltr"
         },
         {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " تعني أنّ قيمة الخلية 5، وابنها الأيسر 3، وابنها الأيمن 9. والعلامة "
+        },
+        {
+         "text": "-",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعني أنّه لا يوجد ابن (أو أنّ الشجرة فارغة)."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b08",
+       "id": "m07-l95-p94-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        ReplaceByRank(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // متسابق واحد علامته 70\n        BinNode<int> bt = new BinNode<int>(70);\n        ReplaceByRank(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n    {   // سلسلة إلى اليمين: 60 ثم 75 ثم 90\n        BinNode<int> bt = new BinNode<int>(null, 60, new BinNode<int>(null, 75, new BinNode<int>(90)));\n        ReplaceByRank(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3(-,2(-,1))\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic string Show(BinNode<int> bt)\n{\n    if (bt == null)\n        return \"-\";\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue().ToString();\n    return bt.GetValue() + \"(\" + Show(bt.GetLeft()) + \",\" + Show(bt.GetRight()) + \")\";\n}\n\nstatic void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        ReplaceByRank(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -\n    }\n    {   // متسابق واحد علامته 70\n        BinNode<int> bt = new BinNode<int>(70);\n        ReplaceByRank(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n    {   // سلسلة إلى اليمين: 60 ثم 75 ثم 90\n        BinNode<int> bt = new BinNode<int>(null, 60, new BinNode<int>(null, 75, new BinNode<int>(90)));\n        ReplaceByRank(bt);\n        Console.Write(Show(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3(-,2(-,1))\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b09",
+       "id": "m07-l95-p94-b07",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -12643,14 +12629,14 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b10",
+       "id": "m07-l95-p94-b08",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — هل كل قيم الشجرة الأولى في الثانية؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b11",
+       "id": "m07-l95-p94-b09",
        "type": "text",
        "spans": [
         {
@@ -12730,7 +12716,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b12",
+       "id": "m07-l95-p94-b10",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -12738,7 +12724,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b13",
+       "id": "m07-l95-p94-b11",
        "type": "table",
        "headers": [
         "",
@@ -12761,7 +12747,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b14",
+       "id": "m07-l95-p94-b12",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -12806,7 +12792,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b15",
+       "id": "m07-l95-p94-k03",
        "type": "text",
        "spans": [
         {
@@ -12814,28 +12800,21 @@ const m07: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b16",
+       "id": "m07-l95-p94-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // t1 فارغة\n        BinNode<int> t1 = null;\n        BinNode<int> t2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 60, new BinNode<int>(80));\n        Console.Write(AllIn(t1, t2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // t2 فارغة و t1 فيها خلية\n        BinNode<int> t1 = new BinNode<int>(5);\n        BinNode<int> t2 = null;\n        Console.Write(AllIn(t1, t2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // قيمة واحدة ناقصة: 99 في t1\n        BinNode<int> t1 = new BinNode<int>(new BinNode<int>(10), 40, new BinNode<int>(99));\n        BinNode<int> t2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 60, new BinNode<int>(80));\n        Console.Write(AllIn(t1, t2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static bool ExistsInBST(BinNode<int> bt, int Value)\n{\n    if (bt == null) return false;\n    if (bt.GetValue() == Value)\n        return true;\n    if (bt.GetValue() > Value)\n        return ExistsInBST(bt.GetLeft(), Value);\n    return ExistsInBST(bt.GetRight(), Value);\n}\n\npublic static int Size(BinNode<int> bt)\n{\n    if (bt == null) return 0;\n    return 1 + Size(bt.GetLeft()) + Size(bt.GetRight());\n}\n\nstatic int Inorder(BinNode<int> b, int[] arr, int i)\n{\n    if (b == null)\n        return i;\n    i = Inorder(b.GetLeft(), arr, i);\n    arr[i] = b.GetValue();\n    i++;\n    return Inorder(b.GetRight(), arr, i);\n}\n\nstatic void Main()\n{\n    {   // t1 فارغة\n        BinNode<int> t1 = null;\n        BinNode<int> t2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 60, new BinNode<int>(80));\n        Console.Write(AllIn(t1, t2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // t2 فارغة و t1 فيها خلية\n        BinNode<int> t1 = new BinNode<int>(5);\n        BinNode<int> t2 = null;\n        Console.Write(AllIn(t1, t2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // قيمة واحدة ناقصة: 99 في t1\n        BinNode<int> t1 = new BinNode<int>(new BinNode<int>(10), 40, new BinNode<int>(99));\n        BinNode<int> t2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40)), 60, new BinNode<int>(80));\n        Console.Write(AllIn(t1, t2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b17",
+       "id": "m07-l95-p94-b13",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -13009,14 +12988,14 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b18",
+       "id": "m07-l95-p94-b14",
        "type": "heading",
        "level": 3,
        "text": "سؤال فهم: حفظ شجرة في مصفوفة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b19",
+       "id": "m07-l95-p94-b15",
        "type": "text",
        "spans": [
         {
@@ -13040,7 +13019,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b20",
+       "id": "m07-l95-p94-b16",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -13075,7 +13054,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b21",
+       "id": "m07-l95-p94-b17",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -13083,7 +13062,7 @@ const m07: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m07-l95-p94-b22",
+       "id": "m07-l95-p94-b18",
        "type": "practice",
        "reveal": true,
        "question": {
@@ -13091,13 +13070,13 @@ const m07: ContentModule = {
         "prompt": "ما العلاقة بين الشجرة الجديدة \u2066t\u2069 والشجرة الأصلية؟",
         "options": [
          {
-          "id": "o1",
-          "text": "القيم نفسها، لكنّ \u2066t\u2069 سلسلة"
-         },
-         {
           "id": "o3",
           "text": "القيم نفسها والشكل نفسه، والخلايا جديدة",
           "correct": true
+         },
+         {
+          "id": "o1",
+          "text": "القيم نفسها، لكنّ \u2066t\u2069 سلسلة"
          },
          {
           "id": "o2",

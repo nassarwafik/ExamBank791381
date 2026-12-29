@@ -1112,7 +1112,7 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p01-h12",
+              "id": "m07-l02-p01-k01",
               "type": "text",
               "spans": [
                 {
@@ -1120,28 +1120,21 @@ const m07: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p01-h13",
+              "id": "m07-l02-p01-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // دَوْر فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(FirstOverdraft(q));\n        // المتوقّع:\n        //   0\n    }\n    {   // الرصيد يصل إلى 0 فقط: [30,-30]\n        Queue<int> q = new Queue<int>();\n        q.Insert(30);\n        q.Insert(-30);\n        Console.WriteLine(FirstOverdraft(q));\n        // المتوقّع:\n        //   0\n    }\n    {   // سالب مرتين: [-5,10,-20]\n        Queue<int> q = new Queue<int>();\n        q.Insert(-5);\n        q.Insert(10);\n        q.Insert(-20);\n        Console.WriteLine(FirstOverdraft(q));\n        // المتوقّع:\n        //   1\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // دَوْر فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(FirstOverdraft(q));\n        // المتوقّع:\n        //   0\n    }\n    {   // الرصيد يصل إلى 0 فقط: [30,-30]\n        Queue<int> q = new Queue<int>();\n        q.Insert(30);\n        q.Insert(-30);\n        Console.WriteLine(FirstOverdraft(q));\n        // المتوقّع:\n        //   0\n    }\n    {   // سالب مرتين: [-5,10,-20]\n        Queue<int> q = new Queue<int>();\n        q.Insert(-5);\n        q.Insert(10);\n        q.Insert(-20);\n        Console.WriteLine(FirstOverdraft(q));\n        // المتوقّع:\n        //   1\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p01-h14",
+              "id": "m07-l02-p01-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -2096,7 +2089,7 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p02-h12",
+              "id": "m07-l02-p02-k01",
               "type": "text",
               "spans": [
                 {
@@ -2104,28 +2097,21 @@ const m07: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p02-h13",
+              "id": "m07-l02-p02-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // لا يوجد خط منتظم\n        Bus[] arr = new Bus[] { new Bus(\"3\", new int[] { 1, 50 }) };\n        Console.WriteLine(Show(SteadyLines(arr, 5)));\n        // المتوقّع:\n        //   null\n    }\n    {   // خط فيه رحلة واحدة: لا يوجد فرق\n        Bus[] arr = new Bus[] { new Bus(\"8\", new int[] { 30 }) };\n        Console.WriteLine(Show(SteadyLines(arr, 0)));\n        // المتوقّع:\n        //   8 → null\n    }\n    {   // كل الخطوط منتظمة: يبقى ترتيب المصفوفة\n        Bus[] arr = new Bus[] { new Bus(\"1\", new int[] { 5, 6 }), new Bus(\"2\", new int[] { 9, 9 }), new Bus(\"3\", new int[] { 4, 2 }) };\n        Console.WriteLine(Show(SteadyLines(arr, 2)));\n        // المتوقّع:\n        //   1 → 2 → 3 → null\n    }\n}",
+              "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    public class Bus\n    {\n        private string line;\n        private int[] riders = new int[24];\n        private int trips;\n        public Bus(string line, int[] r)\n        {\n            this.line = line;\n            for (int i = 0; i < r.Length; i++)\n                riders[i] = r[i];\n            trips = r.Length;\n        }\n        public string GetLine() { return line; }\n        public int[] GetRiders() { return riders; }\n        public int GetTrips() { return trips; }\n    }\n\n    static string Show(Node<string> lst)\n    {\n        string s = \"\";\n        while (lst != null)\n        {\n            s += lst.GetValue() + \" → \";\n            lst = lst.GetNext();\n        }\n        return s + \"null\";\n    }\n\n    static void Main()\n    {\n        {   // لا يوجد خط منتظم\n            Bus[] arr = new Bus[] { new Bus(\"3\", new int[] { 1, 50 }) };\n            Console.WriteLine(Show(SteadyLines(arr, 5)));\n            // المتوقّع:\n            //   null\n        }\n        {   // خط فيه رحلة واحدة: لا يوجد فرق\n            Bus[] arr = new Bus[] { new Bus(\"8\", new int[] { 30 }) };\n            Console.WriteLine(Show(SteadyLines(arr, 0)));\n            // المتوقّع:\n            //   8 → null\n        }\n        {   // كل الخطوط منتظمة: يبقى ترتيب المصفوفة\n            Bus[] arr = new Bus[] { new Bus(\"1\", new int[] { 5, 6 }), new Bus(\"2\", new int[] { 9, 9 }), new Bus(\"3\", new int[] { 4, 2 }) };\n            Console.WriteLine(Show(SteadyLines(arr, 2)));\n            // المتوقّع:\n            //   1 → 2 → 3 → null\n        }\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p02-h14",
+              "id": "m07-l02-p02-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -3580,7 +3566,7 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p03-h12",
+              "id": "m07-l02-p03-k01",
               "type": "text",
               "spans": [
                 {
@@ -3588,28 +3574,21 @@ const m07: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p03-h13",
+              "id": "m07-l02-p03-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // شجرة فارغة، k = 0\n        BinNode<int> t = null;\n        Console.WriteLine(Hidden(t));\n        Console.WriteLine(IsTilted(t, 0));\n        // المتوقّع:\n        //   0\n        //   False\n    }\n    {   // ورقة واحدة، k = 0\n        BinNode<int> t = new BinNode<int>(5);\n        Console.WriteLine(Hidden(t));\n        Console.WriteLine(IsTilted(t, 0));\n        // المتوقّع:\n        //   0\n        //   False\n    }\n    {   // الفرق في الجذر 0، لكنه 1 تحته: k = 0\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(new BinNode<int>(4), 2, null), 1, new BinNode<int>(null, 3, new BinNode<int>(5)));\n        Console.WriteLine(Hidden(t));\n        Console.WriteLine(IsTilted(t, 0));\n        // المتوقّع:\n        //   1\n        //   True\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static int Size(BinNode<int> t)\n{\n    if (t == null)\n        return 0;\n    return 1 + Size(t.GetLeft()) + Size(t.GetRight());\n}\n\npublic static int Hidden(BinNode<int> t)\n{\n    if (t == null)\n        return 0;\n    int d = Math.Abs(Size(t.GetLeft()) - Size(t.GetRight()));\n    int m = Math.Max(Hidden(t.GetLeft()), Hidden(t.GetRight()));\n    return Math.Max(d, m);\n}\n\nstatic void Main()\n{\n    {   // شجرة فارغة، k = 0\n        BinNode<int> t = null;\n        Console.WriteLine(Hidden(t));\n        Console.WriteLine(IsTilted(t, 0));\n        // المتوقّع:\n        //   0\n        //   False\n    }\n    {   // ورقة واحدة، k = 0\n        BinNode<int> t = new BinNode<int>(5);\n        Console.WriteLine(Hidden(t));\n        Console.WriteLine(IsTilted(t, 0));\n        // المتوقّع:\n        //   0\n        //   False\n    }\n    {   // الفرق في الجذر 0، لكنه 1 تحته: k = 0\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(new BinNode<int>(4), 2, null), 1, new BinNode<int>(null, 3, new BinNode<int>(5)));\n        Console.WriteLine(Hidden(t));\n        Console.WriteLine(IsTilted(t, 0));\n        // المتوقّع:\n        //   1\n        //   True\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m07-l02-p03-h14",
+              "id": "m07-l02-p03-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,

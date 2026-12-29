@@ -20,9 +20,6 @@
  "056e10a84095721f": {
   "out": "null\n"
  },
- "0595a0d26abf07e3": {
-  "out": "1\n0\n0\n"
- },
  "05a924c4f50a02e0": {
   "out": "1 → 3 → 5 → 3 → 9 → 4 → null\n"
  },
@@ -86,6 +83,9 @@
  "0f55dd9cf750ca90": {
   "out": "True\n3(2, 1)\n"
  },
+ "0f698392da189b2a": {
+  "out": "False\n"
+ },
  "0faa19b29ae0196a": {
   "out": "1\n"
  },
@@ -119,8 +119,8 @@
  "1893c9761c7a1438": {
   "out": "-1\n"
  },
- "18b5ddb6d1630910": {
-  "out": "0\n0\n0\n0\n2\n2\n"
+ "19698c22649fdccc": {
+  "out": "2 4 False\nTrue\n2 1 False\n"
  },
  "1994c60dc4a22fc2": {
   "out": "True\n90(9, 0)\n"
@@ -131,9 +131,6 @@
  "1aacf191ac01e0e7": {
   "out": "16\n"
  },
- "1abf4af1bcdbaa00": {
-  "out": "False\nFalse\nTrue\n"
- },
  "1b704abd2e038865": {
   "out": "B → null\n"
  },
@@ -143,11 +140,14 @@
  "1c1670bb6f487ead": {
   "out": "2\n"
  },
+ "1c9cf06d2a9fa2c0": {
+  "out": "0\n0\n0\n"
+ },
  "1ca3e1ba1f587f84": {
   "out": "2\nlst → A(210) → B(185) → D(150) → F(195) → G(170) → null\n2\nlst → B(2) → null\n"
  },
- "1d4af96f9f80045b": {
-  "out": "1\nFalse\n1\n5\n"
+ "1d8a2485b7874dfd": {
+  "out": "not perfect\n[{(1,a) (2,a) null count=2},{(2,b) null null count=1}]\n"
  },
  "1edcbc7b7b54d6e9": {
   "out": "False\n[4,8,9]\n[8,5]\n"
@@ -167,11 +167,17 @@
  "20ad7e1dc19b871f": {
   "out": "2\nlst → B(1) → D(1) → null\n"
  },
+ "226c32cadfabd6e8": {
+  "out": "6\n5\n9\n"
+ },
  "22a6b6f60b756a4c": {
   "out": "2\nlst → A(7) → B(3) → E(4) → null\n"
  },
  "230a670b9bc1f50a": {
   "out": "True\n[8-10,15-17,17-19]\n"
+ },
+ "2329bbfdee050008": {
+  "out": "0\nFalse\n0\nFalse\n1\nTrue\n"
  },
  "2381426aec14d239": {
   "out": "0\n"
@@ -181,9 +187,6 @@
  },
  "24a944632099d889": {
   "out": "0\n"
- },
- "254242e4c57921b9": {
-  "out": "null\n8 → null\n1 → 2 → 3 → null\n"
  },
  "25e72b1187aab2b4": {
   "out": "3 → 8 → null\n"
@@ -209,14 +212,23 @@
  "2847b45d4aef8f41": {
   "out": "1\n1\n"
  },
+ "288ca6178d62ca26": {
+  "out": "2\n0\n1\n"
+ },
  "2910ace61639f011": {
   "out": "True\n[3,3,6,5,17,2,36]\n"
  },
  "293ed9809caafbb2": {
   "out": "[1(4),2(6),3(6)]\n"
  },
+ "29f13dedbd6a24f1": {
+  "out": "-1\n100\n60\n"
+ },
  "2ae085bb74cb4da8": {
   "out": "1\n"
+ },
+ "2ae24a260b003c35": {
+  "out": "2\n[]\n"
  },
  "2b6991835b9da1e7": {
   "out": "8 → 6 → 4 → 4 → 1 → null\n"
@@ -226,9 +238,6 @@
  },
  "2e4027175c0b0922": {
   "out": "7 \n7\n"
- },
- "2ea86d77de2bd92e": {
-  "out": "0\n[10]\n"
  },
  "2ee4b360a90ff5a3": {
   "out": "True\n"
@@ -248,8 +257,8 @@
  "3106cea3c90b4475": {
   "out": "[]\n"
  },
- "313dd1e593a6439d": {
-  "out": "0\n1\n0\n"
+ "3248cd44302acf96": {
+  "out": "perfect\n[{(5,c) (5,c) (5,c) count=3},{(1,a) null null count=1}]\n"
  },
  "32830026d3bacdbc": {
   "out": "3 → 2 → 1 → null\n"
@@ -269,17 +278,11 @@
  "34ab5593387d4ec3": {
   "out": "False\n[8-10,12-13,15-17]\n"
  },
- "34f3b479da36cae9": {
-  "out": "0\nFalse\n0\nFalse\n1\nTrue\n"
- },
  "35386e218aa3bd69": {
   "out": "9510\n"
  },
  "36794479ba45b147": {
   "out": "False\n"
- },
- "36e0f5be7606d2c8": {
-  "out": "[]\n[]\n[8]\n"
  },
  "37978bac7c3a0847": {
   "out": "0\n"
@@ -302,8 +305,8 @@
  "3d32761c829b99a3": {
   "out": "[2(4),4(6),3(7)]\n"
  },
- "3dd96f6452de3870": {
-  "out": "1\nFalse\n5\n4\n"
+ "3d66c8fbfc392dd8": {
+  "out": "True\n[9-11]\nFalse\n[8-10,12-13,15-17]\nTrue\n[8-10,15-17,17-19]\n"
  },
  "3e0ca750f49bb9b5": {
   "out": "1\n"
@@ -353,17 +356,14 @@
  "42edd5b55d70d75f": {
   "out": "10\nP1(5) → null\n"
  },
- "44b9f2091014865e": {
-  "out": "2 4 False\nTrue\n2 1 False\n"
+ "4478f9bb50d693bc": {
+  "out": "0\n[10]\n"
  },
  "44f1ea9884c25488": {
   "out": "6\n9\n-1\n"
  },
  "45d3898a25004bf2": {
   "out": "6 → 0 → null\n"
- },
- "46d9795e03d640ce": {
-  "out": "[1,2,3,5,4]\n[1,2,3,4,5]\n[1,2,3]\n"
  },
  "46df67c189e039f5": {
   "out": "3\n[7,2,7,5,9,2,7,4]\n"
@@ -386,6 +386,9 @@
  "4957bcb13df207dc": {
   "out": "60\n"
  },
+ "4986f757a5dd853c": {
+  "out": "1\n0\n0\n"
+ },
  "4b6034679ffd2faf": {
   "out": "-1\nTrue\n"
  },
@@ -394,9 +397,6 @@
  },
  "4e78b1f29909a068": {
   "out": "0\n"
- },
- "4f16d9025f9ce5fd": {
-  "out": "7 \n7\n2 3 \n10\n0\n"
  },
  "4f74f4c311937617": {
   "out": "[2(7),1(7),3(4)]\n"
@@ -440,6 +440,9 @@
  "56ee6ad80be3dc1c": {
   "out": "null\n"
  },
+ "57952acb3cc72e0d": {
+  "out": "False\nFalse\nTrue\n"
+ },
  "57aebdf13beae831": {
   "out": "null\n"
  },
@@ -455,14 +458,14 @@
  "59ff3310482a0bbc": {
   "out": "[]\n"
  },
- "5a0fc4264c4123e5": {
-  "out": "-1\n100\n60\n"
- },
  "5a217e1bda193720": {
   "out": "6 → null\n6 → null\n"
  },
  "5a4654200579ef3b": {
   "out": "False\n[3,3,6,5,17,2,36]\n"
+ },
+ "5bb3d6ea36a07af9": {
+  "out": "False\n[4,1,1,4]\nFalse\nTrue\n"
  },
  "5c69cb6984743b74": {
   "out": "1\n"
@@ -479,14 +482,14 @@
  "5d8614e80485e59e": {
   "out": "1 → 3 → 5 → 9 → 4 → null\n"
  },
- "5da4fc78cd2a9a66": {
-  "out": "not perfect\n[]\n"
- },
  "5e7bd996d2a78515": {
   "out": "[1(5)]\n"
  },
  "5f1015d00ded9682": {
   "out": "0\nP1(3) → P2(5) → null\n"
+ },
+ "5f127e71c1e26269": {
+  "out": "0\n[]\n"
  },
  "5f449e37adac2f04": {
   "out": "7\n2\n-1\n"
@@ -503,17 +506,20 @@
  "633e6ebaf368907b": {
   "out": "True\n"
  },
- "633f530f7ec48c52": {
-  "out": "perfect\n[{(1,a) (2,a) null count=2},{(2,b) null null count=1},{(1,a) (1,a) (1,a) count=3},{(3,b) (3,a) null count=2}]\n"
- },
  "639905da393d4ac6": {
   "out": "3\ncoollo\n"
+ },
+ "63ba9b64595b7513": {
+  "out": "0\n-1\n-1\n"
  },
  "665219e1a9dcb75a": {
   "out": "[1]\n[(2,4),(1,5)]\n"
  },
  "66ee6ab95c35aae7": {
   "out": "3\n"
+ },
+ "670b28c368234e82": {
+  "out": "2\n[]\n0\n[6+4,1]\n0\n[10]\n"
  },
  "6757aa147cda821a": {
   "out": "-100\n"
@@ -529,9 +535,6 @@
  },
  "6921997fc7ab76ee": {
   "out": "9\n"
- },
- "6927cca549dfce24": {
-  "out": "2\n[]\n"
  },
  "6a7ab3dd450a552f": {
   "out": "3\n"
@@ -557,6 +560,9 @@
  "6ecd569d135b402a": {
   "out": "False\n"
  },
+ "6edab662b70de00c": {
+  "out": "1\nFalse\n5\n4\n"
+ },
  "6f3dcb5aa3c4e712": {
   "out": "False\n[4,1,1,4]\n"
  },
@@ -571,9 +577,6 @@
  },
  "6ff3203cc970a721": {
   "out": "987654321\n"
- },
- "7090793f2bf91675": {
-  "out": "{null null null count=0}\n"
  },
  "7094962687a9b848": {
   "out": "1\n"
@@ -620,14 +623,8 @@
  "7698d01c24c4fad5": {
   "out": "[7001(1),2041(2),3310(5),1187(5),6075(5),4402(12),2390(20),5120(40),7000(50)]\n"
  },
- "771d2c88663e017a": {
-  "out": "0\n[]\n"
- },
  "77345d2d303725f7": {
   "out": "0\n"
- },
- "77beecdfbdd046bc": {
-  "out": "6\n5\n9\n"
  },
  "77d444fdc6a12a32": {
   "out": "-1\n"
@@ -637,9 +634,6 @@
  },
  "797659599684f62d": {
   "out": "8 → null\n"
- },
- "7a31e9b213a846dc": {
-  "out": "0\n0\n3\n3\n1\n1\n"
  },
  "7bb89d75a5f7de53": {
   "out": "100\n"
@@ -653,17 +647,17 @@
  "7d0da5f46af8148c": {
   "out": "True\nFalse\n[2,5,4,4,7,2,6]\n[2,6,7,1,4,2,1,8,1]\n"
  },
- "8020607a867c61a4": {
-  "out": "False\n[4,1,1,4]\nFalse\nTrue\n"
+ "7f59e65925ad65b6": {
+  "out": "{null null null count=0}\n"
+ },
+ "8072e3e9e7fc4652": {
+  "out": "null\n4 → 0 → null\nnull\n"
  },
  "825c125f9c6eaf9f": {
   "out": "1\nTrue\n"
  },
  "83509fd64dec613d": {
   "out": "False\n"
- },
- "835b990620f0cdb5": {
-  "out": "perfect\n[{(5,c) (5,c) (5,c) count=3},{(1,a) null null count=1}]\n"
  },
  "8372988ceed1448b": {
   "out": "[]\n[(1,5)]\n"
@@ -698,11 +692,11 @@
  "8980fffbd64ace3d": {
   "out": "6 3 False\n"
  },
- "89a4d68d64b7df4f": {
-  "out": "0\n1\n0\n"
- },
  "89e2df60766d365d": {
   "out": "[]\n"
+ },
+ "8a44088f1fefb6eb": {
+  "out": "1\n[4+5,3+6,2]\n"
  },
  "8a72330f46672567": {
   "out": "3 → 5 → 3 → 9 → 4 → null\n"
@@ -737,14 +731,8 @@
  "8e51f64f65ed205b": {
   "out": "null\n"
  },
- "8ebd1e1f71f576d8": {
-  "out": "not perfect\n[{(1,a) (2,a) null count=2},{(2,b) null null count=1}]\n"
- },
  "8ec483ebb6d00e39": {
   "out": "False\nTrue\nTrue\n"
- },
- "8f6e43deb51841d5": {
-  "out": "2\n[]\n0\n[6+4,1]\n0\n[10]\n"
  },
  "8f7d9037dd1517ba": {
   "out": "8 → null\n"
@@ -785,9 +773,6 @@
  "93fb65b8c3bab08a": {
   "out": "2\n"
  },
- "94abc4e4d5bc431c": {
-  "out": "4 → 9 → 6 → null\nnull\nnull\n"
- },
  "95df227fbb3ed229": {
   "out": "3\n[3,5,2,4,6]\n0\n"
  },
@@ -806,20 +791,20 @@
  "986152551f7c380b": {
   "out": "[1,2,3,4,5]\n"
  },
- "99a0b5fbe4568990": {
-  "out": "0\n[6+4,1]\n"
- },
  "9a068edc5a678722": {
   "out": "False\n"
  },
  "9b3777d630aaa6ba": {
   "out": "7\n"
  },
- "9b6faf8cb877d8f9": {
-  "out": "[5,6]\n[]\n[9]\n[9]\n"
+ "9bb06d2fdcb8c3dc": {
+  "out": "null\n8 → null\n1 → 2 → 3 → null\n"
  },
  "9c8136dbb79580c4": {
   "out": "2 3 \n10\n"
+ },
+ "9d9ff19641049ce3": {
+  "out": "0\n0\n1\n"
  },
  "9e08bc32f203120a": {
   "out": "1\n"
@@ -829,9 +814,6 @@
  },
  "9e8fa15c3edbd27d": {
   "out": "[1(6)]\n"
- },
- "9ec507ae31ea95c3": {
-  "out": "(4,3) → null\n(1,1) → (2,1) → null\nnull\n"
  },
  "9f3a0f92b32a1611": {
   "out": "0\n"
@@ -848,8 +830,8 @@
  "a0cb1f698a15d65f": {
   "out": "True\nFalse\n"
  },
- "a2452075d20e0f6a": {
-  "out": "0\n0\n0\n"
+ "a1d194ca7ba14906": {
+  "out": "0\n1\n0\n"
  },
  "a55948675d2f4d8a": {
   "out": "0\n"
@@ -863,8 +845,8 @@
  "a61a142ed47a8f09": {
   "out": "1\nFalse\n"
  },
- "a9ebc5003f506e74": {
-  "out": "-1\n-1\n0\n"
+ "ab86603ddc3e469d": {
+  "out": "(4,3) → null\n(1,1) → (2,1) → null\nnull\n"
  },
  "ac6aa3caa3c384cc": {
   "out": "A C\n"
@@ -877,6 +859,9 @@
  },
  "afa5bcd748ec569a": {
   "out": "1\n-2\n"
+ },
+ "b04f31d6cb8da695": {
+  "out": "True\nFalse\nFalse\n"
  },
  "b1be78356534c024": {
   "out": "False\n"
@@ -899,6 +884,9 @@
  "b521cee7ac735988": {
   "out": "2 → null\n"
  },
+ "b578dbc5d37c21ac": {
+  "out": "not perfect\n[]\n"
+ },
  "b647189a4a66a18e": {
   "out": "4\n"
  },
@@ -908,8 +896,11 @@
  "b6dd9891ebbef9d6": {
   "out": "True\n"
  },
- "b79816354d64c37e": {
-  "out": "1\n3\n0\n"
+ "b70b306642f8855e": {
+  "out": "-1\n-1\n0\n"
+ },
+ "b70dd7129cfc4a2b": {
+  "out": "4 → 9 → 6 → null\nnull\nnull\n"
  },
  "b7eab2b089873857": {
   "out": "4 → 9 → null\n"
@@ -926,11 +917,11 @@
  "bb3207ef4f97f8e6": {
   "out": "False\n"
  },
+ "bbac617e575d4053": {
+  "out": "0\n0\n0\n0\n2\n2\n"
+ },
  "bca8cbba2ac20a5c": {
   "out": "-1\n"
- },
- "be0eb64707a69fbf": {
-  "out": "2\n0\n1\n"
  },
  "be1017f867ac9dc3": {
   "out": "1\n"
@@ -950,9 +941,6 @@
  "bf800d5f2bf263f7": {
   "out": "True\nFalse\n"
  },
- "bf8d550f9e644181": {
-  "out": "True\nFalse\nFalse\n"
- },
  "bfce6fdc4d6eb92b": {
   "out": "0\n"
  },
@@ -968,11 +956,11 @@
  "c168d4bf5fadb71f": {
   "out": "1\n"
  },
+ "c1e7f59017997db4": {
+  "out": "[]\n[]\n[8]\n"
+ },
  "c2983e06de16227f": {
   "out": "True\n"
- },
- "c3d73cd4343b4be5": {
-  "out": "0\n-1\n-1\n"
  },
  "c3ec70820ceab390": {
   "out": "1\n"
@@ -1013,23 +1001,20 @@
  "ca84172fef745d32": {
   "out": "0\n"
  },
- "cb1b0d630011530c": {
-  "out": "True\n[9-11]\nFalse\n[8-10,12-13,15-17]\nTrue\n[8-10,15-17,17-19]\n"
- },
- "cc96ed891d3a94d2": {
-  "out": "null\n4 → 0 → null\nnull\n"
- },
  "cdc52c1f6e66da51": {
   "out": "1\nTrue\n"
  },
  "cfe8f5135682ef3a": {
   "out": "False\nTrue\nTrue\n"
  },
+ "d394a6c6d99a55a0": {
+  "out": "0\na\n3\nz\n0\naabaa\n"
+ },
  "d3f8c603c3bd751f": {
   "out": "0\n"
  },
- "d42b42feb302dacd": {
-  "out": "0\n0\n1\n"
+ "d40b7a0f6022e090": {
+  "out": "[5,6]\n[]\n[9]\n[9]\n"
  },
  "d42cd32a7ec9e869": {
   "out": "null\n"
@@ -1046,6 +1031,9 @@
  "d5800de90d3a6d0e": {
   "out": "False\n"
  },
+ "d5a782d6bb25aad6": {
+  "out": "0\n[6+4,1]\n"
+ },
  "d6f3ea95f9a3173e": {
   "out": "True\n[5,11,6,9,3,6,3]\n"
  },
@@ -1054,9 +1042,6 @@
  },
  "d79b8e00d9da7886": {
   "out": "[(1, 4)]\n"
- },
- "d85f52ef1f4ff520": {
-  "out": "3 → null\n3 → 2 → 1 → null\n8 → null\n"
  },
  "d86802f033ca73f9": {
   "out": "True\n[9-11]\n"
@@ -1091,9 +1076,6 @@
  "e699a2037e4166b4": {
   "out": "[4,2]\n4 6; 9 3; 4 7; 2 12; "
  },
- "e6f9a39a3fdc023c": {
-  "out": "0\na\n3\nz\n0\naabaa\n"
- },
  "e741e8021cbb97ca": {
   "out": "-1\n"
  },
@@ -1111,6 +1093,9 @@
  },
  "e964462281be272f": {
   "out": "True\n2\n"
+ },
+ "e9be9f6f65548325": {
+  "out": "1\nFalse\n1\n5\n"
  },
  "e9e1dda82935d392": {
   "out": "True\n"
@@ -1133,6 +1118,12 @@
  "efa65cadb0519298": {
   "out": "5\n73846(738(73(7, 3), 8), 46(4, 6))\n"
  },
+ "efee7e369f059e21": {
+  "out": "True\n[(5,c)]\n"
+ },
+ "f07a8727aa2ed013": {
+  "out": "0\n0\n3\n3\n1\n1\n"
+ },
  "f07fd72e39f9d7d7": {
   "out": "2\n"
  },
@@ -1148,17 +1139,11 @@
  "f3615670f7a90599": {
   "out": "null\n"
  },
- "f46f84d892c0eb5e": {
-  "out": "1\n[4+5,3+6,2]\n"
- },
  "f5641236f6add655": {
   "out": "2\n[4,1,6,2,1]\n"
  },
  "f5b6f1360fb3111b": {
   "out": "3 → null\n"
- },
- "f6376dddaef51dbd": {
-  "out": "False\n"
  },
  "f68e56252c2d052c": {
   "out": "14\n"
@@ -1178,8 +1163,8 @@
  "fb4118880e370874": {
   "out": "0\n0\n"
  },
- "fb795e55d533e9ef": {
-  "out": "True\n[(5,c)]\n"
+ "fb7de5f243941d90": {
+  "out": "0\n1\n0\n"
  },
  "fe66e2aef10b3d26": {
   "out": "[12,15]\n[14,11,14,17]\n[11,12,14,15,17]\n"
@@ -1195,5 +1180,8 @@
  },
  "ff7db94c8d4f59e1": {
   "out": "1\n"
+ },
+ "ffd405541ff8ad39": {
+  "out": "perfect\n[{(1,a) (2,a) null count=2},{(2,b) null null count=1},{(1,a) (1,a) (1,a) count=3},{(3,b) (3,a) null count=2}]\n"
  }
 }

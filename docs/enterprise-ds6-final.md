@@ -1,7 +1,7 @@
 # DS6 — final validation of 899271d and 9899271
 
 Books: **899271d** «مبنى المعطيات» and **9899271** (shown as exam 899271, «حلول امتحانات بجروت»). Phase DS6 of the DS-EXCELLENCE
-mission, stacked after DS0, DS2, DS1, DS3, DS4 and DS5. No id changed: pages, lessons, questions and options keep theirs.
+mission, stacked after DS0, DS2, DS1, DS3, DS4 and DS5. No id changed against DS5: 0 blocks lost, moved or of another kind; what is added has ids of its own (`-kNN`, `-dNN`).
 
 ## 1. Two independent reviews
 
@@ -20,7 +20,11 @@ Each book was read, run and scored by a reviewer that had not written it and was
 | Performance and reliability (5) | 8.5 | 9.2 |
 | **Weighted** | **8.9** | **9.3** |
 
-Baseline (DS0, main `1e16c0bb`): 7.9 and 7.3. Neither review found a blocker. Neither book is claimed to be at the target of 9.7:
+The same reviewers then read the fixes on `8c9687c1`: **9.0** and **9.3**, no blocker, and one serious fault of the fixes themselves:
+the new check program called helpers and classes the learner never sees (16 of 79 in 899271d, 10 of 32 in 9899271). A wrapped line of
+a trace could also vanish on a phone. Both are fixed after that review (section 2) and have not been scored again.
+
+Baseline (DS0, main `1e16c0bb`, scored by the author): 7.9 and 7.3. Neither review found a blocker. Neither book is claimed to be at the target of 9.7:
 no teacher, no student and no real device has tested them (section 5).
 
 ## 2. What the reviews found, and what was done
@@ -29,11 +33,11 @@ no teacher, no student and no real device has tested them (section 5).
 |---|---|
 | 9899271: a tree cut on a phone, with no sign | A drawing wider than its frame opens on its root and says «الرسم أعرض من الشاشة: اسحبه لترى باقيه» (`DsDraw.tsx`) |
 | 899271d: the right option is the second one in more than half the questions | `placeAnswer` in the generator: 59 / 65 / 74 / 54. An option keeps its own id, so no answer key changed. Numbers in order and options that speak of the others stay |
-| 899271d: nothing checks the program a learner WROTE | Before the solution, a ready `Main` with up to three edge cases and what each prints: 79 of 82 exercises, and the similar questions of 9899271. Each was run with the solution, in C# |
+| 899271d: nothing checks the program a learner WROTE | Before the solution, a complete program with a place for the operation, every helper and class it needs, and up to three edge cases with what each prints: 79 of 82 exercises and 28 similar questions of 9899271. What is proven is the text as the learner gets it, with the operation written at its place and nothing hidden beside it. A question that only asks to trace gets none |
 | 899271d: two rules for equal values in a search tree | One rule, said where the condition is first read: equal goes right; the in-order method says what it cannot see |
 | 899271d: a complete tree defined too strictly | The exact definition stands right after the book's sentence |
 | 899271d: a misprint of the book is corrected only after its code | The warning now stands before the code. The book's text itself is kept, as the owner asked |
-| 899271d: a trace's long line is cut | The line wraps and keeps its indentation |
+| 899271d: a trace's long line is cut | The line wraps after a dot or a bracket, and its indentation takes a quarter of the panel at most |
 | 899271d: the graph's program uses a method taught a page later; `**` seen in two descriptions; «سلسلة» for a run of values; the odd line «يعود كما كان» | Reworded |
 | 9899271: `? :` in worked programs, «1-» in comments, a third level «صعب», a clumsy statement, a production note, no second way in three questions | Fixed; three alternatives added, run in C# |
 
@@ -43,23 +47,29 @@ no teacher, no student and no real device has tested them (section 5).
 - **The chip «إثراء تعليمي» on every added block** comes from the shared reader, which other books use.
 - **An option of question 3 of exam 2026** keeps its words in brackets: without them the option would be wrong for a node with one child (DS0).
 - **Notes about the book's misprints** stay in the pages: they say why our text differs from the printed one.
+- **«مكدّس الاستدعاءات»** is the name the site's simulators and the C# lab use; the book says «راصّة» for its own class.
+- **Still open, small:** the reason column of a wide table is reached by a swipe on a phone; two buttons are 34 px high on a desktop
+  (44 px on touch); three exercises whose task is a whole class or a drawing have no check program; the book's misprinted code in
+  `m03-l04-p01` is copied as printed (the warning stands before it); two pairs of similar questions in 9899271 resemble each other;
+  one trace has 112 steps.
 
 ## 3. Checks
 
 | Check | Result |
 |---|---|
 | `npm run prove:ds-course` | 1,153 programs in real C#, and 407 in their editor form |
-| `node scripts/bagrut-course/9899271/check.mjs` | 431 statements, 399 programs, all agree |
+| `node scripts/bagrut-course/9899271/check.mjs` | 427 statements, 395 programs, all agree |
 | `node scripts/prove-bagrut-csharp.mjs 9899271` | 32 worked programs, 0 failed |
 | `build-ds-course.mjs --check`, `build-bagrut-course.mjs 9899271 --check` | up to date |
-| Assistant index | 2,813 passages, 2,317,301 text bytes of 2,325,000; the budget is not raised and other books' passages are the same |
+| Assistant index | 2,813 passages, 2,317,140 text bytes of 2,325,000; the budget is not raised and other books' passages are the same |
 | Lint, types, build, full suite, browser | in the pull request, for its exact head |
 
 Fail-first: the tree test of `dsWide.ds6.test.tsx` and the place test of `final.ds6.test.ts` fail on DS5 (`435404da`).
 
 ## 4. Shared files
 
-`DsDraw.tsx`, `DsTraceView.tsx` and `activities.css` also serve the C# visual lab. Their change is what section 2 says.
+`DsDraw.tsx`, `DsTraceView.tsx`, `codeLine.tsx` and `activities.css` also serve the C# visual lab. `scripts/build-bagrut-course.mjs` serves every
+Bagrut book: it learns the id kind `-kNN`, which no other book uses.
 
 ## 5. What is still open
 

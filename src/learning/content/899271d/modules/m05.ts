@@ -5736,7 +5736,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b05",
+       "id": "m05-l95-p91-k01",
        "type": "text",
        "spans": [
         {
@@ -5744,28 +5744,21 @@ const m05: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b06",
+       "id": "m05-l95-p91-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(CountEven(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   0\n        //   []\n    }\n    {   // لا يوجد زوجي: [3,5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(3);\n        q.Insert(5);\n        Console.WriteLine(CountEven(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   0\n        //   [3,5]\n    }\n    {   // صفر وسالب: [0,-4,-3]\n        Queue<int> q = new Queue<int>();\n        q.Insert(0);\n        q.Insert(-4);\n        q.Insert(-3);\n        Console.WriteLine(CountEven(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   2\n        //   [0,-4,-3]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(CountEven(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   0\n        //   []\n    }\n    {   // لا يوجد زوجي: [3,5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(3);\n        q.Insert(5);\n        Console.WriteLine(CountEven(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   0\n        //   [3,5]\n    }\n    {   // صفر وسالب: [0,-4,-3]\n        Queue<int> q = new Queue<int>();\n        q.Insert(0);\n        q.Insert(-4);\n        q.Insert(-3);\n        Console.WriteLine(CountEven(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   2\n        //   [0,-4,-3]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b07",
+       "id": "m05-l95-p91-b05",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -5903,14 +5896,14 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b08",
+       "id": "m05-l95-p91-b06",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — القيمة الأخيرة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b09",
+       "id": "m05-l95-p91-b07",
        "type": "text",
        "spans": [
         {
@@ -5934,7 +5927,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b10",
+       "id": "m05-l95-p91-b08",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -5942,7 +5935,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b11",
+       "id": "m05-l95-p91-b09",
        "type": "table",
        "headers": [
         "",
@@ -5965,7 +5958,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b12",
+       "id": "m05-l95-p91-k03",
        "type": "text",
        "spans": [
         {
@@ -5973,28 +5966,21 @@ const m05: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b13",
+       "id": "m05-l95-p91-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // قيمة واحدة: [5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(5);\n        Console.WriteLine(GetLast(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   5\n        //   [5]\n    }\n    {   // قيم متساوية: [2,2]\n        Queue<int> q = new Queue<int>();\n        q.Insert(2);\n        q.Insert(2);\n        Console.WriteLine(GetLast(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   2\n        //   [2,2]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // قيمة واحدة: [5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(5);\n        Console.WriteLine(GetLast(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   5\n        //   [5]\n    }\n    {   // قيم متساوية: [2,2]\n        Queue<int> q = new Queue<int>();\n        q.Insert(2);\n        q.Insert(2);\n        Console.WriteLine(GetLast(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   2\n        //   [2,2]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b14",
+       "id": "m05-l95-p91-b10",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -6085,14 +6071,14 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b15",
+       "id": "m05-l95-p91-b11",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — مكانك في الدور",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b16",
+       "id": "m05-l95-p91-b12",
        "type": "text",
        "spans": [
         {
@@ -6116,7 +6102,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b17",
+       "id": "m05-l95-p91-b13",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -6124,7 +6110,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b18",
+       "id": "m05-l95-p91-b14",
        "type": "table",
        "headers": [
         "",
@@ -6147,7 +6133,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b19",
+       "id": "m05-l95-p91-k05",
        "type": "text",
        "spans": [
         {
@@ -6155,28 +6141,21 @@ const m05: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b20",
+       "id": "m05-l95-p91-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // دور فارغ، x = 4\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(PositionOf(q, 4));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   -1\n        //   []\n    }\n    {   // غير موجودة: [1,2]، x = 9\n        Queue<int> q = new Queue<int>();\n        q.Insert(1);\n        q.Insert(2);\n        Console.WriteLine(PositionOf(q, 9));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   -1\n        //   [1,2]\n    }\n    {   // في الرأس: [4,4]، x = 4\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(4);\n        Console.WriteLine(PositionOf(q, 4));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   1\n        //   [4,4]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // دور فارغ، x = 4\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(PositionOf(q, 4));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   -1\n        //   []\n    }\n    {   // غير موجودة: [1,2]، x = 9\n        Queue<int> q = new Queue<int>();\n        q.Insert(1);\n        q.Insert(2);\n        Console.WriteLine(PositionOf(q, 9));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   -1\n        //   [1,2]\n    }\n    {   // في الرأس: [4,4]، x = 4\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(4);\n        Console.WriteLine(PositionOf(q, 4));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   1\n        //   [4,4]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p91-b21",
+       "id": "m05-l95-p91-b15",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -6433,7 +6412,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b06",
+       "id": "m05-l95-p92-k01",
        "type": "text",
        "spans": [
         {
@@ -6441,28 +6420,21 @@ const m05: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b07",
+       "id": "m05-l95-p92-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        RemoveNegatives(q);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   []\n    }\n    {   // كلها سالبة: [-1,-2]\n        Queue<int> q = new Queue<int>();\n        q.Insert(-1);\n        q.Insert(-2);\n        RemoveNegatives(q);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   []\n    }\n    {   // سالبان متجاوران: [4,-1,-2,6]\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(-1);\n        q.Insert(-2);\n        q.Insert(6);\n        RemoveNegatives(q);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [4,6]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        RemoveNegatives(q);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   []\n    }\n    {   // كلها سالبة: [-1,-2]\n        Queue<int> q = new Queue<int>();\n        q.Insert(-1);\n        q.Insert(-2);\n        RemoveNegatives(q);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   []\n    }\n    {   // سالبان متجاوران: [4,-1,-2,6]\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(-1);\n        q.Insert(-2);\n        q.Insert(6);\n        RemoveNegatives(q);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [4,6]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b08",
+       "id": "m05-l95-p92-b06",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -6590,14 +6562,14 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b09",
+       "id": "m05-l95-p92-b07",
        "type": "heading",
        "level": 3,
        "text": "متوسط — إدخال بعد كل ظهور",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b10",
+       "id": "m05-l95-p92-b08",
        "type": "text",
        "spans": [
         {
@@ -6635,7 +6607,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b11",
+       "id": "m05-l95-p92-b09",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -6643,7 +6615,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b12",
+       "id": "m05-l95-p92-b10",
        "type": "table",
        "headers": [
         "",
@@ -6666,7 +6638,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b13",
+       "id": "m05-l95-p92-b11",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -6704,7 +6676,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b14",
+       "id": "m05-l95-p92-k03",
        "type": "text",
        "spans": [
         {
@@ -6712,28 +6684,21 @@ const m05: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b15",
+       "id": "m05-l95-p92-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // x غير موجودة: [1,2]، x = 5\n        Queue<int> q = new Queue<int>();\n        q.Insert(1);\n        q.Insert(2);\n        InsertAfter(q, 5, 9);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [1,2]\n    }\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        InsertAfter(q, 5, 9);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   []\n    }\n    {   // y تساوي x: [3]، القيمتان 3\n        Queue<int> q = new Queue<int>();\n        q.Insert(3);\n        InsertAfter(q, 3, 3);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [3,3]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // x غير موجودة: [1,2]، x = 5\n        Queue<int> q = new Queue<int>();\n        q.Insert(1);\n        q.Insert(2);\n        InsertAfter(q, 5, 9);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [1,2]\n    }\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        InsertAfter(q, 5, 9);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   []\n    }\n    {   // y تساوي x: [3]، القيمتان 3\n        Queue<int> q = new Queue<int>();\n        q.Insert(3);\n        InsertAfter(q, 3, 3);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [3,3]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b16",
+       "id": "m05-l95-p92-b12",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -6835,14 +6800,14 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b17",
+       "id": "m05-l95-p92-b13",
        "type": "heading",
        "level": 3,
        "text": "متوسط — أكبر من المتوسّط",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b18",
+       "id": "m05-l95-p92-b14",
        "type": "text",
        "spans": [
         {
@@ -6859,7 +6824,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b19",
+       "id": "m05-l95-p92-b15",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -6867,7 +6832,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b20",
+       "id": "m05-l95-p92-b16",
        "type": "table",
        "headers": [
         "",
@@ -6890,7 +6855,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b21",
+       "id": "m05-l95-p92-k05",
        "type": "text",
        "spans": [
         {
@@ -6898,28 +6863,21 @@ const m05: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b22",
+       "id": "m05-l95-p92-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(CountAboveAverage(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   0\n        //   []\n    }\n    {   // كلها متساوية: [5,5,5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(5);\n        q.Insert(5);\n        q.Insert(5);\n        Console.WriteLine(CountAboveAverage(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   0\n        //   [5,5,5]\n    }\n    {   // متوسّط فيه كسر: [1,2]\n        Queue<int> q = new Queue<int>();\n        q.Insert(1);\n        q.Insert(2);\n        Console.WriteLine(CountAboveAverage(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   1\n        //   [1,2]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(CountAboveAverage(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   0\n        //   []\n    }\n    {   // كلها متساوية: [5,5,5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(5);\n        q.Insert(5);\n        q.Insert(5);\n        Console.WriteLine(CountAboveAverage(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   0\n        //   [5,5,5]\n    }\n    {   // متوسّط فيه كسر: [1,2]\n        Queue<int> q = new Queue<int>();\n        q.Insert(1);\n        q.Insert(2);\n        Console.WriteLine(CountAboveAverage(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   1\n        //   [1,2]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p92-b23",
+       "id": "m05-l95-p92-b17",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -7193,7 +7151,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b06",
+       "id": "m05-l95-p93-k01",
        "type": "text",
        "spans": [
         {
@@ -7201,28 +7159,21 @@ const m05: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b07",
+       "id": "m05-l95-p93-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // أحدهما فارغ: [] و [1,5]\n        Queue<int> q1 = new Queue<int>();\n        Queue<int> q2 = new Queue<int>();\n        q2.Insert(1);\n        q2.Insert(5);\n        Console.WriteLine(MergeSorted(q1, q2));\n        Console.WriteLine(q1);\n        Console.WriteLine(q2);\n        // المتوقّع:\n        //   [1,5]\n        //   []\n        //   [1,5]\n    }\n    {   // كلاهما فارغ\n        Queue<int> q1 = new Queue<int>();\n        Queue<int> q2 = new Queue<int>();\n        Console.WriteLine(MergeSorted(q1, q2));\n        Console.WriteLine(q1);\n        Console.WriteLine(q2);\n        // المتوقّع:\n        //   []\n        //   []\n        //   []\n    }\n    {   // قيم متساوية: [3,3] و [3]\n        Queue<int> q1 = new Queue<int>();\n        q1.Insert(3);\n        q1.Insert(3);\n        Queue<int> q2 = new Queue<int>();\n        q2.Insert(3);\n        Console.WriteLine(MergeSorted(q1, q2));\n        Console.WriteLine(q1);\n        Console.WriteLine(q2);\n        // المتوقّع:\n        //   [3,3,3]\n        //   [3,3]\n        //   [3]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static Queue<int> CopyQueue(Queue<int> Q1)\n{\n    Queue<int> Q2 = new Queue<int>();\n    while (!Q1.IsEmpty())\n        Q2.Insert(Q1.Remove());\n    Queue<int> Q3 = new Queue<int>();\n    while (!Q2.IsEmpty())\n    {\n        Q1.Insert(Q2.Head());\n        Q3.Insert(Q2.Remove());\n    }\n    return Q3;\n}\n\nstatic void Main()\n{\n    {   // أحدهما فارغ: [] و [1,5]\n        Queue<int> q1 = new Queue<int>();\n        Queue<int> q2 = new Queue<int>();\n        q2.Insert(1);\n        q2.Insert(5);\n        Console.WriteLine(MergeSorted(q1, q2));\n        Console.WriteLine(q1);\n        Console.WriteLine(q2);\n        // المتوقّع:\n        //   [1,5]\n        //   []\n        //   [1,5]\n    }\n    {   // كلاهما فارغ\n        Queue<int> q1 = new Queue<int>();\n        Queue<int> q2 = new Queue<int>();\n        Console.WriteLine(MergeSorted(q1, q2));\n        Console.WriteLine(q1);\n        Console.WriteLine(q2);\n        // المتوقّع:\n        //   []\n        //   []\n        //   []\n    }\n    {   // قيم متساوية: [3,3] و [3]\n        Queue<int> q1 = new Queue<int>();\n        q1.Insert(3);\n        q1.Insert(3);\n        Queue<int> q2 = new Queue<int>();\n        q2.Insert(3);\n        Console.WriteLine(MergeSorted(q1, q2));\n        Console.WriteLine(q1);\n        Console.WriteLine(q2);\n        // المتوقّع:\n        //   [3,3,3]\n        //   [3,3]\n        //   [3]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b08",
+       "id": "m05-l95-p93-b06",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -7367,14 +7318,14 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b09",
+       "id": "m05-l95-p93-b07",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — قلب أول \u2066k\u2069 قيم",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b10",
+       "id": "m05-l95-p93-b08",
        "type": "text",
        "spans": [
         {
@@ -7398,7 +7349,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b11",
+       "id": "m05-l95-p93-b09",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -7406,7 +7357,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b12",
+       "id": "m05-l95-p93-b10",
        "type": "table",
        "headers": [
         "",
@@ -7429,7 +7380,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b13",
+       "id": "m05-l95-p93-b11",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -7469,7 +7420,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b14",
+       "id": "m05-l95-p93-k03",
        "type": "text",
        "spans": [
         {
@@ -7477,28 +7428,21 @@ const m05: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b15",
+       "id": "m05-l95-p93-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // k = 0: [1,2]\n        Queue<int> q = new Queue<int>();\n        q.Insert(1);\n        q.Insert(2);\n        ReverseFirst(q, 0, 2);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [1,2]\n    }\n    {   // k = n، كل الدور: [1,2,3]\n        Queue<int> q = new Queue<int>();\n        q.Insert(1);\n        q.Insert(2);\n        q.Insert(3);\n        ReverseFirst(q, 3, 3);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [3,2,1]\n    }\n    {   // دور فارغ، k = 0\n        Queue<int> q = new Queue<int>();\n        ReverseFirst(q, 0, 0);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   []\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // k = 0: [1,2]\n        Queue<int> q = new Queue<int>();\n        q.Insert(1);\n        q.Insert(2);\n        ReverseFirst(q, 0, 2);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [1,2]\n    }\n    {   // k = n، كل الدور: [1,2,3]\n        Queue<int> q = new Queue<int>();\n        q.Insert(1);\n        q.Insert(2);\n        q.Insert(3);\n        ReverseFirst(q, 3, 3);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [3,2,1]\n    }\n    {   // دور فارغ، k = 0\n        Queue<int> q = new Queue<int>();\n        ReverseFirst(q, 0, 0);\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   []\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b16",
+       "id": "m05-l95-p93-b12",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -7633,14 +7577,14 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b17",
+       "id": "m05-l95-p93-b13",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — موجب وسالب بالتناوب",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b18",
+       "id": "m05-l95-p93-b14",
        "type": "text",
        "spans": [
         {
@@ -7664,7 +7608,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b19",
+       "id": "m05-l95-p93-b15",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -7672,7 +7616,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b20",
+       "id": "m05-l95-p93-b16",
        "type": "table",
        "headers": [
         "",
@@ -7695,7 +7639,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b21",
+       "id": "m05-l95-p93-k05",
        "type": "text",
        "spans": [
         {
@@ -7703,28 +7647,21 @@ const m05: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b22",
+       "id": "m05-l95-p93-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(IsAlternating(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   True\n        //   []\n    }\n    {   // قيمة واحدة: [-6]\n        Queue<int> q = new Queue<int>();\n        q.Insert(-6);\n        Console.WriteLine(IsAlternating(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   True\n        //   [-6]\n    }\n    {   // فيه صفر: [4,0,-3]\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(0);\n        q.Insert(-3);\n        Console.WriteLine(IsAlternating(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   False\n        //   [4,0,-3]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(IsAlternating(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   True\n        //   []\n    }\n    {   // قيمة واحدة: [-6]\n        Queue<int> q = new Queue<int>();\n        q.Insert(-6);\n        Console.WriteLine(IsAlternating(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   True\n        //   [-6]\n    }\n    {   // فيه صفر: [4,0,-3]\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(0);\n        q.Insert(-3);\n        Console.WriteLine(IsAlternating(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   False\n        //   [4,0,-3]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p93-b23",
+       "id": "m05-l95-p93-b17",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -8020,7 +7957,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b07",
+       "id": "m05-l95-p94-k01",
        "type": "text",
        "spans": [
         {
@@ -8028,28 +7965,21 @@ const m05: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b08",
+       "id": "m05-l95-p94-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // دور فارغ، t = 3\n        Queue<Job> q = new Queue<Job>();\n\n        Console.WriteLine(FinishOrder(q, 3));\n        // المتوقّع:\n        //   []\n    }\n    {   // كلها قصيرة: A دقيقة، B 3 دقائق، t = 3\n        Queue<Job> q = new Queue<Job>();\n        q.Insert(new Job(\"A\", 1));\n        q.Insert(new Job(\"B\", 3));\n        Console.WriteLine(FinishOrder(q, 3));\n        // المتوقّع:\n        //   [A,B]\n    }\n    {   // مهمّة واحدة طويلة: A 10 دقائق، t = 3\n        Queue<Job> q = new Queue<Job>();\n        q.Insert(new Job(\"A\", 10));\n        Console.WriteLine(FinishOrder(q, 3));\n        // المتوقّع:\n        //   [A]\n    }\n}",
+       "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    public class Job\n    {\n        private string name;\n        private int minutes;\n        public Job(string name, int minutes)\n        {\n            this.name = name;\n            this.minutes = minutes;\n        }\n        public string GetName() { return name; }\n        public int GetMinutes() { return minutes; }\n        public void SetMinutes(int minutes) { this.minutes = minutes; }\n    }\n\n    static void Main()\n    {\n        {   // دور فارغ، t = 3\n            Queue<Job> q = new Queue<Job>();\n\n            Console.WriteLine(FinishOrder(q, 3));\n            // المتوقّع:\n            //   []\n        }\n        {   // كلها قصيرة: A دقيقة، B 3 دقائق، t = 3\n            Queue<Job> q = new Queue<Job>();\n            q.Insert(new Job(\"A\", 1));\n            q.Insert(new Job(\"B\", 3));\n            Console.WriteLine(FinishOrder(q, 3));\n            // المتوقّع:\n            //   [A,B]\n        }\n        {   // مهمّة واحدة طويلة: A 10 دقائق، t = 3\n            Queue<Job> q = new Queue<Job>();\n            q.Insert(new Job(\"A\", 10));\n            Console.WriteLine(FinishOrder(q, 3));\n            // المتوقّع:\n            //   [A]\n        }\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b09",
+       "id": "m05-l95-p94-b07",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -8185,14 +8115,14 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b10",
+       "id": "m05-l95-p94-b08",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — ضغط دور",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b11",
+       "id": "m05-l95-p94-b09",
        "type": "text",
        "spans": [
         {
@@ -8216,7 +8146,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b12",
+       "id": "m05-l95-p94-b10",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -8224,7 +8154,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b13",
+       "id": "m05-l95-p94-b11",
        "type": "table",
        "headers": [
         "",
@@ -8247,7 +8177,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b14",
+       "id": "m05-l95-p94-b12",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -8289,7 +8219,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b15",
+       "id": "m05-l95-p94-k03",
        "type": "text",
        "spans": [
         {
@@ -8297,28 +8227,21 @@ const m05: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b16",
+       "id": "m05-l95-p94-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(Compress(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   []\n        //   []\n    }\n    {   // قيمة واحدة: [8]\n        Queue<int> q = new Queue<int>();\n        q.Insert(8);\n        Console.WriteLine(Compress(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [8,1]\n        //   [8]\n    }\n    {   // كلها متساوية: [4,4,4]\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(4);\n        q.Insert(4);\n        Console.WriteLine(Compress(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [4,3]\n        //   [4,4,4]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static Queue<int> CopyQueue(Queue<int> Q1)\n{\n    Queue<int> Q2 = new Queue<int>();\n    while (!Q1.IsEmpty())\n        Q2.Insert(Q1.Remove());\n    Queue<int> Q3 = new Queue<int>();\n    while (!Q2.IsEmpty())\n    {\n        Q1.Insert(Q2.Head());\n        Q3.Insert(Q2.Remove());\n    }\n    return Q3;\n}\n\nstatic void Main()\n{\n    {   // دور فارغ\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(Compress(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   []\n        //   []\n    }\n    {   // قيمة واحدة: [8]\n        Queue<int> q = new Queue<int>();\n        q.Insert(8);\n        Console.WriteLine(Compress(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [8,1]\n        //   [8]\n    }\n    {   // كلها متساوية: [4,4,4]\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(4);\n        q.Insert(4);\n        Console.WriteLine(Compress(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   [4,3]\n        //   [4,4,4]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b17",
+       "id": "m05-l95-p94-b13",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -8454,14 +8377,14 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b18",
+       "id": "m05-l95-p94-b14",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — ماذا تنفّذ العملية؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b19",
+       "id": "m05-l95-p94-b15",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -8469,7 +8392,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b20",
+       "id": "m05-l95-p94-b16",
        "type": "practice",
        "question": {
         "kind": "shortInput",
@@ -8486,7 +8409,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b21",
+       "id": "m05-l95-p94-b17",
        "type": "practice",
        "reveal": true,
        "question": {
@@ -8494,13 +8417,13 @@ const m05: ContentModule = {
         "prompt": "ماذا تنفّذ \u2066Secret(q, n)\u2069، حين يكون \u2066n\u2069 طول الدور؟",
         "options": [
          {
+          "id": "o1",
+          "text": "تحذف من الدور كل عدد غير موجب"
+         },
+         {
           "id": "o4",
           "text": "تنقل الأعداد غير الموجبة إلى النهاية بترتيب مقلوب، والموجبة تحافظ على ترتيبها",
           "correct": true
-         },
-         {
-          "id": "o1",
-          "text": "تحذف من الدور كل عدد غير موجب"
          },
          {
           "id": "o2",
@@ -8522,7 +8445,7 @@ const m05: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m05-l95-p94-b22",
+       "id": "m05-l95-p94-b18",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,

@@ -1176,7 +1176,7 @@ const m10: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m10-l02-p01-h12",
+              "id": "m10-l02-p01-k01",
               "type": "text",
               "spans": [
                 {
@@ -1184,28 +1184,21 @@ const m10: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m10-l02-p01-h13",
+              "id": "m10-l02-p01-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // scans فارغ: الكل غائب\n        Queue<int> scans = new Queue<int>();\n        Queue<int> list = new Queue<int>();\n        list.Insert(5);\n        list.Insert(6);\n        Console.WriteLine(Missing(scans, list));\n        // المتوقّع:\n        //   [5,6]\n    }\n    {   // لا يوجد غائب: scans فيه 6,5,6، و list فيه 5,6\n        Queue<int> scans = new Queue<int>();\n        scans.Insert(6);\n        scans.Insert(5);\n        scans.Insert(6);\n        Queue<int> list = new Queue<int>();\n        list.Insert(5);\n        list.Insert(6);\n        Console.WriteLine(Missing(scans, list));\n        // المتوقّع:\n        //   []\n    }\n    {   // مسجّل واحد وغائب: scans فارغ، و list فيه 9\n        Queue<int> scans = new Queue<int>();\n        Queue<int> list = new Queue<int>();\n        list.Insert(9);\n        Console.WriteLine(Missing(scans, list));\n        Console.WriteLine(list);\n        // المتوقّع:\n        //   [9]\n        //   [9]\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // scans فارغ: الكل غائب\n        Queue<int> scans = new Queue<int>();\n        Queue<int> list = new Queue<int>();\n        list.Insert(5);\n        list.Insert(6);\n        Console.WriteLine(Missing(scans, list));\n        // المتوقّع:\n        //   [5,6]\n    }\n    {   // لا يوجد غائب: scans فيه 6,5,6، و list فيه 5,6\n        Queue<int> scans = new Queue<int>();\n        scans.Insert(6);\n        scans.Insert(5);\n        scans.Insert(6);\n        Queue<int> list = new Queue<int>();\n        list.Insert(5);\n        list.Insert(6);\n        Console.WriteLine(Missing(scans, list));\n        // المتوقّع:\n        //   []\n    }\n    {   // مسجّل واحد وغائب: scans فارغ، و list فيه 9\n        Queue<int> scans = new Queue<int>();\n        Queue<int> list = new Queue<int>();\n        list.Insert(9);\n        Console.WriteLine(Missing(scans, list));\n        Console.WriteLine(list);\n        // المتوقّع:\n        //   [9]\n        //   [9]\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m10-l02-p01-h14",
+              "id": "m10-l02-p01-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -2360,7 +2353,7 @@ const m10: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m10-l02-p02-h12",
+              "id": "m10-l02-p02-k01",
               "type": "text",
               "spans": [
                 {
@@ -2368,28 +2361,21 @@ const m10: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m10-l02-p02-h13",
+              "id": "m10-l02-p02-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // نفس الألوان، والصفّ الثاني أطول: W بعدد 3، و W بعدد 4\n        Node<char> aChars = new Node<char>('W');\n        Node<int> aCounts = new Node<int>(3);\n        Node<char> bChars = new Node<char>('W');\n        Node<int> bCounts = new Node<int>(4);\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   False\n    }\n    {   // لون مختلف في النقطة الأخيرة: WB مع 2,1، و W مع 3\n        Node<char> aChars = new Node<char>('W', new Node<char>('B'));\n        Node<int> aCounts = new Node<int>(2, new Node<int>(1));\n        Node<char> bChars = new Node<char>('W');\n        Node<int> bCounts = new Node<int>(3);\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   False\n    }\n    {   // مقطع كبير مقسّم: B مع 1000، و BBB مع 400,500,100\n        Node<char> aChars = new Node<char>('B');\n        Node<int> aCounts = new Node<int>(1000);\n        Node<char> bChars = new Node<char>('B', new Node<char>('B', new Node<char>('B')));\n        Node<int> bCounts = new Node<int>(400, new Node<int>(500, new Node<int>(100)));\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   True\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // نفس الألوان، والصفّ الثاني أطول: W بعدد 3، و W بعدد 4\n        Node<char> aChars = new Node<char>('W');\n        Node<int> aCounts = new Node<int>(3);\n        Node<char> bChars = new Node<char>('W');\n        Node<int> bCounts = new Node<int>(4);\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   False\n    }\n    {   // لون مختلف في النقطة الأخيرة: WB مع 2,1، و W مع 3\n        Node<char> aChars = new Node<char>('W', new Node<char>('B'));\n        Node<int> aCounts = new Node<int>(2, new Node<int>(1));\n        Node<char> bChars = new Node<char>('W');\n        Node<int> bCounts = new Node<int>(3);\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   False\n    }\n    {   // مقطع كبير مقسّم: B مع 1000، و BBB مع 400,500,100\n        Node<char> aChars = new Node<char>('B');\n        Node<int> aCounts = new Node<int>(1000);\n        Node<char> bChars = new Node<char>('B', new Node<char>('B', new Node<char>('B')));\n        Node<int> bCounts = new Node<int>(400, new Node<int>(500, new Node<int>(100)));\n        Console.WriteLine(SameRow(aChars, aCounts, bChars, bCounts));\n        // المتوقّع:\n        //   True\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m10-l02-p02-h14",
+              "id": "m10-l02-p02-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -3560,7 +3546,7 @@ const m10: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m10-l02-p03-h12",
+              "id": "m10-l02-p03-k01",
               "type": "text",
               "spans": [
                 {
@@ -3568,28 +3554,21 @@ const m10: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m10-l02-p03-h13",
+              "id": "m10-l02-p03-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // عقدة واحدة: -6، مع points = 6: العدد 0 ليس خسارة\n        BinNode<int> t = new BinNode<int>(-6);\n        Console.WriteLine(SafeGames(t, 6));\n        // المتوقّع:\n        //   1\n    }\n    {   // عقدة واحدة: -6، مع points = 5\n        BinNode<int> t = new BinNode<int>(-6);\n        Console.WriteLine(SafeGames(t, 5));\n        // المتوقّع:\n        //   0\n    }\n    {   // الجذر -5 وتحته 9، مع points = 4: الربح بعد الخسارة لا يساعد\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(9), -5, null);\n        Console.WriteLine(SafeGames(t, 4));\n        // المتوقّع:\n        //   0\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // عقدة واحدة: -6، مع points = 6: العدد 0 ليس خسارة\n        BinNode<int> t = new BinNode<int>(-6);\n        Console.WriteLine(SafeGames(t, 6));\n        // المتوقّع:\n        //   1\n    }\n    {   // عقدة واحدة: -6، مع points = 5\n        BinNode<int> t = new BinNode<int>(-6);\n        Console.WriteLine(SafeGames(t, 5));\n        // المتوقّع:\n        //   0\n    }\n    {   // الجذر -5 وتحته 9، مع points = 4: الربح بعد الخسارة لا يساعد\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(9), -5, null);\n        Console.WriteLine(SafeGames(t, 4));\n        // المتوقّع:\n        //   0\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m10-l02-p03-h14",
+              "id": "m10-l02-p03-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,

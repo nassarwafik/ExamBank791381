@@ -417,27 +417,50 @@ export function EXERCISE({ level, title, ask, signature, input, output, keep, ke
     enr({ type: "heading", level: 3, text: iso(level + " — " + title), _bank: { level } }),
     XP(ask),
     XCS(signature),
-    XTABLE(["", "التفصيل"], [["المعطى", input], ["المطلوب", output], ["هل يجب أن يبقى المبنى الأصلي؟", (keep ? "نعم، يجب أن يكون بعد العملية كما كان قبلها." : "لا، يجوز أن يتغيّر.") + (keepNote ? " " + keepNote : "")]]),
+    XTABLE(["", "التفصيل"], [["المعطى", input], ["المطلوب", output], ["هل يجب أن يبقى المبنى الأصلي؟", /^المعطى عدد/.test(keepNote ?? "") ? keepNote : (keep ? "نعم، يجب أن يكون بعد العملية كما كان قبلها." : "لا، يجوز أن يتغيّر.") + (keepNote ? " " + keepNote : "")]]),
     ...(panels.length ? [FIG(figure, panels)] : []),
-    ...checkProgram(title, sol),
+    ...checkProgram(title, sol, signature),
     SOLUTION({ title: "حل: " + title, ...sol }),
   ];
 }
+/** The top-level declarations of `text` that are types (a class the question gives), and the rest (the operations). */
+function splitTypes(text) {
+  const src = codeOnly(text), types = [], ops = [];
+  let depth = 0, from = 0;
+  for (let i = 0; i < src.length; i++) {
+    if (src[i] === "{") depth++;
+    else if (src[i] === "}" && --depth === 0) { const part = text.slice(from, i + 1); (TYPE_HEAD.test(codeOnly(part).trim()) ? types : ops).push(part.trim()); from = i + 1; }
+  }
+  return { types: types.join("\n\n"), ops };
+}
+const HERE = "// ← اكتب هنا العملية المطلوبة";
 /**
- * DS6 — the learner checks the program they WROTE: a ready `Main` with up to three of the edge cases and the output each must print. It
- * shows calls and expected outputs, never the solution, and it is run here with the solution, so what it promises is what comes out.
+ * DS6 — the learner checks the program they WROTE: a complete program with a place for the operation, the helpers and classes it needs,
+ * and a `Main` with up to three of the edge cases and the output each must print. It never holds the solution. What is proven, here and
+ * by the real compiler, is the text AS THE LEARNER GETS IT with the operation written at its place, and nothing hidden beside it.
  */
-function checkProgram(title, sol) {
+function checkProgram(title, sol, signature) {
   const cases = sol.tests.filter(t => (t.code ?? sol.code) === sol.code && !t.lib && !t.allowError).slice(0, 3);
   if (!cases.length || !sol.code) return [];
-  const body = cases.map(t => "{   // " + t.given.replace(/[`*]/g, "") + "\n" + indent4(dedent(t.run) + (/Console\.Write\([^;]*\);\s*$/.test(t.run) ? "\nConsole.WriteLine();" : "")) + "\n" + "    // المتوقّع:\n" + t.out.trim().split("\n").map(l => "    //   " + l).join("\n") + "\n}").join("\n");
+  const body = cases.map(t => "{   // " + t.given.replace(/[`*]/g, "") + "\n" + indent4(dedent(t.run) + (/Console\.Write\([^;]*\);\s*$/.test(t.run) ? "\nConsole.WriteLine();" : "")) + "\n    // المتوقّع:\n" + t.out.trim().split("\n").map(l => "    //   " + l).join("\n") + "\n}").join("\n");
+  const { types, ops } = splitTypes(dedent(sol.code));
+  // an operation the question itself prints (a tracing question) is given; when nothing is left to write there is nothing to check
+  const flat = s => s.replace(/\/\/[^\n]*/g, "").replace(/\s+/g, ""), printed = flat(signature);
+  const write = ops.filter(o => !printed.includes(flat(o))), rest = write.join("\n\n");
+  if (!write.length) return [];
+  const ready = [...[sol.lib ?? []].flat().map(l => dedent(l)), ...ops.filter(o => printed.includes(flat(o)))].join("\n\n");
+  const given = [ready && "// جاهز: يجوز أن تستعمله\n" + ready, types].filter(Boolean).join("\n\n");
+  const text = editorSource(program({ code: HERE, lib: given || undefined, run: body }));
+  const at = text.split("\n").find(l => l.trim() === HERE), pad = at.slice(0, at.indexOf("/"));
+  const filled = text.replace(at, () => rest.split("\n").map(l => (l.trim() ? pad + l : l)).join("\n"));
+  const prog = program({ code: filled, quiet: sol.quiet }), got = execute(prog, 6000).out;
   const out = cases.map(t => t.out.trim()).join("\n");
-  const prog = program({ code: sol.code, run: body, lib: sol.lib, quiet: sol.quiet }), got = execute(prog, 6000).out;
   const lines = s => bare(s).split("\n").map(l => l.trim()).filter(Boolean).join("\n");
   if (lines(got) !== lines(out)) throw new Error("EXERCISE «" + title + "»: the check program prints " + JSON.stringify(got) + ", not " + JSON.stringify(out));
+  const tree = /\d\([^)]*[,\d-]/.test(out);
   return [
-    XP("**افحص حلّك:** افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل `Main`، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."),
-    { ...XCS("static void Main()\n{\n" + indent4(body) + "\n}"), _prove: { type: "output", prog, out: got, loose: true } },
+    { ...XP("**افحص حلّك:** افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»." + (tree ? " الشجرة تُكتب هكذا: `5(3,9)` تعني أنّ قيمة الخلية 5، وابنها الأيسر 3، وابنها الأيمن 9. والعلامة `-` تعني أنّه لا يوجد ابن (أو أنّ الشجرة فارغة)." : "")), _own: "k" },
+    { ...XCS(text), _own: "k", _prove: { type: "output", prog, out: got, loose: true } },
   ];
 }
 /** The blocks of a page of the bank, checked to go from the easiest level to the hardest. */

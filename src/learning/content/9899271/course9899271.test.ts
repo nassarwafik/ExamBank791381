@@ -149,7 +149,7 @@ describe("9899271 — the bodies", () => {
       expect(w.mistakes!.length, p.id).toBeGreaterThanOrEqual(2);
       expect(w.efficiency, p.id).toMatch(/O\(/);
       // nothing of the solution stands open on the page: the book's only open code is what an original question gives (a header, a listing to trace)
-      for (const b of p.blocks) if (isProgram(b)) { expect(b.id).toMatch(/-h\d\d$/); if (!b.code.includes("// المتوقّع:")) expect(b.code, b.id).not.toMatch(/static void Main/); }   // DS6: the ready Main that checks the learner's own answer
+      for (const b of p.blocks) if (isProgram(b)) { expect(b.id).toMatch(/-[hk]\d\d$/); if (!b.code.includes("// ← اكتب هنا العملية المطلوبة")) expect(b.code, b.id).not.toMatch(/static void Main/); }   // DS6: the ready Main that checks the learner's own answer
       expect(p.blocks.some(b => b.type === "callout" && ["فكرة الحل", "جرّبوا بأنفسكم"].includes(b.title ?? "")), p.id).toBe(false);
       // an original question of the same kind, said to be the book's, with a window of its own
       const similar = at(b => b.type === "callout" && b.title === "ليس سؤال بجروت");

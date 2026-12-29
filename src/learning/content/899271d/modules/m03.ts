@@ -7868,7 +7868,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b06",
+       "id": "m03-l95-p91-k01",
        "type": "text",
        "spans": [
         {
@@ -7876,28 +7876,21 @@ const m03: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b07",
+       "id": "m03-l95-p91-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // [7]\n        Node<int> Head = new Node<int>(7);\n        Console.Write(Average(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // [3,4]\n        Node<int> Head = new Node<int>(3, new Node<int>(4));\n        Console.Write(Average(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3.5\n    }\n    {   // [-2,2]\n        Node<int> Head = new Node<int>(-2, new Node<int>(2));\n        Console.Write(Average(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // [7]\n        Node<int> Head = new Node<int>(7);\n        Console.Write(Average(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // [3,4]\n        Node<int> Head = new Node<int>(3, new Node<int>(4));\n        Console.Write(Average(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3.5\n    }\n    {   // [-2,2]\n        Node<int> Head = new Node<int>(-2, new Node<int>(2));\n        Console.Write(Average(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b08",
+       "id": "m03-l95-p91-b06",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -8006,14 +7999,14 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b09",
+       "id": "m03-l95-p91-b07",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — الفرق بين أكبر قيمة وأصغر قيمة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b10",
+       "id": "m03-l95-p91-b08",
        "type": "text",
        "spans": [
         {
@@ -8037,7 +8030,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b11",
+       "id": "m03-l95-p91-b09",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -8045,7 +8038,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b12",
+       "id": "m03-l95-p91-b10",
        "type": "table",
        "headers": [
         "",
@@ -8068,7 +8061,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b13",
+       "id": "m03-l95-p91-k03",
        "type": "text",
        "spans": [
         {
@@ -8076,28 +8069,21 @@ const m03: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b14",
+       "id": "m03-l95-p91-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // [6]: الأكبر هو الأصغر\n        Node<int> Head = new Node<int>(6);\n        Console.Write(Gap(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [-3,-8]\n        Node<int> Head = new Node<int>(-3, new Node<int>(-8));\n        Console.Write(Gap(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // [4,4,4]\n        Node<int> Head = new Node<int>(4, new Node<int>(4, new Node<int>(4)));\n        Console.Write(Gap(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // [6]: الأكبر هو الأصغر\n        Node<int> Head = new Node<int>(6);\n        Console.Write(Gap(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [-3,-8]\n        Node<int> Head = new Node<int>(-3, new Node<int>(-8));\n        Console.Write(Gap(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // [4,4,4]\n        Node<int> Head = new Node<int>(4, new Node<int>(4, new Node<int>(4)));\n        Console.Write(Gap(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b15",
+       "id": "m03-l95-p91-b11",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -8209,14 +8195,14 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b16",
+       "id": "m03-l95-p91-b12",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — هل كل القيم زوجية؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b17",
+       "id": "m03-l95-p91-b13",
        "type": "text",
        "spans": [
         {
@@ -8254,7 +8240,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b18",
+       "id": "m03-l95-p91-b14",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -8262,7 +8248,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b19",
+       "id": "m03-l95-p91-b15",
        "type": "table",
        "headers": [
         "",
@@ -8285,7 +8271,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b20",
+       "id": "m03-l95-p91-k05",
        "type": "text",
        "spans": [
         {
@@ -8293,28 +8279,21 @@ const m03: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b21",
+       "id": "m03-l95-p91-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(AllEven(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [8]\n        Node<int> Head = new Node<int>(8);\n        Console.Write(AllEven(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [2,4,3]\n        Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(3)));\n        Console.Write(AllEven(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(AllEven(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [8]\n        Node<int> Head = new Node<int>(8);\n        Console.Write(AllEven(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [2,4,3]\n        Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(3)));\n        Console.Write(AllEven(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p91-b22",
+       "id": "m03-l95-p91-b16",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -8773,7 +8752,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b11",
+       "id": "m03-l95-p92-k01",
        "type": "text",
        "spans": [
         {
@@ -8781,28 +8760,21 @@ const m03: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b12",
+       "id": "m03-l95-p92-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(IsAlternating(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [5]\n        Node<int> Head = new Node<int>(5);\n        Console.Write(IsAlternating(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [2,2]\n        Node<int> Head = new Node<int>(2, new Node<int>(2));\n        Console.Write(IsAlternating(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(IsAlternating(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [5]\n        Node<int> Head = new Node<int>(5);\n        Console.Write(IsAlternating(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // [2,2]\n        Node<int> Head = new Node<int>(2, new Node<int>(2));\n        Console.Write(IsAlternating(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b13",
+       "id": "m03-l95-p92-b11",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -8923,14 +8895,14 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b14",
+       "id": "m03-l95-p92-b12",
        "type": "heading",
        "level": 3,
        "text": "متوسط — عدّ القيم الأكبر من عدد، بالتراجعية",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b15",
+       "id": "m03-l95-p92-b13",
        "type": "text",
        "spans": [
         {
@@ -8961,7 +8933,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b16",
+       "id": "m03-l95-p92-b14",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -8969,7 +8941,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b17",
+       "id": "m03-l95-p92-b15",
        "type": "table",
        "headers": [
         "",
@@ -8992,7 +8964,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b18",
+       "id": "m03-l95-p92-k03",
        "type": "text",
        "spans": [
         {
@@ -9000,28 +8972,21 @@ const m03: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b19",
+       "id": "m03-l95-p92-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(CountGreater(Head, 4));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [4,4] والعدد 4\n        Node<int> Head = new Node<int>(4, new Node<int>(4));\n        Console.Write(CountGreater(Head, 4));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [-1,-7] والعدد -5\n        Node<int> Head = new Node<int>(-1, new Node<int>(-7));\n        Console.Write(CountGreater(Head, -5));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(CountGreater(Head, 4));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [4,4] والعدد 4\n        Node<int> Head = new Node<int>(4, new Node<int>(4));\n        Console.Write(CountGreater(Head, 4));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [-1,-7] والعدد -5\n        Node<int> Head = new Node<int>(-1, new Node<int>(-7));\n        Console.Write(CountGreater(Head, -5));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b20",
+       "id": "m03-l95-p92-b16",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -9215,14 +9180,14 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b21",
+       "id": "m03-l95-p92-b17",
        "type": "heading",
        "level": 3,
        "text": "متوسط — تتبّع: ماذا تطبع \u2066Echo\u2069؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b22",
+       "id": "m03-l95-p92-b18",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -9230,7 +9195,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b23",
+       "id": "m03-l95-p92-b19",
        "type": "practice",
        "question": {
         "kind": "shortInput",
@@ -9247,7 +9212,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p92-b24",
+       "id": "m03-l95-p92-b20",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10007,7 +9972,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b06",
+       "id": "m03-l95-p94-k01",
        "type": "text",
        "spans": [
         {
@@ -10015,28 +9980,21 @@ const m03: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b07",
+       "id": "m03-l95-p94-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Node<int> R = EvensFirst(Head);\n        Console.Write(Show(R));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // [7]\n        Node<int> Head = new Node<int>(7);\n        Node<int> R = EvensFirst(Head);\n        Console.Write(Show(R));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [7]\n    }\n    {   // [4,6]\n        Node<int> Head = new Node<int>(4, new Node<int>(6));\n        Node<int> R = EvensFirst(Head);\n        Console.Write(Show(R));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [4,6]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Node<int> R = EvensFirst(Head);\n        Console.Write(Show(R));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // [7]\n        Node<int> Head = new Node<int>(7);\n        Node<int> R = EvensFirst(Head);\n        Console.Write(Show(R));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [7]\n    }\n    {   // [4,6]\n        Node<int> Head = new Node<int>(4, new Node<int>(6));\n        Node<int> R = EvensFirst(Head);\n        Console.Write(Show(R));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [4,6]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b08",
+       "id": "m03-l95-p94-b06",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10193,14 +10151,14 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b09",
+       "id": "m03-l95-p94-b07",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — عكس أول \u2066k\u2069 خلايا",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b10",
+       "id": "m03-l95-p94-b08",
        "type": "text",
        "spans": [
         {
@@ -10231,7 +10189,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b11",
+       "id": "m03-l95-p94-b09",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10239,7 +10197,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b12",
+       "id": "m03-l95-p94-b10",
        "type": "table",
        "headers": [
         "",
@@ -10262,7 +10220,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b13",
+       "id": "m03-l95-p94-b11",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -10328,7 +10286,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b14",
+       "id": "m03-l95-p94-k03",
        "type": "text",
        "spans": [
         {
@@ -10336,28 +10294,21 @@ const m03: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b15",
+       "id": "m03-l95-p94-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // سلسلة فارغة، k = 2\n        Node<int> Head = null;\n        Head = ReverseFirst(Head, 2);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // [6,9]، k = 1\n        Node<int> Head = new Node<int>(6, new Node<int>(9));\n        Head = ReverseFirst(Head, 1);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [6,9]\n    }\n    {   // k أكبر من الطول: [6,9]، k = 5\n        Node<int> Head = new Node<int>(6, new Node<int>(9));\n        Head = ReverseFirst(Head, 5);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [9,6]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    {   // سلسلة فارغة، k = 2\n        Node<int> Head = null;\n        Head = ReverseFirst(Head, 2);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // [6,9]، k = 1\n        Node<int> Head = new Node<int>(6, new Node<int>(9));\n        Head = ReverseFirst(Head, 1);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [6,9]\n    }\n    {   // k أكبر من الطول: [6,9]، k = 5\n        Node<int> Head = new Node<int>(6, new Node<int>(9));\n        Head = ReverseFirst(Head, 5);\n        Console.Write(Show(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [9,6]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p94-b16",
+       "id": "m03-l95-p94-b12",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10660,7 +10611,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b07",
+       "id": "m03-l95-p95-k01",
        "type": "text",
        "spans": [
         {
@@ -10668,28 +10619,21 @@ const m03: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b08",
+       "id": "m03-l95-p95-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(LongestRun(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [18]\n        Node<int> Head = new Node<int>(18);\n        Console.Write(LongestRun(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n    {   // [5,5,5]\n        Node<int> Head = new Node<int>(5, new Node<int>(5, new Node<int>(5)));\n        Console.Write(LongestRun(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Console.Write(LongestRun(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // [18]\n        Node<int> Head = new Node<int>(18);\n        Console.Write(LongestRun(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   1\n    }\n    {   // [5,5,5]\n        Node<int> Head = new Node<int>(5, new Node<int>(5, new Node<int>(5)));\n        Console.Write(LongestRun(Head));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b09",
+       "id": "m03-l95-p95-b07",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10842,14 +10786,14 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b10",
+       "id": "m03-l95-p95-b08",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — خلية التوازن",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b11",
+       "id": "m03-l95-p95-b09",
        "type": "text",
        "spans": [
         {
@@ -10898,7 +10842,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b12",
+       "id": "m03-l95-p95-b10",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10906,7 +10850,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b13",
+       "id": "m03-l95-p95-b11",
        "type": "table",
        "headers": [
         "",
@@ -10929,7 +10873,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b14",
+       "id": "m03-l95-p95-b12",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -10971,7 +10915,7 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b15",
+       "id": "m03-l95-p95-k03",
        "type": "text",
        "spans": [
         {
@@ -10979,28 +10923,21 @@ const m03: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b16",
+       "id": "m03-l95-p95-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.Write(\"null\");\n        else\n            Console.Write(P.GetValue());\n        Console.WriteLine();\n        // المتوقّع:\n        //   null\n    }\n    {   // [7]: المجموعان 0\n        Node<int> Head = new Node<int>(7);\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.Write(\"null\");\n        else\n            Console.Write(P.GetValue());\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // [1,2]\n        Node<int> Head = new Node<int>(1, new Node<int>(2));\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.Write(\"null\");\n        else\n            Console.Write(P.GetValue());\n        Console.WriteLine();\n        // المتوقّع:\n        //   null\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> Head = null;\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.Write(\"null\");\n        else\n            Console.Write(P.GetValue());\n        Console.WriteLine();\n        // المتوقّع:\n        //   null\n    }\n    {   // [7]: المجموعان 0\n        Node<int> Head = new Node<int>(7);\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.Write(\"null\");\n        else\n            Console.Write(P.GetValue());\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // [1,2]\n        Node<int> Head = new Node<int>(1, new Node<int>(2));\n        Node<int> P = GetBalance(Head);\n        if (P == null)\n            Console.Write(\"null\");\n        else\n            Console.Write(P.GetValue());\n        Console.WriteLine();\n        // المتوقّع:\n        //   null\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m03-l95-p95-b17",
+       "id": "m03-l95-p95-b13",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,

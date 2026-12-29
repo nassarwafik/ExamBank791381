@@ -2,6 +2,8 @@
 // DS6 (docs/enterprise-ds6-final.md) — a drawing wider than its frame says so, and a tree opens on its root.
 import { afterEach, describe, it, expect, vi } from "vitest";
 import { cleanup, render } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { codeLine } from "./codeLine";
 import { QueueDrawing, TreeDrawing } from "./DsDraw";
 
 const size = (scroll: number, client: number) => {
@@ -25,5 +27,18 @@ describe("DS6 — a drawing wider than the screen", () => {
     const { container } = render(<><TreeDrawing cells={TREE} /><QueueDrawing items={["1", "2"]} /></>);
     expect(container.querySelector(".learning-ds-more")).toBeNull();
     expect(container.querySelector(".learning-ds-canvas")!.scrollLeft).toBe(0);
+  });
+});
+
+describe("DS6 — a trace's line in a narrow panel", () => {
+  const line = " ".repeat(40) + "Previous.SetNext(PosToDelete.GetNext());";
+  it("breaks after a dot or a bracket, and its text is the program's", () => {
+    const { container } = render(<code>{codeLine(line.trimStart(), true)}</code>);
+    expect(container.textContent).toBe(line.trimStart());
+    expect(container.querySelectorAll("wbr").length).toBe(3);
+  });
+  it("a deep indentation never takes the room of the code", () => {
+    const style = readFileSync("src/learning/activities/DsTraceView.tsx", "utf8");
+    expect(style).toMatch(/marginInlineStart: `min\(\$\{[^}]*\}ch, 25%\)`/);
   });
 });

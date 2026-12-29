@@ -1790,7 +1790,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b06",
+       "id": "m08-l95-p91-k01",
        "type": "text",
        "spans": [
         {
@@ -1798,28 +1798,21 @@ const m08: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b07",
+       "id": "m08-l95-p91-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> chain = null;\n        Stack<int> s = new Stack<int>();\n        Queue<int> q = new Queue<int>();\n        Split(chain, s, q);\n        Console.WriteLine(s);\n        Console.Write(q);\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n        //   []\n    }\n    {   // خلية واحدة: [6]\n        Node<int> chain = new Node<int>(6);\n        Stack<int> s = new Stack<int>();\n        Queue<int> q = new Queue<int>();\n        Split(chain, s, q);\n        Console.WriteLine(s);\n        Console.Write(q);\n        Console.WriteLine();\n        // المتوقّع:\n        //   [6]\n        //   []\n    }\n    {   // كلها فردية: [7,7,5]\n        Node<int> chain = new Node<int>(7, new Node<int>(7, new Node<int>(5)));\n        Stack<int> s = new Stack<int>();\n        Queue<int> q = new Queue<int>();\n        Split(chain, s, q);\n        Console.WriteLine(s);\n        Console.Write(q);\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n        //   [7,7,5]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Node<int> chain = null;\n        Stack<int> s = new Stack<int>();\n        Queue<int> q = new Queue<int>();\n        Split(chain, s, q);\n        Console.WriteLine(s);\n        Console.Write(q);\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n        //   []\n    }\n    {   // خلية واحدة: [6]\n        Node<int> chain = new Node<int>(6);\n        Stack<int> s = new Stack<int>();\n        Queue<int> q = new Queue<int>();\n        Split(chain, s, q);\n        Console.WriteLine(s);\n        Console.Write(q);\n        Console.WriteLine();\n        // المتوقّع:\n        //   [6]\n        //   []\n    }\n    {   // كلها فردية: [7,7,5]\n        Node<int> chain = new Node<int>(7, new Node<int>(7, new Node<int>(5)));\n        Stack<int> s = new Stack<int>();\n        Queue<int> q = new Queue<int>();\n        Split(chain, s, q);\n        Console.WriteLine(s);\n        Console.Write(q);\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n        //   [7,7,5]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b08",
+       "id": "m08-l95-p91-b06",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -1938,14 +1931,14 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b09",
+       "id": "m08-l95-p91-b07",
        "type": "heading",
        "level": 3,
        "text": "متوسط — هل في الراصّة والسلسلة القيم نفسها؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b10",
+       "id": "m08-l95-p91-b08",
        "type": "text",
        "spans": [
         {
@@ -1969,7 +1962,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b11",
+       "id": "m08-l95-p91-b09",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -1977,7 +1970,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b12",
+       "id": "m08-l95-p91-b10",
        "type": "table",
        "headers": [
         "",
@@ -2000,7 +1993,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b13",
+       "id": "m08-l95-p91-b11",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -2042,7 +2035,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b14",
+       "id": "m08-l95-p91-k03",
        "type": "text",
        "spans": [
         {
@@ -2050,28 +2043,21 @@ const m08: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b15",
+       "id": "m08-l95-p91-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // كلتاهما فارغة\n        Stack<int> s = new Stack<int>();\n        Node<int> chain = null;\n        Console.WriteLine(SameContent(s, chain));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n        //   []\n    }\n    {   // الراصّة [5] والسلسلة فارغة\n        Stack<int> s = new Stack<int>();\n        s.Push(5);\n        Node<int> chain = null;\n        Console.WriteLine(SameContent(s, chain));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n        //   [5]\n    }\n    {   // السلسلة أطول: [1,2] و [1,2,3]\n        Stack<int> s = new Stack<int>();\n        s.Push(2);\n        s.Push(1);\n        Node<int> chain = new Node<int>(1, new Node<int>(2, new Node<int>(3)));\n        Console.WriteLine(SameContent(s, chain));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n        //   [1,2]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // كلتاهما فارغة\n        Stack<int> s = new Stack<int>();\n        Node<int> chain = null;\n        Console.WriteLine(SameContent(s, chain));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n        //   []\n    }\n    {   // الراصّة [5] والسلسلة فارغة\n        Stack<int> s = new Stack<int>();\n        s.Push(5);\n        Node<int> chain = null;\n        Console.WriteLine(SameContent(s, chain));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n        //   [5]\n    }\n    {   // السلسلة أطول: [1,2] و [1,2,3]\n        Stack<int> s = new Stack<int>();\n        s.Push(2);\n        s.Push(1);\n        Node<int> chain = new Node<int>(1, new Node<int>(2, new Node<int>(3)));\n        Console.WriteLine(SameContent(s, chain));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n        //   [1,2]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p91-b16",
+       "id": "m08-l95-p91-b12",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -2326,7 +2312,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b06",
+       "id": "m08-l95-p92-k01",
        "type": "text",
        "spans": [
         {
@@ -2334,28 +2320,21 @@ const m08: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b07",
+       "id": "m08-l95-p92-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(LeavesSorted(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // خلية واحدة\n        BinNode<int> bt = new BinNode<int>(5);\n        Console.Write(LeavesSorted(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // جذر وابناه: 9 ثم 4\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(9), 1, new BinNode<int>(4));\n        Console.Write(LeavesSorted(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Console.Write(LeavesSorted(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // خلية واحدة\n        BinNode<int> bt = new BinNode<int>(5);\n        Console.Write(LeavesSorted(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // جذر وابناه: 9 ثم 4\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(9), 1, new BinNode<int>(4));\n        Console.Write(LeavesSorted(bt));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b08",
+       "id": "m08-l95-p92-b06",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -2467,14 +2446,14 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b09",
+       "id": "m08-l95-p92-b07",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — أكبر قيمة في كل مستوى",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b10",
+       "id": "m08-l95-p92-b08",
        "type": "text",
        "spans": [
         {
@@ -2491,7 +2470,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b11",
+       "id": "m08-l95-p92-b09",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -2499,7 +2478,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b12",
+       "id": "m08-l95-p92-b10",
        "type": "table",
        "headers": [
         "",
@@ -2522,7 +2501,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b13",
+       "id": "m08-l95-p92-b11",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -2572,7 +2551,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b14",
+       "id": "m08-l95-p92-k03",
        "type": "text",
        "spans": [
         {
@@ -2580,28 +2559,21 @@ const m08: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b15",
+       "id": "m08-l95-p92-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Node<int> res = MaxOfLevels(bt);\n        Console.Write(Show(res));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // خلية واحدة: 4\n        BinNode<int> bt = new BinNode<int>(4);\n        Node<int> res = MaxOfLevels(bt);\n        Console.Write(Show(res));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [4]\n    }\n    {   // قيم سالبة: الجذر -5 وابناه -9 و -2\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(-9), -5, new BinNode<int>(-2));\n        Node<int> res = MaxOfLevels(bt);\n        Console.Write(Show(res));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [-5,-2]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(Node<int> chain)\n{\n    string s = \"[\";\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        s += pos.GetValue();\n        if (pos.HasNext()) s += \",\";\n        pos = pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    {   // شجرة فارغة\n        BinNode<int> bt = null;\n        Node<int> res = MaxOfLevels(bt);\n        Console.Write(Show(res));\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // خلية واحدة: 4\n        BinNode<int> bt = new BinNode<int>(4);\n        Node<int> res = MaxOfLevels(bt);\n        Console.Write(Show(res));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [4]\n    }\n    {   // قيم سالبة: الجذر -5 وابناه -9 و -2\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(-9), -5, new BinNode<int>(-2));\n        Node<int> res = MaxOfLevels(bt);\n        Console.Write(Show(res));\n        Console.WriteLine();\n        // المتوقّع:\n        //   [-5,-2]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p92-b16",
+       "id": "m08-l95-p92-b12",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -2944,7 +2916,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b07",
+       "id": "m08-l95-p93-k01",
        "type": "text",
        "spans": [
         {
@@ -2952,28 +2924,21 @@ const m08: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b08",
+       "id": "m08-l95-p93-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // سلسلة فارغة\n        Console.Write(Heaviest(null) == null);\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // رفّ واحد فارغ\n        Stack<int> s1 = new Stack<int>();\n        Node<Stack<int>> chain = new Node<Stack<int>>(s1);\n        Stack<int> h = Heaviest(chain);\n        Console.Write(h);\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // تساوٍ: [5,1] و [6]\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(1);\n        s1.Push(5);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(6);\n        Node<Stack<int>> chain = new Node<Stack<int>>(s1, new Node<Stack<int>>(s2));\n        Stack<int> h = Heaviest(chain);\n        Console.Write(h);\n        Console.WriteLine();\n        // المتوقّع:\n        //   [5,1]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // سلسلة فارغة\n        Console.Write(Heaviest(null) == null);\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n    {   // رفّ واحد فارغ\n        Stack<int> s1 = new Stack<int>();\n        Node<Stack<int>> chain = new Node<Stack<int>>(s1);\n        Stack<int> h = Heaviest(chain);\n        Console.Write(h);\n        Console.WriteLine();\n        // المتوقّع:\n        //   []\n    }\n    {   // تساوٍ: [5,1] و [6]\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(1);\n        s1.Push(5);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(6);\n        Node<Stack<int>> chain = new Node<Stack<int>>(s1, new Node<Stack<int>>(s2));\n        Stack<int> h = Heaviest(chain);\n        Console.Write(h);\n        Console.WriteLine();\n        // المتوقّع:\n        //   [5,1]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b09",
+       "id": "m08-l95-p93-b07",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -3129,14 +3094,14 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b10",
+       "id": "m08-l95-p93-b08",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — المسار من الجذر إلى خلية",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b11",
+       "id": "m08-l95-p93-b09",
        "type": "text",
        "spans": [
         {
@@ -3195,7 +3160,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b12",
+       "id": "m08-l95-p93-b10",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -3203,7 +3168,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b13",
+       "id": "m08-l95-p93-b11",
        "type": "table",
        "headers": [
         "",
@@ -3226,7 +3191,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b14",
+       "id": "m08-l95-p93-b12",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -3281,7 +3246,7 @@ const m08: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b15",
+       "id": "m08-l95-p93-k03",
        "type": "text",
        "spans": [
         {
@@ -3289,28 +3254,21 @@ const m08: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b16",
+       "id": "m08-l95-p93-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // شجرة فارغة، x = 4\n        BinNode<int> bt = null;\n        Stack<int> s = new Stack<int>();\n        Console.WriteLine(PathTo(bt, 4, s));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n        //   []\n    }\n    {   // خلية واحدة 4، x = 4\n        BinNode<int> bt = new BinNode<int>(4);\n        Stack<int> s = new Stack<int>();\n        Console.WriteLine(PathTo(bt, 4, s));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n        //   [4]\n    }\n    {   // x هو الجذر: الشجرة التي في الرسم، x = 8\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, new BinNode<int>(6)), 8, new BinNode<int>(null, 5, new BinNode<int>(7)));\n        Stack<int> s = new Stack<int>();\n        Console.WriteLine(PathTo(bt, 8, s));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n        //   [8]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // شجرة فارغة، x = 4\n        BinNode<int> bt = null;\n        Stack<int> s = new Stack<int>();\n        Console.WriteLine(PathTo(bt, 4, s));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n        //   []\n    }\n    {   // خلية واحدة 4، x = 4\n        BinNode<int> bt = new BinNode<int>(4);\n        Stack<int> s = new Stack<int>();\n        Console.WriteLine(PathTo(bt, 4, s));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n        //   [4]\n    }\n    {   // x هو الجذر: الشجرة التي في الرسم، x = 8\n        BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, new BinNode<int>(6)), 8, new BinNode<int>(null, 5, new BinNode<int>(7)));\n        Stack<int> s = new Stack<int>();\n        Console.WriteLine(PathTo(bt, 8, s));\n        Console.Write(s);\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n        //   [8]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m08-l95-p93-b17",
+       "id": "m08-l95-p93-b13",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,

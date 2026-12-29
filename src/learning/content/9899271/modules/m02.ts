@@ -945,7 +945,7 @@ const m02: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m02-l02-p01-h12",
+              "id": "m02-l02-p01-k01",
               "type": "text",
               "spans": [
                 {
@@ -953,28 +953,21 @@ const m02: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m02-l02-p01-h13",
+              "id": "m02-l02-p01-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // k = 1: كل مشترك مرة واحدة\n        Node<int> votes = new Node<int>(4, new Node<int>(9, new Node<int>(4, new Node<int>(6))));\n        Console.WriteLine(Show(Winners(votes, 1)));\n        // المتوقّع:\n        //   4 → 9 → 6 → null\n    }\n    {   // k أكبر من كل عدد أصوات\n        Node<int> votes = new Node<int>(4, new Node<int>(9, new Node<int>(4)));\n        Console.WriteLine(Show(Winners(votes, 3)));\n        // المتوقّع:\n        //   null\n    }\n    {   // سلسلة فارغة\n        Node<int> votes = null;\n        Console.WriteLine(Show(Winners(votes, 1)));\n        // المتوقّع:\n        //   null\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic string Show(Node<int> lst)\n{\n    string s = \"\";\n    while (lst != null)\n    {\n        s += lst.GetValue() + \" → \";\n        lst = lst.GetNext();\n    }\n    return s + \"null\";\n}\n\nstatic void Main()\n{\n    {   // k = 1: كل مشترك مرة واحدة\n        Node<int> votes = new Node<int>(4, new Node<int>(9, new Node<int>(4, new Node<int>(6))));\n        Console.WriteLine(Show(Winners(votes, 1)));\n        // المتوقّع:\n        //   4 → 9 → 6 → null\n    }\n    {   // k أكبر من كل عدد أصوات\n        Node<int> votes = new Node<int>(4, new Node<int>(9, new Node<int>(4)));\n        Console.WriteLine(Show(Winners(votes, 3)));\n        // المتوقّع:\n        //   null\n    }\n    {   // سلسلة فارغة\n        Node<int> votes = null;\n        Console.WriteLine(Show(Winners(votes, 1)));\n        // المتوقّع:\n        //   null\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m02-l02-p01-h14",
+              "id": "m02-l02-p01-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -2159,7 +2152,7 @@ const m02: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m02-l02-p02-h12",
+              "id": "m02-l02-p02-k01",
               "type": "text",
               "spans": [
                 {
@@ -2167,28 +2160,21 @@ const m02: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m02-l02-p02-h13",
+              "id": "m02-l02-p02-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // نصفان متعاكسان: [4,1,1,4]\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(1);\n        q.Insert(1);\n        q.Insert(4);\n        Console.WriteLine(SentTwice(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   False\n        //   [4,1,1,4]\n    }\n    {   // طول فردي: [5,5,5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(5);\n        q.Insert(5);\n        q.Insert(5);\n        Console.WriteLine(SentTwice(q));\n        // المتوقّع:\n        //   False\n    }\n    {   // حدّان متساويان: [8,8]\n        Queue<int> q = new Queue<int>();\n        q.Insert(8);\n        q.Insert(8);\n        Console.WriteLine(SentTwice(q));\n        // المتوقّع:\n        //   True\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // نصفان متعاكسان: [4,1,1,4]\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(1);\n        q.Insert(1);\n        q.Insert(4);\n        Console.WriteLine(SentTwice(q));\n        Console.WriteLine(q);\n        // المتوقّع:\n        //   False\n        //   [4,1,1,4]\n    }\n    {   // طول فردي: [5,5,5]\n        Queue<int> q = new Queue<int>();\n        q.Insert(5);\n        q.Insert(5);\n        q.Insert(5);\n        Console.WriteLine(SentTwice(q));\n        // المتوقّع:\n        //   False\n    }\n    {   // حدّان متساويان: [8,8]\n        Queue<int> q = new Queue<int>();\n        q.Insert(8);\n        q.Insert(8);\n        Console.WriteLine(SentTwice(q));\n        // المتوقّع:\n        //   True\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m02-l02-p02-h14",
+              "id": "m02-l02-p02-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -3368,35 +3354,6 @@ const m02: ContentModule = {
             },
             {
               "id": "m02-l02-p03-h12",
-              "type": "text",
-              "spans": [
-                {
-                  "text": "افحص حلّك:",
-                  "style": "strong"
-                },
-                {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
-                }
-              ],
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m02-l02-p03-h13",
-              "type": "code",
-              "language": "csharp",
-              "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // ورقة واحدة: 7\n        BinNode<int> root = new BinNode<int>(7);\n        int r = Strange(root);\n        Console.WriteLine();\n        Console.WriteLine(r);\n        // المتوقّع:\n        //   7\n        //   7\n    }\n    {   // الجذر 5 وابناه 2 و 3: الجذر يساوي المجموع\n        BinNode<int> root = new BinNode<int>(new BinNode<int>(2), 5, new BinNode<int>(3));\n        int r = Strange(root);\n        Console.WriteLine();\n        Console.WriteLine(r);\n        // المتوقّع:\n        //   2 3\n        //   10\n    }\n    {   // شجرة فارغة\n        BinNode<int> root = null;\n        Console.WriteLine(Strange(root));\n        // المتوقّع:\n        //   0\n    }\n}",
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m02-l02-p03-h14",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,

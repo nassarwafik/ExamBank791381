@@ -212,7 +212,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
                   <button type="button" className={"learning-trace-lineno is-toggle" + (breakpoints?.has(i + 1) ? " is-break" : "")} aria-pressed={!!breakpoints?.has(i + 1)}
                     aria-label={"نقطة توقّف على " + (at.file ? lineWords(place, i + 1) : "السطر " + (i + 1))} onClick={() => onToggleBreakpoint(i + 1)}>{no}</button>
                 ) : <span className="learning-trace-lineno" aria-hidden="true">{no ?? ""}</span>}
-                <code className="learning-trace-linecode" style={{ marginInlineStart: l.length - l.trimStart().length + "ch" }}>{codeLine(l.trimStart())}</code>
+                <code className="learning-trace-linecode" style={{ marginInlineStart: `min(${l.length - l.trimStart().length}ch, 25%)` }}>{codeLine(l.trimStart(), true)}</code>
                 {current && motion && <span className="lab-pc" aria-hidden="true" />}
                 {current && <span className="learning-trace-sr">(السطر الذي نُفّذ الآن)</span>}
               </li>];

@@ -9910,7 +9910,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b06",
+       "id": "m02-l95-p91-k01",
        "type": "text",
        "spans": [
         {
@@ -9918,28 +9918,21 @@ const m02: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b07",
+       "id": "m02-l95-p91-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(AverageEven(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // كل القيم فردية {3, 5}\n        int[] A = { 3, 5 };\n        Console.Write(AverageEven(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // {2, 3, 5, 4, 1, 1}\n        int[] A = { 2, 3, 5, 4, 1, 1 };\n        Console.Write(AverageEven(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(AverageEven(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // كل القيم فردية {3, 5}\n        int[] A = { 3, 5 };\n        Console.Write(AverageEven(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // {2, 3, 5, 4, 1, 1}\n        int[] A = { 2, 3, 5, 4, 1, 1 };\n        Console.Write(AverageEven(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b08",
+       "id": "m02-l95-p91-b06",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10055,14 +10048,14 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b09",
+       "id": "m02-l95-p91-b07",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — الفرق بين الأكبر والأصغر",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b10",
+       "id": "m02-l95-p91-b08",
        "type": "text",
        "spans": [
         {
@@ -10079,7 +10072,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b11",
+       "id": "m02-l95-p91-b09",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10087,7 +10080,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b12",
+       "id": "m02-l95-p91-b10",
        "type": "table",
        "headers": [
         "",
@@ -10110,7 +10103,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b13",
+       "id": "m02-l95-p91-k03",
        "type": "text",
        "spans": [
         {
@@ -10118,28 +10111,21 @@ const m02: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b14",
+       "id": "m02-l95-p91-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // قيمة واحدة {7}\n        int[] A = { 7 };\n        Console.Write(Range(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // كل القيم سالبة {-5, -2, -9}\n        int[] A = { -5, -2, -9 };\n        Console.Write(Range(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // كل القيم متساوية {3, 3}\n        int[] A = { 3, 3 };\n        Console.Write(Range(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // قيمة واحدة {7}\n        int[] A = { 7 };\n        Console.Write(Range(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // كل القيم سالبة {-5, -2, -9}\n        int[] A = { -5, -2, -9 };\n        Console.Write(Range(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   7\n    }\n    {   // كل القيم متساوية {3, 3}\n        int[] A = { 3, 3 };\n        Console.Write(Range(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b15",
+       "id": "m02-l95-p91-b11",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10261,14 +10247,14 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b16",
+       "id": "m02-l95-p91-b12",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — مجموع الأعداد الزوجية بلا حلقة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b17",
+       "id": "m02-l95-p91-b13",
        "type": "text",
        "spans": [
         {
@@ -10306,7 +10292,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b18",
+       "id": "m02-l95-p91-b14",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10314,7 +10300,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b19",
+       "id": "m02-l95-p91-b15",
        "type": "table",
        "headers": [
         "",
@@ -10331,13 +10317,13 @@ const m02: ContentModule = {
         ],
         [
          "هل يجب أن يبقى المبنى الأصلي؟",
-         "نعم، يجب أن يكون بعد العملية كما كان قبلها. المعطى عدد، ولا يوجد مبنى يتغيّر."
+         "المعطى عدد، ولا يوجد مبنى يتغيّر."
         ]
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b20",
+       "id": "m02-l95-p91-k05",
        "type": "text",
        "spans": [
         {
@@ -10345,28 +10331,21 @@ const m02: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b21",
+       "id": "m02-l95-p91-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // n = 0\n        Console.Write(SumEvenUpTo(0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // n = 1: لا يوجد عدد زوجي\n        Console.Write(SumEvenUpTo(1));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // n = 8: العدد نفسه يدخل في المجموع\n        Console.Write(SumEvenUpTo(8));\n        Console.WriteLine();\n        // المتوقّع:\n        //   20\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // n = 0\n        Console.Write(SumEvenUpTo(0));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // n = 1: لا يوجد عدد زوجي\n        Console.Write(SumEvenUpTo(1));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // n = 8: العدد نفسه يدخل في المجموع\n        Console.Write(SumEvenUpTo(8));\n        Console.WriteLine();\n        // المتوقّع:\n        //   20\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p91-b22",
+       "id": "m02-l95-p91-b16",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10541,7 +10520,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b05",
+       "id": "m02-l95-p92-k01",
        "type": "text",
        "spans": [
         {
@@ -10549,28 +10528,21 @@ const m02: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b06",
+       "id": "m02-l95-p92-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(HasDuplicate(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // قيمة واحدة {5}\n        int[] A = { 5 };\n        Console.Write(HasDuplicate(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // التكرار في النهاية {1, 2, 3, 3}\n        int[] A = { 1, 2, 3, 3 };\n        Console.Write(HasDuplicate(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(HasDuplicate(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // قيمة واحدة {5}\n        int[] A = { 5 };\n        Console.Write(HasDuplicate(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   False\n    }\n    {   // التكرار في النهاية {1, 2, 3, 3}\n        int[] A = { 1, 2, 3, 3 };\n        Console.Write(HasDuplicate(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   True\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b07",
+       "id": "m02-l95-p92-b05",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10671,14 +10643,14 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b08",
+       "id": "m02-l95-p92-b06",
        "type": "heading",
        "level": 3,
        "text": "متوسط — دمج مصفوفتين مرتّبتين",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b09",
+       "id": "m02-l95-p92-b07",
        "type": "text",
        "spans": [
         {
@@ -10709,7 +10681,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b10",
+       "id": "m02-l95-p92-b08",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10717,7 +10689,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b11",
+       "id": "m02-l95-p92-b09",
        "type": "table",
        "headers": [
         "",
@@ -10740,7 +10712,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b12",
+       "id": "m02-l95-p92-k03",
        "type": "text",
        "spans": [
         {
@@ -10748,28 +10720,21 @@ const m02: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b13",
+       "id": "m02-l95-p92-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // المصفوفتان فارغتان\n        int[] A = new int[0];\n        int[] B = new int[0];\n        Console.Write(Show(MergeSorted(A, B)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {}\n    }\n    {   // A فارغة و B = {3, 4}\n        int[] A = new int[0];\n        int[] B = { 3, 4 };\n        Console.Write(Show(MergeSorted(A, B)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {3, 4}\n    }\n    {   // كل قيم A أكبر: {7, 9} و {1, 2}\n        int[] A = { 7, 9 };\n        int[] B = { 1, 2 };\n        Console.Write(Show(MergeSorted(A, B)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {1, 2, 7, 9}\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(int[] A)\n{\n    string s = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) s += \", \";\n        s += A[t];\n    }\n    return s + \"}\";\n}\n\nstatic void Main()\n{\n    {   // المصفوفتان فارغتان\n        int[] A = new int[0];\n        int[] B = new int[0];\n        Console.Write(Show(MergeSorted(A, B)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {}\n    }\n    {   // A فارغة و B = {3, 4}\n        int[] A = new int[0];\n        int[] B = { 3, 4 };\n        Console.Write(Show(MergeSorted(A, B)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {3, 4}\n    }\n    {   // كل قيم A أكبر: {7, 9} و {1, 2}\n        int[] A = { 7, 9 };\n        int[] B = { 1, 2 };\n        Console.Write(Show(MergeSorted(A, B)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {1, 2, 7, 9}\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b14",
+       "id": "m02-l95-p92-b10",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -10953,14 +10918,14 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b15",
+       "id": "m02-l95-p92-b11",
        "type": "heading",
        "level": 3,
        "text": "متوسط — إدخال قيمة في مكانها",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b16",
+       "id": "m02-l95-p92-b12",
        "type": "text",
        "spans": [
         {
@@ -10991,7 +10956,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b17",
+       "id": "m02-l95-p92-b13",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -10999,7 +10964,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b18",
+       "id": "m02-l95-p92-b14",
        "type": "table",
        "headers": [
         "",
@@ -11022,7 +10987,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b19",
+       "id": "m02-l95-p92-k05",
        "type": "text",
        "spans": [
         {
@@ -11030,28 +10995,21 @@ const m02: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b20",
+       "id": "m02-l95-p92-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // مصفوفة فارغة، x = 4\n        int[] A = new int[0];\n        Console.Write(Show(InsertSorted(A, 4)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {4}\n    }\n    {   // أصغر من كل القيم: 1 إلى {2, 5}\n        int[] A = { 2, 5 };\n        Console.Write(Show(InsertSorted(A, 1)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {1, 2, 5}\n    }\n    {   // أكبر من كل القيم: 8 إلى {2, 5}\n        int[] A = { 2, 5 };\n        Console.Write(Show(InsertSorted(A, 8)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {2, 5, 8}\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(int[] A)\n{\n    string s = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) s += \", \";\n        s += A[t];\n    }\n    return s + \"}\";\n}\n\nstatic void Main()\n{\n    {   // مصفوفة فارغة، x = 4\n        int[] A = new int[0];\n        Console.Write(Show(InsertSorted(A, 4)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {4}\n    }\n    {   // أصغر من كل القيم: 1 إلى {2, 5}\n        int[] A = { 2, 5 };\n        Console.Write(Show(InsertSorted(A, 1)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {1, 2, 5}\n    }\n    {   // أكبر من كل القيم: 8 إلى {2, 5}\n        int[] A = { 2, 5 };\n        Console.Write(Show(InsertSorted(A, 8)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {2, 5, 8}\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b21",
+       "id": "m02-l95-p92-b15",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11189,14 +11147,14 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b22",
+       "id": "m02-l95-p92-b16",
        "type": "heading",
        "level": 3,
        "text": "متوسط — حذف كل ظهور لقيمة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b23",
+       "id": "m02-l95-p92-b17",
        "type": "text",
        "spans": [
         {
@@ -11213,7 +11171,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b24",
+       "id": "m02-l95-p92-b18",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -11221,7 +11179,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b25",
+       "id": "m02-l95-p92-b19",
        "type": "table",
        "headers": [
         "",
@@ -11244,7 +11202,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b26",
+       "id": "m02-l95-p92-k07",
        "type": "text",
        "spans": [
         {
@@ -11252,28 +11210,21 @@ const m02: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b27",
+       "id": "m02-l95-p92-k08",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(Show(Without(A, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {}\n    }\n    {   // كل القيم تُحذف: {3, 3}\n        int[] A = { 3, 3 };\n        Console.Write(Show(Without(A, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {}\n    }\n    {   // القيمة غير موجودة: 3 في {1, 2}\n        int[] A = { 1, 2 };\n        Console.Write(Show(Without(A, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {1, 2}\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static string Show(int[] A)\n{\n    string s = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) s += \", \";\n        s += A[t];\n    }\n    return s + \"}\";\n}\n\nstatic void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(Show(Without(A, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {}\n    }\n    {   // كل القيم تُحذف: {3, 3}\n        int[] A = { 3, 3 };\n        Console.Write(Show(Without(A, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {}\n    }\n    {   // القيمة غير موجودة: 3 في {1, 2}\n        int[] A = { 1, 2 };\n        Console.Write(Show(Without(A, 3)));\n        Console.WriteLine();\n        // المتوقّع:\n        //   {1, 2}\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p92-b28",
+       "id": "m02-l95-p92-b20",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11535,7 +11486,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b06",
+       "id": "m02-l95-p93-k01",
        "type": "text",
        "spans": [
         {
@@ -11543,28 +11494,21 @@ const m02: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b07",
+       "id": "m02-l95-p93-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(FirstIndexOf(A, 5));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n    {   // كل القيم متساوية {5, 5, 5, 5}\n        int[] A = { 5, 5, 5, 5 };\n        Console.Write(FirstIndexOf(A, 5));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // القيمة غير موجودة: 4 في {2, 5, 9}\n        int[] A = { 2, 5, 9 };\n        Console.Write(FirstIndexOf(A, 4));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // مصفوفة فارغة\n        int[] A = new int[0];\n        Console.Write(FirstIndexOf(A, 5));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n    {   // كل القيم متساوية {5, 5, 5, 5}\n        int[] A = { 5, 5, 5, 5 };\n        Console.Write(FirstIndexOf(A, 5));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // القيمة غير موجودة: 4 في {2, 5, 9}\n        int[] A = { 2, 5, 9 };\n        Console.Write(FirstIndexOf(A, 4));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b08",
+       "id": "m02-l95-p93-b06",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11715,14 +11659,14 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b09",
+       "id": "m02-l95-p93-b07",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — أكبر مجموع لخلايا متجاورة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b10",
+       "id": "m02-l95-p93-b08",
        "type": "text",
        "spans": [
         {
@@ -11767,7 +11711,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b11",
+       "id": "m02-l95-p93-b09",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -11775,7 +11719,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b12",
+       "id": "m02-l95-p93-b10",
        "type": "table",
        "headers": [
         "",
@@ -11798,7 +11742,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b13",
+       "id": "m02-l95-p93-k03",
        "type": "text",
        "spans": [
         {
@@ -11806,28 +11750,21 @@ const m02: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b14",
+       "id": "m02-l95-p93-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // k يساوي الطول: {2, 3} و k = 2\n        int[] A = { 2, 3 };\n        Console.Write(BestWindow(A, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // k = 1: أكبر قيمة في {4, 9, 1}\n        int[] A = { 4, 9, 1 };\n        Console.Write(BestWindow(A, 1));\n        Console.WriteLine();\n        // المتوقّع:\n        //   9\n    }\n    {   // كل القيم سالبة: {-4, -1, -3} و k = 2\n        int[] A = { -4, -1, -3 };\n        Console.Write(BestWindow(A, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -4\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // k يساوي الطول: {2, 3} و k = 2\n        int[] A = { 2, 3 };\n        Console.Write(BestWindow(A, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   5\n    }\n    {   // k = 1: أكبر قيمة في {4, 9, 1}\n        int[] A = { 4, 9, 1 };\n        Console.Write(BestWindow(A, 1));\n        Console.WriteLine();\n        // المتوقّع:\n        //   9\n    }\n    {   // كل القيم سالبة: {-4, -1, -3} و k = 2\n        int[] A = { -4, -1, -3 };\n        Console.Write(BestWindow(A, 2));\n        Console.WriteLine();\n        // المتوقّع:\n        //   -4\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b15",
+       "id": "m02-l95-p93-b11",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -11951,14 +11888,14 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b16",
+       "id": "m02-l95-p93-b12",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — الرقم الأكثر ظهورًا",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b17",
+       "id": "m02-l95-p93-b13",
        "type": "text",
        "spans": [
         {
@@ -11996,7 +11933,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b18",
+       "id": "m02-l95-p93-b14",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -12004,7 +11941,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b19",
+       "id": "m02-l95-p93-b15",
        "type": "table",
        "headers": [
         "",
@@ -12027,7 +11964,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b20",
+       "id": "m02-l95-p93-k05",
        "type": "text",
        "spans": [
         {
@@ -12035,28 +11972,21 @@ const m02: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b21",
+       "id": "m02-l95-p93-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // قيمة واحدة {0}\n        int[] A = { 0 };\n        Console.Write(MostCommon(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // تساوٍ بين 8 و 3: {8, 3, 3, 8}\n        int[] A = { 8, 3, 3, 8 };\n        Console.Write(MostCommon(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n    {   // كل القيم متساوية {9, 9}\n        int[] A = { 9, 9 };\n        Console.Write(MostCommon(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   9\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // قيمة واحدة {0}\n        int[] A = { 0 };\n        Console.Write(MostCommon(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n    }\n    {   // تساوٍ بين 8 و 3: {8, 3, 3, 8}\n        int[] A = { 8, 3, 3, 8 };\n        Console.Write(MostCommon(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   3\n    }\n    {   // كل القيم متساوية {9, 9}\n        int[] A = { 9, 9 };\n        Console.Write(MostCommon(A));\n        Console.WriteLine();\n        // المتوقّع:\n        //   9\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b22",
+       "id": "m02-l95-p93-b16",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -12293,14 +12223,14 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b23",
+       "id": "m02-l95-p93-b17",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — تحليل: كم خطوة؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b24",
+       "id": "m02-l95-p93-b18",
        "type": "text",
        "spans": [
         {
@@ -12317,7 +12247,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b25",
+       "id": "m02-l95-p93-b19",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -12325,7 +12255,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b26",
+       "id": "m02-l95-p93-b20",
        "type": "practice",
        "question": {
         "kind": "shortInput",
@@ -12342,7 +12272,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b27",
+       "id": "m02-l95-p93-b21",
        "type": "practice",
        "reveal": true,
        "question": {
@@ -12358,13 +12288,13 @@ const m02: ContentModule = {
           "text": "\u2066O(n²)\u2069"
          },
          {
+          "id": "o3",
+          "text": "\u2066O(log n)\u2069"
+         },
+         {
           "id": "o4",
           "text": "\u2066O(n log n)\u2069",
           "correct": true
-         },
-         {
-          "id": "o3",
-          "text": "\u2066O(log n)\u2069"
          }
         ],
         "feedback": {
@@ -12374,7 +12304,7 @@ const m02: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m02-l95-p93-b28",
+       "id": "m02-l95-p93-b22",
        "type": "practice",
        "reveal": true,
        "question": {
@@ -12390,13 +12320,13 @@ const m02: ContentModule = {
           "text": "\u2066O(1)\u2069"
          },
          {
-          "id": "o4",
-          "text": "\u2066O(n³)\u2069"
-         },
-         {
           "id": "o1",
           "text": "\u2066O(n)\u2069",
           "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "\u2066O(n³)\u2069"
          }
         ],
         "feedback": {

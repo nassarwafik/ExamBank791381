@@ -1501,7 +1501,7 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m08-l02-p01-h12",
+              "id": "m08-l02-p01-k01",
               "type": "text",
               "spans": [
                 {
@@ -1509,28 +1509,21 @@ const m08: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m08-l02-p01-h13",
+              "id": "m08-l02-p01-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // DaysWith مع x = 3 على المثال\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(1);\n        q.Insert(6);\n        q.Insert(2);\n        q.Insert(1);\n        Console.WriteLine(DaysWith(q, 3));\n        // المتوقّع:\n        //   2\n    }\n    {   // دَوْر فارغ، h = 0\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(Secret(q, 0));\n        // المتوقّع:\n        //   0\n    }\n    {   // يوم واحد: [9]، h = 1\n        Queue<int> q = new Queue<int>();\n        q.Insert(9);\n        Console.WriteLine(Secret(q, 1));\n        // المتوقّع:\n        //   1\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\npublic static int Secret(Queue<int> q, int h)\n{\n    if (h == 0)\n        return 0;\n    if (DaysWith(q, h) >= h)\n        return h;\n    return Secret(q, h - 1);\n}\n\nstatic void Main()\n{\n    {   // DaysWith مع x = 3 على المثال\n        Queue<int> q = new Queue<int>();\n        q.Insert(4);\n        q.Insert(1);\n        q.Insert(6);\n        q.Insert(2);\n        q.Insert(1);\n        Console.WriteLine(DaysWith(q, 3));\n        // المتوقّع:\n        //   2\n    }\n    {   // دَوْر فارغ، h = 0\n        Queue<int> q = new Queue<int>();\n        Console.WriteLine(Secret(q, 0));\n        // المتوقّع:\n        //   0\n    }\n    {   // يوم واحد: [9]، h = 1\n        Queue<int> q = new Queue<int>();\n        q.Insert(9);\n        Console.WriteLine(Secret(q, 1));\n        // المتوقّع:\n        //   1\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m08-l02-p01-h14",
+              "id": "m08-l02-p01-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -2984,7 +2977,7 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m08-l02-p02-h12",
+              "id": "m08-l02-p02-k01",
               "type": "text",
               "spans": [
                 {
@@ -2992,28 +2985,21 @@ const m08: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m08-l02-p02-h13",
+              "id": "m08-l02-p02-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // سلسلة فارغة، n = 1\n        Print(KeepLastSaves(null, 1));\n        // المتوقّع:\n        //   null\n    }\n    {   // نقاط الحفظ أقل من n: 4 → 0، n = 3\n        Node<int> a = new Node<int>(4, new Node<int>(0));\n        Print(KeepLastSaves(a, 3));\n        // المتوقّع:\n        //   4 → 0 → null\n    }\n    {   // كل الحلقات نقاط حفظ: 0 → 0 → 0، n = 0\n        Node<int> a = new Node<int>(0, new Node<int>(0, new Node<int>(0)));\n        Print(KeepLastSaves(a, 0));\n        // المتوقّع:\n        //   null\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\n// جاهز: يجوز أن تستعمله\nstatic void Print(Node<int> p)\n{\n    while (p != null)\n    {\n        Console.Write(p.GetValue() + \" → \");\n        p = p.GetNext();\n    }\n    Console.WriteLine(\"null\");\n}\n\nstatic void Main()\n{\n    {   // سلسلة فارغة، n = 1\n        Print(KeepLastSaves(null, 1));\n        // المتوقّع:\n        //   null\n    }\n    {   // نقاط الحفظ أقل من n: 4 → 0، n = 3\n        Node<int> a = new Node<int>(4, new Node<int>(0));\n        Print(KeepLastSaves(a, 3));\n        // المتوقّع:\n        //   4 → 0 → null\n    }\n    {   // كل الحلقات نقاط حفظ: 0 → 0 → 0، n = 0\n        Node<int> a = new Node<int>(0, new Node<int>(0, new Node<int>(0)));\n        Print(KeepLastSaves(a, 0));\n        // المتوقّع:\n        //   null\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m08-l02-p02-h14",
+              "id": "m08-l02-p02-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,
@@ -4476,7 +4462,7 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m08-l02-p03-h12",
+              "id": "m08-l02-p03-k01",
               "type": "text",
               "spans": [
                 {
@@ -4484,28 +4470,21 @@ const m08: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-                },
-                {
-                  "text": "Main",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+                  "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
                 }
               ],
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m08-l02-p03-h13",
+              "id": "m08-l02-p03-k02",
               "type": "code",
               "language": "csharp",
               "dir": "ltr",
-              "code": "static void Main()\n{\n    {   // عقدة واحدة: 4\n        BinNode<int> t = new BinNode<int>(4);\n        Console.WriteLine(RichestLevel(t));\n        // المتوقّع:\n        //   0\n    }\n    {   // كل القيم سالبة: الجذر -5 وابنه -1\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(-1), -5, null);\n        Console.WriteLine(RichestLevel(t));\n        // المتوقّع:\n        //   1\n    }\n    {   // تساوٍ: الجذر 6 وابناه 2 و 4\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(2), 6, new BinNode<int>(4));\n        Console.WriteLine(RichestLevel(t));\n        // المتوقّع:\n        //   0\n    }\n}",
+              "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // عقدة واحدة: 4\n        BinNode<int> t = new BinNode<int>(4);\n        Console.WriteLine(RichestLevel(t));\n        // المتوقّع:\n        //   0\n    }\n    {   // كل القيم سالبة: الجذر -5 وابنه -1\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(-1), -5, null);\n        Console.WriteLine(RichestLevel(t));\n        // المتوقّع:\n        //   1\n    }\n    {   // تساوٍ: الجذر 6 وابناه 2 و 4\n        BinNode<int> t = new BinNode<int>(new BinNode<int>(2), 6, new BinNode<int>(4));\n        Console.WriteLine(RichestLevel(t));\n        // المتوقّع:\n        //   0\n    }\n}",
               "origin": "teacher-enrichment"
             },
             {
-              "id": "m08-l02-p03-h14",
+              "id": "m08-l02-p03-h12",
               "type": "guided",
               "guidedType": "ds-solution",
               "version": 1,

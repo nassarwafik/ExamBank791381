@@ -33,8 +33,8 @@ describe("DS4 — the layer of the exam book", () => {
       for (const b of p.blocks) if (b.origin === "book" || b.type === "practice") expect(mine.find(x => x.id === b.id), b.id).toEqual(b);
       expect(now.filter(b => b.origin === "book").map(b => b.id)).toEqual(p.blocks.filter(b => b.origin === "book").map(b => b.id));
       const old = new Set(p.blocks.map(b => b.id));
-      for (const b of now) if (!old.has(b.id)) expect(b.id).toMatch(/-h\d\d$/);
-      for (const b of now) if (/-h\d\d$/.test(b.id)) expect(b.origin, b.id).toBe("teacher-enrichment");
+      for (const b of now) if (!old.has(b.id)) expect(b.id).toMatch(/-[hk]\d\d$/);
+      for (const b of now) if (/-[hk]\d\d$/.test(b.id)) expect(b.origin, b.id).toBe("teacher-enrichment");
     });
   });
   it("every program of the layer printed, with real C# and with the interpreter, what the page says", () => {

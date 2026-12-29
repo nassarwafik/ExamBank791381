@@ -1,7 +1,8 @@
 // DS6 (docs/enterprise-ds6-final.md) — what the two independent reviews asked for, held on the built course.
 import { describe, it, expect } from "vitest";
 import { buildCourse, placeAnswer } from "../build-ds-course.mjs";
-import { EXERCISE } from "./dsl.mjs";
+import { EXERCISE, program } from "./dsl.mjs";
+import { buildCourse as buildBagrut, loadCourse } from "../build-bagrut-course.mjs";
 
 type Option = { id: string; text: string; correct?: boolean };
 type Block = { id: string; type: string; code?: string; question?: { kind: string; prompt: string; options: Option[]; feedback?: unknown } };
@@ -37,17 +38,39 @@ describe("DS6 — the learner's own program", () => {
     hints: ["واحد", "اثنان"], steps: ["نضرب."], code: "public static int Twice(int n)\n{\n    return 2 * n;\n}", efficiency: "`O(1)`",
     prove: { run: "Console.WriteLine(Twice(3));", out: "6" }, tests: [{ given: "صفر", run: "Console.WriteLine(Twice(0));", out: "0" }, { given: "سالب", run: "Console.WriteLine(Twice(-4));", out: "-8" }],
   };
-  it("a written exercise gives a ready Main with the expected output, before the solution, and never the solution", () => {
-    const blocks = EXERCISE(spec) as (Block & { _prove?: { out: string } })[];
-    const main = blocks.find(b => b.code?.startsWith("static void Main()"))!;
+  const HERE = "// ← اكتب هنا العملية المطلوبة";
+  type Main = Block & { _prove: { out: string; prog: { code: string; lib: string | null; driver: string | null } } };
+  it("a written exercise gives a ready program with the expected output, before the solution, and never the solution", () => {
+    const blocks = EXERCISE(spec) as Main[];
+    const main = blocks.find(b => b.code?.includes(HERE))!;
     expect(main.code).toContain("Console.WriteLine(Twice(-4));\n        // المتوقّع:\n        //   -8");
     expect(main.code).not.toContain("return 2 * n");
-    expect(main._prove!.out).toBe("0\n-8\n");
+    expect(main._prove.out).toBe("0\n-8\n");
     expect(blocks.indexOf(main)).toBe(blocks.length - 2);
+  });
+  it("what is proven is what the learner gets: the operation written at its place, and nothing hidden beside it", () => {
+    const helper = "static string Star(int n)\n{\n    return n + \"*\";\n}", box = "public class Box\n{\n    public int V() { return 1; }\n}";
+    const main = (EXERCISE({ ...spec, lib: helper, code: box + "\n" + spec.code, prove: { ...spec.prove, lib: helper }, tests: spec.tests.map(t => ({ ...t, run: t.run.replace("Twice(", "Star(Twice(").replace("));", ")));"), out: t.out + "*" })) }) as Main[]).find(b => b.code?.includes(HERE))!;
+    expect(main.code).toContain("static string Star(int n)");
+    expect(main.code).toContain("class Box");
+    expect(main._prove.prog.lib).toBeNull();
+    expect(main._prove.prog.driver).toBeNull();
+    const [before, after] = main.code!.split(/[^\n]*\/\/ ← اكتب هنا العملية المطلوبة/);
+    expect(main._prove.prog.code.startsWith(before.trimEnd()) && main._prove.prog.code.endsWith(after)).toBe(true);
+    expect(program({ code: main._prove.prog.code }).id).toBe((main._prove.prog as unknown as { id: string }).id);
+  });
+  it("an operation the question prints is not asked for again", () => {
+    expect((EXERCISE({ ...spec, signature: spec.code }) as Main[]).some(b => b.code?.includes(HERE))).toBe(false);
+  });
+  it("the check program has an id of its own kind, so no other id of a page moves", async () => {
+    const bagrut = await buildBagrut(await loadCourse("9899271")) as { modules: { lessons: Lesson[] }[] };
+    const all = [...pages, ...bagrut.modules.flatMap(m => m.lessons.flatMap(l => l.pages))].flatMap(p => p.blocks).filter(b => b.code?.includes(HERE));
+    expect(all.length).toBeGreaterThanOrEqual(79 + 25);
+    expect(all.filter(b => !/-k\d\d$/.test(b.id)).map(b => b.id)).toEqual([]);
   });
   it("nearly every exercise of the bank has one", () => {
     const bank = pages.filter(p => p.id.includes("-l95-")).flatMap(p => p.blocks);
-    const mains = bank.filter(b => b.code?.startsWith("static void Main()\n{\n    {   //")).length;
+    const mains = bank.filter(b => b.code?.includes(HERE)).length;
     expect(mains).toBeGreaterThanOrEqual(79);
   });
 });

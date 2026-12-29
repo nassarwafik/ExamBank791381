@@ -5099,7 +5099,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b05",
+       "id": "m04-l95-p91-k01",
        "type": "text",
        "spans": [
         {
@@ -5107,28 +5107,21 @@ const m04: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b06",
+       "id": "m04-l95-p91-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // قيمة واحدة: [6]\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   6\n        //   [6]\n    }\n    {   // متوسّط فيه كسر: [5,2]\n        Stack<int> st = new Stack<int>();\n        st.Push(2);\n        st.Push(5);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   3.5\n        //   [5,2]\n    }\n    {   // أعداد سالبة: [-3,-5]\n        Stack<int> st = new Stack<int>();\n        st.Push(-5);\n        st.Push(-3);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   -4\n        //   [-3,-5]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // قيمة واحدة: [6]\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   6\n        //   [6]\n    }\n    {   // متوسّط فيه كسر: [5,2]\n        Stack<int> st = new Stack<int>();\n        st.Push(2);\n        st.Push(5);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   3.5\n        //   [5,2]\n    }\n    {   // أعداد سالبة: [-3,-5]\n        Stack<int> st = new Stack<int>();\n        st.Push(-5);\n        st.Push(-3);\n        Console.WriteLine(Average(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   -4\n        //   [-3,-5]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b07",
+       "id": "m04-l95-p91-b05",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -5224,14 +5217,14 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b08",
+       "id": "m04-l95-p91-b06",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — أصغر قيمة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b09",
+       "id": "m04-l95-p91-b07",
        "type": "text",
        "spans": [
         {
@@ -5248,7 +5241,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b10",
+       "id": "m04-l95-p91-b08",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -5256,7 +5249,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b11",
+       "id": "m04-l95-p91-b09",
        "type": "table",
        "headers": [
         "",
@@ -5279,7 +5272,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b12",
+       "id": "m04-l95-p91-k03",
        "type": "text",
        "spans": [
         {
@@ -5287,28 +5280,21 @@ const m04: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b13",
+       "id": "m04-l95-p91-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // قيمة واحدة: [8]\n        Stack<int> st = new Stack<int>();\n        st.Push(8);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   8\n        //   [8]\n    }\n    {   // الأصغر في القاع: [5,4,-1]\n        Stack<int> st = new Stack<int>();\n        st.Push(-1);\n        st.Push(4);\n        st.Push(5);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   -1\n        //   [5,4,-1]\n    }\n    {   // كل القيم متساوية: [3,3]\n        Stack<int> st = new Stack<int>();\n        st.Push(3);\n        st.Push(3);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   3\n        //   [3,3]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // قيمة واحدة: [8]\n        Stack<int> st = new Stack<int>();\n        st.Push(8);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   8\n        //   [8]\n    }\n    {   // الأصغر في القاع: [5,4,-1]\n        Stack<int> st = new Stack<int>();\n        st.Push(-1);\n        st.Push(4);\n        st.Push(5);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   -1\n        //   [5,4,-1]\n    }\n    {   // كل القيم متساوية: [3,3]\n        Stack<int> st = new Stack<int>();\n        st.Push(3);\n        st.Push(3);\n        Console.WriteLine(MinValue(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   3\n        //   [3,3]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b14",
+       "id": "m04-l95-p91-b10",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -5437,14 +5423,14 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b15",
+       "id": "m04-l95-p91-b11",
        "type": "heading",
        "level": 3,
        "text": "مبتدئ — قلب الراصّة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b16",
+       "id": "m04-l95-p91-b12",
        "type": "text",
        "spans": [
         {
@@ -5468,7 +5454,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b17",
+       "id": "m04-l95-p91-b13",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -5476,7 +5462,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b18",
+       "id": "m04-l95-p91-b14",
        "type": "table",
        "headers": [
         "",
@@ -5499,7 +5485,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b19",
+       "id": "m04-l95-p91-b15",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -5535,7 +5521,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b20",
+       "id": "m04-l95-p91-k05",
        "type": "text",
        "spans": [
         {
@@ -5543,28 +5529,21 @@ const m04: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b21",
+       "id": "m04-l95-p91-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   []\n    }\n    {   // قيمة واحدة: [5]\n        Stack<int> st = new Stack<int>();\n        st.Push(5);\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [5]\n    }\n    {   // قيم متكرّرة: [2,2,7]\n        Stack<int> st = new Stack<int>();\n        st.Push(7);\n        st.Push(2);\n        st.Push(2);\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [7,2,2]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   []\n    }\n    {   // قيمة واحدة: [5]\n        Stack<int> st = new Stack<int>();\n        st.Push(5);\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [5]\n    }\n    {   // قيم متكرّرة: [2,2,7]\n        Stack<int> st = new Stack<int>();\n        st.Push(7);\n        st.Push(2);\n        st.Push(2);\n        Reverse(st);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [7,2,2]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p91-b22",
+       "id": "m04-l95-p91-b16",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -5854,7 +5833,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b06",
+       "id": "m04-l95-p92-k01",
        "type": "text",
        "spans": [
         {
@@ -5862,28 +5841,21 @@ const m04: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b07",
+       "id": "m04-l95-p92-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   []\n    }\n    {   // تُحذف كلها: [1,2]، limit = 5\n        Stack<int> st = new Stack<int>();\n        st.Push(2);\n        st.Push(1);\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   []\n    }\n    {   // لا يُحذف شيء: [5,6]، limit = 5\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(5);\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [5,6]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   []\n    }\n    {   // تُحذف كلها: [1,2]، limit = 5\n        Stack<int> st = new Stack<int>();\n        st.Push(2);\n        st.Push(1);\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   []\n    }\n    {   // لا يُحذف شيء: [5,6]، limit = 5\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(5);\n        RemoveBelow(st, 5);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [5,6]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b08",
+       "id": "m04-l95-p92-b06",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -6014,14 +5986,14 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b09",
+       "id": "m04-l95-p92-b07",
        "type": "heading",
        "level": 3,
        "text": "متوسط — إدخال إلى القاع",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b10",
+       "id": "m04-l95-p92-b08",
        "type": "text",
        "spans": [
         {
@@ -6052,7 +6024,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b11",
+       "id": "m04-l95-p92-b09",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -6060,7 +6032,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b12",
+       "id": "m04-l95-p92-b10",
        "type": "table",
        "headers": [
         "",
@@ -6083,7 +6055,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b13",
+       "id": "m04-l95-p92-b11",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -6118,7 +6090,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b14",
+       "id": "m04-l95-p92-k03",
        "type": "text",
        "spans": [
         {
@@ -6126,28 +6098,21 @@ const m04: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b15",
+       "id": "m04-l95-p92-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // راصّة فارغة، x = 6\n        Stack<int> st = new Stack<int>();\n        InsertAtBottom(st, 6);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [6]\n    }\n    {   // قيمة واحدة: [4]، x = 4\n        Stack<int> st = new Stack<int>();\n        st.Push(4);\n        InsertAtBottom(st, 4);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [4,4]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // راصّة فارغة، x = 6\n        Stack<int> st = new Stack<int>();\n        InsertAtBottom(st, 6);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [6]\n    }\n    {   // قيمة واحدة: [4]، x = 4\n        Stack<int> st = new Stack<int>();\n        st.Push(4);\n        InsertAtBottom(st, 4);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [4,4]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b16",
+       "id": "m04-l95-p92-b12",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -6250,14 +6215,14 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b17",
+       "id": "m04-l95-p92-b13",
        "type": "heading",
        "level": 3,
        "text": "متوسط — هل الراصّتان متساويتان؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b18",
+       "id": "m04-l95-p92-b14",
        "type": "text",
        "spans": [
         {
@@ -6281,7 +6246,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b19",
+       "id": "m04-l95-p92-b15",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -6289,7 +6254,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b20",
+       "id": "m04-l95-p92-b16",
        "type": "table",
        "headers": [
         "",
@@ -6312,7 +6277,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b21",
+       "id": "m04-l95-p92-b17",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -6348,7 +6313,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b22",
+       "id": "m04-l95-p92-k05",
        "type": "text",
        "spans": [
         {
@@ -6356,28 +6321,21 @@ const m04: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b23",
+       "id": "m04-l95-p92-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // راصّتان فارغتان\n        Stack<int> s1 = new Stack<int>();\n        Stack<int> s2 = new Stack<int>();\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   True\n        //   []\n        //   []\n    }\n    {   // واحدة أطول: [1,2] و [1]\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(2);\n        s1.Push(1);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(1);\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   False\n        //   [1,2]\n        //   [1]\n    }\n    {   // متساويتان: [3,3] و [3,3]\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(3);\n        s1.Push(3);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(3);\n        s2.Push(3);\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   True\n        //   [3,3]\n        //   [3,3]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // راصّتان فارغتان\n        Stack<int> s1 = new Stack<int>();\n        Stack<int> s2 = new Stack<int>();\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   True\n        //   []\n        //   []\n    }\n    {   // واحدة أطول: [1,2] و [1]\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(2);\n        s1.Push(1);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(1);\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   False\n        //   [1,2]\n        //   [1]\n    }\n    {   // متساويتان: [3,3] و [3,3]\n        Stack<int> s1 = new Stack<int>();\n        s1.Push(3);\n        s1.Push(3);\n        Stack<int> s2 = new Stack<int>();\n        s2.Push(3);\n        s2.Push(3);\n        Console.WriteLine(AreEqual(s1, s2));\n        Console.WriteLine(s1);\n        Console.WriteLine(s2);\n        // المتوقّع:\n        //   True\n        //   [3,3]\n        //   [3,3]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p92-b24",
+       "id": "m04-l95-p92-b18",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -6555,7 +6513,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b05",
+       "id": "m04-l95-p93-k01",
        "type": "text",
        "spans": [
         {
@@ -6563,28 +6521,21 @@ const m04: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b06",
+       "id": "m04-l95-p93-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   True\n        //   []\n    }\n    {   // قيمة واحدة: [6]\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   True\n        //   [6]\n    }\n    {   // قيم سالبة: [-3,2,-1]\n        Stack<int> st = new Stack<int>();\n        st.Push(-1);\n        st.Push(2);\n        st.Push(-3);\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   True\n        //   [-3,2,-1]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   True\n        //   []\n    }\n    {   // قيمة واحدة: [6]\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   True\n        //   [6]\n    }\n    {   // قيم سالبة: [-3,2,-1]\n        Stack<int> st = new Stack<int>();\n        st.Push(-1);\n        st.Push(2);\n        st.Push(-3);\n        Console.WriteLine(IsAlternating(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   True\n        //   [-3,2,-1]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b07",
+       "id": "m04-l95-p93-b05",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -6740,14 +6691,14 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b08",
+       "id": "m04-l95-p93-b06",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — إدخال إلى راصّة مرتّبة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b09",
+       "id": "m04-l95-p93-b07",
        "type": "text",
        "spans": [
         {
@@ -6771,7 +6722,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b10",
+       "id": "m04-l95-p93-b08",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -6779,7 +6730,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b11",
+       "id": "m04-l95-p93-b09",
        "type": "table",
        "headers": [
         "",
@@ -6802,7 +6753,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b12",
+       "id": "m04-l95-p93-b10",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -6839,7 +6790,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b13",
+       "id": "m04-l95-p93-k03",
        "type": "text",
        "spans": [
         {
@@ -6847,28 +6798,21 @@ const m04: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b14",
+       "id": "m04-l95-p93-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // راصّة فارغة، x = 4\n        Stack<int> st = new Stack<int>();\n        InsertSorted(st, 4);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [4]\n    }\n    {   // الأصغر: [3,6]، x = 1\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(3);\n        InsertSorted(st, 1);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [1,3,6]\n    }\n    {   // الأكبر: [3,6]، x = 8\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(3);\n        InsertSorted(st, 8);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [3,6,8]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // راصّة فارغة، x = 4\n        Stack<int> st = new Stack<int>();\n        InsertSorted(st, 4);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [4]\n    }\n    {   // الأصغر: [3,6]، x = 1\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(3);\n        InsertSorted(st, 1);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [1,3,6]\n    }\n    {   // الأكبر: [3,6]، x = 8\n        Stack<int> st = new Stack<int>();\n        st.Push(6);\n        st.Push(3);\n        InsertSorted(st, 8);\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   [3,6,8]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b15",
+       "id": "m04-l95-p93-b11",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -6990,14 +6934,14 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b16",
+       "id": "m04-l95-p93-b12",
        "type": "heading",
        "level": 3,
        "text": "متقدّم — عدّ بالتراجعية",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b17",
+       "id": "m04-l95-p93-b13",
        "type": "text",
        "spans": [
         {
@@ -7028,7 +6972,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b18",
+       "id": "m04-l95-p93-b14",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -7036,7 +6980,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b19",
+       "id": "m04-l95-p93-b15",
        "type": "table",
        "headers": [
         "",
@@ -7059,7 +7003,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b20",
+       "id": "m04-l95-p93-k05",
        "type": "text",
        "spans": [
         {
@@ -7067,28 +7011,21 @@ const m04: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b21",
+       "id": "m04-l95-p93-k06",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // راصّة فارغة، num = 5\n        Stack<int> st = new Stack<int>();\n        Console.WriteLine(CountBigger(st, 5));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   0\n        //   []\n    }\n    {   // كلها تساوي num: [5,5]\n        Stack<int> st = new Stack<int>();\n        st.Push(5);\n        st.Push(5);\n        Console.WriteLine(CountBigger(st, 5));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   0\n        //   [5,5]\n    }\n    {   // قيم سالبة: [-1,-8]، num = -3\n        Stack<int> st = new Stack<int>();\n        st.Push(-8);\n        st.Push(-1);\n        Console.WriteLine(CountBigger(st, -3));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   1\n        //   [-1,-8]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // راصّة فارغة، num = 5\n        Stack<int> st = new Stack<int>();\n        Console.WriteLine(CountBigger(st, 5));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   0\n        //   []\n    }\n    {   // كلها تساوي num: [5,5]\n        Stack<int> st = new Stack<int>();\n        st.Push(5);\n        st.Push(5);\n        Console.WriteLine(CountBigger(st, 5));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   0\n        //   [5,5]\n    }\n    {   // قيم سالبة: [-1,-8]، num = -3\n        Stack<int> st = new Stack<int>();\n        st.Push(-8);\n        st.Push(-1);\n        Console.WriteLine(CountBigger(st, -3));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   1\n        //   [-1,-8]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p93-b22",
+       "id": "m04-l95-p93-b16",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -7403,7 +7340,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b06",
+       "id": "m04-l95-p94-k01",
        "type": "text",
        "spans": [
         {
@@ -7411,28 +7348,21 @@ const m04: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b07",
+       "id": "m04-l95-p94-k02",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   0\n        //   []\n    }\n    {   // قيمة واحدة: [9]\n        Stack<int> st = new Stack<int>();\n        st.Push(9);\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   1\n        //   [9]\n    }\n    {   // كلها متساوية: [2,2,2]\n        Stack<int> st = new Stack<int>();\n        st.Push(2);\n        st.Push(2);\n        st.Push(2);\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   3\n        //   [2,2,2]\n    }\n}",
+       "code": "// ← اكتب هنا العملية المطلوبة\n\nstatic void Main()\n{\n    {   // راصّة فارغة\n        Stack<int> st = new Stack<int>();\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   0\n        //   []\n    }\n    {   // قيمة واحدة: [9]\n        Stack<int> st = new Stack<int>();\n        st.Push(9);\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   1\n        //   [9]\n    }\n    {   // كلها متساوية: [2,2,2]\n        Stack<int> st = new Stack<int>();\n        st.Push(2);\n        st.Push(2);\n        st.Push(2);\n        Console.WriteLine(LongestRun(st));\n        Console.WriteLine(st);\n        // المتوقّع:\n        //   3\n        //   [2,2,2]\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b08",
+       "id": "m04-l95-p94-b06",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -7578,14 +7508,14 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b09",
+       "id": "m04-l95-p94-b07",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — صندوق من وسط الكومة",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b10",
+       "id": "m04-l95-p94-b08",
        "type": "text",
        "spans": [
         {
@@ -7609,7 +7539,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b11",
+       "id": "m04-l95-p94-b09",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -7617,7 +7547,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b12",
+       "id": "m04-l95-p94-b10",
        "type": "table",
        "headers": [
         "",
@@ -7640,7 +7570,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b13",
+       "id": "m04-l95-p94-b11",
        "type": "interactive-diagram",
        "interactionType": "ds-figure",
        "version": 1,
@@ -7677,7 +7607,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b14",
+       "id": "m04-l95-p94-k03",
        "type": "text",
        "spans": [
         {
@@ -7685,28 +7615,21 @@ const m04: ContentModule = {
          "style": "strong"
         },
         {
-         "text": " افتح البرنامج التالي في محرّر C#، وأضف العملية التي كتبتها قبل "
-        },
-        {
-         "text": "Main",
-         "dir": "ltr"
-        },
-        {
-         "text": "، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
+         "text": " افتح البرنامج التالي في محرّر C#، واكتب عمليتك في المكان المشار إليه، ثم اضغط «تشغيل». قارن ما طُبع بالأسطر التي تحت كلمة «المتوقّع»."
         }
        ],
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b15",
+       "id": "m04-l95-p94-k04",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
-       "code": "static void Main()\n{\n    {   // الصندوق في الرأس: A من [A,B]\n        Stack<Box> st = new Stack<Box>();\n        st.Push(new Box(\"B\", 10));\n        st.Push(new Box(\"A\", 10));\n        Console.WriteLine(TakeOut(st, \"A\"));\n        while (!st.IsEmpty())\n            Console.Write(st.Pop().GetCode() + \" \");\n        Console.WriteLine();\n        // المتوقّع:\n        //   0\n        //   B\n    }\n    {   // رمز غير موجود: X، والكومة [A,B]\n        Stack<Box> st = new Stack<Box>();\n        st.Push(new Box(\"B\", 10));\n        st.Push(new Box(\"A\", 10));\n        Console.WriteLine(TakeOut(st, \"X\"));\n        while (!st.IsEmpty())\n            Console.Write(st.Pop().GetCode() + \" \");\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n        //   A B\n    }\n    {   // كومة فارغة\n        Stack<Box> st = new Stack<Box>();\n\n        Console.WriteLine(TakeOut(st, \"A\"));\n        while (!st.IsEmpty())\n            Console.Write(st.Pop().GetCode() + \" \");\n        Console.WriteLine();\n        // المتوقّع:\n        //   -1\n    }\n}",
+       "code": "public class Program\n{\n    // ← اكتب هنا العملية المطلوبة\n\n    // جاهز: يجوز أن تستعمله\n    public class Box\n    {\n        private string code;\n        private int weight;\n        public Box(string code, int weight)\n        {\n            this.code = code;\n            this.weight = weight;\n        }\n        public string GetCode() { return code; }\n        public int GetWeight() { return weight; }\n    }\n\n    static void Main()\n    {\n        {   // الصندوق في الرأس: A من [A,B]\n            Stack<Box> st = new Stack<Box>();\n            st.Push(new Box(\"B\", 10));\n            st.Push(new Box(\"A\", 10));\n            Console.WriteLine(TakeOut(st, \"A\"));\n            while (!st.IsEmpty())\n                Console.Write(st.Pop().GetCode() + \" \");\n            Console.WriteLine();\n            // المتوقّع:\n            //   0\n            //   B\n        }\n        {   // رمز غير موجود: X، والكومة [A,B]\n            Stack<Box> st = new Stack<Box>();\n            st.Push(new Box(\"B\", 10));\n            st.Push(new Box(\"A\", 10));\n            Console.WriteLine(TakeOut(st, \"X\"));\n            while (!st.IsEmpty())\n                Console.Write(st.Pop().GetCode() + \" \");\n            Console.WriteLine();\n            // المتوقّع:\n            //   -1\n            //   A B\n        }\n        {   // كومة فارغة\n            Stack<Box> st = new Stack<Box>();\n\n            Console.WriteLine(TakeOut(st, \"A\"));\n            while (!st.IsEmpty())\n                Console.Write(st.Pop().GetCode() + \" \");\n            Console.WriteLine();\n            // المتوقّع:\n            //   -1\n        }\n    }\n}",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b16",
+       "id": "m04-l95-p94-b12",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,
@@ -7828,14 +7751,14 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b17",
+       "id": "m04-l95-p94-b13",
        "type": "heading",
        "level": 3,
        "text": "مستوى البجروت — ماذا تنفّذ العملية؟",
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b18",
+       "id": "m04-l95-p94-b14",
        "type": "code",
        "language": "csharp",
        "dir": "ltr",
@@ -7843,7 +7766,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b19",
+       "id": "m04-l95-p94-b15",
        "type": "practice",
        "question": {
         "kind": "shortInput",
@@ -7860,7 +7783,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b20",
+       "id": "m04-l95-p94-b16",
        "type": "practice",
        "reveal": true,
        "question": {
@@ -7895,7 +7818,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b21",
+       "id": "m04-l95-p94-b17",
        "type": "practice",
        "reveal": true,
        "question": {
@@ -7903,13 +7826,13 @@ const m04: ContentModule = {
         "prompt": "ما درجة نجاعة \u2066Secret\u2069 لراصّة فيها \u2066n\u2069 قيم؟",
         "options": [
          {
+          "id": "o1",
+          "text": "\u2066O(n²)\u2069، لأنّ فيها حلقة داخل حلقة"
+         },
+         {
           "id": "o2",
           "text": "\u2066O(n)\u2069، لأنّ كل قيمة تدخل \u2066h\u2069 مرة وتخرج منها مرة على الأكثر",
           "correct": true
-         },
-         {
-          "id": "o1",
-          "text": "\u2066O(n²)\u2069، لأنّ فيها حلقة داخل حلقة"
          },
          {
           "id": "o3",
@@ -7930,7 +7853,7 @@ const m04: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
-       "id": "m04-l95-p94-b22",
+       "id": "m04-l95-p94-b18",
        "type": "guided",
        "guidedType": "ds-solution",
        "version": 1,

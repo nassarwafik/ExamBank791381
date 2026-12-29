@@ -139,8 +139,11 @@ export function buildCourse(authored = UNITS) {
         id: COURSE.id + "-" + lid, title: iso(l.title), order: li + 1,
         pages: l.pages.map((p, pi) => {
           const pid = lid + "-" + pids[pi];
-          const bids = numbering(p.blocks, "b", ownOf, pid);
-          const blocks = p.blocks.map((b, bi) => {
+          // DS6: the check program of a written exercise (`_own: "k"`) is numbered apart, so no other id of the page moves
+          let k = 0;
+          const list = p.blocks.map(b => (b._own === "k" ? { ...b, _own: "k" + pad(++k) } : b));
+          const bids = numbering(list, "b", ownOf, pid);
+          const blocks = list.map((b, bi) => {
             const id = pid + "-" + bids[bi];
             const placed = placeAnswer({ id, ...b });
             raw.push({ unit: u.n, pageId: COURSE.id + "-" + pid, enrichmentPage: !p.src, block: placed });

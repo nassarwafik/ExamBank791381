@@ -321,7 +321,9 @@ export default {
                 if (used + length > 10)
                     return false;
                 used += length;
-                cars += (cars == "" ? "" : "+") + length;
+                if (cars != "")
+                    cars += "+";
+                cars += length;
                 return true;
             }
             public override string ToString() { return cars; }
