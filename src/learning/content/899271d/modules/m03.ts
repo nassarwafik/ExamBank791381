@@ -40,6 +40,61 @@ const m03: ContentModule = {
      ],
      "blocks": [
       {
+       "id": "m03-l01-p01-d01",
+       "type": "list",
+       "variant": "cards",
+       "title": "قبل أن تبدأ",
+       "items": [
+        {
+         "id": "i1",
+         "term": "ستتعلّم أن",
+         "text": [
+          {
+           "text": "تبني سلسلة وتمشّطها، وتُدخل فيها خلية وتحذف خلية، وتكتب عليها عملية تراجعية، وتحدّد نجاعة كل عملية."
+          }
+         ]
+        },
+        {
+         "id": "i2",
+         "term": "راجع قبل أن تبدأ",
+         "text": [
+          {
+           "text": "كتابة فئة فيها "
+          },
+          {
+           "text": "Get",
+           "dir": "ltr"
+          },
+          {
+           "text": " و "
+          },
+          {
+           "text": "Set",
+           "dir": "ltr"
+          },
+          {
+           "text": "، وشرط التوقّف في العملية التراجعية (الوحدة 1)، ومعنى "
+          },
+          {
+           "text": "O(1)",
+           "dir": "ltr"
+          },
+          {
+           "text": " و "
+          },
+          {
+           "text": "O(n)",
+           "dir": "ltr"
+          },
+          {
+           "text": " (الوحدة 2)."
+          }
+         ]
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m03-l01-p01-b01",
        "type": "callout",
        "kind": "clarification",
@@ -663,13 +718,13 @@ const m03: ContentModule = {
         "code": "public static void Main()\n{\n    Node Head = new Node(13);\n    Node Pos = new Node(15);\n    Head.SetNext(Pos);\n}",
         "program": "public static void Main()\n{\n    Node Head = new Node(13);\n    Node Pos = new Node(15);\n    Head.SetNext(Pos);\n}",
         "out": "",
-        "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `13`. `Head` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"node","v":"13","next":null}]},
-{"l":4,"n":"ننشئ خلية جديدة قيمتها `15`. `Pos` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Pos",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"13","next":null},{"id":2,"k":"node","v":"15","next":null}]},
-{"l":5,"n":"الخلية `Head` (قيمتها `13`) تشير الآن إلى الخلية التي قيمتها `15`.","o":0,"h":[{"id":1,"k":"node","v":"13","next":2},{"id":2,"k":"node","v":"15","next":null}]},
+        "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`13\`. \`Head\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"node","v":"13","next":null}]},
+{"l":4,"n":"ننشئ خلية جديدة قيمتها \`15\`. \`Pos\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Pos",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"13","next":null},{"id":2,"k":"node","v":"15","next":null}]},
+{"l":5,"n":"الخلية \`Head\` (قيمتها \`13\`) تشير الآن إلى الخلية التي قيمتها \`15\`.","o":0,"h":[{"id":1,"k":"node","v":"13","next":2},{"id":2,"k":"node","v":"15","next":null}]},
 {"l":6,"n":"ينتهي البرنامج.","o":0}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (5 خطوة)."
@@ -878,26 +933,26 @@ const m03: ContentModule = {
         "code": "public static void Main()\n{\n    Node Head = new Node(1);\n    Node Last = Head;\n    for (int i = 2; i <= 4; i++)\n    {\n        Last.SetNext(new Node(i));\n        Last = Last.GetNext();\n    }\n}",
         "program": "public static void Main()\n{\n    Node Head = new Node(1);\n    Node Last = Head;\n    for (int i = 2; i <= 4; i++)\n    {\n        Last.SetNext(new Node(i));\n        Last = Last.GetNext();\n    }\n}",
         "out": "",
-        "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `1`. `Head` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"node","v":"1","next":null}]},
-{"l":4,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"`i = 2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":1}],["i",{"t":"v","s":"2"}]]}]},
-{"l":5,"n":"الشرط `i <= 4` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"ننشئ خلية جديدة قيمتها `2`. الخلية `Last` (قيمتها `1`) تشير الآن إلى الخلية التي قيمتها `2`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":2},{"id":2,"k":"node","v":"2","next":null}]},
-{"l":8,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":2}],["i",{"t":"v","s":"2"}]]}]},
-{"l":5,"n":"قيمة `i` تزيد بواحد وتصبح `3`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":2}],["i",{"t":"v","s":"3"}]]}]},
-{"l":5,"n":"الشرط `i <= 4` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"ننشئ خلية جديدة قيمتها `3`. الخلية `Last` (قيمتها `2`) تشير الآن إلى الخلية التي قيمتها `3`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":2},{"id":2,"k":"node","v":"2","next":3},{"id":3,"k":"node","v":"3","next":null}]},
-{"l":8,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":3}],["i",{"t":"v","s":"3"}]]}]},
-{"l":5,"n":"قيمة `i` تزيد بواحد وتصبح `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":3}],["i",{"t":"v","s":"4"}]]}]},
-{"l":5,"n":"الشرط `i <= 4` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"ننشئ خلية جديدة قيمتها `4`. الخلية `Last` (قيمتها `3`) تشير الآن إلى الخلية التي قيمتها `4`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":2},{"id":2,"k":"node","v":"2","next":3},{"id":3,"k":"node","v":"3","next":4},{"id":4,"k":"node","v":"4","next":null}]},
-{"l":8,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":4}],["i",{"t":"v","s":"4"}]]}]},
-{"l":5,"n":"قيمة `i` تزيد بواحد وتصبح `5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":4}],["i",{"t":"v","s":"5"}]]}]},
-{"l":5,"n":"الشرط `i <= 4` غير صحيح: نخرج من الحلقة.","o":0},
+        "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`1\`. \`Head\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"node","v":"1","next":null}]},
+{"l":4,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"\`i = 2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":1}],["i",{"t":"v","s":"2"}]]}]},
+{"l":5,"n":"الشرط \`i <= 4\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"ننشئ خلية جديدة قيمتها \`2\`. الخلية \`Last\` (قيمتها \`1\`) تشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":2},{"id":2,"k":"node","v":"2","next":null}]},
+{"l":8,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":2}],["i",{"t":"v","s":"2"}]]}]},
+{"l":5,"n":"قيمة \`i\` تزيد بواحد وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":2}],["i",{"t":"v","s":"3"}]]}]},
+{"l":5,"n":"الشرط \`i <= 4\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"ننشئ خلية جديدة قيمتها \`3\`. الخلية \`Last\` (قيمتها \`2\`) تشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":2},{"id":2,"k":"node","v":"2","next":3},{"id":3,"k":"node","v":"3","next":null}]},
+{"l":8,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":3}],["i",{"t":"v","s":"3"}]]}]},
+{"l":5,"n":"قيمة \`i\` تزيد بواحد وتصبح \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":3}],["i",{"t":"v","s":"4"}]]}]},
+{"l":5,"n":"الشرط \`i <= 4\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"ننشئ خلية جديدة قيمتها \`4\`. الخلية \`Last\` (قيمتها \`3\`) تشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":2},{"id":2,"k":"node","v":"2","next":3},{"id":3,"k":"node","v":"3","next":4},{"id":4,"k":"node","v":"4","next":null}]},
+{"l":8,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":4}],["i",{"t":"v","s":"4"}]]}]},
+{"l":5,"n":"قيمة \`i\` تزيد بواحد وتصبح \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":4}],["i",{"t":"v","s":"5"}]]}]},
+{"l":5,"n":"الشرط \`i <= 4\` غير صحيح: نخرج من الحلقة.","o":0},
 {"l":10,"n":"ينتهي البرنامج.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Last",{"t":"ref","id":4}]]}]}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (18 خطوة)."
@@ -1230,22 +1285,22 @@ const m03: ContentModule = {
         "code": "public static void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Pos = Head;\n    while(Pos!= null)\n    {\n        Console.Write(Pos.ToString() + \" \");\n        Pos = Pos.GetNext();\n    }\n}",
         "program": "public static void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Pos = Head;\n    while(Pos!= null)\n    {\n        Console.Write(Pos.ToString() + \" \");\n        Pos = Pos.GetNext();\n    }\n}",
         "out": "13 15 17 ",
-        "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `17`. ننشئ خلية جديدة قيمتها `15`، تشير إلى الخلية التي قيمتها `17`. ننشئ خلية جديدة قيمتها `13`، تشير إلى الخلية التي قيمتها `15`. `Head` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
-{"l":4,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":5,"n":"الشرط `Pos!= null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"نطبع: `13 ` (بلا سطر جديد).","o":3},
-{"l":8,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `15`.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"الشرط `Pos!= null` صحيح: ننفّذ جسم الحلقة.","o":3},
-{"l":7,"n":"نطبع: `15 ` (بلا سطر جديد).","o":6},
-{"l":8,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `17`.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `Pos!= null` صحيح: ننفّذ جسم الحلقة.","o":6},
-{"l":7,"n":"نطبع: `17 ` (بلا سطر جديد).","o":9},
-{"l":8,"n":"`Pos` يشير الآن إلى `null`.","o":9,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos!= null` غير صحيح: نخرج من الحلقة.","o":9},
+        "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`17\`. ننشئ خلية جديدة قيمتها \`15\`، تشير إلى الخلية التي قيمتها \`17\`. ننشئ خلية جديدة قيمتها \`13\`، تشير إلى الخلية التي قيمتها \`15\`. \`Head\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"الشرط \`Pos!= null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"نطبع: \`13 \` (بلا سطر جديد).","o":3},
+{"l":8,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`15\`.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`Pos!= null\` صحيح: ننفّذ جسم الحلقة.","o":3},
+{"l":7,"n":"نطبع: \`15 \` (بلا سطر جديد).","o":6},
+{"l":8,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`17\`.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`Pos!= null\` صحيح: ننفّذ جسم الحلقة.","o":6},
+{"l":7,"n":"نطبع: \`17 \` (بلا سطر جديد).","o":9},
+{"l":8,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":9,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos!= null\` غير صحيح: نخرج من الحلقة.","o":9},
 {"l":10,"n":"ينتهي البرنامج.","o":9}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (14 خطوة)؛ ناتج البرنامج: 13 15 17."
@@ -1475,24 +1530,24 @@ const m03: ContentModule = {
         "program": "public static void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Pos = Head;\n    Console.WriteLine(\"Enter an integer:\");\n    int Num = int.Parse(Console.ReadLine());\n    bool Found = false;\n    while (Pos != null)\n    {\n        if (Num == Pos.GetValue())\n        {\n            Found = true;\n            break;\n        }\n        Pos = Pos.GetNext();\n    }\n    if (Found)\n        Console.WriteLine(Num + \" is in the list\");\n    else\n        Console.WriteLine(Num + \" is not in the list\");\n}",
         "stdin": "15",
         "out": "Enter an integer:\n15 is in the list\n",
-        "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `17`. ننشئ خلية جديدة قيمتها `15`، تشير إلى الخلية التي قيمتها `17`. ننشئ خلية جديدة قيمتها `13`، تشير إلى الخلية التي قيمتها `15`. `Head` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
-{"l":4,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":5,"n":"نطبع: `Enter an integer:`.","o":18},
-{"l":6,"n":"نقرأ من المدخلات: `15`. `Num = 15`.","o":18,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["Num",{"t":"v","s":"15"}]]}]},
-{"l":7,"n":"`Found = false`.","o":18,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["Num",{"t":"v","s":"15"}],["Found",{"t":"v","s":"false"}]]}]},
-{"l":8,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":18},
-{"l":10,"n":"الشرط `Num == Pos.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":18},
-{"l":15,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `15`.","o":18,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["Num",{"t":"v","s":"15"}],["Found",{"t":"v","s":"false"}]]}]},
-{"l":8,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":18},
-{"l":10,"n":"الشرط `Num == Pos.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":18},
-{"l":12,"n":"`Found = true`.","o":18,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["Num",{"t":"v","s":"15"}],["Found",{"t":"v","s":"true"}]]}]},
-{"l":13,"n":"`break`: نخرج من الحلقة.","o":18},
-{"l":17,"n":"الشرط `Found` صحيح: ننفّذ ما بعد `if`.","o":18},
-{"l":18,"n":"نطبع: `15 is in the list`.","o":36},
+        "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`17\`. ننشئ خلية جديدة قيمتها \`15\`، تشير إلى الخلية التي قيمتها \`17\`. ننشئ خلية جديدة قيمتها \`13\`، تشير إلى الخلية التي قيمتها \`15\`. \`Head\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"نطبع: \`Enter an integer:\`.","o":18},
+{"l":6,"n":"نقرأ من المدخلات: \`15\`. \`Num = 15\`.","o":18,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["Num",{"t":"v","s":"15"}]]}]},
+{"l":7,"n":"\`Found = false\`.","o":18,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["Num",{"t":"v","s":"15"}],["Found",{"t":"v","s":"false"}]]}]},
+{"l":8,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":18},
+{"l":10,"n":"الشرط \`Num == Pos.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":18},
+{"l":15,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`15\`.","o":18,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["Num",{"t":"v","s":"15"}],["Found",{"t":"v","s":"false"}]]}]},
+{"l":8,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":18},
+{"l":10,"n":"الشرط \`Num == Pos.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":18},
+{"l":12,"n":"\`Found = true\`.","o":18,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["Num",{"t":"v","s":"15"}],["Found",{"t":"v","s":"true"}]]}]},
+{"l":13,"n":"\`break\`: نخرج من الحلقة.","o":18},
+{"l":17,"n":"الشرط \`Found\` صحيح: ننفّذ ما بعد \`if\`.","o":18},
+{"l":18,"n":"نطبع: \`15 is in the list\`.","o":36},
 {"l":21,"n":"ينتهي البرنامج.","o":36}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (16 خطوة)؛ ناتج البرنامج: Enter an integer: ↵ 15 is in the list."
@@ -1760,22 +1815,22 @@ const m03: ContentModule = {
         "program": "public static int GetMaxValue(Node Head)\n{\n    Node Pos = Head;\n    int MaxValue = Pos.GetValue();\n    Pos = Pos.GetNext();\n    while (Pos != null)\n    {\n        if (MaxValue < Pos.GetValue())\n            MaxValue = Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return MaxValue;\n}\n\nstatic void Main()\n{\n    Node Head = new Node(8, new Node(21, new Node(13)));\n    Console.WriteLine(GetMaxValue(Head));\n}",
         "given": "السلسلة `Head = [8,21,13]`، والاستدعاء `GetMaxValue(Head)`.",
         "out": "21\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `GetMaxValue` مع `Head` = الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"13","next":null},{"id":2,"k":"node","v":"21","next":1},{"id":3,"k":"node","v":"8","next":2}]},
-{"l":3,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":4,"n":"`MaxValue = 8`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["MaxValue",{"t":"v","s":"8"}]]}]},
-{"l":5,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `21`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["MaxValue",{"t":"v","s":"8"}]]}]},
-{"l":6,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"الشرط `MaxValue < Pos.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"`MaxValue = 21`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["MaxValue",{"t":"v","s":"21"}]]}]},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":1}],["MaxValue",{"t":"v","s":"21"}]]}]},
-{"l":6,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"الشرط `MaxValue < Pos.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":10,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"null"}],["MaxValue",{"t":"v","s":"21"}]]}]},
-{"l":6,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":12,"n":"العملية `GetMaxValue` تُعيد `21`.","o":0},
-{"l":0,"n":"نطبع: `21`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`GetMaxValue\` مع \`Head\` = الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"13","next":null},{"id":2,"k":"node","v":"21","next":1},{"id":3,"k":"node","v":"8","next":2}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"\`MaxValue = 8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["MaxValue",{"t":"v","s":"8"}]]}]},
+{"l":5,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`21\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["MaxValue",{"t":"v","s":"8"}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`MaxValue < Pos.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`MaxValue = 21\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["MaxValue",{"t":"v","s":"21"}]]}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":1}],["MaxValue",{"t":"v","s":"21"}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`MaxValue < Pos.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxValue","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"null"}],["MaxValue",{"t":"v","s":"21"}]]}]},
+{"l":6,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":12,"n":"العملية \`GetMaxValue\` تُعيد \`21\`.","o":0},
+{"l":0,"n":"نطبع: \`21\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (14 خطوة)؛ ناتج البرنامج: 21."
@@ -1816,20 +1871,20 @@ const m03: ContentModule = {
         "program": "public static Node GetPos(Node Head, int Num)\n{\n    Node Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            return Pos;\n        Pos = Pos.GetNext();\n    }\n    return null;\n}\n\nstatic void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Found = GetPos(Head, 17);\n    Console.WriteLine(Found.GetValue());\n}",
         "given": "السلسلة `Head = [13,15,17]`، والاستدعاء `GetPos(Head, 17)`.",
         "out": "17\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `GetPos` مع `Head` = الخلية التي قيمتها `13`، `Num = 17`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"17"}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
-{"l":3,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":4,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الشرط `Pos.GetValue() == Num` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":8,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `15`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":4,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الشرط `Pos.GetValue() == Num` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":8,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `17`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":4,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الشرط `Pos.GetValue() == Num` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"العملية `GetPos` تُعيد الخلية التي قيمتها `17`.","o":0},
-{"l":0,"n":"نطبع: `17`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Found",{"t":"ref","id":1}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`GetPos\` مع \`Head\` = الخلية التي قيمتها \`13\`، \`Num = 17\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"17"}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() == Num\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`15\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() == Num\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`17\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() == Num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"العملية \`GetPos\` تُعيد الخلية التي قيمتها \`17\`.","o":0},
+{"l":0,"n":"نطبع: \`17\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Found",{"t":"ref","id":1}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (12 خطوة)؛ ناتج البرنامج: 17."
@@ -2160,23 +2215,23 @@ const m03: ContentModule = {
         "program": "public static Node ToNode(int[] A)\n{\n    Node Head = new Node(A[0]);\n    Node Last = Head;\n    for (int i = 1; i < A.Length; i++)\n    {\n        Last.SetNext(new Node(A[i]));\n        Last = Last.GetNext();\n    }\n    return Head;\n}\n\npublic static void Print(Node Head)\n{\n    Node Pos = Head;\n    while (Pos != null)\n    {\n        Console.Write(Pos.ToString() + \" \");\n        Pos = Pos.GetNext();\n    }\n    Console.WriteLine();\n}\n\nstatic void Main()\n{\n    int[] A = { 2, 4, 6 };\n    Node Head = ToNode(A);\n    Print(Head);\n}",
         "given": "المصفوفة `A = {2, 4, 6}`، والاستدعاء `Node Head = ToNode(A);`.",
         "out": "2 4 6 \n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `ToNode` مع `A = {2, 4, 6}`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}]]}],"h":[]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `2`. `Head` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"node","v":"2","next":null}]},
-{"l":4,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"`i = 1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":2}],["i",{"t":"v","s":"1"}]]}]},
-{"l":5,"n":"الشرط `i < A.Length` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"ننشئ خلية جديدة قيمتها `4`. الخلية `Last` (قيمتها `2`) تشير الآن إلى الخلية التي قيمتها `4`.","o":0,"h":[{"id":2,"k":"node","v":"2","next":3},{"id":3,"k":"node","v":"4","next":null}]},
-{"l":8,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":3}],["i",{"t":"v","s":"1"}]]}]},
-{"l":5,"n":"قيمة `i` تزيد بواحد وتصبح `2`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":3}],["i",{"t":"v","s":"2"}]]}]},
-{"l":5,"n":"الشرط `i < A.Length` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"ننشئ خلية جديدة قيمتها `6`. الخلية `Last` (قيمتها `4`) تشير الآن إلى الخلية التي قيمتها `6`.","o":0,"h":[{"id":2,"k":"node","v":"2","next":3},{"id":3,"k":"node","v":"4","next":4},{"id":4,"k":"node","v":"6","next":null}]},
-{"l":8,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `6`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":4}],["i",{"t":"v","s":"2"}]]}]},
-{"l":5,"n":"قيمة `i` تزيد بواحد وتصبح `3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":4}],["i",{"t":"v","s":"3"}]]}]},
-{"l":5,"n":"الشرط `i < A.Length` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":10,"n":"العملية `ToNode` تُعيد الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":4}]]}]},
-{"l":0,"n":"نطبع: `2 ` (بلا سطر جديد). نطبع: `4 ` (بلا سطر جديد). نطبع: `6 ` (بلا سطر جديد). نطبع سطرًا فارغًا. انتهى التنفيذ.","o":7,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`ToNode\` مع \`A = {2, 4, 6}\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}]]}],"h":[]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`2\`. \`Head\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"node","v":"2","next":null}]},
+{"l":4,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"\`i = 1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":2}],["i",{"t":"v","s":"1"}]]}]},
+{"l":5,"n":"الشرط \`i < A.Length\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"ننشئ خلية جديدة قيمتها \`4\`. الخلية \`Last\` (قيمتها \`2\`) تشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"h":[{"id":2,"k":"node","v":"2","next":3},{"id":3,"k":"node","v":"4","next":null}]},
+{"l":8,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":3}],["i",{"t":"v","s":"1"}]]}]},
+{"l":5,"n":"قيمة \`i\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":3}],["i",{"t":"v","s":"2"}]]}]},
+{"l":5,"n":"الشرط \`i < A.Length\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"ننشئ خلية جديدة قيمتها \`6\`. الخلية \`Last\` (قيمتها \`4\`) تشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"h":[{"id":2,"k":"node","v":"2","next":3},{"id":3,"k":"node","v":"4","next":4},{"id":4,"k":"node","v":"6","next":null}]},
+{"l":8,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":4}],["i",{"t":"v","s":"2"}]]}]},
+{"l":5,"n":"قيمة \`i\` تزيد بواحد وتصبح \`3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":4}],["i",{"t":"v","s":"3"}]]}]},
+{"l":5,"n":"الشرط \`i < A.Length\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":10,"n":"العملية \`ToNode\` تُعيد الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}]]},{"name":"ToNode","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}],["Last",{"t":"ref","id":4}]]}]},
+{"l":0,"n":"نطبع: \`2 \` (بلا سطر جديد). نطبع: \`4 \` (بلا سطر جديد). نطبع: \`6 \` (بلا سطر جديد). نطبع سطرًا فارغًا. انتهى التنفيذ.","o":7,"f":[{"name":"Main","vars":[["A",{"t":"arr","items":["2","4","6"]}],["Head",{"t":"ref","id":2}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (15 خطوة)؛ ناتج البرنامج: 2 4 6."
@@ -2375,34 +2430,34 @@ const m03: ContentModule = {
         "program": "public static Node GetOdds(Node Chain)\n{\n    Node Head = null, Last = null;\n    Node Pos = Chain;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 != 0)\n        {\n            Node NewNode = new Node(Pos.GetValue());\n            if (Head == null)\n                Head = NewNode;\n            else\n                Last.SetNext(NewNode);\n            Last = NewNode;\n        }\n        Pos = Pos.GetNext();\n    }\n    return Head;\n}\n\npublic static string Show(Node Head)\n{\n    string s = \"[\";\n    Node Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node Chain = new Node(4, new Node(7, new Node(10, new Node(3))));\n    Node Odds = GetOdds(Chain);\n    Console.WriteLine(Show(Odds));\n}",
         "given": "السلسلة `Chain = [4,7,10,3]`، والاستدعاء `Node Odds = GetOdds(Chain);`.",
         "out": "[7,3]\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `GetOdds` مع `Chain` = الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"4","next":3}]},
-{"l":3,"n":"`Head` يشير الآن إلى `null`. `Last` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"null"}],["Last",{"t":"null"}]]}]},
-{"l":4,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"null"}],["Last",{"t":"null"}],["Pos",{"t":"ref","id":4}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() % 2 != 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":16,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"null"}],["Last",{"t":"null"}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() % 2 != 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"ننشئ خلية جديدة قيمتها `7`. `NewNode` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"null"}],["Last",{"t":"null"}],["Pos",{"t":"ref","id":3}],["NewNode",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"7","next":null}]},
-{"l":10,"n":"الشرط `Head == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":11,"n":"`Head` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"null"}],["Pos",{"t":"ref","id":3}],["NewNode",{"t":"ref","id":5}]]}]},
-{"l":14,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}],["NewNode",{"t":"ref","id":5}]]}]},
-{"l":16,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `10`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() % 2 != 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":16,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() % 2 != 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"ننشئ خلية جديدة قيمتها `3`. `NewNode` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":1}],["NewNode",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"7","next":null},{"id":6,"k":"node","v":"3","next":null}]},
-{"l":10,"n":"الشرط `Head == null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":13,"n":"الخلية `Last` (قيمتها `7`) تشير الآن إلى الخلية التي قيمتها `3`.","o":0,"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"7","next":6},{"id":6,"k":"node","v":"3","next":null}]},
-{"l":14,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"ref","id":6}],["Pos",{"t":"ref","id":1}],["NewNode",{"t":"ref","id":6}]]}]},
-{"l":16,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"ref","id":6}],["Pos",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":18,"n":"العملية `GetOdds` تُعيد الخلية التي قيمتها `7`.","o":0},
-{"l":0,"n":"نطبع: `[7,3]`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}],["Odds",{"t":"ref","id":5}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`GetOdds\` مع \`Chain\` = الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"4","next":3}]},
+{"l":3,"n":"\`Head\` يشير الآن إلى \`null\`. \`Last\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"null"}],["Last",{"t":"null"}]]}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"null"}],["Last",{"t":"null"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() % 2 != 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":16,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"null"}],["Last",{"t":"null"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() % 2 != 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"ننشئ خلية جديدة قيمتها \`7\`. \`NewNode\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"null"}],["Last",{"t":"null"}],["Pos",{"t":"ref","id":3}],["NewNode",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"7","next":null}]},
+{"l":10,"n":"الشرط \`Head == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":11,"n":"\`Head\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"null"}],["Pos",{"t":"ref","id":3}],["NewNode",{"t":"ref","id":5}]]}]},
+{"l":14,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}],["NewNode",{"t":"ref","id":5}]]}]},
+{"l":16,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`10\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() % 2 != 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":16,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() % 2 != 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"ننشئ خلية جديدة قيمتها \`3\`. \`NewNode\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":1}],["NewNode",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"7","next":null},{"id":6,"k":"node","v":"3","next":null}]},
+{"l":10,"n":"الشرط \`Head == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":13,"n":"الخلية \`Last\` (قيمتها \`7\`) تشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"7","next":6},{"id":6,"k":"node","v":"3","next":null}]},
+{"l":14,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"ref","id":6}],["Pos",{"t":"ref","id":1}],["NewNode",{"t":"ref","id":6}]]}]},
+{"l":16,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}]]},{"name":"GetOdds","vars":[["Chain",{"t":"ref","id":4}],["Head",{"t":"ref","id":5}],["Last",{"t":"ref","id":6}],["Pos",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":18,"n":"العملية \`GetOdds\` تُعيد الخلية التي قيمتها \`7\`.","o":0},
+{"l":0,"n":"نطبع: \`[7,3]\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":4}],["Odds",{"t":"ref","id":5}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (26 خطوة)؛ ناتج البرنامج: [7,3]."
@@ -2717,15 +2772,15 @@ const m03: ContentModule = {
         "code": "public static void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Previous = Head;\n    Node Pos = Previous.GetNext();\n    Previous.SetNext(Pos.GetNext()); // الخطوة الأولى\n    Pos.SetNext(null); // الخطوة الثانية\n}",
         "program": "public static void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Previous = Head;\n    Node Pos = Previous.GetNext();\n    Previous.SetNext(Pos.GetNext()); // الخطوة الأولى\n    Pos.SetNext(null); // الخطوة الثانية\n}",
         "out": "",
-        "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `17`. ننشئ خلية جديدة قيمتها `15`، تشير إلى الخلية التي قيمتها `17`. ننشئ خلية جديدة قيمتها `13`، تشير إلى الخلية التي قيمتها `15`. `Head` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
-{"l":4,"n":"`Previous` يشير الآن إلى الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Previous",{"t":"ref","id":3}]]}]},
-{"l":5,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `15`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Previous",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":6,"n":"الخلية `Previous` (قيمتها `13`) تشير الآن إلى الخلية التي قيمتها `17`.","o":0,"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":1}]},
-{"l":7,"n":"الخلية `Pos` (قيمتها `15`) تشير الآن إلى `null`.","o":0,"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":null},{"id":3,"k":"node","v":"13","next":1}]},
+        "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`17\`. ننشئ خلية جديدة قيمتها \`15\`، تشير إلى الخلية التي قيمتها \`17\`. ننشئ خلية جديدة قيمتها \`13\`، تشير إلى الخلية التي قيمتها \`15\`. \`Head\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
+{"l":4,"n":"\`Previous\` يشير الآن إلى الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Previous",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`15\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Previous",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":6,"n":"الخلية \`Previous\` (قيمتها \`13\`) تشير الآن إلى الخلية التي قيمتها \`17\`.","o":0,"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":1}]},
+{"l":7,"n":"الخلية \`Pos\` (قيمتها \`15\`) تشير الآن إلى \`null\`.","o":0,"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":null},{"id":3,"k":"node","v":"13","next":1}]},
 {"l":8,"n":"ينتهي البرنامج.","o":0}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (7 خطوة)."
@@ -2893,28 +2948,126 @@ const m03: ContentModule = {
         "program": "public static bool DeleteNode(Node Head, int Num)\n{\n    Node Pos = Head;\n    Node Previous = null, PosToDelete = null;\n    while (Pos != null)\n    {\n        if (Pos.HasNext() && Pos.GetNext().GetValue() == Num)\n        {\n            Previous = Pos;\n            PosToDelete = Pos.GetNext();\n            break;\n        }\n        Pos = Pos.GetNext();\n    }\n    if (Pos == null)\n        return false; // Num was not found in the list\n    Previous.SetNext(PosToDelete.GetNext());// فك الارتباط من جهة اليسار\n    PosToDelete.SetNext(null);// فك الارتباط من جهة اليمين\n    return true;\n}\n\npublic static string Show(Node Head)\n{\n    string s = \"[\";\n    Node Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17, new Node(19))));\n    Console.WriteLine(DeleteNode(Head, 17));\n    Console.WriteLine(Show(Head));\n}",
         "given": "السلسلة `Head = [13,15,17,19]`، والاستدعاء `DeleteNode(Head, 17)`.",
         "out": "True\n[13,15,19]\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `DeleteNode` مع `Head` = الخلية التي قيمتها `13`، `Num = 17`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"DeleteNode","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"17"}]]}],"h":[{"id":1,"k":"node","v":"19","next":null},{"id":2,"k":"node","v":"17","next":1},{"id":3,"k":"node","v":"15","next":2},{"id":4,"k":"node","v":"13","next":3}]},
-{"l":3,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"DeleteNode","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":4}]]}]},
-{"l":4,"n":"`Previous` يشير الآن إلى `null`. `PosToDelete` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"DeleteNode","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":4}],["Previous",{"t":"null"}],["PosToDelete",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.HasNext() && Pos.GetNext().GetValue() == Num` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":13,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `15`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"DeleteNode","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":3}],["Previous",{"t":"null"}],["PosToDelete",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.HasNext() && Pos.GetNext().GetValue() == Num` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"`Previous` يشير الآن إلى الخلية التي قيمتها `15`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"DeleteNode","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":3}],["Previous",{"t":"ref","id":3}],["PosToDelete",{"t":"null"}]]}]},
-{"l":10,"n":"`PosToDelete` يشير الآن إلى الخلية التي قيمتها `17`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"DeleteNode","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":3}],["Previous",{"t":"ref","id":3}],["PosToDelete",{"t":"ref","id":2}]]}]},
-{"l":11,"n":"`break`: نخرج من الحلقة.","o":0},
-{"l":15,"n":"الشرط `Pos == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":17,"n":"الخلية `Previous` (قيمتها `15`) تشير الآن إلى الخلية التي قيمتها `19`.","o":0,"h":[{"id":1,"k":"node","v":"19","next":null},{"id":2,"k":"node","v":"17","next":1},{"id":3,"k":"node","v":"15","next":1},{"id":4,"k":"node","v":"13","next":3}]},
-{"l":18,"n":"الخلية `PosToDelete` (قيمتها `17`) تشير الآن إلى `null`.","o":0,"h":[{"id":1,"k":"node","v":"19","next":null},{"id":2,"k":"node","v":"17","next":null},{"id":3,"k":"node","v":"15","next":1},{"id":4,"k":"node","v":"13","next":3}]},
-{"l":19,"n":"العملية `DeleteNode` تُعيد `true`.","o":0},
-{"l":0,"n":"نطبع: `True`. نطبع: `[13,15,19]`. انتهى التنفيذ.","o":16,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"19","next":null},{"id":3,"k":"node","v":"15","next":1},{"id":4,"k":"node","v":"13","next":3}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteNode\` مع \`Head\` = الخلية التي قيمتها \`13\`، \`Num = 17\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"DeleteNode","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"17"}]]}],"h":[{"id":1,"k":"node","v":"19","next":null},{"id":2,"k":"node","v":"17","next":1},{"id":3,"k":"node","v":"15","next":2},{"id":4,"k":"node","v":"13","next":3}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"DeleteNode","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":4,"n":"\`Previous\` يشير الآن إلى \`null\`. \`PosToDelete\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"DeleteNode","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":4}],["Previous",{"t":"null"}],["PosToDelete",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.HasNext() && Pos.GetNext().GetValue() == Num\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":13,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`15\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"DeleteNode","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":3}],["Previous",{"t":"null"}],["PosToDelete",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.HasNext() && Pos.GetNext().GetValue() == Num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`Previous\` يشير الآن إلى الخلية التي قيمتها \`15\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"DeleteNode","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":3}],["Previous",{"t":"ref","id":3}],["PosToDelete",{"t":"null"}]]}]},
+{"l":10,"n":"\`PosToDelete\` يشير الآن إلى الخلية التي قيمتها \`17\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"DeleteNode","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"17"}],["Pos",{"t":"ref","id":3}],["Previous",{"t":"ref","id":3}],["PosToDelete",{"t":"ref","id":2}]]}]},
+{"l":11,"n":"\`break\`: نخرج من الحلقة.","o":0},
+{"l":15,"n":"الشرط \`Pos == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":17,"n":"الخلية \`Previous\` (قيمتها \`15\`) تشير الآن إلى الخلية التي قيمتها \`19\`.","o":0,"h":[{"id":1,"k":"node","v":"19","next":null},{"id":2,"k":"node","v":"17","next":1},{"id":3,"k":"node","v":"15","next":1},{"id":4,"k":"node","v":"13","next":3}]},
+{"l":18,"n":"الخلية \`PosToDelete\` (قيمتها \`17\`) تشير الآن إلى \`null\`.","o":0,"h":[{"id":1,"k":"node","v":"19","next":null},{"id":2,"k":"node","v":"17","next":null},{"id":3,"k":"node","v":"15","next":1},{"id":4,"k":"node","v":"13","next":3}]},
+{"l":19,"n":"العملية \`DeleteNode\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. نطبع: \`[13,15,19]\`. انتهى التنفيذ.","o":16,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"19","next":null},{"id":3,"k":"node","v":"15","next":1},{"id":4,"k":"node","v":"13","next":3}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (16 خطوة)؛ ناتج البرنامج: True ↵ [13,15,19]."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l04-p01-d01",
+       "type": "table",
+       "caption": "حلقة \u2066DeleteNode\u2069 سطرًا سطرًا",
+       "headers": [
+        "السطر",
+        "لماذا؟"
+       ],
+       "rows": [
+        [
+         "while (Pos != null)",
+         "نتوقّف حين نجد القيمة (\u2066break\u2069)، أو حين تنتهي السلسلة."
+        ],
+        [
+         "Pos.HasNext() && …",
+         "قبل أن نقرأ قيمة الخلية التالية نفحص أنّها موجودة."
+        ],
+        [
+         "Pos.GetNext().GetValue() == Num",
+         "ننظر إلى الخلية التالية. هكذا يبقى \u2066Pos\u2069 على الخلية السابقة، وهي التي سنغيّر مؤشّرها."
+        ],
+        [
+         "if (Pos == null)",
+         "وصلنا إلى النهاية بلا \u2066break\u2069: القيمة غير موجودة."
+        ]
+       ],
+       "columnDirs": [
+        "ltr",
+        "rtl"
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l04-p01-d02",
+       "type": "table",
+       "caption": "حالات خاصة لـ \u2066DeleteNode\u2069",
+       "headers": [
+        "الاستدعاء",
+        "ما تعيده",
+        "السلسلة بعده"
+       ],
+       "rows": [
+        [
+         "حذف 17 من \u2066[13,15,17]\u2069 (الخلية الأخيرة)",
+         "\u2066true\u2069",
+         "\u2066[13,15]\u2069"
+        ],
+        [
+         "حذف 99 من \u2066[13,15,17]\u2069 (غير موجودة)",
+         "\u2066false\u2069",
+         "\u2066[13,15,17]\u2069"
+        ],
+        [
+         "حذف 13 من \u2066[13,15,17]\u2069 (الخلية الأولى)",
+         "\u2066false\u2069",
+         "\u2066[13,15,17]\u2069"
+        ],
+        [
+         "حذف 5 من سلسلة فارغة",
+         "\u2066false\u2069",
+         "فارغة"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l04-p01-d03",
+       "type": "callout",
+       "kind": "warning",
+       "title": "ما نجاعة الحذف؟",
+       "spans": [
+        {
+         "text": "تغيير المؤشّر نفسه "
+        },
+        {
+         "text": "O(1)",
+         "dir": "ltr"
+        },
+        {
+         "text": ". لكن إيجاد الخلية السابقة قد يحتاج إلى المرور على السلسلة كلها، فدرجة نجاعة "
+        },
+        {
+         "text": "DeleteNode",
+         "dir": "ltr"
+        },
+        {
+         "text": " هي "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
        "origin": "teacher-enrichment"
       },
       {
@@ -3477,28 +3630,28 @@ const m03: ContentModule = {
         "program": "public class Program\n{\n    public static Point GetFarMostPoint(Node<Point> Head, Point p)\n    {\n        if (Head == null || p == null)\n            return null;\n        Node<Point> Pos = Head;\n        double MaxDistance = Pos.GetValue().Distance(p);\n        double Distance;\n        Point FarMostPoint = Pos.GetValue();\n        Pos = Pos.GetNext();\n        while (Pos != null)\n        {\n            Distance = Pos.GetValue().Distance(p);\n            if (Distance > MaxDistance)\n            {\n                MaxDistance = Distance;\n                FarMostPoint = Pos.GetValue();\n            }\n            Pos = Pos.GetNext();\n        }\n        return FarMostPoint;\n    }\n\n    public class Point\n    {\n        private double x;\n        private double y;\n        public Point()\n        {\n            this.x = 0;\n            this.y = 0;\n        }\n        public Point(double x, double y)\n        {\n            this.x = x;\n            this.y = y;\n        }\n        public double GetX() { return this.x; }\n        public double GetY() { return this.y; }\n        public double Distance(Point other)\n        {\n            double dx = this.x - other.GetX();\n            double dy = this.y - other.GetY();\n            return Math.Sqrt(dx * dx + dy * dy);\n        }\n        public override string ToString()\n        {\n            return \"(\" + this.x + \",\" + this.y + \")\";\n        }\n    }\n\n    static void Main()\n    {\n        Node<Point> Head = new Node<Point>(new Point(3, 4), new Node<Point>(new Point(6, 8), new Node<Point>(new Point(0, 1))));\n        Point Far = GetFarMostPoint(Head, new Point());\n        Console.WriteLine(Far.ToString());\n    }\n}",
         "given": "سلسلة النقاط `(3,4)` ثم `(6,8)` ثم `(0,1)`، والاستدعاء `GetFarMostPoint(Head, new Point())`.",
         "out": "(6,8)\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `GetFarMostPoint` مع `Head` = الخلية التي قيمتها `(3,4)`، `p` = `(0,0)`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}]]}],"h":[{"id":4,"k":"node","v":"(0,1)","next":null},{"id":5,"k":"node","v":"(6,8)","next":4},{"id":6,"k":"node","v":"(3,4)","next":5},{"id":7,"k":"obj","type":"Point","fields":[["x",{"t":"v","s":"0"}],["y",{"t":"v","s":"0"}]]}]},
-{"l":3,"n":"الشرط `Head == null || p == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `(3,4)`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":6}]]}]},
-{"l":6,"n":"`MaxDistance = 5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":6}],["MaxDistance",{"t":"v","s":"5"}]]}]},
-{"l":7,"n":"نعرّف المتغيّر `Distance`.","o":0},
-{"l":8,"n":"`FarMostPoint` يشير الآن إلى `(3,4)`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":6}],["MaxDistance",{"t":"v","s":"5"}],["FarMostPoint",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"obj","type":"Point","fields":[["x",{"t":"v","s":"3"}],["y",{"t":"v","s":"4"}]]},{"id":4,"k":"node","v":"(0,1)","next":null},{"id":5,"k":"node","v":"(6,8)","next":4},{"id":6,"k":"node","v":"(3,4)","next":5},{"id":7,"k":"obj","type":"Point","fields":[["x",{"t":"v","s":"0"}],["y",{"t":"v","s":"0"}]]}]},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `(6,8)`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":5}],["MaxDistance",{"t":"v","s":"5"}],["FarMostPoint",{"t":"ref","id":1}]]}]},
-{"l":10,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":12,"n":"`Distance = 10`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":5}],["MaxDistance",{"t":"v","s":"5"}],["Distance",{"t":"v","s":"10"}],["FarMostPoint",{"t":"ref","id":1}]]}]},
-{"l":13,"n":"الشرط `Distance > MaxDistance` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":15,"n":"`MaxDistance = 10`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":5}],["MaxDistance",{"t":"v","s":"10"}],["Distance",{"t":"v","s":"10"}],["FarMostPoint",{"t":"ref","id":1}]]}]},
-{"l":16,"n":"`FarMostPoint` يشير الآن إلى `(6,8)`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":5}],["MaxDistance",{"t":"v","s":"10"}],["Distance",{"t":"v","s":"10"}],["FarMostPoint",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"obj","type":"Point","fields":[["x",{"t":"v","s":"6"}],["y",{"t":"v","s":"8"}]]},{"id":4,"k":"node","v":"(0,1)","next":null},{"id":5,"k":"node","v":"(6,8)","next":4},{"id":6,"k":"node","v":"(3,4)","next":5},{"id":7,"k":"obj","type":"Point","fields":[["x",{"t":"v","s":"0"}],["y",{"t":"v","s":"0"}]]}]},
-{"l":18,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `(0,1)`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":4}],["MaxDistance",{"t":"v","s":"10"}],["Distance",{"t":"v","s":"10"}],["FarMostPoint",{"t":"ref","id":2}]]}]},
-{"l":10,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":12,"n":"`Distance = 1`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":4}],["MaxDistance",{"t":"v","s":"10"}],["Distance",{"t":"v","s":"1"}],["FarMostPoint",{"t":"ref","id":2}]]}]},
-{"l":13,"n":"الشرط `Distance > MaxDistance` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":18,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"null"}],["MaxDistance",{"t":"v","s":"10"}],["Distance",{"t":"v","s":"1"}],["FarMostPoint",{"t":"ref","id":2}]]}]},
-{"l":10,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":20,"n":"العملية `GetFarMostPoint` تُعيد `(6,8)`.","o":0},
-{"l":0,"n":"نطبع: `(6,8)`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}],["Far",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"obj","type":"Point","fields":[["x",{"t":"v","s":"6"}],["y",{"t":"v","s":"8"}]]},{"id":4,"k":"node","v":"(0,1)","next":null},{"id":5,"k":"node","v":"(6,8)","next":4},{"id":6,"k":"node","v":"(3,4)","next":5}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`GetFarMostPoint\` مع \`Head\` = الخلية التي قيمتها \`(3,4)\`، \`p\` = \`(0,0)\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}]]}],"h":[{"id":4,"k":"node","v":"(0,1)","next":null},{"id":5,"k":"node","v":"(6,8)","next":4},{"id":6,"k":"node","v":"(3,4)","next":5},{"id":7,"k":"obj","type":"Point","fields":[["x",{"t":"v","s":"0"}],["y",{"t":"v","s":"0"}]]}]},
+{"l":3,"n":"الشرط \`Head == null || p == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`(3,4)\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":6}]]}]},
+{"l":6,"n":"\`MaxDistance = 5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":6}],["MaxDistance",{"t":"v","s":"5"}]]}]},
+{"l":7,"n":"نعرّف المتغيّر \`Distance\`.","o":0},
+{"l":8,"n":"\`FarMostPoint\` يشير الآن إلى \`(3,4)\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":6}],["MaxDistance",{"t":"v","s":"5"}],["FarMostPoint",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"obj","type":"Point","fields":[["x",{"t":"v","s":"3"}],["y",{"t":"v","s":"4"}]]},{"id":4,"k":"node","v":"(0,1)","next":null},{"id":5,"k":"node","v":"(6,8)","next":4},{"id":6,"k":"node","v":"(3,4)","next":5},{"id":7,"k":"obj","type":"Point","fields":[["x",{"t":"v","s":"0"}],["y",{"t":"v","s":"0"}]]}]},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`(6,8)\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":5}],["MaxDistance",{"t":"v","s":"5"}],["FarMostPoint",{"t":"ref","id":1}]]}]},
+{"l":10,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":12,"n":"\`Distance = 10\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":5}],["MaxDistance",{"t":"v","s":"5"}],["Distance",{"t":"v","s":"10"}],["FarMostPoint",{"t":"ref","id":1}]]}]},
+{"l":13,"n":"الشرط \`Distance > MaxDistance\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":15,"n":"\`MaxDistance = 10\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":5}],["MaxDistance",{"t":"v","s":"10"}],["Distance",{"t":"v","s":"10"}],["FarMostPoint",{"t":"ref","id":1}]]}]},
+{"l":16,"n":"\`FarMostPoint\` يشير الآن إلى \`(6,8)\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":5}],["MaxDistance",{"t":"v","s":"10"}],["Distance",{"t":"v","s":"10"}],["FarMostPoint",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"obj","type":"Point","fields":[["x",{"t":"v","s":"6"}],["y",{"t":"v","s":"8"}]]},{"id":4,"k":"node","v":"(0,1)","next":null},{"id":5,"k":"node","v":"(6,8)","next":4},{"id":6,"k":"node","v":"(3,4)","next":5},{"id":7,"k":"obj","type":"Point","fields":[["x",{"t":"v","s":"0"}],["y",{"t":"v","s":"0"}]]}]},
+{"l":18,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`(0,1)\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":4}],["MaxDistance",{"t":"v","s":"10"}],["Distance",{"t":"v","s":"10"}],["FarMostPoint",{"t":"ref","id":2}]]}]},
+{"l":10,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":12,"n":"\`Distance = 1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"ref","id":4}],["MaxDistance",{"t":"v","s":"10"}],["Distance",{"t":"v","s":"1"}],["FarMostPoint",{"t":"ref","id":2}]]}]},
+{"l":13,"n":"الشرط \`Distance > MaxDistance\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":18,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"GetFarMostPoint","vars":[["Head",{"t":"ref","id":6}],["p",{"t":"ref","id":7}],["Pos",{"t":"null"}],["MaxDistance",{"t":"v","s":"10"}],["Distance",{"t":"v","s":"1"}],["FarMostPoint",{"t":"ref","id":2}]]}]},
+{"l":10,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":20,"n":"العملية \`GetFarMostPoint\` تُعيد \`(6,8)\`.","o":0},
+{"l":0,"n":"نطبع: \`(6,8)\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}],["Far",{"t":"ref","id":2}]]}],"h":[{"id":2,"k":"obj","type":"Point","fields":[["x",{"t":"v","s":"6"}],["y",{"t":"v","s":"8"}]]},{"id":4,"k":"node","v":"(0,1)","next":null},{"id":5,"k":"node","v":"(6,8)","next":4},{"id":6,"k":"node","v":"(3,4)","next":5}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (20 خطوة)؛ ناتج البرنامج: (6,8)."
@@ -3672,17 +3825,17 @@ const m03: ContentModule = {
         "program": "public static Node<int> GetLastPos(Node<int> Head)\n{\n    Node<int> Last = Head;\n    while (Last != null && Last.HasNext())\n    {\n        Last = Last.GetNext();\n    }\n    return Last;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(6)));\n    Console.WriteLine(GetLastPos(Head).ToString());\n}",
         "given": "السلسلة `Head = [2,4,6]`، والاستدعاء `GetLastPos(Head)`.",
         "out": "6\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `GetLastPos` مع `Head` = الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLastPos","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":2}]},
-{"l":3,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLastPos","vars":[["Head",{"t":"ref","id":3}],["Last",{"t":"ref","id":3}]]}]},
-{"l":4,"n":"الشرط `Last != null && Last.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLastPos","vars":[["Head",{"t":"ref","id":3}],["Last",{"t":"ref","id":2}]]}]},
-{"l":4,"n":"الشرط `Last != null && Last.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `6`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLastPos","vars":[["Head",{"t":"ref","id":3}],["Last",{"t":"ref","id":1}]]}]},
-{"l":4,"n":"الشرط `Last != null && Last.HasNext()` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":8,"n":"العملية `GetLastPos` تُعيد الخلية التي قيمتها `6`.","o":0},
-{"l":0,"n":"نطبع: `6`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`GetLastPos\` مع \`Head\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLastPos","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":2}]},
+{"l":3,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLastPos","vars":[["Head",{"t":"ref","id":3}],["Last",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"الشرط \`Last != null && Last.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLastPos","vars":[["Head",{"t":"ref","id":3}],["Last",{"t":"ref","id":2}]]}]},
+{"l":4,"n":"الشرط \`Last != null && Last.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLastPos","vars":[["Head",{"t":"ref","id":3}],["Last",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"الشرط \`Last != null && Last.HasNext()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":8,"n":"العملية \`GetLastPos\` تُعيد الخلية التي قيمتها \`6\`.","o":0},
+{"l":0,"n":"نطبع: \`6\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (9 خطوة)؛ ناتج البرنامج: 6."
@@ -3773,13 +3926,13 @@ const m03: ContentModule = {
         "program": "public static void Append(Node<int> Head, int N)\n{\n    Node<int> Last = GetLastPos(Head);\n    Last.SetNext(new Node<int>(N));\n}\n\npublic static Node<int> GetLastPos(Node<int> Head)\n{\n    Node<int> Last = Head;\n    while (Last != null && Last.HasNext())\n    {\n        Last = Last.GetNext();\n    }\n    return Last;\n}\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(6)));\n    Append(Head, 8);\n    Console.WriteLine(Show(Head));\n}",
         "given": "السلسلة `Head = [2,4,6]`، والاستدعاء `Append(Head, 8)`.",
         "out": "[2,4,6,8]\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `Append` مع `Head` = الخلية التي قيمتها `2`، `N = 8`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Append","vars":[["Head",{"t":"ref","id":3}],["N",{"t":"v","s":"8"}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":2}]},
-{"l":3,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `6`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Append","vars":[["Head",{"t":"ref","id":3}],["N",{"t":"v","s":"8"}],["Last",{"t":"ref","id":1}]]}]},
-{"l":4,"n":"ننشئ خلية جديدة قيمتها `8`. الخلية `Last` (قيمتها `6`) تشير الآن إلى الخلية التي قيمتها `8`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":4},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"8","next":null}]},
-{"l":5,"n":"تنتهي العملية `Append` ونعود إلى من استدعاها.","o":0},
-{"l":0,"n":"نطبع: `[2,4,6,8]`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Append\` مع \`Head\` = الخلية التي قيمتها \`2\`، \`N = 8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Append","vars":[["Head",{"t":"ref","id":3}],["N",{"t":"v","s":"8"}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":2}]},
+{"l":3,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Append","vars":[["Head",{"t":"ref","id":3}],["N",{"t":"v","s":"8"}],["Last",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"ننشئ خلية جديدة قيمتها \`8\`. الخلية \`Last\` (قيمتها \`6\`) تشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":4},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"8","next":null}]},
+{"l":5,"n":"تنتهي العملية \`Append\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[2,4,6,8]\`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (5 خطوة)؛ ناتج البرنامج: [2,4,6,8]."
@@ -3891,6 +4044,57 @@ const m03: ContentModule = {
        "fallback": {
         "text": "رسم: سلسلة خلايا: 2 ← 4 ← 6 ← 8 ← 10 ← null (\u2066GetPrevious(Head, Last)\u2069 تعيد الخلية 8)."
        },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l05-p02-d01",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "\u2066GetPrevious\u2069 تبحث عن الخلية السابقة",
+       "description": "الحلقة تقارن مؤشّرات لا قيمًا: هل الخلية التي بعد \u2066Previous\u2069 هي الخلية \u2066Pos\u2069 نفسها؟",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static Node<int> GetPrevious(Node<int> Head, Node<int> Pos)\n{\n    Node<int> Previous = Head;\n    while (Previous != null && Previous.GetNext() != Pos)\n    {\n        Previous = Previous.GetNext();\n    }\n    return Previous;\n}",
+        "program": "public static Node<int> GetPrevious(Node<int> Head, Node<int> Pos)\n{\n    Node<int> Previous = Head;\n    while (Previous != null && Previous.GetNext() != Pos)\n    {\n        Previous = Previous.GetNext();\n    }\n    return Previous;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(6)));\n    Node<int> Last = Head.GetNext().GetNext();\n    Console.WriteLine(GetPrevious(Head, Last).GetValue());\n}",
+        "given": "السلسلة `Head = [2,4,6]`، والمؤشّر `Last` على الخلية 6. الاستدعاء `GetPrevious(Head, Last)`.",
+        "out": "4\n",
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`GetPrevious\` مع \`Head\` = الخلية التي قيمتها \`2\`، \`Pos\` = الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Last",{"t":"ref","id":1}]]},{"name":"GetPrevious","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":2}]},
+{"l":3,"n":"\`Previous\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Last",{"t":"ref","id":1}]]},{"name":"GetPrevious","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":1}],["Previous",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"الشرط \`Previous != null && Previous.GetNext() != Pos\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`Previous\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Last",{"t":"ref","id":1}]]},{"name":"GetPrevious","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":1}],["Previous",{"t":"ref","id":2}]]}]},
+{"l":4,"n":"الشرط \`Previous != null && Previous.GetNext() != Pos\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":8,"n":"العملية \`GetPrevious\` تُعيد الخلية التي قيمتها \`4\`.","o":0},
+{"l":0,"n":"نطبع: \`4\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Last",{"t":"ref","id":1}]]}]}
+]`)
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (7 خطوة)؛ ناتج البرنامج: 4."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l05-p02-d02",
+       "type": "callout",
+       "kind": "warning",
+       "title": "الرجوع إلى الوراء يكلّف",
+       "spans": [
+        {
+         "text": "الخلية تعرف التي بعدها فقط. لذلك نصل إلى الخلية السابقة بمرور من الرأس، والنجاعة "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
        "origin": "teacher-enrichment"
       },
       {
@@ -4164,6 +4368,94 @@ const m03: ContentModule = {
        "origin": "teacher-enrichment"
       },
       {
+       "id": "m03-l05-p03-d01",
+       "type": "interactive-diagram",
+       "interactionType": "ds-figure",
+       "version": 1,
+       "title": "بين «قبل» و«بعد»: لحظة يشير فيها سهمان إلى الخلية 4",
+       "description": "الرسمان يصوّران الذاكرة في اللحظة نفسها. الخليتان 4 و6 موجودتان مرة واحدة فقط.",
+       "capabilities": {
+        "fullscreen": true
+       },
+       "config": {
+        "panels": [
+         {
+          "kind": "chain",
+          "items": [
+           2,
+           4,
+           6
+          ],
+          "pointers": [
+           [
+            "Pos",
+            0
+           ]
+          ],
+          "hi": [
+           1
+          ],
+          "label": "بعد الأمر الأول: الخلية 2 ما زالت تشير إلى الخلية 4"
+         },
+         {
+          "kind": "chain",
+          "items": [
+           3,
+           4,
+           6
+          ],
+          "pointers": [
+           [
+            "NewNode",
+            0
+           ]
+          ],
+          "hi": [
+           1
+          ],
+          "label": "وفي اللحظة نفسها تشير الخلية الجديدة 3 إلى الخلية 4 نفسها"
+         }
+        ]
+       },
+       "fallback": {
+        "text": "رسم: سلسلة خلايا: 2 ← 4 ← 6 ← null (بعد الأمر الأول: الخلية 2 ما زالت تشير إلى الخلية 4)؛ سلسلة خلايا: 3 ← 4 ← 6 ← null (وفي اللحظة نفسها تشير الخلية الجديدة 3 إلى الخلية 4 نفسها)."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l05-p03-d02",
+       "type": "callout",
+       "kind": "warning",
+       "title": "هل نحتاج إلى \u2066Head\u2069 هنا؟",
+       "spans": [
+        {
+         "text": "البارامتر "
+        },
+        {
+         "text": "Head",
+         "dir": "ltr"
+        },
+        {
+         "text": " لا يُستعمل في الكود: يكفي المؤشّر "
+        },
+        {
+         "text": "Pos",
+         "dir": "ltr"
+        },
+        {
+         "text": ". لكن لو طُلب الإدخال "
+        },
+        {
+         "text": "قبل",
+         "style": "strong"
+        },
+        {
+         "text": " الخلية لاحتجنا إلى الرأس، لنجد الخلية السابقة أولًا."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
        "id": "m03-l05-p03-b05",
        "type": "text",
        "spans": [
@@ -4202,13 +4494,13 @@ const m03: ContentModule = {
         "program": "public static void AddAfter(Node<int> Head, Node<int> Pos, int N)\n{\n    Node<int> NewNode = new Node<int>(N, Pos.GetNext());\n    Pos.SetNext(NewNode);\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(6)));\n    AddAfter(Head, Head, 3);\n    Console.WriteLine(Show(Head));\n}",
         "given": "السلسلة `Head = [2,4,6]`، والاستدعاء `AddAfter(Head, Head, 3)`.",
         "out": "[2,3,4,6]\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `AddAfter` مع `Head` = الخلية التي قيمتها `2`، `Pos` = الخلية التي قيمتها `2`، `N = 3`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddAfter","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["N",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":2}]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `3`، تشير إلى الخلية التي قيمتها `4`. `NewNode` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddAfter","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["N",{"t":"v","s":"3"}],["NewNode",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"3","next":2}]},
-{"l":4,"n":"الخلية `Pos` (قيمتها `2`) تشير الآن إلى الخلية التي قيمتها `3`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":4},{"id":4,"k":"node","v":"3","next":2}]},
-{"l":5,"n":"تنتهي العملية `AddAfter` ونعود إلى من استدعاها.","o":0},
-{"l":0,"n":"نطبع: `[2,3,4,6]`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`AddAfter\` مع \`Head\` = الخلية التي قيمتها \`2\`، \`Pos\` = الخلية التي قيمتها \`2\`، \`N = 3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddAfter","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["N",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":2}]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`3\`، تشير إلى الخلية التي قيمتها \`4\`. \`NewNode\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"AddAfter","vars":[["Head",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["N",{"t":"v","s":"3"}],["NewNode",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"3","next":2}]},
+{"l":4,"n":"الخلية \`Pos\` (قيمتها \`2\`) تشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"2","next":4},{"id":4,"k":"node","v":"3","next":2}]},
+{"l":5,"n":"تنتهي العملية \`AddAfter\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[2,3,4,6]\`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (5 خطوة)؛ ناتج البرنامج: [2,3,4,6]."
@@ -4831,21 +5123,21 @@ const m03: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `GetLength` مع `Head` = الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
-{"l":3,"n":"الشرط `Head == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `GetLength` مع `Head` = الخلية التي قيمتها `15`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":2}]]}]},
-{"l":3,"n":"الشرط `Head == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `GetLength` مع `Head` = الخلية التي قيمتها `17`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":2}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":1}]]}]},
-{"l":3,"n":"الشرط `Head == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `GetLength` مع `Head` = `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":2}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":1}]]},{"name":"GetLength","vars":[["Head",{"t":"null"}]]}]},
-{"l":3,"n":"الشرط `Head == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `GetLength` تُعيد `0`.","o":0},
-{"l":5,"n":"العملية `GetLength` تُعيد `1`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":2}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"العملية `GetLength` تُعيد `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"العملية `GetLength` تُعيد `3`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]}]},
-{"l":0,"n":"نطبع: `3`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`GetLength\` مع \`Head\` = الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`GetLength\` مع \`Head\` = الخلية التي قيمتها \`15\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`GetLength\` مع \`Head\` = الخلية التي قيمتها \`17\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":2}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`GetLength\` مع \`Head\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":2}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":1}]]},{"name":"GetLength","vars":[["Head",{"t":"null"}]]}]},
+{"l":3,"n":"الشرط \`Head == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`GetLength\` تُعيد \`0\`.","o":0},
+{"l":5,"n":"العملية \`GetLength\` تُعيد \`1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":2}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"العملية \`GetLength\` تُعيد \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"العملية \`GetLength\` تُعيد \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetLength","vars":[["Head",{"t":"ref","id":3}]]}]},
+{"l":0,"n":"نطبع: \`3\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (13 خطوة)؛ ناتج البرنامج: 3."
@@ -5131,17 +5423,17 @@ const m03: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `GetPos` مع `Head` = الخلية التي قيمتها `13`، `N = 15`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["N",{"t":"v","s":"15"}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
-{"l":3,"n":"الشرط `Head == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Head.GetValue() == N` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `GetPos` مع `Head` = الخلية التي قيمتها `15`، `N = 15`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["N",{"t":"v","s":"15"}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":2}],["N",{"t":"v","s":"15"}]]}]},
-{"l":3,"n":"الشرط `Head == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `Head.GetValue() == N` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":6,"n":"العملية `GetPos` تُعيد الخلية التي قيمتها `15`.","o":0},
-{"l":7,"n":"العملية `GetPos` تُعيد الخلية التي قيمتها `15`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["N",{"t":"v","s":"15"}]]}]},
-{"l":0,"n":"نطبع: `15`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Found",{"t":"ref","id":2}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`GetPos\` مع \`Head\` = الخلية التي قيمتها \`13\`، \`N = 15\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["N",{"t":"v","s":"15"}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Head.GetValue() == N\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`GetPos\` مع \`Head\` = الخلية التي قيمتها \`15\`، \`N = 15\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["N",{"t":"v","s":"15"}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":2}],["N",{"t":"v","s":"15"}]]}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Head.GetValue() == N\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`GetPos\` تُعيد الخلية التي قيمتها \`15\`.","o":0},
+{"l":7,"n":"العملية \`GetPos\` تُعيد الخلية التي قيمتها \`15\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetPos","vars":[["Head",{"t":"ref","id":3}],["N",{"t":"v","s":"15"}]]}]},
+{"l":0,"n":"نطبع: \`15\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Found",{"t":"ref","id":2}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (9 خطوة)؛ ناتج البرنامج: 15."
@@ -5214,6 +5506,46 @@ const m03: ContentModule = {
         ],
         "feedback": {
          "explanation": "بلا شرط التوقّف تستمرّ الاستدعاءات بعد الخلية الأخيرة: \u2066Head\u2069 يساوي \u2066null\u2069، واستدعاء \u2066Head.GetNext()\u2069 خطأ في التشغيل."
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l06-p01-d01",
+       "type": "table",
+       "caption": "حساب الطول أو المجموع بطريقتين",
+       "headers": [
+        "",
+        "حلقة",
+        "عملية تراجعية"
+       ],
+       "rows": [
+        [
+         "عدد الخطوات",
+         "\u2066O(n)\u2069",
+         "\u2066O(n)\u2069: استدعاء واحد لكل خلية، واستدعاء أخير للسلسلة الفارغة"
+        ],
+        [
+         "ذاكرة إضافية",
+         "\u2066O(1)\u2069: مؤشّر مساعد واحد",
+         "\u2066O(n)\u2069: كل استدعاء ينتظر في الراصّة المخفية حتى يعود الذي بعده"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l06-p01-d02",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "السلسلة \u2066Head = [13,15,17,19,21]\u2069، ونستدعي \u2066GetPos(Head, 15)\u2069 التراجعية. كم استدعاءً على الأكثر يكون مفتوحًا في اللحظة نفسها؟",
+        "answer": "2",
+        "feedback": {
+         "explanation": "الاستدعاء الأول ينتظر، والثاني يجد 15 ويعيد المؤشّر حالًا. لا نصل إلى الخلايا التي بعدها. لو كانت القيمة غير موجودة لكان العدد 6: خمسة استدعاءات تنتظر، والسادس تلقّى \u2066null\u2069.",
+         "hints": [
+          "عند أي خلية يتوقّف البحث؟",
+          "هل ينتهي الاستدعاء الأول قبل أن يبدأ الثاني؟"
+         ]
         }
        },
        "origin": "teacher-enrichment"
@@ -5306,14 +5638,14 @@ const m03: ContentModule = {
         "code": "public static void Main()\n{\n    Node<int> A = new Node<int>(4, new Node<int>(7));\n    Node<int> B = A;\n    B.SetValue(9);\n    Console.WriteLine(A.GetValue());\n}",
         "program": "public static void Main()\n{\n    Node<int> A = new Node<int>(4, new Node<int>(7));\n    Node<int> B = A;\n    B.SetValue(9);\n    Console.WriteLine(A.GetValue());\n}",
         "out": "9\n",
-        "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `7`. ننشئ خلية جديدة قيمتها `4`، تشير إلى الخلية التي قيمتها `7`. `A` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"7","next":null},{"id":2,"k":"node","v":"4","next":1}]},
-{"l":4,"n":"`B` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"قيمة الخلية `B` تتغيّر من `4` إلى `9`.","o":0,"h":[{"id":1,"k":"node","v":"7","next":null},{"id":2,"k":"node","v":"9","next":1}]},
-{"l":6,"n":"نطبع: `9`.","o":2},
+        "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`7\`. ننشئ خلية جديدة قيمتها \`4\`، تشير إلى الخلية التي قيمتها \`7\`. \`A\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"7","next":null},{"id":2,"k":"node","v":"4","next":1}]},
+{"l":4,"n":"\`B\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"قيمة الخلية \`B\` تتغيّر من \`4\` إلى \`9\`.","o":0,"h":[{"id":1,"k":"node","v":"7","next":null},{"id":2,"k":"node","v":"9","next":1}]},
+{"l":6,"n":"نطبع: \`9\`.","o":2},
 {"l":7,"n":"ينتهي البرنامج.","o":2}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (6 خطوة)؛ ناتج البرنامج: 9."
@@ -5398,24 +5730,24 @@ const m03: ContentModule = {
         "program": "public static Node<int> CopyChain(Node<int> Head)\n{\n    if (Head == null)\n        return null;\n    Node<int> First = new Node<int>(Head.GetValue());\n    Node<int> Last = First;\n    Node<int> Pos = Head.GetNext();\n    while (Pos != null)\n    {\n        Last.SetNext(new Node<int>(Pos.GetValue()));\n        Last = Last.GetNext();\n        Pos = Pos.GetNext();\n    }\n    return First;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(3, new Node<int>(8, new Node<int>(5)));\n    Node<int> Copy = CopyChain(Head);\n    if (Copy != null) Copy.SetValue(100);\n    Console.WriteLine(Show(Head));\n    Console.WriteLine(Show(Copy));\n}",
         "given": "السلسلة `Head = [3,8,5]`. بعد النسخ نغيّر القيمة الأولى في النسخة إلى 100.",
         "out": "[3,8,5]\n[100,8,5]\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `CopyChain` مع `Head` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"3","next":2}]},
-{"l":3,"n":"الشرط `Head == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"ننشئ خلية جديدة قيمتها `3`. `First` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"3","next":2},{"id":4,"k":"node","v":"3","next":null}]},
-{"l":6,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}],["Last",{"t":"ref","id":4}]]}]},
-{"l":7,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}],["Last",{"t":"ref","id":4}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":8,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":10,"n":"ننشئ خلية جديدة قيمتها `8`. الخلية `Last` (قيمتها `3`) تشير الآن إلى الخلية التي قيمتها `8`.","o":0,"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"3","next":2},{"id":4,"k":"node","v":"3","next":5},{"id":5,"k":"node","v":"8","next":null}]},
-{"l":11,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":12,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":8,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":10,"n":"ننشئ خلية جديدة قيمتها `5`. الخلية `Last` (قيمتها `8`) تشير الآن إلى الخلية التي قيمتها `5`.","o":0,"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"3","next":2},{"id":4,"k":"node","v":"3","next":5},{"id":5,"k":"node","v":"8","next":6},{"id":6,"k":"node","v":"5","next":null}]},
-{"l":11,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}],["Last",{"t":"ref","id":6}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":12,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}],["Last",{"t":"ref","id":6}],["Pos",{"t":"null"}]]}]},
-{"l":8,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":14,"n":"العملية `CopyChain` تُعيد الخلية التي قيمتها `3`.","o":0},
-{"l":0,"n":"قيمة الخلية `Copy` تتغيّر من `3` إلى `100`. نطبع: `[3,8,5]`. نطبع: `[100,8,5]`. انتهى التنفيذ.","o":18,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Copy",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"3","next":2},{"id":4,"k":"node","v":"100","next":5},{"id":5,"k":"node","v":"8","next":6},{"id":6,"k":"node","v":"5","next":null}]}
-],
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CopyChain\` مع \`Head\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"3","next":2}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"ننشئ خلية جديدة قيمتها \`3\`. \`First\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"3","next":2},{"id":4,"k":"node","v":"3","next":null}]},
+{"l":6,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}],["Last",{"t":"ref","id":4}]]}]},
+{"l":7,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}],["Last",{"t":"ref","id":4}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":8,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":10,"n":"ننشئ خلية جديدة قيمتها \`8\`. الخلية \`Last\` (قيمتها \`3\`) تشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"3","next":2},{"id":4,"k":"node","v":"3","next":5},{"id":5,"k":"node","v":"8","next":null}]},
+{"l":11,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":12,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}],["Last",{"t":"ref","id":5}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":8,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":10,"n":"ننشئ خلية جديدة قيمتها \`5\`. الخلية \`Last\` (قيمتها \`8\`) تشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"3","next":2},{"id":4,"k":"node","v":"3","next":5},{"id":5,"k":"node","v":"8","next":6},{"id":6,"k":"node","v":"5","next":null}]},
+{"l":11,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}],["Last",{"t":"ref","id":6}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":12,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":3}],["First",{"t":"ref","id":4}],["Last",{"t":"ref","id":6}],["Pos",{"t":"null"}]]}]},
+{"l":8,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":14,"n":"العملية \`CopyChain\` تُعيد الخلية التي قيمتها \`3\`.","o":0},
+{"l":0,"n":"قيمة الخلية \`Copy\` تتغيّر من \`3\` إلى \`100\`. نطبع: \`[3,8,5]\`. نطبع: \`[100,8,5]\`. انتهى التنفيذ.","o":18,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Copy",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"3","next":2},{"id":4,"k":"node","v":"100","next":5},{"id":5,"k":"node","v":"8","next":6},{"id":6,"k":"node","v":"5","next":null}]}
+]`),
         "input": "`[3,8,5]`",
         "cases": [
          {
@@ -5423,28 +5755,28 @@ const m03: ContentModule = {
           "program": "public static Node<int> CopyChain(Node<int> Head)\n{\n    if (Head == null)\n        return null;\n    Node<int> First = new Node<int>(Head.GetValue());\n    Node<int> Last = First;\n    Node<int> Pos = Head.GetNext();\n    while (Pos != null)\n    {\n        Last.SetNext(new Node<int>(Pos.GetValue()));\n        Last = Last.GetNext();\n        Pos = Pos.GetNext();\n    }\n    return First;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(6);\n    Node<int> Copy = CopyChain(Head);\n    if (Copy != null) Copy.SetValue(100);\n    Console.WriteLine(Show(Head));\n    Console.WriteLine(Show(Copy));\n}",
           "given": "سلسلة فيها خلية واحدة `[6]`: لا تعمل الحلقة أبدًا.",
           "out": "[6]\n[100]\n",
-          "steps": [
-{"l":1,"n":"تبدأ العملية `CopyChain` مع `Head` = الخلية التي قيمتها `6`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"node","v":"6","next":null}]},
-{"l":3,"n":"الشرط `Head == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"ننشئ خلية جديدة قيمتها `6`. `First` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":1}],["First",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"6","next":null}]},
-{"l":6,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `6`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":1}],["First",{"t":"ref","id":2}],["Last",{"t":"ref","id":2}]]}]},
-{"l":7,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":1}],["First",{"t":"ref","id":2}],["Last",{"t":"ref","id":2}],["Pos",{"t":"null"}]]}]},
-{"l":8,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":14,"n":"العملية `CopyChain` تُعيد الخلية التي قيمتها `6`.","o":0},
-{"l":0,"n":"قيمة الخلية `Copy` تتغيّر من `6` إلى `100`. نطبع: `[6]`. نطبع: `[100]`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Copy",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"100","next":null}]}
-]
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CopyChain\` مع \`Head\` = الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"node","v":"6","next":null}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"ننشئ خلية جديدة قيمتها \`6\`. \`First\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":1}],["First",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"6","next":null}]},
+{"l":6,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":1}],["First",{"t":"ref","id":2}],["Last",{"t":"ref","id":2}]]}]},
+{"l":7,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"CopyChain","vars":[["Head",{"t":"ref","id":1}],["First",{"t":"ref","id":2}],["Last",{"t":"ref","id":2}],["Pos",{"t":"null"}]]}]},
+{"l":8,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":14,"n":"العملية \`CopyChain\` تُعيد الخلية التي قيمتها \`6\`.","o":0},
+{"l":0,"n":"قيمة الخلية \`Copy\` تتغيّر من \`6\` إلى \`100\`. نطبع: \`[6]\`. نطبع: \`[100]\`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}],["Copy",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"100","next":null}]}
+]`)
          },
          {
           "label": "سلسلة فارغة",
           "program": "public static Node<int> CopyChain(Node<int> Head)\n{\n    if (Head == null)\n        return null;\n    Node<int> First = new Node<int>(Head.GetValue());\n    Node<int> Last = First;\n    Node<int> Pos = Head.GetNext();\n    while (Pos != null)\n    {\n        Last.SetNext(new Node<int>(Pos.GetValue()));\n        Last = Last.GetNext();\n        Pos = Pos.GetNext();\n    }\n    return First;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = null;\n    Node<int> Copy = CopyChain(Head);\n    if (Copy != null) Copy.SetValue(100);\n    Console.WriteLine(Show(Head));\n    Console.WriteLine(Show(Copy));\n}",
           "given": "`Head = null`: النسخة هي `null`.",
           "out": "[]\n[]\n",
-          "steps": [
-{"l":1,"n":"تبدأ العملية `CopyChain` مع `Head` = `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]},{"name":"CopyChain","vars":[["Head",{"t":"null"}]]}],"h":[]},
-{"l":3,"n":"الشرط `Head == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `CopyChain` تُعيد `null`.","o":0},
-{"l":0,"n":"نطبع: `[]`. نطبع: `[]`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"null"}],["Copy",{"t":"null"}]]}]}
-]
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CopyChain\` مع \`Head\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]},{"name":"CopyChain","vars":[["Head",{"t":"null"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`Head == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`CopyChain\` تُعيد \`null\`.","o":0},
+{"l":0,"n":"نطبع: \`[]\`. نطبع: \`[]\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"null"}],["Copy",{"t":"null"}]]}]}
+]`)
          }
         ]
        },
@@ -5555,14 +5887,14 @@ const m03: ContentModule = {
         "code": "public static void Main()\n{\n    Node<int> Head = new Node<int>(5, new Node<int>(8, new Node<int>(6)));\n    Node<int> Added = new Node<int>(7);\n    Head.SetNext(Added);\n    Added.SetNext(Head.GetNext());\n}",
         "program": "public static void Main()\n{\n    Node<int> Head = new Node<int>(5, new Node<int>(8, new Node<int>(6)));\n    Node<int> Added = new Node<int>(7);\n    Head.SetNext(Added);\n    Added.SetNext(Head.GetNext());\n}",
         "out": "",
-        "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `6`. ننشئ خلية جديدة قيمتها `8`، تشير إلى الخلية التي قيمتها `6`. ننشئ خلية جديدة قيمتها `5`، تشير إلى الخلية التي قيمتها `8`. `Head` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2}]},
-{"l":4,"n":"ننشئ خلية جديدة قيمتها `7`. `Added` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Added",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"7","next":null}]},
-{"l":5,"n":"الخلية `Head` (قيمتها `5`) تشير الآن إلى الخلية التي قيمتها `7`.","o":0,"h":[{"id":3,"k":"node","v":"5","next":4},{"id":4,"k":"node","v":"7","next":null}]},
-{"l":6,"n":"الخلية `Added` (قيمتها `7`) تشير الآن إلى الخلية التي قيمتها `7`.","o":0,"h":[{"id":3,"k":"node","v":"5","next":4},{"id":4,"k":"node","v":"7","next":4}]},
+        "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`6\`. ننشئ خلية جديدة قيمتها \`8\`، تشير إلى الخلية التي قيمتها \`6\`. ننشئ خلية جديدة قيمتها \`5\`، تشير إلى الخلية التي قيمتها \`8\`. \`Head\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2}]},
+{"l":4,"n":"ننشئ خلية جديدة قيمتها \`7\`. \`Added\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Added",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"7","next":null}]},
+{"l":5,"n":"الخلية \`Head\` (قيمتها \`5\`) تشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"h":[{"id":3,"k":"node","v":"5","next":4},{"id":4,"k":"node","v":"7","next":null}]},
+{"l":6,"n":"الخلية \`Added\` (قيمتها \`7\`) تشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"h":[{"id":3,"k":"node","v":"5","next":4},{"id":4,"k":"node","v":"7","next":4}]},
 {"l":7,"n":"ينتهي البرنامج.","o":0}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (6 خطوة)."
@@ -5585,14 +5917,14 @@ const m03: ContentModule = {
         "code": "public static void Main()\n{\n    Node<int> Head = new Node<int>(5, new Node<int>(8, new Node<int>(6)));\n    Node<int> Added = new Node<int>(7);\n    Added.SetNext(Head.GetNext());\n    Head.SetNext(Added);\n}",
         "program": "public static void Main()\n{\n    Node<int> Head = new Node<int>(5, new Node<int>(8, new Node<int>(6)));\n    Node<int> Added = new Node<int>(7);\n    Added.SetNext(Head.GetNext());\n    Head.SetNext(Added);\n}",
         "out": "",
-        "steps": [
-{"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `6`. ننشئ خلية جديدة قيمتها `8`، تشير إلى الخلية التي قيمتها `6`. ننشئ خلية جديدة قيمتها `5`، تشير إلى الخلية التي قيمتها `8`. `Head` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2}]},
-{"l":4,"n":"ننشئ خلية جديدة قيمتها `7`. `Added` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Added",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"7","next":null}]},
-{"l":5,"n":"الخلية `Added` (قيمتها `7`) تشير الآن إلى الخلية التي قيمتها `8`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"7","next":2}]},
-{"l":6,"n":"الخلية `Head` (قيمتها `5`) تشير الآن إلى الخلية التي قيمتها `7`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":4},{"id":4,"k":"node","v":"7","next":2}]},
+        "steps": JSON.parse(`[
+{"l":1,"n":"يبدأ البرنامج من العملية \`Main\`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`6\`. ننشئ خلية جديدة قيمتها \`8\`، تشير إلى الخلية التي قيمتها \`6\`. ننشئ خلية جديدة قيمتها \`5\`، تشير إلى الخلية التي قيمتها \`8\`. \`Head\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2}]},
+{"l":4,"n":"ننشئ خلية جديدة قيمتها \`7\`. \`Added\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Added",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"7","next":null}]},
+{"l":5,"n":"الخلية \`Added\` (قيمتها \`7\`) تشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"7","next":2}]},
+{"l":6,"n":"الخلية \`Head\` (قيمتها \`5\`) تشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":4},{"id":4,"k":"node","v":"7","next":2}]},
 {"l":7,"n":"ينتهي البرنامج.","o":0}
-]
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (6 خطوة)."
@@ -5728,29 +6060,29 @@ const m03: ContentModule = {
         "program": "public static Node<int> Reverse(Node<int> Head)\n{\n    Node<int> Done = null;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Node<int> Next = Pos.GetNext();\n        Pos.SetNext(Done);\n        Done = Pos;\n        Pos = Next;\n    }\n    return Done;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(5, new Node<int>(9)));\n    Console.WriteLine(Show(Reverse(Head)));\n}",
         "given": "السلسلة `Head = [2,5,9]`.",
         "out": "[9,5,2]\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `Reverse` مع `Head` = الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"2","next":2}]},
-{"l":3,"n":"`Done` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"null"}]]}]},
-{"l":4,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"null"}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"`Next` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"null"}],["Pos",{"t":"ref","id":3}],["Next",{"t":"ref","id":2}]]}]},
-{"l":8,"n":"الخلية `Pos` (قيمتها `2`) تشير الآن إلى `null`.","o":0,"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"2","next":null}]},
-{"l":9,"n":"`Done` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["Next",{"t":"ref","id":2}]]}]},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["Next",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":7,"n":"`Next` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["Next",{"t":"ref","id":1}]]}]},
-{"l":8,"n":"الخلية `Pos` (قيمتها `5`) تشير الآن إلى الخلية التي قيمتها `2`.","o":0,"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"5","next":3},{"id":3,"k":"node","v":"2","next":null}]},
-{"l":9,"n":"`Done` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":2}],["Pos",{"t":"ref","id":2}],["Next",{"t":"ref","id":1}]]}]},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":2}],["Pos",{"t":"ref","id":1}],["Next",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":2}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":7,"n":"`Next` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":2}],["Pos",{"t":"ref","id":1}],["Next",{"t":"null"}]]}]},
-{"l":8,"n":"الخلية `Pos` (قيمتها `9`) تشير الآن إلى الخلية التي قيمتها `5`.","o":0,"h":[{"id":1,"k":"node","v":"9","next":2},{"id":2,"k":"node","v":"5","next":3},{"id":3,"k":"node","v":"2","next":null}]},
-{"l":9,"n":"`Done` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":1}],["Pos",{"t":"ref","id":1}],["Next",{"t":"null"}]]}]},
-{"l":10,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":1}],["Pos",{"t":"null"}],["Next",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":1}],["Pos",{"t":"null"}]]}]},
-{"l":12,"n":"العملية `Reverse` تُعيد الخلية التي قيمتها `9`.","o":0},
-{"l":0,"n":"نطبع: `[9,5,2]`. انتهى التنفيذ.","o":8,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":3,"k":"node","v":"2","next":null}]}
-],
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Reverse\` مع \`Head\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"2","next":2}]},
+{"l":3,"n":"\`Done\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"null"}]]}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"null"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"\`Next\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"null"}],["Pos",{"t":"ref","id":3}],["Next",{"t":"ref","id":2}]]}]},
+{"l":8,"n":"الخلية \`Pos\` (قيمتها \`2\`) تشير الآن إلى \`null\`.","o":0,"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"2","next":null}]},
+{"l":9,"n":"\`Done\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":3}],["Pos",{"t":"ref","id":3}],["Next",{"t":"ref","id":2}]]}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["Next",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":7,"n":"\`Next\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}],["Next",{"t":"ref","id":1}]]}]},
+{"l":8,"n":"الخلية \`Pos\` (قيمتها \`5\`) تشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"5","next":3},{"id":3,"k":"node","v":"2","next":null}]},
+{"l":9,"n":"\`Done\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":2}],["Pos",{"t":"ref","id":2}],["Next",{"t":"ref","id":1}]]}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":2}],["Pos",{"t":"ref","id":1}],["Next",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":2}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":7,"n":"\`Next\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":2}],["Pos",{"t":"ref","id":1}],["Next",{"t":"null"}]]}]},
+{"l":8,"n":"الخلية \`Pos\` (قيمتها \`9\`) تشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"h":[{"id":1,"k":"node","v":"9","next":2},{"id":2,"k":"node","v":"5","next":3},{"id":3,"k":"node","v":"2","next":null}]},
+{"l":9,"n":"\`Done\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":1}],["Pos",{"t":"ref","id":1}],["Next",{"t":"null"}]]}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":1}],["Pos",{"t":"null"}],["Next",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":3}],["Done",{"t":"ref","id":1}],["Pos",{"t":"null"}]]}]},
+{"l":12,"n":"العملية \`Reverse\` تُعيد الخلية التي قيمتها \`9\`.","o":0},
+{"l":0,"n":"نطبع: \`[9,5,2]\`. انتهى التنفيذ.","o":8,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":3,"k":"node","v":"2","next":null}]}
+]`),
         "input": "`[2,5,9]`",
         "cases": [
          {
@@ -5758,33 +6090,33 @@ const m03: ContentModule = {
           "program": "public static Node<int> Reverse(Node<int> Head)\n{\n    Node<int> Done = null;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Node<int> Next = Pos.GetNext();\n        Pos.SetNext(Done);\n        Done = Pos;\n        Pos = Next;\n    }\n    return Done;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(4);\n    Console.WriteLine(Show(Reverse(Head)));\n}",
           "given": "سلسلة فيها خلية واحدة.",
           "out": "[4]\n",
-          "steps": [
-{"l":1,"n":"تبدأ العملية `Reverse` مع `Head` = الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"node","v":"4","next":null}]},
-{"l":3,"n":"`Done` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}],["Done",{"t":"null"}]]}]},
-{"l":4,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}],["Done",{"t":"null"}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"`Next` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}],["Done",{"t":"null"}],["Pos",{"t":"ref","id":1}],["Next",{"t":"null"}]]}]},
-{"l":8,"n":"الخلية `Pos` (قيمتها `4`) تشير الآن إلى `null`.","o":0},
-{"l":9,"n":"`Done` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}],["Done",{"t":"ref","id":1}],["Pos",{"t":"ref","id":1}],["Next",{"t":"null"}]]}]},
-{"l":10,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}],["Done",{"t":"ref","id":1}],["Pos",{"t":"null"}],["Next",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}],["Done",{"t":"ref","id":1}],["Pos",{"t":"null"}]]}]},
-{"l":12,"n":"العملية `Reverse` تُعيد الخلية التي قيمتها `4`.","o":0},
-{"l":0,"n":"نطبع: `[4]`. انتهى التنفيذ.","o":4,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]}]}
-]
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Reverse\` مع \`Head\` = الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"node","v":"4","next":null}]},
+{"l":3,"n":"\`Done\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}],["Done",{"t":"null"}]]}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}],["Done",{"t":"null"}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"\`Next\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}],["Done",{"t":"null"}],["Pos",{"t":"ref","id":1}],["Next",{"t":"null"}]]}]},
+{"l":8,"n":"الخلية \`Pos\` (قيمتها \`4\`) تشير الآن إلى \`null\`.","o":0},
+{"l":9,"n":"\`Done\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}],["Done",{"t":"ref","id":1}],["Pos",{"t":"ref","id":1}],["Next",{"t":"null"}]]}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}],["Done",{"t":"ref","id":1}],["Pos",{"t":"null"}],["Next",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"Reverse","vars":[["Head",{"t":"ref","id":1}],["Done",{"t":"ref","id":1}],["Pos",{"t":"null"}]]}]},
+{"l":12,"n":"العملية \`Reverse\` تُعيد الخلية التي قيمتها \`4\`.","o":0},
+{"l":0,"n":"نطبع: \`[4]\`. انتهى التنفيذ.","o":4,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]}]}
+]`)
          },
          {
           "label": "سلسلة فارغة",
           "program": "public static Node<int> Reverse(Node<int> Head)\n{\n    Node<int> Done = null;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Node<int> Next = Pos.GetNext();\n        Pos.SetNext(Done);\n        Done = Pos;\n        Pos = Next;\n    }\n    return Done;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = null;\n    Console.WriteLine(Show(Reverse(Head)));\n}",
           "given": "`Head = null`.",
           "out": "[]\n",
-          "steps": [
-{"l":1,"n":"تبدأ العملية `Reverse` مع `Head` = `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]},{"name":"Reverse","vars":[["Head",{"t":"null"}]]}],"h":[]},
-{"l":3,"n":"`Done` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]},{"name":"Reverse","vars":[["Head",{"t":"null"}],["Done",{"t":"null"}]]}]},
-{"l":4,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]},{"name":"Reverse","vars":[["Head",{"t":"null"}],["Done",{"t":"null"}],["Pos",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":12,"n":"العملية `Reverse` تُعيد `null`.","o":0},
-{"l":0,"n":"نطبع: `[]`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]}]}
-]
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Reverse\` مع \`Head\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]},{"name":"Reverse","vars":[["Head",{"t":"null"}]]}],"h":[]},
+{"l":3,"n":"\`Done\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]},{"name":"Reverse","vars":[["Head",{"t":"null"}],["Done",{"t":"null"}]]}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]},{"name":"Reverse","vars":[["Head",{"t":"null"}],["Done",{"t":"null"}],["Pos",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":12,"n":"العملية \`Reverse\` تُعيد \`null\`.","o":0},
+{"l":0,"n":"نطبع: \`[]\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]}]}
+]`)
          }
         ]
        },
@@ -5935,7 +6267,7 @@ const m03: ContentModule = {
        "type": "text",
        "spans": [
         {
-         "text": "صفّان من الأوراق المرتّبة أمامك. في كل مرة تأخذ الورقة الأصغر بين الورقتين العلويّتين. حين ينتهي أحد الصفّين، تضيف ما بقي من الآخر كما هو."
+         "text": "كومتان من الأوراق المرتّبة أمامك، والأصغر فوق. في كل مرة تأخذ الورقة الأصغر بين الورقتين العلويّتين. حين تنتهي إحدى الكومتين، تضيف ما بقي من الأخرى كما هو."
         }
        ],
        "origin": "teacher-enrichment"
@@ -5957,36 +6289,36 @@ const m03: ContentModule = {
         "program": "public static Node<int> Merge(Node<int> A, Node<int> B)\n{\n    Node<int> Start = new Node<int>(0);\n    Node<int> Last = Start;\n    while (A != null && B != null)\n    {\n        if (A.GetValue() <= B.GetValue())\n        {\n            Last.SetNext(A);\n            A = A.GetNext();\n        }\n        else\n        {\n            Last.SetNext(B);\n            B = B.GetNext();\n        }\n        Last = Last.GetNext();\n    }\n    if (A != null)\n        Last.SetNext(A);\n    else\n        Last.SetNext(B);\n    return Start.GetNext();\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> A = new Node<int>(2, new Node<int>(6));\n    Node<int> B = new Node<int>(3, new Node<int>(4, new Node<int>(9)));\n    Console.WriteLine(Show(Merge(A, B)));\n}",
         "given": "سلسلتان مرتّبتان تصاعديًا: `A = [2,6]` و`B = [3,4,9]`.",
         "out": "[2,3,4,6,9]\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `Merge` مع `A` = الخلية التي قيمتها `2`، `B` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"3","next":4}]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `0`. `Start` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}],["Start",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"0","next":null}]},
-{"l":4,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":6}]]}]},
-{"l":5,"n":"الشرط `A != null && B != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `A.GetValue() <= B.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"الخلية `Last` (قيمتها `0`) تشير الآن إلى الخلية التي قيمتها `2`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"0","next":2}]},
-{"l":10,"n":"`A` يشير الآن إلى الخلية التي قيمتها `6`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":5}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":6}]]}]},
-{"l":17,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":5}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"الشرط `A != null && B != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `A.GetValue() <= B.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":14,"n":"الخلية `Last` (قيمتها `2`) تشير الآن إلى الخلية التي قيمتها `3`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"2","next":5},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"0","next":2}]},
-{"l":15,"n":"`B` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":4}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":2}]]}]},
-{"l":17,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":4}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":5}]]}]},
-{"l":5,"n":"الشرط `A != null && B != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `A.GetValue() <= B.GetValue()` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":14,"n":"الخلية `Last` (قيمتها `3`) تشير الآن إلى الخلية التي قيمتها `4`.","o":0},
-{"l":15,"n":"`B` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":5}]]}]},
-{"l":17,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":4}]]}]},
-{"l":5,"n":"الشرط `A != null && B != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `A.GetValue() <= B.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"الخلية `Last` (قيمتها `4`) تشير الآن إلى الخلية التي قيمتها `6`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"2","next":5},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":1},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"0","next":2}]},
-{"l":10,"n":"`A` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":4}]]}]},
-{"l":17,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `6`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `A != null && B != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":19,"n":"الشرط `A != null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":22,"n":"الخلية `Last` (قيمتها `6`) تشير الآن إلى الخلية التي قيمتها `9`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":3},{"id":2,"k":"node","v":"2","next":5},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":1},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"0","next":2}]},
-{"l":23,"n":"العملية `Merge` تُعيد الخلية التي قيمتها `2`.","o":0},
-{"l":0,"n":"نطبع: `[2,3,4,6,9]`. انتهى التنفيذ.","o":12,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"6","next":3},{"id":2,"k":"node","v":"2","next":5},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":1},{"id":5,"k":"node","v":"3","next":4}]}
-],
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Merge\` مع \`A\` = الخلية التي قيمتها \`2\`، \`B\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"3","next":4}]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`0\`. \`Start\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}],["Start",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"0","next":null}]},
+{"l":4,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":6}]]}]},
+{"l":5,"n":"الشرط \`A != null && B != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`A.GetValue() <= B.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"الخلية \`Last\` (قيمتها \`0\`) تشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"0","next":2}]},
+{"l":10,"n":"\`A\` يشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":5}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":6}]]}]},
+{"l":17,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":5}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`A != null && B != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`A.GetValue() <= B.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":14,"n":"الخلية \`Last\` (قيمتها \`2\`) تشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"2","next":5},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"0","next":2}]},
+{"l":15,"n":"\`B\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":4}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":2}]]}]},
+{"l":17,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":4}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":5}]]}]},
+{"l":5,"n":"الشرط \`A != null && B != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`A.GetValue() <= B.GetValue()\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":14,"n":"الخلية \`Last\` (قيمتها \`3\`) تشير الآن إلى الخلية التي قيمتها \`4\`.","o":0},
+{"l":15,"n":"\`B\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":5}]]}]},
+{"l":17,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":4}]]}]},
+{"l":5,"n":"الشرط \`A != null && B != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`A.GetValue() <= B.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"الخلية \`Last\` (قيمتها \`4\`) تشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"2","next":5},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":1},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"0","next":2}]},
+{"l":10,"n":"\`A\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":4}]]}]},
+{"l":17,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":6}],["Last",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`A != null && B != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":19,"n":"الشرط \`A != null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":22,"n":"الخلية \`Last\` (قيمتها \`6\`) تشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":3},{"id":2,"k":"node","v":"2","next":5},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":1},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"0","next":2}]},
+{"l":23,"n":"العملية \`Merge\` تُعيد الخلية التي قيمتها \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`[2,3,4,6,9]\`. انتهى التنفيذ.","o":12,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"6","next":3},{"id":2,"k":"node","v":"2","next":5},{"id":3,"k":"node","v":"9","next":null},{"id":4,"k":"node","v":"4","next":1},{"id":5,"k":"node","v":"3","next":4}]}
+]`),
         "input": "`[2,6]` و`[3,4,9]`",
         "cases": [
          {
@@ -5994,42 +6326,42 @@ const m03: ContentModule = {
           "program": "public static Node<int> Merge(Node<int> A, Node<int> B)\n{\n    Node<int> Start = new Node<int>(0);\n    Node<int> Last = Start;\n    while (A != null && B != null)\n    {\n        if (A.GetValue() <= B.GetValue())\n        {\n            Last.SetNext(A);\n            A = A.GetNext();\n        }\n        else\n        {\n            Last.SetNext(B);\n            B = B.GetNext();\n        }\n        Last = Last.GetNext();\n    }\n    if (A != null)\n        Last.SetNext(A);\n    else\n        Last.SetNext(B);\n    return Start.GetNext();\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> A = null;\n    Node<int> B = new Node<int>(1, new Node<int>(5));\n    Console.WriteLine(Show(Merge(A, B)));\n}",
           "given": "`A = null` و`B = [1,5]`.",
           "out": "[1,5]\n",
-          "steps": [
-{"l":1,"n":"تبدأ العملية `Merge` مع `A` = `null`، `B` = الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"1","next":1}]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `0`. `Start` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}],["Start",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"1","next":1},{"id":3,"k":"node","v":"0","next":null}]},
-{"l":4,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}],["Start",{"t":"ref","id":3}],["Last",{"t":"ref","id":3}]]}]},
-{"l":5,"n":"الشرط `A != null && B != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":19,"n":"الشرط `A != null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":22,"n":"الخلية `Last` (قيمتها `0`) تشير الآن إلى الخلية التي قيمتها `1`.","o":0,"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"1","next":1},{"id":3,"k":"node","v":"0","next":2}]},
-{"l":23,"n":"العملية `Merge` تُعيد الخلية التي قيمتها `1`.","o":0},
-{"l":0,"n":"نطبع: `[1,5]`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"1","next":1}]}
-]
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Merge\` مع \`A\` = \`null\`، \`B\` = الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"1","next":1}]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`0\`. \`Start\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}],["Start",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"1","next":1},{"id":3,"k":"node","v":"0","next":null}]},
+{"l":4,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}],["Start",{"t":"ref","id":3}],["Last",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"الشرط \`A != null && B != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":19,"n":"الشرط \`A != null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":22,"n":"الخلية \`Last\` (قيمتها \`0\`) تشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"1","next":1},{"id":3,"k":"node","v":"0","next":2}]},
+{"l":23,"n":"العملية \`Merge\` تُعيد الخلية التي قيمتها \`1\`.","o":0},
+{"l":0,"n":"نطبع: \`[1,5]\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"1","next":1}]}
+]`)
          },
          {
           "label": "قيم متساوية",
           "program": "public static Node<int> Merge(Node<int> A, Node<int> B)\n{\n    Node<int> Start = new Node<int>(0);\n    Node<int> Last = Start;\n    while (A != null && B != null)\n    {\n        if (A.GetValue() <= B.GetValue())\n        {\n            Last.SetNext(A);\n            A = A.GetNext();\n        }\n        else\n        {\n            Last.SetNext(B);\n            B = B.GetNext();\n        }\n        Last = Last.GetNext();\n    }\n    if (A != null)\n        Last.SetNext(A);\n    else\n        Last.SetNext(B);\n    return Start.GetNext();\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> A = new Node<int>(3, new Node<int>(3));\n    Node<int> B = new Node<int>(3);\n    Console.WriteLine(Show(Merge(A, B)));\n}",
           "given": "`A = [3,3]` و`B = [3]`: عند التساوي نأخذ من `A`.",
           "out": "[3,3,3]\n",
-          "steps": [
-{"l":1,"n":"تبدأ العملية `Merge` مع `A` = الخلية التي قيمتها `3`، `B` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"3","next":null}]},
-{"l":3,"n":"ننشئ خلية جديدة قيمتها `0`. `Start` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"3","next":null},{"id":4,"k":"node","v":"0","next":null}]},
-{"l":4,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `0`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":4}],["Last",{"t":"ref","id":4}]]}]},
-{"l":5,"n":"الشرط `A != null && B != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `A.GetValue() <= B.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"الخلية `Last` (قيمتها `0`) تشير الآن إلى الخلية التي قيمتها `3`.","o":0,"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"3","next":null},{"id":4,"k":"node","v":"0","next":2}]},
-{"l":10,"n":"`A` يشير الآن إلى الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":4}],["Last",{"t":"ref","id":4}]]}]},
-{"l":17,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":4}],["Last",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"الشرط `A != null && B != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `A.GetValue() <= B.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"الخلية `Last` (قيمتها `3`) تشير الآن إلى الخلية التي قيمتها `3`.","o":0},
-{"l":10,"n":"`A` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":4}],["Last",{"t":"ref","id":2}]]}]},
-{"l":17,"n":"`Last` يشير الآن إلى الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":4}],["Last",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `A != null && B != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":19,"n":"الشرط `A != null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":22,"n":"الخلية `Last` (قيمتها `3`) تشير الآن إلى الخلية التي قيمتها `3`.","o":0,"h":[{"id":1,"k":"node","v":"3","next":3},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"3","next":null},{"id":4,"k":"node","v":"0","next":2}]},
-{"l":23,"n":"العملية `Merge` تُعيد الخلية التي قيمتها `3`.","o":0},
-{"l":0,"n":"نطبع: `[3,3,3]`. انتهى التنفيذ.","o":8,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"3","next":3},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"3","next":null}]}
-]
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Merge\` مع \`A\` = الخلية التي قيمتها \`3\`، \`B\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"3","next":null}]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`0\`. \`Start\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"3","next":null},{"id":4,"k":"node","v":"0","next":null}]},
+{"l":4,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`0\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":4}],["Last",{"t":"ref","id":4}]]}]},
+{"l":5,"n":"الشرط \`A != null && B != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`A.GetValue() <= B.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"الخلية \`Last\` (قيمتها \`0\`) تشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"3","next":null},{"id":4,"k":"node","v":"0","next":2}]},
+{"l":10,"n":"\`A\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":4}],["Last",{"t":"ref","id":4}]]}]},
+{"l":17,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"ref","id":1}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":4}],["Last",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`A != null && B != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`A.GetValue() <= B.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"الخلية \`Last\` (قيمتها \`3\`) تشير الآن إلى الخلية التي قيمتها \`3\`.","o":0},
+{"l":10,"n":"\`A\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":4}],["Last",{"t":"ref","id":2}]]}]},
+{"l":17,"n":"\`Last\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]},{"name":"Merge","vars":[["A",{"t":"null"}],["B",{"t":"ref","id":3}],["Start",{"t":"ref","id":4}],["Last",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`A != null && B != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":19,"n":"الشرط \`A != null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":22,"n":"الخلية \`Last\` (قيمتها \`3\`) تشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"h":[{"id":1,"k":"node","v":"3","next":3},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"3","next":null},{"id":4,"k":"node","v":"0","next":2}]},
+{"l":23,"n":"العملية \`Merge\` تُعيد الخلية التي قيمتها \`3\`.","o":0},
+{"l":0,"n":"نطبع: \`[3,3,3]\`. انتهى التنفيذ.","o":8,"f":[{"name":"Main","vars":[["A",{"t":"ref","id":2}],["B",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"3","next":3},{"id":2,"k":"node","v":"3","next":1},{"id":3,"k":"node","v":"3","next":null}]}
+]`)
          }
         ]
        },
@@ -6092,9 +6424,1320 @@ const m03: ContentModule = {
    ]
   },
   {
+   "id": "899271d-m03-l91",
+   "title": "الرأس والخلية المجاورة",
+   "order": 8,
+   "pages": [
+    {
+     "id": "899271d-m03-l91-p91",
+     "title": "متى تعيد العملية رأسًا جديدًا؟",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 105,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الثالث «سلاسل الخلايا المترابطة»"
+     },
+     "learningObjective": "أن تعرف متى يتغيّر رأس السلسلة، وأن تُدخل خلية في البداية وتحذف خلية من أي مكان.",
+     "keywords": [
+      "رأس السلسلة",
+      "AddFirst",
+      "DeleteValue",
+      "إدخال في البداية",
+      "حذف الخلية الأولى"
+     ],
+     "blocks": [
+      {
+       "id": "m03-l91-p91-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "العملية تتلقّى نسخة من المؤشّر",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p91-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "كتبت عنوان بيت على ورقتين. إذا غيّرت العنوان في ورقة، لم تتغيّر الورقة الأخرى. كذلك البارامتر "
+        },
+        {
+         "text": "Head",
+         "dir": "ltr"
+        },
+        {
+         "text": ": هو متغيّر جديد يشير إلى الخلية الأولى نفسها. تغيير "
+        },
+        {
+         "text": "خلية",
+         "style": "strong"
+        },
+        {
+         "text": " يراه من استدعى العملية، أمّا تغيير "
+        },
+        {
+         "text": "المتغيّر",
+         "style": "strong"
+        },
+        {
+         "text": " نفسه فلا يراه."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p91-b03",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "خطأ: \u2066AddFirst\u2069 لا تعيد شيئًا",
+       "description": "بُنيت الخلية 3، لكن حين انتهت العملية ضاع المؤشّر إليها. السلسلة المطبوعة هي القديمة.",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static void AddFirst(Node<int> Head, int N)\n{\n    Head = new Node<int>(N, Head);\n}",
+        "program": "public static void AddFirst(Node<int> Head, int N)\n{\n    Head = new Node<int>(N, Head);\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(5, new Node<int>(8));\n    AddFirst(Head, 3);\n    Console.WriteLine(Show(Head));\n}",
+        "given": "السلسلة `Head = [5,8]`، والاستدعاء `AddFirst(Head, 3)`.",
+        "out": "[5,8]\n",
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`AddFirst\` مع \`Head\` = الخلية التي قيمتها \`5\`، \`N = 3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":2}]]},{"name":"AddFirst","vars":[["Head",{"t":"ref","id":2}],["N",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"node","v":"8","next":null},{"id":2,"k":"node","v":"5","next":1}]},
+{"l":3,"n":"ننشئ خلية جديدة قيمتها \`3\`، تشير إلى الخلية التي قيمتها \`5\`. \`Head\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":2}]]},{"name":"AddFirst","vars":[["Head",{"t":"ref","id":3}],["N",{"t":"v","s":"3"}]]}],"h":[{"id":1,"k":"node","v":"8","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"3","next":2}]},
+{"l":4,"n":"تنتهي العملية \`AddFirst\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[5,8]\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"8","next":null},{"id":2,"k":"node","v":"5","next":1}]}
+]`)
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (4 خطوة)؛ ناتج البرنامج: [5,8]."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p91-b04",
+       "type": "text",
+       "spans": [
+        {
+         "text": "الحل: العملية "
+        },
+        {
+         "text": "تعيد",
+         "style": "strong"
+        },
+        {
+         "text": " الرأس الجديد، ومن يستدعيها يحفظه."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p91-b05",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static Node<int> AddFirst(Node<int> Head, int N)\n{\n    return new Node<int>(N, Head);\n}\n\n// الاستدعاء:\n// Head = AddFirst(Head, 3);",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p91-b06",
+       "type": "heading",
+       "level": 2,
+       "text": "حذف أول ظهور لقيمة، أينما كانت",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p91-b07",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "\u2066DeleteValue\u2069 على \u2066[5,8,6]\u2069",
+       "description": "للخلية الأولى حالة خاصة: لا خلية قبلها، فنعيد الخلية الثانية رأسًا جديدًا.",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static Node<int> DeleteValue(Node<int> Head, int Num)\n{\n    if (Head == null)\n        return null;\n    if (Head.GetValue() == Num)\n        return Head.GetNext();\n    Node<int> Pos = Head;\n    while (Pos.HasNext() && Pos.GetNext().GetValue() != Num)\n        Pos = Pos.GetNext();\n    if (Pos.HasNext())\n        Pos.SetNext(Pos.GetNext().GetNext());\n    return Head;\n}",
+        "program": "public static Node<int> DeleteValue(Node<int> Head, int Num)\n{\n    if (Head == null)\n        return null;\n    if (Head.GetValue() == Num)\n        return Head.GetNext();\n    Node<int> Pos = Head;\n    while (Pos.HasNext() && Pos.GetNext().GetValue() != Num)\n        Pos = Pos.GetNext();\n    if (Pos.HasNext())\n        Pos.SetNext(Pos.GetNext().GetNext());\n    return Head;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(5, new Node<int>(8, new Node<int>(6)));\n    Head = DeleteValue(Head, 8);\n    Console.WriteLine(Show(Head));\n}",
+        "given": "السلسلة `Head = [5,8,6]`، والاستدعاء `Head = DeleteValue(Head, 8);`.",
+        "out": "[5,6]\n",
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteValue\` مع \`Head\` = الخلية التي قيمتها \`5\`، \`Num = 8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"DeleteValue","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"8"}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Head.GetValue() == Num\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"DeleteValue","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"8"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":8,"n":"الشرط \`Pos.HasNext() && Pos.GetNext().GetValue() != Num\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":10,"n":"الشرط \`Pos.HasNext()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":11,"n":"الخلية \`Pos\` (قيمتها \`5\`) تشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"h":[{"id":1,"k":"node","v":"6","next":null},{"id":3,"k":"node","v":"5","next":1}]},
+{"l":12,"n":"العملية \`DeleteValue\` تُعيد الخلية التي قيمتها \`5\`.","o":0},
+{"l":0,"n":"نطبع: \`[5,6]\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`),
+        "input": "حذف 8 من الوسط",
+        "cases": [
+         {
+          "label": "حذف الأولى",
+          "program": "public static Node<int> DeleteValue(Node<int> Head, int Num)\n{\n    if (Head == null)\n        return null;\n    if (Head.GetValue() == Num)\n        return Head.GetNext();\n    Node<int> Pos = Head;\n    while (Pos.HasNext() && Pos.GetNext().GetValue() != Num)\n        Pos = Pos.GetNext();\n    if (Pos.HasNext())\n        Pos.SetNext(Pos.GetNext().GetNext());\n    return Head;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(5, new Node<int>(8, new Node<int>(6)));\n    Head = DeleteValue(Head, 5);\n    Console.WriteLine(Show(Head));\n}",
+          "given": "حذف 5: يتغيّر الرأس.",
+          "out": "[8,6]\n",
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteValue\` مع \`Head\` = الخلية التي قيمتها \`5\`، \`Num = 5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"DeleteValue","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Head.GetValue() == Num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":6,"n":"العملية \`DeleteValue\` تُعيد الخلية التي قيمتها \`8\`.","o":0},
+{"l":0,"n":"نطبع: \`[8,6]\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1}]}
+]`)
+         },
+         {
+          "label": "حذف الأخيرة",
+          "program": "public static Node<int> DeleteValue(Node<int> Head, int Num)\n{\n    if (Head == null)\n        return null;\n    if (Head.GetValue() == Num)\n        return Head.GetNext();\n    Node<int> Pos = Head;\n    while (Pos.HasNext() && Pos.GetNext().GetValue() != Num)\n        Pos = Pos.GetNext();\n    if (Pos.HasNext())\n        Pos.SetNext(Pos.GetNext().GetNext());\n    return Head;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(5, new Node<int>(8, new Node<int>(6)));\n    Head = DeleteValue(Head, 6);\n    Console.WriteLine(Show(Head));\n}",
+          "given": "حذف 6: الخلية 8 تصير الأخيرة.",
+          "out": "[5,8]\n",
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteValue\` مع \`Head\` = الخلية التي قيمتها \`5\`، \`Num = 6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"DeleteValue","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"6"}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Head.GetValue() == Num\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"DeleteValue","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"6"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":8,"n":"الشرط \`Pos.HasNext() && Pos.GetNext().GetValue() != Num\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"DeleteValue","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"6"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":8,"n":"الشرط \`Pos.HasNext() && Pos.GetNext().GetValue() != Num\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":10,"n":"الشرط \`Pos.HasNext()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":11,"n":"الخلية \`Pos\` (قيمتها \`8\`) تشير الآن إلى \`null\`.","o":0,"h":[{"id":2,"k":"node","v":"8","next":null},{"id":3,"k":"node","v":"5","next":2}]},
+{"l":12,"n":"العملية \`DeleteValue\` تُعيد الخلية التي قيمتها \`5\`.","o":0},
+{"l":0,"n":"نطبع: \`[5,8]\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`)
+         },
+         {
+          "label": "غير موجودة",
+          "program": "public static Node<int> DeleteValue(Node<int> Head, int Num)\n{\n    if (Head == null)\n        return null;\n    if (Head.GetValue() == Num)\n        return Head.GetNext();\n    Node<int> Pos = Head;\n    while (Pos.HasNext() && Pos.GetNext().GetValue() != Num)\n        Pos = Pos.GetNext();\n    if (Pos.HasNext())\n        Pos.SetNext(Pos.GetNext().GetNext());\n    return Head;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(5, new Node<int>(8, new Node<int>(6)));\n    Head = DeleteValue(Head, 9);\n    Console.WriteLine(Show(Head));\n}",
+          "given": "القيمة 9 غير موجودة: السلسلة لا تتغيّر.",
+          "out": "[5,8,6]\n",
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteValue\` مع \`Head\` = الخلية التي قيمتها \`5\`، \`Num = 9\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"DeleteValue","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"9"}]]}],"h":[{"id":1,"k":"node","v":"6","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`Head.GetValue() == Num\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"DeleteValue","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"9"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":8,"n":"الشرط \`Pos.HasNext() && Pos.GetNext().GetValue() != Num\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"DeleteValue","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"9"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":8,"n":"الشرط \`Pos.HasNext() && Pos.GetNext().GetValue() != Num\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"DeleteValue","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"9"}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":8,"n":"الشرط \`Pos.HasNext() && Pos.GetNext().GetValue() != Num\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":10,"n":"الشرط \`Pos.HasNext()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":12,"n":"العملية \`DeleteValue\` تُعيد الخلية التي قيمتها \`5\`.","o":0},
+{"l":0,"n":"نطبع: \`[5,8,6]\`. انتهى التنفيذ.","o":8,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]}]}
+]`)
+         },
+         {
+          "label": "سلسلة فارغة",
+          "program": "public static Node<int> DeleteValue(Node<int> Head, int Num)\n{\n    if (Head == null)\n        return null;\n    if (Head.GetValue() == Num)\n        return Head.GetNext();\n    Node<int> Pos = Head;\n    while (Pos.HasNext() && Pos.GetNext().GetValue() != Num)\n        Pos = Pos.GetNext();\n    if (Pos.HasNext())\n        Pos.SetNext(Pos.GetNext().GetNext());\n    return Head;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = null;\n    Head = DeleteValue(Head, 9);\n    Console.WriteLine(Show(Head));\n}",
+          "given": "`Head = null`: لا شيء لنحذفه.",
+          "out": "[]\n",
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteValue\` مع \`Head\` = \`null\`، \`Num = 9\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]},{"name":"DeleteValue","vars":[["Head",{"t":"null"}],["Num",{"t":"v","s":"9"}]]}],"h":[]},
+{"l":3,"n":"الشرط \`Head == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`DeleteValue\` تُعيد \`null\`.","o":0},
+{"l":0,"n":"نطبع: \`[]\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]}]}
+]`)
+         }
+        ]
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (9 خطوة)؛ ناتج البرنامج: [5,6]."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p91-b08",
+       "type": "table",
+       "caption": "القاعدة: إذا كان الرأس قد يتغيّر، فالعملية تعيده",
+       "headers": [
+        "العملية",
+        "هل قد يتغيّر الرأس؟",
+        "ماذا تعيد؟"
+       ],
+       "rows": [
+        [
+         "تمشيط: عدّ، مجموع، بحث",
+         "لا",
+         "النتيجة المطلوبة"
+        ],
+        [
+         "إدخال بعد خلية معيّنة",
+         "لا",
+         "لا شيء (\u2066void\u2069)"
+        ],
+        [
+         "إدخال في البداية، أو في سلسلة مرتّبة",
+         "نعم",
+         "\u2066Node<int>\u2069: الرأس"
+        ],
+        [
+         "حذف قيمة قد تكون في الخلية الأولى",
+         "نعم",
+         "\u2066Node<int>\u2069: الرأس"
+        ],
+        [
+         "عكس السلسلة",
+         "نعم",
+         "\u2066Node<int>\u2069: الرأس"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p91-b09",
+       "type": "callout",
+       "kind": "warning",
+       "title": "النجاعة",
+       "spans": [
+        {
+         "text": "AddFirst",
+         "dir": "ltr"
+        },
+        {
+         "text": " نجاعتها "
+        },
+        {
+         "text": "O(1)",
+         "dir": "ltr"
+        },
+        {
+         "text": ": خلية جديدة واحدة، بلا تمشيط. "
+        },
+        {
+         "text": "DeleteValue",
+         "dir": "ltr"
+        },
+        {
+         "text": " نجاعتها "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": " في أسوأ حالة: القيمة في الخلية الأخيرة أو غير موجودة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p91-b10",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "السلسلة \u2066Head = [5,8]\u2069. نفّذنا \u2066DeleteValue(Head, 5);\u2069 ولم نحفظ ما أعادته. أي سلسلة نجد إذا مشّطنا من \u2066Head\u2069؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "\u2066[8]\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[5,8]\u2069",
+          "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "\u2066[5]\u2069"
+         },
+         {
+          "id": "o4",
+          "text": "خطأ في التشغيل"
+         }
+        ],
+        "feedback": {
+         "explanation": "العملية أعادت مؤشّرًا إلى الخلية 8، ولم يحفظه أحد. المتغيّر \u2066Head\u2069 ما زال يشير إلى الخلية 5، وهي ما زالت تشير إلى 8.",
+         "hints": [
+          "ما الذي تغيّره \u2066DeleteValue\u2069 حين تكون القيمة في الخلية الأولى: خلية، أم القيمة المعادة فقط؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p91-b11",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "classify",
+        "prompt": "هل يجب أن تعيد العملية الرأس؟",
+        "groups": [
+         {
+          "id": "g1",
+          "text": "نعم"
+         },
+         {
+          "id": "g2",
+          "text": "لا"
+         }
+        ],
+        "items": [
+         {
+          "id": "c1",
+          "text": "تحذف كل الخلايا التي قيمتها سالبة"
+         },
+         {
+          "id": "c2",
+          "text": "تضرب كل القيم في 2"
+         },
+         {
+          "id": "c3",
+          "text": "تُدخل 0 قبل الخلية الأولى"
+         },
+         {
+          "id": "c4",
+          "text": "تُدخل 0 بعد كل خلية"
+         }
+        ],
+        "assign": {
+         "c1": "g1",
+         "c2": "g2",
+         "c3": "g1",
+         "c4": "g2"
+        },
+        "feedback": {
+         "explanation": "اسأل: هل يمكن أن تصير خلية أخرى هي الأولى؟ في الحذف قد تكون الخلية الأولى نفسها سالبة."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m03-l91-p92",
+     "title": "مقارنة كل خلية بالتي بعدها",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 105,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الثالث «سلاسل الخلايا المترابطة»"
+     },
+     "learningObjective": "أن تكتب حلقة تنظر إلى خليتين متجاورتين، وأن تختار شرط الحلقة الصحيح.",
+     "keywords": [
+      "IsSorted",
+      "سلسلة مرتّبة",
+      "خليتان متجاورتان",
+      "HasNext",
+      "شرط الحلقة"
+     ],
+     "blocks": [
+      {
+       "id": "m03-l91-p92-b01",
+       "type": "heading",
+       "level": 2,
+       "text": "هل السلسلة مرتّبة تصاعديًا؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p92-b02",
+       "type": "text",
+       "spans": [
+        {
+         "text": "صفّ طلاب مرتّب بحسب الطول. لتتأكّد، انظر إلى كل طالب وإلى الذي يقف بعده فقط. إذا وجدت طالبًا أطول من الذي بعده، فالصفّ غير مرتّب ولا حاجة إلى أن تكمل."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p92-b03",
+       "type": "simulation",
+       "simulationType": "ds-trace",
+       "version": 1,
+       "title": "\u2066IsSorted\u2069 على \u2066[2,5,5,9]\u2069",
+       "description": "راقب أين تتوقّف الحلقة: \u2066Pos\u2069 على الخلية الأخيرة، لأنه لا توجد بعدها خلية نقارن بها.",
+       "capabilities": {
+        "fullscreen": true,
+        "reset": true,
+        "interactive": true
+       },
+       "config": {
+        "code": "public static bool IsSorted(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        if (Pos.GetValue() > Pos.GetNext().GetValue())\n            return false;\n        Pos = Pos.GetNext();\n    }\n    return true;\n}",
+        "program": "public static bool IsSorted(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        if (Pos.GetValue() > Pos.GetNext().GetValue())\n            return false;\n        Pos = Pos.GetNext();\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(5, new Node<int>(5, new Node<int>(9))));\n    Console.WriteLine(IsSorted(Head));\n}",
+        "given": "السلسلة `Head = [2,5,5,9]`. قيمتان متساويتان لا تفسدان الترتيب.",
+        "out": "True\n",
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsSorted\` مع \`Head\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"IsSorted","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"2","next":3}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"IsSorted","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() > Pos.GetNext().GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"IsSorted","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() > Pos.GetNext().GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"IsSorted","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() > Pos.GetNext().GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"IsSorted","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":10,"n":"العملية \`IsSorted\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
+]`),
+        "input": "`[2,5,5,9]`",
+        "cases": [
+         {
+          "label": "غير مرتّبة",
+          "program": "public static bool IsSorted(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        if (Pos.GetValue() > Pos.GetNext().GetValue())\n            return false;\n        Pos = Pos.GetNext();\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(7, new Node<int>(4, new Node<int>(9))));\n    Console.WriteLine(IsSorted(Head));\n}",
+          "given": "السلسلة `[2,7,4,9]`: الجواب معروف قبل النهاية.",
+          "out": "False\n",
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsSorted\` مع \`Head\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"IsSorted","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"2","next":3}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"IsSorted","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() > Pos.GetNext().GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"IsSorted","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() > Pos.GetNext().GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"العملية \`IsSorted\` تُعيد \`false\`.","o":0},
+{"l":0,"n":"نطبع: \`False\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
+]`)
+         },
+         {
+          "label": "خلية واحدة",
+          "program": "public static bool IsSorted(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        if (Pos.GetValue() > Pos.GetNext().GetValue())\n            return false;\n        Pos = Pos.GetNext();\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(6);\n    Console.WriteLine(IsSorted(Head));\n}",
+          "given": "السلسلة `[6]`: مرتّبة دائمًا.",
+          "out": "True\n",
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsSorted\` مع \`Head\` = الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"IsSorted","vars":[["Head",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"node","v":"6","next":null}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]},{"name":"IsSorted","vars":[["Head",{"t":"ref","id":1}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":10,"n":"العملية \`IsSorted\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":1}]]}]}
+]`)
+         },
+         {
+          "label": "سلسلة فارغة",
+          "program": "public static bool IsSorted(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        if (Pos.GetValue() > Pos.GetNext().GetValue())\n            return false;\n        Pos = Pos.GetNext();\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> Head = null;\n    Console.WriteLine(IsSorted(Head));\n}",
+          "given": "`Head = null`: لا يوجد زوج يخالف الترتيب، فالجواب `true`.",
+          "out": "True\n",
+          "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsSorted\` مع \`Head\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]},{"name":"IsSorted","vars":[["Head",{"t":"null"}]]}],"h":[]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]},{"name":"IsSorted","vars":[["Head",{"t":"null"}],["Pos",{"t":"null"}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":10,"n":"العملية \`IsSorted\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Head",{"t":"null"}]]}]}
+]`)
+         }
+        ]
+       },
+       "fallback": {
+        "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (14 خطوة)؛ ناتج البرنامج: True."
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p92-b04",
+       "type": "heading",
+       "level": 2,
+       "text": "أي شرط أكتب للحلقة؟",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p92-b05",
+       "type": "table",
+       "caption": "شرطان للتمشيط",
+       "headers": [
+        "الشرط",
+        "متى تنتهي الحلقة؟",
+        "متى أستعمله؟"
+       ],
+       "rows": [
+        [
+         "Pos != null",
+         "\u2066Pos\u2069 يساوي \u2066null\u2069",
+         "عندما أقرأ خلية واحدة في كل دورة"
+        ],
+        [
+         "Pos != null && Pos.HasNext()",
+         "\u2066Pos\u2069 على الخلية الأخيرة (أو السلسلة فارغة)",
+         "عندما أقرأ الخلية التي بعد \u2066Pos\u2069 أيضًا"
+        ]
+       ],
+       "columnDirs": [
+        "ltr",
+        "rtl",
+        "rtl"
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p92-b06",
+       "type": "callout",
+       "kind": "warning",
+       "title": "ترتيب الشرطين مهمّ",
+       "spans": [
+        {
+         "text": "في "
+        },
+        {
+         "text": "A && B",
+         "dir": "ltr"
+        },
+        {
+         "text": " تفحص لغة "
+        },
+        {
+         "text": "C#",
+         "dir": "ltr"
+        },
+        {
+         "text": " الشرط "
+        },
+        {
+         "text": "A",
+         "dir": "ltr"
+        },
+        {
+         "text": " أولًا. إذا كان خاطئًا لا تفحص "
+        },
+        {
+         "text": "B",
+         "dir": "ltr"
+        },
+        {
+         "text": ". لذلك نكتب "
+        },
+        {
+         "text": "Pos != null",
+         "dir": "ltr"
+        },
+        {
+         "text": " أولًا: في سلسلة فارغة لا نصل إلى "
+        },
+        {
+         "text": "Pos.HasNext()",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p92-b07",
+       "type": "callout",
+       "kind": "warning",
+       "title": "النجاعة",
+       "spans": [
+        {
+         "text": "في أسوأ حالة السلسلة مرتّبة، فنقارن "
+        },
+        {
+         "text": "n - 1",
+         "dir": "ltr"
+        },
+        {
+         "text": " زوجًا: "
+        },
+        {
+         "text": "O(n)",
+         "dir": "ltr"
+        },
+        {
+         "text": ". في أفضل حالة نجد المخالفة في الزوج الأول ونتوقّف: "
+        },
+        {
+         "text": "O(1)",
+         "dir": "ltr"
+        },
+        {
+         "text": "."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p92-b08",
+       "type": "practice",
+       "question": {
+        "kind": "shortInput",
+        "prompt": "كم مرة تُنفَّذ المقارنة داخل الحلقة للسلسلة \u2066[2,5,4,9,1]\u2069؟",
+        "answer": "2",
+        "feedback": {
+         "explanation": "نقارن 2 مع 5، ثم 5 مع 4. الزوج الثاني يخالف الترتيب، فتنتهي العملية فورًا.",
+         "hints": [
+          "متى يُنفَّذ \u2066return false\u2069؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l91-p92-b09",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "نريد أن نفحص أنّ السلسلة مرتّبة تصاعديًا بلا قيم متساوية. ماذا نغيّر في \u2066IsSorted\u2069؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "نكتب \u2066return true\u2069 بدل \u2066return false\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "نكتب \u2066>=\u2069 بدل \u2066>\u2069",
+          "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "نكتب \u2066<\u2069 بدل \u2066>\u2069"
+         },
+         {
+          "id": "o4",
+          "text": "نغيّر شرط الحلقة إلى \u2066Pos != null\u2069"
+         }
+        ],
+        "feedback": {
+         "explanation": "القيمتان المتساويتان يجب أن توقفا الفحص أيضًا، فالمخالفة هي أن تكون القيمة أكبر من التالية أو تساويها. الإشارة \u2066<\u2069 تفحص ترتيبًا تنازليًا، وشرط الحلقة \u2066Pos != null\u2069 يسبّب خطأ في التشغيل عند الخلية الأخيرة."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "899271d-m03-l94",
+   "title": "ملخص الوحدة وأخطاء شائعة",
+   "order": 9,
+   "pages": [
+    {
+     "id": "899271d-m03-l94-p91",
+     "title": "ملخص الوحدة",
+     "order": 1,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 105,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الثالث «سلاسل الخلايا المترابطة»"
+     },
+     "learningObjective": "أن تراجع الوحدة في صفحة واحدة قبل الأسئلة.",
+     "keywords": [
+      "ملخص",
+      "نجاعة",
+      "عمليات السلسلة"
+     ],
+     "blocks": [
+      {
+       "id": "m03-l94-p91-b01",
+       "type": "list",
+       "variant": "cards",
+       "title": "تعريفات",
+       "items": [
+        {
+         "id": "i1",
+         "term": "الخلية",
+         "text": [
+          {
+           "text": "كائن فيه قيمة ومؤشّر إلى الخلية التالية."
+          }
+         ]
+        },
+        {
+         "id": "i2",
+         "term": "السلسلة",
+         "text": [
+          {
+           "text": "خلايا مرتبطة. نعرفها بالمؤشّر إلى خليتها الأولى: الرأس."
+          }
+         ]
+        },
+        {
+         "id": "i3",
+         "term": "السلسلة الفارغة",
+         "text": [
+          {
+           "text": "الرأس يساوي "
+          },
+          {
+           "text": "null",
+           "dir": "ltr"
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "id": "i4",
+         "term": "التمشيط",
+         "text": [
+          {
+           "text": "مؤشّر مساعد يبدأ من الرأس ويتقدّم خلية خلية."
+          }
+         ]
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p91-b02",
+       "type": "table",
+       "caption": "العمليات ونجاعتها (\u2066n\u2069 و \u2066m\u2069: طول السلسلة)",
+       "headers": [
+        "العملية",
+        "ما تفعله",
+        "النجاعة"
+       ],
+       "rows": [
+        [
+         "إدخال في البداية",
+         "خلية جديدة تشير إلى الرأس القديم",
+         "\u2066O(1)\u2069"
+        ],
+        [
+         "إدخال بعد خلية معطاة",
+         "نربط الجديدة بما بعدها، ثم نربط الخلية بها",
+         "\u2066O(1)\u2069"
+        ],
+        [
+         "إدخال في النهاية (نعرف الرأس فقط)",
+         "نصل إلى الخلية الأخيرة ثم نربط",
+         "\u2066O(n)\u2069"
+        ],
+        [
+         "حذف الخلية التي بعد خلية معطاة",
+         "مؤشّر واحد يتخطّى الخلية",
+         "\u2066O(1)\u2069"
+        ],
+        [
+         "حذف قيمة",
+         "نبحث عن الخلية السابقة ثم نتخطّى",
+         "\u2066O(n)\u2069"
+        ],
+        [
+         "بحث، عدّ، مجموع، أكبر قيمة",
+         "تمشيط واحد",
+         "\u2066O(n)\u2069"
+        ],
+        [
+         "نسخ، عكس",
+         "تمشيط واحد، وعمل ثابت لكل خلية",
+         "\u2066O(n)\u2069"
+        ],
+        [
+         "دمج سلسلتين مرتّبتين",
+         "كل خلية تُربط مرة واحدة على الأكثر",
+         "\u2066O(n + m)\u2069"
+        ],
+        [
+         "بحث في سلسلة ثانية لكل خلية من الأولى",
+         "تمشيط داخل تمشيط",
+         "\u2066O(n · m)\u2069"
+        ]
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p91-b03",
+       "type": "list",
+       "variant": "plain",
+       "title": "كيف أعرف؟",
+       "items": [
+        {
+         "id": "i1",
+         "term": "هل أستعمل \u2066HasNext\u2069 في شرط الحلقة؟",
+         "text": [
+          {
+           "text": "نعم، إذا كنت أقرأ في الدورة قيمة الخلية التالية أيضًا. لا، إذا كنت أقرأ خلية واحدة فقط."
+          }
+         ]
+        },
+        {
+         "id": "i2",
+         "term": "هل تعيد العملية الرأس؟",
+         "text": [
+          {
+           "text": "نعم، إذا كان يمكن أن تصير خلية أخرى هي الأولى."
+          }
+         ]
+        },
+        {
+         "id": "i3",
+         "term": "هل أبني خلايا جديدة؟",
+         "text": [
+          {
+           "text": "نعم، إذا طُلب أن تبقى السلسلة الأصلية كما هي، والنتيجة سلسلة أخرى."
+          }
+         ]
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p91-b04",
+       "type": "callout",
+       "kind": "tip",
+       "title": "قبل أن تسلّم الحل",
+       "spans": [
+        {
+         "text": "جرّبه على أربع سلاسل: فارغة، وخلية واحدة، والحالة المطلوبة في الخلية الأولى، والحالة المطلوبة في الخلية الأخيرة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m03-l94-p92",
+     "title": "أخطاء شائعة",
+     "order": 2,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 105,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الثالث «سلاسل الخلايا المترابطة»"
+     },
+     "learningObjective": "أن تعرف أربعة أخطاء متكرّرة، وماذا يحدث بسببها، وكيف تصحّحها.",
+     "keywords": [
+      "أخطاء شائعة",
+      "null",
+      "خطأ في التشغيل"
+     ],
+     "blocks": [
+      {
+       "id": "m03-l94-p92-b01",
+       "type": "heading",
+       "level": 3,
+       "text": "1. نقرأ الخلية التالية ولا نفحص أنّها موجودة",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b02",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static bool IsSorted(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() > Pos.GetNext().GetValue())\n            return false;\n        Pos = Pos.GetNext();\n    }\n    return true;\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b03",
+       "type": "text",
+       "spans": [
+        {
+         "text": "على "
+        },
+        {
+         "text": "[2,5]",
+         "dir": "ltr"
+        },
+        {
+         "text": " يصل "
+        },
+        {
+         "text": "Pos",
+         "dir": "ltr"
+        },
+        {
+         "text": " إلى الخلية الأخيرة 5. هناك "
+        },
+        {
+         "text": "Pos.GetNext()",
+         "dir": "ltr"
+        },
+        {
+         "text": " يساوي "
+        },
+        {
+         "text": "null",
+         "dir": "ltr"
+        },
+        {
+         "text": "، والاستدعاء "
+        },
+        {
+         "text": "GetValue()",
+         "dir": "ltr"
+        },
+        {
+         "text": " عليه خطأ في التشغيل: "
+        },
+        {
+         "text": "NullReferenceException",
+         "dir": "ltr"
+        },
+        {
+         "text": ". التصحيح في شرط الحلقة:"
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b04",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "while (Pos != null && Pos.HasNext())",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b05",
+       "type": "heading",
+       "level": 3,
+       "text": "2. نقرأ القيمة قبل أن نفحص \u2066null\u2069",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b06",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "while (Pos.GetValue() != Num && Pos != null)\n    Pos = Pos.GetNext();",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b07",
+       "type": "text",
+       "spans": [
+        {
+         "text": "البحث عن 7 في "
+        },
+        {
+         "text": "[4,7]",
+         "dir": "ltr"
+        },
+        {
+         "text": " ينجح، فيبدو الكود صحيحًا. لكن البحث عن 9 يوصل "
+        },
+        {
+         "text": "Pos",
+         "dir": "ltr"
+        },
+        {
+         "text": " إلى "
+        },
+        {
+         "text": "null",
+         "dir": "ltr"
+        },
+        {
+         "text": "، ثم تُقرأ "
+        },
+        {
+         "text": "Pos.GetValue()",
+         "dir": "ltr"
+        },
+        {
+         "text": " أولًا: خطأ في التشغيل. التصحيح: نفحص "
+        },
+        {
+         "text": "null",
+         "dir": "ltr"
+        },
+        {
+         "text": " أولًا."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b08",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "while (Pos != null && Pos.GetValue() != Num)\n    Pos = Pos.GetNext();",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b09",
+       "type": "heading",
+       "level": 3,
+       "text": "3. نتقدّم مباشرة بعد الحذف",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b10",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "// افترض أنّ الخلية الأولى لا تحوي Num\npublic static void DeleteAll(Node<int> Head, int Num)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        if (Pos.GetNext().GetValue() == Num)\n            Pos.SetNext(Pos.GetNext().GetNext());\n        Pos = Pos.GetNext();\n    }\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b11",
+       "type": "text",
+       "spans": [
+        {
+         "text": "نحذف 4 من "
+        },
+        {
+         "text": "[1,4,4,2]",
+         "dir": "ltr"
+        },
+        {
+         "text": " فنحصل على "
+        },
+        {
+         "text": "[1,4,2]",
+         "dir": "ltr"
+        },
+        {
+         "text": ": بقيت 4 واحدة. بعد الحذف صارت بعد "
+        },
+        {
+         "text": "Pos",
+         "dir": "ltr"
+        },
+        {
+         "text": " خلية "
+        },
+        {
+         "text": "جديدة لم نفحصها",
+         "style": "strong"
+        },
+        {
+         "text": "، والتقدّم قفز إليها. التصحيح: نتقدّم فقط إذا لم نحذف."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b12",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "if (Pos.GetNext().GetValue() == Num)\n    Pos.SetNext(Pos.GetNext().GetNext());\nelse\n    Pos = Pos.GetNext();",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b13",
+       "type": "heading",
+       "level": 3,
+       "text": "4. أكبر قيمة تبدأ من الصفر",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b14",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "int MaxValue = 0;\nNode<int> Pos = Head;",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b15",
+       "type": "text",
+       "spans": [
+        {
+         "text": "للسلسلة "
+        },
+        {
+         "text": "[-5,-2,-9]",
+         "dir": "ltr"
+        },
+        {
+         "text": " تعيد العملية 0، وهو عدد غير موجود فيها. التصحيح: نبدأ من قيمة الخلية الأولى، ونفترض أنّ السلسلة غير فارغة."
+        }
+       ],
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p92-b16",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "int MaxValue = Head.GetValue();\nNode<int> Pos = Head.GetNext();",
+       "origin": "teacher-enrichment"
+      }
+     ]
+    },
+    {
+     "id": "899271d-m03-l94-p93",
+     "title": "أين الخطأ؟",
+     "order": 3,
+     "source": {
+      "kind": "book",
+      "sourceId": "899271d",
+      "pdfPageStart": 105,
+      "sourceNote": "إثراء (ليس من الكتاب) · يتبع الفصل الثالث «سلاسل الخلايا المترابطة»"
+     },
+     "layout": "practice",
+     "learningObjective": "أن تجد الخطأ في كود قصير وتقول ماذا يحدث عند تشغيله.",
+     "keywords": [
+      "أين الخطأ",
+      "تدريب"
+     ],
+     "blocks": [
+      {
+       "id": "m03-l94-p93-b01",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "Node<int> Head = new Node<int>(1);\nNode<int> Last = Head;\nfor (int i = 2; i <= 5; i++)\n    Last.SetNext(new Node<int>(i));",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p93-b02",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "أراد طالب بناء السلسلة \u2066[1,2,3,4,5]\u2069، فكتب الكود أعلاه. أي سلسلة بنى فعلًا؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "\u2066[1,2,3,4,5]\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[1,2]\u2069"
+         },
+         {
+          "id": "o3",
+          "text": "\u2066[1,5]\u2069",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "\u2066[5,4,3,2,1]\u2069"
+         }
+        ],
+        "feedback": {
+         "explanation": "نسي أن يقدّم \u2066Last\u2069. فبقي على الخلية 1، وكل دورة تربط بها خلية جديدة مكان السابقة. بقيت الأخيرة فقط: 5. السطر الناقص: \u2066Last = Last.GetNext();\u2069.",
+         "hints": [
+          "إلى أي خلية يشير \u2066Last\u2069 في كل دورة؟",
+          "ارسم الأسهم بعد \u2066i = 2\u2069 ثم بعد \u2066i = 3\u2069."
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p93-b03",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static void DeleteFirst(Node<int> Head)\n{\n    Head = Head.GetNext();\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p93-b04",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "السلسلة \u2066Head = [6,3,8]\u2069. استدعينا \u2066DeleteFirst(Head);\u2069 ثم مشّطنا السلسلة وطبعناها. ماذا طُبع؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "\u2066[3,8]\u2069"
+         },
+         {
+          "id": "o2",
+          "text": "\u2066[6,3,8]\u2069",
+          "correct": true
+         },
+         {
+          "id": "o3",
+          "text": "لا شيء: السلسلة صارت فارغة"
+         },
+         {
+          "id": "o4",
+          "text": "\u2066[8]\u2069"
+         }
+        ],
+        "feedback": {
+         "explanation": "العملية غيّرت المتغيّر الذي بداخلها فقط. لا خلية تغيّرت، و \u2066Head\u2069 عند من استدعاها ما زال على 6. التصحيح: العملية تعيد \u2066Head.GetNext()\u2069، ونكتب \u2066Head = DeleteFirst(Head);\u2069."
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p93-b05",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "Node<int> A = new Node<int>(1, new Node<int>(2));\nNode<int> B = new Node<int>(1, new Node<int>(2));\nConsole.Write(A == B);",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p93-b06",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "السلسلتان \u2066A\u2069 و \u2066B\u2069 فيهما القيم نفسها. ماذا يطبع المقطع أعلاه، ولماذا؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "\u2066False\u2069: المقارنة بين مؤشّرين إلى خليتين مختلفتين",
+          "correct": true
+         },
+         {
+          "id": "o2",
+          "text": "\u2066True\u2069: القيم متساوية"
+         },
+         {
+          "id": "o3",
+          "text": "خطأ في الترجمة: لا يجوز استعمال \u2066==\u2069 هنا"
+         },
+         {
+          "id": "o4",
+          "text": "\u2066True\u2069: لأن الطولين متساويان"
+         }
+        ],
+        "feedback": {
+         "explanation": "الأمر \u2066A == B\u2069 يسأل: هل المؤشّران على الخلية نفسها؟ لمقارنة المحتوى نمشّط السلسلتين معًا ونقارن قيمة بقيمة.",
+         "hints": [
+          "كم خلية أُنشئت في المقطع؟"
+         ]
+        }
+       },
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p93-b07",
+       "type": "code",
+       "language": "csharp",
+       "dir": "ltr",
+       "code": "public static int GetLength(Node<int> Head)\n{\n    if (Head == null)\n        return 0;\n    return 1 + GetLength(Head);\n}",
+       "origin": "teacher-enrichment"
+      },
+      {
+       "id": "m03-l94-p93-b08",
+       "type": "practice",
+       "reveal": true,
+       "question": {
+        "kind": "multipleChoice",
+        "prompt": "أين الخطأ في العملية أعلاه؟",
+        "options": [
+         {
+          "id": "o1",
+          "text": "شرط التوقّف يجب أن يعيد 1"
+         },
+         {
+          "id": "o2",
+          "text": "ينقصها متغيّر \u2066Pos\u2069"
+         },
+         {
+          "id": "o3",
+          "text": "السلسلة لا تقصر من استدعاء إلى آخر",
+          "correct": true
+         },
+         {
+          "id": "o4",
+          "text": "لا خطأ: تعيد طول السلسلة"
+         }
+        ],
+        "feedback": {
+         "explanation": "الاستدعاء هو على \u2066Head\u2069 نفسه، ويجب أن نكتب \u2066GetLength(Head.GetNext())\u2069. بالكود الحالي تتراكم الاستدعاءات حتى تمتلئ الراصّة المخفية، فيتوقّف البرنامج بخطأ. أمّا شرط التوقّف فصحيح: طول السلسلة الفارغة 0، والتراجعية لا تحتاج إلى \u2066Pos\u2069."
+        }
+       },
+       "origin": "teacher-enrichment"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "899271d-m03-l07",
    "title": "أسئلة وتمارين",
-   "order": 8,
+   "order": 10,
    "pages": [
     {
      "id": "899271d-m03-l07-p01",
@@ -6245,30 +7888,30 @@ const m03: ContentModule = {
         "program": "public static int Secret(Node<int> Head)\n{\n    int s = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 == 0)\n            s += Pos.GetValue();\n        else\n            s -= Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return s;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(7, new Node<int>(10, new Node<int>(1))));\n    Console.WriteLine(Secret(Head));\n}",
         "given": "السلسلة `Head = [2,7,10,1]`، والاستدعاء `Secret(Head)`.",
         "out": "4\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `Secret` مع `Head` = الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"2","next":3}]},
-{"l":3,"n":"`s = 0`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"0"}]]}]},
-{"l":4,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"0"}],["Pos",{"t":"ref","id":4}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() % 2 == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":8,"n":"قيمة `s` كانت `0` وتصبح `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":4}]]}]},
-{"l":11,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() % 2 == 0` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":10,"n":"قيمة `s` كانت `2` وتصبح `-5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"-5"}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":11,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `10`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"-5"}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() % 2 == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":8,"n":"قيمة `s` كانت `-5` وتصبح `5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":11,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() % 2 == 0` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":10,"n":"قيمة `s` كانت `5` وتصبح `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"4"}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":11,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"4"}],["Pos",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":13,"n":"العملية `Secret` تُعيد `4`.","o":0},
-{"l":0,"n":"نطبع: `4`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Secret\` مع \`Head\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"2","next":3}]},
+{"l":3,"n":"\`s = 0\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"0"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"قيمة \`s\` كانت \`0\` وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":11,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() % 2 == 0\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":10,"n":"قيمة \`s\` كانت \`2\` وتصبح \`-5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"-5"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":11,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`10\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"-5"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"قيمة \`s\` كانت \`-5\` وتصبح \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":11,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() % 2 == 0\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":10,"n":"قيمة \`s\` كانت \`5\` وتصبح \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"4"}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":11,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Secret","vars":[["Head",{"t":"ref","id":4}],["s",{"t":"v","s":"4"}],["Pos",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":13,"n":"العملية \`Secret\` تُعيد \`4\`.","o":0},
+{"l":0,"n":"نطبع: \`4\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (22 خطوة)؛ ناتج البرنامج: 4."
@@ -6372,26 +8015,26 @@ const m03: ContentModule = {
         "program": "public static bool What(Node<int> Head)\n{\n    if (Head == null)\n        return false;\n    int f = Head.GetValue();\n    Node<int> Pos = Head;\n    while (Pos.HasNext())\n    {\n        Pos = Pos.GetNext();\n    }\n    if (f == Pos.GetValue())\n        return true;\n    return false;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(2, new Node<int>(7, new Node<int>(5, new Node<int>(2))))));\n    Console.WriteLine(What(Head));\n}",
         "given": "القائمة `Head = [2,4,2,7,5,2]`، والاستدعاء `What(Head)`.",
         "out": "True\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `What` مع `Head` = الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"node","v":"4","next":4},{"id":6,"k":"node","v":"2","next":5}]},
-{"l":3,"n":"الشرط `Head == null` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`f = 2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}]]}]},
-{"l":6,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":6}]]}]},
-{"l":7,"n":"الشرط `Pos.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":5}]]}]},
-{"l":7,"n":"الشرط `Pos.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":4}]]}]},
-{"l":7,"n":"الشرط `Pos.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":7,"n":"الشرط `Pos.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":7,"n":"الشرط `Pos.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":7,"n":"الشرط `Pos.HasNext()` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":11,"n":"الشرط `f == Pos.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":12,"n":"العملية `What` تُعيد `true`.","o":0},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`What\` مع \`Head\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"node","v":"4","next":4},{"id":6,"k":"node","v":"2","next":5}]},
+{"l":3,"n":"الشرط \`Head == null\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`f = 2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}]]}]},
+{"l":6,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":6}]]}]},
+{"l":7,"n":"الشرط \`Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":5}]]}]},
+{"l":7,"n":"الشرط \`Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":7,"n":"الشرط \`Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":7,"n":"الشرط \`Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":7,"n":"الشرط \`Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What","vars":[["Head",{"t":"ref","id":6}],["f",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":7,"n":"الشرط \`Pos.HasNext()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":11,"n":"الشرط \`f == Pos.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":12,"n":"العملية \`What\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (18 خطوة)؛ ناتج البرنامج: True."
@@ -6496,29 +8139,29 @@ const m03: ContentModule = {
         "program": "public static bool What1(Node<int> Head, int s)\n{\n    Node<int> Pos = Head;\n    int a, b;\n    while (Pos != null)\n    {\n        a = Pos.GetValue();\n        b = Pos.GetNext().GetValue();\n        if (a + b != s) return false;\n        Pos = Pos.GetNext().GetNext();\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(3, new Node<int>(0, new Node<int>(5, new Node<int>(1, new Node<int>(4))))));\n    Console.WriteLine(What1(Head, 5));\n}",
         "given": "القائمة `Head = [2,3,0,5,1,4]`، والاستدعاء `What1(Head, 5)`.",
         "out": "True\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `What1` مع `Head` = الخلية التي قيمتها `2`، `s = 5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"1","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"0","next":3},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"2","next":5}]},
-{"l":3,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":6}]]}]},
-{"l":4,"n":"نعرّف المتغيّر `a`. نعرّف المتغيّر `b`.","o":0},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"`a = 2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":6}],["a",{"t":"v","s":"2"}]]}]},
-{"l":8,"n":"`b = 3`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":6}],["a",{"t":"v","s":"2"}],["b",{"t":"v","s":"3"}]]}]},
-{"l":9,"n":"الشرط `a + b != s` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `0`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":4}],["a",{"t":"v","s":"2"}],["b",{"t":"v","s":"3"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"`a = 0`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":4}],["a",{"t":"v","s":"0"}],["b",{"t":"v","s":"3"}]]}]},
-{"l":8,"n":"`b = 5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":4}],["a",{"t":"v","s":"0"}],["b",{"t":"v","s":"5"}]]}]},
-{"l":9,"n":"الشرط `a + b != s` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":2}],["a",{"t":"v","s":"0"}],["b",{"t":"v","s":"5"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"`a = 1`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":2}],["a",{"t":"v","s":"1"}],["b",{"t":"v","s":"5"}]]}]},
-{"l":8,"n":"`b = 4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":2}],["a",{"t":"v","s":"1"}],["b",{"t":"v","s":"4"}]]}]},
-{"l":9,"n":"الشرط `a + b != s` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":10,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"null"}],["a",{"t":"v","s":"1"}],["b",{"t":"v","s":"4"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":12,"n":"العملية `What1` تُعيد `true`.","o":0},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`What1\` مع \`Head\` = الخلية التي قيمتها \`2\`، \`s = 5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}]]}],"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"1","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"0","next":3},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"2","next":5}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":6}]]}]},
+{"l":4,"n":"نعرّف المتغيّر \`a\`. نعرّف المتغيّر \`b\`.","o":0},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"\`a = 2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":6}],["a",{"t":"v","s":"2"}]]}]},
+{"l":8,"n":"\`b = 3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":6}],["a",{"t":"v","s":"2"}],["b",{"t":"v","s":"3"}]]}]},
+{"l":9,"n":"الشرط \`a + b != s\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`0\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":4}],["a",{"t":"v","s":"2"}],["b",{"t":"v","s":"3"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"\`a = 0\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":4}],["a",{"t":"v","s":"0"}],["b",{"t":"v","s":"3"}]]}]},
+{"l":8,"n":"\`b = 5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":4}],["a",{"t":"v","s":"0"}],["b",{"t":"v","s":"5"}]]}]},
+{"l":9,"n":"الشرط \`a + b != s\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":2}],["a",{"t":"v","s":"0"}],["b",{"t":"v","s":"5"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"\`a = 1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":2}],["a",{"t":"v","s":"1"}],["b",{"t":"v","s":"5"}]]}]},
+{"l":8,"n":"\`b = 4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"ref","id":2}],["a",{"t":"v","s":"1"}],["b",{"t":"v","s":"4"}]]}]},
+{"l":9,"n":"الشرط \`a + b != s\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"What1","vars":[["Head",{"t":"ref","id":6}],["s",{"t":"v","s":"5"}],["Pos",{"t":"null"}],["a",{"t":"v","s":"1"}],["b",{"t":"v","s":"4"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":12,"n":"العملية \`What1\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (21 خطوة)؛ ناتج البرنامج: True."
@@ -6641,19 +8284,19 @@ const m03: ContentModule = {
         "program": "public static void Thin(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        Pos.SetNext(Pos.GetNext().GetNext());\n        Pos = Pos.GetNext();\n    }\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(10, new Node<int>(20, new Node<int>(30, new Node<int>(40, new Node<int>(50)))));\n    Thin(Head);\n    Console.WriteLine(Show(Head));\n}",
         "given": "السلسلة `Head = [10,20,30,40,50]`، والاستدعاء `Thin(Head)`.",
         "out": "[10,30,50]\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `Thin` مع `Head` = الخلية التي قيمتها `10`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Thin","vars":[["Head",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"50","next":null},{"id":2,"k":"node","v":"40","next":1},{"id":3,"k":"node","v":"30","next":2},{"id":4,"k":"node","v":"20","next":3},{"id":5,"k":"node","v":"10","next":4}]},
-{"l":3,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `10`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Thin","vars":[["Head",{"t":"ref","id":5}],["Pos",{"t":"ref","id":5}]]}]},
-{"l":4,"n":"الشرط `Pos != null && Pos.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الخلية `Pos` (قيمتها `10`) تشير الآن إلى الخلية التي قيمتها `30`.","o":0,"h":[{"id":1,"k":"node","v":"50","next":null},{"id":2,"k":"node","v":"40","next":1},{"id":3,"k":"node","v":"30","next":2},{"id":5,"k":"node","v":"10","next":3}]},
-{"l":7,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `30`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Thin","vars":[["Head",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":4,"n":"الشرط `Pos != null && Pos.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الخلية `Pos` (قيمتها `30`) تشير الآن إلى الخلية التي قيمتها `50`.","o":0,"h":[{"id":1,"k":"node","v":"50","next":null},{"id":3,"k":"node","v":"30","next":1},{"id":5,"k":"node","v":"10","next":3}]},
-{"l":7,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `50`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Thin","vars":[["Head",{"t":"ref","id":5}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":4,"n":"الشرط `Pos != null && Pos.HasNext()` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":9,"n":"تنتهي العملية `Thin` ونعود إلى من استدعاها.","o":0},
-{"l":0,"n":"نطبع: `[10,30,50]`. انتهى التنفيذ.","o":11,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Thin\` مع \`Head\` = الخلية التي قيمتها \`10\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Thin","vars":[["Head",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"50","next":null},{"id":2,"k":"node","v":"40","next":1},{"id":3,"k":"node","v":"30","next":2},{"id":4,"k":"node","v":"20","next":3},{"id":5,"k":"node","v":"10","next":4}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`10\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Thin","vars":[["Head",{"t":"ref","id":5}],["Pos",{"t":"ref","id":5}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الخلية \`Pos\` (قيمتها \`10\`) تشير الآن إلى الخلية التي قيمتها \`30\`.","o":0,"h":[{"id":1,"k":"node","v":"50","next":null},{"id":2,"k":"node","v":"40","next":1},{"id":3,"k":"node","v":"30","next":2},{"id":5,"k":"node","v":"10","next":3}]},
+{"l":7,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`30\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Thin","vars":[["Head",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الخلية \`Pos\` (قيمتها \`30\`) تشير الآن إلى الخلية التي قيمتها \`50\`.","o":0,"h":[{"id":1,"k":"node","v":"50","next":null},{"id":3,"k":"node","v":"30","next":1},{"id":5,"k":"node","v":"10","next":3}]},
+{"l":7,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`50\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Thin","vars":[["Head",{"t":"ref","id":5}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":9,"n":"تنتهي العملية \`Thin\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[10,30,50]\`. انتهى التنفيذ.","o":11,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (11 خطوة)؛ ناتج البرنامج: [10,30,50]."
@@ -6854,27 +8497,27 @@ const m03: ContentModule = {
           ]
          ]
         },
-        "steps": [
-{"l":1,"n":"تبدأ العملية `Rec` مع `Pos` = الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"7","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"4","next":3}]},
-{"l":3,"n":"الشرط `!Pos.HasNext()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `Rec` مع `Pos` = الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":3}]]}]},
-{"l":3,"n":"الشرط `!Pos.HasNext()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `Rec` مع `Pos` = الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":3}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":2}]]}]},
-{"l":3,"n":"الشرط `!Pos.HasNext()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":1,"n":"تبدأ العملية `Rec` مع `Pos` = الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":3}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":2}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":1}]]}]},
-{"l":3,"n":"الشرط `!Pos.HasNext()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"العملية `Rec` تُعيد `7`.","o":0},
-{"l":5,"n":"`m = 7`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":3}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":2}],["m",{"t":"v","s":"7"}]]}]},
-{"l":6,"n":"الشرط `Pos.GetValue() > m` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":8,"n":"العملية `Rec` تُعيد `7`.","o":0},
-{"l":5,"n":"`m = 7`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":3}],["m",{"t":"v","s":"7"}]]}]},
-{"l":6,"n":"الشرط `Pos.GetValue() > m` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"العملية `Rec` تُعيد `9`.","o":0},
-{"l":5,"n":"`m = 9`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}],["m",{"t":"v","s":"9"}]]}]},
-{"l":6,"n":"الشرط `Pos.GetValue() > m` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":8,"n":"العملية `Rec` تُعيد `9`.","o":0},
-{"l":0,"n":"نطبع: `9`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Rec\` مع \`Pos\` = الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"7","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"4","next":3}]},
+{"l":3,"n":"الشرط \`!Pos.HasNext()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Rec\` مع \`Pos\` = الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":3}]]}]},
+{"l":3,"n":"الشرط \`!Pos.HasNext()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Rec\` مع \`Pos\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":3}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":2}]]}]},
+{"l":3,"n":"الشرط \`!Pos.HasNext()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":1,"n":"تبدأ العملية \`Rec\` مع \`Pos\` = الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":3}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":2}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":1}]]}]},
+{"l":3,"n":"الشرط \`!Pos.HasNext()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"العملية \`Rec\` تُعيد \`7\`.","o":0},
+{"l":5,"n":"\`m = 7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":3}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":2}],["m",{"t":"v","s":"7"}]]}]},
+{"l":6,"n":"الشرط \`Pos.GetValue() > m\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"العملية \`Rec\` تُعيد \`7\`.","o":0},
+{"l":5,"n":"\`m = 7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":3}],["m",{"t":"v","s":"7"}]]}]},
+{"l":6,"n":"الشرط \`Pos.GetValue() > m\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"العملية \`Rec\` تُعيد \`9\`.","o":0},
+{"l":5,"n":"\`m = 9\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Rec","vars":[["Pos",{"t":"ref","id":4}],["m",{"t":"v","s":"9"}]]}]},
+{"l":6,"n":"الشرط \`Pos.GetValue() > m\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"العملية \`Rec\` تُعيد \`9\`.","o":0},
+{"l":0,"n":"نطبع: \`9\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (19 خطوة)؛ ناتج البرنامج: 9."
@@ -7073,29 +8716,29 @@ const m03: ContentModule = {
          "program": "public static void Change(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 == 0)\n            Pos.SetValue(Pos.GetValue() / 2);\n        else\n            Pos.SetValue(Pos.GetValue() * 3);\n        Pos = Pos.GetNext();\n    }\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(4, new Node<int>(5, new Node<int>(10, new Node<int>(1))));\n    Change(Head);\n    Console.WriteLine(Show(Head));\n}",
          "given": "السلسلة `Head = [4,5,10,1]`، والاستدعاء `Change(Head)`.",
          "out": "[2,15,5,3]\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `Change` مع `Head` = الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Change","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"4","next":3}]},
-{"l":3,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Change","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":4}]]}]},
-{"l":4,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الشرط `Pos.GetValue() % 2 == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"قيمة الخلية `Pos` تتغيّر من `4` إلى `2`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"2","next":3}]},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Change","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":4,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الشرط `Pos.GetValue() % 2 == 0` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":9,"n":"قيمة الخلية `Pos` تتغيّر من `5` إلى `15`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"15","next":2},{"id":4,"k":"node","v":"2","next":3}]},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `10`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Change","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":4,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الشرط `Pos.GetValue() % 2 == 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":7,"n":"قيمة الخلية `Pos` تتغيّر من `10` إلى `5`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"15","next":2},{"id":4,"k":"node","v":"2","next":3}]},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Change","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":4,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الشرط `Pos.GetValue() % 2 == 0` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":9,"n":"قيمة الخلية `Pos` تتغيّر من `1` إلى `3`.","o":0,"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"15","next":2},{"id":4,"k":"node","v":"2","next":3}]},
-{"l":10,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Change","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"null"}]]}]},
-{"l":4,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":12,"n":"تنتهي العملية `Change` ونعود إلى من استدعاها.","o":0},
-{"l":0,"n":"نطبع: `[2,15,5,3]`. انتهى التنفيذ.","o":11,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Change\` مع \`Head\` = الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Change","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"4","next":3}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Change","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"قيمة الخلية \`Pos\` تتغيّر من \`4\` إلى \`2\`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"2","next":3}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Change","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() % 2 == 0\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":9,"n":"قيمة الخلية \`Pos\` تتغيّر من \`5\` إلى \`15\`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"10","next":1},{"id":3,"k":"node","v":"15","next":2},{"id":4,"k":"node","v":"2","next":3}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`10\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Change","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() % 2 == 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":7,"n":"قيمة الخلية \`Pos\` تتغيّر من \`10\` إلى \`5\`.","o":0,"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"15","next":2},{"id":4,"k":"node","v":"2","next":3}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Change","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`Pos.GetValue() % 2 == 0\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":9,"n":"قيمة الخلية \`Pos\` تتغيّر من \`1\` إلى \`3\`.","o":0,"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"15","next":2},{"id":4,"k":"node","v":"2","next":3}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"Change","vars":[["Head",{"t":"ref","id":4}],["Pos",{"t":"null"}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":12,"n":"تنتهي العملية \`Change\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[2,15,5,3]\`. انتهى التنفيذ.","o":11,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -7350,23 +8993,23 @@ const m03: ContentModule = {
          "program": "public static Node<int> Build(Node<int> Head)\n{\n    Node<int> Res = null;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Res = new Node<int>(Pos.GetValue(), Res);\n        Pos = Pos.GetNext();\n    }\n    return Res;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(13, new Node<int>(15, new Node<int>(17)));\n    Node<int> R = Build(Head);\n    Console.WriteLine(Show(R));\n}",
          "given": "السلسلة `Head = [13,15,17]`، والاستدعاء `Build(Head)`.",
          "out": "[17,15,13]\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `Build` مع `Head` = الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
-{"l":3,"n":"`Res` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"null"}]]}]},
-{"l":4,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"null"}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"ننشئ خلية جديدة قيمتها `13`، وبعدها `null`. `Res` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"ref","id":4}],["Pos",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"node","v":"13","next":null}]},
-{"l":8,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `15`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"ref","id":4}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"ننشئ خلية جديدة قيمتها `15`، تشير إلى الخلية التي قيمتها `13`. `Res` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"ref","id":5}],["Pos",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"node","v":"13","next":null},{"id":5,"k":"node","v":"15","next":4}]},
-{"l":8,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `17`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"ref","id":5}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"ننشئ خلية جديدة قيمتها `17`، تشير إلى الخلية التي قيمتها `15`. `Res` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"ref","id":6}],["Pos",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"node","v":"13","next":null},{"id":5,"k":"node","v":"15","next":4},{"id":6,"k":"node","v":"17","next":5}]},
-{"l":8,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"ref","id":6}],["Pos",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":10,"n":"العملية `Build` تُعيد الخلية التي قيمتها `17`.","o":0},
-{"l":0,"n":"نطبع: `[17,15,13]`. انتهى التنفيذ.","o":11,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["R",{"t":"ref","id":6}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Build\` مع \`Head\` = الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2}]},
+{"l":3,"n":"\`Res\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"null"}]]}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"null"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"ننشئ خلية جديدة قيمتها \`13\`، وبعدها \`null\`. \`Res\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"ref","id":4}],["Pos",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"node","v":"13","next":null}]},
+{"l":8,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`15\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"ref","id":4}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"ننشئ خلية جديدة قيمتها \`15\`، تشير إلى الخلية التي قيمتها \`13\`. \`Res\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"ref","id":5}],["Pos",{"t":"ref","id":2}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"node","v":"13","next":null},{"id":5,"k":"node","v":"15","next":4}]},
+{"l":8,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`17\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"ref","id":5}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"ننشئ خلية جديدة قيمتها \`17\`، تشير إلى الخلية التي قيمتها \`15\`. \`Res\` يشير إلى الخلية الجديدة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"ref","id":6}],["Pos",{"t":"ref","id":1}]]}],"h":[{"id":1,"k":"node","v":"17","next":null},{"id":2,"k":"node","v":"15","next":1},{"id":3,"k":"node","v":"13","next":2},{"id":4,"k":"node","v":"13","next":null},{"id":5,"k":"node","v":"15","next":4},{"id":6,"k":"node","v":"17","next":5}]},
+{"l":8,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"Build","vars":[["Head",{"t":"ref","id":3}],["Res",{"t":"ref","id":6}],["Pos",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":10,"n":"العملية \`Build\` تُعيد الخلية التي قيمتها \`17\`.","o":0},
+{"l":0,"n":"نطبع: \`[17,15,13]\`. انتهى التنفيذ.","o":11,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["R",{"t":"ref","id":6}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -7615,35 +9258,35 @@ const m03: ContentModule = {
          "program": "public static bool Check(Node<int> Head)\n{\n    Node<int> P = Head;\n    while (P != null)\n    {\n        Node<int> Q = P.GetNext();\n        while (Q != null)\n        {\n            if (P.GetValue() == Q.GetValue())\n                return true;\n            Q = Q.GetNext();\n        }\n        P = P.GetNext();\n    }\n    return false;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(3, new Node<int>(8, new Node<int>(5, new Node<int>(8, new Node<int>(1)))));\n    Console.WriteLine(Check(Head));\n}",
          "given": "السلسلة `Head = [3,8,5,8,1]`، والاستدعاء `Check(Head)`.",
          "out": "True\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `Check` مع `Head` = الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"8","next":3},{"id":5,"k":"node","v":"3","next":4}]},
-{"l":3,"n":"`P` يشير الآن إلى الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":5}]]}]},
-{"l":4,"n":"الشرط `P != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"`Q` يشير الآن إلى الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":5}],["Q",{"t":"ref","id":4}]]}]},
-{"l":7,"n":"الشرط `Q != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":9,"n":"الشرط `P.GetValue() == Q.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":11,"n":"`Q` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":5}],["Q",{"t":"ref","id":3}]]}]},
-{"l":7,"n":"الشرط `Q != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":9,"n":"الشرط `P.GetValue() == Q.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":11,"n":"`Q` يشير الآن إلى الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":5}],["Q",{"t":"ref","id":2}]]}]},
-{"l":7,"n":"الشرط `Q != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":9,"n":"الشرط `P.GetValue() == Q.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":11,"n":"`Q` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":5}],["Q",{"t":"ref","id":1}]]}]},
-{"l":7,"n":"الشرط `Q != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":9,"n":"الشرط `P.GetValue() == Q.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":11,"n":"`Q` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":5}],["Q",{"t":"null"}]]}]},
-{"l":7,"n":"الشرط `Q != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":13,"n":"`P` يشير الآن إلى الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":4}],["Q",{"t":"null"}]]}]},
-{"l":4,"n":"الشرط `P != null` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":4}]]}]},
-{"l":6,"n":"`Q` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":4}],["Q",{"t":"ref","id":3}]]}]},
-{"l":7,"n":"الشرط `Q != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":9,"n":"الشرط `P.GetValue() == Q.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":11,"n":"`Q` يشير الآن إلى الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":4}],["Q",{"t":"ref","id":2}]]}]},
-{"l":7,"n":"الشرط `Q != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":9,"n":"الشرط `P.GetValue() == Q.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":10,"n":"العملية `Check` تُعيد `true`.","o":0},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Check\` مع \`Head\` = الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"1","next":null},{"id":2,"k":"node","v":"8","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"8","next":3},{"id":5,"k":"node","v":"3","next":4}]},
+{"l":3,"n":"\`P\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":5}]]}]},
+{"l":4,"n":"الشرط \`P != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`Q\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":5}],["Q",{"t":"ref","id":4}]]}]},
+{"l":7,"n":"الشرط \`Q != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"الشرط \`P.GetValue() == Q.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":11,"n":"\`Q\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":5}],["Q",{"t":"ref","id":3}]]}]},
+{"l":7,"n":"الشرط \`Q != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"الشرط \`P.GetValue() == Q.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":11,"n":"\`Q\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":5}],["Q",{"t":"ref","id":2}]]}]},
+{"l":7,"n":"الشرط \`Q != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"الشرط \`P.GetValue() == Q.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":11,"n":"\`Q\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":5}],["Q",{"t":"ref","id":1}]]}]},
+{"l":7,"n":"الشرط \`Q != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"الشرط \`P.GetValue() == Q.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":11,"n":"\`Q\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":5}],["Q",{"t":"null"}]]}]},
+{"l":7,"n":"الشرط \`Q != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":13,"n":"\`P\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":4}],["Q",{"t":"null"}]]}]},
+{"l":4,"n":"الشرط \`P != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":4}]]}]},
+{"l":6,"n":"\`Q\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":4}],["Q",{"t":"ref","id":3}]]}]},
+{"l":7,"n":"الشرط \`Q != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"الشرط \`P.GetValue() == Q.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":11,"n":"\`Q\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]},{"name":"Check","vars":[["Head",{"t":"ref","id":5}],["P",{"t":"ref","id":4}],["Q",{"t":"ref","id":2}]]}]},
+{"l":7,"n":"الشرط \`Q != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":9,"n":"الشرط \`P.GetValue() == Q.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":10,"n":"العملية \`Check\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -8294,47 +9937,47 @@ const m03: ContentModule = {
            ]
           ]
          },
-         "steps": [
-{"l":7,"n":"تبدأ العملية `What2` مع `pos` = الخلية التي قيمتها `130`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}]]}],"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"8","next":2},{"id":4,"k":"node","v":"16","next":3},{"id":5,"k":"node","v":"32","next":4},{"id":6,"k":"node","v":"65","next":5},{"id":7,"k":"node","v":"130","next":6}]},
-{"l":9,"n":"الشرط `pos == null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":12,"n":"`x = 128`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]}]},
-{"l":13,"n":"الشرط `pos.GetValue() <= x` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"تبدأ العملية `What2` مع `pos` = الخلية التي قيمتها `65`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}]]}]},
-{"l":9,"n":"الشرط `pos == null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":12,"n":"`x = 63`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]}]},
-{"l":13,"n":"الشرط `pos.GetValue() <= x` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"تبدأ العملية `What2` مع `pos` = الخلية التي قيمتها `32`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}]]}]},
-{"l":9,"n":"الشرط `pos == null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":12,"n":"`x = 31`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]}]},
-{"l":13,"n":"الشرط `pos.GetValue() <= x` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"تبدأ العملية `What2` مع `pos` = الخلية التي قيمتها `16`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}]]}]},
-{"l":9,"n":"الشرط `pos == null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":12,"n":"`x = 15`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]}]},
-{"l":13,"n":"الشرط `pos.GetValue() <= x` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"تبدأ العملية `What2` مع `pos` = الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}]]}]},
-{"l":9,"n":"الشرط `pos == null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":12,"n":"`x = 7`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]}]},
-{"l":13,"n":"الشرط `pos.GetValue() <= x` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"تبدأ العملية `What2` مع `pos` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}]]}]},
-{"l":9,"n":"الشرط `pos == null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":12,"n":"`x = 2`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]}]},
-{"l":13,"n":"الشرط `pos.GetValue() <= x` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"تبدأ العملية `What2` مع `pos` = الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":1}]]}]},
-{"l":9,"n":"الشرط `pos == null` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":12,"n":"`x = 0`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":1}],["x",{"t":"v","s":"0"}]]}]},
-{"l":13,"n":"الشرط `pos.GetValue() <= x` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":7,"n":"تبدأ العملية `What2` مع `pos` = `null`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":1}],["x",{"t":"v","s":"0"}]]},{"name":"What2","vars":[["pos",{"t":"null"}]]}]},
-{"l":9,"n":"الشرط `pos == null` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"العملية `What2` تُعيد `true`.","o":0},
-{"l":19,"n":"العملية `What2` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":1}],["x",{"t":"v","s":"0"}]]}]},
-{"l":19,"n":"العملية `What2` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]}]},
-{"l":19,"n":"العملية `What2` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]}]},
-{"l":19,"n":"العملية `What2` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]}]},
-{"l":19,"n":"العملية `What2` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]}]},
-{"l":19,"n":"العملية `What2` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]}]},
-{"l":19,"n":"العملية `What2` تُعيد `true`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]}]},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":7,"n":"تبدأ العملية \`What2\` مع \`pos\` = الخلية التي قيمتها \`130\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}]]}],"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"8","next":2},{"id":4,"k":"node","v":"16","next":3},{"id":5,"k":"node","v":"32","next":4},{"id":6,"k":"node","v":"65","next":5},{"id":7,"k":"node","v":"130","next":6}]},
+{"l":9,"n":"الشرط \`pos == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":12,"n":"\`x = 128\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]}]},
+{"l":13,"n":"الشرط \`pos.GetValue() <= x\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`What2\` مع \`pos\` = الخلية التي قيمتها \`65\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}]]}]},
+{"l":9,"n":"الشرط \`pos == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":12,"n":"\`x = 63\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]}]},
+{"l":13,"n":"الشرط \`pos.GetValue() <= x\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`What2\` مع \`pos\` = الخلية التي قيمتها \`32\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}]]}]},
+{"l":9,"n":"الشرط \`pos == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":12,"n":"\`x = 31\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]}]},
+{"l":13,"n":"الشرط \`pos.GetValue() <= x\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`What2\` مع \`pos\` = الخلية التي قيمتها \`16\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}]]}]},
+{"l":9,"n":"الشرط \`pos == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":12,"n":"\`x = 15\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]}]},
+{"l":13,"n":"الشرط \`pos.GetValue() <= x\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`What2\` مع \`pos\` = الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}]]}]},
+{"l":9,"n":"الشرط \`pos == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":12,"n":"\`x = 7\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]}]},
+{"l":13,"n":"الشرط \`pos.GetValue() <= x\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`What2\` مع \`pos\` = الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}]]}]},
+{"l":9,"n":"الشرط \`pos == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":12,"n":"\`x = 2\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]}]},
+{"l":13,"n":"الشرط \`pos.GetValue() <= x\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`What2\` مع \`pos\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":1}]]}]},
+{"l":9,"n":"الشرط \`pos == null\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":12,"n":"\`x = 0\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":1}],["x",{"t":"v","s":"0"}]]}]},
+{"l":13,"n":"الشرط \`pos.GetValue() <= x\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":7,"n":"تبدأ العملية \`What2\` مع \`pos\` = \`null\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":1}],["x",{"t":"v","s":"0"}]]},{"name":"What2","vars":[["pos",{"t":"null"}]]}]},
+{"l":9,"n":"الشرط \`pos == null\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"العملية \`What2\` تُعيد \`true\`.","o":0},
+{"l":19,"n":"العملية \`What2\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":1}],["x",{"t":"v","s":"0"}]]}]},
+{"l":19,"n":"العملية \`What2\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":2}],["x",{"t":"v","s":"2"}]]}]},
+{"l":19,"n":"العملية \`What2\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]}]},
+{"l":19,"n":"العملية \`What2\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":4}],["x",{"t":"v","s":"15"}]]}]},
+{"l":19,"n":"العملية \`What2\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":5}],["x",{"t":"v","s":"31"}]]}]},
+{"l":19,"n":"العملية \`What2\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":6}],["x",{"t":"v","s":"63"}]]}]},
+{"l":19,"n":"العملية \`What2\` تُعيد \`true\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]},{"name":"What2","vars":[["pos",{"t":"ref","id":7}],["x",{"t":"v","s":"128"}]]}]},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":7}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -8525,28 +10168,28 @@ const m03: ContentModule = {
         "program": "public static int CountValue(Node<int> Head, int Num)\n{\n    int Count = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            Count++;\n        Pos = Pos.GetNext();\n    }\n    return Count;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(4, new Node<int>(7, new Node<int>(4, new Node<int>(2))));\n    Console.WriteLine(CountValue(Head, 4));\n}",
         "given": "السلسلة `Head = [4,7,4,2]`، والاستدعاء `CountValue(Head, 4)`.",
         "out": "2\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `CountValue` مع `Head` = الخلية التي قيمتها `4`، `Num = 4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"4","next":3}]},
-{"l":3,"n":"`Count = 0`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"0"}]]}]},
-{"l":4,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"0"}],["Pos",{"t":"ref","id":4}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() == Num` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":8,"n":"قيمة `Count` تزيد بواحد وتصبح `1`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"1"}],["Pos",{"t":"ref","id":4}]]}]},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"1"}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() == Num` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"1"}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() == Num` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":8,"n":"قيمة `Count` تزيد بواحد وتصبح `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() == Num` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":9,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"2"}],["Pos",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":11,"n":"العملية `CountValue` تُعيد `2`.","o":0},
-{"l":0,"n":"نطبع: `2`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CountValue\` مع \`Head\` = الخلية التي قيمتها \`4\`، \`Num = 4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"node","v":"2","next":null},{"id":2,"k":"node","v":"4","next":1},{"id":3,"k":"node","v":"7","next":2},{"id":4,"k":"node","v":"4","next":3}]},
+{"l":3,"n":"\`Count = 0\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"0"}]]}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"0"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() == Num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"قيمة \`Count\` تزيد بواحد وتصبح \`1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"1"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"1"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() == Num\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"1"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() == Num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"قيمة \`Count\` تزيد بواحد وتصبح \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"2"}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() == Num\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"CountValue","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"4"}],["Count",{"t":"v","s":"2"}],["Pos",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":11,"n":"العملية \`CountValue\` تُعيد \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`2\`. انتهى التنفيذ.","o":2,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (20 خطوة)؛ ناتج البرنامج: 2."
@@ -8809,22 +10452,22 @@ const m03: ContentModule = {
         "program": "public static bool BeginsWith(Node<int> L1, Node<int> L2)\n{\n    Node<int> Pos1 = L1;\n    Node<int> Pos2 = L2;\n    while(Pos1 != null && Pos2 != null)\n    {\n        if (Pos1.GetValue() != Pos2.GetValue())\n            return false;\n        Pos1 = Pos1.GetNext();\n        Pos2 = Pos2.GetNext();\n    }\n    return Pos2 == null;\n}\n\nstatic void Main()\n{\n    Node<int> L1 = new Node<int>(2, new Node<int>(4, new Node<int>(6, new Node<int>(8))));\n    Node<int> L2 = new Node<int>(2, new Node<int>(4));\n    Console.WriteLine(BeginsWith(L1, L2));\n}",
         "given": "القائمتان `L1 = [2,4,6,8]` و `L2 = [2,4]`، والاستدعاء `BeginsWith(L1, L2)`.",
         "out": "True\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `BeginsWith` مع `L1` = الخلية التي قيمتها `2`، `L2` = الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"8","next":null},{"id":2,"k":"node","v":"6","next":1},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"node","v":"4","next":null},{"id":6,"k":"node","v":"2","next":5}]},
-{"l":3,"n":"`Pos1` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}],["Pos1",{"t":"ref","id":4}]]}]},
-{"l":4,"n":"`Pos2` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}],["Pos1",{"t":"ref","id":4}],["Pos2",{"t":"ref","id":6}]]}]},
-{"l":5,"n":"الشرط `Pos1 != null && Pos2 != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos1.GetValue() != Pos2.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":9,"n":"`Pos1` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}],["Pos1",{"t":"ref","id":3}],["Pos2",{"t":"ref","id":6}]]}]},
-{"l":10,"n":"`Pos2` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}],["Pos1",{"t":"ref","id":3}],["Pos2",{"t":"ref","id":5}]]}]},
-{"l":5,"n":"الشرط `Pos1 != null && Pos2 != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos1.GetValue() != Pos2.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":9,"n":"`Pos1` يشير الآن إلى الخلية التي قيمتها `6`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}],["Pos1",{"t":"ref","id":2}],["Pos2",{"t":"ref","id":5}]]}]},
-{"l":10,"n":"`Pos2` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}],["Pos1",{"t":"ref","id":2}],["Pos2",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos1 != null && Pos2 != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":12,"n":"العملية `BeginsWith` تُعيد `true`.","o":0},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`BeginsWith\` مع \`L1\` = الخلية التي قيمتها \`2\`، \`L2\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"8","next":null},{"id":2,"k":"node","v":"6","next":1},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"node","v":"4","next":null},{"id":6,"k":"node","v":"2","next":5}]},
+{"l":3,"n":"\`Pos1\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}],["Pos1",{"t":"ref","id":4}]]}]},
+{"l":4,"n":"\`Pos2\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}],["Pos1",{"t":"ref","id":4}],["Pos2",{"t":"ref","id":6}]]}]},
+{"l":5,"n":"الشرط \`Pos1 != null && Pos2 != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos1.GetValue() != Pos2.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`Pos1\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}],["Pos1",{"t":"ref","id":3}],["Pos2",{"t":"ref","id":6}]]}]},
+{"l":10,"n":"\`Pos2\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}],["Pos1",{"t":"ref","id":3}],["Pos2",{"t":"ref","id":5}]]}]},
+{"l":5,"n":"الشرط \`Pos1 != null && Pos2 != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos1.GetValue() != Pos2.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`Pos1\` يشير الآن إلى الخلية التي قيمتها \`6\`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}],["Pos1",{"t":"ref","id":2}],["Pos2",{"t":"ref","id":5}]]}]},
+{"l":10,"n":"\`Pos2\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]},{"name":"BeginsWith","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}],["Pos1",{"t":"ref","id":2}],["Pos2",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos1 != null && Pos2 != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":12,"n":"العملية \`BeginsWith\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["L1",{"t":"ref","id":4}],["L2",{"t":"ref","id":6}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (14 خطوة)؛ ناتج البرنامج: True."
@@ -8970,31 +10613,31 @@ const m03: ContentModule = {
         "program": "public static bool IsFibonacci(Node<int> List)\n{\n    if (List == null || List.GetValue() != 0)\n        return false;\n    if (!List.HasNext())\n        return true;\n    if (List.GetNext().GetValue() != 1)\n        return false;\n    Node<int> Pos = List;\n    while (Pos.GetNext().HasNext())\n    {\n        Node<int> Second = Pos.GetNext();\n        Node<int> Third = Second.GetNext();\n        if (Third.GetValue() != Pos.GetValue() + Second.GetValue())\n            return false;\n        Pos = Second;\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> List = new Node<int>(0, new Node<int>(1, new Node<int>(1, new Node<int>(2, new Node<int>(3)))));\n    Console.WriteLine(IsFibonacci(List));\n}",
         "given": "القائمة `List = [0,1,1,2,3]`، والاستدعاء `IsFibonacci(List)`.",
         "out": "True\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `IsFibonacci` مع `List` = الخلية التي قيمتها `0`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"node","v":"1","next":3},{"id":5,"k":"node","v":"0","next":4}]},
-{"l":3,"n":"الشرط `List == null || List.GetValue() != 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"الشرط `!List.HasNext()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":7,"n":"الشرط `List.GetNext().GetValue() != 1` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `0`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":5}]]}]},
-{"l":10,"n":"الشرط `Pos.GetNext().HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":12,"n":"`Second` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":5}],["Second",{"t":"ref","id":4}]]}]},
-{"l":13,"n":"`Third` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":5}],["Second",{"t":"ref","id":4}],["Third",{"t":"ref","id":3}]]}]},
-{"l":14,"n":"الشرط `Third.GetValue() != Pos.GetValue() + Second.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":16,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":4}],["Second",{"t":"ref","id":4}],["Third",{"t":"ref","id":3}]]}]},
-{"l":10,"n":"الشرط `Pos.GetNext().HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":4}]]}]},
-{"l":12,"n":"`Second` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":4}],["Second",{"t":"ref","id":3}]]}]},
-{"l":13,"n":"`Third` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":4}],["Second",{"t":"ref","id":3}],["Third",{"t":"ref","id":2}]]}]},
-{"l":14,"n":"الشرط `Third.GetValue() != Pos.GetValue() + Second.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":16,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}],["Second",{"t":"ref","id":3}],["Third",{"t":"ref","id":2}]]}]},
-{"l":10,"n":"الشرط `Pos.GetNext().HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":12,"n":"`Second` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}],["Second",{"t":"ref","id":2}]]}]},
-{"l":13,"n":"`Third` يشير الآن إلى الخلية التي قيمتها `3`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}],["Second",{"t":"ref","id":2}],["Third",{"t":"ref","id":1}]]}]},
-{"l":14,"n":"الشرط `Third.GetValue() != Pos.GetValue() + Second.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":16,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":2}],["Second",{"t":"ref","id":2}],["Third",{"t":"ref","id":1}]]}]},
-{"l":10,"n":"الشرط `Pos.GetNext().HasNext()` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":18,"n":"العملية `IsFibonacci` تُعيد `true`.","o":0},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsFibonacci\` مع \`List\` = الخلية التي قيمتها \`0\`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}]]}],"h":[{"id":1,"k":"node","v":"3","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"node","v":"1","next":3},{"id":5,"k":"node","v":"0","next":4}]},
+{"l":3,"n":"الشرط \`List == null || List.GetValue() != 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"الشرط \`!List.HasNext()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":7,"n":"الشرط \`List.GetNext().GetValue() != 1\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`0\`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":5}]]}]},
+{"l":10,"n":"الشرط \`Pos.GetNext().HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":12,"n":"\`Second\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":5}],["Second",{"t":"ref","id":4}]]}]},
+{"l":13,"n":"\`Third\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":5}],["Second",{"t":"ref","id":4}],["Third",{"t":"ref","id":3}]]}]},
+{"l":14,"n":"الشرط \`Third.GetValue() != Pos.GetValue() + Second.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":16,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":4}],["Second",{"t":"ref","id":4}],["Third",{"t":"ref","id":3}]]}]},
+{"l":10,"n":"الشرط \`Pos.GetNext().HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":12,"n":"\`Second\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":4}],["Second",{"t":"ref","id":3}]]}]},
+{"l":13,"n":"\`Third\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":4}],["Second",{"t":"ref","id":3}],["Third",{"t":"ref","id":2}]]}]},
+{"l":14,"n":"الشرط \`Third.GetValue() != Pos.GetValue() + Second.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":16,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}],["Second",{"t":"ref","id":3}],["Third",{"t":"ref","id":2}]]}]},
+{"l":10,"n":"الشرط \`Pos.GetNext().HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":12,"n":"\`Second\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}],["Second",{"t":"ref","id":2}]]}]},
+{"l":13,"n":"\`Third\` يشير الآن إلى الخلية التي قيمتها \`3\`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":3}],["Second",{"t":"ref","id":2}],["Third",{"t":"ref","id":1}]]}]},
+{"l":14,"n":"الشرط \`Third.GetValue() != Pos.GetValue() + Second.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":16,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":2}],["Second",{"t":"ref","id":2}],["Third",{"t":"ref","id":1}]]}]},
+{"l":10,"n":"الشرط \`Pos.GetNext().HasNext()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]},{"name":"IsFibonacci","vars":[["List",{"t":"ref","id":5}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":18,"n":"العملية \`IsFibonacci\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["List",{"t":"ref","id":5}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (23 خطوة)؛ ناتج البرنامج: True."
@@ -9260,17 +10903,17 @@ const m03: ContentModule = {
         "program": "public static Node<int> InsertSorted(Node<int> Head, int Num)\n{\n    if (Head == null || Num <= Head.GetValue())\n        return new Node<int>(Num, Head);\n    Node<int> Pos = Head;\n    while (Pos.HasNext() && Pos.GetNext().GetValue() < Num)\n        Pos = Pos.GetNext();\n    Pos.SetNext(new Node<int>(Num, Pos.GetNext()));\n    return Head;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(5, new Node<int>(9, new Node<int>(12))));\n    Head = InsertSorted(Head, 7);\n    Console.WriteLine(Show(Head));\n}",
         "given": "السلسلة `Head = [2,5,9,12]`، والاستدعاء `Head = InsertSorted(Head, 7);`.",
         "out": "[2,5,7,9,12]\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `InsertSorted` مع `Head` = الخلية التي قيمتها `2`، `Num = 7`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"InsertSorted","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"node","v":"12","next":null},{"id":2,"k":"node","v":"9","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"2","next":3}]},
-{"l":3,"n":"الشرط `Head == null || Num <= Head.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":5,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"InsertSorted","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"7"}],["Pos",{"t":"ref","id":4}]]}]},
-{"l":6,"n":"الشرط `Pos.HasNext() && Pos.GetNext().GetValue() < Num` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"InsertSorted","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"7"}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":6,"n":"الشرط `Pos.HasNext() && Pos.GetNext().GetValue() < Num` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":8,"n":"ننشئ خلية جديدة قيمتها `7`، تشير إلى الخلية التي قيمتها `9`. الخلية `Pos` (قيمتها `5`) تشير الآن إلى الخلية التي قيمتها `7`.","o":0,"h":[{"id":1,"k":"node","v":"12","next":null},{"id":2,"k":"node","v":"9","next":1},{"id":3,"k":"node","v":"5","next":5},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"node","v":"7","next":2}]},
-{"l":9,"n":"العملية `InsertSorted` تُعيد الخلية التي قيمتها `2`.","o":0},
-{"l":0,"n":"نطبع: `[2,5,7,9,12]`. انتهى التنفيذ.","o":13,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`InsertSorted\` مع \`Head\` = الخلية التي قيمتها \`2\`، \`Num = 7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"InsertSorted","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"7"}]]}],"h":[{"id":1,"k":"node","v":"12","next":null},{"id":2,"k":"node","v":"9","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"2","next":3}]},
+{"l":3,"n":"الشرط \`Head == null || Num <= Head.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":5,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"InsertSorted","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"7"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":6,"n":"الشرط \`Pos.HasNext() && Pos.GetNext().GetValue() < Num\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]},{"name":"InsertSorted","vars":[["Head",{"t":"ref","id":4}],["Num",{"t":"v","s":"7"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":6,"n":"الشرط \`Pos.HasNext() && Pos.GetNext().GetValue() < Num\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":8,"n":"ننشئ خلية جديدة قيمتها \`7\`، تشير إلى الخلية التي قيمتها \`9\`. الخلية \`Pos\` (قيمتها \`5\`) تشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"h":[{"id":1,"k":"node","v":"12","next":null},{"id":2,"k":"node","v":"9","next":1},{"id":3,"k":"node","v":"5","next":5},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"node","v":"7","next":2}]},
+{"l":9,"n":"العملية \`InsertSorted\` تُعيد الخلية التي قيمتها \`2\`.","o":0},
+{"l":0,"n":"نطبع: \`[2,5,7,9,12]\`. انتهى التنفيذ.","o":13,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (9 خطوة)؛ ناتج البرنامج: [2,5,7,9,12]."
@@ -9293,12 +10936,12 @@ const m03: ContentModule = {
         "program": "public static Node<int> InsertSorted(Node<int> Head, int Num)\n{\n    if (Head == null || Num <= Head.GetValue())\n        return new Node<int>(Num, Head);\n    Node<int> Pos = Head;\n    while (Pos.HasNext() && Pos.GetNext().GetValue() < Num)\n        Pos = Pos.GetNext();\n    Pos.SetNext(new Node<int>(Num, Pos.GetNext()));\n    return Head;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(5, new Node<int>(9)));\n    Head = InsertSorted(Head, 1);\n    Console.WriteLine(Show(Head));\n}",
         "given": "السلسلة `Head = [2,5,9]`، والاستدعاء `Head = InsertSorted(Head, 1);`.",
         "out": "[1,2,5,9]\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `InsertSorted` مع `Head` = الخلية التي قيمتها `2`، `Num = 1`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"InsertSorted","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"1"}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"2","next":2}]},
-{"l":3,"n":"الشرط `Head == null || Num <= Head.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":4,"n":"ننشئ خلية جديدة قيمتها `1`، تشير إلى الخلية التي قيمتها `2`. العملية `InsertSorted` تُعيد الخلية التي قيمتها `1`.","o":0},
-{"l":0,"n":"نطبع: `[1,2,5,9]`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"1","next":3}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`InsertSorted\` مع \`Head\` = الخلية التي قيمتها \`2\`، \`Num = 1\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"InsertSorted","vars":[["Head",{"t":"ref","id":3}],["Num",{"t":"v","s":"1"}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"2","next":2}]},
+{"l":3,"n":"الشرط \`Head == null || Num <= Head.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":4,"n":"ننشئ خلية جديدة قيمتها \`1\`، تشير إلى الخلية التي قيمتها \`2\`. العملية \`InsertSorted\` تُعيد الخلية التي قيمتها \`1\`.","o":0},
+{"l":0,"n":"نطبع: \`[1,2,5,9]\`. انتهى التنفيذ.","o":10,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"5","next":1},{"id":3,"k":"node","v":"2","next":2},{"id":4,"k":"node","v":"1","next":3}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (4 خطوة)؛ ناتج البرنامج: [1,2,5,9]."
@@ -9536,32 +11179,32 @@ const m03: ContentModule = {
         "program": "public static Node<int> Intersection(Node<int> Chain1, Node<int> Chain2)\n{\n    Node<int> Chain3 = null;\n    Node<int> Pos = Chain1;\n    while (Pos != null)\n    {\n        int x = Pos.GetValue();\n        if (Exists(Chain2, x) && !Exists(Chain3, x))\n            Chain3 = AddLast(Chain3, x);\n        Pos = Pos.GetNext();\n    }\n    return Chain3;\n}\n\npublic static bool Exists(Node<int> Chain, int Num)\n{\n    Node<int> Pos = Chain;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            return true;\n        Pos = Pos.GetNext();\n    }\n    return false;\n}\npublic static Node<int> AddLast(Node<int> Head, int Num)\n{\n    Node<int> NewNode = new Node<int>(Num);\n    if (Head == null)\n        return NewNode;\n    GetLastPos(Head).SetNext(NewNode);\n    return Head;\n}\npublic static Node<int> GetLastPos(Node<int> Head)\n{\n    Node<int> Last = Head;\n    while (Last != null && Last.HasNext())\n    {\n        Last = Last.GetNext();\n    }\n    return Last;\n}\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Chain1 = new Node<int>(7, new Node<int>(9, new Node<int>(12, new Node<int>(30))));\n    Node<int> Chain2 = new Node<int>(9, new Node<int>(10, new Node<int>(12, new Node<int>(17))));\n    Node<int> Result = Intersection(Chain1, Chain2);\n    Console.WriteLine(Show(Result));\n}",
         "given": "السلسلتان `Chain1 = [7,9,12,30]` و `Chain2 = [9,10,12,17]`، والاستدعاء `Intersection(Chain1, Chain2)`.",
         "out": "[9,12]\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `Intersection` مع `Chain1` = الخلية التي قيمتها `7`، `Chain2` = الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7}]},
-{"l":3,"n":"`Chain3` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}]]}]},
-{"l":4,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}],["Pos",{"t":"ref","id":4}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"`x = 7`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}],["Pos",{"t":"ref","id":4}],["x",{"t":"v","s":"7"}]]}]},
-{"l":8,"n":"الشرط `Exists(Chain2, x) && !Exists(Chain3, x)` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}],["Pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":7,"n":"`x = 9`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}],["Pos",{"t":"ref","id":3}],["x",{"t":"v","s":"9"}]]}]},
-{"l":8,"n":"الشرط `Exists(Chain2, x) && !Exists(Chain3, x)` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"`Chain3` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":3}],["x",{"t":"v","s":"9"}]]}],"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"9","next":null}]},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `12`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":2}],["x",{"t":"v","s":"9"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":7,"n":"`x = 12`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":2}],["x",{"t":"v","s":"12"}]]}]},
-{"l":8,"n":"الشرط `Exists(Chain2, x) && !Exists(Chain3, x)` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"`Chain3` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"9","next":10},{"id":10,"k":"node","v":"12","next":null}]},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `30`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":1}],["x",{"t":"v","s":"12"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":7,"n":"`x = 30`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":1}],["x",{"t":"v","s":"30"}]]}]},
-{"l":8,"n":"الشرط `Exists(Chain2, x) && !Exists(Chain3, x)` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":10,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"null"}],["x",{"t":"v","s":"30"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"null"}]]}]},
-{"l":12,"n":"العملية `Intersection` تُعيد الخلية التي قيمتها `9`.","o":0},
-{"l":0,"n":"نطبع: `[9,12]`. انتهى التنفيذ.","o":7,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Result",{"t":"ref","id":9}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Intersection\` مع \`Chain1\` = الخلية التي قيمتها \`7\`، \`Chain2\` = الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7}]},
+{"l":3,"n":"\`Chain3\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}]]}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"\`x = 7\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}],["Pos",{"t":"ref","id":4}],["x",{"t":"v","s":"7"}]]}]},
+{"l":8,"n":"الشرط \`Exists(Chain2, x) && !Exists(Chain3, x)\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}],["Pos",{"t":"ref","id":3}],["x",{"t":"v","s":"7"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":7,"n":"\`x = 9\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}],["Pos",{"t":"ref","id":3}],["x",{"t":"v","s":"9"}]]}]},
+{"l":8,"n":"الشرط \`Exists(Chain2, x) && !Exists(Chain3, x)\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`Chain3\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":3}],["x",{"t":"v","s":"9"}]]}],"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"9","next":null}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`12\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":2}],["x",{"t":"v","s":"9"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":7,"n":"\`x = 12\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":2}],["x",{"t":"v","s":"12"}]]}]},
+{"l":8,"n":"الشرط \`Exists(Chain2, x) && !Exists(Chain3, x)\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`Chain3\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"9","next":10},{"id":10,"k":"node","v":"12","next":null}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`30\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":1}],["x",{"t":"v","s":"12"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":7,"n":"\`x = 30\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":1}],["x",{"t":"v","s":"30"}]]}]},
+{"l":8,"n":"الشرط \`Exists(Chain2, x) && !Exists(Chain3, x)\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"null"}],["x",{"t":"v","s":"30"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Intersection","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"null"}]]}]},
+{"l":12,"n":"العملية \`Intersection\` تُعيد الخلية التي قيمتها \`9\`.","o":0},
+{"l":0,"n":"نطبع: \`[9,12]\`. انتهى التنفيذ.","o":7,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Result",{"t":"ref","id":9}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (24 خطوة)؛ ناتج البرنامج: [9,12]."
@@ -9584,46 +11227,46 @@ const m03: ContentModule = {
         "program": "public static Node<int> Union(Node<int> Chain1, Node<int> Chain2)\n{\n    Node<int> Chain3 = null;\n    Node<int> Pos = Chain1;\n    while (Pos != null)\n    {\n        if (!Exists(Chain3, Pos.GetValue()))\n            Chain3 = AddLast(Chain3, Pos.GetValue());\n        Pos = Pos.GetNext();\n    }\n    Pos = Chain2;\n    while (Pos != null)\n    {\n        if (!Exists(Chain3, Pos.GetValue()))\n            Chain3 = AddLast(Chain3, Pos.GetValue());\n        Pos = Pos.GetNext();\n    }\n    return Chain3;\n}\n\npublic static bool Exists(Node<int> Chain, int Num)\n{\n    Node<int> Pos = Chain;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            return true;\n        Pos = Pos.GetNext();\n    }\n    return false;\n}\npublic static Node<int> AddLast(Node<int> Head, int Num)\n{\n    Node<int> NewNode = new Node<int>(Num);\n    if (Head == null)\n        return NewNode;\n    GetLastPos(Head).SetNext(NewNode);\n    return Head;\n}\npublic static Node<int> GetLastPos(Node<int> Head)\n{\n    Node<int> Last = Head;\n    while (Last != null && Last.HasNext())\n    {\n        Last = Last.GetNext();\n    }\n    return Last;\n}\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Chain1 = new Node<int>(7, new Node<int>(9, new Node<int>(12, new Node<int>(30))));\n    Node<int> Chain2 = new Node<int>(9, new Node<int>(10, new Node<int>(12, new Node<int>(17))));\n    Node<int> Result = Union(Chain1, Chain2);\n    Console.WriteLine(Show(Result));\n}",
         "given": "السلسلتان `Chain1 = [7,9,12,30]` و `Chain2 = [9,10,12,17]`، والاستدعاء `Union(Chain1, Chain2)`.",
         "out": "[7,9,12,30,10,17]\n",
-        "steps": [
-{"l":1,"n":"تبدأ العملية `Union` مع `Chain1` = الخلية التي قيمتها `7`، `Chain2` = الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7}]},
-{"l":3,"n":"`Chain3` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}]]}]},
-{"l":4,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}],["Pos",{"t":"ref","id":4}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `!Exists(Chain3, Pos.GetValue())` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":8,"n":"`Chain3` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"7","next":null}]},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `!Exists(Chain3, Pos.GetValue())` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":8,"n":"`Chain3` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"7","next":10},{"id":10,"k":"node","v":"9","next":null}]},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `12`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `!Exists(Chain3, Pos.GetValue())` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":8,"n":"`Chain3` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"7","next":10},{"id":10,"k":"node","v":"9","next":11},{"id":11,"k":"node","v":"12","next":null}]},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `30`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `!Exists(Chain3, Pos.GetValue())` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":8,"n":"`Chain3` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"7","next":10},{"id":10,"k":"node","v":"9","next":11},{"id":11,"k":"node","v":"12","next":12},{"id":12,"k":"node","v":"30","next":null}]},
-{"l":9,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":11,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":8}]]}]},
-{"l":12,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":14,"n":"الشرط `!Exists(Chain3, Pos.GetValue())` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":16,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `10`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":7}]]}]},
-{"l":12,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":14,"n":"الشرط `!Exists(Chain3, Pos.GetValue())` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":15,"n":"`Chain3` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"7","next":10},{"id":10,"k":"node","v":"9","next":11},{"id":11,"k":"node","v":"12","next":12},{"id":12,"k":"node","v":"30","next":13},{"id":13,"k":"node","v":"10","next":null}]},
-{"l":16,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `12`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":6}]]}]},
-{"l":12,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":14,"n":"الشرط `!Exists(Chain3, Pos.GetValue())` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":16,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `17`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":5}]]}]},
-{"l":12,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":14,"n":"الشرط `!Exists(Chain3, Pos.GetValue())` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":15,"n":"`Chain3` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"7","next":10},{"id":10,"k":"node","v":"9","next":11},{"id":11,"k":"node","v":"12","next":12},{"id":12,"k":"node","v":"30","next":13},{"id":13,"k":"node","v":"10","next":14},{"id":14,"k":"node","v":"17","next":null}]},
-{"l":16,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"null"}]]}]},
-{"l":12,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":18,"n":"العملية `Union` تُعيد الخلية التي قيمتها `7`.","o":0},
-{"l":0,"n":"نطبع: `[7,9,12,30,10,17]`. انتهى التنفيذ.","o":18,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Result",{"t":"ref","id":9}]]}]}
-]
+        "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`Union\` مع \`Chain1\` = الخلية التي قيمتها \`7\`، \`Chain2\` = الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7}]},
+{"l":3,"n":"\`Chain3\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}]]}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"null"}],["Pos",{"t":"ref","id":4}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`!Exists(Chain3, Pos.GetValue())\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Chain3\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"7","next":null}]},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`!Exists(Chain3, Pos.GetValue())\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Chain3\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"7","next":10},{"id":10,"k":"node","v":"9","next":null}]},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`12\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`!Exists(Chain3, Pos.GetValue())\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Chain3\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"7","next":10},{"id":10,"k":"node","v":"9","next":11},{"id":11,"k":"node","v":"12","next":null}]},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`30\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`!Exists(Chain3, Pos.GetValue())\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`Chain3\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"7","next":10},{"id":10,"k":"node","v":"9","next":11},{"id":11,"k":"node","v":"12","next":12},{"id":12,"k":"node","v":"30","next":null}]},
+{"l":9,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":11,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":8}]]}]},
+{"l":12,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":14,"n":"الشرط \`!Exists(Chain3, Pos.GetValue())\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":16,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`10\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":7}]]}]},
+{"l":12,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":14,"n":"الشرط \`!Exists(Chain3, Pos.GetValue())\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":15,"n":"\`Chain3\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"7","next":10},{"id":10,"k":"node","v":"9","next":11},{"id":11,"k":"node","v":"12","next":12},{"id":12,"k":"node","v":"30","next":13},{"id":13,"k":"node","v":"10","next":null}]},
+{"l":16,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`12\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":6}]]}]},
+{"l":12,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":14,"n":"الشرط \`!Exists(Chain3, Pos.GetValue())\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":16,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`17\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"ref","id":5}]]}]},
+{"l":12,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":14,"n":"الشرط \`!Exists(Chain3, Pos.GetValue())\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":15,"n":"\`Chain3\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"h":[{"id":1,"k":"node","v":"30","next":null},{"id":2,"k":"node","v":"12","next":1},{"id":3,"k":"node","v":"9","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"17","next":null},{"id":6,"k":"node","v":"12","next":5},{"id":7,"k":"node","v":"10","next":6},{"id":8,"k":"node","v":"9","next":7},{"id":9,"k":"node","v":"7","next":10},{"id":10,"k":"node","v":"9","next":11},{"id":11,"k":"node","v":"12","next":12},{"id":12,"k":"node","v":"30","next":13},{"id":13,"k":"node","v":"10","next":14},{"id":14,"k":"node","v":"17","next":null}]},
+{"l":16,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}]]},{"name":"Union","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Chain3",{"t":"ref","id":9}],["Pos",{"t":"null"}]]}]},
+{"l":12,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":18,"n":"العملية \`Union\` تُعيد الخلية التي قيمتها \`7\`.","o":0},
+{"l":0,"n":"نطبع: \`[7,9,12,30,10,17]\`. انتهى التنفيذ.","o":18,"f":[{"name":"Main","vars":[["Chain1",{"t":"ref","id":4}],["Chain2",{"t":"ref","id":8}],["Result",{"t":"ref","id":9}]]}]}
+]`)
        },
        "fallback": {
         "text": "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (38 خطوة)؛ ناتج البرنامج: [7,9,12,30,10,17]."
@@ -9857,21 +11500,21 @@ const m03: ContentModule = {
          "program": "public static Node<int> GetMaxPos(Node<int> Head)\n{\n    Node<int> MaxPos = Head;\n    Node<int> Pos = Head.GetNext();\n    while (Pos != null)\n    {\n        if (Pos.GetValue() > MaxPos.GetValue())\n            MaxPos = Pos;\n        Pos = Pos.GetNext();\n    }\n    return MaxPos;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(8, new Node<int>(21, new Node<int>(13)));\n    Node<int> Max = GetMaxPos(Head);\n    Console.WriteLine(Max.GetValue());\n}",
          "given": "السلسلة `Head = [8,21,13]`، والاستدعاء `GetMaxPos(Head)`.",
          "out": "21\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `GetMaxPos` مع `Head` = الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxPos","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"13","next":null},{"id":2,"k":"node","v":"21","next":1},{"id":3,"k":"node","v":"8","next":2}]},
-{"l":3,"n":"`MaxPos` يشير الآن إلى الخلية التي قيمتها `8`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxPos","vars":[["Head",{"t":"ref","id":3}],["MaxPos",{"t":"ref","id":3}]]}]},
-{"l":4,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `21`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxPos","vars":[["Head",{"t":"ref","id":3}],["MaxPos",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() > MaxPos.GetValue()` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":8,"n":"`MaxPos` يشير الآن إلى الخلية التي قيمتها `21`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxPos","vars":[["Head",{"t":"ref","id":3}],["MaxPos",{"t":"ref","id":2}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":9,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `13`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxPos","vars":[["Head",{"t":"ref","id":3}],["MaxPos",{"t":"ref","id":2}],["Pos",{"t":"ref","id":1}]]}]},
-{"l":5,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":7,"n":"الشرط `Pos.GetValue() > MaxPos.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":9,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxPos","vars":[["Head",{"t":"ref","id":3}],["MaxPos",{"t":"ref","id":2}],["Pos",{"t":"null"}]]}]},
-{"l":5,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":11,"n":"العملية `GetMaxPos` تُعيد الخلية التي قيمتها `21`.","o":0},
-{"l":0,"n":"نطبع: `21`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Max",{"t":"ref","id":2}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`GetMaxPos\` مع \`Head\` = الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxPos","vars":[["Head",{"t":"ref","id":3}]]}],"h":[{"id":1,"k":"node","v":"13","next":null},{"id":2,"k":"node","v":"21","next":1},{"id":3,"k":"node","v":"8","next":2}]},
+{"l":3,"n":"\`MaxPos\` يشير الآن إلى الخلية التي قيمتها \`8\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxPos","vars":[["Head",{"t":"ref","id":3}],["MaxPos",{"t":"ref","id":3}]]}]},
+{"l":4,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`21\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxPos","vars":[["Head",{"t":"ref","id":3}],["MaxPos",{"t":"ref","id":3}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() > MaxPos.GetValue()\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`MaxPos\` يشير الآن إلى الخلية التي قيمتها \`21\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxPos","vars":[["Head",{"t":"ref","id":3}],["MaxPos",{"t":"ref","id":2}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":9,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`13\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxPos","vars":[["Head",{"t":"ref","id":3}],["MaxPos",{"t":"ref","id":2}],["Pos",{"t":"ref","id":1}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":7,"n":"الشرط \`Pos.GetValue() > MaxPos.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":9,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}]]},{"name":"GetMaxPos","vars":[["Head",{"t":"ref","id":3}],["MaxPos",{"t":"ref","id":2}],["Pos",{"t":"null"}]]}]},
+{"l":5,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":11,"n":"العملية \`GetMaxPos\` تُعيد الخلية التي قيمتها \`21\`.","o":0},
+{"l":0,"n":"نطبع: \`21\`. انتهى التنفيذ.","o":3,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":3}],["Max",{"t":"ref","id":2}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -10087,27 +11730,27 @@ const m03: ContentModule = {
          "program": "public static bool CheckList(Node<int> L)\n{\n    Node<int> Pos = L;\n    while (Pos != null)\n    {\n        if (!Pos.HasNext() || !Pos.GetNext().HasNext())\n            return false;\n        int a = Pos.GetValue();\n        int b = Pos.GetNext().GetValue();\n        int c = Pos.GetNext().GetNext().GetValue();\n        if (a * a + b * b != c)\n            return false;\n        Pos = Pos.GetNext().GetNext().GetNext();\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> L = new Node<int>(2, new Node<int>(3, new Node<int>(13, new Node<int>(1, new Node<int>(2, new Node<int>(5))))));\n    Console.WriteLine(CheckList(L));\n}",
          "given": "القائمة `L = [2,3,13,1,2,5]` (ثلاثيتان)، والاستدعاء `CheckList(L)`.",
          "out": "True\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `CheckList` مع `L` = الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"node","v":"13","next":3},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"2","next":5}]},
-{"l":3,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":6}]]}]},
-{"l":4,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"الشرط `!Pos.HasNext() || !Pos.GetNext().HasNext()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":8,"n":"`a = 2`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":6}],["a",{"t":"v","s":"2"}]]}]},
-{"l":9,"n":"`b = 3`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":6}],["a",{"t":"v","s":"2"}],["b",{"t":"v","s":"3"}]]}]},
-{"l":10,"n":"`c = 13`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":6}],["a",{"t":"v","s":"2"}],["b",{"t":"v","s":"3"}],["c",{"t":"v","s":"13"}]]}]},
-{"l":11,"n":"الشرط `a * a + b * b != c` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":13,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `1`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":3}],["a",{"t":"v","s":"2"}],["b",{"t":"v","s":"3"}],["c",{"t":"v","s":"13"}]]}]},
-{"l":4,"n":"الشرط `Pos != null` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":6,"n":"الشرط `!Pos.HasNext() || !Pos.GetNext().HasNext()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":8,"n":"`a = 1`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":3}],["a",{"t":"v","s":"1"}]]}]},
-{"l":9,"n":"`b = 2`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":3}],["a",{"t":"v","s":"1"}],["b",{"t":"v","s":"2"}]]}]},
-{"l":10,"n":"`c = 5`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":3}],["a",{"t":"v","s":"1"}],["b",{"t":"v","s":"2"}],["c",{"t":"v","s":"5"}]]}]},
-{"l":11,"n":"الشرط `a * a + b * b != c` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":13,"n":"`Pos` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"null"}],["a",{"t":"v","s":"1"}],["b",{"t":"v","s":"2"}],["c",{"t":"v","s":"5"}]]}]},
-{"l":4,"n":"الشرط `Pos != null` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"null"}]]}]},
-{"l":15,"n":"العملية `CheckList` تُعيد `true`.","o":0},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`CheckList\` مع \`L\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"1","next":2},{"id":4,"k":"node","v":"13","next":3},{"id":5,"k":"node","v":"3","next":4},{"id":6,"k":"node","v":"2","next":5}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":6}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"الشرط \`!Pos.HasNext() || !Pos.GetNext().HasNext()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`a = 2\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":6}],["a",{"t":"v","s":"2"}]]}]},
+{"l":9,"n":"\`b = 3\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":6}],["a",{"t":"v","s":"2"}],["b",{"t":"v","s":"3"}]]}]},
+{"l":10,"n":"\`c = 13\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":6}],["a",{"t":"v","s":"2"}],["b",{"t":"v","s":"3"}],["c",{"t":"v","s":"13"}]]}]},
+{"l":11,"n":"الشرط \`a * a + b * b != c\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":13,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`1\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":3}],["a",{"t":"v","s":"2"}],["b",{"t":"v","s":"3"}],["c",{"t":"v","s":"13"}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":6,"n":"الشرط \`!Pos.HasNext() || !Pos.GetNext().HasNext()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":8,"n":"\`a = 1\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":3}],["a",{"t":"v","s":"1"}]]}]},
+{"l":9,"n":"\`b = 2\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":3}],["a",{"t":"v","s":"1"}],["b",{"t":"v","s":"2"}]]}]},
+{"l":10,"n":"\`c = 5\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"ref","id":3}],["a",{"t":"v","s":"1"}],["b",{"t":"v","s":"2"}],["c",{"t":"v","s":"5"}]]}]},
+{"l":11,"n":"الشرط \`a * a + b * b != c\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":13,"n":"\`Pos\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"null"}],["a",{"t":"v","s":"1"}],["b",{"t":"v","s":"2"}],["c",{"t":"v","s":"5"}]]}]},
+{"l":4,"n":"الشرط \`Pos != null\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]},{"name":"CheckList","vars":[["L",{"t":"ref","id":6}],["Pos",{"t":"null"}]]}]},
+{"l":15,"n":"العملية \`CheckList\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":6}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -10356,28 +11999,28 @@ const m03: ContentModule = {
          "program": "public static Node<int> DeleteAll(Node<int> Head, int Num)\n{\n    while (Head != null && Head.GetValue() == Num)\n        Head = Head.GetNext();\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        if (Pos.GetNext().GetValue() == Num)\n            Pos.SetNext(Pos.GetNext().GetNext());\n        else\n            Pos = Pos.GetNext();\n    }\n    return Head;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(4, new Node<int>(7, new Node<int>(4, new Node<int>(4, new Node<int>(2, new Node<int>(4))))));\n    Head = DeleteAll(Head, 4);\n    Console.WriteLine(Show(Head));\n}",
          "given": "السلسلة `Head = [4,7,4,4,2,4]`، والاستدعاء `Head = DeleteAll(Head, 4);`.",
          "out": "[7,2]\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `DeleteAll` مع `Head` = الخلية التي قيمتها `4`، `Num = 4`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"DeleteAll","vars":[["Head",{"t":"ref","id":6}],["Num",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"7","next":4},{"id":6,"k":"node","v":"4","next":5}]},
-{"l":3,"n":"الشرط `Head != null && Head.GetValue() == Num` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":4,"n":"`Head` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"DeleteAll","vars":[["Head",{"t":"ref","id":5}],["Num",{"t":"v","s":"4"}]]}]},
-{"l":3,"n":"الشرط `Head != null && Head.GetValue() == Num` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":5,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"DeleteAll","vars":[["Head",{"t":"ref","id":5}],["Num",{"t":"v","s":"4"}],["Pos",{"t":"ref","id":5}]]}]},
-{"l":6,"n":"الشرط `Pos != null && Pos.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"الشرط `Pos.GetNext().GetValue() == Num` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"الخلية `Pos` (قيمتها `7`) تشير الآن إلى الخلية التي قيمتها `4`.","o":0,"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"4","next":2},{"id":5,"k":"node","v":"7","next":3},{"id":6,"k":"node","v":"4","next":5}]},
-{"l":6,"n":"الشرط `Pos != null && Pos.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"الشرط `Pos.GetNext().GetValue() == Num` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"الخلية `Pos` (قيمتها `7`) تشير الآن إلى الخلية التي قيمتها `2`.","o":0,"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":5,"k":"node","v":"7","next":2},{"id":6,"k":"node","v":"4","next":5}]},
-{"l":6,"n":"الشرط `Pos != null && Pos.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"الشرط `Pos.GetNext().GetValue() == Num` غير صحيح: ننتقل إلى `else`.","o":0},
-{"l":11,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"DeleteAll","vars":[["Head",{"t":"ref","id":5}],["Num",{"t":"v","s":"4"}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":6,"n":"الشرط `Pos != null && Pos.HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":8,"n":"الشرط `Pos.GetNext().GetValue() == Num` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"الخلية `Pos` (قيمتها `2`) تشير الآن إلى `null`.","o":0,"h":[{"id":2,"k":"node","v":"2","next":null},{"id":5,"k":"node","v":"7","next":2},{"id":6,"k":"node","v":"4","next":5}]},
-{"l":6,"n":"الشرط `Pos != null && Pos.HasNext()` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":13,"n":"العملية `DeleteAll` تُعيد الخلية التي قيمتها `7`.","o":0},
-{"l":0,"n":"نطبع: `[7,2]`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]}],"h":[{"id":2,"k":"node","v":"2","next":null},{"id":5,"k":"node","v":"7","next":2}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`DeleteAll\` مع \`Head\` = الخلية التي قيمتها \`4\`، \`Num = 4\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"DeleteAll","vars":[["Head",{"t":"ref","id":6}],["Num",{"t":"v","s":"4"}]]}],"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"4","next":2},{"id":4,"k":"node","v":"4","next":3},{"id":5,"k":"node","v":"7","next":4},{"id":6,"k":"node","v":"4","next":5}]},
+{"l":3,"n":"الشرط \`Head != null && Head.GetValue() == Num\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":4,"n":"\`Head\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"DeleteAll","vars":[["Head",{"t":"ref","id":5}],["Num",{"t":"v","s":"4"}]]}]},
+{"l":3,"n":"الشرط \`Head != null && Head.GetValue() == Num\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":5,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"DeleteAll","vars":[["Head",{"t":"ref","id":5}],["Num",{"t":"v","s":"4"}],["Pos",{"t":"ref","id":5}]]}]},
+{"l":6,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`Pos.GetNext().GetValue() == Num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"الخلية \`Pos\` (قيمتها \`7\`) تشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"4","next":2},{"id":5,"k":"node","v":"7","next":3},{"id":6,"k":"node","v":"4","next":5}]},
+{"l":6,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`Pos.GetNext().GetValue() == Num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"الخلية \`Pos\` (قيمتها \`7\`) تشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"h":[{"id":1,"k":"node","v":"4","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":5,"k":"node","v":"7","next":2},{"id":6,"k":"node","v":"4","next":5}]},
+{"l":6,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`Pos.GetNext().GetValue() == Num\` غير صحيح: ننتقل إلى \`else\`.","o":0},
+{"l":11,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":6}]]},{"name":"DeleteAll","vars":[["Head",{"t":"ref","id":5}],["Num",{"t":"v","s":"4"}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":6,"n":"الشرط \`Pos != null && Pos.HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":8,"n":"الشرط \`Pos.GetNext().GetValue() == Num\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"الخلية \`Pos\` (قيمتها \`2\`) تشير الآن إلى \`null\`.","o":0,"h":[{"id":2,"k":"node","v":"2","next":null},{"id":5,"k":"node","v":"7","next":2},{"id":6,"k":"node","v":"4","next":5}]},
+{"l":6,"n":"الشرط \`Pos != null && Pos.HasNext()\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":13,"n":"العملية \`DeleteAll\` تُعيد الخلية التي قيمتها \`7\`.","o":0},
+{"l":0,"n":"نطبع: \`[7,2]\`. انتهى التنفيذ.","o":6,"f":[{"name":"Main","vars":[["Head",{"t":"ref","id":5}]]}],"h":[{"id":2,"k":"node","v":"2","next":null},{"id":5,"k":"node","v":"7","next":2}]}
+]`)
         }
        },
        "fallback": {
@@ -10653,35 +12296,35 @@ const m03: ContentModule = {
          "program": "public static void RemoveEvenBetweenOdds(Node<int> L)\n{\n    Node<int> Pos = L;\n    while (Pos != null && Pos.HasNext() && Pos.GetNext().HasNext())\n    {\n        Node<int> Mid = Pos.GetNext();\n        Node<int> After = Mid.GetNext();\n        if (Pos.GetValue() % 2 != 0 && Mid.GetValue() % 2 == 0 && After.GetValue() % 2 != 0)\n            Pos.SetNext(After);\n        Pos = Pos.GetNext();\n    }\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> L = new Node<int>(5, new Node<int>(2, new Node<int>(9, new Node<int>(4, new Node<int>(7, new Node<int>(12, new Node<int>(14, new Node<int>(9))))))));\n    RemoveEvenBetweenOdds(L);\n    Console.WriteLine(Show(L));\n}",
          "given": "القائمة `L = [5,2,9,4,7,12,14,9]`، والاستدعاء `RemoveEvenBetweenOdds(L)`.",
          "out": "[5,9,7,12,14,9]\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `RemoveEvenBetweenOdds` مع `L` = الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"14","next":1},{"id":3,"k":"node","v":"12","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"4","next":4},{"id":6,"k":"node","v":"9","next":5},{"id":7,"k":"node","v":"2","next":6},{"id":8,"k":"node","v":"5","next":7}]},
-{"l":3,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":8}]]}]},
-{"l":4,"n":"الشرط `Pos != null && Pos.HasNext() && Pos.GetNext().HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":6,"n":"`Mid` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":8}],["Mid",{"t":"ref","id":7}]]}]},
-{"l":7,"n":"`After` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":8}],["Mid",{"t":"ref","id":7}],["After",{"t":"ref","id":6}]]}]},
-{"l":8,"n":"الشرط `Pos.GetValue() % 2 != 0 && Mid.GetValue() % 2 == 0 && After.GetValue() % 2 != 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"الخلية `Pos` (قيمتها `5`) تشير الآن إلى الخلية التي قيمتها `9`.","o":0,"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"14","next":1},{"id":3,"k":"node","v":"12","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"4","next":4},{"id":6,"k":"node","v":"9","next":5},{"id":7,"k":"node","v":"2","next":6},{"id":8,"k":"node","v":"5","next":6}]},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":6}],["Mid",{"t":"ref","id":7}],["After",{"t":"ref","id":6}]]}]},
-{"l":4,"n":"الشرط `Pos != null && Pos.HasNext() && Pos.GetNext().HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"14","next":1},{"id":3,"k":"node","v":"12","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"4","next":4},{"id":6,"k":"node","v":"9","next":5},{"id":8,"k":"node","v":"5","next":6}]},
-{"l":6,"n":"`Mid` يشير الآن إلى الخلية التي قيمتها `4`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":6}],["Mid",{"t":"ref","id":5}]]}]},
-{"l":7,"n":"`After` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":6}],["Mid",{"t":"ref","id":5}],["After",{"t":"ref","id":4}]]}]},
-{"l":8,"n":"الشرط `Pos.GetValue() % 2 != 0 && Mid.GetValue() % 2 == 0 && After.GetValue() % 2 != 0` صحيح: ننفّذ ما بعد `if`.","o":0},
-{"l":9,"n":"الخلية `Pos` (قيمتها `9`) تشير الآن إلى الخلية التي قيمتها `7`.","o":0,"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"14","next":1},{"id":3,"k":"node","v":"12","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"4","next":4},{"id":6,"k":"node","v":"9","next":4},{"id":8,"k":"node","v":"5","next":6}]},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `7`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":4}],["Mid",{"t":"ref","id":5}],["After",{"t":"ref","id":4}]]}]},
-{"l":4,"n":"الشرط `Pos != null && Pos.HasNext() && Pos.GetNext().HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"14","next":1},{"id":3,"k":"node","v":"12","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":6,"k":"node","v":"9","next":4},{"id":8,"k":"node","v":"5","next":6}]},
-{"l":6,"n":"`Mid` يشير الآن إلى الخلية التي قيمتها `12`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":4}],["Mid",{"t":"ref","id":3}]]}]},
-{"l":7,"n":"`After` يشير الآن إلى الخلية التي قيمتها `14`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":4}],["Mid",{"t":"ref","id":3}],["After",{"t":"ref","id":2}]]}]},
-{"l":8,"n":"الشرط `Pos.GetValue() % 2 != 0 && Mid.GetValue() % 2 == 0 && After.GetValue() % 2 != 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `12`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":3}],["Mid",{"t":"ref","id":3}],["After",{"t":"ref","id":2}]]}]},
-{"l":4,"n":"الشرط `Pos != null && Pos.HasNext() && Pos.GetNext().HasNext()` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":3}]]}]},
-{"l":6,"n":"`Mid` يشير الآن إلى الخلية التي قيمتها `14`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":3}],["Mid",{"t":"ref","id":2}]]}]},
-{"l":7,"n":"`After` يشير الآن إلى الخلية التي قيمتها `9`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":3}],["Mid",{"t":"ref","id":2}],["After",{"t":"ref","id":1}]]}]},
-{"l":8,"n":"الشرط `Pos.GetValue() % 2 != 0 && Mid.GetValue() % 2 == 0 && After.GetValue() % 2 != 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":10,"n":"`Pos` يشير الآن إلى الخلية التي قيمتها `14`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":2}],["Mid",{"t":"ref","id":2}],["After",{"t":"ref","id":1}]]}]},
-{"l":4,"n":"الشرط `Pos != null && Pos.HasNext() && Pos.GetNext().HasNext()` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":2}]]}]},
-{"l":12,"n":"تنتهي العملية `RemoveEvenBetweenOdds` ونعود إلى من استدعاها.","o":0},
-{"l":0,"n":"نطبع: `[5,9,7,12,14,9]`. انتهى التنفيذ.","o":16,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`RemoveEvenBetweenOdds\` مع \`L\` = الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"14","next":1},{"id":3,"k":"node","v":"12","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"4","next":4},{"id":6,"k":"node","v":"9","next":5},{"id":7,"k":"node","v":"2","next":6},{"id":8,"k":"node","v":"5","next":7}]},
+{"l":3,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":8}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext() && Pos.GetNext().HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":6,"n":"\`Mid\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":8}],["Mid",{"t":"ref","id":7}]]}]},
+{"l":7,"n":"\`After\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":8}],["Mid",{"t":"ref","id":7}],["After",{"t":"ref","id":6}]]}]},
+{"l":8,"n":"الشرط \`Pos.GetValue() % 2 != 0 && Mid.GetValue() % 2 == 0 && After.GetValue() % 2 != 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"الخلية \`Pos\` (قيمتها \`5\`) تشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"14","next":1},{"id":3,"k":"node","v":"12","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"4","next":4},{"id":6,"k":"node","v":"9","next":5},{"id":7,"k":"node","v":"2","next":6},{"id":8,"k":"node","v":"5","next":6}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":6}],["Mid",{"t":"ref","id":7}],["After",{"t":"ref","id":6}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext() && Pos.GetNext().HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"14","next":1},{"id":3,"k":"node","v":"12","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"4","next":4},{"id":6,"k":"node","v":"9","next":5},{"id":8,"k":"node","v":"5","next":6}]},
+{"l":6,"n":"\`Mid\` يشير الآن إلى الخلية التي قيمتها \`4\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":6}],["Mid",{"t":"ref","id":5}]]}]},
+{"l":7,"n":"\`After\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":6}],["Mid",{"t":"ref","id":5}],["After",{"t":"ref","id":4}]]}]},
+{"l":8,"n":"الشرط \`Pos.GetValue() % 2 != 0 && Mid.GetValue() % 2 == 0 && After.GetValue() % 2 != 0\` صحيح: ننفّذ ما بعد \`if\`.","o":0},
+{"l":9,"n":"الخلية \`Pos\` (قيمتها \`9\`) تشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"14","next":1},{"id":3,"k":"node","v":"12","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":5,"k":"node","v":"4","next":4},{"id":6,"k":"node","v":"9","next":4},{"id":8,"k":"node","v":"5","next":6}]},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`7\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":4}],["Mid",{"t":"ref","id":5}],["After",{"t":"ref","id":4}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext() && Pos.GetNext().HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":4}]]}],"h":[{"id":1,"k":"node","v":"9","next":null},{"id":2,"k":"node","v":"14","next":1},{"id":3,"k":"node","v":"12","next":2},{"id":4,"k":"node","v":"7","next":3},{"id":6,"k":"node","v":"9","next":4},{"id":8,"k":"node","v":"5","next":6}]},
+{"l":6,"n":"\`Mid\` يشير الآن إلى الخلية التي قيمتها \`12\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":4}],["Mid",{"t":"ref","id":3}]]}]},
+{"l":7,"n":"\`After\` يشير الآن إلى الخلية التي قيمتها \`14\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":4}],["Mid",{"t":"ref","id":3}],["After",{"t":"ref","id":2}]]}]},
+{"l":8,"n":"الشرط \`Pos.GetValue() % 2 != 0 && Mid.GetValue() % 2 == 0 && After.GetValue() % 2 != 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`12\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":3}],["Mid",{"t":"ref","id":3}],["After",{"t":"ref","id":2}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext() && Pos.GetNext().HasNext()\` صحيح: ننفّذ جسم الحلقة.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":3}]]}]},
+{"l":6,"n":"\`Mid\` يشير الآن إلى الخلية التي قيمتها \`14\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":3}],["Mid",{"t":"ref","id":2}]]}]},
+{"l":7,"n":"\`After\` يشير الآن إلى الخلية التي قيمتها \`9\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":3}],["Mid",{"t":"ref","id":2}],["After",{"t":"ref","id":1}]]}]},
+{"l":8,"n":"الشرط \`Pos.GetValue() % 2 != 0 && Mid.GetValue() % 2 == 0 && After.GetValue() % 2 != 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":10,"n":"\`Pos\` يشير الآن إلى الخلية التي قيمتها \`14\`.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":2}],["Mid",{"t":"ref","id":2}],["After",{"t":"ref","id":1}]]}]},
+{"l":4,"n":"الشرط \`Pos != null && Pos.HasNext() && Pos.GetNext().HasNext()\` غير صحيح: نخرج من الحلقة.","o":0,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]},{"name":"RemoveEvenBetweenOdds","vars":[["L",{"t":"ref","id":8}],["Pos",{"t":"ref","id":2}]]}]},
+{"l":12,"n":"تنتهي العملية \`RemoveEvenBetweenOdds\` ونعود إلى من استدعاها.","o":0},
+{"l":0,"n":"نطبع: \`[5,9,7,12,14,9]\`. انتهى التنفيذ.","o":16,"f":[{"name":"Main","vars":[["L",{"t":"ref","id":8}]]}]}
+]`)
         }
        },
        "fallback": {
@@ -10926,27 +12569,27 @@ const m03: ContentModule = {
          "program": "public static bool IsTripled(Node<int> Chain)\n{\n    int Length = GetLength(Chain);\n    if (Length % 3 != 0)\n        return false;\n    Node<int> Pos1 = Chain;\n    Node<int> Pos2 = Skip(Chain, Length / 3);\n    Node<int> Pos3 = Skip(Pos2, Length / 3);\n    while (Pos3 != null)\n    {\n        if (Pos1.GetValue() != Pos2.GetValue() || Pos2.GetValue() != Pos3.GetValue())\n            return false;\n        Pos1 = Pos1.GetNext();\n        Pos2 = Pos2.GetNext();\n        Pos3 = Pos3.GetNext();\n    }\n    return true;\n}\npublic static Node<int> Skip(Node<int> Pos, int k)\n{\n    for (int i = 0; i < k; i++)\n        Pos = Pos.GetNext();\n    return Pos;\n}\n\npublic static int GetLength(Node<int> Head)\n{\n    if (Head == null)\n        return 0;\n    return 1 + GetLength(Head.GetNext());\n}\n\nstatic void Main()\n{\n    Node<int> Chain = new Node<int>(2, new Node<int>(5, new Node<int>(2, new Node<int>(5, new Node<int>(2, new Node<int>(5))))));\n    Console.WriteLine(IsTripled(Chain));\n}",
          "given": "السلسلة `Chain = [2,5,2,5,2,5]` (طولها 6، وكل ثلث فيه خليتان)، والاستدعاء `IsTripled(Chain)`. العمليتان `GetLength` و `Skip` تُنفَّذان بلا خطوات خاصة بهما.",
          "out": "True\n",
-         "steps": [
-{"l":1,"n":"تبدأ العملية `IsTripled` مع `Chain` = الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"node","v":"5","next":4},{"id":6,"k":"node","v":"2","next":5}]},
-{"l":3,"n":"`Length = 6`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}]]}]},
-{"l":4,"n":"الشرط `Length % 3 != 0` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":6,"n":"`Pos1` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":6}]]}]},
-{"l":7,"n":"`Pos2` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":6}],["Pos2",{"t":"ref","id":4}]]}]},
-{"l":8,"n":"`Pos3` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":6}],["Pos2",{"t":"ref","id":4}],["Pos3",{"t":"ref","id":2}]]}]},
-{"l":9,"n":"الشرط `Pos3 != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":11,"n":"الشرط `Pos1.GetValue() != Pos2.GetValue() || Pos2.GetValue() != Pos3.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":13,"n":"`Pos1` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":5}],["Pos2",{"t":"ref","id":4}],["Pos3",{"t":"ref","id":2}]]}]},
-{"l":14,"n":"`Pos2` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":5}],["Pos2",{"t":"ref","id":3}],["Pos3",{"t":"ref","id":2}]]}]},
-{"l":15,"n":"`Pos3` يشير الآن إلى الخلية التي قيمتها `5`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":5}],["Pos2",{"t":"ref","id":3}],["Pos3",{"t":"ref","id":1}]]}]},
-{"l":9,"n":"الشرط `Pos3 != null` صحيح: ننفّذ جسم الحلقة.","o":0},
-{"l":11,"n":"الشرط `Pos1.GetValue() != Pos2.GetValue() || Pos2.GetValue() != Pos3.GetValue()` غير صحيح: نتخطّى ما بعد `if`.","o":0},
-{"l":13,"n":"`Pos1` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":4}],["Pos2",{"t":"ref","id":3}],["Pos3",{"t":"ref","id":1}]]}]},
-{"l":14,"n":"`Pos2` يشير الآن إلى الخلية التي قيمتها `2`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":4}],["Pos2",{"t":"ref","id":2}],["Pos3",{"t":"ref","id":1}]]}]},
-{"l":15,"n":"`Pos3` يشير الآن إلى `null`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":4}],["Pos2",{"t":"ref","id":2}],["Pos3",{"t":"null"}]]}]},
-{"l":9,"n":"الشرط `Pos3 != null` غير صحيح: نخرج من الحلقة.","o":0},
-{"l":17,"n":"العملية `IsTripled` تُعيد `true`.","o":0},
-{"l":0,"n":"نطبع: `True`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]}]}
-]
+         "steps": JSON.parse(`[
+{"l":1,"n":"تبدأ العملية \`IsTripled\` مع \`Chain\` = الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}]]}],"h":[{"id":1,"k":"node","v":"5","next":null},{"id":2,"k":"node","v":"2","next":1},{"id":3,"k":"node","v":"5","next":2},{"id":4,"k":"node","v":"2","next":3},{"id":5,"k":"node","v":"5","next":4},{"id":6,"k":"node","v":"2","next":5}]},
+{"l":3,"n":"\`Length = 6\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}]]}]},
+{"l":4,"n":"الشرط \`Length % 3 != 0\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":6,"n":"\`Pos1\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":6}]]}]},
+{"l":7,"n":"\`Pos2\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":6}],["Pos2",{"t":"ref","id":4}]]}]},
+{"l":8,"n":"\`Pos3\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":6}],["Pos2",{"t":"ref","id":4}],["Pos3",{"t":"ref","id":2}]]}]},
+{"l":9,"n":"الشرط \`Pos3 != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":11,"n":"الشرط \`Pos1.GetValue() != Pos2.GetValue() || Pos2.GetValue() != Pos3.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":13,"n":"\`Pos1\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":5}],["Pos2",{"t":"ref","id":4}],["Pos3",{"t":"ref","id":2}]]}]},
+{"l":14,"n":"\`Pos2\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":5}],["Pos2",{"t":"ref","id":3}],["Pos3",{"t":"ref","id":2}]]}]},
+{"l":15,"n":"\`Pos3\` يشير الآن إلى الخلية التي قيمتها \`5\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":5}],["Pos2",{"t":"ref","id":3}],["Pos3",{"t":"ref","id":1}]]}]},
+{"l":9,"n":"الشرط \`Pos3 != null\` صحيح: ننفّذ جسم الحلقة.","o":0},
+{"l":11,"n":"الشرط \`Pos1.GetValue() != Pos2.GetValue() || Pos2.GetValue() != Pos3.GetValue()\` غير صحيح: نتخطّى ما بعد \`if\`.","o":0},
+{"l":13,"n":"\`Pos1\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":4}],["Pos2",{"t":"ref","id":3}],["Pos3",{"t":"ref","id":1}]]}]},
+{"l":14,"n":"\`Pos2\` يشير الآن إلى الخلية التي قيمتها \`2\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":4}],["Pos2",{"t":"ref","id":2}],["Pos3",{"t":"ref","id":1}]]}]},
+{"l":15,"n":"\`Pos3\` يشير الآن إلى \`null\`.","o":0,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]},{"name":"IsTripled","vars":[["Chain",{"t":"ref","id":6}],["Length",{"t":"v","s":"6"}],["Pos1",{"t":"ref","id":4}],["Pos2",{"t":"ref","id":2}],["Pos3",{"t":"null"}]]}]},
+{"l":9,"n":"الشرط \`Pos3 != null\` غير صحيح: نخرج من الحلقة.","o":0},
+{"l":17,"n":"العملية \`IsTripled\` تُعيد \`true\`.","o":0},
+{"l":0,"n":"نطبع: \`True\`. انتهى التنفيذ.","o":5,"f":[{"name":"Main","vars":[["Chain",{"t":"ref","id":6}]]}]}
+]`)
         }
        },
        "fallback": {
