@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { arabicCount, type ArabicCountForms } from "../arabicCount";
 import type { LearningActivityProps } from "./engine";
 import { PLAY_SPEEDS } from "./dsMotion";
 import { linkBetween, messageAt, readNetFlow, type NetFlowAsk, type NetFlowConfig, type NetFlowNode, type NetFlowStep } from "./netFlow";
@@ -6,7 +7,8 @@ import { isolateLtr } from "../../ui/ltrIsland";
 import "./netLab.css";
 
 /** Commands, addresses and field names inside an Arabic sentence keep their own direction. */
-const LTR = /[A-Za-z0-9*\/](?:(?:[A-Za-z0-9*.:\/_#>=+ -]|\([a-z-]+\))*[A-Za-z0-9*#>])?/g;
+const STEPS: ArabicCountForms = { zero: "بلا خطوات", one: "خطوة واحدة", two: "خطوتان", few: "{n} خطوات", many: "{n} خطوة", other: "{n} خطوة" };
+const LTR = /[A-Za-z0-9*/](?:(?:[A-Za-z0-9*.:/_#>=+ -]|\([a-z-]+\))*[A-Za-z0-9*#>])?/g;
 const say = (text: string) => isolateLtr(text, LTR);
 
 /**
@@ -28,7 +30,7 @@ export default function NetFlowActivity({ block, commands, emit, reducedMotion }
   const [speed, setSpeed] = useState<Speed>("normal");
   const [predict, setPredict] = useState(true);
   const run = kept.epoch === commands.reset ? kept : begin(commands.reset);
-  const steps = cfg?.scenarios[run.scenario]?.steps ?? [];
+  const steps = useMemo(() => cfg?.scenarios[run.scenario]?.steps ?? [], [cfg, run.scenario]);
   const last = steps.length - 1;
   const waiting = run.asked && run.chosen === null;
 
@@ -66,7 +68,7 @@ export default function NetFlowActivity({ block, commands, emit, reducedMotion }
         <button type="button" className="learning-trace-btn" disabled={run.at < 0} onClick={() => go({ ...run, at: run.at - 1, playing: false, asked: false, chosen: null }, "net-flow-back")}>السابق</button>
         <button type="button" className="learning-trace-btn is-next" disabled={done || waiting} onClick={() => go({ ...forward(run, steps, predict), playing: false }, "net-flow-next")}>التالي</button>
         <button type="button" className="learning-trace-btn" disabled={run.at < 0 && !run.asked} onClick={() => go(begin(commands.reset, run.scenario, run.answers), "net-flow-restart")}>من البداية</button>
-        <span className="learning-trace-counter">{run.at < 0 ? `${steps.length} خطوات` : `الخطوة ${run.at + 1} من ${steps.length}`}</span>
+        <span className="learning-trace-counter">{run.at < 0 ? arabicCount(steps.length, STEPS) : `الخطوة ${run.at + 1} من ${steps.length}`}</span>
       </div>
       <div className="netlab-row">
         <label className="learning-trace-speed">السرعة
