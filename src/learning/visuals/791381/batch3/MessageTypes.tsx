@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, Cell, End, Frame, Group, Line, Msg, Txt } from "../../kit";
 
 /**
  * «Unicast / Multicast / Broadcast» (Book 791381, PDF 67) — the three ways a message is addressed: Unicast to ONE
@@ -13,48 +14,45 @@ const ROWS = [
   { key: "Broadcast", ar: "إلى كل الأجهزة", hit: [0, 1, 2, 3] },
 ];
 const DX = 230, SX = 40, SW = 140;   // devices' left edge · source centre · Switch centre
-export default function MessageTypes({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+export default function MessageTypes({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 450"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 450">
       {ROWS.map((r, i) => {
         const top = i * 152, y = top + 88, ty = (t: number) => top + 43 + t * 30;
         return (
           <g key={r.key} data-row={r.key}>
-            {i > 0 && <line className="eb-visual-divider" x1="4" y1={top - 6} x2="376" y2={top - 6} />}
-            <text className="eb-visual-row-label" x="8" y={top + 18} textAnchor="start" style={{ fontSize: 17 }}>{r.key}</text>
-            <text className="eb-visual-node-label" x="372" y={top + 18} textAnchor="end" style={{ fontSize: 15 }}>{r.ar}</text>
-            <line className="eb-visual-link is-strong" x1={SX} y1={y} x2={SW} y2={y} />
+            {i > 0 && <Line c="divider" x1={4} y1={top - 6} x2={376} y2={top - 6} />}
+            <Txt c="row-label" x={8} y={top + 18} textAnchor="start" s={17}>{r.key}</Txt>
+            <Txt x={372} y={top + 18} textAnchor="end" s={15}>{r.ar}</Txt>
+            <Line x1={SX} y1={y} x2={SW} y2={y} />
             {[0, 1, 2, 3].map(t => {
               const on = r.hit.includes(t);
-              return <line key={t} className={"eb-visual-link" + (on ? " is-strong" : "")} x1={SW} y1={y} x2={DX} y2={ty(t)} strokeDasharray={on ? undefined : "4 5"} style={on ? undefined : { stroke: "var(--eb-muted)" }} />;
+              return <Line key={t} c={"link" + (on ? " is-strong" : "")} x1={SW} y1={y} x2={DX} y2={ty(t)} strokeDasharray={on ? undefined : "4 5"} style={on ? undefined : { stroke: "var(--eb-muted)" }} />;
             })}
             {/* ONE packet per REACHED destination (never to a non-member) */}
             {r.hit.map(t => (reducedMotion
-              ? <rect key={t} className="eb-visual-packet-static" x="194" y={y + (ty(t) - y) * 0.7 - 6} width="14" height="12" rx="2" />
+              ? <Box key={t} c="packet-static" x={194} y={y + (ty(t) - y) * 0.7 - 6} w={14} h={12} r={2} />
               : (
-                <g key={t} data-mt="1" className="eb-visual-packet">
-                  <rect x="-7" y="-6" width="14" height="12" rx="2" />
+                <Group key={t} data-mt="1" c="packet">
+                  <Msg w={14} h={12} r={2} />
                   <animateMotion dur="3s" repeatCount="indefinite" path={`M ${SX} ${y} L ${SW} ${y} L ${DX + 8} ${ty(t)}`} />
-                </g>
+                </Group>
               )))}
-            <rect className="eb-visual-hub" x={SX - 34} y={y - 20} width="68" height="40" rx="7" />
-            <text className="eb-visual-hub-label" x={SX} y={y} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>المصدر</text>
-            <rect className="eb-visual-node" x={SW - 30} y={y - 18} width="60" height="36" rx="7" style={{ strokeWidth: 2 }} />
-            <text className="eb-visual-node-label" x={SW} y={y} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>Switch</text>
+            <Cell c="hub" x={SX - 34} y={y - 20} w={68} h={40} r={7} t="hub-label" s={14}>المصدر</Cell>
+            <Cell c="node" x={SW - 30} y={y - 18} w={60} h={36} r={7} style={{ strokeWidth: 2 }} s={14}>Switch</Cell>
             {[0, 1, 2, 3].map(t => {
               const on = r.hit.includes(t);
               return (
                 <g key={t}>
-                  <rect className={"eb-visual-node" + (on ? " is-target" : "")} x={DX} y={ty(t) - 13} width="144" height="26" rx="6" />
-                  <text className="eb-visual-node-label" x={DX + 10} y={ty(t)} textAnchor="start" dominantBaseline="central" style={{ fontSize: 14 }}>{`PC${t + 2}`}</text>
-                  <text className="eb-visual-caption-svg" x={DX + 134} y={ty(t)} textAnchor="end" dominantBaseline="central" style={{ fontSize: 13.5, fontWeight: on ? 700 : 500 }}>{on ? "يستقبل" : "لا يستقبل"}</text>
+                  <Box c={"node" + (on ? " is-target" : "")} x={DX} y={ty(t) - 13} w={144} h={26} r={6} />
+                  <Txt x={DX + 10} y={ty(t)} textAnchor="start" dominantBaseline="central" s={14}>{`PC${t + 2}`}</Txt>
+                  <End c="caption-svg" x={DX + 134} y={ty(t)} s={13.5} style={{ fontWeight: on ? 700 : 500 }}>{on ? "يستقبل" : "لا يستقبل"}</End>
                 </g>
               );
             })}
           </g>
         );
       })}
-    </svg>
+    </Frame>
   );
 }

@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Cell, Frame, Line, Mid, Stroke } from "../../kit";
 
 /**
  * «Access Point — نقطة الوصول» (Book 791381, PDF 165) — the page's figure: a wired Switch, one cable to the AP, and
@@ -6,36 +7,32 @@ import type { LearningVisualProps } from "../../types";
  * is wired (solid). Static. The AP is a connection point — not the Internet, and the book never calls it a router.
  */
 const DEVICES: [string, number][] = [["هاتف", 40], ["حاسوب", 84], ["لوحي", 128]];
-export default function AccessPointBridge({ ariaLabel, className }: LearningVisualProps) {
+export default function AccessPointBridge(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 196"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-node-label" x="308" y="11" textAnchor="middle" dominantBaseline="central">الأجهزة</text>
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
+      <Mid x={308} y={11}>الأجهزة</Mid>
       <g data-leg="wired">
-        <line className="eb-visual-link is-strong" x1="86" y1="84" x2="142" y2="84" style={{ strokeWidth: 5 }} />
-        <text className="eb-visual-caption-svg" x="114" y="68" textAnchor="middle" dominantBaseline="central">كابل</text>
+        <Line x1={86} y1={84} x2={142} y2={84} style={{ strokeWidth: 5 }} />
+        <Mid c="caption-svg" x={114} y={68}>كابل</Mid>
       </g>
-      <rect className="eb-visual-switch-box" x="6" y="64" width="80" height="40" rx="7" />
-      <text className="eb-visual-node-label is-inverse" x="46" y="84" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>Switch</text>
+      <Cell c="switch-box" x={6} y={64} w={80} h={40} r={7} t="node-label is-inverse" s={14}>Switch</Cell>
 
-      <rect className="eb-visual-server" x="142" y="60" width="64" height="48" rx="7" />
-      <text className="eb-visual-node-label is-inverse" x="174" y="84" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 17 }}>AP</text>
-      <text className="eb-visual-caption-svg" x="174" y="122" textAnchor="middle" dominantBaseline="central">نقطة الوصول</text>
+      <Cell c="server" x={142} y={60} w={64} h={48} r={7} t="node-label is-inverse" s={17}>AP</Cell>
+      <Mid c="caption-svg" x={174} y={122}>نقطة الوصول</Mid>
 
       <g data-leg="wireless">
         {DEVICES.map(([label, y]) => (
           <g key={label}>
-            <line className="eb-visual-link is-strong" x1="208" y1="84" x2="272" y2={y} strokeDasharray="5 5" />
-            <rect className="eb-visual-node is-target" x="272" y={y - 15} width="72" height="30" rx="6" />
-            <text className="eb-visual-node-label" x="308" y={y} textAnchor="middle" dominantBaseline="central">{label}</text>
+            <Line x1={208} y1={84} x2={272} y2={y} strokeDasharray="5 5" />
+            <Cell c="node is-target" x={272} y={y - 15} w={72} h={30} r={6}>{label}</Cell>
           </g>
         ))}
       </g>
 
       {/* which part of the way is wired and which is wireless */}
-      <path d="M 8 164 v 6 h 162 v -6 M 178 164 v 6 h 170 v -6" fill="none" style={{ stroke: "var(--eb-muted)", strokeWidth: 1.5 }} />
-      <text className="eb-visual-node-label" x="89" y="184" textAnchor="middle" dominantBaseline="central">شبكة سلكية</text>
-      <text className="eb-visual-node-label" x="263" y="184" textAnchor="middle" dominantBaseline="central">‏لاسلكي (Wi-Fi)</text>
-    </svg>
+      <Stroke d="M 8 164 v 6 h 162 v -6 M 178 164 v 6 h 170 v -6" style={{ stroke: "var(--eb-muted)", strokeWidth: 1.5 }} />
+      <Mid x={89} y={184}>شبكة سلكية</Mid>
+      <Mid x={263} y={184}>‏لاسلكي (Wi-Fi)</Mid>
+    </Frame>
   );
 }

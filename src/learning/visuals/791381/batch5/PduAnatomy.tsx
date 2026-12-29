@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Cell, Fade, Frame, Mid, Title, Txt } from "../../kit";
 
 /**
  * «Frame / Packet / Segment» (Book 791381, PDF 117) — each unit's anatomy: Segment = ports + flow control around the data;
@@ -10,37 +11,34 @@ const ROWS = [
   { id: "anaPkt", tag: "Packet", layer: "طبقة الشبكة", head: ["‏IP المصدر والهدف", "معلومات التوجيه"], inner: "Segment", extra: false },
   { id: "anaFrm", tag: "Frame", layer: "طبقة ربط البيانات", head: ["‏MAC المصدر", "‏MAC الهدف"], inner: "Packet", extra: true },
 ];
-export default function PduAnatomy({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+export default function PduAnatomy({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 254"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-node-label" x="190" y="20" textAnchor="middle" style={{ fontSize: 14.5 }}>‏كل وحدة تضيف حقولها حول الوحدة الأصغر</text>
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 254">
+      <Title>‏كل وحدة تضيف حقولها حول الوحدة الأصغر</Title>
       {ROWS.map((r, i) => {
         const y = 54 + i * 66, innerW = r.extra ? 118 : 216;
         return (
           <g key={r.id} data-pdu={r.tag}>
-            <text className="eb-visual-token" x="14" y={y - 7} style={{ fontSize: 14 }}>{r.tag}</text>
-            <text className="eb-visual-node-label" x="366" y={y - 7} textAnchor="end">{r.layer}</text>
+            <Txt c="token" x={14} y={y - 7} s={14}>{r.tag}</Txt>
+            <Txt x={366} y={y - 7} textAnchor="end">{r.layer}</Txt>
             {/* the fields this layer adds */}
-            <rect data-head="1" className="eb-visual-octet is-network" x="14" y={y} width="132" height="40" rx="5" />
-            {r.head.map((t, k) => <text key={t} className="eb-visual-node-label" x="80" y={y + 12 + k * 17} textAnchor="middle" dominantBaseline="central">{t}</text>)}
+            <Box data-head="1" c="octet is-network" x={14} y={y} w={132} h={40} r={5} />
+            {r.head.map((t, k) => <Mid key={t} x={80} y={y + 12 + k * 17}>{t}</Mid>)}
             {/* the unit it wraps */}
-            <rect className="eb-visual-node" x="150" y={y} width={innerW} height="40" rx="5" />
-            <text className="eb-visual-node-label" x={150 + innerW / 2} y={y + 20} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>{r.inner}</text>
+            <Cell c="node" x={150} y={y} w={innerW} h={40} r={5} s={14}>{r.inner}</Cell>
             {r.extra && <>
-              <rect className="eb-visual-octet is-network" x="272" y={y} width="94" height="40" rx="5" />
-              <text className="eb-visual-node-label" x="319" y={y + 20} textAnchor="middle" dominantBaseline="central">فحص الأخطاء</text>
+              <Cell c="octet is-network" x={272} y={y} w={94} h={40} r={5}>فحص الأخطاء</Cell>
             </>}
             {/* chained emphasis: Segment header → Packet header → Frame header */}
             {!reducedMotion && (
-              <rect x="11" y={y - 3} width="138" height="46" rx="7" fill="none" stroke="var(--eb-primary-strong)" strokeWidth="3" opacity="0">
-                <animate id={r.id} attributeName="opacity" begin={i === 0 ? "0s;anaFrm.end" : `${ROWS[i - 1].id}.end`} dur="1.0s" values="0;1;1;0" keyTimes="0;0.2;0.8;1" />
-              </rect>
+              <Box x={11} y={y - 3} w={138} h={46} r={7} fill="none" stroke="var(--eb-primary-strong)" strokeWidth={3} opacity="0">
+                <Fade id={r.id} begin={i === 0 ? "0s;anaFrm.end" : `${ROWS[i - 1].id}.end`} dur="1.0s" values="0;1;1;0" keyTimes="0;0.2;0.8;1" />
+              </Box>
             )}
           </g>
         );
       })}
-      <text className="eb-visual-caption-svg" x="190" y="247" textAnchor="middle">‏Packet يغلّف Segment، و Frame يغلّف Packet</text>
-    </svg>
+      <Base c="caption-svg" x={190} y={247}>‏Packet يغلّف Segment، و Frame يغلّف Packet</Base>
+    </Frame>
   );
 }

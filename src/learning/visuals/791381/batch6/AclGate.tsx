@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Cell, Frame, Group, Line, Mid, Show, Title } from "../../kit";
 
 /**
  * «ACL» (Book 791381, PDF 223; PDF 257) — an ACL at a router interface is a gate: BOTH lanes meet it; the first device's packet is
@@ -7,52 +8,48 @@ import type { LearningVisualProps } from "../../types";
  * motion (fixed begins, freeze). Reduced motion ⇒ one packet past the router, one stopped. No access-list command lines.
  */
 const OK = "var(--eb-success-tx)", NO = "var(--eb-danger-tx)";
-export default function AclGate({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+export default function AclGate({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 262"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-node-label" x="190" y="20" textAnchor="middle" style={{ fontSize: 14.5 }}>‏ACL: بوابة على واجهة الراوتر</text>
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 262">
+      <Title>‏ACL: بوابة على واجهة الراوتر</Title>
 
       <g data-decision="permit">
-        <text className="eb-visual-node-label" x="122" y="62" textAnchor="middle" style={{ fontSize: 12.5, fill: OK }}>Permit ✓</text>
+        <Base x={122} y={62} s={12.5} style={{ fill: OK }}>Permit ✓</Base>
         <path d="M 88 74 H 292 m 0 -5 v 10 l 9 -5 z" style={{ fill: OK, stroke: OK, strokeWidth: 2.5 }} />
-        <rect className="eb-visual-node" x="8" y="59" width="80" height="30" rx="5" style={{ stroke: OK }} />
-        <text className="eb-visual-node-label" x="48" y="74" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 12 }}>الجهاز الأول</text>
+        <Cell c="node" x={8} y={59} w={80} h={30} r={5} style={{ stroke: OK }} s={12}>الجهاز الأول</Cell>
       </g>
       <g data-decision="deny">
-        <text className="eb-visual-node-label" x="122" y="146" textAnchor="middle" style={{ fontSize: 12.5, fill: NO }}>Deny ✕</text>
-        <line className="eb-visual-link" x1="88" y1="124" x2="156" y2="124" strokeDasharray="5 4" style={{ stroke: NO, strokeWidth: 2.5 }} />
-        <rect className="eb-visual-node" x="8" y="109" width="80" height="30" rx="5" style={{ stroke: NO }} />
-        <text className="eb-visual-node-label" x="48" y="124" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 12 }}>الجهاز الثاني</text>
+        <Base x={122} y={146} s={12.5} style={{ fill: NO }}>Deny ✕</Base>
+        <Line c="link" x1={88} y1={124} x2={156} y2={124} strokeDasharray="5 4" style={{ stroke: NO, strokeWidth: 2.5 }} />
+        <Cell c="node" x={8} y={109} w={80} h={30} r={5} style={{ stroke: NO }} s={12}>الجهاز الثاني</Cell>
       </g>
       {/* the gate cuts both lanes at the interface, just before the router */}
-      <rect className="eb-visual-node is-target" x="156" y="44" width="40" height="108" rx="6" style={{ strokeWidth: 3 }} />
-      <text className="eb-visual-node-label" x="176" y="99" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>ACL</text>
-      <rect className="eb-visual-router" x="196" y="52" width="72" height="92" rx="7" />
-      <text className="eb-visual-node-label is-inverse" x="232" y="99" textAnchor="middle" dominantBaseline="central">Router</text>
-      <rect className="eb-visual-node" x="302" y="59" width="70" height="30" rx="5" />
-      <text className="eb-visual-node-label" x="337" y="74" textAnchor="middle" dominantBaseline="central">الوجهة</text>
+      <Box c="node is-target" x={156} y={44} w={40} h={108} r={6} style={{ strokeWidth: 3 }} />
+      <Mid x={176} y={99} s={14}>ACL</Mid>
+      <Box c="router" x={196} y={52} w={72} h={92} r={7} />
+      <Mid c="node-label is-inverse" x={232} y={99}>Router</Mid>
+      <Cell c="node" x={302} y={59} w={70} h={30} r={5}>الوجهة</Cell>
       {!reducedMotion ? <>
-        <g className="eb-visual-packet" opacity="0"><rect x="-6" y="-6" width="12" height="12" rx="2" style={{ fill: OK }} />
-          <set attributeName="opacity" to="1" begin="0.4s" fill="freeze" />
-          <animateMotion id="aclPermit" begin="0.4s" dur="1.6s" fill="freeze" path="M 94 74 H 284" /></g>
-        <g className="eb-visual-packet" opacity="0"><rect x="-6" y="-6" width="12" height="12" rx="2" style={{ fill: NO }} />
-          <set attributeName="opacity" to="1" begin="0.4s" fill="freeze" />
-          <animateMotion id="aclDeny" begin="0.4s" dur="0.8s" fill="freeze" path="M 94 124 H 148" /></g>
+        <Group c="packet" opacity="0"><Box x={-6} y={-6} w={12} h={12} r={2} style={{ fill: OK }} />
+          <Show begin="0.4s" fill="freeze" />
+          <animateMotion id="aclPermit" begin="0.4s" dur="1.6s" fill="freeze" path="M 94 74 H 284" /></Group>
+        <Group c="packet" opacity="0"><Box x={-6} y={-6} w={12} h={12} r={2} style={{ fill: NO }} />
+          <Show begin="0.4s" fill="freeze" />
+          <animateMotion id="aclDeny" begin="0.4s" dur="0.8s" fill="freeze" path="M 94 124 H 148" /></Group>
       </> : <>
-        <rect className="eb-visual-packet-static" x="273" y="68" width="12" height="12" rx="2" style={{ fill: OK }} />
-        <rect className="eb-visual-packet-static" x="142" y="118" width="12" height="12" rx="2" style={{ fill: NO }} />
+        <Box c="packet-static" x={273} y={68} w={12} h={12} r={2} style={{ fill: OK }} />
+        <Box c="packet-static" x={142} y={118} w={12} h={12} r={2} style={{ fill: NO }} />
       </>}
 
       {/* placement rule */}
       {[{ t: "Standard", a: "قريبة من الوجهة", b: ["تفحص المصدر فقط"], x: 8 }, { t: "Extended", a: "قريبة من المصدر", b: ["تفحص المصدر والوجهة", "والبروتوكول والمنفذ"], x: 194 }].map(r => (
         <g key={r.t}>
-          <rect className="eb-visual-seg is-v4" x={r.x} y="166" width="178" height="88" rx="8" />
-          <text className="eb-visual-node-label" x={r.x + 89} y="184" textAnchor="middle" style={{ fontSize: 14 }}>{r.t}</text>
-          <text className="eb-visual-node-label" x={r.x + 89} y="204" textAnchor="middle" style={{ fill: "var(--eb-primary-strong)" }}>{r.a}</text>
-          {r.b.map((l, i) => <text key={l} className="eb-visual-caption-svg" x={r.x + 89} y={224 + i * 18} textAnchor="middle">{l}</text>)}
+          <Box c="seg is-v4" x={r.x} y={166} w={178} h={88} />
+          <Base x={r.x + 89} y={184} s={14}>{r.t}</Base>
+          <Base x={r.x + 89} y={204} f="primary-strong">{r.a}</Base>
+          {r.b.map((l, i) => <Base key={l} c="caption-svg" x={r.x + 89} y={224 + i * 18}>{l}</Base>)}
         </g>
       ))}
-    </svg>
+    </Frame>
   );
 }

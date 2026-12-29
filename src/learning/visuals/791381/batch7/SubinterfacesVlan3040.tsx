@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, Cell, End, Frame, Line, Mid, Start } from "../../kit";
 
 /**
  * «Router on a Stick — VLAN 30 / 40» (Book 791381, PDF 155) — the same topology as PDF 154 with THIS page's values:
@@ -7,44 +8,40 @@ import type { LearningVisualProps } from "../../types";
  */
 const sub = (x: number, name: string, lines: string[], ip?: string) => (
   <g data-subif={name}>
-    <rect className={"eb-visual-seg " + (x < 100 ? "is-v4" : "is-v6")} x={x} y="34" width="162" height="80" rx="7" />
-    <text className="eb-visual-token" x={x + 81} y="48" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 13 }}>{name}</text>
-    <text className="eb-visual-node-label" x={x + 81} y="66" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 12 }}>{lines[0]}</text>
-    <text className="eb-visual-node-label" x={x + 81} y="84" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 12, fontWeight: 400 }}>{lines[1]}</text>
-    {ip && <text className="eb-visual-token" x={x + 81} y="102" textAnchor="middle" dominantBaseline="central">{ip}</text>}
+    <Box c={"seg " + (x < 100 ? "is-v4" : "is-v6")} x={x} y={34} w={162} h={80} r={7} />
+    <Mid c="token" x={x + 81} y={48} s={13}>{name}</Mid>
+    <Mid x={x + 81} y={66} s={12}>{lines[0]}</Mid>
+    <Mid x={x + 81} y={84} s={12} style={{ fontWeight: 400 }}>{lines[1]}</Mid>
+    {ip && <Mid c="token" x={x + 81} y={102}>{ip}</Mid>}
   </g>
 );
 const group = (x: number, vlan: number) => (
   <g data-vlangroup={vlan}>
-    <line className="eb-visual-link is-strong" x1={x < 180 ? 154 : 206} y1="222" x2={x} y2="248" />
-    <rect className={"eb-visual-seg " + (x < 180 ? "is-v4" : "is-v6")} x={x - 66} y="248" width="132" height="32" rx="6" />
-    <text className="eb-visual-node-label" x={x} y="264" textAnchor="middle" dominantBaseline="central">{`‏أجهزة VLAN ${vlan}`}</text>
+    <Line x1={x < 180 ? 154 : 206} y1={222} x2={x} y2={248} />
+    <Cell c={"seg " + (x < 180 ? "is-v4" : "is-v6")} x={x - 66} y={248} w={132} h={32} r={6}>{`‏أجهزة VLAN ${vlan}`}</Cell>
   </g>
 );
-export default function SubinterfacesVlan3040({ ariaLabel, className }: LearningVisualProps) {
+export default function SubinterfacesVlan3040(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 284"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 284">
       {/* the router and, inside it, the sub-interfaces of its one physical port g0/0 */}
       <g data-node="router">
-        <rect className="eb-visual-node is-target" x="4" y="4" width="352" height="126" rx="9" />
-        <text className="eb-visual-node-label" x="180" y="19" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>الراوتر</text>
+        <Box c="node is-target" x={4} y={4} w={352} h={126} r={9} />
+        <Mid x={180} y={19} s={14}>الراوتر</Mid>
       </g>
       {sub(12, "g0/0.30", ["encapsulation dot1Q 30", "‏بوابة أجهزة VLAN 30"], "192.168.30.254")}
       {sub(186, "g0/0.40", ["encapsulation dot1Q 40", "‏بوابة أجهزة VLAN 40"], "192.168.40.254")}
-      <rect className="eb-visual-router" x="146" y="119" width="68" height="26" rx="6" />
-      <text className="eb-visual-token is-inverse" x="180" y="132" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 13 }}>g0/0</text>
+      <Cell c="router" x={146} y={119} w={68} h={26} r={6} t="token is-inverse" s={13}>g0/0</Cell>
 
-      <line className="eb-visual-link is-strong" x1="180" y1="145" x2="180" y2="190" style={{ strokeWidth: 5 }} />
-      <text className="eb-visual-token" x="192" y="168" dominantBaseline="central" style={{ fontSize: 13 }}>Trunk</text>
-      <text className="eb-visual-caption-svg" x="168" y="168" textAnchor="end" dominantBaseline="central">كابل واحد لكل الشبكات</text>
+      <Line x1={180} y1={145} x2={180} y2={190} style={{ strokeWidth: 5 }} />
+      <Start c="token" x={192} y={168} s={13}>Trunk</Start>
+      <End c="caption-svg" x={168} y={168}>كابل واحد لكل الشبكات</End>
 
       <g data-node="switch">
-        <rect className="eb-visual-switch-box" x="124" y="190" width="112" height="32" rx="7" />
-        <text className="eb-visual-node-label is-inverse" x="180" y="206" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14 }}>السويتش</text>
+        <Cell c="switch-box" x={124} y={190} w={112} h={32} r={7} t="node-label is-inverse" s={14}>السويتش</Cell>
       </g>
       {group(80, 30)}
       {group(280, 40)}
-    </svg>
+    </Frame>
   );
 }

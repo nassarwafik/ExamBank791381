@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, End, Frame, Start } from "../../kit";
 
 /**
  * «أوامر CMD و Show» (Book 791381, PDF 262) — a map from the question (Arabic, right) to the command (left), split by
@@ -23,24 +24,23 @@ const SHOW: [string, string][] = [
 ];
 const section = (y: number, attr: "data-cmd" | "data-show", where: string, tag: string, cls: string, items: [string, string][]) => (
   <g>
-    <rect className={cls} x="4" y={y} width="352" height="26" rx="6" />
-    <text className="eb-visual-node-label is-inverse" x="14" y={y + 13} dominantBaseline="central" style={{ fontSize: 14 }}>{tag}</text>
-    <text className="eb-visual-node-label is-inverse" x="346" y={y + 13} textAnchor="end" dominantBaseline="central">{where}</text>
+    <rect className={cls} x={4} y={y} width={352} height={26} rx={6} />
+    <Start c="node-label is-inverse" x={14} y={y + 13} s={14}>{tag}</Start>
+    <End c="node-label is-inverse" x={346} y={y + 13}>{where}</End>
     {items.map(([cmd, purpose], i) => (
       <g key={cmd} {...{ [attr]: cmd }}>
-        <rect className="eb-visual-seg" x="4" y={y + 30 + i * 25} width="352" height="22" rx="4" />
-        <text className="eb-visual-token" x="14" y={y + 41 + i * 25} dominantBaseline="central" style={{ fontSize: 12.5 }}>{cmd}</text>
-        <text className="eb-visual-node-label" x="346" y={y + 41 + i * 25} textAnchor="end" dominantBaseline="central" style={{ fontSize: 12 }}>{purpose}</text>
+        <Box c="seg" x={4} y={y + 30 + i * 25} w={352} h={22} r={4} />
+        <Start c="token" x={14} y={y + 41 + i * 25} s={12.5}>{cmd}</Start>
+        <End x={346} y={y + 41 + i * 25} s={12}>{purpose}</End>
       </g>
     ))}
   </g>
 );
-export default function TroubleshootingCommandMap({ ariaLabel, className }: LearningVisualProps) {
+export default function TroubleshootingCommandMap(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 362"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 362">
       {section(2, "data-cmd", "على الحاسوب", "CMD", "eb-visual-router", CMD)}
       {section(184, "data-show", "على السويتش أو الراوتر", "Show", "eb-visual-server", SHOW)}
-    </svg>
+    </Frame>
   );
 }
