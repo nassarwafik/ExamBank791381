@@ -193,3 +193,26 @@
 .lab-tt-practice-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }
 /* CE9b — the compact player's options, closed (`hidden` wins over every display rule of the bar above). */
 .lab-trace-bar[hidden], .lab-trace-options[hidden]{ display:none; }
+
+/* DS2 (docs/enterprise-ds2-visualizers.md) — the same player in the data-structure course (DsTracePlayer): its question, its call tree's
+   legend, and the cells of a tree the walk came to (a second ring and a ✓: never the colour alone) */
+.ds-player{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; }
+.ds-player-bar.learning-trace-controls{ display:grid; }
+.ds-player-options{ font-size:var(--eb-fs-14); }
+.ds-player-options select{ min-block-size:44px; }
+.ds-player-ask{ background:var(--eb-surface); }
+.ds-player-options-list{ display:grid; gap:var(--eb-space-2); inline-size:100%; }
+.ds-player-line{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-1) var(--eb-space-3); inline-size:100%; border-radius:var(--eb-r); text-align:start; }
+.ds-player-line code{ font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; overflow-wrap:anywhere; }
+.ds-player-lineno{ color:var(--eb-text-secondary); font-size:var(--eb-fs-13); }
+.ds-player-line.is-right{ border-color:var(--eb-success); background:var(--eb-success-bg); color:var(--eb-success-tx); }
+.ds-player-line.is-wrong{ border-color:var(--eb-danger); background:var(--eb-danger-bg); color:var(--eb-danger-tx); }
+.ds-player-verdict{ margin:0; line-height:var(--eb-lh-body); }
+.ds-player-verdict.is-right strong{ color:var(--eb-success-tx); }
+.ds-player-verdict.is-wrong strong{ color:var(--eb-danger-tx); }
+.ds-player-legend, .learning-ds-walk{ margin:0; color:var(--eb-text-secondary); font-size:var(--eb-fs-14); line-height:var(--eb-lh-body); }
+.learning-ds-ring{ fill:none; stroke:var(--eb-primary); stroke-width:2; stroke-dasharray:4 3; }
+.learning-ds-cell.is-round.is-seen{ fill:var(--eb-surface-2); }
+@media print{ .ds-player-bar, .ds-player-options, .ds-player-ask{ display:none; } }
+.ds-player-inputs{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); margin-block-end:var(--eb-space-2); }
+.ds-player-inputs [aria-pressed="true"]{ background:var(--eb-primary-100); font-weight:var(--eb-fw-bold); box-shadow:inset 0 0 0 1px var(--eb-primary); }

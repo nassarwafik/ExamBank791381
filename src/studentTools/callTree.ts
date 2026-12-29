@@ -27,8 +27,12 @@ export const CALL_TREE_MAX = 150;
 
 const text = (v: DsVal): string => (v.t === "v" ? v.s : v.t === "null" ? "null" : v.t === "arr" ? "{" + v.items.join(", ") + "}" : v.t === "rec" ? recText(v, text) : "#" + v.id);
 
+/** How an argument that refers to an object is named; the visual run names it by its number, a course by what the page shows (DS2) —
+ *  and a course trace opens inside the first call, so what its Main holds then are variables, not arguments. */
+export type RefName = (id: number, objs: DsTrace["steps"][number]["objs"]) => string;
+
 /** The call tree as it stands at step `at` (calls not started yet are absent). null when the trace has no call numbers. */
-export function callTreeOf(trace: DsTrace, at: number): CallTree | null {
+export function callTreeOf(trace: DsTrace, at: number, refName?: RefName): CallTree | null {
   if (!trace.steps.some(s => s.frames.some(f => f.call !== undefined))) return null;
   const nodes = new Map<number, CallNode>();
   const roots: number[] = [];
@@ -42,7 +46,7 @@ export function callTreeOf(trace: DsTrace, at: number): CallTree | null {
       if (nodes.size >= CALL_TREE_MAX) return;
       const below = d > 0 ? step.frames[d - 1].call : undefined;
       const parent = below !== undefined && nodes.has(below) ? below : null;
-      nodes.set(f.call, { call: f.call, name: f.name, args: f.vars.map(([, v]) => text(v)), parent, children: [], state: "done", plain: f.vars.every(([, v]) => v.t === "v" || v.t === "null") });
+      nodes.set(f.call, { call: f.call, name: f.name, args: (refName && f.name === "Main" ? [] : f.vars).map(([, v]) => (refName && v.t === "ref" ? refName(v.id, step.objs) : text(v))), parent, children: [], state: "done", plain: f.vars.every(([, v]) => v.t === "v" || v.t === "null") });
       if (parent === null) roots.push(f.call); else nodes.get(parent)!.children.push(f.call);
     });
     const top = step.frames[step.frames.length - 1]?.call;

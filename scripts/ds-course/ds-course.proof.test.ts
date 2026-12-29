@@ -28,8 +28,13 @@ import { readDsLab, readDsTrace, traverse, LAB_MAX_ITEMS } from "../../src/learn
 type Prog = { id: string; code: string; lib: string | null; driver: string | null; stdin: string; shownLines: number; allowError: boolean };
 type Run = { out: string; error: string | null; steps: { line: number; out: string }[] };
 type Raw = { unit: number; pageId: string; block: Record<string, unknown> & { id: string; type: string; _prog?: Prog; _starter?: Prog; _out?: string; _prove?: { type: "output" | "count"; prog: Prog; out?: string; loose?: boolean; line?: string; count?: number } } };
-const { raw } = buildCourse() as { raw: Raw[] };
+const { raw: blocks } = buildCourse() as { raw: Raw[] };
+// DS2: a trace's other inputs (`cases`) and the counting programs of «منحنيات النموّ» are held to the same proof, one entry each
+const raw: Raw[] = blocks.flatMap(r => [r,
+  ...((r.block._cases ?? []) as { label: string; prog: Prog; out: string; config: Record<string, unknown> }[]).map((c, i) => ({ ...r, block: { id: r.block.id + " / case " + (i + 1), type: "simulation", simulationType: "ds-trace", title: c.label, config: c.config, _prog: c.prog, _out: c.out } })),
+  ...((r.block._proves ?? []) as NonNullable<Raw["block"]["_prove"]>[]).map((p, i) => ({ ...r, block: { id: r.block.id + " / program " + (i + 1), type: "proof", _prove: p } }))]);
 const proofs = JSON.parse(readFileSync(fileURLToPath(new URL("./proofs.json", import.meta.url)), "utf8")) as { compiler: string; programs: Record<string, { out: string; error?: string }>; editor: Record<string, { sha: string; out: string; error?: string }> };
+const INV = JSON.parse(readFileSync(fileURLToPath(new URL("./inventory.json", import.meta.url)), "utf8")) as Record<string, number>;
 const run = (p: Prog) => execute(p, 2000) as Run;
 const head = (p: Prog) => p.code.split("\n")[0];
 
@@ -112,15 +117,15 @@ describe("CS-B2 — the program a trace opens in the C# editor is compiled and r
   const worker = readFileSync(fileURLToPath(new URL("../../runner/workers/csharp/GlobalUsings.cs", import.meta.url)), "utf8");
   const text = (s: string) => s.replace(/\s+/g, "");
 
-  it("the record holds exactly the programs the editor opens (none missing, none stale): the 220 traced, and the 15 labs' starters", () => {
+  it("the record holds exactly the programs the editor opens (none missing, none stale): the traced ones, and the labs' starters", () => {
     const starters = labs.map(r => r.block._starter!.id);
     expect(Object.keys(proofs.editor).sort()).toEqual([...traced.keys(), ...starters].sort());
-    expect(new Set(starters).size).toBe(15);
+    expect(new Set(starters).size).toBe(INV.labs);
     // and they are the programs the prover compiles in their editor form when the record is written again
     expect((editorPrograms() as Prog[]).map(q => q.id)).toEqual(Object.keys(proofs.editor).sort());
     expect(starters.some(id => traced.has(id))).toBe(false);
-    expect(traced.size).toBe(220);
-    expect(traces).toHaveLength(220);
+    expect(traced.size).toBe(INV.tracedPrograms);
+    expect(traces).toHaveLength(INV.traces + INV.tracedSolutions + INV.cases);
   });
 
   it("the proof wraps a program as the lab does, and compiles it with the usings the lab uses", () => {
@@ -154,12 +159,12 @@ describe("CS-B2 — the program a trace opens in the C# editor is compiled and r
     });
   }
 
-  it("how the 220 are written: 22 as shown, 192 with helpers and / or the driver's Main added, 6 inside class Program (a class beside members)", () => {
+  it("how they are written: as shown, with helpers and / or the driver's Main added, or inside class Program (a class beside members)", () => {
     const sources = traces.map(r => ({ p: r.block._prog!, s: editorSource(r.block._prog!) as string }));
     const wrapped = sources.filter(x => x.s !== x.p.code && x.s.startsWith("public class Program\n{\n"));
-    expect(sources.filter(x => x.s === x.p.code)).toHaveLength(22);
-    expect(wrapped).toHaveLength(6);
-    expect(sources.length - 22 - wrapped.length).toBe(192);
+    expect(sources.filter(x => x.s === x.p.code)).toHaveLength(INV.asShown);
+    expect(wrapped).toHaveLength(INV.inProgram);
+    expect(sources.length - INV.asShown - INV.inProgram).toBeGreaterThan(150);
     // the lab adds the class exactly to those that declare none; a program written inside Program is not wrapped again
     for (const x of sources) expect(inLab(x.s) === x.s, x.p.id).toBe(/\bclass\s+[A-Za-z_]/.test(x.s));
     for (const x of wrapped) expect(/\bclass\s+[A-Za-z_]/.test(x.p.code + "\n" + (x.p.lib ?? "")), x.p.id).toBe(true);

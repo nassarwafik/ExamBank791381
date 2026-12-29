@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import type { LearningActivityProps } from "./engine";
 import { readDsTrace } from "./ds";
-import DsTraceView from "./DsTraceView";
+import DsTracePlayer from "./DsTracePlayer";
 import TraceToEditor from "./TraceToEditor";
 import { placeOf } from "../../studentTools/csharpEditorHandoff";
 
@@ -20,9 +20,7 @@ export default function DsTraceActivity({ block, commands, emit, pageId }: Learn
   const cfg = useMemo(() => readDsTrace(block.config), [block.config]);
   if (!cfg) return <p className="learning-trace-empty" role="note">هذا النشاط التفاعلي غير متوفر حاليًا.</p>;
   return (
-    <>
-      <DsTraceView cfg={cfg} epoch={commands.reset} onStep={(step, of) => emit({ type: "interaction", activityId: block.id, name: "trace-step", detail: { step, of } })} />
-      <TraceToEditor source={cfg.program} stdin={cfg.stdin} place={placeOf(pageId, block.id)} onOpen={() => emit({ type: "interaction", activityId: block.id, name: "open-editor" })} />
-    </>
+    <DsTracePlayer cfg={cfg} epoch={commands.reset} onStep={(step, of) => emit({ type: "interaction", activityId: block.id, name: "trace-step", detail: { step, of } })}
+      after={trace => <TraceToEditor source={trace.program} stdin={trace.stdin} place={placeOf(pageId, block.id)} onOpen={() => emit({ type: "interaction", activityId: block.id, name: "open-editor" })} />} />
   );
 }
