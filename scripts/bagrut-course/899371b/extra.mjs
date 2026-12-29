@@ -36,13 +36,13 @@ export function caseRows(cases) { return cases.rows.map(([call, gives, why]) => 
 function helpBlock(e) {
   const [, kind] = TOPICS[e.topic];
   return {
-    _own: "h", type: "guided", guidedType: "staged-help", version: 1, origin: "teacher-enrichment", title: "مساعدة على مراحل",
+    _own: "h", type: "guided", revision: true, guidedType: "staged-help", version: 1, origin: "teacher-enrichment", title: "مساعدة على مراحل",
     steps: [{ id: "s1", text: [{ text: "تلميح" }] }], capabilities: { reset: true, interactive: true },
     config: { kind: e.kind ?? kind, stages: [e.hint, e.asked, e.plan].map(t => ({ text: plain(t) })), why: { text: plain(e.why) }, lesson: { text: placeOf(TOPICS[e.topic][2]) }, path: pathOf(e.topic), book: "أسس علم الحاسوب 899371" },
     fallback: { text: "المساعدة غير متوفرة الآن." },
   };
 }
-const cardOf = e => own({ type: "text", spans: [{ text: "المستوى: ", style: "strong" }, { text: LEVELS[e.level] + ". " }, { text: "الموضوع: ", style: "strong" }, { text: plain(TOPICS[e.topic][0]) + ". " }, { text: "المهارات: ", style: "strong" }, { text: e.skills.map(plain).join("، ") + "." }] });
+const cardOf = e => own({ type: "text", revision: true, spans: [{ text: "المستوى: ", style: "strong" }, { text: LEVELS[e.level] + ". " }, { text: "الموضوع: ", style: "strong" }, { text: plain(TOPICS[e.topic][0]) + ". " }, { text: "المهارات: ", style: "strong" }, { text: e.skills.map(plain).join("، ") + "." }] });
 
 /** One question page with its additions. */
 function questionPage(p, e, where, traceProof) {
@@ -99,6 +99,6 @@ export function withExtra(units, extra) {
       { ...TABLE(["السؤال", "العنوان", "الموضوع", "المستوى", "راجع في كتاب الشرح"], map, { solver: true }), caption: "أسئلة " + u.title },
       ASK("المستوى تقدير من إعداد الكتاب للمراجعة، وليس من الامتحان. بعد كل سؤال من الامتحان، حلّ السؤال المشابه له في الصفحات التالية."),
     ], { own: true });
-    return { ...u, lessons: [...lessons, { title: "تدريب مشابه", pages: [about, ...similar] }] };
+    return { ...u, lessons: [...lessons, { title: "تدريب مشابه", pages: [about, ...similar].map(p => ({ ...p, revision: true })) }] };
   });
 }

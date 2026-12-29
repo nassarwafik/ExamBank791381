@@ -210,6 +210,7 @@ const m09: ContentModule = {
               "id": "m09-l02-p01-t01",
               "origin": "teacher-enrichment",
               "type": "text",
+              "revision": true,
               "spans": [
                 {
                   "text": "المستوى: ",
@@ -311,6 +312,7 @@ const m09: ContentModule = {
             {
               "id": "m09-l02-p01-h01",
               "type": "guided",
+              "revision": true,
               "guidedType": "staged-help",
               "version": 1,
               "origin": "teacher-enrichment",
@@ -608,6 +610,7 @@ const m09: ContentModule = {
               "id": "m09-l02-p02-t01",
               "origin": "teacher-enrichment",
               "type": "text",
+              "revision": true,
               "spans": [
                 {
                   "text": "المستوى: ",
@@ -768,6 +771,7 @@ const m09: ContentModule = {
             {
               "id": "m09-l02-p02-h01",
               "type": "guided",
+              "revision": true,
               "guidedType": "staged-help",
               "version": 1,
               "origin": "teacher-enrichment",
@@ -965,6 +969,7 @@ const m09: ContentModule = {
               "id": "m09-l02-p03-t01",
               "origin": "teacher-enrichment",
               "type": "text",
+              "revision": true,
               "spans": [
                 {
                   "text": "المستوى: ",
@@ -1024,6 +1029,7 @@ const m09: ContentModule = {
             {
               "id": "m09-l02-p03-h01",
               "type": "guided",
+              "revision": true,
               "guidedType": "staged-help",
               "version": 1,
               "origin": "teacher-enrichment",
@@ -1387,6 +1393,7 @@ const m09: ContentModule = {
               "id": "m09-l03-p01-t01",
               "origin": "teacher-enrichment",
               "type": "text",
+              "revision": true,
               "spans": [
                 {
                   "text": "المستوى: ",
@@ -1648,6 +1655,7 @@ const m09: ContentModule = {
             {
               "id": "m09-l03-p01-h01",
               "type": "guided",
+              "revision": true,
               "guidedType": "staged-help",
               "version": 1,
               "origin": "teacher-enrichment",
@@ -1842,6 +1850,7 @@ const m09: ContentModule = {
               "id": "m09-l03-p02-t01",
               "origin": "teacher-enrichment",
               "type": "text",
+              "revision": true,
               "spans": [
                 {
                   "text": "المستوى: ",
@@ -2075,6 +2084,7 @@ const m09: ContentModule = {
             {
               "id": "m09-l03-p02-h01",
               "type": "guided",
+              "revision": true,
               "guidedType": "staged-help",
               "version": 1,
               "origin": "teacher-enrichment",
@@ -2315,6 +2325,7 @@ const m09: ContentModule = {
               "id": "m09-l03-p03-t01",
               "origin": "teacher-enrichment",
               "type": "text",
+              "revision": true,
               "spans": [
                 {
                   "text": "المستوى: ",
@@ -2609,6 +2620,7 @@ const m09: ContentModule = {
             {
               "id": "m09-l03-p03-h01",
               "type": "guided",
+              "revision": true,
               "guidedType": "staged-help",
               "version": 1,
               "origin": "teacher-enrichment",
@@ -2797,6 +2809,7 @@ const m09: ContentModule = {
           "id": "899371b-m09-l04-p01",
           "title": "خريطة الأسئلة: الموضوع والمستوى",
           "order": 1,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",
@@ -2887,6 +2900,7 @@ const m09: ContentModule = {
           "id": "899371b-m09-l04-p02",
           "title": "تدريب على السؤال 1 — حلقة من النهاية إلى البداية",
           "order": 2,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",
@@ -3001,6 +3015,7 @@ const m09: ContentModule = {
           "id": "899371b-m09-l04-p03",
           "title": "تدريب على السؤال 2 — رحلة المصعد",
           "order": 3,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",
@@ -3155,6 +3170,7 @@ const m09: ContentModule = {
           "id": "899371b-m09-l04-p04",
           "title": "تدريب على السؤال 3 — ماذا تبني العمليّة Short؟",
           "order": 4,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",
@@ -3287,6 +3303,7 @@ const m09: ContentModule = {
           "id": "899371b-m09-l04-p05",
           "title": "تدريب على السؤال 4 — الفئة Truck (أيّ شاحنة نختار؟)",
           "order": 5,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",
@@ -3548,6 +3565,7 @@ const m09: ContentModule = {
           "id": "899371b-m09-l04-p06",
           "title": "تدريب على السؤال 5 — الفئة Arrival (إنذار تأخير الحافلات)",
           "order": 6,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",
@@ -3835,6 +3853,7 @@ const m09: ContentModule = {
           "id": "899371b-m09-l04-p07",
           "title": "تدريب على السؤال 6 — هل هذا وقت سليم؟",
           "order": 7,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",

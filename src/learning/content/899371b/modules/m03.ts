@@ -182,6 +182,7 @@ const m03: ContentModule = {
               "id": "m03-l02-p01-t01",
               "origin": "teacher-enrichment",
               "type": "text",
+              "revision": true,
               "spans": [
                 {
                   "text": "المستوى: ",
@@ -341,6 +342,7 @@ const m03: ContentModule = {
             {
               "id": "m03-l02-p01-h01",
               "type": "guided",
+              "revision": true,
               "guidedType": "staged-help",
               "version": 1,
               "origin": "teacher-enrichment",
@@ -636,6 +638,7 @@ const m03: ContentModule = {
               "id": "m03-l02-p02-t01",
               "origin": "teacher-enrichment",
               "type": "text",
+              "revision": true,
               "spans": [
                 {
                   "text": "المستوى: ",
@@ -856,6 +859,7 @@ const m03: ContentModule = {
             {
               "id": "m03-l02-p02-h01",
               "type": "guided",
+              "revision": true,
               "guidedType": "staged-help",
               "version": 1,
               "origin": "teacher-enrichment",
@@ -1053,6 +1057,7 @@ const m03: ContentModule = {
               "id": "m03-l02-p03-t01",
               "origin": "teacher-enrichment",
               "type": "text",
+              "revision": true,
               "spans": [
                 {
                   "text": "المستوى: ",
@@ -1241,6 +1246,7 @@ const m03: ContentModule = {
             {
               "id": "m03-l02-p03-h01",
               "type": "guided",
+              "revision": true,
               "guidedType": "staged-help",
               "version": 1,
               "origin": "teacher-enrichment",
@@ -1427,6 +1433,7 @@ const m03: ContentModule = {
               "id": "m03-l03-p01-t01",
               "origin": "teacher-enrichment",
               "type": "text",
+              "revision": true,
               "spans": [
                 {
                   "text": "المستوى: ",
@@ -1778,6 +1785,7 @@ const m03: ContentModule = {
             {
               "id": "m03-l03-p01-h01",
               "type": "guided",
+              "revision": true,
               "guidedType": "staged-help",
               "version": 1,
               "origin": "teacher-enrichment",
@@ -2006,6 +2014,7 @@ const m03: ContentModule = {
               "id": "m03-l03-p02-t01",
               "origin": "teacher-enrichment",
               "type": "text",
+              "revision": true,
               "spans": [
                 {
                   "text": "المستوى: ",
@@ -2386,6 +2395,7 @@ const m03: ContentModule = {
             {
               "id": "m03-l03-p02-h01",
               "type": "guided",
+              "revision": true,
               "guidedType": "staged-help",
               "version": 1,
               "origin": "teacher-enrichment",
@@ -2661,6 +2671,7 @@ const m03: ContentModule = {
               "id": "m03-l03-p03-t01",
               "origin": "teacher-enrichment",
               "type": "text",
+              "revision": true,
               "spans": [
                 {
                   "text": "المستوى: ",
@@ -2879,6 +2890,7 @@ const m03: ContentModule = {
             {
               "id": "m03-l03-p03-h01",
               "type": "guided",
+              "revision": true,
               "guidedType": "staged-help",
               "version": 1,
               "origin": "teacher-enrichment",
@@ -3046,6 +3058,7 @@ const m03: ContentModule = {
           "id": "899371b-m03-l04-p01",
           "title": "خريطة الأسئلة: الموضوع والمستوى",
           "order": 1,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",
@@ -3136,6 +3149,7 @@ const m03: ContentModule = {
           "id": "899371b-m03-l04-p02",
           "title": "تدريب على السؤال 1 — حلقة تمرّ من النهاية إلى البداية",
           "order": 2,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",
@@ -3268,6 +3282,7 @@ const m03: ContentModule = {
           "id": "899371b-m03-l04-p03",
           "title": "تدريب على السؤال 2 — فحص شحنة بطّاريّات",
           "order": 3,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",
@@ -3395,6 +3410,7 @@ const m03: ContentModule = {
           "id": "899371b-m03-l04-p04",
           "title": "تدريب على السؤال 3 — بطاقة فحص المصعد",
           "order": 4,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",
@@ -3549,6 +3565,7 @@ const m03: ContentModule = {
           "id": "899371b-m03-l04-p05",
           "title": "تدريب على السؤال 4 — الفئة Playlist (قائمة أغانٍ)",
           "order": 5,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",
@@ -3774,6 +3791,7 @@ const m03: ContentModule = {
           "id": "899371b-m03-l04-p06",
           "title": "تدريب على السؤال 5 — الفئتان TempRange و Medicine",
           "order": 6,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",
@@ -4048,6 +4066,7 @@ const m03: ContentModule = {
           "id": "899371b-m03-l04-p07",
           "title": "تدريب على السؤال 6 — شيفرة القضبان",
           "order": 7,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "899371b",

@@ -120,7 +120,7 @@ export function buildCourse({ COURSE, UNITS }) {
           // BGB-P1 — a page of a practice exam names the Bagrut question it builds on (`from`), and the practice exam it belongs to
           const note = p.from !== undefined ? plain(p.from) + " — " + plain(u.title) : plain(u.title);
           return {
-            id: COURSE.id + "-" + pid, title: plain(p.title), order: pi + 1,
+            id: COURSE.id + "-" + pid, title: plain(p.title), order: pi + 1, ...(p.revision ? { revision: true } : {}),
             source: { kind: "book", sourceId: COURSE.id, pdfPageStart: p.pdf, ...(COURSE.examSources ? examSource(u, p, blocks) : { sourceNote: COURSE.sourceNote + " — " + note }) },
             blocks,
           };
