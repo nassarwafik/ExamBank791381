@@ -16,7 +16,9 @@ const OUTCOMES = Object.freeze([
   "ANSWERED", "ASSISTANT_NO_SOURCE", "ASSISTANT_EXAM_LOCK", "ASSISTANT_DISABLED", "ASSISTANT_CONSENT_MISSING", "ASSISTANT_BOOK_UNAVAILABLE",
   "ASSISTANT_LIMIT", "ASSISTANT_MONTHLY_CAP", "ASSISTANT_UNAVAILABLE", "ASSISTANT_PROVIDER_ERROR",
   // H7-3b-2: a question refused by the similarity check, and a similarity state that could not be read (503); never which assignment
-  "ASSISTANT_SIMILAR_TO_ASSIGNMENT", "ASSISTANT_SIMILARITY_UNKNOWN"
+  "ASSISTANT_SIMILAR_TO_ASSIGNMENT", "ASSISTANT_SIMILARITY_UNKNOWN",
+  // H7-3b-2b: an answer withheld by an output check (it echoed the fixed instructions); the student got «لم أجد هذا في كتابك»
+  "ASSISTANT_ANSWER_WITHHELD"
 ]);
 /**
  * H7-3b-2 RF1 — the REASON codes counted beside an outcome (owner decision 2026-12-27: the similarity check's refusal and 503 reasons
