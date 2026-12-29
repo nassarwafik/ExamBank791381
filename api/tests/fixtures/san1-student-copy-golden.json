@@ -1,5 +1,5 @@
 {
- "//": "SAN1 golden digests: SHA-256 of the student copy JSON exactly as sent (key order included), for every exam of api/tests/helpers/student-copy-corpus.js under each delivery, produced by the sanitizer at baseline 34bedbad826ed2ef0b597804974cc5a62bf5fcb6, before the allow-list. The allow-list must not change any of them. BNET (docs/enterprise-bnet-excellence.md): the content of BG791381-01 and -02 changed with their book, so their six digests were re-taken with that same baseline sanitizer.",
+ "//": "SAN1 golden digests: SHA-256 of the student copy JSON exactly as sent (key order included), for every exam of api/tests/helpers/student-copy-corpus.js under each delivery, produced by the sanitizer at baseline 34bedbad826ed2ef0b597804974cc5a62bf5fcb6, before the allow-list. The allow-list must not change any of them. BNET (docs/enterprise-bnet1-verification.md): the content of BG791381-01 and -02 changed with their book, so their six digests were re-taken with that same baseline sanitizer.",
  "digests": {
   "public/templates/structured-exam-template.json#$|exam": "017819a4398728c5112367986aeb3f29bacac976be5dc0f281a106060a122ea6",
   "public/templates/structured-exam-template.json#$|training": "017819a4398728c5112367986aeb3f29bacac976be5dc0f281a106060a122ea6",

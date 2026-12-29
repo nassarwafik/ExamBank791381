@@ -55,6 +55,8 @@ describe("791381b — BNET1: what the book may say", () => {
     for (const p of all) {
       expect(p.text, p.id).not.toMatch(/__/);
       expect(p.text, p.id).not.toMatch(/(127\.0\.0\.1|loopback)[^.\n]{0,60}(يفحص|تفحص|يختبر|فحص) (بطاقة|كرت) الشبكة/);
+      // a trunk tags every frame except those of the native VLAN: a page that says «every frame» names the exception
+      if (/(كل|لكل) إطار[^.\n]{0,40}(علامة|tag)/.test(p.text)) expect(p.text, p.id).toMatch(/native VLAN/);
       expect(p.text, p.id).not.toMatch(/سؤال Cisco المشابه|الجواب المألوف/);
     }
   });
