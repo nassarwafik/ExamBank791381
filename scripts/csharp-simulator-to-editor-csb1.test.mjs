@@ -92,7 +92,7 @@ describe("CS-B1 — the simulators of 899371 open as the program the compiler ra
       }
       return n;
     };
-    expect(shapes("899371")).toEqual({ statements: 182, members: 146, class: 96 });
+    expect(shapes("899371")).toEqual({ statements: 385, members: 195, class: 113 });
     expect(shapes("899271d")).toEqual({ statements: 63, members: 266, class: 7 });
   });
 

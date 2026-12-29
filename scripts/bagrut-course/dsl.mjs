@@ -197,6 +197,8 @@ export const SORT = (prompt, groups, items, why) => {
 // offers the C# editor that runs, «افتح في محرر C#» — the student tries the program in the editor on the same page.
 /** A C# listing printed in the exam (a piece of program to trace), as printed. */
 export const CS = code => book({ type: "code", language: "csharp", dir: "ltr", code: dedent(code) });
+/** CS4 — a C# listing of the book's own question (never the exam's words): origin "teacher-enrichment". */
+export const CSX = code => enr({ type: "code", language: "csharp", dir: "ltr", code: dedent(code) });
 /** A heading the solver adds above the worked program («الحل المقترح»). */
 export const HEAD = text => enr({ type: "heading", level: 3, text: plain(text) });
 /**

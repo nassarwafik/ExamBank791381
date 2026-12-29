@@ -15,6 +15,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
 import { loadCourse } from "./build-bagrut-course.mjs";
+import { dedent } from "./bagrut-course/dsl.mjs";
 
 // BGB-D1: a book written against its course's own classes (9899271: Node<T>, Stack<T>, Queue<T>, BinNode<T> of مبنى المعطيات) is
 // compiled WITH them, exactly as the book's C# editor runs it (api/src/lib/course-library.js: the classes after the program, a class
@@ -25,6 +26,8 @@ const GLOBAL_USINGS = ["System", "System.Collections.Generic", "System.IO", "Sys
   .map(n => "global using global::" + n + ";").join("\n") + "\n";
 const DECLARES_CLASS = /\bclass\s+[A-Za-z_]/;
 
+export const tools = dotnet;
+/** The compiler and the reference assemblies of the local SDK. */
 function dotnet() {
   const sdks = execFileSync("dotnet", ["--list-sdks"], { encoding: "utf8" }).trim().split("\n").filter(l => l.startsWith("8."));
   if (!sdks.length) throw new Error("the .NET 8 SDK is needed (dotnet --list-sdks lists no 8.x)");
@@ -55,20 +58,57 @@ export function runProgram(code, stdin, tools, courseId = "") {
 
 const norm = s => s.replace(/\r/g, "").split("\n").map(l => l.trimEnd()).join("\n").trimEnd();
 
+/** CS4 — the rows of a table of cases, run on the worked program: its `Main` is set aside, and a new one runs each row on a fresh setup and
+ *  captures what it prints (a row is an expression; `prints`: a call that prints; `run`: statements; `stdin`: the whole program on this input). → the outputs, or an error. */
+export function runCases(program, cases, tools, courseId = "") {
+  const out = [], main = /static void Main\(\)/;
+  if (!main.test(program)) return { ok: false, error: "no Main to set aside" };
+  const rows = cases.rows.map(([call, , , o = {}]) => ({ call, ...o }));
+  const inner = rows.map((r, i) => (r.stdin !== undefined ? null : `{ Console.Write("\\u0001${i}\\u0002"); ${cases.setup ?? ""} ${r.run ?? (r.prints ? r.call + ";" : `Show__(${r.call});`)} }`)).filter(Boolean).join("\n");
+  const body = inner && program.replace(main, `static void Show__(object x) { Console.Write(x); }\nstatic void Main() { ${inner} }\nstatic void OldMain__()`);
+  let printed = {};
+  if (body) {
+    const r = runProgram(body, "", tools, courseId);
+    if (!r.ok) return r;
+    printed = Object.fromEntries(r.stdout.split("\u0001").slice(1).map(x => x.split("\u0002")));
+  }
+  for (const [i, r] of rows.entries()) {
+    if (r.stdin === undefined) { out.push(printed[i] ?? ""); continue; }
+    const x = runProgram(program, r.stdin, tools, courseId);
+    if (!x.ok) return x;
+    out.push(x.stdout);
+  }
+  return { ok: true, out };
+}
+
 if (process.argv[1] && process.argv[1].endsWith("prove-bagrut-csharp.mjs")) {
-  const id = process.argv[2] || "899371b";
+  // CS4: optional `m01` (one exam) and `k/n` (one part of n, so several processes share the work)
+  const [id = "899371b", ...rest] = process.argv.slice(2);
+  const only = rest.find(a => /^m\d\d$/.test(a)), part = rest.find(a => /^\d+\/\d+$/.test(a))?.split("/").map(Number) ?? [0, 1];
   const { UNITS } = await loadCourse(id);
   const tools = dotnet();
-  let ok = 0, bad = 0, random = 0;
-  for (const u of UNITS) for (const l of u.lessons) for (const p of l.pages) for (const b of p.blocks) {
+  let ok = 0, bad = 0, random = 0, cases = 0, at = 0;
+  const fail = (where, why) => { bad++; console.log("FAIL  " + where + " — " + why); };
+  const compare = (where, r, expect) => {
+    if (!r.ok) return fail(where, r.error);
+    if (expect === null) { random++; ok++; return; }
+    if (norm(r.stdout) === norm(expect)) ok++;
+    else fail(where, "\n  expected: " + JSON.stringify(norm(expect)) + "\n  printed:  " + JSON.stringify(norm(r.stdout)));
+  };
+  for (const u of UNITS) for (const l of u.lessons) for (const p of l.pages) for (const block of p.blocks) {
+    if (only && Number(only.slice(1)) !== u.n) continue;
+    const b = block._worked ?? block, where = u.title + " · " + p.title;
+    if (block._proof) { if (at++ % part[1] === part[0]) compare(where, runProgram(block._proof.code, block._proof.stdin, tools, id), block._proof.expect); continue; }
     if (b.type !== "code" || b.origin !== "teacher-enrichment" || !("_expect" in b)) continue;
-    const r = runProgram(b.code, b._stdin, tools, id);
-    const where = u.title + " · " + p.title;
-    if (!r.ok) { bad++; console.log("FAIL  " + where + " — " + r.error); continue; }
-    if (b._expect === null) { random++; ok++; console.log("ok*   " + where + " (random output, compiled and ran)"); continue; }
-    if (norm(r.stdout) === norm(b._expect)) { ok++; console.log("ok    " + where); }
-    else { bad++; console.log("FAIL  " + where + "\n  expected: " + JSON.stringify(norm(b._expect)) + "\n  printed:  " + JSON.stringify(norm(r.stdout))); }
+    if (at++ % part[1] !== part[0]) continue;
+    compare(where, runProgram(b.code, b._stdin, tools, id), b._expect);
+    if (block._alt) compare(where + " (حل آخر)", runProgram(dedent(block._alt.code), block._alt.stdin ?? b._stdin, tools, id), block._alt.expect ?? b._expect);
+    if (block._cases) {
+      const r = runCases(b.code, block._cases, tools, id);
+      if (!r.ok) { fail(where + " (الحالات)", r.error); continue; }
+      block._cases.rows.forEach(([call, gives], i) => { cases++; if (norm(r.out[i]) !== norm(gives)) fail(where + " · " + call, "\n  expected: " + JSON.stringify(gives) + "\n  printed:  " + JSON.stringify(norm(r.out[i]))); });
+    }
   }
-  console.log(`${id}: ${ok} programs proven (${random} with random output, run only), ${bad} failed`);
+  console.log(`${id}: ${ok} programs proven (${random} with random output, run only), ${cases} cases run, ${bad} failed`);
   if (bad) process.exit(1);
 }

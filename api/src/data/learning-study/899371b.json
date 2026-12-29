@@ -683,7 +683,8 @@
           "answer": "3",
           "accept": [
             "3.0",
-            "3 شيكل"
+            "3 شيكل",
+            "3 شواكل"
           ]
         },
         "m05-l02-p03-b14": {
@@ -1035,7 +1036,7 @@
       "activities": {
         "m07-l02-p05-b06": {
           "kind": "shortInput",
-          "answer": "313"
+          "answer": "319"
         },
         "m07-l02-p05-b07": {
           "kind": "trueFalse",
@@ -1058,7 +1059,7 @@
       "activities": {
         "m07-l02-p06-b11": {
           "kind": "shortInput",
-          "answer": "2"
+          "answer": "4"
         },
         "m07-l02-p06-b12": {
           "kind": "trueFalse",

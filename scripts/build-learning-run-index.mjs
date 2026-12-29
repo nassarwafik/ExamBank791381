@@ -2,6 +2,9 @@
 // 899371 P8 (docs/enterprise-899371-learning-plan.md §21) — builds a course's RUN INDEX: the C# blocks a learner may run in the
 // Reader with «جرّب الكود».
 //   node scripts/build-learning-run-index.mjs 899371          (needs Docker + the SDK image of the csharp@1 worker)
+//   node scripts/build-learning-run-index.mjs 899371 --sdk    (no Docker: a program whose sha the evidence already holds keeps its
+//     result; a new one is compiled and run with this machine's .NET 8 SDK, and its evidence says so in `with`. Run the first form
+//     where Docker is available to replace it with the worker's own.)
 //
 // From the SERVED module bodies (api/src/data/learning-content/<courseId>/*.json) it takes every C# `code` block that declares a
 // `static void Main`, wraps it exactly as the API does (api/src/lib/learning-run.js wrapProgram), and compiles and runs it once
@@ -53,6 +56,7 @@ export function indexFrom(courseId, evidence) {
 function main() {
   const courseId = process.argv[2];
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(courseId || "")) { console.error("usage: node scripts/build-learning-run-index.mjs <courseId>"); process.exit(2); }
+  if (process.argv.includes("--sdk")) return withSdk(courseId);
   let env;
   try { env = csharpEnvironment(); } catch (e) { console.error("environment: " + e.message); process.exit(2); }
   const evidence = [];
@@ -63,11 +67,33 @@ function main() {
     evidence.push(e);
     console.log((e.compileExit === 0 ? "✓ " : "· ") + c.pageId + "/" + c.blockId + (e.diagnostics ? "  (" + e.diagnostics.join(", ") + ")" : ""));
   }
+  write(courseId, env.image, evidence);
+}
+
+/** `--sdk`: the kept evidence of the unchanged programs, and this machine's SDK for the new ones (four at a time). */
+async function withSdk(courseId) {
+  const { sdk, run } = await import("./prove-899371-support.mjs");
+  const old = JSON.parse(readFileSync(EVIDENCE_FILE(courseId), "utf8")), kept = new Map(old.candidates.map(e => [e.pageId + "/" + e.blockId + "/" + e.codeSha, e]));
+  const list = candidates(courseId), evidence = [], tools = sdk();
+  let next = 0;
+  await Promise.all([1, 2, 3, 4].map(async () => {
+    while (next < list.length) {
+      const i = next++, c = list[i], base = { moduleId: c.moduleId, pageId: c.pageId, blockId: c.blockId, codeSha: codeSha(c.code) }, had = kept.get(c.pageId + "/" + c.blockId + "/" + base.codeSha);
+      if (had) { evidence[i] = had; continue; }
+      const r = await run({ program: wrapProgram(c.code), stdin: "" }, tools);
+      evidence[i] = { ...base, ...(r.error ? { compileExit: 1, diagnostics: [r.error] } : { compileExit: 0, runExit: r.throws === "timeout" ? 137 : r.throws ? 134 : 0 }), with: "sdk " + tools.version };
+      console.log((r.error ? "· " : "✓ ") + c.pageId + "/" + c.blockId + (r.error ? "  (" + r.error + ")" : r.throws ? "  (empty input: " + r.throws + ")" : ""));
+    }
+  }));
+  write(courseId, old.image, evidence);
+}
+
+function write(courseId, image, evidence) {
   mkdirSync(dirname(INDEX_FILE(courseId)), { recursive: true });
   mkdirSync(dirname(EVIDENCE_FILE(courseId)), { recursive: true });
-  writeFileSync(EVIDENCE_FILE(courseId), JSON.stringify({ worker: "csharp@1", image: env.image, wrap: "learning-run.js wrapProgram", candidates: evidence }, null, 1) + "\n");
+  writeFileSync(EVIDENCE_FILE(courseId), JSON.stringify({ worker: "csharp@1", image, wrap: "learning-run.js wrapProgram", candidates: evidence }, null, 1) + "\n");
   const index = indexFrom(courseId, evidence);
   writeFileSync(INDEX_FILE(courseId), JSON.stringify(index, null, 1) + "\n");
   console.log(`${evidence.filter(e => e.compileExit === 0).length} of ${evidence.length} programs compile alone → the run index`);
 }
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main();

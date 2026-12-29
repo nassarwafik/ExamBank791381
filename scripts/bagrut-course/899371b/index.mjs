@@ -13,12 +13,15 @@ import emock3 from "./emock3.mjs";
 import epractice1 from "./epractice1.mjs";
 import epractice2 from "./epractice2.mjs";
 import epractice3 from "./epractice3.mjs";
+import { withExtra } from "./extra.mjs";
+import { EXTRA } from "./extra/index.mjs";
 
 export const COURSE = {
   id: "899371b",
   title: "899371 حلول امتحانات بجروت",
   subject: "علم الحاسوب",
   sourceNote: "علم الحاسوب، نموذج 899371 (النصّ بالعربية)",
+  examSources: "pages",   // CS4 — every page says whether it is of an official exam, of a mock one, or of the book's own
   batches: [
     { id: "b1", label: "امتحانات البجروت الرسمية", units: [4, 2, 1, 3] },
     { id: "b2", label: "امتحانات تجريبية ونموذج امتحان (مترجمة إلى العربية)", units: [5, 6, 7] },
@@ -26,4 +29,6 @@ export const COURSE = {
   ],
 };
 
-export const UNITS = [e2026, e2025, e2024, e2023, emock1, esample, emock3, epractice1, epractice2, epractice3];
+/** [exam, its kind]: only the Ministry's own exams are official. */
+const EXAMS = [[e2026, "official"], [e2025, "official"], [e2024, "official"], [e2023, "official"], [emock1, "mock"], [esample, "mock"], [emock3, "mock"], [epractice1, "mock"], [epractice2, "mock"], [epractice3, "mock"]];
+export const UNITS = withExtra(EXAMS.map(([u, kind]) => ({ ...u, exam: { kind, source: COURSE.sourceNote + " — " + u.title } })), EXTRA);
