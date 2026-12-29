@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Line, Start, Title, Txt } from "../../kit";
+import { Base, Box, Cell, Frame, Wire, Start, Title, Txt } from "../../kit";
 
 /**
  * «show ip route» (Book 791381, PDF 222) — how to READ the page's own line `R 192.168.2.0/24 [120/1] via 192.168.1.1`, field by
@@ -20,7 +20,7 @@ export default function ShowIpRoute(svg: LearningVisualProps) {
       {FIELDS.map(f => (
         <g key={f.id} data-field={f.id}>
           <Cell c="node is-target" x={f.x} y={34} w={f.w} h={32} r={5} t="token" s={13}>{f.t}</Cell>
-          <Line x1={f.x + f.w / 2} y1={66} x2={f.x + f.w / 2} y2={78} />
+          <Wire x1={f.x + f.w / 2} y1={66} x2={f.x + f.w / 2} y2={78} />
           <Base x={f.x + f.w / 2} y={92} s={12.5}>{f.a}</Base>
           <Base x={f.x + f.w / 2} y={109} s={12.5}>{f.b}</Base>
         </g>

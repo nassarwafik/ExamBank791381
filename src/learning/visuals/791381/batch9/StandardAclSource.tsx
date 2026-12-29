@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Frame, Group, Line, Mid, Msg, Tip } from "../../kit";
+import { Box, Frame, Group, Wire, Mid, Msg, Tip } from "../../kit";
 
 /**
  * «Standard ACL» (Book 791381, PDF 224) — a Standard ACL (numbers 1–99) asks ONE question, «من المصدر؟», and then
@@ -27,7 +27,7 @@ export default function StandardAclSource({ reducedMotion, ...svg }: LearningVis
         <Mid x={54} y={90} s={14}>المصدر</Mid>
         <Mid c="token" x={54} y={110}>192.168.1.0</Mid>
       </g>
-      <Line x1={104} y1={100} x2={158} y2={100} />
+      <Wire x1={104} y1={100} x2={158} y2={100} />
       <Tip x={168} y={100} />
       <Box c="router" x={170} y={70} w={68} h={60} />
       <Mid c="node-label is-inverse" x={204} y={90} s={17}>ACL</Mid>

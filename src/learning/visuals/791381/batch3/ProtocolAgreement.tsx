@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Group, Line, Link, Mid, Msg, Txt } from "../../kit";
+import { Base, Box, Cell, Frame, Group, Wire, Link, Mid, Msg, Txt } from "../../kit";
 
 /**
  * «أهم البروتوكولات — الفكرة» (Book 791381, PDF 87) — this page introduces only the IDEA of a protocol: a set of
@@ -31,7 +31,7 @@ export default function ProtocolAgreement({ reducedMotion, ...svg }: LearningVis
       {device(46, "جهاز 1")}
       {device(334, "جهاز 2")}
       <Base c="caption-svg" x={190} y={96} s={14}>يفهم كلٌّ منهما الآخر لأنهما يتّبعان القواعد نفسها</Base>
-      <Line c="divider" x1={6} y1={110} x2={374} y2={110} />
+      <Wire c="divider" x1={6} y1={110} x2={374} y2={110} />
       {/* generic job categories the page mentions — NOT specific protocol names */}
       <Txt c="caption-svg" x={374} y={132} textAnchor="end" s={14}>لكل خدمة بروتوكول بمهمة واضحة:</Txt>
       {JOBS.map((j, i) => (

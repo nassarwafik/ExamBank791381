@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Frame, Group, Line, Mid, Msg, Tip } from "../../kit";
+import { Box, Frame, Group, Wire, Mid, Msg, Tip } from "../../kit";
 
 /**
  * «DMZ — المنطقة العازلة» (Book 791381, PDF 159) — three zones in order: Internet, DMZ (Web / Mail / DNS), internal
@@ -29,9 +29,9 @@ export default function DmzThreeZone({ reducedMotion, ...svg }: LearningVisualPr
       {zone("internal", 268, 106, "", ["الشبكة الداخلية", "محمية", "لا يصلها الزائر"])}
 
       {/* the visitor's way: through firewall 1 into the DMZ, cut at firewall 2 */}
-      <Line x1={59} y1={64} x2={172} y2={64} />
+      <Wire x1={59} y1={64} x2={172} y2={64} />
       <Tip x={180} y={64} />
-      <Line c="link" x1={204} y1={64} x2={240} y2={64} strokeDasharray="4 4" style={{ stroke: "var(--eb-danger-tx)" }} />
+      <Wire c="link" x1={204} y1={64} x2={240} y2={64} strokeDasharray="4 4" style={{ stroke: "var(--eb-danger-tx)" }} />
       {firewall(1, 124)}
       {firewall(2, 256)}
       <circle cx={256} cy={64} r={11} style={{ fill: "var(--eb-surface)", stroke: "var(--eb-danger-tx)", strokeWidth: 2 }} />

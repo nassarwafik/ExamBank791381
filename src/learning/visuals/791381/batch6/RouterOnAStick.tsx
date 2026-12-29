@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Line, Mid, Start, Stroke, Title } from "../../kit";
+import { Base, Box, Cell, Frame, Wire, Mid, Start, Stroke, Title } from "../../kit";
 
 /**
  * «Router on a Stick» (Book 791381, PDF 151) — one router, a SINGLE Trunk cable to the switch, and on that one physical port the
@@ -18,7 +18,7 @@ export default function RouterOnAStick(svg: LearningVisualProps) {
         </g>
       ))}
       <Start c="caption-svg" x={278} y={75}>واجهتان فرعيتان</Start>
-      <Line x1={190} y1={86} x2={190} y2={126} style={{ strokeWidth: 6 }} />
+      <Wire x1={190} y1={86} x2={190} y2={126} style={{ strokeWidth: 6 }} />
       <Start x={202} y={107}>‏Trunk: كابل واحد</Start>
       {[10, 20].map((v, i) => {
         const x = 12 + i * 184;

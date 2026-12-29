@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Frame, Line, Mid } from "../../kit";
+import { Frame, Wire, Mid } from "../../kit";
 
 /**
  * «استخدامات الشبكة» (Book 791381, PDF 9) — a concept map: the four uses radiate from one network hub
@@ -18,7 +18,7 @@ export default function NetworkUsesMap({ reducedMotion, ...svg }: LearningVisual
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 240">
       {USES.map((u, i) => (
-        <Line key={"sp" + i} x1={HUB.x} y1={HUB.y} x2={u.x} y2={u.y} />
+        <Wire key={"sp" + i} x1={HUB.x} y1={HUB.y} x2={u.x} y2={u.y} />
       ))}
       {/* uses (leaf nodes): an opaque ground so the spoke never shows through a breathing circle */}
       {USES.map((u, i) => (

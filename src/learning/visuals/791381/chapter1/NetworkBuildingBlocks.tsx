@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Line } from "../../kit";
+import { Base, Box, Cell, Frame, Wire } from "../../kit";
 
 /**
  * «احتياجات بناء شبكة» (Book 791381, PDF 12) — three foundations build a working network: البنية التحتية،
@@ -30,7 +30,7 @@ export default function NetworkBuildingBlocks({ reducedMotion, ...svg }: Learnin
       ))}
 
       {/* ground line */}
-      <Line c="ground" x1={12} y1={208} x2={368} y2={208} />
+      <Wire c="ground" x1={12} y1={208} x2={368} y2={208} />
     </Frame>
   );
 }

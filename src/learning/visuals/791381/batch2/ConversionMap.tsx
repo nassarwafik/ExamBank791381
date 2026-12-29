@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Frame, Line, Link, Mid, Txt } from "../../kit";
+import { Frame, Wire, Link, Mid, Txt } from "../../kit";
 
 /**
  * «خلاصة التحويلات» (Book 791381, PDF 23) — the four methods the page lists, as one map: every conversion starts or ends
@@ -25,7 +25,7 @@ export default function ConversionMap({ reducedMotion, ...svg }: LearningVisualP
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 220">
       <Link d={both(DEC, BIN)} />
       <Link d={both(HEX, BIN)} />
-      <Line c="ring" x1={DEC.x + 42} y1={DEC.y} x2={HEX.x - 42} y2={HEX.y} style={{ stroke: "var(--eb-muted)" }} />
+      <Wire c="ring" x1={DEC.x + 42} y1={DEC.y} x2={HEX.x - 42} y2={HEX.y} style={{ stroke: "var(--eb-muted)" }} />
       {note(100, 84, ["الصناديق", "وجمع القيم"], "end")}
       {note(280, 84, ["كل رمز", "4 بتات"], "start")}
       {note(190, 158, ["نمرّ عبر الثنائي"], "middle")}

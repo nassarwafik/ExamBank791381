@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Fade, Frame, Group, Line, Mid, Msg, Txt } from "../../kit";
+import { Base, Box, Fade, Frame, Group, Wire, Mid, Msg, Txt } from "../../kit";
 
 /**
  * «مشكلة Bus / التصادم» (Book 791381, PDF 59) — in a Bus every device shares ONE line; if two devices send at the
@@ -11,7 +11,7 @@ const BUS_Y = 112;
 export default function BusCollision({ reducedMotion, ...svg }: LearningVisualProps) {
   const pc = (x: number, label: string, sends: boolean) => (
     <g key={label}>
-      <Line c={"link" + (sends ? " is-strong" : "")} x1={x} y1={50} x2={x} y2={BUS_Y} />
+      <Wire c={"link" + (sends ? " is-strong" : "")} x1={x} y1={50} x2={x} y2={BUS_Y} />
       <Box c="node" x={x - 40} y={6} w={80} h={50} r={7} />
       <Mid x={x} y={22} s={15}>{label}</Mid>
       <Mid c="caption-svg" x={x} y={42} s={13}>{sends ? "يرسل" : "لا يرسل"}</Mid>
@@ -21,7 +21,7 @@ export default function BusCollision({ reducedMotion, ...svg }: LearningVisualPr
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 190">
       {/* the single shared bus line */}
-      <Line x1={10} y1={BUS_Y} x2={370} y2={BUS_Y} style={{ strokeWidth: 5 }} />
+      <Wire x1={10} y1={BUS_Y} x2={370} y2={BUS_Y} style={{ strokeWidth: 5 }} />
       {!reducedMotion ? (
         <>
           <Group c="packet"><Msg h={16} /><animateMotion {...run} path={`M 50 54 L 50 ${BUS_Y} L 181 ${BUS_Y}`} /></Group>

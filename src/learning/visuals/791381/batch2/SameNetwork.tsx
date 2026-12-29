@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Frame, Line, Mid, Txt } from "../../kit";
+import { Box, Frame, Wire, Mid, Txt } from "../../kit";
 
 /**
  * «أجهزة في نفس الشبكة» (Book 791381, PDF 43) — devices are in the same network when the NETWORK part stays the same
@@ -20,7 +20,7 @@ const HUB = { x: 190, y: 113 };
 export default function SameNetwork({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 226">
-      {HOSTS.map((h, i) => <Line key={"l" + i} x1={HUB.x} y1={HUB.y} x2={h.x} y2={h.y} />)}
+      {HOSTS.map((h, i) => <Wire key={"l" + i} x1={HUB.x} y1={HUB.y} x2={h.x} y2={h.y} />)}
       <circle className="eb-visual-hub" cx={HUB.x} cy={HUB.y} r={36} />
       <Mid c="hub-label" x={HUB.x} y={HUB.y - 8} s={16}>شبكة</Mid>
       <Mid c="token is-inverse" x={HUB.x} y={HUB.y + 14} s={15}>/24</Mid>

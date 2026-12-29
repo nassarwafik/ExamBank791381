@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Cell, Frame, Line, Mid, Tip } from "../../kit";
+import { Box, Cell, Frame, Wire, Mid, Tip } from "../../kit";
 
 /**
  * «DHCP عن طريق Server» (Book 791381, PDF 176) — a DEDICATED server (not the router) hands out the settings, through
@@ -18,14 +18,14 @@ export default function DedicatedDhcpServer(svg: LearningVisualProps) {
         <Mid c="node-label is-inverse" x={58} y={84} s={14}>Server</Mid>
         <Mid c="node-label is-inverse" x={58} y={103} s={12}>‏خادم DHCP</Mid>
       </g>
-      <Line x1={102} y1={92} x2={132} y2={92} />
+      <Wire x1={102} y1={92} x2={132} y2={92} />
       <Tip x={140} y={92} />
       <g data-node="switch">
         <Cell c="switch-box" x={142} y={74} w={76} h={36} r={7} t="node-label is-inverse" s={14}>Switch</Cell>
       </g>
       {CLIENTS.map((y, i) => (
         <g key={y} data-node="client">
-          <Line x1={218} y1={92} x2={262} y2={92 + (i - 1) * 40} />
+          <Wire x1={218} y1={92} x2={262} y2={92 + (i - 1) * 40} />
           <Tip x={270} y={y} deg={(i - 1) * 42} />
           <Cell c="node is-target" x={272} y={y - 16} w={74} h={32} r={6}>{`جهاز ${i + 1}`}</Cell>
         </g>

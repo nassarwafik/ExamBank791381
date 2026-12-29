@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, End, Frame, Line, Mid, Start, Tip } from "../../kit";
+import { Box, End, Frame, Wire, Mid, Start, Tip } from "../../kit";
 
 /**
  * «المسافة الإدارية AD» (Book 791381, PDF 252) — the trust in the SOURCE of a route, the smaller the more trusted.
@@ -22,7 +22,7 @@ export default function AdminDistanceSummary(svg: LearningVisualProps) {
         );
       })}
       <Mid x={304} y={38} f="success-tx">الأكثر ثقة</Mid>
-      <Line x1={304} y1={54} x2={304} y2={142} />
+      <Wire x1={304} y1={54} x2={304} y2={142} />
       <Tip x={304} y={152} deg={90} />
       <Mid x={304} y={170} f="danger-tx">الأقل ثقة</Mid>
     </Frame>

@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Cell, Frame, Group, Line, Link, Mid, Msg } from "../../kit";
+import { Base, Box, Cell, Frame, Group, Wire, Link, Mid, Msg } from "../../kit";
 
 /**
  * «جهاز Switch» (Book 791381, PDF 52) — a switch remembers MAC addresses and sends the frame to the intended device
@@ -19,7 +19,7 @@ export default function SwitchUnicast({ reducedMotion, ...svg }: LearningVisualP
       <Link d={`M 76 ${SW.y} H ${SW.x - 38} m -9 -5 l 9 5 l -9 5`} />
       {PORTS.map((p, i) => (p.dest
         ? <Link key={i} d={`M ${SW.x} ${SW.y} H ${PX - 2} m -9 -5 l 9 5 l -9 5`} />
-        : <Line key={i} c="link" x1={SW.x} y1={SW.y} x2={PX} y2={p.y} strokeDasharray="4 5" style={{ stroke: "var(--eb-muted)" }} />))}
+        : <Wire key={i} c="link" x1={SW.x} y1={SW.y} x2={PX} y2={p.y} strokeDasharray="4 5" style={{ stroke: "var(--eb-muted)" }} />))}
       {!reducedMotion ? (
         <Group c="packet"><Msg />
           <animateMotion dur="3.2s" repeatCount="indefinite" keyTimes="0;0.8;1" keyPoints="0;1;1" calcMode="linear" path={`M 76 ${SW.y} L ${PX + 20} ${SW.y}`} />

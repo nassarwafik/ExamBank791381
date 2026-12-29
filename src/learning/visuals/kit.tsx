@@ -40,7 +40,7 @@ export const Msg = ({ w = 18, h = 14, r = 3 }: { w?: number; h?: number; r?: num
 export const Group = ({ c, ...rest }: Omit<SVGProps<SVGGElement>, "className"> & { c: string }) => <g className={cls(c)} {...rest} />;
 
 type LineProps = Omit<SVGProps<SVGLineElement>, "className"> & { c?: string };
-export const Line = ({ c = "link is-strong", ...rest }: LineProps) => <line className={cls(c)} {...rest} />;
+export const Wire = ({ c = "link is-strong", ...rest }: LineProps) => <line className={cls(c)} {...rest} />;
 /** A path that is only a stroke, never filled. */
 export const Stroke = ({ c, ...rest }: Omit<SVGProps<SVGPathElement>, "className" | "fill"> & { c?: string }) => <path className={cls(c)} fill="none" {...rest} />;
 /** A link drawn as a path (an arrow, or a bent line). */

@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Base, Box, Frame, Line, Link, Mid } from "../../kit";
+import { Base, Box, Frame, Wire, Link, Mid } from "../../kit";
 
 /**
  * «DNS / HTTP / DHCP» (Book 791381, PDF 88) — the worked sequence when a student joins the network and opens
@@ -18,7 +18,7 @@ export default function DnsHttpDhcp({ reducedMotion, ...svg }: LearningVisualPro
   const xOf = (i: number) => 374 - (i + 1) * W - i * GAP, cOf = (i: number) => xOf(i) + W / 2;
   return (
     <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 172">
-      <Line c="link" x1={cOf(0)} y1={22} x2={cOf(2)} y2={22} />
+      <Wire c="link" x1={cOf(0)} y1={22} x2={cOf(2)} y2={22} />
       {/* the marker runs along the line, under the numbers, and rests at each step */}
       {!reducedMotion && (
         <circle className="eb-visual-hub-box" r={9}>

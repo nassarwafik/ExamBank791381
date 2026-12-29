@@ -1,5 +1,5 @@
 import type { LearningVisualProps } from "../../types";
-import { Box, Fade, Frame, Line, Link, Mid, Tip } from "../../kit";
+import { Box, Fade, Frame, Wire, Link, Mid, Tip } from "../../kit";
 
 /**
  * «Extended ACL» (Book 791381, PDF 227) — an Extended ACL (numbers 100–199) checks four fields together: source,
@@ -37,7 +37,7 @@ export default function ExtendedAclDecision({ reducedMotion, ...svg }: LearningV
             </Box>
             <Mid x={74} y={y + 13} s={14}>{label}</Mid>
             <Mid x={74} y={y + 31} s={12}>{detail}</Mid>
-            <Line x1={144} y1={y + 21} x2={166} y2={y + 21} />
+            <Wire x1={144} y1={y + 21} x2={166} y2={y + 21} />
           </g>
         );
       })}
