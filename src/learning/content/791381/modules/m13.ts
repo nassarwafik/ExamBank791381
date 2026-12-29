@@ -91,7 +91,7 @@ const m13: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «تذكّر».", "«بكلمات قليلة»."],
-                  correctFeedback: "صحيح أنها خطأ — احفظ وظيفة كل طبقة بكلمات قليلة.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — احفظ وظيفة كل طبقة بكلمات قليلة.",
                   incorrectFeedback: "افحص صندوق «تذكّر»: «لا تحفظ شرحًا طويلًا».",
                   explanation: "الكتاب يوصي بحفظ وظيفة كل طبقة بكلمات قليلة.",
                 },
@@ -278,6 +278,10 @@ const m13: ContentModule = {
                 { id: "m13-l01-p04-a3", text: [T("أمثلة: "), L("HTTP, FTP, SMTP"), T(".")] },
                 { id: "m13-l01-p04-a4", text: [T("هي ما يتعامل معه الطالب مباشرة.")] },
               ],
+            },
+            {
+              id: "m13-l01-p04-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [T("المتصفح نفسه ليس طبقة. هو برنامج يستعمل طبقة "), L("Application"), T("، أي بروتوكولات مثل "), L("HTTP"), T(" للويب و "), L("SMTP"), T(" للبريد.")],
             },
             {
               id: "m13-l01-p04-idea", type: "callout", origin: "book", kind: "important", title: "الفكرة",
@@ -581,7 +585,7 @@ const m13: ContentModule = {
             },
             {
               id: "m13-l03-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("«موثوق» تعني أن المرسل يتأكّد أن البيانات وصلت كاملة وبالترتيب الصحيح، لذلك لا يضيع شيء لكن الأمر يأخذ وقتًا أطول. «سريع» تعني الإرسال دون انتظار التأكيد، لذلك قد يضيع جزء صغير لكن الوقت أقصر.")],
+              spans: [T("«موثوق» تعني أن المرسل يتأكّد أن البيانات وصلت كاملة وبالترتيب الصحيح، فإذا ضاع جزء يُعاد إرساله حتى تصل البيانات كاملة، لكن الأمر يأخذ وقتًا أطول. «سريع» تعني الإرسال دون انتظار التأكيد، لذلك قد يضيع جزء صغير لكن الوقت أقصر.")],
             },
             {
               id: "m13-l03-p01-ex1", type: "example", origin: "teacher-enrichment", mode: "solved",
@@ -612,7 +616,7 @@ const m13: ContentModule = {
             {
               id: "m13-l03-p01-q2", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "trueFalse", prompt: "TCP و UDP يعملان معًا في طبقة النقل Transport Layer.",
+                kind: "trueFalse", prompt: "كلٌّ من TCP و UDP يعمل في طبقة النقل Transport Layer.",
                 answer: true,
                 feedback: {
                   hints: ["افحص أول سطر في الصفحة.", "«كلاهما يعمل في …»."],
@@ -692,6 +696,10 @@ const m13: ContentModule = {
                 { id: "m13-l03-p03-f2", text: [T("لا يضمن وصول كل الرسائل.")] },
                 { id: "m13-l03-p03-f3", text: [T("أمثلة: الألعاب، البث المباشر، المكالمات.")] },
               ],
+            },
+            {
+              id: "m13-l03-p03-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [T("للامتحان: البث المباشر مثال على "), L("UDP"), T(". في الواقع اليوم: كثير من مواقع الفيديو ترسل الفيديو فوق "), L("TCP"), T("، لأنها تحفظ جزءًا منه في الجهاز قبل عرضه.")],
             },
             {
               id: "m13-l03-p03-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",

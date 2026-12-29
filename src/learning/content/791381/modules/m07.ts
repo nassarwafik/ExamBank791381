@@ -76,6 +76,10 @@ const m07: ContentModule = {
               ],
             },
             {
+              id: "m07-l01-p01-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [{ text: "«رقم خاص» تعني هنا رقمًا لا يتكرر داخل الشبكة نفسها. وسنتعلّم لاحقًا «العنوان الخاص» (" }, L("Private IP"), { text: ") بمعنى آخر: عنوان يُستعمل داخل الشبكة المحلية فقط." }],
+            },
+            {
               id: "m07-l01-p01-role", type: "callout", origin: "book", kind: "important", title: "وظيفة العنوان",
               spans: [{ text: "يحدّد موقع الجهاز على الشبكة، ويساعد في إرسال واستقبال البيانات." }],
             },
@@ -150,9 +154,17 @@ const m07: ContentModule = {
               ],
             },
             {
+              id: "m07-l01-p03-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تنبيه",
+              spans: [{ text: "المثال " }, L("240.200.0.20"), { text: " يوضّح الشكل فقط، ولا يُعطى لحاسوب. العناوين التي تبدأ برقم من 224 إلى 239 مخصّصة لإرسال رسالة إلى مجموعة، والتي تبدأ برقم من 240 إلى 255 محجوزة. عنوان الحاسوب يبدأ برقم من 1 إلى 223 ما عدا 127." }],
+            },
+            {
               // The source WARNING is kept — four parts alone do not make an address valid; rules follow on PDF 28.
               id: "m07-l01-p03-warn", type: "callout", origin: "book", kind: "warning", title: "انتبه",
               spans: [{ text: "وجود 4 أقسام لا يعني أن العنوان صالح دائمًا للحاسوب؛ هناك قواعد إضافية سنراها في الشريحة التالية." }],
+            },
+            {
+              id: "m07-l01-p03-n02", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [{ text: "المقصود بـ «الشريحة التالية» الصفحة التالية هنا: «متى يكون عنوان " }, L("IP"), { text: " غير صالح؟»." }],
             },
             {
               // ENRICHMENT: interactive-diagram / ipv4-octets / v1 — see the FOUR parts of the book's first example.
@@ -191,6 +203,10 @@ const m07: ContentModule = {
               ],
             },
             {
+              id: "m07-l01-p04-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [{ text: "قاعدة «لا ينتهي بـ 0 أو 255» مبسّطة، وهي مناسبة للشبكات الصغيرة وللتدريبات هنا. في شبكة كبيرة قد يكون " }, L("172.16.5.0"), { text: " عنوان حاسوب صالحًا. القاعدة الدقيقة: أول عنوان في الشبكة للشبكة نفسها، وآخر عنوان فيها للبث؛ وستتعلّم تحديدهما في الوحدة التالية. وأضف قاعدة: عنوان الحاسوب لا يبدأ برقم من 224 فما فوق." }],
+            },
+            {
               id: "m07-l01-p04-valid", type: "list", origin: "book", variant: "cards",
               items: [
                 { id: "m07-l01-p04-ok", term: "مثال صالح", text: [L("192.168.10.1"), { text: " — يحقّق كل القواعد، صالح للاستخدام." }] },
@@ -219,7 +235,7 @@ const m07: ContentModule = {
               title: "كيف نفحص إن كان العنوان صالحًا حسب قواعد هذه الصفحة؟",
               source: src(28, 26),
               capabilities: { fullscreen: true, reset: true },
-              prompt: [{ text: "قبل أن تكشف الخطوات: ما القواعد التي نفحصها لنعرف إن كان عنوان " }, L("IP"), { text: " صالحًا؟ فكّر ثم اكشف القواعد واحدة واحدة." }],
+              prompt: [{ text: "هل العنوان " }, L("127.10.300.5"), { text: " صالح لحاسوب؟ افحصه بالقواعد الخمس وقرّر كم قاعدة يخالف، ثم اكشف القواعد واحدة واحدة وقارن." }],
               steps: [
                 { id: "m07-l01-p04-g1", text: [{ text: "لا يبدأ العنوان بـ 0 أو 255." }] },
                 { id: "m07-l01-p04-g2", text: [{ text: "لا ينتهي العنوان بـ 0 أو 255." }] },
@@ -227,7 +243,7 @@ const m07: ContentModule = {
                 { id: "m07-l01-p04-g4", text: [{ text: "لا يبدأ بـ 127 لأنه " }, L("Localhost"), { text: "." }] },
                 { id: "m07-l01-p04-g5", text: [{ text: "لا يكون من المجال " }, L("169.254.x.x"), { text: " (" }, L("APIPA"), { text: ")." }] },
               ],
-              explanation: "الرقم 255 ممنوع في القسم الأول والأخير فقط؛ أما في الوسط — مثل 192.255.10.10 — فالعنوان صالح.",
+              explanation: "العنوان 127.10.300.5 غير صالح لسببين: القسم 300 أكبر من 255، والعنوان يبدأ بـ 127. ومخالفة قاعدة واحدة تكفي ليكون العنوان غير صالح.",
             },
           ],
         },
@@ -255,6 +271,22 @@ const m07: ContentModule = {
             {
               id: "m07-l01-p05-how", type: "callout", origin: "book", kind: "tip", title: "طريقة الحل",
               spans: [{ text: "حلّ الجدول بنفسك أولًا، ثم راجع القواعد في الشريحة السابقة للتأكد." }],
+            },
+            {
+              id: "m07-l01-p05-n01", type: "guided", origin: "teacher-enrichment",
+              guidedType: "reveal", version: 1,
+              title: "سبب كل سطر في الجدول",
+              source: src(29, 27),
+              capabilities: { fullscreen: true, reset: true },
+              prompt: [{ text: "اكتب سبب كل سطر في دفترك، ثم اكشف الأسباب وقارن. القواعد في الصفحة السابقة، وهي المقصودة بـ «الشريحة السابقة»." }],
+              steps: [
+                { id: "m07-l01-p05-n01-s1", text: [L("192.168.10.1"), { text: " صالح: يحقّق كل القواعد." }] },
+                { id: "m07-l01-p05-n01-s2", text: [L("192.255.10.10"), { text: " صالح: الرقم 255 في الوسط مسموح." }] },
+                { id: "m07-l01-p05-n01-s3", text: [L("127.11.10.1"), { text: " غير صالح: يبدأ بـ 127، وهو محجوز للجهاز نفسه." }] },
+                { id: "m07-l01-p05-n01-s4", text: [L("169.169.10.10"), { text: " صالح: المجال الممنوع هو " }, L("169.254.x.x"), { text: " فقط." }] },
+                { id: "m07-l01-p05-n01-s5", text: [L("169.254.10.234"), { text: " غير صالح: من مجال " }, L("APIPA"), { text: "." }] },
+              ],
+              explanation: "مخالفة قاعدة واحدة تكفي ليكون العنوان غير صالح.",
             },
           ],
         },
@@ -320,6 +352,10 @@ const m07: ContentModule = {
             {
               id: "m07-l02-p02-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [{ text: "إذا رأيت " }, L("10"), { text: " أو " }, L("192.168"), { text: " فغالبًا أنت أمام عنوان خاص." }],
+            },
+            {
+              id: "m07-l02-p02-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [{ text: "إذا كان القسم الأول " }, L("10"), { text: "، أو كان القسمان الأولان " }, L("192.168"), { text: "، فالعنوان خاص دائمًا. أما " }, L("20.10.5.5"), { text: " فعنوان عام، لأن 10 ليست في القسم الأول." }],
             },
             {
               id: "m07-l02-p02-172", type: "callout", origin: "book", kind: "warning", title: "انتبه لـ 172",

@@ -85,7 +85,7 @@ const m04: ContentModule = {
             },
             {
               id: "m04-l01-p02-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("الجدول هو مخطّط شبكة المثال في هذا القسم: ستة سويتشات أسماؤها من "), L("Sw1-HFA"), T(" إلى "), L("Sw6-HFA"), T("، وأمام كل واحد المنافذ التي تصله بسويتش آخر. هذه المنافذ عادة آخر منافذ "), L("FastEthernet"), T(" (من "), L("F0/22"), T(" إلى "), L("F0/24"), T(")، وفي "), L("Sw6-HFA"), T(" يوجد أيضًا المنفذ الأسرع "), L("G0/0"), T(". باقي المنافذ تبقى "), L("Access"), T(" للأجهزة كما تعلّمت.")],
+              spans: [T("الجدول هو مخطّط شبكة المثال في هذا القسم: ستة سويتشات أسماؤها من "), L("Sw1-HFA"), T(" إلى "), L("Sw6-HFA"), T("، وأمام كل واحد المنافذ التي تصله بسويتش آخر، ما عدا "), L("G0/0"), T(" في "), L("Sw6-HFA"), T(" الذي يصله بالراوتر. هذه المنافذ عادة آخر منافذ "), L("FastEthernet"), T(" (من "), L("F0/22"), T(" إلى "), L("F0/24"), T(")، وفي "), L("Sw6-HFA"), T(" يوجد أيضًا المنفذ الأسرع "), L("G0/0"), T(". باقي المنافذ تبقى "), L("Access"), T(" للأجهزة كما تعلّمت.")],
             },
             {
               id: "m04-l01-p02-q1", type: "practice", origin: "teacher-enrichment",
@@ -154,7 +154,7 @@ const m04: ContentModule = {
             },
             {
               id: "m04-l01-p03-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("عرفت "), L("Trunk"), T(" و "), L("Tag"), T(" كمصطلحين في قسم برمجة السويتش؛ هذه الصفحة تجمعهما في صورة واحدة: كابل واحد بين السويتشين، وعلى كل حزمة علامة برقم الـ "), L("VLAN"), T(" حتى يعرف السويتش المستقبِل لمن هي. لولا ذلك لاحتجنا إلى ثلاثة كابلات لثلاث "), L("VLAN"), T(".")],
+              spans: [T("عرفت "), L("Trunk"), T(" و "), L("Tag"), T(" كمصطلحين في قسم برمجة السويتش؛ هذه الصفحة تجمعهما في صورة واحدة: كابل واحد بين السويتشين، وعلى الحزم علامة برقم الـ "), L("VLAN"), T(" حتى يعرف السويتش المستقبِل لأي "), L("VLAN"), T(" هي. لولا ذلك لاحتجنا إلى ثلاثة كابلات لثلاث "), L("VLAN"), T(". استثناء تعرفه: إطارات "), L("Native VLAN"), T(" وحدها تمرّ على الـ "), L("Trunk"), T(" بلا "), L("Tag"), T(".")],
             },
             {
               id: "m04-l01-p03-q1", type: "practice", origin: "teacher-enrichment",
@@ -165,7 +165,7 @@ const m04: ContentModule = {
                   hints: ["افحص السطر الثاني في القائمة.", "«حتى نعرف لأي VLAN …»."],
                   correctFeedback: "أحسنت — الـ Tag يدلّ على VLAN التي تنتمي إليها الحزمة.",
                   incorrectFeedback: "افحص القائمة: «الحزم تحمل Tag حتى نعرف لأي VLAN تنتمي».",
-                  explanation: "Access لجهاز واحد بلا Tag؛ Trunk لعدة VLAN مع Tag.",
+                  explanation: "Access لجهاز واحد بلا Tag؛ Trunk لعدة VLAN مع Tag، ما عدا Native VLAN.",
                 },
               },
             },
@@ -317,6 +317,10 @@ const m04: ContentModule = {
                 { id: "m04-l01-p05-f2", text: [T("نقل "), L("VLAN"), T(" للراوتر يسمح بالتوجيه بينها.")] },
                 { id: "m04-l01-p05-f3", text: [T("المنفذ "), L("G0/0"), T(" يربط "), L("Sw6"), T(" بالراوتر.")] },
               ],
+            },
+            {
+              id: "m04-l01-p05-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تنبيه",
+              spans: [T("في الكتاب اسم المنفذ "), L("G0/0"), T("، وهكذا تجيب في أسئلته. عمليًا "), L("G0/0"), T(" هو اسم منفذ الراوتر، أما في سويتش مثل "), L("2960"), T(" في "), L("Packet Tracer"), T(" فمنفذا "), L("Gigabit"), T(" هما "), L("G0/1"), T(" و "), L("G0/2"), T(": نصل "), L("G0/1"), T(" في "), L("Sw6"), T(" بـ "), L("G0/0"), T(" في الراوتر، ونكتب أمر "), L("Trunk"), T(" على "), L("G0/1"), T(" في السويتش.")],
             },
             {
               id: "m04-l01-p05-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
@@ -475,7 +479,7 @@ const m04: ContentModule = {
             },
             {
               id: "m04-l02-p02-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("«ما هو الـ Tag؟» عرفته في قسم برمجة السويتش: علامة داخل الحزمة برقم الـ "), L("VLAN"), T(". "), L("Dot1Q"), T(" هو اسم المعيار الذي يحدّد شكل هذه العلامة، لذلك يستعمله السويتشان على رابط "), L("Trunk"), T(" ويستعمله الراوتر في "), L("Router on a Stick"), T(" ليعرف لأي "), L("VLAN"), T(" كل حزمة.")],
+              spans: [T("«ما هو الـ Tag؟» عرفته في قسم برمجة السويتش: علامة برقم الـ "), L("VLAN"), T(" تُضاف إلى الإطار ("), L("Frame"), T(")، والكتاب يسمّيه «الحزمة» بمعناها العام. "), L("Dot1Q"), T(" هو اسم المعيار الذي يحدّد شكل هذه العلامة، لذلك يستعمله السويتشان على رابط "), L("Trunk"), T(" ويستعمله الراوتر في "), L("Router on a Stick"), T(" ليعرف لأي "), L("VLAN"), T(" كل حزمة.")],
             },
             {
               id: "m04-l02-p02-q1", type: "practice", origin: "teacher-enrichment",
@@ -534,7 +538,7 @@ const m04: ContentModule = {
             },
             {
               id: "m04-l02-p03-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("لا يوجد أمر اسمه "), L("Dot1Q"), T(" على السويتش في هذا المثال: يكفي جعل المنفذ "), L("Trunk"), T(" وتحديد الـ "), L("VLAN"), T(" المسموح بها، وهي نفس أوامر صفحة Tagged VLAN في قسم برمجة السويتش لكن مع ثلاث "), L("VLAN"), T(" هنا ("), L("10,20,30"), T(") وعلى منفذ "), L("Gigabit"), T(". الـ "), L("Tag"), T(" الذي يُضاف للحزم على هذا المنفذ هو "), L("Dot1Q"), T(".")],
+              spans: [T("على سويتش مثل "), L("2960"), T(" لا نحتاج أمرًا إضافيًا لـ "), L("Dot1Q"), T(": يكفي جعل المنفذ "), L("Trunk"), T(" وتحديد الـ "), L("VLAN"), T(" المسموح بها، وهي نفس أوامر صفحة Tagged VLAN في قسم برمجة السويتش لكن مع ثلاث "), L("VLAN"), T(" هنا ("), L("10,20,30"), T(") وعلى منفذ "), L("Gigabit"), T(". الـ "), L("Tag"), T(" الذي يُضاف للحزم على هذا المنفذ هو "), L("Dot1Q"), T(". في سويتش مثل "), L("3560"), T(" نكتب قبل ذلك "), L("switchport trunk encapsulation dot1q"), T(". وانتبه: القائمة "), L("10,20,30"), T(" تمنع أي "), L("VLAN"), T(" أخرى؛ لإضافة رقم جديد لاحقًا نكتب "), L("switchport trunk allowed vlan add"), T(" ثم الرقم.")],
             },
             {
               id: "m04-l02-p03-match", type: "practice-table", origin: "teacher-enrichment",
@@ -587,6 +591,10 @@ const m04: ContentModule = {
               ],
             },
             {
+              id: "m04-l02-p04-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تنبيه",
+              spans: [T("السطر الأخير يفتح واجهة "), L("VLAN 20"), T(" فقط. نكملها بالنمط نفسه: "), L("encapsulation dot1Q 20"), T(" ثم "), L("ip address 192.168.20.254 255.255.255.0"), T(". ولا تنسَ تشغيل المنفذ الأصلي مرة واحدة: "), L("interface g0/0"), T(" ثم "), L("no shutdown"), T("؛ بدونه لا تعمل أي واجهة فرعية.")],
+            },
+            {
               id: "m04-l02-p04-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [T("لكل "), L("VLAN"), T(" نكتب "), L("Sub-Interface"), T(" وعنوان "), L("Gateway"), T(" خاص بها.")],
             },
@@ -601,7 +609,7 @@ const m04: ContentModule = {
             },
             {
               id: "m04-l02-p04-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("أوّل أوامر على الراوتر في الكتاب؛ الموجّه "), L("Router(config)#"), T(" ثم "), L("Router(config-subif)#"), T(" عندما تدخل واجهة فرعية. الاسم "), L("g0/0.10"), T(" هو المنفذ "), L("g0/0"), T(" وبعده نقطة ورقم الـ "), L("VLAN"), T("؛ "), L("encapsulation dot1Q 10"), T(" يربطها بـ "), L("VLAN 10"), T("؛ والعنوان "), L("192.168.10.254"), T(" هو نفسه عنوان "), L("Gateway"), T(" شبكة الإدارة الذي رأيته في قسم برمجة السويتش. السطر الأخير يبدأ الواجهة الفرعية الثانية لـ "), L("VLAN 20"), T(" بنفس الطريقة.")],
+              spans: [T("أوّل أوامر على الراوتر في الكتاب؛ الموجّه "), L("Router(config)#"), T(" ثم "), L("Router(config-subif)#"), T(" عندما تدخل واجهة فرعية. الاسم "), L("g0/0.10"), T(" هو المنفذ "), L("g0/0"), T(" وبعده نقطة ورقم الـ "), L("VLAN"), T("؛ "), L("encapsulation dot1Q 10"), T(" يربطها بـ "), L("VLAN 10"), T("؛ والعنوان "), L("192.168.10.254"), T(" يصبح هنا عنوان الراوتر، أي "), L("Gateway"), T(" أجهزة "), L("VLAN 10"), T(". في قسم برمجة السويتش كان العنوان نفسه مثالًا على "), L("interface vlan 10"), T("؛ لكن في شبكة واحدة لا يجوز أن يحمله جهازان، فإن كان على الراوتر نعطي السويتش عنوانًا آخر مثل "), L("192.168.10.253"), T(". السطر الأخير يبدأ الواجهة الفرعية الثانية لـ "), L("VLAN 20"), T(" بنفس الطريقة.")],
             },
             {
               id: "m04-l02-p04-q1", type: "practice", origin: "teacher-enrichment",
@@ -672,7 +680,7 @@ const m04: ContentModule = {
             },
             {
               id: "m04-l02-p05-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("النمط نفسه ثلاث مرات: رقم الواجهة الفرعية = رقم الـ "), L("VLAN"), T("، رقم "), L("dot1Q"), T(" = رقم الـ "), L("VLAN"), T("، وعنوان "), L("Gateway"), T(" من شبكة تلك الـ "), L("VLAN"), T(" (الخانة الثالثة تساوي رقمها في مثال الكتاب: "), L("192.168.30.254"), T(" لـ "), L("VLAN 30"), T(" و "), L("192.168.40.254"), T(" لـ "), L("VLAN 40"), T(").")],
+              spans: [T("النمط نفسه ثلاث مرات: رقم الواجهة الفرعية = رقم الـ "), L("VLAN"), T("، رقم "), L("dot1Q"), T(" = رقم الـ "), L("VLAN"), T("، وعنوان "), L("Gateway"), T(" من شبكة تلك الـ "), L("VLAN"), T(" (الخانة الثالثة تساوي رقمها في مثال الكتاب: "), L("192.168.30.254"), T(" لـ "), L("VLAN 30"), T(" و "), L("192.168.40.254"), T(" لـ "), L("VLAN 40"), T("). ولا تنسَ السويتش: قائمة المنفذ في صفحة إعداد "), L("Dot1Q"), T(" كانت "), L("10,20,30"), T("، فنضيف إليها "), L("switchport trunk allowed vlan add 40"), T(". قبل "), L("g0/0.40"), T(" يظهر في الكتاب الموجّه "), L("Router(config)#"), T(": نرجع إليه بالأمر "), L("exit"), T("، أو نكتب "), L("interface g0/0.40"), T(" مباشرة من الوضع نفسه.")],
             },
             {
               id: "m04-l02-p05-ex1", type: "example", origin: "teacher-enrichment", mode: "solved",
@@ -752,7 +760,7 @@ const m04: ContentModule = {
             },
             {
               id: "m04-l03-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("اقرأ السطر الأخير كقصة حزمة واحدة: تخرج من حاسوب في "), L("VLAN 10"), T("، تمرّ على "), L("Trunk"), T(" وقد وُضع عليها "), L("Tag"), T(" بمعيار "), L("Dot1Q"), T("، تصل إلى الواجهة الفرعية "), L("g0/0.10"), T(" في الراوتر، فيوجّهها إلى "), L("VLAN 20"), T(" عبر "), L("g0/0.20"), T(".")],
+              spans: [T("اقرأ السطر الأخير كقصة حزمة واحدة: تخرج من حاسوب في "), L("VLAN 10"), T("، تمرّ على "), L("Trunk"), T(" وعليها "), L("Tag 10"), T(" بمعيار "), L("Dot1Q"), T("، تصل إلى الواجهة الفرعية "), L("g0/0.10"), T(" في الراوتر، فيوجّهها وتخرج من "), L("g0/0.20"), T(" على الكابل نفسه وعليها "), L("Tag 20"), T("، ثم يزيل السويتش الـ "), L("Tag"), T(" ويسلّمها إلى حاسوب "), L("VLAN 20"), T(".")],
             },
             {
               id: "m04-l03-p01-match", type: "practice-table", origin: "teacher-enrichment",
@@ -809,7 +817,7 @@ const m04: ContentModule = {
             },
             {
               id: "m04-l03-p02-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("رموز QR موجودة في الكتاب المطبوع. يمكن فتح التدريبات 19–22 من داخل المنصة عندما يصبح الجزء المرتبط بكل تدريب متاحًا، ثم راجع الوحدة من خلال المراجعة الختامية التالية.")],
+              spans: [T("انتهى هنا قسم "), L("Trunk"), T(" و "), L("Router on a Stick"), T(" فقط، ولم ينتهِ الكتاب: ما زالت أمامك وحدات أخرى في المنصة. رموز QR موجودة في الكتاب المطبوع. يمكن فتح التدريبات 19–22 من داخل المنصة عندما يصبح الجزء المرتبط بكل تدريب متاحًا، ثم راجع الوحدة من خلال المراجعة الختامية التالية.")],
             },
             // ── Learning Practice (Reader position 145): the platform's T19–T22, one card per printed training.
             // Metadata only — the host / API decide availability and disclose the library title.
