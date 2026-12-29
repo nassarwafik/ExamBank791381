@@ -43,6 +43,318 @@ const m11: ContentModule = {
               "title": "ملخّص الكائنات"
             }
           ]
+        },
+        {
+          "id": "899371-m11-l00-p02",
+          "title": "قبل أن تبدأ الوحدة",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 126,
+            "printedPage": 126,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m11-l00-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "ماذا ستتعلّم؟"
+            },
+            {
+              "id": "m11-l00-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "checklist",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "أن تفرّق بين الفئة (القالب) والكائن (نسخة منها)، وتنشئ كائنًا بـ "
+                    },
+                    {
+                      "text": "new",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "أن تكتب فئة كاملة: حقول "
+                    },
+                    {
+                      "text": "private",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ومنشئ، وعمليّات "
+                    },
+                    {
+                      "text": "public",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "أن تكتب "
+                    },
+                    {
+                      "text": "Set",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يفحص القيمة قبل أن يحفظها، و "
+                    },
+                    {
+                      "text": "Get",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يعيدها."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "أن تتابع برنامجًا فيه أكثر من كائن، وتعرف أيّ كائن تغيّر."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "أن تكتب عمليّة داخليّة في الفئة، وعمليّة خارجيّة تتلقّى مصفوفة كائنات."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "أن تتعامل مع الخانة الفارغة "
+                    },
+                    {
+                      "text": "null",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " في مصفوفة كائنات."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m11-l00-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "ماذا تحتاج قبلها؟"
+            },
+            {
+              "id": "m11-l00-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "عمليّة لها نوع إرجاع وبارامترات، والفرق بين "
+                    },
+                    {
+                      "text": "void",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "return",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". راجع صفحة «كيف نكتب عملية؟» في الوحدة 7."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "المرور على مصفوفة: عدّ، ومجموع، وبحث عن الأكبر. راجع صفحة «عمليات شائعة على المصفوفات» في الوحدة 9."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "المصفوفة تُرسل بالمرجع، فالتغيير داخل العمليّة يغيّر الأصل. راجع صفحة «الوصول لعناصر المصفوفة» في الوحدة 9."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m11-l00-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال من الحياة: استمارة التسجيل في النادي"
+            },
+            {
+              "id": "m11-l00-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في النادي استمارة فارغة فيها خانتان: الاسم والعمر. الاستمارة الفارغة ليست مشتركًا، بل هي قالب، وهذه هي الفئة. عندما تملأ السكرتيرة استمارة لكلّ مشترك جديد، ينتج مشترك له بياناته الخاصّة، وهذا هو الكائن: "
+                },
+                {
+                  "text": "new Member(\"Lina\", 16)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". الاستمارات محفوظة في درج مغلق، وهذا معنى "
+                },
+                {
+                  "text": "private",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". من يريد تغيير العمر يطلب ذلك من السكرتيرة، وهي ترفض عمرًا سالبًا، وهذا هو عمل "
+                },
+                {
+                  "text": "SetAge",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m11-l00-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "هل أنت جاهز؟"
+            },
+            {
+              "id": "m11-l00-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "سؤالان قصيران. إذا أخطأت فيهما، فارجع إلى الصفحة المذكورة قبل أن تبدأ."
+                }
+              ]
+            },
+            {
+              "id": "m11-l00-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int Next(int x)\n{\n    x = x + 1;\n    return x * 2;\n}\nstatic void Main()\n{\n    int a = 4;\n    int b = Next(a);\n    Console.WriteLine(a + \" \" + b);\n}"
+            },
+            {
+              "id": "m11-l00-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع البرنامج؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦4 8⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦4 10⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦5 10⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦5 5⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "راجع الفرق بين إرسال القيمة وإرسال المرجع.",
+                  "hints": [
+                    "هل تتلقّى العمليّة المتغيّر ⁦a⁩ نفسه، أم نسخة من قيمته؟",
+                    "احسب ما تعيده العمليّة: أوّلًا الزيادة، ثم الضرب."
+                  ],
+                  "explanation": "العدد ⁦int⁩ يُرسل بالقيمة، فتتغيّر النسخة ⁦x⁩ فقط ويبقى ⁦a⁩ يساوي 4. العمليّة تعيد ⁦5 * 2 = 10⁩."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p03"
+            },
+            {
+              "id": "m11-l00-p02-s11",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int[] a = { 3, 9, 5, 9 };\nint best = 0;\nfor (int i = 1; i < a.Length; i++)\n    if (a[i] > a[best])\n        best = i;\nConsole.WriteLine(best);"
+            },
+            {
+              "id": "m11-l00-p02-s12",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "ماذا يطبع المقطع؟",
+                "answer": "1",
+                "feedback": {
+                  "incorrectFeedback": "إذا كتبت 9، فقد كتبت القيمة. البرنامج يطبع المؤشّر.",
+                  "hints": [
+                    "ماذا يحفظ ⁦best⁩: قيمة العنصر أم مؤشّره؟",
+                    "عند المؤشّر 3: هل ⁦9 > 9⁩؟"
+                  ],
+                  "explanation": "المتغيّر ⁦best⁩ يحفظ مؤشّر العنصر الأكبر. العنصر الأكبر 9 موجود في المؤشّر 1. التكرار في المؤشّر 3 لا يغيّر شيئًا، لأنّ ⁦9 > 9⁩ غير صحيح."
+                }
+              },
+              "reviewPageId": "899371-m09-l01-p04"
+            }
+          ]
         }
       ]
     },
@@ -711,6 +1023,26 @@ const m11: ContentModule = {
               "language": "csharp",
               "dir": "ltr",
               "code": "static void Main(string[] args)\n{\n    Student[] students = new Student[3];\n    students[0] = new Student(\"Lina\", 16, 95);\n    students[1] = new Student(\"Omar\", 17, 82);\n    students[2] = new Student(\"Rana\", 16, 90);\n    // حساب المتوسط باستخدام GetGrade()\n    int sum = 0;\n    for (int i = 0; i < students.Length; i++)\n    {\n        if (students[i] != null)\n            sum += students[i].GetGrade();\n    }\n    double avg = (double)sum / students.Length;\n    Console.WriteLine($\"Average: {avg}\");\n}"
+            },
+            {
+              "id": "m11-l01-p03-b03-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "هذا المعدّل صحيح فقط عندما تكون المصفوفة ممتلئة. إذا وُجدت خانات "
+                },
+                {
+                  "text": "null",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، فعُدّ الطلّاب واقسم على هذا العدد."
+                }
+              ]
             },
             {
               "id": "m11-l01-p03-b04",
@@ -2060,6 +2392,1053 @@ const m11: ContentModule = {
               }
             }
           ]
+        },
+        {
+          "id": "899371-m11-l01-p09",
+          "title": "مثال بسيط ومثال متوسّط",
+          "order": 9,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 126,
+            "printedPage": 126,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m11-l01-p09-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 1 (مبتدئ): أوّل فئة: أغنية"
+            },
+            {
+              "id": "m11-l01-p09-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "نبني فئة "
+                },
+                {
+                  "text": "Song",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " لها اسم وطول بالثواني، وفيها عمليّة تعيد عدد الدقائق الكاملة. ثم ننشئ أغنيتين."
+                }
+              ]
+            },
+            {
+              "id": "m11-l01-p09-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Song\n{\n    private string title;\n    private int seconds;\n    public Song(string t, int s)\n    {\n        title = t;\n        seconds = s;\n    }\n    public string GetTitle()\n    {\n        return title;\n    }\n    public int Minutes()\n    {\n        return seconds / 60;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Song a = new Song(\"Layali\", 200);\n        Song b = new Song(\"Sahar\", 95);\n        Console.WriteLine(a.GetTitle() + \" \" + a.Minutes());\n        Console.WriteLine(b.GetTitle() + \" \" + b.Minutes());\n    }\n}"
+            },
+            {
+              "id": "m11-l01-p09-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m11-l01-p09-s05",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "الحقلان "
+                    },
+                    {
+                      "text": "title",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "seconds",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هما ما يعرفه كلّ كائن عن نفسه. كتبنا "
+                    },
+                    {
+                      "text": "private",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " حتى لا يغيّرهما أحد من خارج الفئة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "المنشئ له اسم الفئة نفسها، وبلا نوع إرجاع. عمله أن يعطي الحقول قيمها الأولى."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "new Song(\"Layali\", 200)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " ينشئ كائنًا ويستدعي المنشئ. القيمتان تصلان إلى "
+                    },
+                    {
+                      "text": "t",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "s",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " حسب الترتيب."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "a.Minutes()",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " : نكتب اسم الكائن ثم نقطة ثم اسم العمليّة. العمليّة تستعمل "
+                    },
+                    {
+                      "text": "seconds",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " الخاصّ بالكائن "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "السطر نفسه مع "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يعطي نتيجة أخرى، لأنّ لكلّ كائن حقوله الخاصّة."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m11-l01-p09-s06",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m11-l01-p09-s07",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "Layali 3\nSahar 1"
+            },
+            {
+              "id": "m11-l01-p09-s08",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "أضف عمليّة "
+                },
+                {
+                  "text": "Rest()",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تعيد عدد الثواني الباقية بعد الدقائق الكاملة، واطبعها لكلّ أغنية."
+                }
+              ]
+            },
+            {
+              "id": "m11-l01-p09-s09",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 2 (متوسّط): الباص يحمي عدد ركّابه"
+            },
+            {
+              "id": "m11-l01-p09-s10",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في الباص عدد محدود من المقاعد. العمليّة "
+                },
+                {
+                  "text": "Board",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تُصعد مجموعة ركّاب فقط إذا بقيت مقاعد كافية، وتعيد "
+                },
+                {
+                  "text": "true",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " أو "
+                },
+                {
+                  "text": "false",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m11-l01-p09-s11",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Bus\n{\n    private int seats;\n    private int people;\n    public Bus(int seats)\n    {\n        this.seats = seats;\n        people = 0;\n    }\n    public bool Board(int n)\n    {\n        if (n <= 0 || people + n > seats)\n            return false;\n        people += n;\n        return true;\n    }\n    public int GetPeople()\n    {\n        return people;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Bus b = new Bus(50);\n        Console.WriteLine(b.Board(30));\n        Console.WriteLine(b.Board(25));\n        Console.WriteLine(b.Board(20));\n        Console.WriteLine(b.GetPeople());\n    }\n}"
+            },
+            {
+              "id": "m11-l01-p09-s12",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m11-l01-p09-s13",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "المنشئ يتلقّى عدد المقاعد فقط. الباص الجديد فارغ دائمًا، لذلك يكتب المنشئ "
+                    },
+                    {
+                      "text": "people = 0",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بنفسه."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "this.seats = seats",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " : اليسار هو حقل الكائن، واليمين هو البارامتر. الاسمان متشابهان، فنحتاج إلى "
+                    },
+                    {
+                      "text": "this",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "العمليّة "
+                    },
+                    {
+                      "text": "Board",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تفحص أوّلًا، وتغيّر الحقل بعد ذلك. إذا رفضت، فلا يتغيّر شيء."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "الفحص هو "
+                    },
+                    {
+                      "text": "people + n > seats",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " : نسأل عن الحالة التي ستنتج، لا عن الحالة الآن."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "لا توجد "
+                    },
+                    {
+                      "text": "SetPeople",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". من يستعمل الفئة لا يستطيع أن يضع عددًا غير صحيح."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m11-l01-p09-s14",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "جدول المتابعة",
+              "headers": [
+                "n",
+                "people + n > seats",
+                "Board(n)",
+                "people"
+              ],
+              "rows": [
+                [
+                  "30",
+                  "False",
+                  "True",
+                  "30"
+                ],
+                [
+                  "25",
+                  "True",
+                  "False",
+                  "30"
+                ],
+                [
+                  "20",
+                  "False",
+                  "True",
+                  "50"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m11-l01-p09-s15",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m11-l01-p09-s16",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "True\nFalse\nTrue\n50"
+            },
+            {
+              "id": "m11-l01-p09-s17",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "أضف عمليّة "
+                },
+                {
+                  "text": "Leave(int n)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تُنزل ركّابًا. ما الشرط الذي يمنع أن يصبح عدد الركّاب سالبًا؟"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m11-l01-p10",
+          "title": "مثال متقدّم",
+          "order": 10,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 126,
+            "printedPage": 126,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m11-l01-p10-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 3 (متقدّم): عمليّة تتلقّى كائنًا من الفئة نفسها"
+            },
+            {
+              "id": "m11-l01-p10-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "العمليّة "
+                },
+                {
+                  "text": "Taller",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تقارن النبتة الحاليّة بنبتة أخرى، وتعيد النبتة الأطول. ماذا يحدث عندما نغيّر النبتة التي عادت؟"
+                }
+              ]
+            },
+            {
+              "id": "m11-l01-p10-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Plant\n{\n    private string name;\n    private int height;\n    public Plant(string name, int height)\n    {\n        this.name = name;\n        this.height = height;\n    }\n    public string GetName() { return name; }\n    public int GetHeight() { return height; }\n    public void Grow(int cm) { height += cm; }\n    public Plant Taller(Plant other)\n    {\n        if (this.height >= other.height)\n            return this;\n        return other;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Plant a = new Plant(\"Rose\", 40);\n        Plant b = new Plant(\"Mint\", 55);\n        Plant c = a.Taller(b);\n        c.Grow(5);\n        Console.WriteLine(c.GetName());\n        a.Grow(30);\n        Console.WriteLine(a.GetHeight() + \" \" + b.GetHeight() + \" \" + c.GetHeight());\n    }\n}"
+            },
+            {
+              "id": "m11-l01-p10-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m11-l01-p10-s05",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "في الاستدعاء "
+                    },
+                    {
+                      "text": "a.Taller(b)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " الكائن الحاليّ "
+                    },
+                    {
+                      "text": "this",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هو "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، والبارامتر "
+                    },
+                    {
+                      "text": "other",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هو "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "نكتب "
+                    },
+                    {
+                      "text": "other.height",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " مباشرةً مع أنّ الحقل "
+                    },
+                    {
+                      "text": "private",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، لأنّنا داخل الفئة "
+                    },
+                    {
+                      "text": "Plant",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " نفسها."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "العمليّة تعيد مرجعًا إلى كائن موجود، ولا تنشئ نبتة جديدة. في الكود كلّه نجد "
+                    },
+                    {
+                      "text": "new",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " مرّتين فقط، فعندنا كائنان فقط."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "لذلك "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "c",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " مرجعان للكائن نفسه. السطر "
+                    },
+                    {
+                      "text": "c.Grow(5)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يغيّر "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " أيضًا."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "a.Grow(30)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يغيّر الكائن الأوّل فقط. لا تتغيّر قيمة "
+                    },
+                    {
+                      "text": "c",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، لأنّ المقارنة تمّت قبل ذلك."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m11-l01-p10-s06",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "الأطوال في ثلاث خطوات: بعد المقارنة، ثم بعد نموّ النبتة التي عادت، ثم بعد نموّ النبتة الأولى",
+              "headers": [
+                "step",
+                "a.GetHeight()",
+                "b.GetHeight()",
+                "c.GetHeight()"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "40",
+                  "55",
+                  "55"
+                ],
+                [
+                  "2",
+                  "40",
+                  "60",
+                  "60"
+                ],
+                [
+                  "3",
+                  "70",
+                  "60",
+                  "60"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m11-l01-p10-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m11-l01-p10-s08",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "Mint\n70 60 60"
+            },
+            {
+              "id": "m11-l01-p10-s09",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "أضف في آخر "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " السطر "
+                },
+                {
+                  "text": "c = a.Taller(b);",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " ثم اطبع "
+                },
+                {
+                  "text": "c.GetName()",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". ما الذي تغيّر؟"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m11-l01-p11",
+          "title": "مثال بمستوى البجروت",
+          "order": 11,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 126,
+            "printedPage": 126,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m11-l01-p11-s01",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذا مثال من إعداد المنصّة، على نمط أسئلة البجروت. ليس سؤالًا رسميًّا."
+                }
+              ]
+            },
+            {
+              "id": "m11-l01-p11-s02",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 4 (بمستوى البجروت): شهادات المتطوّعين"
+            },
+            {
+              "id": "m11-l01-p11-s03",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "معطاة الفئة "
+                },
+                {
+                  "text": "Volunteer",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " (متطوّع) ولها صفتان: الاسم وعدد ساعات التطوّع. (أ) اكتب عمليّة بنائيّة تتلقّى الاسم فقط، والساعات تبدأ من 0. (ب) اكتب عمليّة داخليّة "
+                },
+                {
+                  "text": "HasCertificate",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تعيد "
+                },
+                {
+                  "text": "true",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " إذا كان عدد الساعات 30 أو أكثر. (ج) اكتب عمليّة خارجيّة "
+                },
+                {
+                  "text": "Names",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تتلقّى مصفوفة متطوّعين بلا خانات "
+                },
+                {
+                  "text": "null",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، وتعيد مصفوفة نصوص فيها أسماء من يستحقّون الشهادة. كبر المصفوفة هو عددهم بالضبط."
+                }
+              ]
+            },
+            {
+              "id": "m11-l01-p11-s04",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Volunteer\n{\n    private string name;\n    private int hours;\n    public Volunteer(string name)\n    {\n        this.name = name;\n        hours = 0;\n    }\n    public string GetName() { return name; }\n    public int GetHours() { return hours; }\n    public void AddHours(int h)\n    {\n        if (h > 0)\n            hours += h;\n    }\n    public bool HasCertificate() { return hours >= 30; }\n}\nclass Program\n{\n    static string[] Names(Volunteer[] arr)\n    {\n        int count = 0;\n        for (int i = 0; i < arr.Length; i++)\n            if (arr[i].HasCertificate())\n                count++;\n        string[] res = new string[count];\n        int k = 0;\n        for (int i = 0; i < arr.Length; i++)\n            if (arr[i].HasCertificate())\n            {\n                res[k] = arr[i].GetName();\n                k++;\n            }\n        return res;\n    }\n    static void Main()\n    {\n        Volunteer[] group = new Volunteer[4];\n        group[0] = new Volunteer(\"Sami\");\n        group[1] = new Volunteer(\"Huda\");\n        group[2] = new Volunteer(\"Adam\");\n        group[3] = new Volunteer(\"Nour\");\n        int[] hours = { 30, 12, 45, 29 };\n        for (int i = 0; i < group.Length; i++)\n            group[i].AddHours(hours[i]);\n        string[] names = Names(group);\n        for (int i = 0; i < names.Length; i++)\n            Console.WriteLine(names[i]);\n    }\n}"
+            },
+            {
+              "id": "m11-l01-p11-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m11-l01-p11-s06",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "العمليّة الداخليّة "
+                    },
+                    {
+                      "text": "HasCertificate",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بلا بارامترات، لأنّها تقرأ حقول الكائن نفسه."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "العمليّة الخارجيّة ليست داخل الفئة "
+                    },
+                    {
+                      "text": "Volunteer",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، لذلك لا ترى الحقول. هي تستعمل "
+                    },
+                    {
+                      "text": "HasCertificate",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "GetName",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " فقط."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "طول المصفوفة ثابت، ويجب أن نعرفه قبل إنشائها. لذلك نمرّ مرّتين: المرّة الأولى للعدّ، والثانية للتعبئة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "المؤشّر "
+                    },
+                    {
+                      "text": "i",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يمرّ على المتطوّعين، والمؤشّر "
+                    },
+                    {
+                      "text": "k",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هو المكان التالي الفارغ في النتيجة. هما متغيّران مختلفان."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "k",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يزيد فقط بعد أن نضع اسمًا. لو كتبنا "
+                    },
+                    {
+                      "text": "res[i]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " لخرجنا من حدود المصفوفة الصغيرة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "عبارة «30 أو أكثر» معناها "
+                    },
+                    {
+                      "text": ">= 30",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، فيستحقّ سامي الشهادة."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m11-l01-p11-s07",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "المرور الثاني: قيمة k في نهاية كلّ دورة",
+              "headers": [
+                "i",
+                "GetName()",
+                "GetHours()",
+                "HasCertificate()",
+                "k"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "Sami",
+                  "30",
+                  "True",
+                  "1"
+                ],
+                [
+                  "1",
+                  "Huda",
+                  "12",
+                  "False",
+                  "1"
+                ],
+                [
+                  "2",
+                  "Adam",
+                  "45",
+                  "True",
+                  "2"
+                ],
+                [
+                  "3",
+                  "Nour",
+                  "29",
+                  "False",
+                  "2"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m11-l01-p11-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m11-l01-p11-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "Sami\nAdam"
+            },
+            {
+              "id": "m11-l01-p11-s10",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "أضف عمليّة خارجيّة تعيد المتطوّع صاحب أكثر الساعات (الكائن نفسه، لا اسمه)، ثم اطبع اسمه في "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2211,6 +3590,26 @@ const m11: ContentModule = {
               "spans": [
                 {
                   "text": "1.2  - طبقوا عملية بنائية ، تتلقى اسم الحيوان كنص، ثلاث قيم بوليانية تتوافق مع مصفوفة القدرات ورقم عشري صحيح كوزن الحيوان، ويخلق حيوانًا وفقًا للبارامترات"
+                }
+              ]
+            },
+            {
+              "id": "m11-l02-p01-b10-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "الوزن عدد صحيح من نوع "
+                },
+                {
+                  "text": "int",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
                 }
               ]
             },
@@ -3046,6 +4445,31 @@ const m11: ContentModule = {
               ]
             },
             {
+              "id": "m11-l02-p03-b37-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "Increase",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تزيد الحجم 1، و "
+                },
+                {
+                  "text": "Decrease",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تنقصه 1."
+                }
+              ]
+            },
+            {
               "id": "m11-l02-p03-b38",
               "type": "text",
               "origin": "book",
@@ -3467,6 +4891,34 @@ const m11: ContentModule = {
               ]
             },
             {
+              "id": "m11-l02-p04-b27-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "الخاصّيّة هي "
+                },
+                {
+                  "text": "isTopSeller",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، والعمليّة المطلوبة هي "
+                },
+                {
+                  "text": "SellersGroup",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". لا تحتاج هنا إلى عمليّة سابقة: اكتبها مباشرةً."
+                }
+              ]
+            },
+            {
               "id": "m11-l02-p04-solve-q4",
               "type": "code",
               "origin": "teacher-enrichment",
@@ -3884,6 +5336,26 @@ const m11: ContentModule = {
                 {
                   "text": " (نفس القيمة في خاصية CanSpeak أو ما يعادلها).",
                   "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m11-l03-p01-b18-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "المقصود هو الخاصّيّة "
+                },
+                {
+                  "text": "canTalk",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
                 }
               ]
             },
@@ -4620,6 +6092,42 @@ const m11: ContentModule = {
               "code": "const int MONTH = 12, DAY = 31;\npublic ThinkAndDrink()\n{\n    Lecture[,] mat = new Lecture[MONTH, DAY];\n}"
             },
             {
+              "id": "m11-l03-p04-b04-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "يجب أن يكون "
+                },
+                {
+                  "text": "mat",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " حقلًا في الفئة. في المنشئ نكتب "
+                },
+                {
+                  "text": "mat = new Lecture[MONTH, DAY];",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " بلا النوع، وإلّا فإنّنا ننشئ متغيّرًا محلّيًّا ويبقى الحقل "
+                },
+                {
+                  "text": "null",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
               "id": "m11-l03-p04-b05",
               "type": "text",
               "origin": "book",
@@ -4795,6 +6303,66 @@ const m11: ContentModule = {
               "spans": [
                 {
                   "text": "شرط إلزامي: يجب استخدام الدالة Not في الحل."
+                }
+              ]
+            },
+            {
+              "id": "m11-l03-p05-b13-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "افترض أنّ "
+                },
+                {
+                  "text": "Not(i)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تعكس لون الخانة "
+                },
+                {
+                  "text": "i",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، وأنّ "
+                },
+                {
+                  "text": "Blk()",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تعيد "
+                },
+                {
+                  "text": "true",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " إذا كان الأسود أكثر. للفئة "
+                },
+                {
+                  "text": "Picture",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " اسم وكائن من نوع "
+                },
+                {
+                  "text": "Color",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
                 }
               ]
             },
@@ -5298,6 +6866,1886 @@ const m11: ContentModule = {
                 }
               },
               "reviewPageId": "899371-m11-l01-p01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899371-m11-l05",
+      "title": "تدريبات متدرّجة",
+      "order": 5,
+      "pages": [
+        {
+          "id": "899371-m11-l05-p01",
+          "title": "المستوى 1: مبتدئ",
+          "order": 1,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 126,
+            "printedPage": 126,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m11-l05-p01-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 1: اختر الإجابة"
+            },
+            {
+              "id": "m11-l05-p01-s02",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في الفئة ⁦Cat⁩ منشئ يتلقّى اسمًا. أيّ سطر ينشئ قطّة، أي كائنًا من الفئة؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦Cat c = null;⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦private Cat c;⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦Cat c = new Cat(\"Mimi\");⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦Cat[] c = new Cat[5];⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "كلمة ⁦new⁩ وحدها لا تكفي. ما الذي ينشئه القوس المربّع؟",
+                  "hints": [
+                    "ما الذي يستدعي المنشئ؟",
+                    "انظر إلى ما يأتي بعد ⁦new⁩: قوس مستدير فيه قيم، أم قوس مربّع فيه عدد؟"
+                  ],
+                  "explanation": "⁦new Cat(\"Mimi\")⁩ يستدعي المنشئ وينشئ قطّة. السطر ⁦new Cat[5]⁩ ينشئ 5 خانات فارغة بلا أيّ قطّة. السطران الآخران يعرّفان مرجعًا فقط."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p01"
+            },
+            {
+              "id": "m11-l05-p01-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 2: صحيح أم خطأ؟"
+            },
+            {
+              "id": "m11-l05-p01-s04",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Shirt\n{\n    private int size = 7;\n    public int GetSize() { return size; }\n}\nclass Program\n{\n    static void Main()\n    {\n        Shirt s = new Shirt();\n        Console.WriteLine(s.size);\n    }\n}"
+            },
+            {
+              "id": "m11-l05-p01-s05",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "المترجم يقبل البرنامج التالي، والبرنامج يطبع 7.",
+                "answer": false,
+                "feedback": {
+                  "incorrectFeedback": "قيمة الحقل 7 فعلًا، لكن من يستطيع أن يقرأها مباشرةً؟",
+                  "hints": [
+                    "ما معدِّل الوصول المكتوب قبل الحقل ⁦size⁩؟",
+                    "هل ⁦Main⁩ موجودة داخل الفئة ⁦Shirt⁩ أم خارجها؟"
+                  ],
+                  "explanation": "الحقل ⁦size⁩ هو ⁦private⁩، و ⁦Main⁩ موجودة في فئة أخرى. المترجم يرفض ⁦s.size⁩. الصحيح هو ⁦s.GetSize()⁩، وعندها يُطبع 7."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p01"
+            },
+            {
+              "id": "m11-l05-p01-s06",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 3: ما المخرَج؟"
+            },
+            {
+              "id": "m11-l05-p01-s07",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Jar\n{\n    private int candies;\n    public Jar(int candies) { this.candies = candies; }\n    public void Take(int n)\n    {\n        if (n <= candies)\n            candies -= n;\n    }\n    public int GetCandies() { return candies; }\n}\nclass Program\n{\n    static void Main()\n    {\n        Jar j = new Jar(10);\n        j.Take(4);\n        j.Take(8);\n        j.Take(5);\n        Console.WriteLine(j.GetCandies());\n    }\n}"
+            },
+            {
+              "id": "m11-l05-p01-s08",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع البرنامج؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "6"
+                  },
+                  {
+                    "id": "b",
+                    "text": "10"
+                  },
+                  {
+                    "id": "c",
+                    "text": "1",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦-7⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "لا تطرح كلّ الأعداد. العمليّة تفحص قبل أن تطرح.",
+                  "hints": [
+                    "اكتب قيمة ⁦candies⁩ بعد كلّ استدعاء.",
+                    "في الاستدعاء الثاني: كم حبّة بقيت؟ هل يتحقّق الشرط ⁦n <= candies⁩؟"
+                  ],
+                  "explanation": "نبدأ بـ 10. بعد ⁦Take(4)⁩ يبقى 6. الاستدعاء ⁦Take(8)⁩ مرفوض لأنّ ⁦8 <= 6⁩ غير صحيح. بعد ⁦Take(5)⁩ يبقى 1. من ينسى الشرط يحصل على ⁦-7⁩."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p07"
+            },
+            {
+              "id": "m11-l05-p01-s09",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 4: صل بين المتناسبين"
+            },
+            {
+              "id": "m11-l05-p01-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "matching",
+                "prompt": "صل كلّ جزء من الكود بعمله.",
+                "left": [
+                  {
+                    "id": "l1",
+                    "text": "⁦new⁩"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "⁦this.name⁩"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "⁦return name;⁩"
+                  },
+                  {
+                    "id": "l4",
+                    "text": "⁦null⁩"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r1",
+                    "text": "لا يوجد كائن خلف هذا المرجع"
+                  },
+                  {
+                    "id": "r2",
+                    "text": "ينشئ كائنًا جديدًا ويستدعي المنشئ"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "حقل الكائن الحاليّ، لا البارامتر"
+                  },
+                  {
+                    "id": "r4",
+                    "text": "يعيد قيمة إلى من استدعى العمليّة"
+                  }
+                ],
+                "pairs": {
+                  "l1": "r2",
+                  "l2": "r3",
+                  "l3": "r4",
+                  "l4": "r1"
+                },
+                "feedback": {
+                  "incorrectFeedback": "اسأل عن كلّ جزء: هل يظهر داخل الفئة، أم عند استعمالها؟",
+                  "hints": [
+                    "ابدأ بالجزء الذي تعرفه من فصل العمليّات.",
+                    "أيّ جزء يظهر في المنشئ عندما يتشابه الاسمان؟"
+                  ],
+                  "explanation": "⁦new⁩ ينشئ الكائن، و ⁦this⁩ يشير إليه من داخل الفئة، و ⁦return⁩ يعيد قيمة من عمليّة، و ⁦null⁩ يعني أنّ المرجع فارغ."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p01"
+            }
+          ]
+        },
+        {
+          "id": "899371-m11-l05-p02",
+          "title": "المستوى 2: متوسّط",
+          "order": 2,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 126,
+            "printedPage": 126,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m11-l05-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 5: جدول متابعة"
+            },
+            {
+              "id": "m11-l05-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "مصعد في بناية يتحرّك بين الطابق 0 والطابق 5. أكمل الجدول: كلّ صفّ يصف استدعاءً واحدًا للعمليّة "
+                },
+                {
+                  "text": "Move",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، والعمود الأخير هو قيمة الحقل بعد الاستدعاء."
+                }
+              ]
+            },
+            {
+              "id": "m11-l05-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Lift\n{\n    private int floor = 0;\n    private int top;\n    public Lift(int top) { this.top = top; }\n    public void Move(int steps)\n    {\n        int next = floor + steps;\n        if (next >= 0 && next <= top)\n            floor = next;\n    }\n    public int GetFloor() { return floor; }\n}\nclass Program\n{\n    static void Main()\n    {\n        Lift a = new Lift(5);\n        a.Move(3);\n        a.Move(4);\n        a.Move(-2);\n        a.Move(-5);\n    }\n}"
+            },
+            {
+              "id": "m11-l05-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "practice-table",
+              "studyEligible": false,
+              "headers": [
+                "steps",
+                "next",
+                "floor"
+              ],
+              "rows": [
+                [
+                  "3",
+                  "3",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "0",
+                      "3",
+                      "5"
+                    ],
+                    "key": "3"
+                  }
+                ],
+                [
+                  "4",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "4",
+                      "5",
+                      "7"
+                    ],
+                    "key": "7"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "3",
+                      "5",
+                      "7"
+                    ],
+                    "key": "3"
+                  }
+                ],
+                [
+                  "-2",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "1",
+                      "3",
+                      "5"
+                    ],
+                    "key": "1"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "1",
+                      "3",
+                      "5"
+                    ],
+                    "key": "1"
+                  }
+                ],
+                [
+                  "-5",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "-4",
+                      "0",
+                      "-5"
+                    ],
+                    "key": "-4"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "-4",
+                      "0",
+                      "1"
+                    ],
+                    "key": "1"
+                  }
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m11-l05-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 6: أكمل الكود"
+            },
+            {
+              "id": "m11-l05-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Car\n{\n    private int speed = 0;\n    public void SetSpeed(int speed)\n    {\n        if (____)\n            this.speed = speed;\n    }\n    public int GetSpeed() { return speed; }\n}"
+            },
+            {
+              "id": "m11-l05-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "العمليّة ⁦SetSpeed⁩ تقبل فقط سرعة بين 0 و 130 (بما في ذلك 0 و 130). ما الذي يُكتب مكان ⁦____⁩؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦speed >= 0 || speed <= 130⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦speed > 0 && speed < 130⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦this.speed >= 0 && this.speed <= 130⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦speed >= 0 && speed <= 130⁩",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "جرّب كلّ خيار مع 0 ومع 130 ومع 200.",
+                  "hints": [
+                    "أيّ قيمة نفحص: القيمة الجديدة أم القيمة القديمة المحفوظة في الكائن؟",
+                    "جرّب 200 في كلّ شرط، ثم جرّب 130."
+                  ],
+                  "explanation": "نفحص البارامتر ⁦speed⁩، ويجب أن يتحقّق الجزءان معًا. مع ⁦||⁩ تمرّ كلّ الأعداد، حتى 200. ⁦this.speed⁩ هو القيمة القديمة، وهي سليمة دائمًا، فتمرّ أيضًا قيمة خاطئة. والخيار الأخير يرفض 0 و 130."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p02"
+            },
+            {
+              "id": "m11-l05-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 7: اكتشف الخطأ"
+            },
+            {
+              "id": "m11-l05-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Cup\n{\n    private int ml;                    // 1\n    public void Cup(int ml)            // 2\n    {\n        this.ml = ml;                  // 3\n    }\n    public int GetMl() { return ml; }  // 4\n}"
+            },
+            {
+              "id": "m11-l05-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "المترجم يرفض هذه الفئة. في أيّ سطر الخطأ؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "في السطر 2: المنشئ لا يُكتب قبله ⁦void⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "b",
+                    "text": "في السطر 3: يجب أن نكتب ⁦ml = this.ml⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "في السطر 1: يجب أن يكون الحقل ⁦public⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "في السطر 4: يجب أن تتلقّى العمليّة بارامترًا"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "الحقول والعمليّة ⁦GetMl⁩ مكتوبة جيّدًا. انظر إلى عناوين الأقسام.",
+                  "hints": [
+                    "قارن كلّ سطر بالفئات التي رأيتها في الوحدة.",
+                    "ما الذي يميّز المنشئ عن أيّ عمليّة أخرى؟ فكّر في أمرين."
+                  ],
+                  "explanation": "المنشئ له اسم الفئة وبلا أيّ نوع إرجاع، حتى ⁦void⁩. عندما نكتب ⁦void⁩ يظنّ المترجم أنّها عمليّة عاديّة، ولا يُسمح لعمليّة عاديّة أن تحمل اسم الفئة. نحذف ⁦void⁩ فتصبح الفئة سليمة. السطر 3 صحيح: الحقل يأخذ قيمة البارامتر."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p05"
+            },
+            {
+              "id": "m11-l05-p02-s11",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 8: رتّب الأسطر"
+            },
+            {
+              "id": "m11-l05-p02-s12",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Ticket\n{\n    private int price;\n    public Ticket(int price) { this.price = price; }\n    public int GetPrice() { return price; }\n}"
+            },
+            {
+              "id": "m11-l05-p02-s13",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "ordering",
+                "prompt": "معطاة الفئة ⁦Ticket⁩. رتّب أسطر العمليّة الخارجيّة ⁦Cheap⁩، التي تعيد عدد التذاكر التي سعرها لا يزيد عن ⁦max⁩. في المصفوفة قد توجد خانات ⁦null⁩.",
+                "items": [
+                  {
+                    "id": "s1",
+                    "text": "⁦{⁩"
+                  },
+                  {
+                    "id": "s2",
+                    "text": "⁦}⁩"
+                  },
+                  {
+                    "id": "s3",
+                    "text": "⁦for (int i = 0; i < arr.Length; i++)⁩"
+                  },
+                  {
+                    "id": "s4",
+                    "text": "⁦count++;⁩"
+                  },
+                  {
+                    "id": "s5",
+                    "text": "⁦if (arr[i] != null && arr[i].GetPrice() <= max)⁩"
+                  },
+                  {
+                    "id": "s6",
+                    "text": "⁦static int Cheap(Ticket[] arr, int max)⁩"
+                  },
+                  {
+                    "id": "s7",
+                    "text": "⁦int count = 0;⁩"
+                  },
+                  {
+                    "id": "s8",
+                    "text": "⁦return count;⁩"
+                  }
+                ],
+                "order": [
+                  "s6",
+                  "s1",
+                  "s7",
+                  "s3",
+                  "s5",
+                  "s4",
+                  "s8",
+                  "s2"
+                ],
+                "feedback": {
+                  "incorrectFeedback": "إذا وضعت ⁦return⁩ داخل الحلقة، فستنتهي العمليّة قبل أن تعدّ كلّ التذاكر.",
+                  "hints": [
+                    "العنوان أوّلًا، ثم القوس، ثم ما يجب أن يكون جاهزًا قبل الحلقة.",
+                    "الإرجاع يأتي مرّة واحدة، بعد أن نفحص كلّ الخانات."
+                  ],
+                  "explanation": "نصفّر العدّاد، ثم نمرّ على الخانات، ثم نعيد النتيجة بعد الحلقة. الفحص ⁦arr[i] != null⁩ يأتي قبل ⁦&&⁩، فإذا كانت الخانة فارغة لا تُستدعى ⁦GetPrice⁩ أصلًا."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p03"
+            }
+          ]
+        },
+        {
+          "id": "899371-m11-l05-p03",
+          "title": "المستوى 3: متقدّم",
+          "order": 3,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 126,
+            "printedPage": 126,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m11-l05-p03-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 9: ما المخرَج؟"
+            },
+            {
+              "id": "m11-l05-p03-s02",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Box\n{\n    private int size;\n    public Box(int size) { this.size = size; }\n    public int GetSize() { return size; }\n    public void SetSize(int size) { this.size = size; }\n}\nclass Program\n{\n    static void Change(Box b)\n    {\n        b.SetSize(5);\n        b = new Box(9);\n        b.SetSize(7);\n    }\n    static void Main()\n    {\n        Box x = new Box(1);\n        Change(x);\n        Console.WriteLine(x.GetSize());\n    }\n}"
+            },
+            {
+              "id": "m11-l05-p03-s03",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع البرنامج؟ انتبه إلى ما يحدث داخل العمليّة ⁦Change⁩.",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "5",
+                    "correct": true
+                  },
+                  {
+                    "id": "b",
+                    "text": "9"
+                  },
+                  {
+                    "id": "c",
+                    "text": "1"
+                  },
+                  {
+                    "id": "d",
+                    "text": "7"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "العمليّة تتلقّى نسخة من السهم. تغيير الكائن يظهر في الخارج، أمّا تغيير السهم فلا.",
+                  "hints": [
+                    "ارسم سهمًا من ⁦x⁩ وسهمًا من ⁦b⁩. في بداية العمليّة، إلى أيّ كائن يشيران؟",
+                    "ماذا يحدث للسهم ⁦b⁩ عند السطر ⁦b = new Box(9)⁩؟ وهل يتحرّك السهم ⁦x⁩؟"
+                  ],
+                  "explanation": "في البداية ⁦x⁩ و ⁦b⁩ مرجعان للكائن نفسه، فالسطر ⁦b.SetSize(5)⁩ يغيّره. بعد ⁦new⁩ يشير ⁦b⁩ إلى صندوق آخر، فالسطر الأخير لا يمسّ الصندوق الأوّل. المتغيّر ⁦x⁩ بقي يشير إلى الصندوق الأوّل، وفيه 5."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p08"
+            },
+            {
+              "id": "m11-l05-p03-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 10: أصلح الكود"
+            },
+            {
+              "id": "m11-l05-p03-s05",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Player\n{\n    private string name;\n    private int score;\n    public Player(string name, int score)\n    {\n        this.name = name;\n        this.score = score;\n    }\n    public string GetName() { return name; }\n    public int GetScore() { return score; }\n}\nclass Team\n{\n    private Player[] arr = new Player[5];\n    private int count = 0;\n    public void Add(Player p)\n    {\n        arr[count] = p;\n        count++;\n    }\n    public int Sum()\n    {\n        int sum = 0;\n        for (int i = 0; i < arr.Length; i++)\n            sum += arr[i].GetScore();\n        return sum;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Team t = new Team();\n        t.Add(new Player(\"Rami\", 10));\n        t.Add(new Player(\"Lina\", 7));\n        t.Add(new Player(\"Omar\", 5));\n        Console.WriteLine(t.Sum());\n    }\n}"
+            },
+            {
+              "id": "m11-l05-p03-s06",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في الفريق 5 خانات، وأضفنا 3 لاعبين فقط. البرنامج يتوقّف بخطأ ⁦NullReferenceException⁩ داخل ⁦Sum⁩. أيّ تغيير يصلحه؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "كتابة ⁦i < arr.Length - 1⁩ بدل ⁦i < arr.Length⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "كتابة ⁦i < count⁩ بدل ⁦i < arr.Length⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "كتابة ⁦i <= count⁩ بدل ⁦i < arr.Length⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "كتابة ⁦new Player[6]⁩ بدل ⁦new Player[5]⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "طول المصفوفة ليس عدد اللاعبين. أين تنتهي الخانات المملوءة؟",
+                  "hints": [
+                    "أيّ خانات فيها لاعبون؟ وما قيمة الخانات الأخرى؟",
+                    "أيّ حقل يعرف كم لاعبًا أُضيف فعلًا؟"
+                  ],
+                  "explanation": "اللاعبون في الخانات 0 و 1 و 2، وقيمة ⁦count⁩ هي 3. الشرط ⁦i < count⁩ يمرّ عليهم فقط، والمجموع 22. مع ⁦<=⁩ نصل إلى الخانة 3 وهي ⁦null⁩. ومع ⁦arr.Length - 1⁩ نصل إلى الخانة 3 أيضًا. ومصفوفة أكبر فيها خانات فارغة أكثر."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p03"
+            },
+            {
+              "id": "m11-l05-p03-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 11: ما المخرَج؟"
+            },
+            {
+              "id": "m11-l05-p03-s08",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Domino\n{\n    private int left, right;\n    public Domino(int left, int right)\n    {\n        this.left = left;\n        this.right = right;\n    }\n    public bool Fits(Domino other)\n    {\n        return right == other.left;\n    }\n    public void Flip()\n    {\n        int temp = left;\n        left = right;\n        right = temp;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Domino a = new Domino(2, 5);\n        Domino b = new Domino(3, 5);\n        Console.Write(a.Fits(b) + \" \");\n        b.Flip();\n        Console.Write(a.Fits(b) + \" \");\n        Console.WriteLine(b.Fits(a));\n    }\n}"
+            },
+            {
+              "id": "m11-l05-p03-s09",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "حجرا دومينو. العمليّة ⁦Fits⁩ تفحص هل يمكن وضع الحجر الآخر على يمين الحجر الحاليّ. ماذا يطبع البرنامج؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦True True False⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦False False True⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦False True True⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦False True False⁩",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "الكائن الذي قبل النقطة هو الكائن الحاليّ. ترتيب الكائنين مهمّ.",
+                  "hints": [
+                    "في ⁦a.Fits(b)⁩ نقارن يمين ⁦a⁩ بيسار ⁦b⁩.",
+                    "بعد ⁦Flip⁩ اكتب قيمتي ⁦b⁩ من جديد. في الاستدعاء الأخير تبادل ⁦a⁩ و ⁦b⁩ الأدوار."
+                  ],
+                  "explanation": "أوّلًا: يمين ⁦a⁩ هو 5 ويسار ⁦b⁩ هو 3، فالنتيجة ⁦False⁩. بعد القلب يصبح ⁦b⁩ بالقيمتين 5 و 3، فيتساوى 5 مع 5 والنتيجة ⁦True⁩. أخيرًا الكائن الحاليّ هو ⁦b⁩: يمينه 3 ويسار ⁦a⁩ هو 2، فالنتيجة ⁦False⁩."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p01"
+            },
+            {
+              "id": "m11-l05-p03-s10",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 12: اكتب برنامجًا"
+            },
+            {
+              "id": "m11-l05-p03-s11",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "اكتب الفئة ⁦Candle⁩ (شمعة) ولها حقل واحد: الطول بالسنتيمترات. اكتب منشئًا يتلقّى الطول، وعمليّة ⁦Burn⁩ تتلقّى عدد ساعات وتنقص الطول 2 عن كلّ ساعة، ولا يصبح الطول أقلّ من 0 أبدًا، وعمليّة ⁦GetHeight⁩. في ⁦Main⁩ أنشئ مصفوفة من 10 شموع: طول الشمعة في المؤشّر ⁦i⁩ هو ⁦i * 7 % 10 + 3⁩. أشعل كلّ شمعة 4 ساعات، ثم اطبع مجموع الأطوال الباقية. ما العدد الذي طبعه البرنامج؟",
+                "answer": "10",
+                "feedback": {
+                  "incorrectFeedback": "إذا حصلت على عدد سالب، فالعمليّة ⁦Burn⁩ لا تمنع الطول من النزول تحت 0.",
+                  "hints": [
+                    "الفحص الذي يمنع طولًا سالبًا يُكتب داخل ⁦Burn⁩، لا في ⁦Main⁩.",
+                    "في الحلقة نحتاج إلى ⁦new⁩ لكلّ خانة قبل أن نستدعي ⁦Burn⁩ عليها."
+                  ],
+                  "explanation": "كلّ شمعة تعرف طولها، والعمليّة ⁦Burn⁩ تحمي الحقل من القيم السالبة. كلّ شمعة تفقد 8 سنتيمترات، وتبقى أربع شموع فقط لها طول أكبر من 0، ومجموعها 10.\n\n### الحل المقترح: برنامج كامل\nفئة تحمي حقلها، ثم مصفوفة كائنات نملؤها ونمرّ عليها.\n```csharp\nclass Candle\n{\n    private int height;\n    public Candle(int height)\n    {\n        this.height = height;\n    }\n    public void Burn(int hours)\n    {\n        height -= hours * 2;\n        if (height < 0)\n            height = 0;\n    }\n    public int GetHeight()\n    {\n        return height;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Candle[] arr = new Candle[10];\n        int sum = 0;\n        for (int i = 0; i < arr.Length; i++)\n        {\n            arr[i] = new Candle(i * 7 % 10 + 3);\n            arr[i].Burn(4);\n            sum += arr[i].GetHeight();\n        }\n        Console.WriteLine(sum);\n    }\n}\n```"
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p03"
+            }
+          ]
+        },
+        {
+          "id": "899371-m11-l05-p04",
+          "title": "المستوى 4: بمستوى البجروت",
+          "order": 4,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 126,
+            "printedPage": 126,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m11-l05-p04-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 13: ما المخرَج؟"
+            },
+            {
+              "id": "m11-l05-p04-s02",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Player\n{\n    private string name;\n    private int score;\n    public Player(string name, int score)\n    {\n        this.name = name;\n        this.score = score;\n    }\n    public string GetName() { return name; }\n    public int GetScore() { return score; }\n}\nclass Program\n{\n    static void Pass(Player[] arr)\n    {\n        for (int i = 0; i < arr.Length - 1; i++)\n            if (arr[i].GetScore() > arr[i + 1].GetScore())\n            {\n                Player temp = arr[i];\n                arr[i] = arr[i + 1];\n                arr[i + 1] = temp;\n            }\n    }\n    static void Main()\n    {\n        Player[] arr = new Player[4];\n        arr[0] = new Player(\"Dana\", 7);\n        arr[1] = new Player(\"Omar\", 9);\n        arr[2] = new Player(\"Rami\", 4);\n        arr[3] = new Player(\"Lina\", 8);\n        Pass(arr);\n        for (int i = 0; i < arr.Length; i++)\n            Console.Write(arr[i].GetName() + \" \");\n    }\n}"
+            },
+            {
+              "id": "m11-l05-p04-s03",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "تابع العمليّة الخارجيّة ⁦Pass⁩ في جدول متابعة. ماذا يطبع البرنامج؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦Omar Lina Dana Rami⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦Rami Dana Lina Omar⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦Dana Rami Lina Omar⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦Dana Omar Rami Lina⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "الحلقة تمرّ مرّة واحدة فقط. لا تفترض أنّ المصفوفة أصبحت مرتّبة.",
+                  "hints": [
+                    "اكتب النتائج الأربع في سطر، وقارن كلّ زوج متجاور مرّة واحدة فقط، من اليسار.",
+                    "بعد كلّ تبديل، المقارنة التالية تستعمل الترتيب الجديد."
+                  ],
+                  "explanation": "نقارن 7 و 9: لا تبديل. نقارن 9 و 4: تبديل، فيصبح الترتيب 7، 4، 9، 8. نقارن 9 و 8: تبديل، فيصبح 7، 4، 8، 9. مرور واحد ينقل صاحب أعلى نتيجة إلى الآخر، لكنّه لا يرتّب المصفوفة كلّها، لذلك لا يأتي ⁦Rami⁩ أوّلًا. والتغيير يظهر في ⁦Main⁩ لأنّ المصفوفة تُرسل بالمرجع."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p03"
+            },
+            {
+              "id": "m11-l05-p04-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 14: اختر الإجابة"
+            },
+            {
+              "id": "m11-l05-p04-s05",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int Mystery(Player[] arr)\n{\n    int count = 0;\n    for (int i = 0; i < arr.Length; i++)\n    {\n        bool ok = true;\n        for (int j = 0; j < arr.Length; j++)\n            if (arr[j].GetScore() > arr[i].GetScore())\n                ok = false;\n        if (ok)\n            count++;\n    }\n    return count;\n}"
+            },
+            {
+              "id": "m11-l05-p04-s06",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "المصفوفة ⁦arr⁩ لا تحوي خانات ⁦null⁩، وللفئة ⁦Player⁩ العمليّة ⁦GetScore⁩. ماذا تعيد العمليّة ⁦Mystery⁩؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "النتيجة الأعلى التي حصل عليها أحد اللاعبين"
+                  },
+                  {
+                    "id": "b",
+                    "text": "مؤشّر أوّل لاعب حصل على النتيجة الأعلى"
+                  },
+                  {
+                    "id": "c",
+                    "text": "عدد اللاعبين الذين حصلوا على النتيجة الأعلى",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "عدد اللاعبين الذين لا تتكرّر نتيجتهم في المصفوفة"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "انظر إلى ما يُعاد: هل هو نتيجة، أم مؤشّر، أم عدّاد؟",
+                  "hints": [
+                    "متى يبقى ⁦ok⁩ صحيحًا بعد الحلقة الداخليّة؟",
+                    "جرّب النتائج 5، 9، 9، 2، 3. لأيّ لاعبين لا يوجد من هو أعلى منهم؟"
+                  ],
+                  "explanation": "⁦ok⁩ يبقى صحيحًا فقط إذا لم نجد لاعبًا نتيجته أعلى من اللاعب ⁦i⁩. هؤلاء هم أصحاب النتيجة الأعلى، والعدّاد يعدّهم. مع النتائج 5، 9، 9، 2، 3 تعيد العمليّة 2. النتيجة الأعلى نفسها هي 9، وعدد الذين لا تتكرّر نتيجتهم 3، ومؤشّر أوّل صاحب نتيجة عليا 1."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p03"
+            },
+            {
+              "id": "m11-l05-p04-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 15: اكتشف الخطأ"
+            },
+            {
+              "id": "m11-l05-p04-s08",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Player\n{\n    private string name;\n    private int score;\n    public Player(string name, int score)\n    {\n        this.name = name;\n        this.score = score;\n    }\n    public string GetName() { return name; }\n    public int GetScore() { return score; }\n}\nclass League\n{\n    private Player[] arr;                    // 1\n    private int count;\n    public League(int size)\n    {\n        Player[] arr = new Player[size];     // 2\n        count = 0;\n    }\n    public void Add(Player p)\n    {\n        arr[count] = p;                      // 3\n        count++;                             // 4\n    }\n    public int GetCount() { return count; }\n}\nclass Program\n{\n    static void Main()\n    {\n        League g = new League(4);\n        g.Add(new Player(\"Lina\", 8));\n        Console.WriteLine(g.GetCount());\n    }\n}"
+            },
+            {
+              "id": "m11-l05-p04-s09",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "الفئة ⁦League⁩ تُترجَم بلا خطأ، لكنّ البرنامج يتوقّف بخطأ ⁦NullReferenceException⁩ عند أوّل إضافة. في أيّ سطر الخطأ؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "في السطر 2: هذا متغيّر جديد، وليس الحقل",
+                    "correct": true
+                  },
+                  {
+                    "id": "b",
+                    "text": "في السطر 4: يجب أن يأتي قبل السطر 3"
+                  },
+                  {
+                    "id": "c",
+                    "text": "في السطر 3: يجب أن نكتب ⁦arr[count + 1]⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "في السطر 1: يجب أن ننشئ اللاعبين هنا"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "السطر الذي يتوقّف عنده البرنامج ليس دائمًا السطر الخاطئ. ابحث عمّن كان يجب أن ينشئ المصفوفة.",
+                  "hints": [
+                    "الخطأ يظهر في ⁦Add⁩، لكنّ سببه قد يكون في مكان آخر. ما قيمة الحقل ⁦arr⁩ بعد المنشئ؟",
+                    "ماذا يعني أن نكتب النوع قبل الاسم داخل عمليّة؟"
+                  ],
+                  "explanation": "عندما نكتب النوع ⁦Player[]⁩ قبل الاسم داخل المنشئ، نعرّف متغيّرًا محلّيًّا جديدًا اسمه ⁦arr⁩. هذا المتغيّر يختفي عند نهاية المنشئ، والحقل يبقى ⁦null⁩. نكتب ⁦arr = new Player[size];⁩ بلا النوع. السطران 3 و 4 صحيحان: نضع في الخانة الفارغة، ثم نزيد العدّاد."
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p03"
+            },
+            {
+              "id": "m11-l05-p04-s10",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 16: اكتب برنامجًا"
+            },
+            {
+              "id": "m11-l05-p04-s11",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "معطاة الفئة ⁦Song⁩ (أغنية) ولها صفتان: ⁦title⁩ من نوع نصّ و ⁦seconds⁩ من نوع صحيح، ولها منشئ وعمليّتا ⁦Get⁩. (أ) اكتب الفئة ⁦Playlist⁩ ولها مصفوفة أغانٍ وعدّاد، ومنشئ يتلقّى أكبر عدد ممكن من الأغاني. (ب) اكتب فيها عمليّة داخليّة ⁦Add⁩ تتلقّى أغنية: إذا امتلأت القائمة أو وُجدت فيها أغنية بالاسم نفسه، تعيد ⁦false⁩ ولا تغيّر شيئًا. خلاف ذلك تضيف الأغنية وتعيد ⁦true⁩. (ج) اكتب عمليّة داخليّة ⁦Total⁩ تعيد مجموع الثواني. في ⁦Main⁩ أنشئ قائمة لـ 4 أغانٍ، وحاول أن تضيف بالترتيب: ⁦A⁩ بطول 200، ثم ⁦B⁩ بطول 150، ثم ⁦A⁩ بطول 90، ثم ⁦C⁩ بطول 240، ثم ⁦D⁩ بطول 180، ثم ⁦E⁩ بطول 300. اطبع ما تعيده ⁦Total⁩. ما العدد؟",
+                "answer": "770",
+                "feedback": {
+                  "incorrectFeedback": "إذا حصلت على 680، فقد قبلت أغنية باسم مكرّر. وإذا توقّف البرنامج بخطأ، فافحص الامتلاء والحدّ ⁦count⁩.",
+                  "hints": [
+                    "في ⁦Add⁩ ثلاث خطوات بالترتيب: هل القائمة ممتلئة؟ هل الاسم موجود؟ ثم الإضافة.",
+                    "عند البحث عن الاسم وعند الجمع، مرّ حتى ⁦count⁩ فقط، لا حتى طول المصفوفة."
+                  ],
+                  "explanation": "الأغنية الثالثة مرفوضة لأنّ الاسم ⁦A⁩ موجود. بعد إضافة ⁦D⁩ تصبح في القائمة 4 أغانٍ وتمتلئ، فتُرفض ⁦E⁩. يبقى مجموع ⁦A⁩ و ⁦B⁩ و ⁦C⁩ و ⁦D⁩، وهو 770.\n\n### الحل المقترح: برنامج كامل\nفئتان: الأغنية تحفظ بياناتها، والقائمة تحفظ المصفوفة والعدّاد وتفحص قبل الإضافة.\n```csharp\nclass Song\n{\n    private string title;\n    private int seconds;\n    public Song(string title, int seconds)\n    {\n        this.title = title;\n        this.seconds = seconds;\n    }\n    public string GetTitle() { return title; }\n    public int GetSeconds() { return seconds; }\n}\nclass Playlist\n{\n    private Song[] songs;\n    private int count;\n    public Playlist(int max)\n    {\n        songs = new Song[max];\n        count = 0;\n    }\n    public bool Add(Song s)\n    {\n        if (count == songs.Length)\n            return false;\n        for (int i = 0; i < count; i++)\n            if (songs[i].GetTitle() == s.GetTitle())\n                return false;\n        songs[count] = s;\n        count++;\n        return true;\n    }\n    public int Total()\n    {\n        int sum = 0;\n        for (int i = 0; i < count; i++)\n            sum += songs[i].GetSeconds();\n        return sum;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Playlist p = new Playlist(4);\n        p.Add(new Song(\"A\", 200));\n        p.Add(new Song(\"B\", 150));\n        p.Add(new Song(\"A\", 90));\n        p.Add(new Song(\"C\", 240));\n        p.Add(new Song(\"D\", 180));\n        p.Add(new Song(\"E\", 300));\n        Console.WriteLine(p.Total());\n    }\n}\n```"
+                }
+              },
+              "reviewPageId": "899371-m11-l01-p03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899371-m11-l06",
+      "title": "مراجعة الوحدة",
+      "order": 6,
+      "pages": [
+        {
+          "id": "899371-m11-l06-p01",
+          "title": "أخطاء شائعة",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 126,
+            "printedPage": 126,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m11-l06-p01-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 1: الوصول إلى حقل خاصّ من خارج الفئة"
+            },
+            {
+              "id": "m11-l06-p01-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    Box b = new Box(4);\n    b.size = 9;      // size هو حقل private\n    Console.WriteLine(b.size);\n}"
+            },
+            {
+              "id": "m11-l06-p01-s04",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " لا يعمل البرنامج. الحقل "
+                },
+                {
+                  "text": "size",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في الفئة "
+                },
+                {
+                  "text": "Box",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " هو "
+                },
+                {
+                  "text": "private",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، و "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " موجودة خارج هذه الفئة، فيرفض المترجم الوصول إليه."
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s05",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    Box b = new Box(4);\n    b.SetSize(9);\n    Console.WriteLine(b.GetSize());\n}"
+            },
+            {
+              "id": "m11-l06-p01-s07",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " من خارج الفئة نستعمل "
+                },
+                {
+                  "text": "Set",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " للتغيير و "
+                },
+                {
+                  "text": "Get",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " للقراءة. لا تحلّ المشكلة بتحويل الحقل إلى "
+                },
+                {
+                  "text": "public",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 2: مصفوفة كائنات بلا كائنات"
+            },
+            {
+              "id": "m11-l06-p01-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s10",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    Box[] arr = new Box[2];\n    arr[0].SetSize(5);\n    Console.WriteLine(arr[0].GetSize());\n}"
+            },
+            {
+              "id": "m11-l06-p01-s11",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " السطر "
+                },
+                {
+                  "text": "new Box[2]",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " ينشئ خانتين فارغتين قيمتهما "
+                },
+                {
+                  "text": "null",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". عندما نستدعي عمليّة على "
+                },
+                {
+                  "text": "arr[0]",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " لا يوجد كائن، فيتوقّف البرنامج بخطأ تنفيذ."
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s12",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s13",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    Box[] arr = new Box[2];\n    arr[0] = new Box(1);\n    arr[0].SetSize(5);\n    Console.WriteLine(arr[0].GetSize());\n}"
+            },
+            {
+              "id": "m11-l06-p01-s14",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " نحتاج إلى "
+                },
+                {
+                  "text": "new",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " مرّة للمصفوفة، ومرّة أخرى لكلّ كائن فيها."
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s15",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 3: نسيان this عندما يتشابه الاسمان"
+            },
+            {
+              "id": "m11-l06-p01-s16",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s17",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Lamp\n{\n    private int watts;\n    public Lamp(int watts)\n    {\n        watts = watts;\n    }\n    public int GetWatts() { return watts; }\n}"
+            },
+            {
+              "id": "m11-l06-p01-s18",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " أنشأنا مصباحًا بالقيمة 60، لكنّ "
+                },
+                {
+                  "text": "GetWatts",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تعيد 0. داخل المنشئ اسم "
+                },
+                {
+                  "text": "watts",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " يعني البارامتر، فنضع البارامتر في نفسه ولا يصل شيء إلى الحقل. المترجم يعطي تحذيرًا فقط، والبرنامج يعمل."
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s19",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s20",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "class Lamp\n{\n    private int watts;\n    public Lamp(int watts)\n    {\n        this.watts = watts;\n    }\n    public int GetWatts() { return watts; }\n}"
+            },
+            {
+              "id": "m11-l06-p01-s21",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "this.watts",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " هو حقل الكائن، و "
+                },
+                {
+                  "text": "watts",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " هو البارامتر. يمكنك أيضًا أن تعطي البارامتر اسمًا آخر، فلا تحتاج إلى "
+                },
+                {
+                  "text": "this",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s22",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 4: الإسناد ليس نسخًا للكائن"
+            },
+            {
+              "id": "m11-l06-p01-s23",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s24",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    Box a = new Box(4);\n    Box b = a;\n    b.SetSize(9);\n    Console.WriteLine(a.GetSize());\n}"
+            },
+            {
+              "id": "m11-l06-p01-s25",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " أردنا نسخة مستقلّة، فتوقّعنا 4. لكنّ "
+                },
+                {
+                  "text": "Box b = a",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " ينسخ المرجع فقط، فأصبح "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " مرجعين لصندوق واحد."
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s26",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s27",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    Box a = new Box(4);\n    Box b = new Box(a.GetSize());\n    b.SetSize(9);\n    Console.WriteLine(a.GetSize());\n}"
+            },
+            {
+              "id": "m11-l06-p01-s28",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " عدد الكائنات يساوي عدد مرّات تنفيذ "
+                },
+                {
+                  "text": "new",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، لا عدد المتغيّرات."
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s29",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 5: إنشاء كائن بلا القيم التي يطلبها المنشئ"
+            },
+            {
+              "id": "m11-l06-p01-s30",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s31",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    Box b = new Box();\n    b.SetSize(4);\n    Console.WriteLine(b.GetSize());\n}"
+            },
+            {
+              "id": "m11-l06-p01-s32",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " لا يعمل البرنامج. في الفئة "
+                },
+                {
+                  "text": "Box",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " منشئ واحد فقط، وهو يطلب عددًا، ونحن لم نرسل شيئًا."
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s33",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p01-s34",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Main()\n{\n    Box b = new Box(4);\n    Console.WriteLine(b.GetSize());\n}"
+            },
+            {
+              "id": "m11-l06-p01-s35",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " إذا كتبت منشئًا في الفئة، فلا يوجد منشئ فارغ جاهز. إذا احتجت إليه، فاكتبه بنفسك: يمكن أن يكون في الفئة أكثر من منشئ."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m11-l06-p02",
+          "title": "خلاصة الوحدة",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 126,
+            "printedPage": 126,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m11-l06-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "summary",
+              "title": "الأفكار الأساسية",
+              "spans": [
+                {
+                  "text": "هذه أهمّ أفكار الوحدة. إذا كانت فكرة منها غير واضحة، فارجع إلى صفحتها في درس الملخّص."
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "checklist",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "الفئة قالب، والكائن نسخة منها ننشئها بـ "
+                    },
+                    {
+                      "text": "new",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". لكلّ كائن حقوله الخاصّة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "الحقول "
+                    },
+                    {
+                      "text": "private",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، والعمليّات التي يستعملها الآخرون "
+                    },
+                    {
+                      "text": "public",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "المنشئ له اسم الفئة وبلا نوع إرجاع، ويعطي الحقول قيمها الأولى."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "Get",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يعيد قيمة الحقل. "
+                    },
+                    {
+                      "text": "Set",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يغيّرها، ويمكنه أن يفحصها قبل ذلك."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "متغيّر الكائن هو مرجع. الأمر "
+                    },
+                    {
+                      "text": "b = a",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " لا ينشئ كائنًا جديدًا."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "new Box[5]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " ينشئ 5 خانات قيمتها "
+                    },
+                    {
+                      "text": "null",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ولا ينشئ أيّ صندوق."
+                    }
+                  ]
+                },
+                {
+                  "id": "i7",
+                  "text": [
+                    {
+                      "text": "العمليّة الداخليّة تُكتب في الفئة وتعمل على كائن: "
+                    },
+                    {
+                      "text": "b.GetSize()",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". العمليّة الخارجيّة تتلقّى الكائن أو المصفوفة كبارامتر."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "المصطلحات"
+            },
+            {
+              "id": "m11-l06-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "headers": [
+                "المصطلح",
+                "في الكود أو بالإنجليزية",
+                "المعنى"
+              ],
+              "rows": [
+                [
+                  "فئة",
+                  "class",
+                  "قالب فيه حقول وعمليّات"
+                ],
+                [
+                  "كائن",
+                  "new Box(4)",
+                  "نسخة من الفئة لها قيمها الخاصّة"
+                ],
+                [
+                  "حقل (صفة)",
+                  "private int size;",
+                  "بيانات محفوظة داخل الكائن"
+                ],
+                [
+                  "منشئ (عمليّة بنائيّة)",
+                  "public Box(int size)",
+                  "ينفَّذ عند إنشاء الكائن ويعطي الحقول قيمها"
+                ],
+                [
+                  "الكائن الحاليّ",
+                  "this",
+                  "الكائن الذي استدعينا عليه العمليّة"
+                ],
+                [
+                  "تغليف",
+                  "private + Get / Set",
+                  "إخفاء الحقول والوصول إليها بعمليّات تفحص القيم"
+                ],
+                [
+                  "مرجع فارغ",
+                  "null",
+                  "لا كائن خلف هذا المتغيّر أو هذه الخانة"
+                ]
+              ],
+              "columnDirs": [
+                "rtl",
+                "ltr",
+                "rtl"
+              ]
+            },
+            {
+              "id": "m11-l06-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "نصائح لكتابة الحل"
+            },
+            {
+              "id": "m11-l06-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "ابدأ كلّ فئة بالترتيب نفسه: الحقول، ثم المنشئ، ثم "
+                    },
+                    {
+                      "text": "Get",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "Set",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ثم باقي العمليّات."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "اقرأ في السؤال: «عمليّة داخليّة» تُكتب داخل الفئة وتستعمل الحقول، و «عمليّة خارجيّة» تُكتب خارجها وتستعمل "
+                    },
+                    {
+                      "text": "Get",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "قبل أن تستدعي عمليّة على خانة في مصفوفة كائنات، اسأل: هل يمكن أن تكون "
+                    },
+                    {
+                      "text": "null",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "؟"
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "عند المتابعة، ارسم مستطيلًا لكلّ "
+                    },
+                    {
+                      "text": "new",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، وسهمًا من كلّ متغيّر إلى مستطيله."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+            },
+            {
+              "id": "m11-l06-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                }
+              ]
+            },
+            {
+              "id": "m11-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "بجروت صيف 2026 — موعد بديل، السؤال 4:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " منشئ يعطي حقلًا قيمة ثابتة، وعمليّة داخليّة بوليانيّة، وعمليّتان خارجيّتان على مصفوفة كائنات"
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "بجروت صيف 2025، السؤال 4:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " منشئان في الفئة نفسها، أحدهما يفحص القيمة التي يتلقّاها"
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "بجروت صيف 2025، السؤال 5:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " عمليّة تتلقّى كائنًا آخر من الفئة نفسها، وفئة ثانية تحوي مصفوفة كائنات"
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "نموذج تدريب 2: استقبال، نصوص وفئات، السؤال 4:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " عمليّة تفحص أوّلًا، ثم تغيّر الحقول وتعيد هل نجحت"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

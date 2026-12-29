@@ -43,6 +43,406 @@ const m02: ContentModule = {
               "title": "العوامل (operators) والتعابير المنطقية"
             }
           ]
+        },
+        {
+          "id": "899371-m02-l00-p02",
+          "title": "قبل أن تبدأ الوحدة",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 9,
+            "printedPage": 9,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m02-l00-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "ماذا ستتعلّم؟"
+            },
+            {
+              "id": "m02-l00-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "checklist",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "أن تحسب بـ "
+                    },
+                    {
+                      "text": "/",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "%",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ": كم مرّة كاملة؟ وكم يبقى؟"
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "أن تعرف متى تعطي القسمة عددًا صحيحًا، ومتى تعطي عددًا عشريًّا."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "أن تغيّر قيمة متغيّر بكتابة مختصرة: "
+                    },
+                    {
+                      "text": "x++",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "x--",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "x += 5",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "x *= 2",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "أن تكتب تعبيرًا منطقيًّا بـ "
+                    },
+                    {
+                      "text": "&&",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "||",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "!",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، وتعرف قيمته: "
+                    },
+                    {
+                      "text": "True",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " أو "
+                    },
+                    {
+                      "text": "False",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "أن تحسب تعبيرًا طويلًا بالترتيب الصحيح."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m02-l00-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "ماذا تحتاج قبلها؟"
+            },
+            {
+              "id": "m02-l00-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "الإسناد: القيمة الجديدة تمحو القديمة. راجع صفحة «نحلّ معًا: تتبّع صناديق المتغيرات» في الوحدة 1."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "قراءة عدد من المستخدم بـ "
+                    },
+                    {
+                      "text": "int.Parse(Console.ReadLine())",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". راجع صفحة «الأدوات الأساسية للبرمجة» في الوحدة 1."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "أنواع المتغيّرات "
+                    },
+                    {
+                      "text": "int",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "double",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "bool",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". راجع صفحة «الأدوات الأساسية للبرمجة» في الوحدة 1."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m02-l00-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال من الحياة: الدخول إلى لعبة في مدينة الملاهي"
+            },
+            {
+              "id": "m02-l00-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "عند باب اللعبة لافتة: يدخل من طوله 140 سم على الأقلّ "
+                },
+                {
+                  "text": "و",
+                  "style": "strong"
+                },
+                {
+                  "text": " معه تذكرة. الموظّف يفحص الشرطين معًا، وإذا لم يتحقّق أحدهما فلا دخول. هذا هو "
+                },
+                {
+                  "text": "height >= 140 && hasTicket",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". وعلى باب المدينة لافتة أخرى: الدخول مجّانيّ لمن عمره أقلّ من 3 "
+                },
+                {
+                  "text": "أو",
+                  "style": "strong"
+                },
+                {
+                  "text": " أكثر من 70. هنا يكفي شرط واحد: "
+                },
+                {
+                  "text": "age < 3 || age > 70",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". وفي الحالتين الجواب «نعم» أو «لا»، أي "
+                },
+                {
+                  "text": "True",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " أو "
+                },
+                {
+                  "text": "False",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m02-l00-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "هل أنت جاهز؟"
+            },
+            {
+              "id": "m02-l00-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "سؤالان قصيران. إذا أخطأت فيهما، فارجع إلى الصفحة المذكورة قبل أن تبدأ."
+                }
+              ]
+            },
+            {
+              "id": "m02-l00-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int a = 4;\nint b = a + 6;\na = b - 1;\nConsole.WriteLine(a + \" \" + b);"
+            },
+            {
+              "id": "m02-l00-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦9 15⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦4 10⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦10 9⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦9 10⁩",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "تابع الأسطر بالترتيب، ولا تحسب ⁦b⁩ مرّتين.",
+                  "hints": [
+                    "ارسم صندوقين، واكتب القيمة بعد كلّ سطر.",
+                    "هل يتغيّر ⁦b⁩ بعد السطر الثاني؟"
+                  ],
+                  "explanation": "أوّلًا ⁦b = 10⁩، ثم ⁦a = 10 - 1 = 9⁩. المتغيّر ⁦b⁩ حُسب مرّة واحدة، فلا يتغيّر عندما يتغيّر ⁦a⁩، ولذلك 15 غير صحيح."
+                }
+              },
+              "reviewPageId": "899371-m01-l01-p04"
+            },
+            {
+              "id": "m02-l00-p02-s11",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"5\";\nint n = int.Parse(s);\nConsole.WriteLine((s + 2) + \" \" + (n + 2));"
+            },
+            {
+              "id": "m02-l00-p02-s12",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦7 7⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦52 7⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦52 52⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦7 52⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "انظر إلى نوع كلّ متغيّر، لا إلى شكل القيمة.",
+                  "hints": [
+                    "المتغيّر ⁦s⁩ نصّ والمتغيّر ⁦n⁩ عدد. ماذا تفعل ⁦+⁩ مع كلّ واحد؟",
+                    "العلامة ⁦+⁩ تربط إذا كان أحد الطرفين نصًّا."
+                  ],
+                  "explanation": "مع النصّ ⁦s⁩ تربط ⁦+⁩ الرمز 2 بجانب 5، فنحصل على 52. مع العدد ⁦n⁩ تجمع، فنحصل على 7."
+                }
+              },
+              "reviewPageId": "899371-m01-l01-p02"
+            }
+          ]
         }
       ]
     },
@@ -557,6 +957,42 @@ const m02: ContentModule = {
                 "rtl",
                 "ltr",
                 "rtl"
+              ]
+            },
+            {
+              "id": "m02-l01-p02-b06-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "انتبه إلى صفّ "
+                },
+                {
+                  "text": "||",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ": الشرط "
+                },
+                {
+                  "text": "x > 0 || x < 10",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " صحيح لكلّ عدد، لأنّ كلّ عدد يحقّق واحدًا من الشرطين على الأقلّ. لفحص أنّ العدد بين 0 و 10 نستعمل "
+                },
+                {
+                  "text": "&&",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
               ]
             },
             {
@@ -1953,6 +2389,921 @@ const m02: ContentModule = {
               "explanation": "«يقبل القسمة على k» تُكتب دائمًا `n % k == 0`."
             }
           ]
+        },
+        {
+          "id": "899371-m02-l01-p08",
+          "title": "مثال بسيط ومثال متوسّط",
+          "order": 8,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 9,
+            "printedPage": 9,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m02-l01-p08-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 1 (مبتدئ): أقلام في علب"
+            },
+            {
+              "id": "m02-l01-p08-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "عندنا 40 قلمًا. وصلت 6 أقلام جديدة، ثم وجدنا قلمًا في الدرج. كلّ علبة تتّسع لـ 6 أقلام. كم علبة نملأ؟ وكم قلمًا يبقى؟"
+                }
+              ]
+            },
+            {
+              "id": "m02-l01-p08-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int pens = 40;\npens += 6;\npens++;\nint boxSize = 6;\nint boxes = pens / boxSize;\nint left = pens % boxSize;\nConsole.WriteLine(\"Boxes: \" + boxes);\nConsole.WriteLine(\"Left: \" + left);"
+            },
+            {
+              "id": "m02-l01-p08-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m02-l01-p08-s05",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "السطر "
+                    },
+                    {
+                      "text": "pens += 6",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " كتابة مختصرة للسطر "
+                    },
+                    {
+                      "text": "pens = pens + 6",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ": نضيف إلى القيمة الموجودة، فتصبح 46. بالطريقة نفسها نكتب "
+                    },
+                    {
+                      "text": "-=",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "*=",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "/=",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "السطر "
+                    },
+                    {
+                      "text": "pens++",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يزيد القيمة 1، فتصبح 47. والعامل "
+                    },
+                    {
+                      "text": "--",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " ينقصها 1."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "العامل "
+                    },
+                    {
+                      "text": "/",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بين عددين صحيحين يعطي عدد المرّات الكاملة: 6 تدخل في 47 سبع مرّات."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "العامل "
+                    },
+                    {
+                      "text": "%",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يعطي ما يبقى: 7 علب فيها 42 قلمًا، ويبقى 5."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "الباقي أصغر دائمًا من حجم العلبة. لو بقي 6 لملأنا علبة أخرى."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "نتحقّق: "
+                    },
+                    {
+                      "text": "7 * 6 + 5 = 47",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m02-l01-p08-s06",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m02-l01-p08-s07",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "Boxes: 7\nLeft: 5"
+            },
+            {
+              "id": "m02-l01-p08-s08",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "احذف السطر "
+                },
+                {
+                  "text": "pens++",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " وشغّل. ثم أضف مكانه "
+                },
+                {
+                  "text": "pens += 2",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". خمّن الناتجين في كلّ مرّة قبل التشغيل."
+                }
+              ]
+            },
+            {
+              "id": "m02-l01-p08-s09",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 2 (متوسّط): تخفيض في القطار"
+            },
+            {
+              "id": "m02-l01-p08-s10",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في القطار تخفيض لمن عمره أقلّ من 12، ولمن عمره 67 أو أكثر. نقرأ العمر، ونطبع هل يستحقّ المسافر التخفيض، وهل يدفع السعر الكامل."
+                }
+              ]
+            },
+            {
+              "id": "m02-l01-p08-s11",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int age = int.Parse(Console.ReadLine());\nbool child = age < 12;\nbool senior = age >= 67;\nbool discount = child || senior;\nConsole.WriteLine(\"Discount: \" + discount);\nConsole.WriteLine(\"Full price: \" + !discount);"
+            },
+            {
+              "id": "m02-l01-p08-s12",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m02-l01-p08-s13",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "المقارنة "
+                    },
+                    {
+                      "text": "age < 12",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " لها قيمة: "
+                    },
+                    {
+                      "text": "True",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " أو "
+                    },
+                    {
+                      "text": "False",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". لذلك نستطيع أن نحفظها في متغيّر من نوع "
+                    },
+                    {
+                      "text": "bool",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "عبارة «67 أو أكثر» تشمل العدد 67 نفسه، لذلك نكتب "
+                    },
+                    {
+                      "text": ">=",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " لا "
+                    },
+                    {
+                      "text": ">",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "يكفي أن يتحقّق شرط واحد، لذلك نستعمل "
+                    },
+                    {
+                      "text": "||",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". مع "
+                    },
+                    {
+                      "text": "&&",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " لا يستحقّ أحد التخفيض، لأنّ العمر لا يكون أقلّ من 12 وأكبر من 67 معًا."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "من يستحقّ التخفيض لا يدفع السعر الكامل. العامل "
+                    },
+                    {
+                      "text": "!",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يعكس القيمة، فلا نحتاج إلى حساب جديد."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m02-l01-p08-s14",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "جرّبنا ثلاثة أعمار عند الحدود",
+              "headers": [
+                "age",
+                "age < 12",
+                "age >= 67",
+                "discount"
+              ],
+              "rows": [
+                [
+                  "11",
+                  "True",
+                  "False",
+                  "True"
+                ],
+                [
+                  "12",
+                  "False",
+                  "False",
+                  "False"
+                ],
+                [
+                  "67",
+                  "False",
+                  "True",
+                  "True"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m02-l01-p08-s15",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج عند إدخال ⁦67⁩"
+            },
+            {
+              "id": "m02-l01-p08-s16",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "Discount: True\nFull price: False"
+            },
+            {
+              "id": "m02-l01-p08-s17",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "غيّر "
+                },
+                {
+                  "text": ">=",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " إلى "
+                },
+                {
+                  "text": ">",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " وأدخل 67 من جديد. ماذا تغيّر؟ ثم أدخل 66 و 68: هل تغيّر شيء عندهما؟"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m02-l01-p09",
+          "title": "مثال متقدّم",
+          "order": 9,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 9,
+            "printedPage": 9,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m02-l01-p09-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 3 (متقدّم): رقم غرفة في فندق"
+            },
+            {
+              "id": "m02-l01-p09-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في فندق أرقام الغرف من ثلاث منازل: المنزلة الأولى هي الطابق، والمنزلتان الأخيرتان هما رقم الغرفة في الطابق. الغرف التي تطلّ على البحر هي الغرف التي فوق الطابق 3 ورقمها ليس زوجيًّا."
+                }
+              ]
+            },
+            {
+              "id": "m02-l01-p09-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int room = int.Parse(Console.ReadLine());\nint floor = room / 100;\nint number = room % 100;\nbool even = number % 2 == 0;\nbool seaView = floor > 3 && !even;\nConsole.WriteLine(\"Floor \" + floor + \", number \" + number);\nConsole.WriteLine(\"Sea view: \" + seaView);"
+            },
+            {
+              "id": "m02-l01-p09-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m02-l01-p09-s05",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "القسمة "
+                    },
+                    {
+                      "text": "room / 100",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تحذف آخر منزلتين، فيبقى رقم الطابق."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "الباقي "
+                    },
+                    {
+                      "text": "room % 100",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يعطي آخر منزلتين فقط."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "في السطر الرابع تُحسب "
+                    },
+                    {
+                      "text": "%",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " أوّلًا، ثم المقارنة "
+                    },
+                    {
+                      "text": "==",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ثم يُحفظ الناتج بـ "
+                    },
+                    {
+                      "text": "=",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "عبارة «ليس زوجيًّا» نكتبها "
+                    },
+                    {
+                      "text": "!even",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، فنقرأ الشرط كأنّه جملة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "العامل "
+                    },
+                    {
+                      "text": "&&",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يطلب الشرطين معًا: طابق أكبر من 3، ورقم غير زوجيّ."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m02-l01-p09-s06",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "جرّبنا ثلاث غرف",
+              "headers": [
+                "room",
+                "floor",
+                "number",
+                "even",
+                "seaView"
+              ],
+              "rows": [
+                [
+                  "417",
+                  "4",
+                  "17",
+                  "False",
+                  "True"
+                ],
+                [
+                  "520",
+                  "5",
+                  "20",
+                  "True",
+                  "False"
+                ],
+                [
+                  "309",
+                  "3",
+                  "9",
+                  "False",
+                  "False"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m02-l01-p09-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج عند إدخال ⁦417⁩"
+            },
+            {
+              "id": "m02-l01-p09-s08",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "Floor 4, number 17\nSea view: True"
+            },
+            {
+              "id": "m02-l01-p09-s09",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "في فندق آخر أرقام الغرف من أربع منازل، مثل 1217: الطابق 12 والغرفة 17. هل يعمل البرنامج كما هو؟ جرّب وفسّر."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m02-l01-p10",
+          "title": "مثال بمستوى البجروت",
+          "order": 10,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 9,
+            "printedPage": 9,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m02-l01-p10-s01",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذا مثال من إعداد المنصّة، على نمط أسئلة البجروت. ليس سؤالًا رسميًّا."
+                }
+              ]
+            },
+            {
+              "id": "m02-l01-p10-s02",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 4 (بمستوى البجروت): السنة الكبيسة"
+            },
+            {
+              "id": "m02-l01-p10-s03",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "السنة كبيسة إذا كانت تقبل القسمة على 4 ولا تقبل القسمة على 100، أو إذا كانت تقبل القسمة على 400. اكتب برنامجًا يقرأ سنة، ويطبع السنة، ثم "
+                },
+                {
+                  "text": "True",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " إذا كانت كبيسة وإلّا "
+                },
+                {
+                  "text": "False",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m02-l01-p10-s04",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int year = int.Parse(Console.ReadLine());\nbool leap = year % 4 == 0 && year % 100 != 0 || year % 400 == 0;\nConsole.WriteLine(year + \": \" + leap);"
+            },
+            {
+              "id": "m02-l01-p10-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m02-l01-p10-s06",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نقسم الجملة إلى ثلاث مقارنات صغيرة، ونترجم كلّ واحدة وحدها."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "«تقبل القسمة على 4» تعني أنّ الباقي 0. و«لا تقبل القسمة على 100» تعني أنّ الباقي ليس 0، لذلك نكتب "
+                    },
+                    {
+                      "text": "!=",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "كلمة «و» في الجملة هي "
+                    },
+                    {
+                      "text": "&&",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، وكلمة «أو» هي "
+                    },
+                    {
+                      "text": "||",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "الحاسوب يحسب "
+                    },
+                    {
+                      "text": "&&",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " قبل "
+                    },
+                    {
+                      "text": "||",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". هذا هو الترتيب الذي في الجملة، لذلك لا نحتاج إلى أقواس. يمكن إضافتها للتوضيح."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "نجرّب سنة لكلّ حالة: 2024 تتحقّق بالجزء الأوّل، و 1900 لا تتحقّق، و 2000 تتحقّق بالجزء الأخير فقط."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m02-l01-p10-s07",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "جرّبنا أربع سنوات",
+              "headers": [
+                "year",
+                "year % 4 == 0",
+                "year % 100 != 0",
+                "year % 400 == 0",
+                "leap"
+              ],
+              "rows": [
+                [
+                  "2024",
+                  "True",
+                  "True",
+                  "False",
+                  "True"
+                ],
+                [
+                  "2023",
+                  "False",
+                  "True",
+                  "False",
+                  "False"
+                ],
+                [
+                  "1900",
+                  "True",
+                  "False",
+                  "False",
+                  "False"
+                ],
+                [
+                  "2000",
+                  "True",
+                  "False",
+                  "True",
+                  "True"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m02-l01-p10-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج عند إدخال ⁦2000⁩"
+            },
+            {
+              "id": "m02-l01-p10-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "2000: True"
+            },
+            {
+              "id": "m02-l01-p10-s10",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "ضع قوسين حول الجزء الأخير هكذا: "
+                },
+                {
+                  "text": "year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". احسب القيمة لكلّ سنة في الجدول. هل يتغيّر جواب إحداها؟"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2232,6 +3583,34 @@ const m02: ContentModule = {
                 {
                   "text": "10. اكتب تعبيرًا حسابيًا مختصرًا (باستخدام += أو -=) يزيد قيمة المتغير score بمقدار 10 ثم ينقصها بمقدار 3.",
                   "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m02-l02-p07-b01-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "المطلوب أمران: واحد بـ "
+                },
+                {
+                  "text": "+=",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " وبعده واحد بـ "
+                },
+                {
+                  "text": "-=",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
                 }
               ]
             },
@@ -3334,6 +4713,1762 @@ const m02: ContentModule = {
                 }
               },
               "reviewPageId": "899371-m02-l01-p02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899371-m02-l05",
+      "title": "تدريبات متدرّجة",
+      "order": 5,
+      "pages": [
+        {
+          "id": "899371-m02-l05-p01",
+          "title": "المستوى 1: مبتدئ",
+          "order": 1,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 9,
+            "printedPage": 9,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m02-l05-p01-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 1: اختر الإجابة"
+            },
+            {
+              "id": "m02-l05-p01-s02",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما قيمة ⁦5 % 8⁩؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "1"
+                  },
+                  {
+                    "id": "b",
+                    "text": "0"
+                  },
+                  {
+                    "id": "c",
+                    "text": "3"
+                  },
+                  {
+                    "id": "d",
+                    "text": "5",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "السؤال عن الباقي، لا عن ناتج القسمة ولا عن الفرق.",
+                  "hints": [
+                    "عندك 5 حبّات، وكلّ كيس يتّسع لـ 8. كم كيسًا تملأ؟",
+                    "لم نملأ أيّ كيس. أين بقيت الحبّات؟"
+                  ],
+                  "explanation": "العدد 8 لا يدخل في 5 أيّ مرّة، فناتج القسمة الصحيحة 0، ويبقى العدد كلّه: 5. القيمة 0 هي ناتج ⁦5 / 8⁩، لا الباقي. والقيمة 3 هي الفرق بين العددين، لا الباقي."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p02"
+            },
+            {
+              "id": "m02-l05-p01-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 2: صحيح أم خطأ؟"
+            },
+            {
+              "id": "m02-l05-p01-s04",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "التعبيران ⁦!(x > 5)⁩ و ⁦x < 5⁩ لهما القيمة نفسها لكلّ عدد ⁦x⁩.",
+                "answer": false,
+                "feedback": {
+                  "incorrectFeedback": "لا تكتفِ بقيمة بعيدة عن الحدّ. جرّب الحدّ نفسه.",
+                  "hints": [
+                    "جرّب ثلاث قيم: 4 و 5 و 6.",
+                    "ما عكس «أكبر من 5»؟ هل يشمل العدد 5 نفسه؟"
+                  ],
+                  "explanation": "عندما يكون ⁦x⁩ خمسة، فالشرط ⁦x > 5⁩ غير صحيح، ونفيه صحيح. لكنّ ⁦x < 5⁩ غير صحيح. عكس «أكبر» هو «أصغر أو يساوي»، أي ⁦x <= 5⁩."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p03"
+            },
+            {
+              "id": "m02-l05-p01-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 3: ما المخرَج؟"
+            },
+            {
+              "id": "m02-l05-p01-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int a = 20;\na /= 3;\na++;\na *= 2;\nConsole.WriteLine(a);"
+            },
+            {
+              "id": "m02-l05-p01-s07",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "12"
+                  },
+                  {
+                    "id": "b",
+                    "text": "14",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "13"
+                  },
+                  {
+                    "id": "d",
+                    "text": "15"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "اكتب قيمة ⁦a⁩ بعد كلّ سطر، وانتبه إلى القسمة الصحيحة.",
+                  "hints": [
+                    "ابدأ بـ ⁦20 / 3⁩. العددان صحيحان، فكم الناتج؟",
+                    "كلّ سطر يعمل على ناتج السطر الذي قبله. الزيادة تأتي قبل الضرب."
+                  ],
+                  "explanation": "أوّلًا ⁦20 / 3⁩ يعطي 6 بلا كسر، ثم 7، ثم ⁦7 * 2 = 14⁩. من حصل على 15 احتفظ بالكسر. ومن حصل على 13 ضرب قبل أن يزيد 1."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p02"
+            },
+            {
+              "id": "m02-l05-p01-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 4: صل بين المتناسبين"
+            },
+            {
+              "id": "m02-l05-p01-s09",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "matching",
+                "prompt": "المتغيّر ⁦n⁩ عدد صحيح موجب. صل كلّ وصف بالتعبير الذي يفحصه.",
+                "left": [
+                  {
+                    "id": "l1",
+                    "text": "رقم آحاد العدد صفر"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "العدد مكوّن من منزلتين"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "العدد ليس مكوّنًا من منزلتين"
+                  },
+                  {
+                    "id": "l4",
+                    "text": "العدد ليس عشرة"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r1",
+                    "text": "⁦n % 10 == 0⁩"
+                  },
+                  {
+                    "id": "r2",
+                    "text": "⁦n < 10 || n > 99⁩"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "⁦n >= 10 && n <= 99⁩"
+                  },
+                  {
+                    "id": "r4",
+                    "text": "⁦n != 10⁩"
+                  }
+                ],
+                "pairs": {
+                  "l1": "r1",
+                  "l2": "r3",
+                  "l3": "r2",
+                  "l4": "r4"
+                },
+                "feedback": {
+                  "incorrectFeedback": "جرّب كلّ تعبير على 7 وعلى 40 وعلى 110.",
+                  "hints": [
+                    "ما أصغر عدد من منزلتين؟ وما أكبر عدد؟",
+                    "داخل المجال نحتاج إلى الشرطين معًا، وخارجه يكفي واحد."
+                  ],
+                  "explanation": "باقي القسمة على 10 هو رقم الآحاد. الأعداد من منزلتين هي من 10 حتى 99، فنحتاج إلى ⁦&&⁩. وعكس ذلك: أقلّ من 10 أو أكثر من 99، أي ⁦||⁩."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p02"
+            }
+          ]
+        },
+        {
+          "id": "899371-m02-l05-p02",
+          "title": "المستوى 2: متوسّط",
+          "order": 2,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 9,
+            "printedPage": 9,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m02-l05-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 5: جدول متابعة"
+            },
+            {
+              "id": "m02-l05-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "أكمل جدول المتابعة. كلّ صفّ يصف القيم بعد تنفيذ السطر الذي رقمه في العمود الأوّل."
+                }
+              ]
+            },
+            {
+              "id": "m02-l05-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int a = 17, b = 5, c = 0;   // 1\nc = a / b;                  // 2\na = a % b;                  // 3\nb += c;                     // 4\nc *= a;                     // 5"
+            },
+            {
+              "id": "m02-l05-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "practice-table",
+              "studyEligible": false,
+              "headers": [
+                "line",
+                "a",
+                "b",
+                "c"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "17",
+                  "5",
+                  "0"
+                ],
+                [
+                  "2",
+                  "17",
+                  "5",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "3",
+                      "2",
+                      "3.4"
+                    ],
+                    "key": "3"
+                  }
+                ],
+                [
+                  "3",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "2",
+                      "3",
+                      "5"
+                    ],
+                    "key": "2"
+                  },
+                  "5",
+                  "3"
+                ],
+                [
+                  "4",
+                  "2",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "8",
+                      "3",
+                      "5"
+                    ],
+                    "key": "8"
+                  },
+                  "3"
+                ],
+                [
+                  "5",
+                  "2",
+                  "8",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "6",
+                      "51",
+                      "5"
+                    ],
+                    "key": "6"
+                  }
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m02-l05-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 6: أكمل الكود"
+            },
+            {
+              "id": "m02-l05-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int hour = 20;\nbool open = hour >= 9 ____ hour <= 17;\nConsole.WriteLine(open);"
+            },
+            {
+              "id": "m02-l05-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "الدكّان مفتوح من الساعة 9 حتى الساعة 17. ما الذي يُكتب مكان ⁦____⁩، حتى يطبع البرنامج ⁦False⁩ عند الساعة 20؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦!⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦&&⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦+⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦||⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "ضع 20 في كلّ شرط، ثم انظر إلى القيمتين معًا.",
+                  "hints": [
+                    "عند الساعة 20: أيّ الشرطين صحيح وأيّهما غير صحيح؟",
+                    "هل يكفي أن يتحقّق شرط واحد حتى يكون الدكّان مفتوحًا؟"
+                  ],
+                  "explanation": "الدكّان مفتوح إذا تحقّق الشرطان معًا، لذلك ⁦&&⁩. مع ⁦||⁩ يصبح الناتج ⁦True⁩ عند كلّ ساعة، لأنّ كلّ ساعة إمّا 9 أو أكثر وإمّا 17 أو أقلّ. ومع ⁦+⁩ أو ⁦!⁩ يعطي المترجم خطأ: الأوّل للحساب، والثاني يعكس شرطًا واحدًا ولا يربط شرطين."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p02"
+            },
+            {
+              "id": "m02-l05-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 7: اكتشف الخطأ"
+            },
+            {
+              "id": "m02-l05-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int students = 130;                   // 1\nint seats = 50;                       // 2\nint buses = students / seats;         // 3\nint left = buses % seats;             // 4\nConsole.WriteLine(buses + \" \" + left);"
+            },
+            {
+              "id": "m02-l05-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "130 طالبًا في رحلة، وفي كلّ حافلة 50 مقعدًا. نريد عدد الحافلات الممتلئة، وعدد الطلّاب الباقين. طبع البرنامج ⁦2 2⁩ بدل ⁦2 30⁩. أين الخطأ؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "في السطر 4: يجب ⁦/⁩ بدل ⁦%⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "في السطر 4: يجب ⁦students⁩ بدل ⁦buses⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "في السطر 2: يجب ⁦double⁩ بدل ⁦int⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "في السطر 3: يجب ⁦%⁩ بدل ⁦/⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "تابع قيمة كلّ متغيّر، واسأل: ما معنى العدد الذي نقسمه؟",
+                  "hints": [
+                    "العدد الأوّل في المخرَج صحيح. أيّ سطر حسب العدد الثاني؟",
+                    "الباقي هو باقي ماذا؟ ماذا وزّعنا على الحافلات؟"
+                  ],
+                  "explanation": "نوزّع الطلّاب، لا الحافلات. لذلك الباقي هو ⁦students % seats⁩، أي 30. السطر 4 حسب باقي 2 على 50، وهو 2. العامل ⁦%⁩ فيه صحيح، والعدد الذي قبله هو الخطأ. والسطر 3 صحيح، لأنّه أعطى حافلتين ممتلئتين."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p06"
+            },
+            {
+              "id": "m02-l05-p02-s11",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 8: رتّب الأسطر"
+            },
+            {
+              "id": "m02-l05-p02-s12",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "ordering",
+                "prompt": "نضع البيض في علب تتّسع لـ 12 بيضة، وما يبقى نضعه في أكياس تتّسع لـ 5. رتّب الأسطر ليطبع البرنامج عدد العلب، ثم عدد الأكياس، ثم ما يبقى في النهاية.",
+                "items": [
+                  {
+                    "id": "s1",
+                    "text": "⁦Console.WriteLine(boxes + \" \" + bags + \" \" + eggs);⁩"
+                  },
+                  {
+                    "id": "s2",
+                    "text": "⁦int boxes = eggs / 12;⁩"
+                  },
+                  {
+                    "id": "s3",
+                    "text": "⁦eggs %= 5;⁩"
+                  },
+                  {
+                    "id": "s4",
+                    "text": "⁦eggs %= 12;⁩"
+                  },
+                  {
+                    "id": "s5",
+                    "text": "⁦int eggs = int.Parse(Console.ReadLine());⁩"
+                  },
+                  {
+                    "id": "s6",
+                    "text": "⁦int bags = eggs / 5;⁩"
+                  }
+                ],
+                "order": [
+                  "s5",
+                  "s2",
+                  "s4",
+                  "s6",
+                  "s3",
+                  "s1"
+                ],
+                "feedback": {
+                  "incorrectFeedback": "لكلّ مرحلة سطران: القسمة أوّلًا، ثم حفظ الباقي.",
+                  "hints": [
+                    "السطر ⁦eggs %= 12⁩ يمحو العدد الكامل. ما الذي يجب أن نحسبه قبله؟",
+                    "الأكياس نملأها ممّا بقي بعد العلب، لا من كلّ البيض."
+                  ],
+                  "explanation": "مع 47 بيضة: نملأ 3 علب ويبقى 11، ثم نملأ كيسين ويبقى 1. نحسب عدد العلب قبل أن نغيّر ⁦eggs⁩ إلى الباقي. ونفعل الشيء نفسه مع الأكياس."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p06"
+            }
+          ]
+        },
+        {
+          "id": "899371-m02-l05-p03",
+          "title": "المستوى 3: متقدّم",
+          "order": 3,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 9,
+            "printedPage": 9,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m02-l05-p03-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 9: ما المخرَج؟"
+            },
+            {
+              "id": "m02-l05-p03-s02",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int x = 2 + 3 * 4 % 5 - 8 / 3;\nConsole.WriteLine(x);"
+            },
+            {
+              "id": "m02-l05-p03-s03",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "ماذا يطبع المقطع؟",
+                "answer": "2",
+                "feedback": {
+                  "incorrectFeedback": "لا تبدأ بالجمع. وتذكّر أنّ ⁦8 / 3⁩ قسمة صحيحة.",
+                  "hints": [
+                    "العوامل ⁦*⁩ و ⁦/⁩ و ⁦%⁩ لها الأولويّة نفسها، وتُحسب من اليسار إلى اليمين.",
+                    "احسب الجزأين ⁦3 * 4 % 5⁩ و ⁦8 / 3⁩ أوّلًا، كلّ واحد وحده."
+                  ],
+                  "explanation": "الجزء الأوّل: ⁦3 * 4 = 12⁩، ثم ⁦12 % 5 = 2⁩. الجزء الثاني: ⁦8 / 3 = 2⁩. يبقى ⁦2 + 2 - 2 = 2⁩. من بدأ بـ ⁦4 % 5⁩ حصل في الجزء الأوّل على 12 بدل 2، فالترتيب مهمّ."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p02"
+            },
+            {
+              "id": "m02-l05-p03-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 10: أصلح الكود"
+            },
+            {
+              "id": "m02-l05-p03-s05",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int grade = 130;\nbool valid = grade >= 0 || grade <= 100;\nConsole.WriteLine(valid);"
+            },
+            {
+              "id": "m02-l05-p03-s06",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "العلامة الصحيحة هي من 0 حتى 100. البرنامج يطبع ⁦True⁩ للعلامة 130. أيّ تغيير يصلحه لكلّ العلامات؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "كتابة ⁦&&⁩ بدل ⁦||⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "b",
+                    "text": "كتابة ⁦==⁩ بدل ⁦>=⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "كتابة ⁦!valid⁩ في أمر الطباعة"
+                  },
+                  {
+                    "id": "d",
+                    "text": "كتابة ⁦<⁩ بدل ⁦<=⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "جرّب التغيير على ثلاث علامات: واحدة صحيحة، وواحدة كبيرة، وواحدة سالبة.",
+                  "hints": [
+                    "مع 130: أيّ الشرطين صحيح؟ وهل يكفي ذلك مع ⁦||⁩؟",
+                    "بعض الخيارات يطبع ⁦False⁩ للعلامة 130، لكنّه يخطئ في علامة أخرى. جرّب 80 و ⁦-5⁩."
+                  ],
+                  "explanation": "العلامة داخل المجال إذا تحقّق الشرطان معًا، لذلك ⁦&&⁩. طباعة ⁦!valid⁩ تعطي ⁦False⁩ للعلامة 130، لكن أيضًا للعلامة 80. وكتابة ⁦==⁩ تقبل العلامة السالبة ⁦-5⁩. وكتابة ⁦<⁩ لا تغيّر شيئًا، لأنّ الشرط الأوّل وحده يكفي مع ⁦||⁩."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p02"
+            },
+            {
+              "id": "m02-l05-p03-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 11: اكتب برنامجًا"
+            },
+            {
+              "id": "m02-l05-p03-s08",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "صندوق المحلّ يدفع 387 شيكل بأوراق وقطع من 100 و 20 و 5 و 1. يبدأ دائمًا بأكبر فئة، ويأخذ منها أكثر ما يمكن، ثم ينتقل إلى التي بعدها. اكتب برنامجًا يطبع كم ورقة وقطعة دفع في المجموع. شغّله في محرّر ⁦C#⁩، ثم أدخل العدد الذي طبعه.",
+                "answer": "10",
+                "feedback": {
+                  "incorrectFeedback": "إذا حصلت على عدد كبير جدًّا، فقد قسمت المبلغ الكامل 387 على كلّ فئة، ولم تنتقل إلى الباقي.",
+                  "hints": [
+                    "عدد أوراق الـ 100 هو قسمة صحيحة. وما الذي يبقى للدفع بعدها؟",
+                    "بعد كلّ فئة، غيّر المبلغ إلى الباقي بـ ⁦%=⁩، ثم انتقل إلى الفئة التالية."
+                  ],
+                  "explanation": "ندفع 3 أوراق من 100 ويبقى 87. ثم 4 أوراق من 20 ويبقى 7. ثم قطعة من 5 ويبقى 2. ثم قطعتان من 1. المجموع ⁦3 + 4 + 1 + 2 = 10⁩.\n\n### الحل المقترح: برنامج كامل\nلكلّ فئة سطران: نضيف ناتج القسمة إلى المجموع، ثم نحفظ الباقي.\n```csharp\nint money = 387;\nint count = money / 100;\nmoney %= 100;\ncount += money / 20;\nmoney %= 20;\ncount += money / 5;\nmoney %= 5;\ncount += money;\nConsole.WriteLine(count);\n```"
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p06"
+            }
+          ]
+        },
+        {
+          "id": "899371-m02-l05-p04",
+          "title": "المستوى 4: بمستوى البجروت",
+          "order": 4,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 9,
+            "printedPage": 9,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m02-l05-p04-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 12: ما المخرَج؟"
+            },
+            {
+              "id": "m02-l05-p04-s02",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int a = 14, b = 4;\nbool p = a % b == 2;\na /= b;\nb--;\nbool q = a != b;\np = p && q || a + b > 5;\nConsole.WriteLine(p + \" \" + q + \" \" + a + \" \" + b);"
+            },
+            {
+              "id": "m02-l05-p04-s03",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "تابع المقطع في جدول متابعة. ماذا يطبع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦True True 3 3⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦True False 3 3⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦False False 3 3⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦True False 3.5 3⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "استعمل آخر قيمة لـ ⁦a⁩ و ⁦b⁩، واحسب التعبير الأخير حتى نهايته.",
+                  "hints": [
+                    "ابنِ جدولًا فيه أربعة أعمدة: ⁦a⁩ و ⁦b⁩ و ⁦p⁩ و ⁦q⁩.",
+                    "في السطر قبل الأخير احسب ⁦p && q⁩ أوّلًا، ثم ⁦||⁩ مع المقارنة."
+                  ],
+                  "explanation": "الباقي 2، فتكون ⁦p⁩ صحيحة. ثم ⁦a = 14 / 4 = 3⁩ و ⁦b = 3⁩. القيمتان متساويتان، فتكون ⁦q⁩ غير صحيحة. بعد ذلك ⁦p && q⁩ غير صحيح، لكنّ ⁦3 + 3 > 5⁩ صحيح، فيكفي ذلك مع ⁦||⁩. من اختار ⁦False⁩ في البداية نسي الجزء الأخير من التعبير."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p04"
+            },
+            {
+              "id": "m02-l05-p04-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 13: اختر الإجابة"
+            },
+            {
+              "id": "m02-l05-p04-s05",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int n = int.Parse(Console.ReadLine());\nint x = n / 10;\nint y = n % 10;\nbool answer = x == y;\nConsole.WriteLine(answer);"
+            },
+            {
+              "id": "m02-l05-p04-s06",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "المستخدم يُدخل عددًا صحيحًا من 10 حتى 99. ما هدف المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "يفحص هل العدد يقبل القسمة على 2"
+                  },
+                  {
+                    "id": "b",
+                    "text": "يفحص هل رقم الآحاد هو صفر"
+                  },
+                  {
+                    "id": "c",
+                    "text": "يفحص هل العدد يقبل القسمة على 10"
+                  },
+                  {
+                    "id": "d",
+                    "text": "يفحص هل رقما العدد متساويان",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "وجود 10 في الحساب لا يعني أنّنا نفحص القسمة على 10. تابع عددًا حقيقيًّا.",
+                  "hints": [
+                    "اختر عددًا مثل 47. ما قيمة ⁦x⁩؟ وما قيمة ⁦y⁩؟",
+                    "ابحث عن عدد يجعل الجواب ⁦True⁩، ثم عن عدد آخر. ما المشترك بينهما؟"
+                  ],
+                  "explanation": "المتغيّر ⁦x⁩ هو رقم العشرات، و ⁦y⁩ هو رقم الآحاد. المقطع يطبع ⁦True⁩ للأعداد 11 و 22 و 33 وغيرها. مع 40 يُطبع ⁦False⁩، مع أنّه يقبل القسمة على 10 ورقم آحاده صفر. ومع 12 يُطبع ⁦False⁩، مع أنّه يقبل القسمة على 2."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p06"
+            },
+            {
+              "id": "m02-l05-p04-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 14: اكتب برنامجًا"
+            },
+            {
+              "id": "m02-l05-p04-s08",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "نأخذ عددًا من أربع منازل ونقسمه إلى جزأين: أوّل منزلتين وآخر منزلتين. «بصمة» العدد هي باقي قسمة حاصل ضرب الجزأين على مجموعهما. مثلًا: بصمة 2010 هي 20، لأنّ حاصل الضرب 200، والمجموع 30، والباقي 20. اكتب برنامجًا يقرأ العدد ويطبع بصمته. ماذا يطبع عند إدخال 4837؟",
+                "answer": "76",
+                "feedback": {
+                  "incorrectFeedback": "إذا حصلت على 37، فقد نسيت الأقواس حول المجموع. وتأكّد من أنّك فصلت الجزأين بالعدد 100 لا 10.",
+                  "hints": [
+                    "افصل الجزأين بـ ⁦/⁩ و ⁦%⁩. على أيّ عدد نقسم حتى نحذف منزلتين؟",
+                    "الباقي هو باقي القسمة على المجموع كلّه. هل يُحسب المجموع قبل ⁦%⁩ بدون أقواس؟"
+                  ],
+                  "explanation": "الجزآن 48 و 37. حاصل الضرب 1776 والمجموع 85، و 85 تدخل في 1776 عشرين مرّة ويبقى 76. الأقواس حول المجموع ضروريّة، لأنّ ⁦%⁩ تُحسب قبل ⁦+⁩.\n\n### الحل المقترح: برنامج كامل\nنفصل الجزأين، ثم نحسب حاصل الضرب والمجموع، ثم الباقي.\n```csharp\nint number = int.Parse(Console.ReadLine());\nint left = number / 100;\nint right = number % 100;\nint product = left * right;\nint sum = left + right;\nConsole.WriteLine(product % sum);\n```"
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p06"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899371-m02-l06",
+      "title": "مراجعة الوحدة",
+      "order": 6,
+      "pages": [
+        {
+          "id": "899371-m02-l06-p01",
+          "title": "أخطاء شائعة",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 9,
+            "printedPage": 9,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m02-l06-p01-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 1: علامة مساواة واحدة في المقارنة"
+            },
+            {
+              "id": "m02-l06-p01-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int x = 5;\nbool isFive = (x = 5);\nConsole.WriteLine(isFive);"
+            },
+            {
+              "id": "m02-l06-p01-s04",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " لا يعمل البرنامج. العلامة "
+                },
+                {
+                  "text": "=",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تضع 5 في "
+                },
+                {
+                  "text": "x",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، والناتج عدد. المترجم يرفض أن يحفظ عددًا في متغيّر من نوع "
+                },
+                {
+                  "text": "bool",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s05",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int x = 5;\nbool isFive = (x == 5);\nConsole.WriteLine(isFive);"
+            },
+            {
+              "id": "m02-l06-p01-s07",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " العلامة "
+                },
+                {
+                  "text": "=",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " أمر: ضع القيمة. العلامة "
+                },
+                {
+                  "text": "==",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " سؤال: هل القيمتان متساويتان؟"
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 2: كتابة المجال كما في الرياضيّات"
+            },
+            {
+              "id": "m02-l06-p01-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s10",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int x = 6;\nbool ok = 0 < x < 10;\nConsole.WriteLine(ok);"
+            },
+            {
+              "id": "m02-l06-p01-s11",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " لا يعمل البرنامج. الحاسوب يحسب "
+                },
+                {
+                  "text": "0 < x",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " أوّلًا فيحصل على "
+                },
+                {
+                  "text": "True",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، ثم لا يستطيع أن يقارن "
+                },
+                {
+                  "text": "True",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " بالعدد 10."
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s12",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s13",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int x = 6;\nbool ok = x > 0 && x < 10;\nConsole.WriteLine(ok);"
+            },
+            {
+              "id": "m02-l06-p01-s14",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " المجال شرطان كاملان بينهما "
+                },
+                {
+                  "text": "&&",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، ونكتب اسم المتغيّر في كلّ شرط."
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s15",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 3: كسر يضيع في القسمة"
+            },
+            {
+              "id": "m02-l06-p01-s16",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s17",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int money = 7;\ndouble each = money / 2;\nConsole.WriteLine(each);"
+            },
+            {
+              "id": "m02-l06-p01-s18",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " نريد تقسيم 7 شواكل على ولدين. العددان صحيحان، فتعطي القسمة 3 ويضيع النصف. الحفظ في "
+                },
+                {
+                  "text": "double",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " يأتي بعد القسمة، فلا يُرجع ما ضاع."
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s19",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s20",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int money = 7;\ndouble each = money / 2.0;\nConsole.WriteLine(each);"
+            },
+            {
+              "id": "m02-l06-p01-s21",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " حتى نحصل على كسر، يجب أن يكون أحد العددين عشريًّا قبل القسمة."
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s22",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 4: استعمال ⁦&&⁩ لفحص «خارج المجال»"
+            },
+            {
+              "id": "m02-l06-p01-s23",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s24",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int temp = 120;\nbool alarm = temp < 0 && temp > 100;\nConsole.WriteLine(alarm);"
+            },
+            {
+              "id": "m02-l06-p01-s25",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " أردنا إنذارًا إذا كانت الحرارة أقلّ من 0 أو أكثر من 100. لا يوجد عدد أصغر من 0 وأكبر من 100 معًا، فالناتج "
+                },
+                {
+                  "text": "False",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " دائمًا، حتى عند 120."
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s26",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s27",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int temp = 120;\nbool alarm = temp < 0 || temp > 100;\nConsole.WriteLine(alarm);"
+            },
+            {
+              "id": "m02-l06-p01-s28",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " داخل المجال نستعمل "
+                },
+                {
+                  "text": "&&",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، وخارج المجال نستعمل "
+                },
+                {
+                  "text": "||",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s29",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 5: مقارنة بلا قوسين بعد نصّ"
+            },
+            {
+              "id": "m02-l06-p01-s30",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s31",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int n = 8;\nConsole.WriteLine(\"Even: \" + n % 2 == 0);"
+            },
+            {
+              "id": "m02-l06-p01-s32",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " لا يعمل البرنامج. العلامة "
+                },
+                {
+                  "text": "+",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تُحسب قبل "
+                },
+                {
+                  "text": "==",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، فيُربط النصّ بالباقي أوّلًا. ثم يحاول الحاسوب أن يقارن نصًّا بالعدد 0، وهذا ممنوع."
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s33",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p01-s34",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int n = 8;\nConsole.WriteLine(\"Even: \" + (n % 2 == 0));"
+            },
+            {
+              "id": "m02-l06-p01-s35",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " عندما تطبع تعبيرًا منطقيًّا بعد نصّ، ضعه كلّه بين قوسين."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m02-l06-p02",
+          "title": "خلاصة الوحدة",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 9,
+            "printedPage": 9,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m02-l06-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "summary",
+              "title": "الأفكار الأساسية",
+              "spans": [
+                {
+                  "text": "هذه أهمّ أفكار الوحدة. إذا كانت فكرة منها غير واضحة، فارجع إلى صفحتها في درس الملخّص."
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "checklist",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "بين عددين صحيحين تعطي "
+                    },
+                    {
+                      "text": "/",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " عددًا صحيحًا بلا كسر. إذا كان أحدهما عشريًّا، يبقى الكسر."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "العامل "
+                    },
+                    {
+                      "text": "%",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يعطي ما يبقى بعد القسمة. إذا كان الباقي 0، فالعدد يقبل القسمة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "إذا كان العدد الأوّل أصغر، فالناتج "
+                    },
+                    {
+                      "text": "5 / 8",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هو 0 والباقي "
+                    },
+                    {
+                      "text": "5 % 8",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هو 5."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "الكتابة "
+                    },
+                    {
+                      "text": "x += 3",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هي "
+                    },
+                    {
+                      "text": "x = x + 3",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، والكتابة "
+                    },
+                    {
+                      "text": "x++",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هي "
+                    },
+                    {
+                      "text": "x = x + 1",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "العامل "
+                    },
+                    {
+                      "text": "&&",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يحتاج إلى الشرطين معًا، والعامل "
+                    },
+                    {
+                      "text": "||",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يكفيه شرط واحد، والعامل "
+                    },
+                    {
+                      "text": "!",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يعكس القيمة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "ترتيب الحساب: الأقواس، ثم "
+                    },
+                    {
+                      "text": "!",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ثم "
+                    },
+                    {
+                      "text": "* / %",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ثم "
+                    },
+                    {
+                      "text": "+ -",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ثم المقارنات، ثم "
+                    },
+                    {
+                      "text": "&&",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ثم "
+                    },
+                    {
+                      "text": "||",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i7",
+                  "text": [
+                    {
+                      "text": "المقارنة لها قيمة، ويمكن أن نحفظها في متغيّر من نوع "
+                    },
+                    {
+                      "text": "bool",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "المصطلحات"
+            },
+            {
+              "id": "m02-l06-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "headers": [
+                "المصطلح",
+                "في الكود أو بالإنجليزية",
+                "المعنى"
+              ],
+              "rows": [
+                [
+                  "عامل",
+                  "operator",
+                  "رمز ينفّذ عمليّة على قيم"
+                ],
+                [
+                  "قسمة صحيحة",
+                  "17 / 5",
+                  "كم مرّة كاملة، بلا كسر"
+                ],
+                [
+                  "باقي القسمة",
+                  "17 % 5",
+                  "ما يبقى بعد القسمة الصحيحة"
+                ],
+                [
+                  "تعبير منطقيّ",
+                  "x > 3 && x < 9",
+                  "تعبير قيمته True أو False"
+                ],
+                [
+                  "مقارنة",
+                  "==  !=  <  >  <=  >=",
+                  "سؤال عن قيمتين، جوابه True أو False"
+                ],
+                [
+                  "نفي",
+                  "!",
+                  "يحوّل True إلى False وبالعكس"
+                ],
+                [
+                  "زيادة بواحد",
+                  "x++",
+                  "إضافة 1 إلى قيمة المتغيّر"
+                ]
+              ],
+              "columnDirs": [
+                "rtl",
+                "ltr",
+                "rtl"
+              ]
+            },
+            {
+              "id": "m02-l06-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "نصائح لكتابة الحل"
+            },
+            {
+              "id": "m02-l06-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "ترجم الجملة كلمة كلمة: «و» هي "
+                    },
+                    {
+                      "text": "&&",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، و«أو» هي "
+                    },
+                    {
+                      "text": "||",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، و«على الأقلّ» هي "
+                    },
+                    {
+                      "text": ">=",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، و«على الأكثر» هي "
+                    },
+                    {
+                      "text": "<=",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "جرّب كلّ شرط على ثلاث قيم: قبل الحدّ، وعند الحدّ، وبعد الحدّ."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "في تعبير طويل، اكتب "
+                    },
+                    {
+                      "text": "T",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " أو "
+                    },
+                    {
+                      "text": "F",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تحت كلّ مقارنة، ثم احسب "
+                    },
+                    {
+                      "text": "&&",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ثم "
+                    },
+                    {
+                      "text": "||",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "عند الشكّ في الترتيب، أضف أقواسًا. الأقواس الزائدة ليست خطأ."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+            },
+            {
+              "id": "m02-l06-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                }
+              ]
+            },
+            {
+              "id": "m02-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "بجروت صيف 2023، السؤال 2:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " النجاح يحتاج إلى حالة واحدة على الأقلّ من عدّة حالات، والمعدّل قد يكون فيه كسر"
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "بجروت صيف 2023، السؤال 3:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " ترجمة كلمة «فصاعدًا» إلى مقارنة، والانتباه إلى الحدّ نفسه"
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "بجروت صيف 2026 — موعد بديل، السؤال 3:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " النظر في منازل العدد واحدة بعد أخرى"
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "نموذج تدريب 2: استقبال، نصوص وفئات، السؤال 1:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " استعمال باقي القسمة داخل جدول متابعة"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

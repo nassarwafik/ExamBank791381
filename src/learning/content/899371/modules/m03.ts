@@ -43,6 +43,346 @@ const m03: ContentModule = {
               "title": "المكتبة Math والفئة Random"
             }
           ]
+        },
+        {
+          "id": "899371-m03-l00-p02",
+          "title": "قبل أن تبدأ الوحدة",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 18,
+            "printedPage": 18,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m03-l00-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "ماذا ستتعلّم؟"
+            },
+            {
+              "id": "m03-l00-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "checklist",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "أن تختار الدالّة المناسبة من "
+                    },
+                    {
+                      "text": "Math",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ": قيمة مطلقة، قوّة، جذر، تقريب، أكبر أو أصغر."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "أن تحفظ نتيجة الدالّة في متغيّر من النوع الصحيح، وهو "
+                    },
+                    {
+                      "text": "double",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " في الغالب."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "أن تفرّق بين "
+                    },
+                    {
+                      "text": "Math.Round",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "Math.Floor",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، وأن تقرّب إلى منزلتين عشريّتين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "أن تقترع عددًا صحيحًا في مجال تحدّده بنفسك، بواسطة "
+                    },
+                    {
+                      "text": "rnd.Next(a, b)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "أن تفصل منازل عدد بواسطة "
+                    },
+                    {
+                      "text": "/",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "%",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ثم تستعملها في حساب جديد."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m03-l00-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "ماذا تحتاج قبلها؟"
+            },
+            {
+              "id": "m03-l00-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "متغيّرات من نوع "
+                    },
+                    {
+                      "text": "int",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "double",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، وقراءة عدد من المستخدم. راجع صفحة «الأدوات الأساسية للبرمجة» في الوحدة 1."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "القسمة الصحيحة "
+                    },
+                    {
+                      "text": "/",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " وباقي القسمة "
+                    },
+                    {
+                      "text": "%",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". راجع صفحة «أنواع العوامل (الأوبيراتورات)» في الوحدة 2."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "فحص مجال بواسطة "
+                    },
+                    {
+                      "text": "&&",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، مثل "
+                    },
+                    {
+                      "text": "x >= 1 && x <= 6",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". راجع صفحة «أمثلة توضيحية» في الوحدة 2."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m03-l00-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال من الحياة: آلة حاسبة وصندوق قرعة"
+            },
+            {
+              "id": "m03-l00-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في الآلة الحاسبة زرّ للجذر: تكتب 81، وتضغط الزرّ، فيظهر 9. أنت لا تحسب الجذر بنفسك. هكذا تعمل "
+                },
+                {
+                  "text": "Math.Sqrt(81)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ": تعطيها عددًا بين القوسين، فتعيد لك النتيجة. أمّا "
+                },
+                {
+                  "text": "Random",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " فيشبه صندوقًا فيه بطاقات مرقّمة. الأمر "
+                },
+                {
+                  "text": "rnd.Next(1, 11)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " يسحب بطاقة واحدة من 1 حتى 10. لا تعرف أيّ بطاقة ستخرج، لكنّك تعرف أيّ البطاقات موجودة في الصندوق."
+                }
+              ]
+            },
+            {
+              "id": "m03-l00-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "هل أنت جاهز؟"
+            },
+            {
+              "id": "m03-l00-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "سؤالان قصيران. إذا أخطأت فيهما، فارجع إلى الصفحة المذكورة قبل أن تبدأ."
+                }
+              ]
+            },
+            {
+              "id": "m03-l00-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int n = 47;\nConsole.WriteLine(n / 10 + n % 10);"
+            },
+            {
+              "id": "m03-l00-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "ماذا يطبع المقطع؟",
+                "answer": "11",
+                "feedback": {
+                  "incorrectFeedback": "انتبه: المتغيّر ⁦n⁩ عدد صحيح، فلا يظهر جزء عشريّ عند القسمة.",
+                  "hints": [
+                    "القسمة ⁦n / 10⁩ صحيحة: ماذا يبقى بعد حذف الجزء العشريّ؟",
+                    "احسب كلّ جزء وحده، ثم اجمع الجزأين."
+                  ],
+                  "explanation": "القسمة الصحيحة ⁦47 / 10⁩ تعطي 4، والباقي ⁦47 % 10⁩ هو 7. المجموع 11."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p02"
+            },
+            {
+              "id": "m03-l00-p02-s11",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int x = 12;\nConsole.WriteLine(x >= 10 && x < 12);"
+            },
+            {
+              "id": "m03-l00-p02-s12",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦12⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦False⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦True⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "انتبه إلى الفرق بين ⁦<⁩ و ⁦<=⁩.",
+                  "hints": [
+                    "افحص كلّ شرط وحده.",
+                    "هل العدد 12 أصغر من 12؟"
+                  ],
+                  "explanation": "الشرط الأوّل ⁦x >= 10⁩ صحيح. الشرط الثاني ⁦x < 12⁩ غير صحيح، لأنّ 12 ليس أصغر من نفسه. مع ⁦&&⁩ يجب أن يصحّ الشرطان معًا، فالنتيجة ⁦False⁩."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p02"
+            }
+          ]
         }
       ]
     },
@@ -519,6 +859,39 @@ const m03: ContentModule = {
               ]
             },
             {
+              "id": "m03-l01-p02-b19-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "Math.Floor",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تقرّب إلى الأسفل دائمًا. مع عدد موجب يضيع الجزء العشريّ فقط. مع عدد سالب ننزل إلى عدد أصغر: "
+                },
+                {
+                  "text": "Math.Floor(-7.9)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تعطي "
+                },
+                {
+                  "text": "-8",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
               "id": "m03-l01-p02-b20",
               "type": "text",
               "origin": "book",
@@ -753,6 +1126,26 @@ const m03: ContentModule = {
                       "text": "Math.E → أساس اللوغاريتم الطبيعي (تقريبًا 2.71)"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "id": "m03-l01-p02-b28-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "قيمة "
+                },
+                {
+                  "text": "Math.E",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " هي 2.718 تقريبًا، وعند التقريب إلى منزلتين نحصل على 2.72."
                 }
               ]
             }
@@ -1661,6 +2054,794 @@ const m03: ContentModule = {
               "explanation": "انتبه دائمًا للحد الأعلى في Next: هو خارج المدى."
             }
           ]
+        },
+        {
+          "id": "899371-m03-l01-p08",
+          "title": "مثال بسيط ومثال متوسّط",
+          "order": 8,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 18,
+            "printedPage": 18,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m03-l01-p08-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 1 (مبتدئ): الفرق بين درجتي حرارة"
+            },
+            {
+              "id": "m03-l01-p08-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "كانت الحرارة على الجبل 4 تحت الصفر في الصباح، و 9 عند الظهر. نطبع الفرق بينهما، بلا إشارة سالبة."
+                }
+              ]
+            },
+            {
+              "id": "m03-l01-p08-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int morning = -4, noon = 9;\nint diff = Math.Abs(morning - noon);\nConsole.WriteLine(diff);"
+            },
+            {
+              "id": "m03-l01-p08-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m03-l01-p08-s05",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نحفظ الدرجتين في متغيّرين من نوع "
+                    },
+                    {
+                      "text": "int",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". العدد السالب يُكتب مع إشارته."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "الحساب بين القوسين يتمّ أوّلًا: ناتج "
+                    },
+                    {
+                      "text": "-4 - 9",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هو "
+                    },
+                    {
+                      "text": "-13",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "الدالّة "
+                    },
+                    {
+                      "text": "Math.Abs",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تحذف الإشارة السالبة، فتعيد 13."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "نحفظ النتيجة في "
+                    },
+                    {
+                      "text": "diff",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". هنا يصلح النوع "
+                    },
+                    {
+                      "text": "int",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، لأنّ "
+                    },
+                    {
+                      "text": "Math.Abs",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تعيد عددًا صحيحًا عندما نعطيها عددًا صحيحًا."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m03-l01-p08-s06",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m03-l01-p08-s07",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "13"
+            },
+            {
+              "id": "m03-l01-p08-s08",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "اكتب "
+                },
+                {
+                  "text": "noon - morning",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " بدل "
+                },
+                {
+                  "text": "morning - noon",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". خمّن: هل يتغيّر المخرَج؟ ثم شغّل البرنامج وتأكّد."
+                }
+              ]
+            },
+            {
+              "id": "m03-l01-p08-s09",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 2 (متوسّط): شواقل وأغورات"
+            },
+            {
+              "id": "m03-l01-p08-s10",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "نقرأ سعرًا مثل 47.85، ونطبع عدد الشواقل الكاملة ثم عدد الأغورات."
+                }
+              ]
+            },
+            {
+              "id": "m03-l01-p08-s11",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "double price = double.Parse(Console.ReadLine());\nint shekels = (int)Math.Floor(price);\nint agorot = (int)Math.Round((price - shekels) * 100);\nConsole.WriteLine(shekels + \" \" + agorot);"
+            },
+            {
+              "id": "m03-l01-p08-s12",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m03-l01-p08-s13",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نقرأ السعر بواسطة "
+                    },
+                    {
+                      "text": "double.Parse",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، لأنّ فيه جزءًا عشريًّا."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "الدالّة "
+                    },
+                    {
+                      "text": "Math.Floor",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تعطي 47: أكبر عدد صحيح لا يزيد على السعر. هذه هي الشواقل الكاملة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "الدالّة تعيد قيمة من نوع "
+                    },
+                    {
+                      "text": "double",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". لذلك نكتب "
+                    },
+                    {
+                      "text": "(int)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " قبلها، حتى نستطيع الحفظ في متغيّر من نوع "
+                    },
+                    {
+                      "text": "int",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "نطرح الشواقل من السعر، فيبقى الجزء العشريّ. نضربه في 100 لنحصل على الأغورات."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "الحساب بالأعداد العشريّة ليس دقيقًا تمامًا في الحاسوب، فقد نحصل على عدد قريب جدًّا من 85. التقريب بواسطة "
+                    },
+                    {
+                      "text": "Math.Round",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يعيده إلى 85 بالضبط."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m03-l01-p08-s14",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "جدول المتابعة: القيم بعد كلّ سطر (الشرطة تعني: المتغيّر غير موجود بعد)",
+              "headers": [
+                "line",
+                "price",
+                "shekels",
+                "agorot"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "47.85",
+                  "-",
+                  "-"
+                ],
+                [
+                  "2",
+                  "47.85",
+                  "47",
+                  "-"
+                ],
+                [
+                  "3",
+                  "47.85",
+                  "47",
+                  "85"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m03-l01-p08-s15",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج عند إدخال ⁦47.85⁩"
+            },
+            {
+              "id": "m03-l01-p08-s16",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "47 85"
+            },
+            {
+              "id": "m03-l01-p08-s17",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "أدخل 12.05 ثم أدخل 30. ماذا يُطبع في كلّ مرّة؟ ثم غيّر سطر الطباعة ليظهر معنى كلّ عدد."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m03-l01-p09",
+          "title": "مثال متقدّم",
+          "order": 9,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 18,
+            "printedPage": 18,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m03-l01-p09-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 3 (متقدّم): رمز سرّيّ من ثلاث منازل"
+            },
+            {
+              "id": "m03-l01-p09-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "نقترع رمزًا من ثلاث منازل لا يبدأ بصفر. ثم نعكس ترتيب منازله، ونفحص أنّ الرمز في المجال الصحيح، وأنّ مجموع المنازل لم يتغيّر."
+                }
+              ]
+            },
+            {
+              "id": "m03-l01-p09-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "Random rnd = new Random();\nint code = rnd.Next(100, 1000);\nint hundreds = code / 100;\nint tens = code / 10 % 10;\nint ones = code % 10;\nint mirror = ones * 100 + tens * 10 + hundreds;\nint sum = mirror / 100 + mirror / 10 % 10 + mirror % 10;\nConsole.WriteLine(code >= 100 && code <= 999);\nConsole.WriteLine(sum == hundreds + tens + ones);"
+            },
+            {
+              "id": "m03-l01-p09-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m03-l01-p09-s05",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "ننشئ "
+                    },
+                    {
+                      "text": "rnd",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " مرّة واحدة، ثم نطلب منه عددًا."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "أصغر عدد من ثلاث منازل هو 100، وأكبر عدد هو 999. الحدّ الأعلى في "
+                    },
+                    {
+                      "text": "Next",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " لا يدخل، فنكتب 1000."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "نفصل المنازل الثلاث بواسطة "
+                    },
+                    {
+                      "text": "/",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "%",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ونبني منها العدد المعكوس: الآحاد تصبح مئات."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "الرمز يتغيّر في كلّ تشغيل، فلا نستطيع أن نتوقّعه. لكنّنا نستطيع أن نطبع فحصًا صحيحًا دائمًا."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "السطر الأوّل من المخرَج يفحص المجال. السطر الثاني يفحص أنّ عكس الترتيب لا يغيّر مجموع المنازل."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m03-l01-p09-s06",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m03-l01-p09-s07",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "True\nTrue"
+            },
+            {
+              "id": "m03-l01-p09-s08",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "أضف سطرًا يطبع "
+                },
+                {
+                  "text": "code",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " وسطرًا يطبع "
+                },
+                {
+                  "text": "mirror",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، وشغّل البرنامج عدّة مرّات. ماذا يحدث للعدد المعكوس عندما ينتهي الرمز بالرقم 0؟"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m03-l01-p10",
+          "title": "مثال بمستوى البجروت",
+          "order": 10,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 18,
+            "printedPage": 18,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m03-l01-p10-s01",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذا مثال من إعداد المنصّة، على نمط أسئلة البجروت. ليس سؤالًا رسميًّا."
+                }
+              ]
+            },
+            {
+              "id": "m03-l01-p10-s02",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 4 (بمستوى البجروت): مصعد يتحرّك ثلاث مرّات"
+            },
+            {
+              "id": "m03-l01-p10-s03",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "مصعد يبدأ من الطابق 0. نقرأ ثلاث حركات: العدد الموجب صعود، والعدد السالب نزول. نطبع ثلاث قيم: الطابق الأخير، ومجموع الطوابق التي قطعها المصعد، وأبعد مسافة وصل إليها عن الطابق 0."
+                }
+              ]
+            },
+            {
+              "id": "m03-l01-p10-s04",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int floor = 0, total = 0, far = 0;\nint move = int.Parse(Console.ReadLine());\nfloor += move;\ntotal += Math.Abs(move);\nfar = Math.Max(far, Math.Abs(floor));\nmove = int.Parse(Console.ReadLine());\nfloor += move;\ntotal += Math.Abs(move);\nfar = Math.Max(far, Math.Abs(floor));\nmove = int.Parse(Console.ReadLine());\nfloor += move;\ntotal += Math.Abs(move);\nfar = Math.Max(far, Math.Abs(floor));\nConsole.WriteLine(floor + \",\" + total + \",\" + far);"
+            },
+            {
+              "id": "m03-l01-p10-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m03-l01-p10-s06",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نحتاج إلى ثلاثة متغيّرات، لأنّ السؤال يطلب ثلاث قيم مختلفة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "المتغيّر "
+                    },
+                    {
+                      "text": "floor",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يتغيّر مع إشارة الحركة: الصعود يزيده والنزول ينقصه."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "المتغيّر "
+                    },
+                    {
+                      "text": "total",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يجمع مسافات. المسافة لا تكون سالبة، لذلك نضيف "
+                    },
+                    {
+                      "text": "Math.Abs(move)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "المتغيّر "
+                    },
+                    {
+                      "text": "far",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يحفظ أبعد مسافة حتى الآن. الدالّة "
+                    },
+                    {
+                      "text": "Math.Max",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تقارن القيمة القديمة بالمسافة الجديدة، وتعيد الأكبر."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "الأسطر الأربعة تتكرّر لكلّ حركة. في الوحدة 5 ستتعلّم طريقة أقصر لكتابة هذا التكرار."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m03-l01-p10-s07",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "جدول المتابعة",
+              "headers": [
+                "move",
+                "floor",
+                "total",
+                "far"
+              ],
+              "rows": [
+                [
+                  "4",
+                  "4",
+                  "4",
+                  "4"
+                ],
+                [
+                  "-9",
+                  "-5",
+                  "13",
+                  "5"
+                ],
+                [
+                  "3",
+                  "-2",
+                  "16",
+                  "5"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m03-l01-p10-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج عند إدخال ⁦4⁩ ثم ⁦-9⁩ ثم ⁦3⁩"
+            },
+            {
+              "id": "m03-l01-p10-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "-2,16,5"
+            },
+            {
+              "id": "m03-l01-p10-s10",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "احذف "
+                },
+                {
+                  "text": "Math.Abs",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " من سطر "
+                },
+                {
+                  "text": "total",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في الحركات الثلاث. ماذا يصبح "
+                },
+                {
+                  "text": "total",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "؟ ولماذا يساوي "
+                },
+                {
+                  "text": "floor",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " الآن؟"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2546,6 +3727,39 @@ const m03: ContentModule = {
               ]
             },
             {
+              "id": "m03-l03-p06-b14-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "Random",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " فئة، وليست دالّة: ننشئ منها كائنًا "
+                },
+                {
+                  "text": "rnd",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، ثم نستدعي "
+                },
+                {
+                  "text": "rnd.Next",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
               "id": "m03-l03-p06-solve-q9",
               "type": "code",
               "origin": "teacher-enrichment",
@@ -3072,6 +4286,1739 @@ const m03: ContentModule = {
                 }
               },
               "reviewPageId": "899371-m03-l01-p02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899371-m03-l05",
+      "title": "تدريبات متدرّجة",
+      "order": 5,
+      "pages": [
+        {
+          "id": "899371-m03-l05-p01",
+          "title": "المستوى 1: مبتدئ",
+          "order": 1,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 18,
+            "printedPage": 18,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m03-l05-p01-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 1: صل بين المتناسبين"
+            },
+            {
+              "id": "m03-l05-p01-s02",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "matching",
+                "prompt": "صل كلّ استدعاء بنتيجته.",
+                "left": [
+                  {
+                    "id": "l1",
+                    "text": "⁦Math.Abs(3 - 10)⁩"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "⁦Math.Sqrt(81)⁩"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "⁦Math.Floor(8.95)⁩"
+                  },
+                  {
+                    "id": "l4",
+                    "text": "⁦Math.Pow(2, 4)⁩"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r1",
+                    "text": "16"
+                  },
+                  {
+                    "id": "r2",
+                    "text": "7"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "9"
+                  },
+                  {
+                    "id": "r4",
+                    "text": "8"
+                  }
+                ],
+                "pairs": {
+                  "l1": "r2",
+                  "l2": "r3",
+                  "l3": "r4",
+                  "l4": "r1"
+                },
+                "feedback": {
+                  "incorrectFeedback": "إذا أعطيت ⁦Math.Floor(8.95)⁩ النتيجة 9، فقد قرّبت إلى الأقرب بدل التقريب إلى الأسفل.",
+                  "hints": [
+                    "احسب أوّلًا ما بين القوسين.",
+                    "تذكّر: الدالّة ⁦Floor⁩ تنزل إلى الأسفل، حتى لو كان العدد قريبًا جدًّا من العدد التالي."
+                  ],
+                  "explanation": "ناتج ⁦3 - 10⁩ هو ⁦-7⁩، والقيمة المطلقة 7. الجذر التربيعيّ للعدد 81 هو 9، لأنّ ⁦9 * 9⁩ يساوي 81. الدالّة ⁦Math.Floor(8.95)⁩ تنزل إلى 8. والقوّة تعني ⁦2 * 2 * 2 * 2⁩، أي 16."
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p02"
+            },
+            {
+              "id": "m03-l05-p01-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 2: صحيح أم خطأ؟"
+            },
+            {
+              "id": "m03-l05-p01-s04",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "الدالّتان ⁦Math.Round(6.3)⁩ و ⁦Math.Floor(6.3)⁩ تعطيان النتيجة نفسها.",
+                "answer": true,
+                "feedback": {
+                  "incorrectFeedback": "الدالّتان مختلفتان، لكن هل تختلف النتيجة مع هذا العدد بالذات؟",
+                  "hints": [
+                    "احسب كلّ نتيجة وحدها.",
+                    "ما أقرب عدد صحيح إلى 6.3؟ هل هو تحته أم فوقه؟"
+                  ],
+                  "explanation": "أقرب عدد صحيح إلى 6.3 هو 6، والتقريب إلى الأسفل يعطي 6 أيضًا. يظهر الفرق مع عدد مثل 6.8: الأولى تعطي 7 والثانية تعطي 6."
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p02"
+            },
+            {
+              "id": "m03-l05-p01-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 3: اختر الإجابة"
+            },
+            {
+              "id": "m03-l05-p01-s06",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما أكبر عدد يمكن أن يعيده ⁦rnd.Next(10, 20)⁩؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "18"
+                  },
+                  {
+                    "id": "b",
+                    "text": "10"
+                  },
+                  {
+                    "id": "c",
+                    "text": "20"
+                  },
+                  {
+                    "id": "d",
+                    "text": "19",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "راجع: أيّ حدّ لا يدخل في ⁦Next⁩؟",
+                  "hints": [
+                    "أحد الحدّين يدخل في المجال، والحدّ الآخر لا يدخل.",
+                    "تذكّر حجر النرد: كتبنا ⁦rnd.Next(1, 7)⁩ لنحصل على 6 أعداد."
+                  ],
+                  "explanation": "الحدّ الأدنى 10 يدخل، والحدّ الأعلى 20 لا يدخل. لذلك الأعداد الممكنة هي من 10 حتى 19. العدد 10 هو أصغر عدد، لا أكبر عدد."
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p03"
+            },
+            {
+              "id": "m03-l05-p01-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 4: ما المخرَج؟"
+            },
+            {
+              "id": "m03-l05-p01-s08",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "double x = Math.Sqrt(49);\nConsole.WriteLine(x + Math.Min(2, 5));"
+            },
+            {
+              "id": "m03-l05-p01-s09",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦51⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦14⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦12⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦9⁩",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "احسب كلّ دالّة وحدها، واكتب نتيجتها فوقها، ثم اجمع.",
+                  "hints": [
+                    "ما قيمة ⁦x⁩ بعد السطر الأوّل؟",
+                    "الدالّة ⁦Min⁩ تعيد عددًا واحدًا من العددين. أيّهما؟"
+                  ],
+                  "explanation": "الجذر التربيعيّ للعدد 49 هو 7. و ⁦Math.Min(2, 5)⁩ تعيد الأصغر، أي 2. المجموع 9. من كتب 12 استعمل الأكبر بدل الأصغر، ومن كتب 51 نسي الجذر."
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p02"
+            }
+          ]
+        },
+        {
+          "id": "899371-m03-l05-p02",
+          "title": "المستوى 2: متوسّط",
+          "order": 2,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 18,
+            "printedPage": 18,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m03-l05-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 5: أكمل الكود"
+            },
+            {
+              "id": "m03-l05-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "Random rnd = new Random();\nint speed = rnd.Next(50, ____);"
+            },
+            {
+              "id": "m03-l05-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "نريد عددًا عشوائيًّا من 50 حتى 80، والعددان 50 و 80 ممكنان. ما الذي يُكتب مكان ⁦____⁩؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "79"
+                  },
+                  {
+                    "id": "b",
+                    "text": "80"
+                  },
+                  {
+                    "id": "c",
+                    "text": "81",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "31"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "العدد الثاني في ⁦Next⁩ ليس أكبر عدد يظهر، وليس كم عددًا يوجد في المجال.",
+                  "hints": [
+                    "ما أكبر عدد نريد أن يظهر؟",
+                    "العدد الثاني بين القوسين لا يظهر أبدًا. فما العدد الذي بعد أكبر عدد نريده؟"
+                  ],
+                  "explanation": "الحدّ الأعلى لا يدخل. حتى يظهر 80 يجب أن نكتب العدد الذي بعده: 81. لو كتبنا 80 لكان أكبر عدد 79. أمّا 31 فهو كم عددًا يوجد في المجال، وليس الحدّ الأعلى."
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p07"
+            },
+            {
+              "id": "m03-l05-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 6: جدول متابعة"
+            },
+            {
+              "id": "m03-l05-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "أكمل جدول المتابعة. كلّ صفّ يصف القيم بعد تنفيذ السطر المرقّم."
+                }
+              ]
+            },
+            {
+              "id": "m03-l05-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "double a = 20, b = 3;\na = Math.Sqrt(a + 5);             // 1\nb = Math.Pow(b, 2) - a * 2;       // 2\na = Math.Max(a, Math.Abs(b));     // 3\nb = Math.Floor(a / 2) + b;        // 4"
+            },
+            {
+              "id": "m03-l05-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "practice-table",
+              "studyEligible": false,
+              "headers": [
+                "line",
+                "a",
+                "b"
+              ],
+              "rows": [
+                [
+                  "1",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "5",
+                      "25",
+                      "4"
+                    ],
+                    "key": "5"
+                  },
+                  "3"
+                ],
+                [
+                  "2",
+                  "5",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "-1",
+                      "1",
+                      "-4"
+                    ],
+                    "key": "-1"
+                  }
+                ],
+                [
+                  "3",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "5",
+                      "1",
+                      "-1"
+                    ],
+                    "key": "5"
+                  },
+                  "-1"
+                ],
+                [
+                  "4",
+                  "5",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "1",
+                      "2",
+                      "1.5"
+                    ],
+                    "key": "1"
+                  }
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m03-l05-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 7: اكتشف الخطأ"
+            },
+            {
+              "id": "m03-l05-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "double area = 30;               // 1\ndouble side = Math.Sqrt(area);  // 2\nside = Math.Round(side);        // 3\nConsole.WriteLine(side);        // 4"
+            },
+            {
+              "id": "m03-l05-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أراد رامي أن يطبع ضلع مربّع مساحته 30، مقرّبًا إلى منزلتين عشريّتين. النتيجة المطلوبة 5.48، لكنّ البرنامج طبع 5. في أيّ سطر الخطأ؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "في السطر 1: يجب أن يكون النوع ⁦int⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "في السطر 3: يجب كتابة ⁦Math.Round(side, 2)⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "في السطر 4: يجب كتابة ⁦Math.Floor(side)⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "في السطر 2: يجب كتابة ⁦Math.Pow(area, 2)⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "حساب الجذر صحيح. ابحث عن السطر الذي يحذف الجزء العشريّ.",
+                  "hints": [
+                    "اكتب قيمة ⁦side⁩ بعد السطر 2 وبعد السطر 3.",
+                    "أين ضاع الجزء العشريّ؟ وكيف نقول للحاسوب كم منزلة نريد؟"
+                  ],
+                  "explanation": "بعد السطر 2 تكون قيمة ⁦side⁩ هي 5.477 تقريبًا. السطر 3 يقرّبها إلى أقرب عدد صحيح، فيضيع الجزء العشريّ. نكتب 2 بعد الفاصلة، فنحصل على 5.48. الدالّة ⁦Math.Pow⁩ تربّع ولا تحسب الجذر، و ⁦Math.Floor⁩ تحذف الجزء العشريّ أيضًا."
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p05"
+            },
+            {
+              "id": "m03-l05-p02-s11",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 8: رتّب الأسطر"
+            },
+            {
+              "id": "m03-l05-p02-s12",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "ordering",
+                "prompt": "رتّب الأسطر: نقرأ مساحة غرفة مربّعة الشكل، ونطبع محيطها مقرّبًا إلى منزلة عشريّة واحدة.",
+                "items": [
+                  {
+                    "id": "s1",
+                    "text": "⁦perimeter = Math.Round(perimeter, 1);⁩"
+                  },
+                  {
+                    "id": "s2",
+                    "text": "⁦double side = Math.Sqrt(area);⁩"
+                  },
+                  {
+                    "id": "s3",
+                    "text": "⁦double area = double.Parse(Console.ReadLine());⁩"
+                  },
+                  {
+                    "id": "s4",
+                    "text": "⁦double perimeter = 4 * side;⁩"
+                  },
+                  {
+                    "id": "s5",
+                    "text": "⁦Console.WriteLine(perimeter);⁩"
+                  }
+                ],
+                "order": [
+                  "s3",
+                  "s2",
+                  "s4",
+                  "s1",
+                  "s5"
+                ],
+                "feedback": {
+                  "incorrectFeedback": "لكلّ سطر اسأل: أيّ متغيّر يستعمل؟ وأين عُرّف هذا المتغيّر؟",
+                  "hints": [
+                    "ماذا نعرف في البداية؟ وماذا نحتاج لنحسب المحيط؟",
+                    "لا نستطيع استعمال متغيّر قبل السطر الذي يعرّفه، والتقريب يأتي قبل الطباعة مباشرةً."
+                  ],
+                  "explanation": "نقرأ المساحة، ثم نجد الضلع بالجذر، ثم نضرب في 4. نقرّب في النهاية فقط، ثم نطبع. لو قرّبنا الضلع أوّلًا لتغيّرت النتيجة."
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p05"
+            }
+          ]
+        },
+        {
+          "id": "899371-m03-l05-p03",
+          "title": "المستوى 3: متقدّم",
+          "order": 3,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 18,
+            "printedPage": 18,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m03-l05-p03-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 9: ما المخرَج؟"
+            },
+            {
+              "id": "m03-l05-p03-s02",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "Console.WriteLine(Math.Floor(-3.2) + \" \" + Math.Round(-3.2));"
+            },
+            {
+              "id": "m03-l05-p03-s03",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "العدد سالب. ماذا يطبع المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦-4 -4⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦-3 -3⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦-4 -3⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦-3 -4⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "مع الأعداد السالبة، «إلى الأسفل» يعني نحو العدد الأصغر.",
+                  "hints": [
+                    "ارسم خطّ أعداد، وضع عليه ⁦-3.2⁩ بين ⁦-4⁩ و ⁦-3⁩.",
+                    "الدالّة ⁦Floor⁩ تتحرّك دائمًا إلى اليسار على خطّ الأعداد، نحو العدد الأصغر."
+                  ],
+                  "explanation": "الدالّة ⁦Math.Floor⁩ تعطي أكبر عدد صحيح لا يزيد على العدد، وهو ⁦-4⁩، لأنّ ⁦-3⁩ أكبر من ⁦-3.2⁩. أمّا ⁦Math.Round⁩ فتعطي أقرب عدد صحيح، وهو ⁦-3⁩. إذن ⁦Floor⁩ لا تحذف الجزء العشريّ فقط: هذا يصحّ مع الأعداد الموجبة وحدها."
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p02"
+            },
+            {
+              "id": "m03-l05-p03-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 10: أصلح الكود"
+            },
+            {
+              "id": "m03-l05-p03-s05",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "Random rnd = new Random();\nint num = rnd.Next(2, 21);"
+            },
+            {
+              "id": "m03-l05-p03-s06",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "نريد عددًا عشوائيًّا زوجيًّا من 2 حتى 20، والعددان 2 و 20 ممكنان. الكود التالي يعطي أحيانًا عددًا فرديًّا. أيّ سطر نكتب مكان السطر الثاني؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦int num = rnd.Next(1, 11) * 2;⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦int num = rnd.Next(2, 21) / 2;⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦int num = rnd.Next(2, 21) * 2;⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦int num = rnd.Next(1, 10) * 2;⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "احسب أصغر نتيجة وأكبر نتيجة لكلّ خيار، ثم قارنهما بالمطلوب.",
+                  "hints": [
+                    "كلّ عدد زوجيّ هو عدد صحيح مضروب في 2.",
+                    "ما أصغر عدد نضربه في 2 لنحصل على 2؟ وما أكبر عدد نضربه في 2 لنحصل على 20؟"
+                  ],
+                  "explanation": "نقترع عددًا من 1 حتى 10 ثم نضربه في 2، فنحصل على 2، 4، 6 حتى 20. مع ⁦rnd.Next(2, 21) * 2⁩ نصل إلى 40. ومع ⁦rnd.Next(1, 10) * 2⁩ لا يظهر 20. والقسمة على 2 تعطي أعدادًا من 1 حتى 10، وبعضها فرديّ."
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p07"
+            },
+            {
+              "id": "m03-l05-p03-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 11: اكتب برنامجًا"
+            },
+            {
+              "id": "m03-l05-p03-s08",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "خزّان ماء على شكل أسطوانة: نصف قطره 1.2 متر وارتفاعه 2.5 متر. حجم الأسطوانة هو ⁦Math.PI * r * r * h⁩ بالمتر المكعّب، وفي كلّ متر مكعّب 1000 لتر. اكتب برنامجًا يطبع عدد اللترات الكاملة، بلا الجزء العشريّ. ما العدد الذي طبعه؟",
+                "answer": "11309",
+                "feedback": {
+                  "incorrectFeedback": "إذا حصلت على 11310، فقد قرّبت إلى الأقرب. وإذا حصلت على 11303 أو 11304، فقد كتبت 3.14 بدل ⁦Math.PI⁩.",
+                  "hints": [
+                    "احسب الحجم أوّلًا في متغيّر من نوع ⁦double⁩، ثم حوّله إلى لترات.",
+                    "«لترات كاملة» تعني أن لا نقرّب إلى الأعلى. أيّ دالّة تنزل إلى الأسفل؟"
+                  ],
+                  "explanation": "الحجم مضروبًا في 1000 هو 11309.73 تقريبًا. اللتر الأخير ليس كاملًا، لذلك نستعمل ⁦Math.Floor⁩ فنحصل على 11309.\n\n### الحل المقترح: برنامج كامل\nنحسب الحجم، ثم نضرب في 1000، ثم نقرّب إلى الأسفل.\n```csharp\ndouble r = 1.2, h = 2.5;\ndouble volume = Math.PI * r * r * h;\ndouble liters = Math.Floor(volume * 1000);\nConsole.WriteLine(liters);\n```"
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p06"
+            }
+          ]
+        },
+        {
+          "id": "899371-m03-l05-p04",
+          "title": "المستوى 4: بمستوى البجروت",
+          "order": 4,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 18,
+            "printedPage": 18,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m03-l05-p04-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 12: ما المخرَج؟"
+            },
+            {
+              "id": "m03-l05-p04-s02",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int x = 12, y = -7, z = 4;\nx = Math.Max(x + y, z);\ny = Math.Abs(y) - x;\nz = Math.Min(z * y, x * 2);\nConsole.WriteLine(x + \",\" + y + \",\" + z);"
+            },
+            {
+              "id": "m03-l05-p04-s03",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "تابع المقطع في جدول متابعة. ماذا يطبع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦5,2,10⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦5,-5,-20⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦4,3,8⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦5,2,8⁩",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "بعد كلّ سطر اشطب القيمة القديمة، واستعمل القيمة الجديدة فقط.",
+                  "hints": [
+                    "ابنِ جدولًا أعمدته ⁦x⁩ و ⁦y⁩ و ⁦z⁩، واكتب صفًّا بعد كلّ سطر.",
+                    "في السطر الثالث، هل قيمة ⁦x⁩ ما زالت 12؟"
+                  ],
+                  "explanation": "السطر الثاني يقارن ⁦12 + (-7)⁩، أي 5، بالعدد 4، فيصبح ⁦x⁩ مساويًا 5. ثم يصبح ⁦y⁩ مساويًا ⁦7 - 5⁩، أي 2. ثم نقارن ⁦4 * 2⁩ بـ ⁦5 * 2⁩، والأصغر هو 8. من كتب ⁦5,2,10⁩ أخذ الأكبر في السطر الأخير. ومن كتب ⁦4,3,8⁩ أخذ الأصغر في السطر الثاني. ومن كتب ⁦5,-5,-20⁩ استعمل القيمة القديمة 12."
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p02"
+            },
+            {
+              "id": "m03-l05-p04-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 13: اختر الإجابة"
+            },
+            {
+              "id": "m03-l05-p04-s05",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nint s = a + b;\nint d = Math.Abs(a - b);\nConsole.WriteLine((s + d) / 2);"
+            },
+            {
+              "id": "m03-l05-p04-s06",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "المستخدم يُدخل عددين صحيحين. ما هدف المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "يطبع العدد الأصغر من العددين"
+                  },
+                  {
+                    "id": "b",
+                    "text": "يطبع معدّل العددين"
+                  },
+                  {
+                    "id": "c",
+                    "text": "يطبع العدد الأكبر من العددين",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "يطبع الفرق بين العددين"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "لا تكتفِ بقراءة الأسماء. ضع عددين حقيقيّين واحسب ما يُطبع.",
+                  "hints": [
+                    "جرّب العددين 3 و 9، ثم جرّب 9 و 3.",
+                    "قارن العدد المطبوع بالعددين اللذين أدخلتهما."
+                  ],
+                  "explanation": "للعددين 3 و 9: المجموع 12 والفرق 6، فيُطبع ⁦18 / 2⁩، أي 9. وللعددين 9 و 3 يُطبع 9 أيضًا. إذا أضفنا الفرق إلى المجموع، نحصل على ضعف العدد الأكبر. المعدّل هنا 6 والفرق 6 والأصغر 3، وكلّها لا تساوي المطبوع."
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p02"
+            },
+            {
+              "id": "m03-l05-p04-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 14: اكتب برنامجًا"
+            },
+            {
+              "id": "m03-l05-p04-s08",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "المربّع الكامل هو عدد مثل 25 أو 36، جذره عدد صحيح. اكتب برنامجًا يحسب بُعد عدد ⁦n⁩ عن أقرب مربّع كامل إليه. مثلًا: للعدد 30 يُطبع 5، لأنّ 30 يبعد 5 عن 25 ويبعد 6 عن 36. شغّل البرنامج للعدد 5000. ما العدد الذي طبعه؟",
+                "answer": "41",
+                "feedback": {
+                  "incorrectFeedback": "إذا حصلت على 100، فقد فحصت المربّع الذي قبل العدد فقط.",
+                  "hints": [
+                    "جد أوّلًا المربّع الكامل الذي قبل العدد: احسب الجذر وقرّبه إلى الأسفل، ثم ربّع النتيجة.",
+                    "المربّع الذي بعده نحصل عليه من الجذر الصحيح التالي. احسب البعدين، ثم خذ الأصغر بواسطة دالّة من ⁦Math⁩."
+                  ],
+                  "explanation": "الجذر التربيعيّ للعدد 5000 هو 70.7 تقريبًا، فالجذر الصحيح هو 70. المربّع الذي قبل العدد هو 4900 ويبعد 100. المربّع الذي بعده هو ⁦71 * 71⁩، أي 5041، ويبعد 41. الأصغر هو 41.\n\n### الحل المقترح: برنامج كامل\nجذران صحيحان متتاليان، وبعدان، ثم الأصغر بينهما.\n```csharp\ndouble n = 5000;\ndouble root = Math.Floor(Math.Sqrt(n));\ndouble before = n - Math.Pow(root, 2);\ndouble after = Math.Pow(root + 1, 2) - n;\nConsole.WriteLine(Math.Min(before, after));\n```"
+                }
+              },
+              "reviewPageId": "899371-m03-l01-p02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899371-m03-l06",
+      "title": "مراجعة الوحدة",
+      "order": 6,
+      "pages": [
+        {
+          "id": "899371-m03-l06-p01",
+          "title": "أخطاء شائعة",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 18,
+            "printedPage": 18,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m03-l06-p01-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 1: حفظ القوّة في متغيّر من نوع ⁦int⁩"
+            },
+            {
+              "id": "m03-l06-p01-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int area = Math.Pow(6, 2);\nConsole.WriteLine(area);"
+            },
+            {
+              "id": "m03-l06-p01-s04",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " لا يعمل البرنامج. الدالّة "
+                },
+                {
+                  "text": "Math.Pow",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تعيد قيمة من نوع "
+                },
+                {
+                  "text": "double",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، والمترجم لا يحوّلها وحده إلى "
+                },
+                {
+                  "text": "int",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s05",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "double area = Math.Pow(6, 2);\nConsole.WriteLine(area);"
+            },
+            {
+              "id": "m03-l06-p01-s07",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " الدوالّ "
+                },
+                {
+                  "text": "Math.Pow",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "Math.Sqrt",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "Math.Round",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "Math.Floor",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تعيد "
+                },
+                {
+                  "text": "double",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " عندما نعطيها عددًا عشريًّا. احفظ النتيجة في "
+                },
+                {
+                  "text": "double",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، أو اكتب "
+                },
+                {
+                  "text": "(int)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " قبلها."
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 2: نسيان أنّ الحدّ الأعلى لا يدخل"
+            },
+            {
+              "id": "m03-l06-p01-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s10",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "Random rnd = new Random();\nint dice = rnd.Next(1, 6);\nConsole.WriteLine(dice <= 5);"
+            },
+            {
+              "id": "m03-l06-p01-s11",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " أردنا حجر نرد، لكنّ المخرَج "
+                },
+                {
+                  "text": "True",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في كلّ تشغيل. العدد 6 لا يظهر أبدًا."
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s12",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s13",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "Random rnd = new Random();\nint dice = rnd.Next(1, 7);\nConsole.WriteLine(dice >= 1 && dice <= 6);"
+            },
+            {
+              "id": "m03-l06-p01-s14",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " في "
+                },
+                {
+                  "text": "rnd.Next(a, b)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " أكبر عدد ممكن هو "
+                },
+                {
+                  "text": "b - 1",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". اكتب أكبر عدد تريده، ثم أضف إليه 1."
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s15",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 3: العلامة ⁦^⁩ ليست قوّة"
+            },
+            {
+              "id": "m03-l06-p01-s16",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s17",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "Console.WriteLine(3 ^ 2);"
+            },
+            {
+              "id": "m03-l06-p01-s18",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " في الرياضيات نكتب "
+                },
+                {
+                  "text": "3^2",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " ونقصد 9. في "
+                },
+                {
+                  "text": "C#",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " لهذه العلامة معنى آخر، فيُطبع 1. المترجم لا يعطي خطأ."
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s19",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s20",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "Console.WriteLine(Math.Pow(3, 2));"
+            },
+            {
+              "id": "m03-l06-p01-s21",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " للقوّة نستعمل "
+                },
+                {
+                  "text": "Math.Pow",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". وللتربيع يمكن أن نكتب أيضًا "
+                },
+                {
+                  "text": "x * x",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s22",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 4: استدعاء الدالّة بلا حفظ النتيجة"
+            },
+            {
+              "id": "m03-l06-p01-s23",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s24",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "double x = 64;\nMath.Sqrt(x);\nConsole.WriteLine(x);"
+            },
+            {
+              "id": "m03-l06-p01-s25",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " حُسب الجذر ثم ضاع، لأنّنا لم نحفظه. قيمة "
+                },
+                {
+                  "text": "x",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " لم تتغيّر."
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s26",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s27",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "double x = 64;\nx = Math.Sqrt(x);\nConsole.WriteLine(x);"
+            },
+            {
+              "id": "m03-l06-p01-s28",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " الدالّة تعيد نتيجة، ولا تغيّر المتغيّر الذي بين القوسين. احفظ النتيجة أو اطبعها."
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s29",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 5: توقّع أنّ النصف يُقرَّب دائمًا إلى الأعلى"
+            },
+            {
+              "id": "m03-l06-p01-s30",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s31",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "Console.WriteLine(Math.Round(2.5) + \" \" + Math.Round(3.5));"
+            },
+            {
+              "id": "m03-l06-p01-s32",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " يتوقّع كثيرون "
+                },
+                {
+                  "text": "3 4",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". لكنّ "
+                },
+                {
+                  "text": "Math.Round",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تقرّب النصف بالضبط إلى العدد الزوجيّ الأقرب."
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s33",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p01-s34",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "Console.WriteLine(Math.Floor(2.5 + 0.5) + \" \" + Math.Floor(3.5 + 0.5));"
+            },
+            {
+              "id": "m03-l06-p01-s35",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " هذا يحدث فقط عندما يكون العدد في المنتصف بالضبط. لتقريب عدد موجب كما في المدرسة، أضف 0.5 ثم استعمل "
+                },
+                {
+                  "text": "Math.Floor",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m03-l06-p02",
+          "title": "خلاصة الوحدة",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 18,
+            "printedPage": 18,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m03-l06-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "summary",
+              "title": "الأفكار الأساسية",
+              "spans": [
+                {
+                  "text": "هذه أهمّ أفكار الوحدة. إذا كانت فكرة منها غير واضحة، فارجع إلى صفحتها في درس الملخّص."
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "checklist",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نكتب اسم المكتبة، ثم نقطة، ثم اسم الدالّة: "
+                    },
+                    {
+                      "text": "Math.Sqrt(x)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "الدالّة تعيد نتيجة. يجب أن نحفظ النتيجة أو نطبعها."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "الدالّتان "
+                    },
+                    {
+                      "text": "Math.Pow",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "Math.Sqrt",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تعيدان دائمًا "
+                    },
+                    {
+                      "text": "double",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "الدالّة "
+                    },
+                    {
+                      "text": "Math.Round(x)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تقرّب إلى أقرب عدد صحيح، و "
+                    },
+                    {
+                      "text": "Math.Round(x, 2)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تقرّب إلى منزلتين عشريّتين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "الدالّة "
+                    },
+                    {
+                      "text": "Math.Floor",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تقرّب إلى الأسفل. مع عدد سالب مثل "
+                    },
+                    {
+                      "text": "-3.2",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تعطي "
+                    },
+                    {
+                      "text": "-4",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "الأمر "
+                    },
+                    {
+                      "text": "rnd.Next(a, b)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يعيد عددًا صحيحًا من "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " حتى "
+                    },
+                    {
+                      "text": "b - 1",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i7",
+                  "text": [
+                    {
+                      "text": "البرنامج الذي فيه "
+                    },
+                    {
+                      "text": "Random",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " قد يعطي قيمة مختلفة في كلّ تشغيل، لكنّ المجال معروف."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "المصطلحات"
+            },
+            {
+              "id": "m03-l06-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "headers": [
+                "المصطلح",
+                "في الكود أو بالإنجليزية",
+                "المعنى"
+              ],
+              "rows": [
+                [
+                  "قيمة مطلقة",
+                  "Math.Abs(x)",
+                  "العدد بلا إشارة سالبة"
+                ],
+                [
+                  "قوّة",
+                  "Math.Pow(x, n)",
+                  "ضرب العدد في نفسه عدّة مرّات، والنتيجة ⁦double⁩"
+                ],
+                [
+                  "جذر تربيعيّ",
+                  "Math.Sqrt(x)",
+                  "العدد الذي إذا ربّعناه نحصل على ⁦x⁩"
+                ],
+                [
+                  "تقريب",
+                  "Math.Round(x, 2)",
+                  "أقرب عدد فيه منزلتان عشريّتان"
+                ],
+                [
+                  "تقريب إلى الأسفل",
+                  "Math.Floor(x)",
+                  "أكبر عدد صحيح لا يزيد على ⁦x⁩"
+                ],
+                [
+                  "مولّد أعداد عشوائيّة",
+                  "new Random()",
+                  "كائن نطلب منه أعدادًا عشوائيّة"
+                ],
+                [
+                  "اقتراع عدد في مجال",
+                  "rnd.Next(a, b)",
+                  "الحدّ الأدنى يدخل، والحدّ الأعلى لا يدخل"
+                ]
+              ],
+              "columnDirs": [
+                "rtl",
+                "ltr",
+                "rtl"
+              ]
+            },
+            {
+              "id": "m03-l06-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "نصائح لكتابة الحل"
+            },
+            {
+              "id": "m03-l06-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "قبل "
+                    },
+                    {
+                      "text": "Next",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " اكتب على ورقة: ما أصغر عدد؟ وما أكبر عدد؟ ثم أضف 1 إلى الأكبر."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "إذا كان التعبير طويلًا، فاحسبه على مراحل في عدّة متغيّرات. هكذا تجد الخطأ بسهولة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "قرّب في النهاية فقط، عند الطباعة. التقريب في منتصف الحساب يغيّر النتيجة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "عدّ الأقواس: لكلّ قوس مفتوح يجب أن يكون قوس مغلق."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+            },
+            {
+              "id": "m03-l06-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                }
+              ]
+            },
+            {
+              "id": "m03-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "بجروت صيف 2025، السؤال 1:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " متابعة "
+                    },
+                    {
+                      "text": "Math.Max",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " في جدول متابعة"
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "نموذج تدريب 1: مصفوفات، نصوص وفئات، السؤال 2:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " الفرق المطلق بين عددين"
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "بجروت صيف 2024، السؤال 3:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " اقتراع أعداد بواسطة "
+                    },
+                    {
+                      "text": "Random",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " في مجال معيّن"
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "نموذج امتحان (דוגמה)، السؤال 6:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " اقتراع عددين في مجال يشمل الحدّين، وفصل أرقام عدد"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

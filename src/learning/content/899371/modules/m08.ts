@@ -43,6 +43,372 @@ const m08: ContentModule = {
               "title": "الفصل 8 – النصوص (Strings)"
             }
           ]
+        },
+        {
+          "id": "899371-m08-l00-p02",
+          "title": "قبل أن تبدأ الوحدة",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 84,
+            "printedPage": 84,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m08-l00-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "ماذا ستتعلّم؟"
+            },
+            {
+              "id": "m08-l00-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "checklist",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "أن تعرف طول النصّ بـ "
+                    },
+                    {
+                      "text": "Length",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، وأن تصل إلى رمز واحد بـ "
+                    },
+                    {
+                      "text": "s[i]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "أن تمرّ على كلّ رموز النصّ بحلقة "
+                    },
+                    {
+                      "text": "for",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، من المؤشّر 0 حتى "
+                    },
+                    {
+                      "text": "Length - 1",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "أن تبحث في النصّ بـ "
+                    },
+                    {
+                      "text": "IndexOf",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " وتقتطع جزءًا منه بـ "
+                    },
+                    {
+                      "text": "Substring",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "أن تبني نصًّا جديدًا رمزًا بعد رمز، ابتداءً من نصّ فارغ."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "أن تفحص نوع الرمز: حرف كبير، أو حرف صغير، أو رقم."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "أن تكتب عمليّة تستقبل نصًّا وتعيد نتيجة: عددًا أو "
+                    },
+                    {
+                      "text": "bool",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " أو نصًّا."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m08-l00-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "ماذا تحتاج قبلها؟"
+            },
+            {
+              "id": "m08-l00-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "حلقة "
+                    },
+                    {
+                      "text": "for",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بعدّاد يبدأ من 0. راجع صفحة «ما هي حلقة التكرار for؟» في الوحدة 5."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "شرط مركّب بـ "
+                    },
+                    {
+                      "text": "&&",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "||",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". راجع صفحة «الشروط المركّبة» في الوحدة 4."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "عمليّة تستقبل بارامترات وتعيد قيمة بـ "
+                    },
+                    {
+                      "text": "return",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". راجع صفحة «كيف نكتب عملية؟» في الوحدة 7."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m08-l00-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال من الحياة: عربات القطار"
+            },
+            {
+              "id": "m08-l00-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تخيّل قطارًا في كلّ عربة منه راكب واحد. العربات مرقّمة من 0. كلمة "
+                },
+                {
+                  "text": "cat",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " هي قطار من 3 عربات: "
+                },
+                {
+                  "text": "c",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في العربة 0، و "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في العربة 1، و "
+                },
+                {
+                  "text": "t",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في العربة 2. رقم العربة هو المؤشّر، والراكب هو الرمز. عدد العربات هو "
+                },
+                {
+                  "text": "Length",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، أي 3. لكنّ رقم آخر عربة هو 2، لأنّ العدّ بدأ من 0. إذا طلبت العربة رقم 3 فلن تجدها."
+                }
+              ]
+            },
+            {
+              "id": "m08-l00-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "هل أنت جاهز؟"
+            },
+            {
+              "id": "m08-l00-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "سؤالان قصيران. إذا أخطأت فيهما، فارجع إلى الصفحة المذكورة قبل أن تبدأ."
+                }
+              ]
+            },
+            {
+              "id": "m08-l00-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "for (int i = 4; i >= 0; i -= 2)\n    Console.Write(i);\nConsole.WriteLine();"
+            },
+            {
+              "id": "m08-l00-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦024⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦420⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦42⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦43210⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "انتبه إلى التحديث ⁦i -= 2⁩، وإلى آخر قيمة تحقّق الشرط.",
+                  "hints": [
+                    "ما أوّل قيمة للعدّاد؟ وبكم ينقص كلّ مرّة؟",
+                    "افحص القيمة 0: هل تحقّق ⁦i >= 0⁩؟"
+                  ],
+                  "explanation": "يبدأ ⁦i⁩ من 4 وينقص 2 في كلّ دورة: 4، ثم 2، ثم 0. القيمة 0 تدخل الحلقة بسبب علامة المساواة في ⁦>=⁩. بعدها يصبح ⁦i⁩ سالبًا فتتوقّف الحلقة."
+                }
+              },
+              "reviewPageId": "899371-m05-l01-p02"
+            },
+            {
+              "id": "m08-l00-p02-s11",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static bool InRange(int x, int low, int high)\n{\n    return x >= low && x <= high;\n}\nstatic void Main()\n{\n    Console.WriteLine(InRange(9, 3, 8));\n}"
+            },
+            {
+              "id": "m08-l00-p02-s12",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع البرنامج؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦True⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦9⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦False⁩",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "افحص كلّ جزء من الشرط وحده، ثم اجمع الجزأين.",
+                  "hints": [
+                    "ضع القيم مكان البارامترات: ⁦x⁩ هو 9، و ⁦low⁩ هو 3، و ⁦high⁩ هو 8.",
+                    "مع ⁦&&⁩ يجب أن يتحقّق الجزءان معًا."
+                  ],
+                  "explanation": "الجزء الأوّل ⁦9 >= 3⁩ صحيح، لكنّ الجزء الثاني ⁦9 <= 8⁩ غير صحيح. مع ⁦&&⁩ يكفي جزء واحد غير صحيح لتكون النتيجة ⁦False⁩. ولا يُطبع 9، لأنّ العمليّة تعيد ⁦bool⁩."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p02"
+            }
+          ]
         }
       ]
     },
@@ -474,6 +840,34 @@ const m08: ContentModule = {
               "language": "csharp",
               "dir": "ltr",
               "code": "string a = \"hi\";\nstring b = \"hi\";\nConsole.WriteLine(a.Equals(b)); // true"
+            },
+            {
+              "id": "m08-l01-p02-b17-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "عند الطباعة يظهر "
+                },
+                {
+                  "text": "True",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " بحرف كبير. في الكود نكتب "
+                },
+                {
+                  "text": "true",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " بحرف صغير."
+                }
+              ]
             },
             {
               "id": "m08-l01-p02-b18",
@@ -2119,7 +2513,15 @@ const m08: ContentModule = {
                       "dir": "ltr"
                     },
                     {
-                      "text": "، والحرف الأوسط v يقارَن بنفسه."
+                      "text": "، والحرف الأوسط "
+                    },
+                    {
+                      "text": "v",
+                      "style": "code",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " لا يُقارَن، لأنّ الحلقة تتوقّف قبله."
                     }
                   ]
                 },
@@ -2437,6 +2839,974 @@ const m08: ContentModule = {
               "explanation": "s[i] حرف char، ويقارن بحرف بين علامتين مفردتين مثل 'a'."
             }
           ]
+        },
+        {
+          "id": "899371-m08-l01-p10",
+          "title": "مثال بسيط ومثال متوسّط",
+          "order": 10,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 84,
+            "printedPage": 84,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m08-l01-p10-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 1 (مبتدئ): الحرفان الأوّلان من الاسم"
+            },
+            {
+              "id": "m08-l01-p10-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "عندنا اسم شخصيّ واسم عائلة. نطبع الحرف الأوّل من كلّ منهما وبعده نقطة، ثم نطبع مجموع طولي الاسمين."
+                }
+              ]
+            },
+            {
+              "id": "m08-l01-p10-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string first = \"Salma\";\nstring last = \"Haddad\";\nConsole.WriteLine(first[0] + \".\" + last[0] + \".\");\nConsole.WriteLine(first.Length + last.Length);"
+            },
+            {
+              "id": "m08-l01-p10-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m08-l01-p10-s05",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نكتب النصّ بين علامتين مزدوجتين، مثل "
+                    },
+                    {
+                      "text": "\"Salma\"",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "المؤشّر 0 هو مكان الرمز الأوّل، لذلك "
+                    },
+                    {
+                      "text": "first[0]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هو "
+                    },
+                    {
+                      "text": "S",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "last[0]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هو "
+                    },
+                    {
+                      "text": "H",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "بين الرمزين نصّ هو "
+                    },
+                    {
+                      "text": "\".\"",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، فيقوم العامل "
+                    },
+                    {
+                      "text": "+",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بالربط، لا بالجمع."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "الطول عدد صحيح. لذلك في "
+                    },
+                    {
+                      "text": "first.Length + last.Length",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يجمع العامل "
+                    },
+                    {
+                      "text": "+",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " عددين: 5 و 6."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m08-l01-p10-s06",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m08-l01-p10-s07",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "S.H.\n11"
+            },
+            {
+              "id": "m08-l01-p10-s08",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "اطبع الحرف الأخير من كلّ اسم بدل الحرف الأوّل. استعمل "
+                },
+                {
+                  "text": "first.Length - 1",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، ولا تكتب العدد 4."
+                }
+              ]
+            },
+            {
+              "id": "m08-l01-p10-s09",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 2 (متوسّط): تقسيم عنوان إلى جزأين"
+            },
+            {
+              "id": "m08-l01-p10-s10",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "نقرأ عنوانًا فيه الرمز "
+                },
+                {
+                  "text": "@",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " مرّة واحدة. نطبع الجزء الذي قبله بأحرف كبيرة، ثم الجزء الذي بعده."
+                }
+              ]
+            },
+            {
+              "id": "m08-l01-p10-s11",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = Console.ReadLine();\nint at = s.IndexOf('@');\nstring user = s.Substring(0, at);\nstring site = s.Substring(at + 1, s.Length - at - 1);\nConsole.WriteLine(user.ToUpper());\nConsole.WriteLine(site);"
+            },
+            {
+              "id": "m08-l01-p10-s12",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m08-l01-p10-s13",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "العنوان يتغيّر من مستخدم إلى آخر، فلا نعرف مكان "
+                    },
+                    {
+                      "text": "@",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " مسبقًا. لذلك نبحث عنه بـ "
+                    },
+                    {
+                      "text": "IndexOf",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "الجزء الأوّل يبدأ من المؤشّر 0. قبل المؤشّر "
+                    },
+                    {
+                      "text": "at",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يوجد "
+                    },
+                    {
+                      "text": "at",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " رموز بالضبط، فهذا هو الطول المطلوب."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "الجزء الثاني يبدأ من "
+                    },
+                    {
+                      "text": "at + 1",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، حتى لا ندخل الرمز "
+                    },
+                    {
+                      "text": "@",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " نفسه."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "طول الجزء الثاني هو كلّ الرموز، ناقص ما قبل "
+                    },
+                    {
+                      "text": "@",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ناقص "
+                    },
+                    {
+                      "text": "@",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " نفسه: "
+                    },
+                    {
+                      "text": "s.Length - at - 1",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "العمليّة "
+                    },
+                    {
+                      "text": "ToUpper",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تعيد نصًّا جديدًا، ونحن نطبعه مباشرةً. النصّ "
+                    },
+                    {
+                      "text": "user",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " نفسه لا يتغيّر."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m08-l01-p10-s14",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "قيم المتغيّرات بعد السطر الرابع",
+              "headers": [
+                "s.Length",
+                "at",
+                "user",
+                "site"
+              ],
+              "rows": [
+                [
+                  "11",
+                  "4",
+                  "rami",
+                  "school"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m08-l01-p10-s15",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج عند إدخال ⁦rami@school⁩"
+            },
+            {
+              "id": "m08-l01-p10-s16",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "RAMI\nschool"
+            },
+            {
+              "id": "m08-l01-p10-s17",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "أدخل نصًّا بلا "
+                },
+                {
+                  "text": "@",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". ما قيمة "
+                },
+                {
+                  "text": "at",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " الآن؟ أضف شرطًا يطبع "
+                },
+                {
+                  "text": "not found",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في هذه الحالة."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m08-l01-p11",
+          "title": "مثال متقدّم",
+          "order": 11,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 84,
+            "printedPage": 84,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m08-l01-p11-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 3 (متقدّم): فحص كلمة سرّ"
+            },
+            {
+              "id": "m08-l01-p11-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "كلمة السرّ القويّة طولها 6 رموز على الأقلّ، وفيها حرف كبير واحد على الأقلّ، ورقمان على الأقلّ. نكتب عمليّة تفحص ذلك."
+                }
+              ]
+            },
+            {
+              "id": "m08-l01-p11-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static bool IsStrong(string s)\n{\n    int capitals = 0, digits = 0;\n    for (int i = 0; i < s.Length; i++)\n    {\n        if (s[i] >= 'A' && s[i] <= 'Z')\n            capitals++;\n        else if (s[i] >= '0' && s[i] <= '9')\n            digits++;\n    }\n    return s.Length >= 6 && capitals >= 1 && digits >= 2;\n}\nstatic void Main()\n{\n    Console.WriteLine(IsStrong(\"no7Pa2\"));\n    Console.WriteLine(IsStrong(\"nora22\"));\n}"
+            },
+            {
+              "id": "m08-l01-p11-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m08-l01-p11-s05",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نحتاج إلى عدّادين منفصلين، لأنّنا نعدّ نوعين مختلفين من الرموز."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "الأحرف الكبيرة متتالية في جدول الرموز من "
+                    },
+                    {
+                      "text": "'A'",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " حتى "
+                    },
+                    {
+                      "text": "'Z'",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، لذلك يكفي أن نفحص أنّ الرمز بين هذين الحدّين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "الأرقام أيضًا رموز. نكتب "
+                    },
+                    {
+                      "text": "'0'",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "'9'",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بين علامتين مفردتين، لأنّنا نقارن رمزًا برمز، لا برقم."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "نستعمل "
+                    },
+                    {
+                      "text": "else if",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، لأنّ الرمز الواحد لا يمكن أن يكون حرفًا ورقمًا معًا."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "نعيد النتيجة بعد الحلقة. قبل نهايتها لا نعرف العدد الكامل."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "النصّ "
+                    },
+                    {
+                      "text": "nora22",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " طوله مناسب وفيه رقمان، لكن ليس فيه حرف كبير. لذلك تعيد العمليّة "
+                    },
+                    {
+                      "text": "False",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m08-l01-p11-s06",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "متابعة الاستدعاء الأوّل",
+              "headers": [
+                "i",
+                "s[i]",
+                "capitals",
+                "digits"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "n",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "o",
+                  "0",
+                  "0"
+                ],
+                [
+                  "2",
+                  "7",
+                  "0",
+                  "1"
+                ],
+                [
+                  "3",
+                  "P",
+                  "1",
+                  "1"
+                ],
+                [
+                  "4",
+                  "a",
+                  "1",
+                  "1"
+                ],
+                [
+                  "5",
+                  "2",
+                  "1",
+                  "2"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m08-l01-p11-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m08-l01-p11-s08",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "True\nFalse"
+            },
+            {
+              "id": "m08-l01-p11-s09",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "أضف شرطًا جديدًا: يجب أن يكون الرمز الأوّل حرفًا صغيرًا. أين تكتبه: داخل الحلقة أم بعدها؟"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m08-l01-p12",
+          "title": "مثال بمستوى البجروت",
+          "order": 12,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 84,
+            "printedPage": 84,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m08-l01-p12-s01",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذا مثال من إعداد المنصّة، على نمط أسئلة البجروت. ليس سؤالًا رسميًّا."
+                }
+              ]
+            },
+            {
+              "id": "m08-l01-p12-s02",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 4 (بمستوى البجروت): كلمات مرتّبة"
+            },
+            {
+              "id": "m08-l01-p12-s03",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "نسمّي كلمة «مرتّبة» إذا لم يأتِ أيّ حرف فيها قبل الحرف السابق له في الأبجديّة. مثلًا: "
+                },
+                {
+                  "text": "almost",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " مرتّبة، أمّا "
+                },
+                {
+                  "text": "apple",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " فليست مرتّبة، لأنّ الحرف "
+                },
+                {
+                  "text": "l",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " كُتب بعد "
+                },
+                {
+                  "text": "p",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، مع أنّه يسبقه في الأبجديّة. أ. اكتب عمليّة باسم "
+                },
+                {
+                  "text": "IsOrdered",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تستقبل كلمة غير فارغة بأحرف صغيرة، وتعيد "
+                },
+                {
+                  "text": "true",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " إذا كانت مرتّبة، وإلّا تعيد "
+                },
+                {
+                  "text": "false",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". ب. اكتب برنامجًا يقرأ 4 كلمات، ويطبع كم كلمة منها مرتّبة."
+                }
+              ]
+            },
+            {
+              "id": "m08-l01-p12-s04",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static bool IsOrdered(string s)\n{\n    for (int i = 1; i < s.Length; i++)\n        if (s[i] < s[i - 1])\n            return false;\n    return true;\n}\nstatic void Main()\n{\n    int count = 0;\n    for (int k = 1; k <= 4; k++)\n    {\n        string word = Console.ReadLine();\n        if (IsOrdered(word))\n            count++;\n    }\n    Console.WriteLine(count);\n}"
+            },
+            {
+              "id": "m08-l01-p12-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m08-l01-p12-s06",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نقارن كلّ حرف بالحرف الذي قبله. الحرف الأوّل ليس قبله حرف، لذلك تبدأ الحلقة من 1."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "يمكن مقارنة الرموز بـ "
+                    },
+                    {
+                      "text": "<",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". الحرف الذي يأتي أوّلًا في الأبجديّة أصغر."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "حرف واحد في غير مكانه يكفي. لذلك نعيد "
+                    },
+                    {
+                      "text": "false",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " فورًا، بلا متابعة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "نكتب "
+                    },
+                    {
+                      "text": "return true",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بعد الحلقة، لأنّنا لا نعرف أنّ الكلمة مرتّبة إلّا بعد فحص كلّ الأزواج."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "حرفان متساويان متجاوران، كما في "
+                    },
+                    {
+                      "text": "bee",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، لا يخالفان الشرط. لذلك نكتب "
+                    },
+                    {
+                      "text": "<",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " لا "
+                    },
+                    {
+                      "text": "<=",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "البند ب يستعمل العمليّة من البند أ. لا نكتب الفحص مرّة ثانية."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m08-l01-p12-s07",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "متابعة الكلمة الثانية: عند الدورة الثالثة تنتهي العمليّة",
+              "headers": [
+                "i",
+                "s[i - 1]",
+                "s[i]",
+                "s[i] < s[i - 1]"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "a",
+                  "p",
+                  "False"
+                ],
+                [
+                  "2",
+                  "p",
+                  "p",
+                  "False"
+                ],
+                [
+                  "3",
+                  "p",
+                  "l",
+                  "True"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m08-l01-p12-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج عند إدخال ⁦almost⁩ ثم ⁦apple⁩ ثم ⁦bee⁩ ثم ⁦sun⁩"
+            },
+            {
+              "id": "m08-l01-p12-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "2"
+            },
+            {
+              "id": "m08-l01-p12-s10",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "غيّر البرنامج ليطبع أيضًا أطول كلمة مرتّبة. أيّ متغيّر جديد تحتاج قبل الحلقة؟"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2575,6 +3945,26 @@ const m08: ContentModule = {
                 },
                 {
                   "text": " ما هو المخرج بعد تنفيذ الاستدعاء: sod(\"abba\""
+                }
+              ]
+            },
+            {
+              "id": "m08-l02-p02-b04-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "الاستدعاء الكامل هو "
+                },
+                {
+                  "text": "sod(\"abba\")",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
                 }
               ]
             },
@@ -3964,6 +5354,1784 @@ const m08: ContentModule = {
                 }
               },
               "reviewPageId": "899371-m08-l01-p03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899371-m08-l05",
+      "title": "تدريبات متدرّجة",
+      "order": 5,
+      "pages": [
+        {
+          "id": "899371-m08-l05-p01",
+          "title": "المستوى 1: مبتدئ",
+          "order": 1,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 84,
+            "printedPage": 84,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m08-l05-p01-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 1: اختر الإجابة"
+            },
+            {
+              "id": "m08-l05-p01-s02",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في المتغيّر ⁦s⁩ نصّ غير فارغ، ولا نعرف طوله. أيّ تعبير يعطي الرمز الأخير؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦s[Length - 1]⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦s[s.Length]⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦s[s.Length + 1]⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦s[s.Length - 1]⁩",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "اكتب المؤشّرات تحت الحروف، وانظر إلى آخر مؤشّر.",
+                  "hints": [
+                    "جرّب على كلمة قصيرة مثل ⁦pen⁩. ما طولها؟ وما مؤشّر الحرف ⁦n⁩؟",
+                    "المؤشّر الأوّل 0. قارن بين المؤشّر الأخير والطول."
+                  ],
+                  "explanation": "طول ⁦pen⁩ هو 3، والمؤشّرات 0 و 1 و 2. إذن المؤشّر الأخير أصغر من الطول بواحد. التعبير ⁦s[s.Length]⁩ يقع خارج النصّ ويوقف البرنامج، وكذلك ⁦s[s.Length + 1]⁩. أمّا ⁦Length⁩ وحدها بلا اسم المتغيّر فلا يعرفها المترجم."
+                }
+              },
+              "reviewPageId": "899371-m08-l01-p02"
+            },
+            {
+              "id": "m08-l05-p01-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 2: صحيح أم خطأ؟"
+            },
+            {
+              "id": "m08-l05-p01-s04",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "في ⁦s⁩ النصّ ⁦radar⁩. بعد السطر ⁦s.Replace(\"r\", \"b\");⁩ يصبح ⁦s⁩ هو ⁦badab⁩.",
+                "answer": false,
+                "feedback": {
+                  "incorrectFeedback": "العنوان في الكتاب يقول: عمليّات تعيد نصوصًا جديدة. أين ذهب النصّ الجديد هنا؟",
+                  "hints": [
+                    "ماذا تفعل ⁦Replace⁩: تغيّر النصّ نفسه، أم تعيد نصًّا آخر؟",
+                    "ابحث في السطر عن علامة ⁦=⁩. هل حُفظت النتيجة؟"
+                  ],
+                  "explanation": "العمليّة ⁦Replace⁩ تعيد نصًّا جديدًا هو ⁦badab⁩، لكنّ السطر لم يحفظه. النصّ ⁦s⁩ بقي ⁦radar⁩. حتى يتغيّر ⁦s⁩ نكتب ⁦s = s.Replace(\"r\", \"b\");⁩."
+                }
+              },
+              "reviewPageId": "899371-m08-l01-p03"
+            },
+            {
+              "id": "m08-l05-p01-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 3: ما المخرَج؟"
+            },
+            {
+              "id": "m08-l05-p01-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"keyboard\";\nConsole.WriteLine(s.Substring(3, 3));"
+            },
+            {
+              "id": "m08-l05-p01-s07",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦ybo⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦b⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦boa⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦board⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "راجع أمرين: من أين يبدأ العدّ؟ وما معنى البارامتر الثاني؟",
+                  "hints": [
+                    "اكتب المؤشّرات تحت الحروف: ⁦k⁩ في 0، و ⁦e⁩ في 1. من في 3؟",
+                    "العدد الثاني يقول كم رمزًا نأخذ."
+                  ],
+                  "explanation": "المؤشّر 3 هو مكان الحرف ⁦b⁩. نأخذ منه 3 رموز: ⁦b⁩ و ⁦o⁩ و ⁦a⁩. من يختر ⁦ybo⁩ يبدأ العدّ من 1 بدل 0. ومن يختر ⁦b⁩ يظنّ أنّ العدد الثاني هو مؤشّر النهاية. و ⁦board⁩ فيه 5 رموز، لا 3."
+                }
+              },
+              "reviewPageId": "899371-m08-l01-p03"
+            },
+            {
+              "id": "m08-l05-p01-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 4: صل بين المتناسبين"
+            },
+            {
+              "id": "m08-l05-p01-s09",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "matching",
+                "prompt": "في ⁦s⁩ النصّ ⁦notebook⁩. صل كلّ تعبير بقيمته.",
+                "left": [
+                  {
+                    "id": "l1",
+                    "text": "⁦s.IndexOf('o')⁩"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "⁦s.LastIndexOf('o')⁩"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "⁦s.Length⁩"
+                  },
+                  {
+                    "id": "l4",
+                    "text": "⁦s.IndexOf(\"book\")⁩"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r1",
+                    "text": "⁦8⁩"
+                  },
+                  {
+                    "id": "r2",
+                    "text": "⁦6⁩"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "⁦4⁩"
+                  },
+                  {
+                    "id": "r4",
+                    "text": "⁦1⁩"
+                  }
+                ],
+                "pairs": {
+                  "l1": "r4",
+                  "l2": "r2",
+                  "l3": "r1",
+                  "l4": "r3"
+                },
+                "feedback": {
+                  "incorrectFeedback": "ابدأ بالطول، ثم ابحث عن أوّل ⁦o⁩ من اليسار، وعن آخر ⁦o⁩.",
+                  "hints": [
+                    "اكتب المؤشّرات من 0 تحت حروف الكلمة. الحرف ⁦o⁩ يظهر 3 مرّات.",
+                    "عندما نبحث عن كلمة، نحصل على مؤشّر الحرف الأوّل منها."
+                  ],
+                  "explanation": "الحرف ⁦o⁩ موجود في المؤشّرات 1 و 5 و 6. أوّل ظهور 1 وآخر ظهور 6. عدد الرموز 8. والكلمة ⁦book⁩ تبدأ من المؤشّر 4."
+                }
+              },
+              "reviewPageId": "899371-m08-l01-p02"
+            }
+          ]
+        },
+        {
+          "id": "899371-m08-l05-p02",
+          "title": "المستوى 2: متوسّط",
+          "order": 2,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 84,
+            "printedPage": 84,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m08-l05-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 5: جدول متابعة"
+            },
+            {
+              "id": "m08-l05-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "أكمل جدول المتابعة. كلّ صفّ يصف الحالة في نهاية دورة واحدة. تذكّر: التعبير "
+                },
+                {
+                  "text": "s[i] - '0'",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " يحوّل رمز رقم إلى قيمته، فمثلًا "
+                },
+                {
+                  "text": "'7' - '0'",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " يعطي 7."
+                }
+              ]
+            },
+            {
+              "id": "m08-l05-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"k7m2\";\nstring r = \"#\";\nint sum = 0;\nfor (int i = 0; i < s.Length; i++)\n{\n    if (s[i] >= '0' && s[i] <= '9')\n        sum += s[i] - '0';\n    else\n        r += s[i];\n}"
+            },
+            {
+              "id": "m08-l05-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "practice-table",
+              "studyEligible": false,
+              "headers": [
+                "i",
+                "s[i]",
+                "sum",
+                "r"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "k",
+                  "0",
+                  "#k"
+                ],
+                [
+                  "1",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "7",
+                      "k",
+                      "m"
+                    ],
+                    "key": "7"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "7",
+                      "0",
+                      "8"
+                    ],
+                    "key": "7"
+                  },
+                  "#k"
+                ],
+                [
+                  "2",
+                  "m",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "7",
+                      "0",
+                      "9"
+                    ],
+                    "key": "7"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "#km",
+                      "#k7m",
+                      "#m"
+                    ],
+                    "key": "#km"
+                  }
+                ],
+                [
+                  "3",
+                  "2",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "9",
+                      "72",
+                      "2"
+                    ],
+                    "key": "9"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "#km",
+                      "#km2",
+                      "#k7m2"
+                    ],
+                    "key": "#km"
+                  }
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m08-l05-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 6: أكمل الكود"
+            },
+            {
+              "id": "m08-l05-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"New York City\";\nint count = 0;\nfor (int i = 0; i < s.Length; i++)\n    if (____)\n        count++;\nConsole.WriteLine(count);"
+            },
+            {
+              "id": "m08-l05-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "البرنامج يعدّ الأحرف الكبيرة في النصّ. ما الذي يُكتب مكان ⁦____⁩؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦s[i] >= 'A' || s[i] <= 'Z'⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦s >= 'A' && s <= 'Z'⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦s[i] >= 'A' && s[i] <= 'Z'⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦s[i] >= \"A\" && s[i] <= \"Z\"⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "افحص ثلاثة أمور: ماذا نقارن؟ وبأيّ علامات؟ وبأيّ رابط بين الجزأين؟",
+                  "hints": [
+                    "نفحص رمزًا واحدًا في كلّ دورة. كيف نكتب الرمز الذي في المكان ⁦i⁩؟",
+                    "الرمز بين حدّين: يجب أن يتحقّق الطرفان معًا. وأيّ علامات نستعمل للرمز؟"
+                  ],
+                  "explanation": "الرمز ⁦s[i]⁩ يجب أن يكون بين ⁦'A'⁩ و ⁦'Z'⁩، وهذا يعني جزأين مع ⁦&&⁩. مع ⁦||⁩ يحقّق كلّ رمز أحد الجزأين، فيُعدّ 13 بدل 3. العلامتان المزدوجتان تعطيان نصًّا، ولا تجوز مقارنته برمز. و ⁦s⁩ هو النصّ كلّه، لا رمز واحد."
+                }
+              },
+              "reviewPageId": "899371-m08-l01-p02"
+            },
+            {
+              "id": "m08-l05-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 7: اكتشف الخطأ"
+            },
+            {
+              "id": "m08-l05-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"Nour Ali\";\nint at = s.IndexOf(' ');                        // 1\nstring first = s.Substring(0, at);              // 2\nstring last = s.Substring(at, s.Length - at);   // 3\nConsole.WriteLine(last + \"-\" + first);          // 4"
+            },
+            {
+              "id": "m08-l05-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في ⁦s⁩ اسم شخصيّ ثم فراغ ثم اسم عائلة. أراد وليد أن يطبع ⁦Ali-Nour⁩، فطبع البرنامج فراغًا زائدًا قبل ⁦Ali⁩. في أيّ سطر الخطأ؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "في السطر 3: يجب أن نبدأ من ⁦at + 1⁩ وأن ننقص الطول 1",
+                    "correct": true
+                  },
+                  {
+                    "id": "b",
+                    "text": "في السطر 4: يجب أن نطبع ⁦first⁩ قبل ⁦last⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "في السطر 2: يجب أن يكون الطول ⁦at - 1⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "في السطر 1: يجب أن نستعمل ⁦LastIndexOf⁩ بدل ⁦IndexOf⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "ابحث عن السطر الذي يدخل الفراغ إلى اسم العائلة.",
+                  "hints": [
+                    "ما الرمز الموجود في المؤشّر ⁦at⁩ نفسه؟",
+                    "الفراغ الزائد ملتصق باسم العائلة. أيّ سطر يبني اسم العائلة؟"
+                  ],
+                  "explanation": "في المؤشّر ⁦at⁩ يوجد الفراغ. السطر 3 يبدأ من الفراغ فيأخذه مع الاسم. نبدأ من ⁦at + 1⁩، وعندها يقلّ عدد الرموز المتبقّية بواحد: ⁦s.Length - at - 1⁩. السطر 2 صحيح: قبل الفراغ يوجد ⁦at⁩ رموز. وفي النصّ فراغ واحد فقط، فلا فرق بين ⁦IndexOf⁩ و ⁦LastIndexOf⁩."
+                }
+              },
+              "reviewPageId": "899371-m08-l01-p03"
+            },
+            {
+              "id": "m08-l05-p02-s11",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 8: رتّب الأسطر"
+            },
+            {
+              "id": "m08-l05-p02-s12",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "ordering",
+                "prompt": "رتّب الأسطر ليقرأ البرنامج كلمة غير فارغة، ويطبع حروفها وبينها شرطة. مثلًا: من ⁦sun⁩ نحصل على ⁦s-u-n⁩.",
+                "items": [
+                  {
+                    "id": "s1",
+                    "text": "⁦string r = \"\" + s[0];⁩"
+                  },
+                  {
+                    "id": "s2",
+                    "text": "⁦r += \"-\" + c;⁩"
+                  },
+                  {
+                    "id": "s3",
+                    "text": "⁦char c = s[i];⁩"
+                  },
+                  {
+                    "id": "s4",
+                    "text": "⁦for (int i = 1; i < s.Length; i++)⁩"
+                  },
+                  {
+                    "id": "s5",
+                    "text": "⁦Console.WriteLine(r);⁩"
+                  },
+                  {
+                    "id": "s6",
+                    "text": "⁦}⁩"
+                  },
+                  {
+                    "id": "s7",
+                    "text": "⁦{⁩"
+                  },
+                  {
+                    "id": "s8",
+                    "text": "⁦string s = Console.ReadLine();⁩"
+                  }
+                ],
+                "order": [
+                  "s8",
+                  "s1",
+                  "s4",
+                  "s7",
+                  "s3",
+                  "s2",
+                  "s6",
+                  "s5"
+                ],
+                "feedback": {
+                  "incorrectFeedback": "حدّد أوّلًا ما يحدث قبل الحلقة، ثم ما يحدث داخلها، ثم ما يحدث بعدها.",
+                  "hints": [
+                    "لا نستطيع أن نأخذ الحرف الأوّل قبل أن نقرأ الكلمة.",
+                    "داخل الحلقة: نأخذ الرمز أوّلًا، ثم نضيف الشرطة والرمز إلى النصّ الجديد."
+                  ],
+                  "explanation": "نضع الحرف الأوّل وحده في ⁦r⁩، لأنّه لا توجد شرطة قبله. لذلك تبدأ الحلقة من 1. في كلّ دورة نقرأ الرمز في ⁦c⁩، ثم نضيف شرطة وبعدها الرمز. نطبع بعد القوس ⁦}⁩، مرّة واحدة."
+                }
+              },
+              "reviewPageId": "899371-m08-l01-p04"
+            }
+          ]
+        },
+        {
+          "id": "899371-m08-l05-p03",
+          "title": "المستوى 3: متقدّم",
+          "order": 3,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 84,
+            "printedPage": 84,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m08-l05-p03-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 9: ما المخرَج؟"
+            },
+            {
+              "id": "m08-l05-p03-s02",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static string Mix(string a, string b)\n{\n    string r = \"\";\n    for (int i = 0; i < a.Length; i++)\n    {\n        r += a[i];\n        r += b[b.Length - 1 - i];\n    }\n    return r;\n}\nstatic void Main()\n{\n    Console.WriteLine(Mix(\"cat\", \"dog\"));\n}"
+            },
+            {
+              "id": "m08-l05-p03-s03",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "ماذا يطبع البرنامج؟",
+                "answer": "cgaotd",
+                "feedback": {
+                  "incorrectFeedback": "إذا كتبت ⁦cdaotg⁩، فقد قرأت ⁦b⁩ من البداية. انظر إلى المؤشّر داخل القوسين.",
+                  "hints": [
+                    "في كلّ دورة نضيف رمزين: رمزًا من ⁦a⁩ ثم رمزًا من ⁦b⁩.",
+                    "احسب ⁦b.Length - 1 - i⁩ في كلّ دورة: 2 ثم 1 ثم 0. من أيّ جهة نقرأ ⁦b⁩؟"
+                  ],
+                  "explanation": "نقرأ ⁦a⁩ من البداية إلى النهاية، ونقرأ ⁦b⁩ من النهاية إلى البداية. الدورة 0 تضيف ⁦c⁩ و ⁦g⁩. الدورة 1 تضيف ⁦a⁩ و ⁦o⁩. الدورة 2 تضيف ⁦t⁩ و ⁦d⁩. النتيجة ⁦cgaotd⁩."
+                }
+              },
+              "reviewPageId": "899371-m08-l01-p08"
+            },
+            {
+              "id": "m08-l05-p03-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 10: أصلح الكود"
+            },
+            {
+              "id": "m08-l05-p03-s05",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static bool HasCapital(string s)\n{\n    for (int i = 0; i < s.Length; i++)\n    {\n        if (s[i] >= 'A' && s[i] <= 'Z')\n            return true;\n        else\n            return false;\n    }\n    return false;\n}"
+            },
+            {
+              "id": "m08-l05-p03-s06",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "على العمليّة ⁦HasCapital⁩ أن تعيد ⁦true⁩ إذا وُجد في النصّ حرف كبير واحد على الأقلّ. لكنّ الاستدعاء ⁦HasCapital(\"noUr\")⁩ يعيد ⁦False⁩. أيّ تغيير يصلحها؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "كتابة ⁦||⁩ بدل ⁦&&⁩ في الشرط"
+                  },
+                  {
+                    "id": "b",
+                    "text": "حذف ⁦else⁩ والسطر ⁦return false;⁩ الذي تحته داخل الحلقة",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "كتابة ⁦return true;⁩ بدل ⁦return false;⁩ بعد الحلقة"
+                  },
+                  {
+                    "id": "d",
+                    "text": "بدء الحلقة من ⁦i = 1⁩ بدل ⁦i = 0⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "كم رمزًا تفحص العمليّة قبل أن تنتهي؟",
+                  "hints": [
+                    "تابع الدورة الأولى فقط: ماذا يحدث مع الحرف ⁦n⁩؟",
+                    "متى يحقّ لنا أن نقول إنّ النصّ كلّه بلا حرف كبير؟"
+                  ],
+                  "explanation": "الحرف ⁦n⁩ ليس كبيرًا، فينفَّذ ⁦return false⁩ وتنتهي العمليّة في الدورة الأولى. لا نستطيع أن نقول «لا يوجد» إلّا بعد فحص كلّ الرموز، أي بعد الحلقة. البدء من 1 لا يفيد، لأنّ العمليّة تتوقّف عند ⁦o⁩. ومع ⁦||⁩ تعيد العمليّة ⁦True⁩ حتى للنصّ ⁦nour⁩. وتغيير ما بعد الحلقة لا يؤثّر، لأنّنا لا نصل إليه."
+                }
+              },
+              "reviewPageId": "899371-m08-l01-p08"
+            },
+            {
+              "id": "m08-l05-p03-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 11: اكتب برنامجًا"
+            },
+            {
+              "id": "m08-l05-p03-s08",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "لكلّ حرف صغير قيمة هي ترتيبه في الأبجديّة الإنجليزيّة: ⁦a⁩ قيمته 1، و ⁦b⁩ قيمته 2، و ⁦z⁩ قيمته 26. اكتب عمليّة باسم ⁦WordValue⁩ تستقبل كلمة بأحرف صغيرة، وتعيد مجموع قيم حروفها. مثلًا: قيمة ⁦bad⁩ هي ⁦2 + 1 + 4 = 7⁩. استدعِ العمليّة للكلمة ⁦keyboard⁩. ما العدد الذي طُبع؟",
+                "answer": "81",
+                "feedback": {
+                  "incorrectFeedback": "إذا حصلت على 73، فقد نسيت أن تزيد 1 لكلّ حرف. وإذا حصلت على عدد أكبر من 800، فقد جمعت أرقام الرموز نفسها.",
+                  "hints": [
+                    "التعبير ⁦s[i] - 'a'⁩ يعطي 0 للحرف ⁦a⁩. ماذا ينقص حتى نحصل على 1؟",
+                    "تحتاج إلى مجمّع يبدأ من 0، وحلقة على كلّ الرموز، و ⁦return⁩ بعد الحلقة."
+                  ],
+                  "explanation": "نحوّل كلّ حرف إلى ترتيبه بالتعبير ⁦s[i] - 'a' + 1⁩، ونجمع القيم في ⁦sum⁩. الكلمة ⁦keyboard⁩ قيمتها 81. جرّب العمليّة أوّلًا على ⁦bad⁩ لتتأكّد من أنّها تعيد 7.\n\n### الحل المقترح: برنامج كامل\nعمليّة فيها مجمّع وحلقة، وكلّ حرف يتحوّل إلى عدد من 1 حتى 26.\n```csharp\nstatic int WordValue(string s)\n{\n    int sum = 0;\n    for (int i = 0; i < s.Length; i++)\n        sum += s[i] - 'a' + 1;\n    return sum;\n}\nstatic void Main()\n{\n    Console.WriteLine(WordValue(\"bad\"));\n    Console.WriteLine(WordValue(\"keyboard\"));\n}\n```"
+                }
+              },
+              "reviewPageId": "899371-m08-l01-p06"
+            }
+          ]
+        },
+        {
+          "id": "899371-m08-l05-p04",
+          "title": "المستوى 4: بمستوى البجروت",
+          "order": 4,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 84,
+            "printedPage": 84,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m08-l05-p04-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 12: اختر الإجابة"
+            },
+            {
+              "id": "m08-l05-p04-s02",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int What(string s)\n{\n    int x = 0, y = 0;\n    for (int i = 0; i < s.Length; i++)\n    {\n        if (s[i] == ' ')\n        {\n            if (y > x)\n                x = y;\n            y = 0;\n        }\n        else\n            y++;\n    }\n    if (y > x)\n        x = y;\n    return x;\n}"
+            },
+            {
+              "id": "m08-l05-p04-s03",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "العمليّة تستقبل جملة، وبين كلّ كلمتين فيها فراغ واحد. ماذا تعيد؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "عدد الكلمات في الجملة"
+                  },
+                  {
+                    "id": "b",
+                    "text": "عدد الرموز في الجملة بلا الفراغات"
+                  },
+                  {
+                    "id": "c",
+                    "text": "طول أطول كلمة في الجملة",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "طول الكلمة الأخيرة في الجملة"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "لا تكتفِ بجملة واحدة. اختر جملة تختلف فيها النتائج الأربع.",
+                  "hints": [
+                    "ماذا يعدّ ⁦y⁩؟ ومتى يعود إلى 0؟",
+                    "جرّب الجملة ⁦small red car⁩، واكتب قيمة ⁦x⁩ بعد كلّ كلمة."
+                  ],
+                  "explanation": "المتغيّر ⁦y⁩ يعدّ رموز الكلمة الحاليّة، ويعود إلى 0 عند كلّ فراغ. المتغيّر ⁦x⁩ يحفظ أكبر قيمة وصل إليها ⁦y⁩. لذلك تعيد العمليّة طول أطول كلمة. للجملة ⁦small red car⁩ نحصل على 5. عدد الكلمات هو 3، وعدد الرموز بلا الفراغات 11، وطول الكلمة الأخيرة 3، فالخيارات الأخرى لا تناسب. الشرط الأخير بعد الحلقة ضروريّ، لأنّه لا يوجد فراغ بعد الكلمة الأخيرة."
+                }
+              },
+              "reviewPageId": "899371-m08-l01-p07"
+            },
+            {
+              "id": "m08-l05-p04-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 13: جدول متابعة"
+            },
+            {
+              "id": "m08-l05-p04-s05",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "العمليّة تفحص كم رمزًا متساويًا يأتي متتاليًا، وتحفظ أكبر عدد. هذه متابعة النصّ "
+                },
+                {
+                  "text": "abbbcc",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". أكمل الجدول. كلّ صفّ يصف الحالة في نهاية دورة واحدة."
+                }
+              ]
+            },
+            {
+              "id": "m08-l05-p04-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int LongestRun(string s)\n{\n    int run = 1, best = 1;\n    for (int i = 1; i < s.Length; i++)\n    {\n        if (s[i] == s[i - 1])\n            run++;\n        else\n            run = 1;\n        if (run > best)\n            best = run;\n    }\n    return best;\n}"
+            },
+            {
+              "id": "m08-l05-p04-s07",
+              "origin": "teacher-enrichment",
+              "type": "practice-table",
+              "studyEligible": false,
+              "headers": [
+                "i",
+                "s[i - 1]",
+                "s[i]",
+                "run",
+                "best"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "a",
+                  "b",
+                  "1",
+                  "1"
+                ],
+                [
+                  "2",
+                  "b",
+                  "b",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "1",
+                      "2",
+                      "3"
+                    ],
+                    "key": "2"
+                  },
+                  "2"
+                ],
+                [
+                  "3",
+                  "b",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "a",
+                      "b",
+                      "c"
+                    ],
+                    "key": "b"
+                  },
+                  "3",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "1",
+                      "2",
+                      "3"
+                    ],
+                    "key": "3"
+                  }
+                ],
+                [
+                  "4",
+                  "b",
+                  "c",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "0",
+                      "1",
+                      "4"
+                    ],
+                    "key": "1"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "1",
+                      "3",
+                      "4"
+                    ],
+                    "key": "3"
+                  }
+                ],
+                [
+                  "5",
+                  "c",
+                  "c",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "1",
+                      "2",
+                      "3"
+                    ],
+                    "key": "2"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "2",
+                      "3",
+                      "5"
+                    ],
+                    "key": "3"
+                  }
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m08-l05-p04-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 14: اكتب برنامجًا"
+            },
+            {
+              "id": "m08-l05-p04-s09",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "أ. اكتب عمليّة باسم ⁦CountChar⁩ تستقبل نصًّا ⁦s⁩ ورمزًا ⁦c⁩، وتعيد كم مرّة يظهر الرمز في النصّ. ب. اكتب برنامجًا يمرّ على كلّ الأعداد من 100 حتى 999، ويطبع كم عددًا منها يظهر فيه الرقم 7 مرّة واحدة بالضبط. استعمل العمليّة من البند أ. لتحويل عدد إلى نصّ اكتب ⁦\"\" + num⁩. ما العدد الذي طُبع؟",
+                "answer": "225",
+                "feedback": {
+                  "incorrectFeedback": "إذا حصلت على 252، فقد عددت أيضًا الأعداد التي يظهر فيها الرقم 7 مرّتين أو ثلاث مرّات. اقرأ كلمة «بالضبط».",
+                  "hints": [
+                    "البند أ حلقة وعدّاد. البند ب حلقة ثانية تستدعي العمليّة في كلّ دورة.",
+                    "البارامتر الثاني من نوع ⁦char⁩، لذلك أرسل ⁦'7'⁩ بين علامتين مفردتين. ثم قارن النتيجة بـ 1."
+                  ],
+                  "explanation": "لكلّ عدد نبني نصًّا، ونسأل العمليّة كم مرّة يظهر فيه ⁦'7'⁩. نزيد العدّاد فقط عندما تعيد العمليّة 1. النتيجة 225.\n\n### الحل المقترح: برنامج كامل\nعمليّة تعدّ رمزًا في نصّ، وبرنامج يستدعيها لكلّ عدد بعد تحويله إلى نصّ.\n```csharp\nstatic int CountChar(string s, char c)\n{\n    int count = 0;\n    for (int i = 0; i < s.Length; i++)\n        if (s[i] == c)\n            count++;\n    return count;\n}\nstatic void Main()\n{\n    int total = 0;\n    for (int num = 100; num <= 999; num++)\n    {\n        string text = \"\" + num;\n        if (CountChar(text, '7') == 1)\n            total++;\n    }\n    Console.WriteLine(total);\n}\n```"
+                }
+              },
+              "reviewPageId": "899371-m08-l01-p09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899371-m08-l06",
+      "title": "مراجعة الوحدة",
+      "order": 6,
+      "pages": [
+        {
+          "id": "899371-m08-l06-p01",
+          "title": "أخطاء شائعة",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 84,
+            "printedPage": 84,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m08-l06-p01-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 1: المؤشّر الأخير ليس الطول"
+            },
+            {
+              "id": "m08-l06-p01-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"moon\";\nConsole.WriteLine(s[s.Length]);"
+            },
+            {
+              "id": "m08-l06-p01-s04",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " يعمل المترجم بلا خطأ، لكنّ البرنامج يتوقّف أثناء التنفيذ. الطول 4، والمؤشّرات هي 0 و 1 و 2 و 3 فقط."
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s05",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"moon\";\nConsole.WriteLine(s[s.Length - 1]);"
+            },
+            {
+              "id": "m08-l06-p01-s07",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " العدّ يبدأ من 0، لذلك آخر مؤشّر أصغر من الطول بواحد."
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 2: استدعاء عمليّة بلا حفظ النتيجة"
+            },
+            {
+              "id": "m08-l06-p01-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s10",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"green\";\ns.ToUpper();\nConsole.WriteLine(s);"
+            },
+            {
+              "id": "m08-l06-p01-s11",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " العمليّة "
+                },
+                {
+                  "text": "ToUpper",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تعيد نصًّا جديدًا، ولم نحفظه في أيّ مكان. النصّ "
+                },
+                {
+                  "text": "s",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " بقي كما هو."
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s12",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s13",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"green\";\ns = s.ToUpper();\nConsole.WriteLine(s);"
+            },
+            {
+              "id": "m08-l06-p01-s14",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " النصّ في "
+                },
+                {
+                  "text": "C#",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " لا يتغيّر. العمليّات "
+                },
+                {
+                  "text": "ToUpper",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "Replace",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "Insert",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "Remove",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " و "
+                },
+                {
+                  "text": "Substring",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تعيد نصًّا جديدًا، فاحفظه."
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s15",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 3: ربط رمزين بلا نصّ بينهما"
+            },
+            {
+              "id": "m08-l06-p01-s16",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s17",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"ok\";\nConsole.WriteLine(s[1] + s[0]);"
+            },
+            {
+              "id": "m08-l06-p01-s18",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " الطرفان من نوع "
+                },
+                {
+                  "text": "char",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". عندها يجمع العامل "
+                },
+                {
+                  "text": "+",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " رقمي الرمزين في جدول الرموز: 107 و 111. لذلك يُطبع عدد."
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s19",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s20",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"ok\";\nConsole.WriteLine(\"\" + s[1] + s[0]);"
+            },
+            {
+              "id": "m08-l06-p01-s21",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " العامل "
+                },
+                {
+                  "text": "+",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " يربط عندما يكون أحد الطرفين نصًّا. ابدأ بالنصّ الفارغ "
+                },
+                {
+                  "text": "\"\"",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s22",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 4: محاولة تغيير رمز داخل النصّ"
+            },
+            {
+              "id": "m08-l06-p01-s23",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s24",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"cat\";\ns[0] = 'b';\nConsole.WriteLine(s);"
+            },
+            {
+              "id": "m08-l06-p01-s25",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " لا يعمل البرنامج. نستطيع أن نقرأ "
+                },
+                {
+                  "text": "s[0]",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، ولا نستطيع أن نكتب فيه."
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s26",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s27",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"cat\";\ns = \"b\" + s.Substring(1, s.Length - 1);\nConsole.WriteLine(s);"
+            },
+            {
+              "id": "m08-l06-p01-s28",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " لتغيير رمز واحد نبني نصًّا جديدًا من الأجزاء التي نريدها، ثم نحفظه."
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s29",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 5: البارامتر الثاني في ⁦Substring⁩ هو طول"
+            },
+            {
+              "id": "m08-l06-p01-s30",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s31",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"computer\";\nConsole.WriteLine(s.Substring(4, 6));"
+            },
+            {
+              "id": "m08-l06-p01-s32",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " أردنا الرموز من المؤشّر 4 حتى المؤشّر 6. لكنّ البرنامج حاول أن يأخذ 6 رموز ابتداءً من المؤشّر 4، ولا يوجد بعده هذا العدد من الرموز."
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s33",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p01-s34",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "string s = \"computer\";\nConsole.WriteLine(s.Substring(4, 3));"
+            },
+            {
+              "id": "m08-l06-p01-s35",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " نكتب نقطة البداية، ثم كم رمزًا نأخذ. من 4 حتى 6 توجد 3 رموز: "
+                },
+                {
+                  "text": "6 - 4 + 1",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m08-l06-p02",
+          "title": "خلاصة الوحدة",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 84,
+            "printedPage": 84,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m08-l06-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "summary",
+              "title": "الأفكار الأساسية",
+              "spans": [
+                {
+                  "text": "هذه أهمّ أفكار الوحدة. إذا كانت فكرة منها غير واضحة، فارجع إلى صفحتها في درس الملخّص."
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "checklist",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "النصّ سلسلة من الرموز. المؤشّر الأوّل 0 والمؤشّر الأخير "
+                    },
+                    {
+                      "text": "s.Length - 1",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "للمرور على كلّ الرموز نكتب "
+                    },
+                    {
+                      "text": "for (int i = 0; i < s.Length; i++)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "نكتب النصّ بين علامتين مزدوجتين "
+                    },
+                    {
+                      "text": "\"a\"",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، والرمز بين علامتين مفردتين "
+                    },
+                    {
+                      "text": "'a'",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "النصّ لا يتغيّر. كلّ عمليّة عليه تعيد نصًّا جديدًا يجب أن نحفظه."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "في "
+                    },
+                    {
+                      "text": "Substring(start, length)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " البارامتر الثاني هو عدد الرموز، لا مؤشّر النهاية."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "IndexOf",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تعيد أوّل موقع، و "
+                    },
+                    {
+                      "text": "LastIndexOf",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تعيد آخر موقع. إذا لم يوجد المطلوب تعيدان "
+                    },
+                    {
+                      "text": "-1",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i7",
+                  "text": [
+                    {
+                      "text": "لبناء نصّ جديد نبدأ من "
+                    },
+                    {
+                      "text": "\"\"",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " ونضيف إليه رمزًا في كلّ مرّة."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "المصطلحات"
+            },
+            {
+              "id": "m08-l06-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "headers": [
+                "المصطلح",
+                "في الكود أو بالإنجليزية",
+                "المعنى"
+              ],
+              "rows": [
+                [
+                  "نصّ",
+                  "string",
+                  "سلسلة من الرموز"
+                ],
+                [
+                  "رمز",
+                  "char",
+                  "حرف واحد أو رقم واحد أو علامة واحدة"
+                ],
+                [
+                  "مؤشّر",
+                  "s[i]",
+                  "رقم مكان الرمز في النصّ، ويبدأ من 0"
+                ],
+                [
+                  "طول النصّ",
+                  "s.Length",
+                  "عدد الرموز في النصّ"
+                ],
+                [
+                  "نصّ فارغ",
+                  "\"\"",
+                  "نصّ طوله 0، نبدأ منه عند البناء"
+                ],
+                [
+                  "ربط",
+                  "a + b",
+                  "وصل نصّين في نصّ واحد"
+                ],
+                [
+                  "جزء من النصّ",
+                  "s.Substring(2, 3)",
+                  "3 رموز ابتداءً من المؤشّر 2"
+                ]
+              ],
+              "columnDirs": [
+                "rtl",
+                "ltr",
+                "rtl"
+              ]
+            },
+            {
+              "id": "m08-l06-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "نصائح لكتابة الحل"
+            },
+            {
+              "id": "m08-l06-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "اكتب النصّ على ورقة، واكتب المؤشّرات تحت الرموز. هكذا تتجنّب خطأ الواحد."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "إذا قارنت "
+                    },
+                    {
+                      "text": "s[i]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بجاره "
+                    },
+                    {
+                      "text": "s[i + 1]",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، فيجب أن تتوقّف الحلقة قبل الرمز الأخير."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "في عمليّة تفحص شرطًا على كلّ النصّ: "
+                    },
+                    {
+                      "text": "return false",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " داخل الحلقة، و "
+                    },
+                    {
+                      "text": "return true",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بعدها."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "جرّب عمليّتك على نصّ من رمز واحد. هذه الحالة تكشف أخطاء كثيرة."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+            },
+            {
+              "id": "m08-l06-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                }
+              ]
+            },
+            {
+              "id": "m08-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "بجروت صيف 2026 — موعد بديل، السؤال 6:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " مقارنة رموز النصّ من طرفيه، وعمليّة تستعمل عمليّة أخرى"
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "نموذج تدريب 1: مصفوفات، نصوص وفئات، السؤال 3:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " عدّ رموز متساوية متتالية"
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "نموذج تدريب 2: استقبال، نصوص وفئات، السؤال 3:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " متابعة عمليّة تبني نصًّا جديدًا وتفحص الأرقام فيه"
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "نموذج تدريب 3: نصوص، مصفوفات وروبوتات، السؤال 2:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " مقارنة كلّ رمز بالرمز المجاور له"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

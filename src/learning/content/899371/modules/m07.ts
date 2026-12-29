@@ -43,6 +43,342 @@ const m07: ContentModule = {
               "title": "الفصل السابع: العمليات (الدوال)"
             }
           ]
+        },
+        {
+          "id": "899371-m07-l00-p02",
+          "title": "قبل أن تبدأ الوحدة",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 63,
+            "printedPage": 63,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m07-l00-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "ماذا ستتعلّم؟"
+            },
+            {
+              "id": "m07-l00-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "checklist",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "أن تكتب عمليّة كاملة: نوع القيمة المعادة، والاسم، والبارامترات، والجسم."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "أن تستدعي عمليّة من "
+                    },
+                    {
+                      "text": "Main",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " أو من عمليّة أخرى، وأن تستعمل القيمة التي تعيدها."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "أن تختار بين عمليّة "
+                    },
+                    {
+                      "text": "void",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تنفّذ عملًا وعمليّة تعيد قيمة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "أن تتابع في جدول ما يحدث للمتغيّر الأصليّ وللبارامتر."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "أن تستعمل "
+                    },
+                    {
+                      "text": "ref",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "out",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " عندما تحتاج إلى تغيير متغيّر من خارج العمليّة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "أن تقسم مسألة كبيرة إلى عمليّات صغيرة تستدعي إحداها الأخرى."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m07-l00-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "ماذا تحتاج قبلها؟"
+            },
+            {
+              "id": "m07-l00-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "أنواع المتغيّرات: "
+                    },
+                    {
+                      "text": "int",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "double",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "bool",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "string",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". راجع صفحة «الأدوات الأساسية للبرمجة» في الوحدة 1."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "كتابة شرط بـ "
+                    },
+                    {
+                      "text": "if",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "else",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". راجع صفحة «أنواع الشروط» في الوحدة 4."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "حلقة "
+                    },
+                    {
+                      "text": "while",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " والمرور على منازل عدد. راجع صفحة «أمثلة توضيحية» في الوحدة 6."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m07-l00-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال من الحياة: آلة عصير البرتقال"
+            },
+            {
+              "id": "m07-l00-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تضع في الآلة 12 برتقالة وتضغط الزرّ، فتخرج 4 أكواب. لا يهمّك ما يحدث في داخلها. يهمّك ماذا تُدخل وماذا تستلم. العمليّة تشبه هذه الآلة: "
+                },
+                {
+                  "text": "static int Cups(int oranges)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". البرتقال هو البارامتر، والضغط على الزرّ هو الاستدعاء "
+                },
+                {
+                  "text": "Cups(12)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، والأكواب هي القيمة المعادة "
+                },
+                {
+                  "text": "return oranges / 3",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". نبني الآلة مرّة واحدة، ونستعملها كلّ يوم مع عدد آخر من البرتقال."
+                }
+              ]
+            },
+            {
+              "id": "m07-l00-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "هل أنت جاهز؟"
+            },
+            {
+              "id": "m07-l00-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "سؤالان قصيران. إذا أخطأت فيهما، فارجع إلى الصفحة المذكورة قبل أن تبدأ."
+                }
+              ]
+            },
+            {
+              "id": "m07-l00-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int n = 5040, c = 0;\nwhile (n > 0)\n{\n    if (n % 10 == 0)\n        c++;\n    n /= 10;\n}\nConsole.WriteLine(c);"
+            },
+            {
+              "id": "m07-l00-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "ماذا يطبع المقطع؟",
+                "answer": "2",
+                "feedback": {
+                  "incorrectFeedback": "الحلقة لا تعدّ كلّ المنازل. راجع الشرط الذي يسبق ⁦c++⁩.",
+                  "hints": [
+                    "ما الذي يفحصه ⁦n % 10 == 0⁩؟ وما الذي يفعله ⁦n /= 10⁩؟",
+                    "مرّ على المنازل من اليمين إلى اليسار، وزد ⁦c⁩ عندما يتحقّق الشرط."
+                  ],
+                  "explanation": "تمرّ الحلقة على المنازل 0 ثم 4 ثم 0 ثم 5. يزيد العدّاد عندما تكون المنزلة 0، وهذا يحدث مرّتين."
+                }
+              },
+              "reviewPageId": "899371-m06-l01-p02"
+            },
+            {
+              "id": "m07-l00-p02-s11",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "bool ok = 7 > 3 && 7 % 2 == 0;\nConsole.WriteLine(ok);"
+            },
+            {
+              "id": "m07-l00-p02-s12",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع المقطع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦1⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦True⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦False⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦ok⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "طرف واحد صحيح لا يكفي هنا. راجع الفرق بين ⁦&&⁩ و ⁦||⁩.",
+                  "hints": [
+                    "احسب كلّ طرف من طرفي ⁦&&⁩ وحده.",
+                    "متى تكون نتيجة ⁦&&⁩ صحيحة؟"
+                  ],
+                  "explanation": "الطرف الأوّل ⁦7 > 3⁩ صحيح. الطرف الثاني غير صحيح، لأنّ باقي قسمة 7 على 2 هو 1. يحتاج ⁦&&⁩ إلى طرفين صحيحين، فالنتيجة ⁦False⁩."
+                }
+              },
+              "reviewPageId": "899371-m02-l01-p02"
+            }
+          ]
         }
       ]
     },
@@ -237,6 +573,42 @@ const m07: ContentModule = {
               "language": "csharp",
               "dir": "ltr",
               "code": "int Square(int x)\n{\n    return x * x;\n}"
+            },
+            {
+              "id": "m07-l01-p02-b05-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "حتى نستدعي العمليّة من "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " نكتب "
+                },
+                {
+                  "text": "static",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في أوّلها: "
+                },
+                {
+                  "text": "static int Square(int x)",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". هذا ينطبق على كلّ العمليّات في هذه الصفحات."
+                }
+              ]
             },
             {
               "id": "m07-l01-p02-scene-call-return",
@@ -1921,7 +2293,7 @@ const m07: ContentModule = {
                   "dir": "ltr"
                 }
               ],
-              "explanation": "كل عملية تنتهي تعود إلى السطر الذي يلي استدعاءها. آخر من دخل المكدس أول من يخرج."
+              "explanation": "كل عملية تنتهي تعود إلى مكان استدعائها نفسه، ثم يكمل البرنامج من هناك. آخر من دخل المكدس أول من يخرج."
             },
             {
               "id": "m07-l01-p09-trace",
@@ -2095,7 +2467,7 @@ const m07: ContentModule = {
                   "id": "m07-l01-p10-g1",
                   "text": [
                     {
-                      "text": "العدد أولي إذا لم يقسمه أي عدد من 2 حتى n − 1."
+                      "text": "عدد أكبر من 1 هو أولي إذا لم يقسمه أي عدد من 2 حتى n − 1. (العملية هنا لا تفحص العددين 0 و1، وهما ليسا أوليين.)"
                     }
                   ]
                 },
@@ -2159,6 +2531,928 @@ const m07: ContentModule = {
                 }
               ],
               "explanation": "عملية bool تجيب عن سؤال «نعم أو لا»، وreturn داخل الحلقة يوقفها مبكرًا."
+            }
+          ]
+        },
+        {
+          "id": "899371-m07-l01-p11",
+          "title": "مثال بسيط ومثال متوسّط",
+          "order": 11,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 63,
+            "printedPage": 63,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m07-l01-p11-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 1 (مبتدئ): أجرة درّاجة"
+            },
+            {
+              "id": "m07-l01-p11-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "أجرة الدرّاجة: 15 شاقلًا ثابتة، و 8 شواقل عن كلّ ساعة. نكتب عمليّة تحسب الأجرة، ونستعملها لزبونين."
+                }
+              ]
+            },
+            {
+              "id": "m07-l01-p11-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int Cost(int hours)\n{\n    return 15 + hours * 8;\n}\nstatic void Main()\n{\n    int first = Cost(2);\n    int second = Cost(5);\n    Console.WriteLine(first + \" \" + second);\n    Console.WriteLine(first + second);\n}"
+            },
+            {
+              "id": "m07-l01-p11-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m07-l01-p11-s05",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "يبدأ البرنامج دائمًا من "
+                    },
+                    {
+                      "text": "Main",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، حتى لو كُتبت العمليّة فوقها."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "نكتب "
+                    },
+                    {
+                      "text": "int",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " قبل الاسم "
+                    },
+                    {
+                      "text": "Cost",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، لأنّ العمليّة تعيد عددًا صحيحًا."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "في الاستدعاء "
+                    },
+                    {
+                      "text": "Cost(2)",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تنتقل القيمة 2 إلى البارامتر "
+                    },
+                    {
+                      "text": "hours",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "الأمر "
+                    },
+                    {
+                      "text": "return",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " ينهي العمليّة ويعيد 31. تحلّ هذه القيمة مكان الاستدعاء، فتُحفظ في "
+                    },
+                    {
+                      "text": "first",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "في الاستدعاء الثاني يبدأ "
+                    },
+                    {
+                      "text": "hours",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " من جديد بقيمة 5. كتبنا الحساب مرّة واحدة واستعملناه مرّتين."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m07-l01-p11-s06",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m07-l01-p11-s07",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "31 55\n86"
+            },
+            {
+              "id": "m07-l01-p11-s08",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "غيّر السعر الثابت إلى 20 في سطر واحد فقط. كم نتيجة تغيّرت؟ هذه فائدة العمليّة."
+                }
+              ]
+            },
+            {
+              "id": "m07-l01-p11-s09",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 2 (متوسّط): عمليّة تجيب بنعم أو لا"
+            },
+            {
+              "id": "m07-l01-p11-s10",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في المطار يُقبل وزن الحقيبة إذا كان أكبر من 0 ولا يزيد على 23 كيلوغرامًا. نقرأ أوزان 4 حقائب ونطبع كم حقيبة قُبلت."
+                }
+              ]
+            },
+            {
+              "id": "m07-l01-p11-s11",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static bool IsAllowed(int weight)\n{\n    return weight > 0 && weight <= 23;\n}\nstatic void Main()\n{\n    int count = 0;\n    for (int i = 1; i <= 4; i++)\n    {\n        int w = int.Parse(Console.ReadLine());\n        if (IsAllowed(w))\n            count++;\n    }\n    Console.WriteLine(count);\n}"
+            },
+            {
+              "id": "m07-l01-p11-s12",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m07-l01-p11-s13",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "السؤال «هل الوزن مقبول؟» جوابه نعم أو لا، لذلك نوع القيمة المعادة "
+                    },
+                    {
+                      "text": "bool",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "نتيجة المقارنة هي "
+                    },
+                    {
+                      "text": "True",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " أو "
+                    },
+                    {
+                      "text": "False",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، فنعيدها مباشرةً بلا "
+                    },
+                    {
+                      "text": "if",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "else",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "العمليّة لا تقرأ ولا تطبع. هي تفحص وزنًا واحدًا فقط."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "العمليّة "
+                    },
+                    {
+                      "text": "Main",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " هي التي تقرأ وتعدّ. اسم المتغيّر فيها "
+                    },
+                    {
+                      "text": "w",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، واسم البارامتر "
+                    },
+                    {
+                      "text": "weight",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ولا مشكلة في ذلك."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "نكتب "
+                    },
+                    {
+                      "text": "if (IsAllowed(w))",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " دون "
+                    },
+                    {
+                      "text": "== true",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، لأنّ العمليّة تعيد قيمة منطقيّة جاهزة."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m07-l01-p11-s14",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "جدول المتابعة",
+              "headers": [
+                "i",
+                "w",
+                "IsAllowed(w)",
+                "count"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "20",
+                  "True",
+                  "1"
+                ],
+                [
+                  "2",
+                  "25",
+                  "False",
+                  "1"
+                ],
+                [
+                  "3",
+                  "23",
+                  "True",
+                  "2"
+                ],
+                [
+                  "4",
+                  "0",
+                  "False",
+                  "2"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m07-l01-p11-s15",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج عند إدخال ⁦20⁩ ثم ⁦25⁩ ثم ⁦23⁩ ثم ⁦0⁩"
+            },
+            {
+              "id": "m07-l01-p11-s16",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "2"
+            },
+            {
+              "id": "m07-l01-p11-s17",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "أصبح الحدّ 30 كيلوغرامًا. غيّر سطرًا واحدًا في العمليّة. هل احتجت إلى تغيير "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "؟"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m07-l01-p12",
+          "title": "مثال متقدّم",
+          "order": 12,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 63,
+            "printedPage": 63,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m07-l01-p12-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 3 (متقدّم): ترتيب ثلاثة أعداد بواسطة ⁦ref⁩"
+            },
+            {
+              "id": "m07-l01-p12-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "نكتب عمليّة ترتّب متغيّرين: بعدها يكون الأصغر في الأوّل. ثم نستدعيها ثلاث مرّات لنرتّب ثلاثة متغيّرات من الأصغر إلى الأكبر."
+                }
+              ]
+            },
+            {
+              "id": "m07-l01-p12-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void SortTwo(ref int a, ref int b)\n{\n    if (a > b)\n    {\n        int temp = a;\n        a = b;\n        b = temp;\n    }\n}\nstatic void Main()\n{\n    int x = 9, y = 6, z = 4;\n    SortTwo(ref x, ref y);\n    SortTwo(ref y, ref z);\n    SortTwo(ref x, ref y);\n    Console.WriteLine(x + \" \" + y + \" \" + z);\n}"
+            },
+            {
+              "id": "m07-l01-p12-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m07-l01-p12-s05",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "يجب أن تغيّر العمليّة متغيّرين من "
+                    },
+                    {
+                      "text": "Main",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". الأمر "
+                    },
+                    {
+                      "text": "return",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يعيد قيمة واحدة فقط، لذلك نستعمل "
+                    },
+                    {
+                      "text": "ref",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "مع "
+                    },
+                    {
+                      "text": "ref",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يكون "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " اسمًا آخر للمتغيّر الذي أُرسل، لا نسخة منه."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "نحتاج إلى "
+                    },
+                    {
+                      "text": "temp",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " حتى لا تضيع قيمة "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " عندما نكتب فوقها."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "نكتب "
+                    },
+                    {
+                      "text": "ref",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " في التعريف وفي الاستدعاء أيضًا. بدونها لا يعمل البرنامج."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "بعد الاستدعاء الثاني يصل الأكبر إلى "
+                    },
+                    {
+                      "text": "z",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". لكنّ "
+                    },
+                    {
+                      "text": "x",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "y",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " قد يحتاجان إلى ترتيب جديد، ولهذا نحتاج إلى الاستدعاء الثالث."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m07-l01-p12-s06",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "caption": "القيم في البداية، ثم بعد كلّ استدعاء",
+              "headers": [
+                "x",
+                "y",
+                "z"
+              ],
+              "rows": [
+                [
+                  "9",
+                  "6",
+                  "4"
+                ],
+                [
+                  "6",
+                  "9",
+                  "4"
+                ],
+                [
+                  "6",
+                  "4",
+                  "9"
+                ],
+                [
+                  "4",
+                  "6",
+                  "9"
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m07-l01-p12-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m07-l01-p12-s08",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "4 6 9"
+            },
+            {
+              "id": "m07-l01-p12-s09",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "احذف كلمة "
+                },
+                {
+                  "text": "ref",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " من التعريف ومن الاستدعاءات كلّها. يعمل البرنامج، لكن ماذا يطبع؟ ولماذا؟"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m07-l01-p13",
+          "title": "مثال بمستوى البجروت",
+          "order": 13,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 63,
+            "printedPage": 63,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m07-l01-p13-s01",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذا مثال من إعداد المنصّة، على نمط أسئلة البجروت. ليس سؤالًا رسميًّا."
+                }
+              ]
+            },
+            {
+              "id": "m07-l01-p13-s02",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "مثال 4 (بمستوى البجروت): عمليّتان، والثانية تستعمل الأولى"
+            },
+            {
+              "id": "m07-l01-p13-s03",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "سنسمّي عددًا «ودودًا» إذا لم تظهر فيه المنزلة 0، وكان يقبل القسمة على كلّ واحدة من منازله. مثلًا: 36 ودود، لأنّه يقبل القسمة على 3 وعلى 6. أ. اكتب عمليّة باسم "
+                },
+                {
+                  "text": "IsFriendly",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تستقبل عددًا موجبًا، وتعيد "
+                },
+                {
+                  "text": "true",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " إذا كان ودودًا، وإلّا تعيد "
+                },
+                {
+                  "text": "false",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". ب. اكتب عمليّة باسم "
+                },
+                {
+                  "text": "PrintFriendly",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " تستقبل حدّين. تطبع العمليّة كلّ الأعداد الودودة بينهما (مع الحدّين)، وتعيد عددها. استعمل العمليّة من البند أ."
+                }
+              ]
+            },
+            {
+              "id": "m07-l01-p13-s04",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static bool IsFriendly(int num)\n{\n    int copy = num;\n    while (copy > 0)\n    {\n        int digit = copy % 10;\n        if (digit == 0 || num % digit != 0)\n            return false;\n        copy /= 10;\n    }\n    return true;\n}\nstatic int PrintFriendly(int low, int high)\n{\n    int count = 0;\n    for (int i = low; i <= high; i++)\n        if (IsFriendly(i))\n        {\n            Console.Write(i + \" \");\n            count++;\n        }\n    return count;\n}\nstatic void Main()\n{\n    int found = PrintFriendly(30, 60);\n    Console.WriteLine();\n    Console.WriteLine(\"count = \" + found);\n}"
+            },
+            {
+              "id": "m07-l01-p13-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "الشرح خطوة بخطوة"
+            },
+            {
+              "id": "m07-l01-p13-s06",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "ordered",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "نقرأ من نصّ السؤال ثلاثة أشياء: الاسم، وماذا تستقبل العمليّة، وماذا تعيد. منها نكتب السطر الأوّل."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "نمرّ على منازل "
+                    },
+                    {
+                      "text": "copy",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، ونفحص القسمة على العدد الأصليّ "
+                    },
+                    {
+                      "text": "num",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": ". لذلك نحتاج إلى الاثنين."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "نفحص "
+                    },
+                    {
+                      "text": "digit == 0",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " أوّلًا. إذا كان صحيحًا فلا يُحسب الطرف الثاني من "
+                    },
+                    {
+                      "text": "||",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "، فلا نقسم على 0."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "منزلة واحدة سيّئة تكفي لرفض العدد، فنكتب "
+                    },
+                    {
+                      "text": "return false",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " داخل الحلقة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "لا نعرف أنّ العدد ودود إلّا بعد فحص كلّ المنازل. لذلك يأتي "
+                    },
+                    {
+                      "text": "return true",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " بعد الحلقة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "العمليّة "
+                    },
+                    {
+                      "text": "PrintFriendly",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تطبع وتعيد. الطباعة للمستخدم، والقيمة المعادة لمن استدعاها."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m07-l01-p13-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 4,
+              "text": "المخرَج"
+            },
+            {
+              "id": "m07-l01-p13-s08",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "text",
+              "dir": "ltr",
+              "code": "33 36 44 48 55\ncount = 5"
+            },
+            {
+              "id": "m07-l01-p13-s09",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "tip",
+              "title": "جرّب وغيّر",
+              "spans": [
+                {
+                  "text": "اعكس ترتيب طرفي "
+                },
+                {
+                  "text": "||",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في "
+                },
+                {
+                  "text": "IsFriendly",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، ثم شغّل البرنامج. ماذا يحدث عند العدد 30؟"
+                }
+              ]
             }
           ]
         }
@@ -2365,6 +3659,18 @@ const m07: ContentModule = {
               "code": "static int sod(int m, int d)\n{\n  d++;\n  if ((m == 1 || m == 3 || m == 5 || m == 7 || m == 8 || m == 10 || m == 12) && d > 31)\n  {\n     d = 1;\n     m++;\n  }\n  else if ((m == 4 || m == 6 || m == 9 || m == 11) && d > 30)\n  {\n     d = 1;\n     m++;\n  }\n  else if (m == 2 && d > 28)\n  {\n     d = 1;\n     m++;\n  }\n  if (m > 12)\n      m = 1;\n  return m * 100 + d;\n}\n static void Main(string[] args)\n {\n    int result = sod(11, 31);\n    Console.WriteLine(result);\n        }"
             },
             {
+              "id": "m07-l02-p03-b02-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "العمليّة لا تفحص صحّة التاريخ. إذا كان أحد التواريخ غير موجود، فتتبّع البرنامج كما هو."
+                }
+              ]
+            },
+            {
               "id": "m07-l02-p03-b03",
               "type": "text",
               "origin": "book",
@@ -2433,6 +3739,18 @@ const m07: ContentModule = {
               "language": "csharp",
               "dir": "ltr",
               "code": "static int inc(int t)\n{\n    int minutes = t % 100;\n    int hours = t / 100;\n    minutes++;\n    if (minutes == 60)\n    {\n        minutes = 0;\n        hours++;\n        if (hours == 24)\n            hours = 0;\n    }\n    return minutes + hours * 100;\n}\nstatic int dec(int t)\n{\n    int minutes = t % 100;\n    int hours = t / 100;\n    minutes--;\n    if (minutes == -1)\n    {\n        minutes = 59;\n        hours--;\n        if (hours == -1)\n            hours = 23;\n    }\n    return minutes + hours * 100;\n}\nstatic void Main(string[] args)\n{\n\n    int t1 = 1959;\n    int t2 = 0;\n    int t3 = 3005;\n    int t4 = 1000;\n    Console.WriteLine(\"inc(1959): \" + inc(t1));\n    Console.WriteLine(\"dec(0): \" + dec(t2));\n    Console.WriteLine(\"inc(3005): \" + inc(t3));\n    Console.WriteLine(\"dec(1000): \" + dec(t4));\n}"
+            },
+            {
+              "id": "m07-l02-p04-b02-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "العمليّة لا تفحص صحّة الوقت. إذا كان أحد الأوقات غير صحيح، فتتبّع البرنامج كما هو."
+                }
+              ]
             },
             {
               "id": "m07-l02-p04-b03",
@@ -5034,6 +6352,34 @@ const m07: ContentModule = {
               ]
             },
             {
+              "id": "m07-l03-p10-b03-note",
+              "type": "callout",
+              "origin": "teacher-enrichment",
+              "kind": "clarification",
+              "title": "توضيح المعلم",
+              "spans": [
+                {
+                  "text": "«لا يزيد عن 3» يعني أنّ الفارق 3 مسموح أيضًا، أي "
+                },
+                {
+                  "text": "<= 3",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". اتبع التعريف، لا العلامة "
+                },
+                {
+                  "text": "<",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في الأمثلة."
+                }
+              ]
+            },
+            {
               "id": "m07-l03-p10-b04",
               "type": "list",
               "origin": "book",
@@ -5667,6 +7013,1645 @@ const m07: ContentModule = {
                 }
               },
               "reviewPageId": "899371-m07-l01-p03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899371-m07-l05",
+      "title": "تدريبات متدرّجة",
+      "order": 5,
+      "pages": [
+        {
+          "id": "899371-m07-l05-p01",
+          "title": "المستوى 1: مبتدئ",
+          "order": 1,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 63,
+            "printedPage": 63,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m07-l05-p01-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 1: اختر الإجابة"
+            },
+            {
+              "id": "m07-l05-p01-s02",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "نريد عمليّة تستقبل عددين عشريّين، وتجيب: هل الأوّل أكبر من الثاني؟ أيّ سطر أوّل يناسبها؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦static bool IsBigger(double a, bool b)⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦static bool IsBigger(double a, double b)⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦static void IsBigger(double a, double b)⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦static double IsBigger(double a, double b)⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "افصل بين نوع البارامترات (داخل القوسين) ونوع القيمة المعادة (قبل الاسم).",
+                  "hints": [
+                    "اقرأ السؤال مرّتين: مرّة لتعرف ماذا يدخل، ومرّة لتعرف ماذا يخرج.",
+                    "جواب «هل …؟» يكون نعم أو لا. ما نوع المتغيّر الذي يحفظ ذلك؟"
+                  ],
+                  "explanation": "الجواب نعم أو لا، فالنوع المعاد ⁦bool⁩. والعمليّة تستقبل عددين، فنحتاج إلى بارامترين من نوع ⁦double⁩. مع ⁦void⁩ لا تعيد العمليّة جوابًا، ومع ⁦double⁩ تعيد عددًا، والخيار الأخير يستقبل عددًا واحدًا فقط."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p02"
+            },
+            {
+              "id": "m07-l05-p01-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 2: صحيح أم خطأ؟"
+            },
+            {
+              "id": "m07-l05-p01-s04",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "يجب أن يكون اسم المتغيّر الذي نرسله في الاستدعاء مثل اسم البارامتر في تعريف العمليّة.",
+                "answer": false,
+                "feedback": {
+                  "incorrectFeedback": "فكّر في آلة العصير: هل يهمّها اسم الصندوق الذي جاء منه البرتقال؟",
+                  "hints": [
+                    "هل نستطيع أن نستدعي عمليّة مع عدد مكتوب مباشرةً، مثل ⁦Next(4)⁩؟ ما اسم هذا العدد؟",
+                    "ما الذي ينتقل عند الإرسال بالقيمة: اسم المتغيّر أم قيمته؟"
+                  ],
+                  "explanation": "تنتقل القيمة، لا الاسم. نرسل المتغيّر ⁦age⁩ إلى البارامتر ⁦number⁩ ويعمل البرنامج. المهمّ هو العدد والترتيب والنوع."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p02"
+            },
+            {
+              "id": "m07-l05-p01-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 3: ما المخرَج؟"
+            },
+            {
+              "id": "m07-l05-p01-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int F(int x)\n{\n    if (x > 10)\n        return 1;\n    return 2;\n}\nstatic void Main()\n{\n    Console.WriteLine(F(10) + F(11));\n}"
+            },
+            {
+              "id": "m07-l05-p01-s07",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع البرنامج؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "21"
+                  },
+                  {
+                    "id": "b",
+                    "text": "2"
+                  },
+                  {
+                    "id": "c",
+                    "text": "4"
+                  },
+                  {
+                    "id": "d",
+                    "text": "3",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "انتبه إلى الحدّ 10، وإلى نوع القيمتين على جانبي ⁦+⁩.",
+                  "hints": [
+                    "احسب كلّ استدعاء وحده، ثم ضع نتيجته مكانه.",
+                    "هل يتحقّق ⁦10 > 10⁩؟ وما الذي يفعله ⁦return⁩ بالأسطر التي بعده؟"
+                  ],
+                  "explanation": "الاستدعاء ⁦F(10)⁩ يعيد 2، لأنّ 10 ليس أكبر من 10. والاستدعاء ⁦F(11)⁩ يعيد 1 وينتهي، فلا يصل إلى السطر الأخير. القيمتان عددان صحيحان، فالعلامة ⁦+⁩ تجمعهما ولا تلصقهما."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p04"
+            },
+            {
+              "id": "m07-l05-p01-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 4: صل بين المتناسبين"
+            },
+            {
+              "id": "m07-l05-p01-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int Plus(int x)\n{\n    return x + 1;\n}\nstatic int Twice(int x)\n{\n    return x * 2;\n}"
+            },
+            {
+              "id": "m07-l05-p01-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "matching",
+                "prompt": "العمليّتان معطاتان. صل كلّ استدعاء بالقيمة التي يعيدها.",
+                "left": [
+                  {
+                    "id": "l1",
+                    "text": "⁦Plus(Twice(3))⁩"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "⁦Twice(Plus(3))⁩"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "⁦Plus(Plus(3))⁩"
+                  },
+                  {
+                    "id": "l4",
+                    "text": "⁦Twice(Twice(3))⁩"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r1",
+                    "text": "12"
+                  },
+                  {
+                    "id": "r2",
+                    "text": "7"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "5"
+                  },
+                  {
+                    "id": "r4",
+                    "text": "8"
+                  }
+                ],
+                "pairs": {
+                  "l1": "r2",
+                  "l2": "r4",
+                  "l3": "r3",
+                  "l4": "r1"
+                },
+                "feedback": {
+                  "incorrectFeedback": "لا تقرأ من اليسار إلى اليمين. ابدأ من القوس الأعمق.",
+                  "hints": [
+                    "أيّ عمليّة تنتهي أوّلًا: التي في الداخل أم التي في الخارج؟",
+                    "احسب الاستدعاء الداخليّ، واكتب نتيجته مكانه، ثم احسب الخارجيّ."
+                  ],
+                  "explanation": "نبدأ دائمًا من الاستدعاء الداخليّ. في ⁦Plus(Twice(3))⁩ نضاعف فنحصل على 6، ثم نضيف 1. وفي ⁦Twice(Plus(3))⁩ نضيف فنحصل على 4، ثم نضاعف. تغيير الترتيب يغيّر النتيجة."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p08"
+            }
+          ]
+        },
+        {
+          "id": "899371-m07-l05-p02",
+          "title": "المستوى 2: متوسّط",
+          "order": 2,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 63,
+            "printedPage": 63,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m07-l05-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 5: جدول متابعة"
+            },
+            {
+              "id": "m07-l05-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "أكمل جدول المتابعة. كلّ صفّ يصف متغيّرات "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في نهاية دورة واحدة."
+                }
+              ]
+            },
+            {
+              "id": "m07-l05-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Step(int a, ref int b)\n{\n    a += 2;\n    b += a;\n}\nstatic void Main()\n{\n    int x = 1, y = 10;\n    for (int i = 1; i <= 3; i++)\n    {\n        Step(x, ref y);\n        x++;\n    }\n}"
+            },
+            {
+              "id": "m07-l05-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "practice-table",
+              "studyEligible": false,
+              "headers": [
+                "i",
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "2",
+                  "13"
+                ],
+                [
+                  "2",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "3",
+                      "5",
+                      "4"
+                    ],
+                    "key": "3"
+                  },
+                  {
+                    "kind": "select",
+                    "options": [
+                      "17",
+                      "15",
+                      "13"
+                    ],
+                    "key": "17"
+                  }
+                ],
+                [
+                  "3",
+                  "4",
+                  {
+                    "kind": "select",
+                    "options": [
+                      "22",
+                      "20",
+                      "17"
+                    ],
+                    "key": "22"
+                  }
+                ]
+              ],
+              "columnDirs": [
+                "ltr",
+                "ltr",
+                "ltr"
+              ]
+            },
+            {
+              "id": "m07-l05-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 6: أكمل الكود"
+            },
+            {
+              "id": "m07-l05-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static ____ Average(int a, int b)\n{\n    return (a + b) / 2.0;\n}\nstatic void Main()\n{\n    Console.WriteLine(Average(7, 8));\n}"
+            },
+            {
+              "id": "m07-l05-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "العمليّة تعيد معدّل عددين، فيطبع البرنامج 7.5. ما الذي يُكتب مكان ⁦____⁩؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦int⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦void⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦bool⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦double⁩",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "لا تنظر إلى نوع ⁦a⁩ و ⁦b⁩. انظر إلى ما يُعاد.",
+                  "hints": [
+                    "انظر إلى التعبير الذي بعد ⁦return⁩: ما نوع نتيجته؟",
+                    "البارامترات من نوع ⁦int⁩، لكن هل يكفي ذلك لنعرف نوع النتيجة؟"
+                  ],
+                  "explanation": "القسمة على ⁦2.0⁩ قسمة عشريّة، فالنتيجة من نوع ⁦double⁩. مع ⁦int⁩ يرفض المترجم أن يحوّل العدد العشريّ إلى صحيح. ومع ⁦void⁩ لا يُسمح بإعادة قيمة. و ⁦bool⁩ لا يحفظ أعدادًا. نوع البارامترات لا يحدّد نوع القيمة المعادة."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p02"
+            },
+            {
+              "id": "m07-l05-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 7: اكتشف الخطأ"
+            },
+            {
+              "id": "m07-l05-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static bool HasZero(int n)\n{\n    while (n > 0)\n    {\n        if (n % 10 == 0)      // 1\n            return true;\n        else\n            return false;     // 2\n        n /= 10;              // 3\n    }\n    return false;             // 4\n}"
+            },
+            {
+              "id": "m07-l05-p02-s10",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "العمليّة تفحص هل تظهر المنزلة 0 في العدد. الاستدعاء ⁦HasZero(502)⁩ يعيد ⁦False⁩. في أيّ سطر الخطأ؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "في السطر 1: يجب أن يكون الشرط ⁦n / 10 == 0⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "في السطر 2: العمليّة تنتهي بعد فحص منزلة واحدة",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "في السطر 3: يجب أن يكون السطر ⁦n %= 10⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "في السطر 4: يجب أن تعيد العمليّة ⁦true⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "المنازل تُفصل بشكل صحيح. فكّر في اللحظة التي تنتهي فيها العمليّة.",
+                  "hints": [
+                    "تابع العمليّة مع 502. ما أوّل منزلة تُفحص؟ وماذا يحدث بعدها؟",
+                    "كم مرّة يمكن أن ينفَّذ ⁦return⁩ في استدعاء واحد؟"
+                  ],
+                  "explanation": "أوّل منزلة هي 2، فتنتقل العمليّة إلى ⁦else⁩ وتعيد ⁦false⁩ فورًا، ولا تصل إلى المنزلة 0. نحذف ⁦else⁩ والسطر 2. منزلة واحدة تساوي 0 تكفي لنقول نعم، لكن لا نقول لا إلّا بعد فحص كلّ المنازل، وهذا عمل السطر 4."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p10"
+            },
+            {
+              "id": "m07-l05-p02-s11",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 8: رتّب الأسطر"
+            },
+            {
+              "id": "m07-l05-p02-s12",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "ordering",
+                "prompt": "رتّب أسطر العمليّة ⁦CountDivisors⁩. تستقبل العمليّة عددًا موجبًا، وتعيد كم قاسمًا له.",
+                "items": [
+                  {
+                    "id": "s1",
+                    "text": "⁦if (n % i == 0)⁩"
+                  },
+                  {
+                    "id": "s2",
+                    "text": "⁦}⁩"
+                  },
+                  {
+                    "id": "s3",
+                    "text": "⁦for (int i = 1; i <= n; i++)⁩"
+                  },
+                  {
+                    "id": "s4",
+                    "text": "⁦int count = 0;⁩"
+                  },
+                  {
+                    "id": "s5",
+                    "text": "⁦count++;⁩"
+                  },
+                  {
+                    "id": "s6",
+                    "text": "⁦return count;⁩"
+                  },
+                  {
+                    "id": "s7",
+                    "text": "⁦static int CountDivisors(int n)⁩"
+                  },
+                  {
+                    "id": "s8",
+                    "text": "⁦{⁩"
+                  }
+                ],
+                "order": [
+                  "s7",
+                  "s8",
+                  "s4",
+                  "s3",
+                  "s1",
+                  "s5",
+                  "s6",
+                  "s2"
+                ],
+                "feedback": {
+                  "incorrectFeedback": "ابدأ بالسطر الأوّل وبالسطر الذي يعيد النتيجة، ثم رتّب ما بينهما.",
+                  "hints": [
+                    "ما أوّل سطر في كلّ عمليّة؟ وما الذي يجب أن يكون جاهزًا قبل الحلقة؟",
+                    "متى نعرف العدد النهائيّ للقواسم: داخل الحلقة أم بعدها؟"
+                  ],
+                  "explanation": "نبدأ بالسطر الذي فيه النوع والاسم والبارامتر. نعطي العدّاد 0 قبل الحلقة، ونفحص كلّ عدد من 1 حتى ⁦n⁩، ونزيد العدّاد عندما يكون الباقي 0. نعيد العدّاد بعد نهاية الحلقة. للعدد 18 تعيد العمليّة 6."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p10"
+            }
+          ]
+        },
+        {
+          "id": "899371-m07-l05-p03",
+          "title": "المستوى 3: متقدّم",
+          "order": 3,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 63,
+            "printedPage": 63,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m07-l05-p03-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 9: ما المخرَج؟"
+            },
+            {
+              "id": "m07-l05-p03-s02",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int Go(int x, ref int y)\n{\n    x = x + y;\n    y = x - y;\n    return x;\n}\nstatic void Main()\n{\n    int a = 3, b = 5;\n    int c = Go(a, ref b);\n    Console.WriteLine(a + \" \" + b + \" \" + c);\n}"
+            },
+            {
+              "id": "m07-l05-p03-s03",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ماذا يطبع البرنامج؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦8 5 8⁩"
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦8 3 8⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦3 3 8⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦3 5 8⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "افحص كلّ واحد من المتغيّرات الثلاثة وحده: هل يمكن أن يتغيّر؟ وكيف؟",
+                  "hints": [
+                    "ارسم جدولين: واحد لمتغيّرات ⁦Main⁩، وواحد لمتغيّرات ⁦Go⁩.",
+                    "أيّ بارامتر هو نسخة؟ وأيّ بارامتر هو المتغيّر الأصليّ نفسه؟"
+                  ],
+                  "explanation": "داخل العمليّة يصبح ⁦x⁩ مساويًا 8، ثم يصبح ⁦y⁩ مساويًا ⁦8 - 5⁩، أي 3. البارامتر ⁦y⁩ هو ⁦b⁩ نفسه بسبب ⁦ref⁩، فيصبح ⁦b⁩ مساويًا 3. أمّا ⁦x⁩ فنسخة، فيبقى ⁦a⁩ مساويًا 3. والقيمة المعادة 8 تُحفظ في ⁦c⁩."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p07"
+            },
+            {
+              "id": "m07-l05-p03-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 10: أصلح الكود"
+            },
+            {
+              "id": "m07-l05-p03-s05",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Divide(int a, int b, out int q)\n{\n    if (b != 0)\n        q = a / b;\n}\nstatic void Main()\n{\n    int r;\n    Divide(9, 2, out r);\n    Console.WriteLine(r);\n}"
+            },
+            {
+              "id": "m07-l05-p03-s06",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "المترجم يرفض هذه العمليّة. نريد أن تكون النتيجة 0 عندما يكون ⁦b⁩ مساويًا 0. أيّ تغيير يصلحها؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "إضافة ⁦return 0;⁩ في آخر الجسم"
+                  },
+                  {
+                    "id": "b",
+                    "text": "إضافة ⁦else q = 0;⁩ بعد الشرط",
+                    "correct": true
+                  },
+                  {
+                    "id": "c",
+                    "text": "حذف السطر ⁦if (b != 0)⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "إضافة ⁦int q = 0;⁩ في أوّل الجسم"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "عدّ الطرق التي يمكن أن تسير فيها العمليّة. هل يأخذ ⁦q⁩ قيمة في كلّ طريق؟",
+                  "hints": [
+                    "بماذا تلتزم العمليّة تجاه كلّ بارامتر ⁦out⁩ قبل أن تنتهي؟",
+                    "ماذا تكون قيمة ⁦q⁩ عندما لا يتحقّق الشرط؟"
+                  ],
+                  "explanation": "يجب أن تعطي العمليّة قيمة لبارامتر ⁦out⁩ في كلّ طريق. عندما يكون ⁦b⁩ مساويًا 0 لا يأخذ ⁦q⁩ قيمة، فيظهر الخطأ. مع ⁦else⁩ يأخذ ⁦q⁩ قيمة في الحالتين. التعريف ⁦int q = 0;⁩ مرفوض، لأنّ الاسم ⁦q⁩ موجود. وحذف الشرط يسبّب قسمة على 0. والعمليّة ⁦void⁩ لا تعيد 0 بواسطة ⁦return⁩."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p07"
+            },
+            {
+              "id": "m07-l05-p03-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 11: اكتب برنامجًا"
+            },
+            {
+              "id": "m07-l05-p03-s08",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "اكتب عمليّة ⁦Different⁩ تستقبل ثلاثة أعداد صحيحة، وتعيد كم قيمة مختلفة بينها. مثلًا: ⁦Different(4, 4, 2)⁩ تعيد 2، و ⁦Different(5, 5, 5)⁩ تعيد 1. ثم اكتب في ⁦Main⁩ ثلاث حلقات تمرّ على كلّ رميات ثلاثة أحجار نرد (كلّ حجر من 1 حتى 6)، واجمع ما تعيده العمليّة في كلّ رمية. ما المجموع الذي طبعه البرنامج؟",
+                "answer": "546",
+                "feedback": {
+                  "incorrectFeedback": "تأكّد أنّك فحصت الأزواج الثلاثة كلّها، ومنها الأوّل مع الثالث. وانتبه إلى ترتيب الشروط.",
+                  "hints": [
+                    "كم جوابًا ممكنًا لهذه العمليّة؟ ابدأ بالحالة التي تتساوى فيها الأعداد كلّها.",
+                    "بعد أن تستبعد الحالة الأولى، يكفي أن تجد زوجًا واحدًا متساويًا. كم زوجًا يجب أن تفحص؟"
+                  ],
+                  "explanation": "نفحص التساوي الكامل أوّلًا ونعيد 1. ثم نفحص الأزواج الثلاثة ونعيد 2. وإلّا نعيد 3. يوجد 6 رميات فيها قيمة واحدة، و 90 رمية فيها قيمتان، و 120 رمية فيها ثلاث قيم. المجموع ⁦6 * 1 + 90 * 2 + 120 * 3 = 546⁩.\n\n### الحل المقترح: برنامج كامل\nعمليّة من ثلاث حالات، وثلاث حلقات متداخلة تستدعيها.\n```csharp\nstatic int Different(int a, int b, int c)\n{\n    if (a == b && b == c)\n        return 1;\n    if (a == b || b == c || a == c)\n        return 2;\n    return 3;\n}\nstatic void Main()\n{\n    int sum = 0;\n    for (int a = 1; a <= 6; a++)\n        for (int b = 1; b <= 6; b++)\n            for (int c = 1; c <= 6; c++)\n                sum += Different(a, b, c);\n    Console.WriteLine(sum);\n}\n```"
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p04"
+            }
+          ]
+        },
+        {
+          "id": "899371-m07-l05-p04",
+          "title": "المستوى 4: بمستوى البجروت",
+          "order": 4,
+          "layout": "practice",
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 63,
+            "printedPage": 63,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m07-l05-p04-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 12: ما المخرَج؟"
+            },
+            {
+              "id": "m07-l05-p04-s02",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int Mix(int n, int k)\n{\n    int r = 0;\n    while (n > 0)\n    {\n        if (n % 10 > k)\n            r = r * 10 + n % 10;\n        n /= 10;\n    }\n    return r;\n}\nstatic void Main()\n{\n    int n = 48261;\n    int m = Mix(Mix(n, 3), 5);\n    Console.WriteLine(n + \" \" + m);\n}"
+            },
+            {
+              "id": "m07-l05-p04-s03",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "تابع البرنامج في جدول متابعة. ماذا يطبع؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "⁦48261 86⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "b",
+                    "text": "⁦0 86⁩"
+                  },
+                  {
+                    "id": "c",
+                    "text": "⁦48261 68⁩"
+                  },
+                  {
+                    "id": "d",
+                    "text": "⁦48261 684⁩"
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "هل نفّذت الاستدعاءين معًا؟ وهل يمكن أن يتغيّر ⁦n⁩ في ⁦Main⁩؟",
+                  "hints": [
+                    "ابدأ بالاستدعاء الداخليّ ⁦Mix(n, 3)⁩، واكتب نتيجته قبل أن تكمل.",
+                    "تبدأ العمليّة من آخر منزلة. ماذا يحدث لترتيب المنازل في النتيجة؟"
+                  ],
+                  "explanation": "الاستدعاء الداخليّ يأخذ من اليمين المنازل الأكبر من 3: 6 ثم 8 ثم 4، فيعيد 684. الاستدعاء الخارجيّ يأخذ من 684 المنازل الأكبر من 5: 8 ثم 6، فيعيد 86. المتغيّر ⁦n⁩ في ⁦Main⁩ يبقى 48261، لأنّ العمليّة تعمل على نسخة منه. الجواب ⁦48261 684⁩ يتوقّف بعد الاستدعاء الأوّل."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p08"
+            },
+            {
+              "id": "m07-l05-p04-s04",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 13: اختر الإجابة"
+            },
+            {
+              "id": "m07-l05-p04-s05",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int What(int a, int b)\n{\n    while (a != b)\n    {\n        if (a > b)\n            a -= b;\n        else\n            b -= a;\n    }\n    return a;\n}"
+            },
+            {
+              "id": "m07-l05-p04-s06",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "تستقبل العمليّة عددين موجبين. ماذا تعيد؟",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "أصغر عدد يقبل القسمة على العددين"
+                  },
+                  {
+                    "id": "b",
+                    "text": "الفرق بين العدد الأكبر والأصغر"
+                  },
+                  {
+                    "id": "c",
+                    "text": "العدد الأصغر من بين العددين"
+                  },
+                  {
+                    "id": "d",
+                    "text": "أكبر عدد يقسم العددين بلا باقٍ",
+                    "correct": true
+                  }
+                ],
+                "feedback": {
+                  "incorrectFeedback": "لا تختر الهدف من مثال مثل 6 و 18، لأنّ جوابه يناسب خيارين. استعمل مثالًا آخر.",
+                  "hints": [
+                    "تابع العمليّة مع 8 و 20. اكتب قيمتي ⁦a⁩ و ⁦b⁩ بعد كلّ دورة.",
+                    "جرّب أيضًا 7 و 5. قارن كلّ خيار بالنتيجتين معًا."
+                  ],
+                  "explanation": "مع 8 و 20 تكون القيم: 8 و 12، ثم 8 و 4، ثم 4 و 4، فتعيد العمليّة 4. الفرق بينهما 12، والأصغر 8، وأصغر عدد يقبل القسمة عليهما 40، فلا يناسب أيّ منها. الطرح يحافظ على القواسم المشتركة، والعدد الذي يبقى هو أكبرها. ومع 7 و 5 تعيد 1."
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p05"
+            },
+            {
+              "id": "m07-l05-p04-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "تمرين 14: اكتب برنامجًا"
+            },
+            {
+              "id": "m07-l05-p04-s08",
+              "origin": "teacher-enrichment",
+              "type": "practice",
+              "studyEligible": false,
+              "question": {
+                "kind": "shortInput",
+                "prompt": "سنسمّي عددًا «منسجمًا» إذا كان يقبل القسمة على عدد منازله، ويقبل القسمة على مجموع منازله أيضًا. مثلًا: 24 منسجم، لأنّه يقبل القسمة على 2 وعلى 6. أمّا 27 فليس منسجمًا. اكتب عمليّة ⁦Digits⁩ تعيد عدد المنازل، وعمليّة ⁦DigitSum⁩ تعيد مجموعها، وعمليّة ⁦IsMatch⁩ من نوع ⁦bool⁩ تستعمل الاثنتين. كم عددًا منسجمًا بين 1 و 1000 يطبع برنامجك؟",
+                "answer": "152",
+                "feedback": {
+                  "incorrectFeedback": "إذا حصلت على 213، فقد نسيت شرط عدد المنازل. وإذا توقّف البرنامج بسبب القسمة على 0، فقد غيّرت العدد الأصليّ قبل أن تستعمله.",
+                  "hints": [
+                    "ابدأ بالعمليّتين الصغيرتين، وجرّب كلّ واحدة وحدها على العدد 24.",
+                    "عمليّة ⁦IsMatch⁩ لا تحتاج إلى حلقة. تحتاج إلى استدعاءين وشرطين."
+                  ],
+                  "explanation": "كلّ عمليّة تنفّذ شيئًا واحدًا. العمليّتان الصغيرتان تغيّران نسخة من العدد، فيبقى ⁦num⁩ سليمًا داخل ⁦IsMatch⁩، ونستطيع أن نقسمه بعد الاستدعاءين. الحلقة في ⁦Main⁩ تمرّ على الأعداد وتعدّ. النتيجة 152.\n\n### الحل المقترح: برنامج كامل\nثلاث عمليّات صغيرة، وحلقة واحدة في ⁦Main⁩.\n```csharp\nstatic int Digits(int num)\n{\n    int count = 0;\n    while (num > 0)\n    {\n        count++;\n        num /= 10;\n    }\n    return count;\n}\nstatic int DigitSum(int num)\n{\n    int sum = 0;\n    while (num > 0)\n    {\n        sum += num % 10;\n        num /= 10;\n    }\n    return sum;\n}\nstatic bool IsMatch(int num)\n{\n    return num % Digits(num) == 0 && num % DigitSum(num) == 0;\n}\nstatic void Main()\n{\n    int total = 0;\n    for (int i = 1; i <= 1000; i++)\n        if (IsMatch(i))\n            total++;\n    Console.WriteLine(total);\n}\n```"
+                }
+              },
+              "reviewPageId": "899371-m07-l01-p08"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "899371-m07-l06",
+      "title": "مراجعة الوحدة",
+      "order": 6,
+      "pages": [
+        {
+          "id": "899371-m07-l06-p01",
+          "title": "أخطاء شائعة",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 63,
+            "printedPage": 63,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m07-l06-p01-s01",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 1: استدعاء العمليّة دون استعمال ما تعيده"
+            },
+            {
+              "id": "m07-l06-p01-s02",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s03",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int AddTip(int price)\n{\n    return price + 10;\n}\nstatic void Main()\n{\n    int price = 50;\n    AddTip(price);\n    Console.WriteLine(price);\n}"
+            },
+            {
+              "id": "m07-l06-p01-s04",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " تحسب العمليّة 60 وتعيدها، لكن لا أحد يحفظ هذه القيمة، فتضيع. المتغيّر "
+                },
+                {
+                  "text": "price",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " يبقى 50، والمترجم لا يعطي خطأ."
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s05",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s06",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int AddTip(int price)\n{\n    return price + 10;\n}\nstatic void Main()\n{\n    int price = 50;\n    price = AddTip(price);\n    Console.WriteLine(price);\n}"
+            },
+            {
+              "id": "m07-l06-p01-s07",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " القيمة المعادة تحلّ مكان الاستدعاء. احفظها في متغيّر، أو اطبعها، أو استعملها في شرط."
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s08",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 2: نسيان ⁦return⁩ في أحد المسارات"
+            },
+            {
+              "id": "m07-l06-p01-s09",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s10",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static string Result(int mark)\n{\n    if (mark >= 55)\n        return \"Pass\";\n}"
+            },
+            {
+              "id": "m07-l06-p01-s11",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " لا يعمل البرنامج. ماذا تعيد العمليّة إذا كانت العلامة 40؟ يرفض المترجم عمليّة لها طريق ينتهي بلا "
+                },
+                {
+                  "text": "return",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s12",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s13",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static string Result(int mark)\n{\n    if (mark >= 55)\n        return \"Pass\";\n    return \"Fail\";\n}"
+            },
+            {
+              "id": "m07-l06-p01-s14",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " إذا لم يكن النوع "
+                },
+                {
+                  "text": "void",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، فيجب أن ينتهي كلّ طريق في العمليّة بـ "
+                },
+                {
+                  "text": "return",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " مع قيمة."
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s15",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 3: الطباعة بدل الإعادة"
+            },
+            {
+              "id": "m07-l06-p01-s16",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s17",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void Area(int w, int h)\n{\n    Console.WriteLine(w * h);\n}\nstatic void Main()\n{\n    int total = Area(3, 4) + Area(2, 5);\n    Console.WriteLine(total);\n}"
+            },
+            {
+              "id": "m07-l06-p01-s18",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " لا يعمل البرنامج. نوع العمليّة "
+                },
+                {
+                  "text": "void",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، فهي لا تعيد شيئًا، ولا يمكن أن نجمع «لا شيء» مع «لا شيء»."
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s19",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s20",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int Area(int w, int h)\n{\n    return w * h;\n}\nstatic void Main()\n{\n    int total = Area(3, 4) + Area(2, 5);\n    Console.WriteLine(total);\n}"
+            },
+            {
+              "id": "m07-l06-p01-s21",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " إذا كُتب في السؤال «تُعيد» فاستعمل "
+                },
+                {
+                  "text": "return",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": ". وإذا كُتب «تطبع» فاستعمل "
+                },
+                {
+                  "text": "Console.WriteLine",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s22",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 4: نسيان ⁦static⁩"
+            },
+            {
+              "id": "m07-l06-p01-s23",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s24",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "int Triple(int x)\n{\n    return x * 3;\n}\nstatic void Main()\n{\n    Console.WriteLine(Triple(4));\n}"
+            },
+            {
+              "id": "m07-l06-p01-s25",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " لا يعمل البرنامج. العمليّة "
+                },
+                {
+                  "text": "Main",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " معرّفة بكلمة "
+                },
+                {
+                  "text": "static",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "، ولا تستطيع أن تستدعي مباشرةً عمليّة في الفئة نفسها بدون "
+                },
+                {
+                  "text": "static",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s26",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s27",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static int Triple(int x)\n{\n    return x * 3;\n}\nstatic void Main()\n{\n    Console.WriteLine(Triple(4));\n}"
+            },
+            {
+              "id": "m07-l06-p01-s28",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " في هذه الوحدة نكتب "
+                },
+                {
+                  "text": "static",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " في أوّل كلّ عمليّة. ستتعلّم في وحدة الفئات متى لا نكتبها."
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s29",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "خطأ 5: نسيان ⁦ref⁩ عند الاستدعاء"
+            },
+            {
+              "id": "m07-l06-p01-s30",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الكود الخاطئ:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s31",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void AddBonus(ref int points)\n{\n    points += 5;\n}\nstatic void Main()\n{\n    int p = 20;\n    AddBonus(p);\n    Console.WriteLine(p);\n}"
+            },
+            {
+              "id": "m07-l06-p01-s32",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "ماذا يحدث؟",
+                  "style": "strong"
+                },
+                {
+                  "text": " لا يعمل البرنامج. يطلب المترجم أن نكتب "
+                },
+                {
+                  "text": "ref",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " قبل المتغيّر في الاستدعاء أيضًا."
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s33",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الصحيح:",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p01-s34",
+              "origin": "teacher-enrichment",
+              "type": "code",
+              "language": "csharp",
+              "dir": "ltr",
+              "code": "static void AddBonus(ref int points)\n{\n    points += 5;\n}\nstatic void Main()\n{\n    int p = 20;\n    AddBonus(ref p);\n    Console.WriteLine(p);\n}"
+            },
+            {
+              "id": "m07-l06-p01-s35",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "تذكّر:",
+                  "style": "strong"
+                },
+                {
+                  "text": " كلمة "
+                },
+                {
+                  "text": "ref",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " وكلمة "
+                },
+                {
+                  "text": "out",
+                  "dir": "ltr",
+                  "style": "code"
+                },
+                {
+                  "text": " نكتبهما في المكانين: في تعريف العمليّة وفي استدعائها."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "899371-m07-l06-p02",
+          "title": "خلاصة الوحدة",
+          "order": 2,
+          "source": {
+            "kind": "book",
+            "sourceId": "899371",
+            "pdfPageStart": 63,
+            "printedPage": 63,
+            "sourceNote": "إثراء: صفحات مساندة للفصل (ليست من الكتاب)"
+          },
+          "blocks": [
+            {
+              "id": "m07-l06-p02-s01",
+              "origin": "teacher-enrichment",
+              "type": "callout",
+              "kind": "summary",
+              "title": "الأفكار الأساسية",
+              "spans": [
+                {
+                  "text": "هذه أهمّ أفكار الوحدة. إذا كانت فكرة منها غير واضحة، فارجع إلى صفحتها في درس الملخّص."
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p02-s02",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "checklist",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "العمليّة لا تعمل إلّا إذا استدعيناها. يبدأ البرنامج من "
+                    },
+                    {
+                      "text": "Main",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "الاستدعاء يعطي البارامترات قيمًا حسب الترتيب، لا حسب الأسماء."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "الأمر "
+                    },
+                    {
+                      "text": "return",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " يعيد قيمة وينهي العمليّة فورًا، حتى من داخل حلقة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "عمليّة "
+                    },
+                    {
+                      "text": "void",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تنفّذ عملًا ولا تعيد قيمة."
+                    }
+                  ]
+                },
+                {
+                  "id": "i5",
+                  "text": [
+                    {
+                      "text": "بدون "
+                    },
+                    {
+                      "text": "ref",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "out",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تعمل العمليّة على نسخة، ويبقى المتغيّر الأصليّ كما هو."
+                    }
+                  ]
+                },
+                {
+                  "id": "i6",
+                  "text": [
+                    {
+                      "text": "مع "
+                    },
+                    {
+                      "text": "ref",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تكون للمتغيّر قيمة قبل الاستدعاء. ومع "
+                    },
+                    {
+                      "text": "out",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " تعطيه العمليّة قيمة قبل أن تنتهي."
+                    }
+                  ]
+                },
+                {
+                  "id": "i7",
+                  "text": [
+                    {
+                      "text": "المتغيّر المعرّف داخل عمليّة لا تعرفه عمليّة أخرى."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p02-s03",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "المصطلحات"
+            },
+            {
+              "id": "m07-l06-p02-s04",
+              "origin": "teacher-enrichment",
+              "type": "table",
+              "headers": [
+                "المصطلح",
+                "في الكود أو بالإنجليزية",
+                "المعنى"
+              ],
+              "rows": [
+                [
+                  "عمليّة",
+                  "method",
+                  "أوامر لها اسم، نكتبها مرّة ونستدعيها متى نشاء"
+                ],
+                [
+                  "استدعاء",
+                  "Cost(2)",
+                  "تشغيل العمليّة مع قيم معيّنة"
+                ],
+                [
+                  "بارامتر",
+                  "int hours",
+                  "متغيّر في العمليّة يستلم القيمة المرسلة"
+                ],
+                [
+                  "قيمة معادة",
+                  "return x;",
+                  "النتيجة التي تحلّ مكان الاستدعاء"
+                ],
+                [
+                  "بلا قيمة معادة",
+                  "void",
+                  "نوع عمليّة تنفّذ عملًا فقط"
+                ],
+                [
+                  "إرسال بالقيمة",
+                  "by value",
+                  "تستلم العمليّة نسخة"
+                ],
+                [
+                  "إرسال بالمرجع",
+                  "ref / out",
+                  "تغيّر العمليّة المتغيّر الأصليّ"
+                ]
+              ],
+              "columnDirs": [
+                "rtl",
+                "ltr",
+                "rtl"
+              ]
+            },
+            {
+              "id": "m07-l06-p02-s05",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "نصائح لكتابة الحل"
+            },
+            {
+              "id": "m07-l06-p02-s06",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "قبل الكتابة أجب عن ثلاثة أسئلة: ما الاسم؟ ماذا تستقبل؟ ماذا تعيد؟"
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "اجعل العمليّة تنفّذ شيئًا واحدًا، ولا تقرأ من المستخدم إلّا إذا طُلب ذلك."
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "إذا كُتب في البند ب «استعملوا العمليّة من البند أ»، فاستدعِها ولا تنسخ كودها."
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "في التتبّع ارسم جدولًا منفصلًا لكلّ عمليّة، لأنّ متغيّراتها منفصلة."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p02-s07",
+              "origin": "teacher-enrichment",
+              "type": "heading",
+              "level": 3,
+              "text": "أين تجد هذه الفكرة في امتحانات البجروت؟"
+            },
+            {
+              "id": "m07-l06-p02-s08",
+              "origin": "teacher-enrichment",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "هذه الأسئلة في كتاب «899371 حلول امتحانات بجروت»، إذا كان مفتوحًا لصفّك:"
+                }
+              ]
+            },
+            {
+              "id": "m07-l06-p02-s09",
+              "origin": "teacher-enrichment",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "text": [
+                    {
+                      "text": "بجروت صيف 2025، السؤال 6:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " عمليّة تفحص عددًا واحدًا، وعمليّة أخرى تفحص مجالًا كاملًا (العدد الكامل)"
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "text": [
+                    {
+                      "text": "بجروت صيف 2026 — موعد بديل، السؤال 3:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " عمليّة "
+                    },
+                    {
+                      "text": "bool",
+                      "dir": "ltr",
+                      "style": "code"
+                    },
+                    {
+                      "text": " في البند أ، واستعمالها في البند ب (العدد المتدرّج)"
+                    }
+                  ]
+                },
+                {
+                  "id": "i3",
+                  "text": [
+                    {
+                      "text": "امتحان تجريبي 2، السؤال 3:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " عمليّة واحدة تطبع لكلّ سائق، وتعيد قيمة في النهاية"
+                    }
+                  ]
+                },
+                {
+                  "id": "i4",
+                  "text": [
+                    {
+                      "text": "امتحان تجريبي 1 (شباط 2025)، السؤال 3:",
+                      "style": "strong"
+                    },
+                    {
+                      "text": " عمليّة تعيد نسبة، وعمليّة ثانية تستعين بها (خصم بطاقة السفر)"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
