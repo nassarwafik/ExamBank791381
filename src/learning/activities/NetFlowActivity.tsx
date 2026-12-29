@@ -8,7 +8,7 @@ import "./netLab.css";
 
 /** Commands, addresses and field names inside an Arabic sentence keep their own direction. */
 const STEPS: ArabicCountForms = { zero: "بلا خطوات", one: "خطوة واحدة", two: "خطوتان", few: "{n} خطوات", many: "{n} خطوة", other: "{n} خطوة" };
-const LTR = /[A-Za-z0-9*/](?:(?:[A-Za-z0-9*.:/_#>=+ -]|\([a-z-]+\))*[A-Za-z0-9*#>])?/g;
+const LTR = /[A-Za-z0-9*/](?:(?:[A-Za-z0-9*.:/_#>=+ −-]|\([a-z-]+\))*[A-Za-z0-9*#>])?/g;
 const say = (text: string) => isolateLtr(text, LTR);
 
 /**
@@ -80,7 +80,7 @@ export default function NetFlowActivity({ block, commands, emit, reducedMotion }
         {run.answers.size > 0 && <span className="learning-trace-counter">توقّعات صحيحة: {right} من {run.answers.size}</span>}
       </div>
 
-      {run.asked && next?.ask && <Question ask={next.ask} chosen={run.chosen} onChoose={answer} title="توقّع: ماذا يحدث الآن؟" />}
+      <div aria-live="polite">{run.asked && next?.ask && <Question ask={next.ask} chosen={run.chosen} onChoose={answer} title="توقّع: ماذا يحدث الآن؟" />}</div>
 
       <div aria-live="polite">
         {step ? <StepView key={run.at} steps={steps} at={run.at} /> : !run.asked && <p className="learning-trace-note">اضغط «التالي» لتتقدّم خطوة خطوة، أو «تشغيل» لتراها وحدها.</p>}
@@ -115,7 +115,7 @@ function Question({ ask, chosen, onChoose, title }: { ask: NetFlowAsk; chosen: n
       <p className="learning-trace-predict-line"><strong>{title}</strong></p>
       <p className="learning-trace-predict-line">{say(ask.question)}</p>
       <div className="netlab-options">
-        {ask.options.map((o, i) => <button key={i} type="button" className="learning-trace-btn" aria-pressed={chosen === i} disabled={chosen !== null} onClick={() => onChoose(i)}>{say(o)}</button>)}
+        {ask.options.map((o, i) => <button key={i} type="button" className="learning-trace-btn" aria-pressed={chosen === i} aria-disabled={chosen !== null} onClick={() => { if (chosen === null) onChoose(i); }}>{say(o)}</button>)}
       </div>
       <div aria-live="polite">
         {chosen !== null && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}><strong>{ok ? "صحيح." : "غير صحيح."}</strong> {!ok && <>الجواب: {say(ask.options[ask.answer])}. </>}{say(ask.why)}</p>}

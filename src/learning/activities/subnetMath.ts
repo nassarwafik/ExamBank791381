@@ -25,7 +25,7 @@ export function parsePrefix(text: string): number | null {
 
 export function subnetOf(ip: number, prefix: number): Subnet {
   const size = 2 ** (32 - prefix), network = ip - (ip % size), broadcast = network + size - 1, mask = maskOf(prefix);
-  const octet = Math.min(3, Math.floor(prefix / 8));
+  const octet = Math.max(0, Math.ceil(prefix / 8) - 1);
   return {
     ip: ipv4(ip), prefix, mask: ipv4(mask), wildcard: ipv4(size - 1), network: ipv4(network), broadcast: ipv4(broadcast), first: ipv4(network + 1), last: ipv4(broadcast - 1),
     hosts: size - 2, next: broadcast + 1 < 2 ** 32 ? ipv4(broadcast + 1) : null, octet, block: 256 - (Math.floor(mask / 2 ** (24 - 8 * octet)) % 256),
@@ -46,8 +46,8 @@ export function mistakeOf(s: Subnet, asked: SubnetAnswer, said: string): string 
   const text = ipv4(n);
   const names: Record<string, string> = { [s.broadcast]: "عنوان البث (Broadcast)", [s.network]: "عنوان الشبكة", [s.first]: "أول عنوان لجهاز", [s.last]: "آخر عنوان لجهاز" };
   if (names[text]) return `هذا ${names[text]}، وليس المطلوب.`;
-  if (text === s.next) return "هذا عنوان الشبكة التالية. تراجع عنوانًا واحدًا لتصل إلى عنوان البث.";
-  if (n % 256 === 0 || n % 256 === 255) return `القناع هنا ليس ‎/24: الشبكات تقفز في الخانة ${s.octet + 1} بمقدار ${s.block}.`;
+  if (text === s.next) return asked === "broadcast" ? "هذا عنوان الشبكة التالية. تراجع عنوانًا واحدًا لتصل إلى عنوان البث." : "هذا عنوان الشبكة التالية، خارج شبكة هذا الجهاز.";
+  if (s.prefix !== 24 && (n % 256 === 0 || n % 256 === 255)) return `القناع هنا ليس ‎/24: الشبكات تقفز في القسم ${s.octet + 1} بمقدار ${s.block}.`;
   return null;
 }
 
