@@ -814,18 +814,30 @@
 .learning-automaton-stackcell{ position:relative; display:flex; align-items:center; justify-content:center; min-height:2em; min-width:3rem; border-radius:var(--eb-r-sm); background:var(--eb-warn-bg); color:var(--eb-warn-tx); font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-weight:600; }
 .learning-automaton-stackcell.is-top{ outline:2px solid var(--eb-primary); }
 .learning-automaton-toptag{ position:absolute; inset-inline-start:calc(100% + 6px); font-family:inherit; font-size:11px; font-weight:400; color:var(--eb-muted); white-space:nowrap; }
+/* EDU-16 — in a book's page «القمة» stands on the free side of the stack: on the other side it was cut off on a phone and lay on the drawing on a wide screen. */
+.learning-automaton-stack:not(.alab-run-stack){ padding-inline-end:2.75rem; }
+.learning-automaton-stack:not(.alab-run-stack) .learning-automaton-toptag{ inset-inline:auto calc(100% + 10px); font-family:var(--eb-font); font-size:12px; }
 .learning-automaton-tape{ min-width:0; }
 .learning-automaton-tapecells{ display:flex; gap:2px; overflow-x:auto; padding:var(--eb-space-1) 0 var(--eb-space-3); }
 .learning-automaton-tapecell{ position:relative; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:2.2em; min-height:2.2em; border:1px solid var(--eb-border-strong); background:var(--eb-surface); font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
 .learning-automaton-tapecell.is-head{ border:2px solid var(--eb-primary); background:var(--eb-primary-050); font-weight:700; }
 .learning-automaton-tapecell.is-head::after{ content:"▲"; position:absolute; top:100%; color:var(--eb-primary); font-size:11px; }
-.learning-automaton-table summary{ min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:var(--eb-fw-semibold); }
+:is(.learning-automaton-table, .learning-automaton-record) summary{ min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:var(--eb-fw-semibold); }
 .learning-automaton-tablewrap{ max-width:100%; overflow-x:auto; }
-.learning-automaton-table table{ border-collapse:collapse; min-width:16rem; }
-.learning-automaton-table th, .learning-automaton-table td{ padding:var(--eb-space-1) var(--eb-space-3); border:1px solid var(--eb-border); text-align:center; }
-.learning-automaton-table td{ font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
-.learning-automaton-table tr.is-now td{ background:var(--eb-primary-050); font-weight:700; }
+:is(.learning-automaton-table, .learning-automaton-record) table{ border-collapse:collapse; min-width:16rem; }
+:is(.learning-automaton-table, .learning-automaton-record) th, :is(.learning-automaton-table, .learning-automaton-record) td{ padding:var(--eb-space-1) var(--eb-space-3); border:1px solid var(--eb-border); text-align:center; }
+:is(.learning-automaton-table, .learning-automaton-record) td{ font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+:is(.learning-automaton-table, .learning-automaton-record) tr.is-now td{ background:var(--eb-primary-050); font-weight:700; }
 .learning-automaton-empty{ margin:0; color:var(--eb-muted); }
+/* EDU-06 — the run plays by itself, its record and an NFA's paths (AutomatonRunDetails). */
+.learning-automaton-auto, .learning-automaton-speed{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }
+.learning-automaton-speed select{ min-height:44px; min-width:44px; padding:0 var(--eb-space-2); border:1px solid var(--eb-border-strong); border-radius:var(--eb-r-sm); background:var(--eb-surface); color:var(--eb-text); font:inherit; }
+.learning-automaton-meaning{ margin:0; }
+.learning-automaton-tablewrap.is-history{ max-height:22rem; overflow:auto; }
+:is(.learning-automaton-table, .learning-automaton-record) td.is-tape{ text-align:start; white-space:nowrap; }
+.learning-automaton-paths{ display:flex; flex-direction:column; gap:var(--eb-space-2); margin:0; padding:0; list-style:none; }
+.learning-automaton-paths li{ display:flex; flex-wrap:wrap; gap:var(--eb-space-1) var(--eb-space-3); padding:var(--eb-space-2); border:1px solid var(--eb-border); border-radius:var(--eb-r-sm); }
+.learning-automaton-paths li.is-accept{ border-color:var(--eb-success-tx); }
 /* AUTO-B1 — «افتح في مختبر الآلات» under a simulator: the button, then one line of what it does (wraps under it on a phone). */
 .learning-automaton-tolab{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2) var(--eb-space-3); margin:var(--eb-space-3) 0 0; padding-block-start:var(--eb-space-3); border-block-start:1px dashed var(--eb-border); }
 .learning-automaton-tolab-note{ flex:1 1 14rem; font-size:var(--eb-fs-13); color:var(--eb-muted); }
@@ -833,7 +845,7 @@
 .learning-automaton-tolab.is-start{ margin:0; padding-block-start:0; border-block-start:0; }
 .learning-automaton[data-reduced-motion="true"] .learning-automaton-circle, .learning-automaton[data-reduced-motion="true"] .learning-automaton-edge{ transition:none; }
 @media (prefers-reduced-motion: reduce){ .learning-automaton .learning-automaton-circle, .learning-automaton .learning-automaton-edge{ transition:none; } }
-@media print{ .learning-automaton-form, .learning-automaton-controls, .learning-automaton-examples{ display:none; } }
+@media print{ .learning-automaton-form, .learning-automaton-auto, .learning-automaton-controls, .learning-automaton-examples{ display:none; } }
 
 /* DS-A1 (docs/enterprise-data-structures-course.md) — the data-structure activities (simulation / ds-trace / v1, simulation /
    ds-lab / v1, interactive-diagram / ds-figure / v1). They reuse the tracer's learning-trace-* rules for the program, the controls,

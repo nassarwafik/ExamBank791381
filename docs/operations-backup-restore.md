@@ -74,14 +74,28 @@ Use **point-in-time restore** on the **narrowest prefix** that covers the damage
 - Storage account → **Containers** → **Restore containers** → *Restore selected ranges* → container `bank` and a range
   such as `platform/submissions/<assignmentId>/` (one assignment's submissions) or `platform/classes/` → the restore time
   (just before the incident) → **Restore**.
-- CLI: `az storage blob restore -g <rg> --account-name <account> -t <UTC time> -r bank/platform/submissions/<id>/`
-  (ranges are `container/start` with an optional `:container/end`).
+- CLI: `az storage blob restore -g <rg> --account-name <account> -t <UTC time> -r bank/platform/submissions/<id>/ bank/platform/submissions/<id>0`.
+  Each `-r` takes **two values**, the start (inclusive) and the end (exclusive) of a lexicographic range; a folder
+  `x/` is the range `x/` … `x0`, and an empty value means the start or the end of the account. Repeat `-r` for another range
+  (up to ten). **Leaving `-r` out restores every container of the account** — never "fix" a failing command by dropping it.
+  Check the syntax with `az storage blob restore --help` first. Sources: the Azure CLI reference for `az storage blob restore`
+  (`--blob-range`: "You need to two values to specify start_range and end_range for each blob range … Empty means account
+  start … account end") and the Azure Storage page *Perform a point-in-time restore on block blob data* (ranges are lexicographic,
+  start inclusive, end exclusive; the "restore all containers" CLI example passes no `--blob-range`).
+  *(DR1 Review Fix 1: this line used to show one value per range and a `container/start:container/end` form, which match
+  neither; corrected here, documentation only.)*
 
 Everything written inside that range **after** the restore time is rolled back, including legitimate work (a student's
 submission made after the incident). Do it outside school hours, and tell the teacher which assignments were touched.
 A restore fails as a whole when a blob in the range has an **active lease**; the API holds 30-second leases on
 `platform/locks/assignment-*.lock` while it records an attempt, so retry after a minute, or keep `platform/locks/` out
 of the range (lock blobs carry no data).
+
+**A restore also undoes deliberate removals inside its range.** Everything in the range returns to its state at the restore
+time, including what was removed or revoked on purpose after it: a purged student's messages or data, revoked sessions or
+login documents, access changes, a deleted class. After any point-in-time restore, list the deliberate deletions and
+revocations made in that range since the restore time (start from the audit logs `platform/audit/` and `platform/owner-audit/`;
+not every removal is guaranteed to be audited, so also ask the owner and the teachers concerned) and **apply them again** before reopening the platform; note each one in the incident record.
 
 ## 3. Verification (do this once after enabling, and every term)
 
@@ -96,6 +110,10 @@ Use a throw-away container so no real data is touched:
 6. **Data protection** shows all five settings on; **Lifecycle management** shows the rule enabled.
 
 Record the date and result of each drill (the owner's operations notes). A failed step means a setting is off.
+
+A fuller drill — the production settings read **read-only**, an isolated temporary account with **synthetic** data, four
+loss-and-restore scenarios, and every restore proven document by document with `scripts/restore-verify.mjs` — is written in
+`docs/operations-restore-drill.md` (phase DR2, not yet executed; design record `docs/enterprise-dr1-restore-verifier.md`).
 
 ## 4. What this does not cover
 

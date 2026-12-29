@@ -1,0 +1,189 @@
+{
+ "complete": {
+  "response": {
+   "status": 200,
+   "jsonBody": {
+    "ok": true,
+    "complete": true,
+    "previewOnly": false,
+    "savedToBank": false,
+    "remainingPending": 0,
+    "message": "No pending questions remain."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json"
+  ],
+  "asked": 0
+ },
+ "no body, no source": {
+  "response": {
+   "status": 500,
+   "jsonBody": {
+    "ok": false,
+    "error": "تعذر تنفيذ التصنيف الجماعي حاليًا."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json"
+  ],
+  "asked": 0
+ },
+ "no index": {
+  "response": {
+   "status": 500,
+   "jsonBody": {
+    "ok": false,
+    "error": "تعذر تنفيذ التصنيف الجماعي حاليًا."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json"
+  ],
+  "asked": 0
+ },
+ "no text": {
+  "response": {
+   "status": 500,
+   "jsonBody": {
+    "ok": false,
+    "error": "تعذر تنفيذ التصنيف الجماعي حاليًا."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json",
+   "read bank/sources/src-a.json"
+  ],
+  "asked": 1
+ },
+ "count": {
+  "response": {
+   "status": 500,
+   "jsonBody": {
+    "ok": false,
+    "error": "تعذر تنفيذ التصنيف الجماعي حاليًا."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json",
+   "read bank/sources/src-a.json"
+  ],
+  "asked": 1
+ },
+ "unexpected": {
+  "response": {
+   "status": 500,
+   "jsonBody": {
+    "ok": false,
+    "error": "تعذر تنفيذ التصنيف الجماعي حاليًا."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json",
+   "read bank/sources/src-a.json"
+  ],
+  "asked": 1
+ },
+ "duplicate": {
+  "response": {
+   "status": 500,
+   "jsonBody": {
+    "ok": false,
+    "error": "تعذر تنفيذ التصنيف الجماعي حاليًا."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json",
+   "read bank/sources/src-a.json"
+  ],
+  "asked": 1
+ },
+ "model error with text only": {
+  "response": {
+   "status": 500,
+   "jsonBody": {
+    "ok": false,
+    "error": "تعذر تنفيذ التصنيف الجماعي حاليًا."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json",
+   "read bank/sources/src-a.json"
+  ],
+  "asked": 1
+ },
+ "another model error with a picture": {
+  "response": {
+   "status": 500,
+   "jsonBody": {
+    "ok": false,
+    "error": "تعذر تنفيذ التصنيف الجماعي حاليًا."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json",
+   "read bank/sources/src-a.json",
+   "read assets/a.png"
+  ],
+  "asked": 1
+ },
+ "no key": {
+  "response": {
+   "status": 500,
+   "jsonBody": {
+    "ok": false,
+    "error": "تعذر تنفيذ التصنيف الجماعي حاليًا."
+   },
+   "headers": {
+    "Cache-Control": "private, no-store"
+   }
+  },
+  "log": [
+   "read bank/index/questions-index.json",
+   "read bank/sources/src-a.json"
+  ],
+  "asked": 0
+ },
+ "no storage": {
+  "response": {
+   "status": 503,
+   "headers": {
+    "Cache-Control": "no-store"
+   },
+   "jsonBody": {
+    "ok": false,
+    "code": "AI_UNAVAILABLE",
+    "error": "خدمة الذكاء الاصطناعي غير متاحة حاليًا."
+   }
+  },
+  "log": [],
+  "asked": 0
+ }
+}

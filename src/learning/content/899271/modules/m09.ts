@@ -212,6 +212,15 @@ const m09: ContentModule = {
               "origin": "book"
             },
             {
+              "id": "m09-l01-p01-v01",
+              "type": "visual",
+              "visualId": "899271/u09/mirror-word",
+              "alt": "الكلمة abba حيث w = ab و R(w) = ba: قوسان يربطان الرمز الأول بالأخير والثاني بالثالث؛ ندفع رموز النصف الأول ونسحب المطابق في النصف الثاني",
+              "title": "المرآة: abba",
+              "caption": "آخر رمز دفعناه أول رمز نقارنه: لذلك يناسبها المكدّس.",
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m09-l01-p01-b04",
               "type": "example",
               "mode": "practice",
@@ -2295,7 +2304,13 @@ const m09: ContentModule = {
                 },
                 "words": [
                   "aabb"
-                ]
+                ],
+                "meanings": {
+                  "q0": "لم نقرأ شيئًا بعد",
+                  "q1": "نقرأ a، ولكل a رمز في المكدّس",
+                  "q2": "عدد b يساوي عدد a، والمكدّس فارغ",
+                  "q3": "نقرأ b، وبقي في المكدّس رمز لكل a بلا b"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: PDA بحالات q0، q1، q2، q3."
@@ -2724,7 +2739,7 @@ const m09: ContentModule = {
             {
               "id": "m09-l02-p03-b08",
               "type": "callout",
-              "kind": "warning",
+              "kind": "tip",
               "title": "نتخيّل الرسم",
               "spans": [
                 {
@@ -2759,6 +2774,15 @@ const m09: ContentModule = {
                   "text": " بالأحمر يغطي كل المستطيل ما عدا التقاطع."
                 }
               ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l02-p03-v01",
+              "type": "visual",
+              "visualId": "899271/u09/de-morgan-venn",
+              "alt": "دائرتان L1 و L2 داخل كل الكلمات: تلوين كل ما هو خارج L1 وكل ما هو خارج L2 يغطي كل شيء ما عدا L1 ∩ L2",
+              "title": "خارج L1 مع خارج L2",
+              "caption": "التلوينان معًا يغطّيان كل شيء ما عدا التقاطع.",
               "origin": "teacher-enrichment"
             },
             {
@@ -3391,7 +3415,12 @@ const m09: ContentModule = {
                   "abcab",
                   "bcb"
                 ],
-                "word": "abcba"
+                "word": "abcba",
+                "meanings": {
+                  "q0": "نقرأ w وندفع كل رمز",
+                  "q1": "بعد c: نقارن كل رمز بقمة المكدّس",
+                  "q2": "قرأنا المرآة كاملة، والمكدّس فارغ"
+                }
               },
               "fallback": {
                 "text": "رسم الآلة التفاعلي: PDA بحالات q0، q1، q2."
@@ -3408,9 +3437,406 @@ const m09: ContentModule = {
       "order": 4,
       "pages": [
         {
+          "id": "899271-m09-l03-p04",
+          "title": "مستواك في الوحدة 9",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 16,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 16"
+          },
+          "blocks": [
+            {
+              "id": "m09-l03-p04-b01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في هذه الصفحة أربعة أسئلة، من الأسهل إلى الأصعب. توقّف عند أول سؤال لم تنجح فيه وحدك: هذا هو مستواك الآن في هذه الوحدة. افتح الصفحة المكتوبة تحته، ثم عد إليه."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l03-p04-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "الفكرة بأبسط الكلمات",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l03-p04-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "مكدّس واحد يكفي كي نقارن "
+                },
+                {
+                  "text": "عددين",
+                  "style": "strong"
+                },
+                {
+                  "text": "، أو كي نقارن كلمة بعكسها. ولا يكفي كي نقارن "
+                },
+                {
+                  "text": "ثلاثة أعداد",
+                  "style": "strong"
+                },
+                {
+                  "text": " معًا: بعد أن نفرّغ المكدّس كي نقارن "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " بـ "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "، لا يبقى فيه شيء نقارن به "
+                },
+                {
+                  "text": "c",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l03-p04-b04",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 1: تأسيسي",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l03-p04-b05",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "قرأنا abb ودفعنا كل رمز. بأي ترتيب تخرج الرموز؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "abb"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "bba",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "bab"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "aab"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "آخر ما دخل يخرج أولًا، فيخرج عكس الكلمة: bba.",
+                  "hints": [
+                    "ما الرمز في القمة الآن؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m09-l01-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m09-l03-p04-b06",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 2: متوسط",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l03-p04-b07",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "لأي لغة يكفي أوتومات مكدّس؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{aⁿbⁿcⁿ | n ≥ 1}\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{aⁿbⁿcᵏ | n, k ≥ 1}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{aⁿbⁿcⁿdⁿ | n ≥ 1}\u2069"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "\u2066{aⁿbᵐcⁿdᵐ | n, m ≥ 1}\u2069"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "في \u2066aⁿbⁿcᵏ\u2069 نقارن b بـ a فقط، ثم نقرأ c بلا مقارنة. في \u2066aⁿbᵐcⁿdᵐ\u2069 نحتاج عند c إلى رموز a، وهي تحت رموز b.",
+                  "hints": [
+                    "كم مقارنة في كل لغة؟ وهل الرموز المطلوبة في القمة؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m09-l01-p05",
+              "studyEligible": false
+            },
+            {
+              "id": "m09-l03-p04-b08",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 3: متقدم",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l03-p04-b09",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "ما \u2066{aⁿbⁿcᵏ | n, k ≥ 1} ∩ {aᵏbⁿcⁿ | n, k ≥ 1}\u2069؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{aⁿbⁿcⁿ | n ≥ 1}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{aⁿbⁿcᵏ | n, k ≥ 1}\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "∅"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "\u2066{aⁿbᵐcᵏ | n, m, k ≥ 1}\u2069"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الأولى تطلب a بعدد b، والثانية تطلب b بعدد c. معًا: الأعداد الثلاثة متساوية.",
+                  "hints": [
+                    "اكتب شرط كل لغة، ثم اطلب الشرطين معًا."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m09-l02-p03",
+              "studyEligible": false
+            },
+            {
+              "id": "m09-l03-p04-b10",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 4: البجروت",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l03-p04-b11",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "اللغة \u2066{aⁿbᵐcᵏ | k = n + m, n, m ≥ 1}\u2069. ماذا نفعل بالمكدّس؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ندفع رمزًا لكل a ولكل b، ونسحب رمزًا لكل c",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ندفع لكل a، ونسحب لكل b"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ندفع لكل a فقط، ونسحب لكل c"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "لا يكفي مكدّس واحد"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "في المكدّس \u2066n + m\u2069 رمزًا قبل أول c، فيفرغ بعد \u2066n + m\u2069 مرة من c بالضبط.",
+                  "hints": [
+                    "كم رمزًا نريد في المكدّس عندما نصل إلى c؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m09-l01-p02",
+              "studyEligible": false
+            },
+            {
+              "id": "m09-l03-p04-b12",
+              "type": "table",
+              "caption": "ماذا أتدرّب الآن؟",
+              "headers": [
+                "مستواك",
+                "تدرّب على هذه الصفحات"
+              ],
+              "rows": [
+                [
+                  "تأسيسي",
+                  "لغة المرآة · نحلّ معًا: المرآة المعلّمة \u2066wcR(w)\u2069"
+                ],
+                [
+                  "متوسط",
+                  "ثلاث مجموعات رموز: ممكن أم لا؟ · الاتحاد"
+                ],
+                [
+                  "متقدم",
+                  "التقاطع والمتمّمة · العكس وخلاصة"
+                ],
+                [
+                  "مستوى البجروت",
+                  "\u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k < n + m\u2069 · كيف يخمّن أوتومات المكدّس؟ الكلمة abba · حل البند ج: نخمّن ماذا ندفع · تدريبات الوحدة \u2066(2)\u2069"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m09-l03-p04-b13",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "للتعمّق: أين نتوقّف عن الدفع؟",
+              "prompt": [
+                {
+                  "text": "الكلمات "
+                },
+                {
+                  "text": "w c R(w)",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " فيها "
+                },
+                {
+                  "text": "c",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " في الوسط، والكلمات "
+                },
+                {
+                  "text": "w R(w)",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " بلا علامة. لماذا الثانية أصعب؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "في الأولى نقرأ "
+                    },
+                    {
+                      "text": "c",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " فنعرف: انتهى الدفع وبدأ السحب. الآلة "
+                    },
+                    {
+                      "text": "حتمية",
+                      "style": "strong"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "في الثانية لا علامة. نأخذ "
+                    },
+                    {
+                      "text": "aa",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " و "
+                    },
+                    {
+                      "text": "aaaa",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": ": بعد قراءة "
+                    },
+                    {
+                      "text": "aa",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " نكون في منتصف الثانية، وفي نهاية الأولى."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "الآلة لا ترى المستقبل، فلا تعرف أي الحالتين. لذلك "
+                    },
+                    {
+                      "text": "تخمّن",
+                      "style": "strong"
+                    },
+                    {
+                      "text": ": مسار يبدأ السحب الآن، ومسار يستمر في الدفع."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "مسار واحد ناجح يكفي، كما في الأوتومات غير الحتمي."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "التخمين هنا ضروري: للّغة "
+                },
+                {
+                  "text": "w R(w)",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " لا يوجد أوتومات مكدّس حتمي. وهذا فرق عن الأوتومات المنتهي، حيث نستطيع دائمًا أن نحوّل إلى حتمي."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
           "id": "899271-m09-l03-p01",
           "title": "تدريبات الوحدة \u2066(1)\u2069",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -3578,7 +4004,7 @@ const m09: ContentModule = {
         {
           "id": "899271-m09-l03-p02",
           "title": "تدريبات الوحدة \u2066(2)\u2069",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -4249,7 +4675,7 @@ const m09: ContentModule = {
         {
           "id": "899271-m09-l03-p03",
           "title": "خلاصة الوحدة 9",
-          "order": 3,
+          "order": 4,
           "source": {
             "kind": "book",
             "sourceId": "899271",

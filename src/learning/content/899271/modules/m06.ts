@@ -176,7 +176,7 @@ const m06: ContentModule = {
             {
               "id": "m06-l01-p01-b03",
               "type": "callout",
-              "kind": "warning",
+              "kind": "important",
               "title": "ملاحظة مهمة",
               "spans": [
                 {
@@ -480,6 +480,15 @@ const m06: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m06-l02-p01-v01",
+              "type": "visual",
+              "visualId": "899271/u06/regular-map",
+              "alt": "ثلاثة إطارات متداخلة: اللغات المنتهية داخل المنتظمة، والمنتظمة داخل كل اللغات. مثال منتهية: {ab, aab}. مثال منتظمة غير منتهية: aⁿbᵐ حيث n + m زوجي. مثال غير منتظمة: aᵏ حيث k مربّع عدد",
+              "title": "أين تقع كل لغة؟",
+              "caption": "اللغة المنتهية منتظمة دائمًا؛ وغير المنتهية قد تكون منتظمة وقد لا تكون.",
+              "origin": "teacher-enrichment"
             },
             {
               "id": "m06-l02-p01-b05",
@@ -1206,6 +1215,7 @@ const m06: ContentModule = {
               "visualId": "899271/u06/same-state-paths",
               "alt": "من حالة البداية q0 مساران مختلفان aⁱ و aʲ يصلان إلى الحالة نفسها q، ثم اللاحقة bⁱ نفسها تقود كليهما إلى حالة القبول",
               "title": "جوهر البرهان",
+              "caption": "\u2066i ≠ j\u2069 لكن الحالة نفسها q: إن قُبلت \u2066aⁱbⁱ\u2069 فستُقبل \u2066aʲbⁱ\u2069 أيضًا.",
               "origin": "teacher-enrichment"
             },
             {
@@ -3585,9 +3595,364 @@ const m06: ContentModule = {
       "order": 4,
       "pages": [
         {
+          "id": "899271-m06-l03-p04",
+          "title": "مستواك في الوحدة 6",
+          "order": 1,
+          "source": {
+            "kind": "book",
+            "sourceId": "899271",
+            "pdfPageStart": 3,
+            "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 3 · الشريحة 3"
+          },
+          "blocks": [
+            {
+              "id": "m06-l03-p04-b01",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "في هذه الصفحة أربعة أسئلة، من الأسهل إلى الأصعب. توقّف عند أول سؤال لم تنجح فيه وحدك: هذا هو مستواك الآن في هذه الوحدة. افتح الصفحة المكتوبة تحته، ثم عد إليه."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l03-p04-b02",
+              "type": "heading",
+              "level": 2,
+              "text": "الفكرة بأبسط الكلمات",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l03-p04-b03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "الأوتومات المنتهي له عدد ثابت من الحالات، أي "
+                },
+                {
+                  "text": "ذاكرة محدودة",
+                  "style": "strong"
+                },
+                {
+                  "text": ". إذا كفى أن نتذكّر آخر رمز، أو أن نعدّ حتى حدّ ثابت، فاللغة منتظمة. وإذا احتجنا إلى عدّ "
+                },
+                {
+                  "text": "بلا حدّ",
+                  "style": "strong"
+                },
+                {
+                  "text": "، مثل «عدد "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " يساوي عدد "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "»، فالذاكرة لا تكفي."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l03-p04-b04",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 1: تأسيسي",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l03-p04-b05",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أي لغة منتظمة بالتأكيد؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{a, ab, abb}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{aⁿbⁿ | n ≥ 1}\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{aⁿbᵐ | n > m ≥ 1}\u2069"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "الكلمات التي فيها عدد a يساوي عدد b"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "\u2066{a, ab, abb}\u2069 لغة منتهية، وكل لغة منتهية منتظمة. الثلاث الأخرى تحتاج إلى مقارنة عددين بلا حدّ.",
+                  "hints": [
+                    "في أي لغة عدد الكلمات محدود؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m06-l01-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m06-l03-p04-b06",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 2: متوسط",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l03-p04-b07",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "أي لغة غير منتهية ومنتظمة؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066{a, aa}\u2069"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066{aⁿ | n ≥ 1}\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "\u2066{aⁿbⁿ | n ≥ 1}\u2069"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "∅"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "\u2066aⁿ\u2069 يعني a مرة أو أكثر: حالتان ومصيدة تكفي، ولا حاجة إلى العدّ.",
+                  "hints": [
+                    "احذف أولًا اللغات المنتهية."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m06-l02-p01",
+              "studyEligible": false
+            },
+            {
+              "id": "m06-l03-p04-b08",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 3: متقدم",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l03-p04-b09",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "في برهان أن \u2066{aⁿbⁿ | n ≥ 1}\u2069 غير منتظمة وصلت \u2066aⁱ\u2069 و \u2066aʲ\u2069 إلى الحالة نفسها، و \u2066i ≠ j\u2069. ماذا نضيف إلى الاثنتين كي نصل إلى تناقض؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "\u2066bⁱ\u2069",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "\u2066aⁱ\u2069"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا نضيف شيئًا"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "ab"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "\u2066aⁱbⁱ\u2069 في اللغة، و \u2066aʲbⁱ\u2069 ليست فيها، لكنهما تنتهيان في الحالة نفسها. هذا تناقض.",
+                  "hints": [
+                    "نريد إضافة تجعل كلمة واحدة فقط من الاثنتين في اللغة."
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m06-l02-p04",
+              "studyEligible": false
+            },
+            {
+              "id": "m06-l03-p04-b10",
+              "type": "heading",
+              "level": 2,
+              "text": "المستوى 4: البجروت",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l03-p04-b11",
+              "type": "practice",
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "هل اللغة \u2066{aⁿbⁿ | 1 ≤ n ≤ 5}\u2069 منتظمة؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "نعم، لأن فيها 5 كلمات فقط",
+                    "correct": true
+                  },
+                  {
+                    "id": "o2",
+                    "text": "لا، لأن عدد a يجب أن يساوي عدد b"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "لا، لأنها تحتاج إلى مكدّس"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "نعم، لأن \u2066{aⁿbⁿ | n ≥ 1}\u2069 منتظمة"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "عندما يوجد حدّ للعدد تصبح اللغة منتهية، فهي منتظمة. الصعوبة هي في العدّ بلا حدّ.",
+                  "hints": [
+                    "اكتب كل كلمات اللغة. كم كلمة كتبت؟"
+                  ]
+                }
+              },
+              "origin": "teacher-enrichment",
+              "reviewPageId": "899271-m06-l04-p02",
+              "studyEligible": false
+            },
+            {
+              "id": "m06-l03-p04-b12",
+              "type": "table",
+              "caption": "ماذا أتدرّب الآن؟",
+              "headers": [
+                "مستواك",
+                "تدرّب على هذه الصفحات"
+              ],
+              "rows": [
+                [
+                  "تأسيسي",
+                  "كل لغة منتهية منتظمة · هل كل لغة غير منتهية منتظمة؟"
+                ],
+                [
+                  "متوسط",
+                  "البرهان: \u2066L = {aⁿbⁿ | n ≥ 1}\u2069 غير منتظمة · قالب البرهان وتمرين"
+                ],
+                [
+                  "متقدم",
+                  "نكتب البرهان: أربع خطوات · أكمل البرهان: \u2066aⁿb²ⁿ\u2069 · برهان بتلميحات: عدد a يساوي عدد b"
+                ],
+                [
+                  "مستوى البجروت",
+                  "برهان مستقل: \u2066aⁿbᵐ\u2069، \u2066n > m\u2069 · برهان مستقل: \u2066w c wᴿ\u2069 · نحلّ معًا: \u2066#a(w) < #b(w)\u2069 · تدريبات الوحدة \u2066(2)\u2069"
+                ]
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m06-l03-p04-b13",
+              "type": "guided",
+              "guidedType": "reveal",
+              "version": 1,
+              "title": "للتعمّق: عدّ بلا حدّ، ومع ذلك منتظمة",
+              "prompt": [
+                {
+                  "text": "اللغة: «الفرق بين عدد "
+                },
+                {
+                  "text": "a",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " وعدد "
+                },
+                {
+                  "text": "b",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " يقبل القسمة على 3». العددان بلا حدّ. هل اللغة منتظمة؟"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": [
+                    {
+                      "text": "لا نحتاج إلى الفرق نفسه، بل إلى "
+                    },
+                    {
+                      "text": "باقي قسمته على 3",
+                      "style": "strong"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": [
+                    {
+                      "text": "الباقي هو 0 أو 1 أو 2: ثلاث حالات فقط."
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": [
+                    {
+                      "text": "كل "
+                    },
+                    {
+                      "text": "a",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تزيد الباقي واحدًا (بعد 2 نعود إلى 0)، وكل "
+                    },
+                    {
+                      "text": "b",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " تنقصه واحدًا (قبل 0 نعود إلى 2)."
+                    }
+                  ]
+                },
+                {
+                  "id": "s4",
+                  "text": [
+                    {
+                      "text": "حالة القبول هي الباقي 0."
+                    }
+                  ]
+                }
+              ],
+              "result": [
+                {
+                  "text": "نعم، منتظمة بثلاث حالات. السؤال الصحيح ليس «هل نعدّ؟» بل «هل يكفي أن نتذكّر معلومة محدودة؟»."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            }
+          ]
+        },
+        {
           "id": "899271-m06-l03-p01",
           "title": "تدريبات الوحدة \u2066(1)\u2069",
-          "order": 1,
+          "order": 2,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -3759,7 +4124,7 @@ const m06: ContentModule = {
         {
           "id": "899271-m06-l03-p02",
           "title": "تدريبات الوحدة \u2066(2)\u2069",
-          "order": 2,
+          "order": 3,
           "source": {
             "kind": "book",
             "sourceId": "899271",
@@ -4279,7 +4644,7 @@ const m06: ContentModule = {
         {
           "id": "899271-m06-l03-p03",
           "title": "خلاصة الوحدة 6",
-          "order": 3,
+          "order": 4,
           "source": {
             "kind": "book",
             "sourceId": "899271",

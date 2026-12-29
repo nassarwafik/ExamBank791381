@@ -1,0 +1,509 @@
+{
+ "response": {
+  "status": 200,
+  "jsonBody": {
+   "ok": true,
+   "previewOnly": false,
+   "savedToBank": true,
+   "complete": true,
+   "model": "gpt-5.6-terra",
+   "sourceId": "src-a",
+   "sourceBlob": "sources/src-a.json",
+   "batchSizeRequested": 10,
+   "processed": 1,
+   "imageQuestionsInBatch": 1,
+   "imageCount": 1,
+   "imageFallbackUsed": true,
+   "imageWarnings": [
+    {
+     "questionId": "q1",
+     "blobName": null,
+     "reason": "OpenAI rejected image data: The image data you provided does not represent a valid image"
+    }
+   ],
+   "repairedIndexEntries": 0,
+   "needsReviewInBatch": 1,
+   "remainingInSource": 0,
+   "remainingPending": 0,
+   "initialPending": 1,
+   "classifications": [
+    {
+     "questionId": "q1",
+     "section": "INFRASTRUCTURE",
+     "primaryTopic": "T1",
+     "secondaryTopics": [
+      "T2",
+      "T3",
+      "T4"
+     ],
+     "difficulty": 3,
+     "difficultyLabel": "Medium",
+     "difficultyReason": "سبب",
+     "difficultyConfidence": 0.65,
+     "familyKey": "ip-v4-subnet",
+     "hasCLI": true,
+     "requiresCalculation": true,
+     "needsReview": true,
+     "reviewReason": "تم التصنيف اعتمادًا على النص لأن صورة مخزنة للسؤال لم تكن صالحة للقراءة؛ يُنصح بمراجعة السؤال والصورة يدويًا."
+    }
+   ],
+   "message": "Batch classified and saved to bank."
+  },
+  "headers": {
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "log": [
+  "read bank/index/questions-index.json",
+  "read bank/sources/src-a.json",
+  "read assets/a.png",
+  "read bank/sources/src-a.json",
+  "write bank/sources/src-a.json application/json; charset=utf-8",
+  "read bank/index/questions-index.json",
+  "write bank/index/questions-index.json application/json; charset=utf-8"
+ ],
+ "ai": [
+  {
+   "model": "gpt-5.6-terra",
+   "store": false,
+   "instructions": "sha256:198a20052a5d1e753f98c5fbdeede282bac6cf21edaf21fc94893741d6241415 (13189)",
+   "input": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "===== QUESTION 1 OF 1 =====\nReturn classification for questionId exactly: q1\n\nQuestion ID: q1\nSource ID: src-a\nQuestion number: \nCurrent section: LEGACY\nQuestion type: \nOriginal type: \n\nQUESTION:\nنص q1\n\nANSWER MODEL:\n{}\n\nQUESTION FLAGS:\n{}\n\nAny valid images immediately following this text belong only to this question."
+      },
+      {
+       "type": "input_image",
+       "image_url": "data:image/png;base64,iVBORw0KGgoAAAAA",
+       "detail": "high"
+      }
+     ]
+    }
+   ],
+   "text": {
+    "format": {
+     "type": "json_schema",
+     "name": "bank_batch_classification",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "classifications": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "questionId": {
+           "type": "string",
+           "enum": [
+            "q1"
+           ]
+          },
+          "section": {
+           "type": "string",
+           "enum": [
+            "BASIC",
+            "INFRASTRUCTURE"
+           ]
+          },
+          "primaryTopic": {
+           "type": "string",
+           "enum": [
+            "NUMBER_SYSTEMS",
+            "NETWORK_BASICS",
+            "OSI_TCPIP",
+            "NETWORK_DEVICES",
+            "NETWORK_TOPOLOGIES",
+            "IP_ADDRESSING",
+            "SUBNET_CIDR",
+            "PRIVATE_PUBLIC_IP",
+            "IPV6",
+            "NETWORK_SERVICES",
+            "DHCP",
+            "DNS",
+            "HTTP_HTTPS",
+            "FTP",
+            "EMAIL_PROTOCOLS",
+            "APIPA",
+            "SWITCHING",
+            "VLAN",
+            "TRUNK_8021Q",
+            "VTP",
+            "PORT_SECURITY",
+            "INTERVLAN_ROUTING",
+            "ROUTING",
+            "STATIC_ROUTING",
+            "OSPF",
+            "RIP",
+            "EIGRP",
+            "ACL",
+            "NAT",
+            "CISCO_CLI",
+            "WIRELESS",
+            "WAN_METRO",
+            "OTHER_NETWORKING"
+           ]
+          },
+          "secondaryTopics": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "enum": [
+             "NUMBER_SYSTEMS",
+             "NETWORK_BASICS",
+             "OSI_TCPIP",
+             "NETWORK_DEVICES",
+             "NETWORK_TOPOLOGIES",
+             "IP_ADDRESSING",
+             "SUBNET_CIDR",
+             "PRIVATE_PUBLIC_IP",
+             "IPV6",
+             "NETWORK_SERVICES",
+             "DHCP",
+             "DNS",
+             "HTTP_HTTPS",
+             "FTP",
+             "EMAIL_PROTOCOLS",
+             "APIPA",
+             "SWITCHING",
+             "VLAN",
+             "TRUNK_8021Q",
+             "VTP",
+             "PORT_SECURITY",
+             "INTERVLAN_ROUTING",
+             "ROUTING",
+             "STATIC_ROUTING",
+             "OSPF",
+             "RIP",
+             "EIGRP",
+             "ACL",
+             "NAT",
+             "CISCO_CLI",
+             "WIRELESS",
+             "WAN_METRO",
+             "OTHER_NETWORKING"
+            ]
+           },
+           "maxItems": 3
+          },
+          "difficulty": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 5
+          },
+          "difficultyReason": {
+           "type": "string"
+          },
+          "difficultyConfidence": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "familyKey": {
+           "type": "string"
+          },
+          "hasCLI": {
+           "type": "boolean"
+          },
+          "requiresCalculation": {
+           "type": "boolean"
+          },
+          "needsReview": {
+           "type": "boolean"
+          },
+          "reviewReason": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "questionId",
+          "section",
+          "primaryTopic",
+          "secondaryTopics",
+          "difficulty",
+          "difficultyReason",
+          "difficultyConfidence",
+          "familyKey",
+          "hasCLI",
+          "requiresCalculation",
+          "needsReview",
+          "reviewReason"
+         ]
+        }
+       }
+      },
+      "required": [
+       "classifications"
+      ]
+     }
+    }
+   },
+   "max_output_tokens": 2450
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "store": false,
+   "instructions": "sha256:198a20052a5d1e753f98c5fbdeede282bac6cf21edaf21fc94893741d6241415 (13189)",
+   "input": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "===== QUESTION 1 OF 1 =====\nReturn classification for questionId exactly: q1\n\nQuestion ID: q1\nSource ID: src-a\nQuestion number: \nCurrent section: LEGACY\nQuestion type: \nOriginal type: \n\nQUESTION:\nنص q1\n\nANSWER MODEL:\n{}\n\nQUESTION FLAGS:\n{}\n\nIMAGE WARNING: This question has stored image data, but the image could not be decoded by the model. Classify from textual content only. Do not invent visual details. If the image is material, set needsReview=true."
+      }
+     ]
+    }
+   ],
+   "text": {
+    "format": {
+     "type": "json_schema",
+     "name": "bank_batch_classification",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "classifications": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "questionId": {
+           "type": "string",
+           "enum": [
+            "q1"
+           ]
+          },
+          "section": {
+           "type": "string",
+           "enum": [
+            "BASIC",
+            "INFRASTRUCTURE"
+           ]
+          },
+          "primaryTopic": {
+           "type": "string",
+           "enum": [
+            "NUMBER_SYSTEMS",
+            "NETWORK_BASICS",
+            "OSI_TCPIP",
+            "NETWORK_DEVICES",
+            "NETWORK_TOPOLOGIES",
+            "IP_ADDRESSING",
+            "SUBNET_CIDR",
+            "PRIVATE_PUBLIC_IP",
+            "IPV6",
+            "NETWORK_SERVICES",
+            "DHCP",
+            "DNS",
+            "HTTP_HTTPS",
+            "FTP",
+            "EMAIL_PROTOCOLS",
+            "APIPA",
+            "SWITCHING",
+            "VLAN",
+            "TRUNK_8021Q",
+            "VTP",
+            "PORT_SECURITY",
+            "INTERVLAN_ROUTING",
+            "ROUTING",
+            "STATIC_ROUTING",
+            "OSPF",
+            "RIP",
+            "EIGRP",
+            "ACL",
+            "NAT",
+            "CISCO_CLI",
+            "WIRELESS",
+            "WAN_METRO",
+            "OTHER_NETWORKING"
+           ]
+          },
+          "secondaryTopics": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "enum": [
+             "NUMBER_SYSTEMS",
+             "NETWORK_BASICS",
+             "OSI_TCPIP",
+             "NETWORK_DEVICES",
+             "NETWORK_TOPOLOGIES",
+             "IP_ADDRESSING",
+             "SUBNET_CIDR",
+             "PRIVATE_PUBLIC_IP",
+             "IPV6",
+             "NETWORK_SERVICES",
+             "DHCP",
+             "DNS",
+             "HTTP_HTTPS",
+             "FTP",
+             "EMAIL_PROTOCOLS",
+             "APIPA",
+             "SWITCHING",
+             "VLAN",
+             "TRUNK_8021Q",
+             "VTP",
+             "PORT_SECURITY",
+             "INTERVLAN_ROUTING",
+             "ROUTING",
+             "STATIC_ROUTING",
+             "OSPF",
+             "RIP",
+             "EIGRP",
+             "ACL",
+             "NAT",
+             "CISCO_CLI",
+             "WIRELESS",
+             "WAN_METRO",
+             "OTHER_NETWORKING"
+            ]
+           },
+           "maxItems": 3
+          },
+          "difficulty": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 5
+          },
+          "difficultyReason": {
+           "type": "string"
+          },
+          "difficultyConfidence": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "familyKey": {
+           "type": "string"
+          },
+          "hasCLI": {
+           "type": "boolean"
+          },
+          "requiresCalculation": {
+           "type": "boolean"
+          },
+          "needsReview": {
+           "type": "boolean"
+          },
+          "reviewReason": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "questionId",
+          "section",
+          "primaryTopic",
+          "secondaryTopics",
+          "difficulty",
+          "difficultyReason",
+          "difficultyConfidence",
+          "familyKey",
+          "hasCLI",
+          "requiresCalculation",
+          "needsReview",
+          "reviewReason"
+         ]
+        }
+       }
+      },
+      "required": [
+       "classifications"
+      ]
+     }
+    }
+   },
+   "max_output_tokens": 2450
+  }
+ ],
+ "stored": {
+  "bank/index/questions-index.json": {
+   "schemaVersion": 1,
+   "questions": [
+    {
+     "id": "q1",
+     "sourceId": "src-a",
+     "reviewStatus": "needs-review",
+     "section": "INFRASTRUCTURE",
+     "topic": "T1",
+     "secondaryTopics": [
+      "T2",
+      "T3",
+      "T4"
+     ],
+     "difficulty": 3,
+     "difficultyLabel": "Medium",
+     "familyKey": "ip-v4-subnet",
+     "hasCLI": true,
+     "requiresCalculation": true,
+     "needsReview": true,
+     "classificationConfidence": 0.65
+    }
+   ],
+   "updatedAt": "2026-03-04T05:06:07.000Z"
+  },
+  "bank/sources/src-a.json": {
+   "sourceId": "src-a",
+   "questions": [
+    {
+     "id": "q1",
+     "sourceId": "src-a",
+     "section": "INFRASTRUCTURE",
+     "text": "نص q1",
+     "reviewStatus": "needs-review",
+     "flags": {
+      "hasCLI": true,
+      "requiresCalculation": true
+     },
+     "assets": [
+      {
+       "blobName": "a.png"
+      }
+     ],
+     "topic": "T1",
+     "secondaryTopics": [
+      "T2",
+      "T3",
+      "T4"
+     ],
+     "difficulty": 3,
+     "difficultyLabel": "Medium",
+     "difficultyReason": "سبب",
+     "difficultyConfidence": 0.65,
+     "familyKey": "ip-v4-subnet",
+     "classification": {
+      "topic": "T1",
+      "secondaryTopics": [
+       "T2",
+       "T3",
+       "T4"
+      ],
+      "difficulty": 3,
+      "difficultyLabel": "Medium",
+      "difficultyReason": "سبب",
+      "difficultyConfidence": 0.65,
+      "familyKey": "ip-v4-subnet",
+      "needsReview": true,
+      "reviewReason": "تم التصنيف اعتمادًا على النص لأن صورة مخزنة للسؤال لم تكن صالحة للقراءة؛ يُنصح بمراجعة السؤال والصورة يدويًا.",
+      "status": "needs-review",
+      "model": "gpt-5.6-terra",
+      "classifiedAt": "2026-03-04T05:06:07.000Z"
+     }
+    }
+   ],
+   "updatedAt": "2026-03-04T05:06:07.000Z"
+  },
+  "assets/a.png": " sha256:1b56b50ac4e976f488f128cabdcdffb2fc9331d6974bb9968131a415d14ade24 (12)"
+ }
+}

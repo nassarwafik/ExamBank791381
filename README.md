@@ -249,9 +249,15 @@ ships as one phase on its own branch and one pull request:
 
 | Area | Location |
 |---|---|
-| App shell, login page, exam builder page | `src/App.tsx` |
+| App shell and routing between pages | `src/App.tsx` |
+| Login page and session check screens | `src/signin/LoginPage.tsx` |
+| Student entry | `src/session/StudentEntry.tsx` |
+| Exam builder page (setup zone, open flat exam) | `src/flatExam/TeacherBuilderPage.tsx`, `src/flatExam/BuilderSetup.tsx`, `src/flatExam/FlatExamView.tsx` |
+| Exam request (analysis, filters, availability, creation) | `src/flatExam/useExamRequest.ts` |
 | Flat exam editor (questions, versions, marks, saving, repair, export) | `src/flatExam/useLegacyExamEditor.ts`, `src/flatExam/examEdits.ts` |
 | Saved exams and templates (lists and actions) | `src/flatExam/useSavedExams.ts`, `src/flatExam/useExamTemplates.ts` |
+| Question bank tools (exam import, batch classification) | `api/src/functions/import-html-exam.js`, `api/src/functions/classify-bank-batch.js`, `api/src/lib/bank-import/`, `api/src/lib/bank-classify/` |
+| Boundaries of these folders, and how to undo each step | `docs/component-boundaries.md` |
 | Session: sign-in, stored-session check, authenticated requests, sign-out | `src/session/useTeacherSession.ts` |
 | Teacher workspace: students, assignments, dashboard | `src/TeacherPlatform.tsx`, `src/TeacherDashboard.tsx`, `src/students/`, `src/assignments/` |
 | Teacher Today Hub | `src/teacher/` |
