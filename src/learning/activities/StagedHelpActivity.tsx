@@ -34,6 +34,10 @@ function Stages({ help, id, emit }: { help: StagedHelp; id: string; emit: Learni
             <p>{text}</p>
             {i === 2 && <p><strong>لماذا تنجح؟ </strong>{help.why}</p>}
             {i === 2 && <p><strong>راجع في كتاب الشرح: </strong>{help.lesson}</p>}
+            {i === 2 && help.path.length > 0 && <>
+              <dl className="learning-help-path">{help.path.map(r => <div key={r.label}><dt>{r.label}</dt><dd>{r.text}</dd></div>)}</dl>
+              <p>هذه الصفحات في كتاب «الأتمتة»، إذا كان مفتوحًا لصفّك. راجع ما ينقصك، ثم عد إلى هذا السؤال وأجب وحدك.</p>
+            </>}
           </li>
         ))}
       </ol>

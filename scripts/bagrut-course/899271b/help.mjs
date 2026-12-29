@@ -5,6 +5,7 @@ import { plain } from "../dsl.mjs";
 import official from "./help1.mjs";
 import mock1 from "./help2.mjs";
 import mock2 from "./help3.mjs";
+import { pathOf } from "./connections.mjs";
 
 export const HELP = { ...official, ...mock1, ...mock2 };
 /** Where the teaching book 899271 explains it: [unit, lessons…]. `decide` names both lessons, so the reference tells no decision. */
@@ -27,7 +28,7 @@ export function afterText({ book, trap, check, yes, no, runs }) {
   const verify = yes ? "شغّل آلتك على " + list(yes) + " (يجب أن تقبل)، وعلى " + list(no) + " (يجب أن ترفض)." : runs ? "شغّل آلتك على " + list(runs) + "، وقارن ما بين علامتي `$` بالجواب الذي تحسبه بيدك." : check;
   return [book && "الإجابة في دفتر الامتحان: " + book, trap && "خطأ شائع: " + trap, verify && "كيف تتحقّق؟ " + verify].filter(Boolean).map(s => "\n\n" + plain(s)).join("");
 }
-function helpBlock(entry, blocks) {
+function helpBlock(id, entry, blocks) {
   const [lesson, hint, asked, plan, why] = entry, [unit, ...lessons] = LESSONS[lesson];
   const written = blocks.find(b => b?.guidedType === "write-reasoning");
   return {
@@ -35,7 +36,7 @@ function helpBlock(entry, blocks) {
     // the stages are in `config`, which the assistant's index does not read: a hint is no explanation to answer from, and must not outrank the question (help.edu11.test.ts)
     steps: [{ id: "s1", text: [{ text: "تلميح" }] }],
     capabilities: { reset: true, interactive: true },
-    config: { kind: written ? written.config.kind : blocks.some(isBuild) ? "build" : "short", stages: [hint, asked, plan].map(t => ({ text: plain(t) })), why: { text: plain(why) }, lesson: { text: "الوحدة " + Number(unit.slice(1)) + ": " + lessons.map(l => "«" + LESSON_TITLES[l] + "»").join(" و") } },
+    config: { kind: written ? written.config.kind : blocks.some(isBuild) ? "build" : "short", stages: [hint, asked, plan].map(t => ({ text: plain(t) })), why: { text: plain(why) }, lesson: { text: "الوحدة " + Number(unit.slice(1)) + ": " + lessons.map(l => "«" + LESSON_TITLES[l] + "»").join(" و") }, path: pathOf(id, lesson) },
     fallback: { text: "المساعدة غير متوفرة الآن." },
   };
 }
@@ -58,7 +59,7 @@ export function withHelp(units) {
       return b.type === "practice" ? { ...b, question: { ...b.question, feedback: join(b.question.feedback) } } : { ...b, config: { ...b.config, feedback: join(b.config.feedback) } };
     });
     if (Object.keys(after).length) throw new Error("no such answer: " + id + " " + Object.keys(after));
-    blocks.splice(blocks.findIndex(b => isAnswer(b) || b?._own === "w"), 0, helpBlock(entry, p.blocks));
+    blocks.splice(blocks.findIndex(b => isAnswer(b) || b?._own === "w"), 0, helpBlock(id, entry, p.blocks));
     return { ...p, blocks };
   }) })) }));
   const left = Object.keys(HELP).filter(id => !used.has(id));
