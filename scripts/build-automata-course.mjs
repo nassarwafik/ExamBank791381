@@ -15,6 +15,7 @@ import { COURSE, UNITS } from "./automata-course/index.mjs";
 import { asCounted } from "./automata-course/not-counted.mjs";
 import { MEANINGS } from "./automata-course/meanings.mjs";
 import { escapeMarks, isolate, isolateBlock } from "./automata-course/rtl.mjs";
+import { withSynonymKeywords } from "./automata-course/synonyms.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DECKS = { S1: "اللقاء 1", S2: "اللقاء 2", S3: "اللقاء 3", S4: "اللقاء 4", S5: "اللقاء 5", S6: "اللقاء 6", EX: "أمثلة من الحياة اليومية", "PDA-SIM": "محاكاة أوتومات المكدّس", "TM-HW": "وظائف آلة تورنغ" };
@@ -66,10 +67,11 @@ export function buildCourse() {
             const withMeanings = m ? { ...b, config: { ...b.config, meanings: Object.fromEntries(Object.entries(m).map(([s, [text]]) => [s, isolate(text)])) } } : b;
             return isolateBlock(clean({ id, ...asCounted(pid, withMeanings) }));   // EDU-01 — `raw` keeps the authored text; what is served has its notation isolated
           });
+          const keywords = withSynonymKeywords(p.title, p.keywords);   // EDU-17 — the exam's name of a term finds the page too (synonyms.mjs)
           return {
             id: COURSE.id + "-" + pid, title: isolate(p.title), order: pi + 1, source: sourceOf(p.src, u.src),
             ...(p.layout ? { layout: p.layout } : {}), ...(p.objective ? { learningObjective: p.objective } : {}),
-            ...(p.keywords ? { keywords: p.keywords } : {}), ...(p.note ? { conversionNote: p.note } : {}), blocks,
+            ...(keywords.length ? { keywords } : {}), ...(p.note ? { conversionNote: p.note } : {}), blocks,
           };
         }),
       };

@@ -86,7 +86,7 @@ const m09: ContentModule = {
                   "text": "محرّر البرامج يفحص الأقواس: آخر قوس فُتح يجب أن يُغلق أولًا، كما في "
                 },
                 {
-                  "text": "( [ ] )",
+                  "text": "(\u00a0[\u00a0]\u00a0)",
                   "dir": "ltr"
                 },
                 {
@@ -351,7 +351,7 @@ const m09: ContentModule = {
         },
         {
           "id": "899271-m09-l01-p02",
-          "title": "\u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k < n + m\u2069",
+          "title": "\u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k\u00a0<\u00a0n\u00a0+\u00a0m\u2069",
           "order": 3,
           "source": {
             "kind": "book",
@@ -404,7 +404,7 @@ const m09: ContentModule = {
                   "id": "s4",
                   "text": [
                     {
-                      "text": "وإلا، إن كان \u2066n = 0\u2069، فعلى b الأول ندفع S ولكل b إضافي ندفع A."
+                      "text": "وإلا، إن كان \u2066n\u00a0=\u00a00\u2069، فعلى b الأول ندفع S ولكل b إضافي ندفع A."
                     }
                   ]
                 },
@@ -417,7 +417,7 @@ const m09: ContentModule = {
                   ]
                 }
               ],
-              "explanation": "أوتومات مبني على هذه الفكرة: في المكدّس \u2066n + m\u2069 رمزًا (S واحد والباقي A)، و c يسحب A فقط، فيمكن قراءة \u2066n + m − 1\u2069 من c على الأكثر، أي \u2066k < n + m\u2069. الحالتان q1 و q3 تتذكّران أن عدد a حتى الآن فردي. الأوتومات مرسوم بعد هذه النافذة.",
+              "explanation": "أوتومات مبني على هذه الفكرة: في المكدّس \u2066n\u00a0+\u00a0m\u2069 رمزًا (S واحد والباقي A)، و c يسحب A فقط، فيمكن قراءة \u2066n\u00a0+\u00a0m\u00a0−\u00a01\u2069 من c على الأكثر، أي \u2066k\u00a0<\u00a0n\u00a0+\u00a0m\u2069. الحالتان q1 و q3 تتذكّران أن عدد a حتى الآن فردي. الأوتومات مرسوم بعد هذه النافذة.",
               "capabilities": {
                 "interactive": true
               },
@@ -432,7 +432,7 @@ const m09: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "أوتومات مكدّس حتمي: \u2066a²ⁿbᵐcᵏ\u2069، \u2066k < n + m\u2069",
+              "title": "أوتومات مكدّس حتمي: \u2066a²ⁿbᵐcᵏ\u2069، \u2066k\u00a0<\u00a0n\u00a0+\u00a0m\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -610,7 +610,7 @@ const m09: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "classify",
-                "prompt": "اللغة: \u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k < n + m\u2069. صنّف الكلمات.",
+                "prompt": "اللغة: \u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k\u00a0<\u00a0n\u00a0+\u00a0m\u2069. صنّف الكلمات.",
                 "groups": [
                   {
                     "id": "g1",
@@ -651,7 +651,7 @@ const m09: ContentModule = {
                   "c5": "g2"
                 },
                 "feedback": {
-                  "explanation": "في \u2066aac\u2069: \u2066‏n = 1\u2069 و \u2066m = 0\u2069 و \u2066k = 1\u2069، والشرط \u20661 < 1\u2069 غير صحيح. في \u2066aabbcc\u2069: \u2066‏2 < 3\u2069 صحيح.",
+                  "explanation": "في \u2066aac\u2069: \u2066‏n\u00a0=\u00a01\u2069 و \u2066m\u00a0=\u00a00\u2069 و \u2066k\u00a0=\u00a01\u2069، والشرط \u20661\u00a0<\u00a01\u2069 غير صحيح. في \u2066aabbcc\u2069: \u2066‏2\u00a0<\u00a03\u2069 صحيح.",
                   "hints": [
                     "اكتب n و m و k لكل كلمة. تذكّر أن n هو نصف عدد a."
                   ]
@@ -672,6 +672,9 @@ const m09: ContentModule = {
             "pdfPageStart": 16,
             "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 16"
           },
+          "keywords": [
+            "راصّة"
+          ],
           "blocks": [
             {
               "id": "m09-l01-p03-b01",
@@ -688,7 +691,7 @@ const m09: ContentModule = {
                   "text": "نعود إلى المرآة غير المعلّمة "
                 },
                 {
-                  "text": "L = {wR(w) | w ∈ {a,b}*}",
+                  "text": "L\u00a0=\u00a0{wR(w)\u00a0|\u2060\u00a0w\u00a0∈\u00a0{a,b}*}",
                   "dir": "ltr"
                 },
                 {
@@ -922,7 +925,7 @@ const m09: ContentModule = {
                   "text": " أصغر من "
                 },
                 {
-                  "text": "n + m",
+                  "text": "n\u00a0+\u00a0m",
                   "dir": "ltr"
                 },
                 {
@@ -1032,7 +1035,7 @@ const m09: ContentModule = {
                       "text": "هكذا يمكن أن ندفع أيّ عدد من 0 حتى "
                     },
                     {
-                      "text": "n + m",
+                      "text": "n\u00a0+\u00a0m",
                       "dir": "ltr"
                     },
                     {
@@ -1090,14 +1093,14 @@ const m09: ContentModule = {
                       "text": "إذا كان "
                     },
                     {
-                      "text": "k > n + m",
+                      "text": "k\u00a0>\u00a0n\u00a0+\u00a0m",
                       "dir": "ltr"
                     },
                     {
                       "text": " فلا طريق فيه رموز كافية، فتُرفض الكلمة. وإذا كان "
                     },
                     {
-                      "text": "k = 0",
+                      "text": "k\u00a0=\u00a00",
                       "dir": "ltr"
                     },
                     {
@@ -1160,7 +1163,7 @@ const m09: ContentModule = {
                   "text": "، حالة القبول)."
                 }
               ],
-              "explanation": "مثال: \u2066aabbc\u2069 (\u2066n = 1\u2069، \u2066m = 2\u2069، \u2066k = 1\u2069). ندفع مرة واحدة فقط، مثلًا عند aa، ولا ندفع عند b. ثم c تسحب ويفرغ المكدّس.",
+              "explanation": "مثال: \u2066aabbc\u2069 (\u2066n\u00a0=\u00a01\u2069، \u2066m\u00a0=\u00a02\u2069، \u2066k\u00a0=\u00a01\u2069). ندفع مرة واحدة فقط، مثلًا عند aa، ولا ندفع عند b. ثم c تسحب ويفرغ المكدّس.",
               "capabilities": {
                 "interactive": true
               },
@@ -1182,6 +1185,9 @@ const m09: ContentModule = {
             "pdfPageStart": 16,
             "sourceNote": "إثراء (ليس من الشرائح) · يتبع اللقاء 5 · الشريحة 16"
           },
+          "keywords": [
+            "إشارة"
+          ],
           "blocks": [
             {
               "id": "m09-l01-p05-b01",
@@ -1204,7 +1210,7 @@ const m09: ContentModule = {
                 ],
                 [
                   "ما المعطى؟",
-                  "الأبجدية \u2066{a, b, c}\u2069، و \u2066n, m ≥ 1\u2069. أقصر كلمة: abcc."
+                  "الأبجدية \u2066{a,\u00a0b,\u00a0c}\u2069، و \u2066n,\u00a0m\u00a0≥\u00a01\u2069. أقصر كلمة: abcc."
                 ],
                 [
                   "ما المطلوب؟",
@@ -1389,7 +1395,7 @@ const m09: ContentModule = {
                       "text": " نكون قرأنا "
                     },
                     {
-                      "text": "n + m",
+                      "text": "n\u00a0+\u00a0m",
                       "dir": "ltr"
                     },
                     {
@@ -1738,7 +1744,7 @@ const m09: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{aⁿbⁿ⁺ᵐcᵐ | n, m ≥ 1}\u2069.",
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{aⁿbⁿ⁺ᵐcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069.",
                   "machine": "PDA",
                   "alphabet": [
                     "a",
@@ -1980,7 +1986,7 @@ const m09: ContentModule = {
               "id": "m09-l02-p01-b03",
               "type": "heading",
               "level": 3,
-              "text": "اللغة الجزئية: \u2066L1 ⊆ L2\u2069",
+              "text": "اللغة الجزئية: \u2066L1\u00a0⊆\u00a0L2\u2069",
               "origin": "book"
             },
             {
@@ -2016,14 +2022,14 @@ const m09: ContentModule = {
                   "text": " (بإعطاء مثال مضاد): نتأمل "
                 },
                 {
-                  "text": "L1 = {aⁿbⁿcⁿ | n ≥ 1}",
+                  "text": "L1\u00a0=\u00a0{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "L2 = {aⁿbⁿcᵐ | n, m ≥ 1}",
+                  "text": "L2\u00a0=\u00a0{aⁿbⁿcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -2086,7 +2092,7 @@ const m09: ContentModule = {
                   "text": " خالية من السياق، ويتحقق "
                 },
                 {
-                  "text": "L1 ⊆ L2",
+                  "text": "L1\u00a0⊆\u00a0L2",
                   "dir": "ltr"
                 },
                 {
@@ -2100,7 +2106,7 @@ const m09: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "لماذا اللغة \u2066{aⁿbⁿcᵐ | n, m ≥ 1}\u2069 خالية من السياق؟",
+                "prompt": "لماذا اللغة \u2066{aⁿbⁿcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069 خالية من السياق؟",
                 "options": [
                   {
                     "id": "o1",
@@ -2187,7 +2193,7 @@ const m09: ContentModule = {
                   "text": " لنفرض أن لدينا اللغتين "
                 },
                 {
-                  "text": "L1 = {aⁿbⁿ | 0 ≤ n}",
+                  "text": "L1\u00a0=\u00a0{aⁿbⁿ\u00a0|\u2060\u00a00\u00a0≤\u00a0n}",
                   "dir": "ltr"
                 },
                 {
@@ -2321,7 +2327,7 @@ const m09: ContentModule = {
               "id": "m09-l02-p02-b05",
               "type": "list",
               "variant": "ordered",
-              "title": "خطوات بناء أوتومات مكدّس غير حتمي يقبل \u2066L1 ∪ L2\u2069",
+              "title": "خطوات بناء أوتومات مكدّس غير حتمي يقبل \u2066L1\u00a0∪\u00a0L2\u2069",
               "items": [
                 {
                   "id": "i1",
@@ -2459,7 +2465,7 @@ const m09: ContentModule = {
               "id": "m09-l02-p03-b01",
               "type": "heading",
               "level": 3,
-              "text": "التقاطع: \u2066L1 ∩ L2\u2069",
+              "text": "التقاطع: \u2066L1\u00a0∩\u00a0L2\u2069",
               "origin": "book"
             },
             {
@@ -2495,14 +2501,14 @@ const m09: ContentModule = {
                   "text": " (بإعطاء مثال مضاد): "
                 },
                 {
-                  "text": "L1 = {aⁿbⁿcᵐ | n, m ≥ 1}",
+                  "text": "L1\u00a0=\u00a0{aⁿbⁿcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
                   "text": " و "
                 },
                 {
-                  "text": "L2 = {aⁿbᵐcᵐ | n, m ≥ 1}",
+                  "text": "L2\u00a0=\u00a0{aⁿbᵐcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}",
                   "dir": "ltr"
                 },
                 {
@@ -2551,7 +2557,7 @@ const m09: ContentModule = {
                   "text": " وجود ثلاث قوى ليس هو السبب. "
                 },
                 {
-                  "text": "{aⁿbᵐcⁿ⁺ᵐ | n, m ≥ 0}",
+                  "text": "{aⁿbᵐcⁿ⁺ᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a00}",
                   "dir": "ltr"
                 },
                 {
@@ -2622,14 +2628,14 @@ const m09: ContentModule = {
                       "text": "نبرهن أولًا أنه يتحقق: "
                     },
                     {
-                      "text": "L̄1 ∪ L̄2",
+                      "text": "L̄1\u00a0∪\u00a0L̄2",
                       "dir": "ltr"
                     },
                     {
                       "text": " متمّمته "
                     },
                     {
-                      "text": "= L1 ∩ L2",
+                      "text": "=\u00a0L1\u00a0∩\u00a0L2",
                       "dir": "ltr"
                     },
                     {
@@ -2672,7 +2678,7 @@ const m09: ContentModule = {
                       "text": "). "
                     },
                     {
-                      "text": "L̄1 ∪ L̄2",
+                      "text": "L̄1\u00a0∪\u00a0L̄2",
                       "dir": "ltr"
                     },
                     {
@@ -2701,14 +2707,14 @@ const m09: ContentModule = {
                       "text": "إذن متمّمة "
                     },
                     {
-                      "text": "L̄1 ∪ L̄2",
+                      "text": "L̄1\u00a0∪\u00a0L̄2",
                       "dir": "ltr"
                     },
                     {
                       "text": " هي بالضبط "
                     },
                     {
-                      "text": "L1 ∩ L2",
+                      "text": "L1\u00a0∩\u00a0L2",
                       "dir": "ltr"
                     },
                     {
@@ -2727,7 +2733,7 @@ const m09: ContentModule = {
                   "text": "لو كانت اللغات الخالية من السياق منغلقة على المتمّمة، فلأنها منغلقة على الاتحاد لكان "
                 },
                 {
-                  "text": "L1 ∩ L2",
+                  "text": "L1\u00a0∩\u00a0L2",
                   "dir": "ltr"
                 },
                 {
@@ -2790,7 +2796,7 @@ const m09: ContentModule = {
               "type": "practice",
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "\u2066L1 = {aⁿbⁿcᵐ | n, m ≥ 1}\u2069 و \u2066L2 = {aⁿbᵐcᵐ | n, m ≥ 1}\u2069. أي كلمة في \u2066L1 ∩ L2\u2069؟",
+                "prompt": "\u2066L1\u00a0=\u00a0{aⁿbⁿcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069 و \u2066L2\u00a0=\u00a0{aⁿbᵐcᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069. أي كلمة في \u2066L1\u00a0∩\u00a0L2\u2069؟",
                 "options": [
                   {
                     "id": "o1",
@@ -2807,9 +2813,9 @@ const m09: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "L1 تطلب \u2066#a = #b\u2069، و L2 تطلب \u2066#b = #c\u2069. الكلمة في التقاطع تحقّق الاثنين، فالأعداد الثلاثة متساوية.",
+                  "explanation": "L1 تطلب \u2066#a\u00a0=\u00a0#b\u2069، و L2 تطلب \u2066#b\u00a0=\u00a0#c\u2069. الكلمة في التقاطع تحقّق الاثنين، فالأعداد الثلاثة متساوية.",
                   "hints": [
-                    "افحص كل كلمة: هل \u2066#a = #b\u2069؟ وهل \u2066#b = #c\u2069؟"
+                    "افحص كل كلمة: هل \u2066#a\u00a0=\u00a0#b\u2069؟ وهل \u2066#b\u00a0=\u00a0#c\u2069؟"
                   ]
                 }
               },
@@ -2829,6 +2835,9 @@ const m09: ContentModule = {
             "pdfPageEnd": 46,
             "sourceNote": "اللقاء 5 · الشرائح 43–46"
           },
+          "keywords": [
+            "مقلوبة"
+          ],
           "blocks": [
             {
               "id": "m09-l02-p04-b01",
@@ -3005,7 +3014,7 @@ const m09: ContentModule = {
                   "text": "ابنِ أوتومات مكدّس حتميًا للغة "
                 },
                 {
-                  "text": "{wcR(w) | w فوق {a,b}}",
+                  "text": "{wcR(w)\u00a0|\u2060\u00a0w\u00a0فوق\u00a0{a,b}}",
                   "dir": "ltr"
                 },
                 {
@@ -3568,20 +3577,20 @@ const m09: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{aⁿbⁿcⁿ | n ≥ 1}\u2069"
+                    "text": "\u2066{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{aⁿbⁿcᵏ | n, k ≥ 1}\u2069",
+                    "text": "\u2066{aⁿbⁿcᵏ\u00a0|\u2060\u00a0n,\u00a0k\u00a0≥\u00a01}\u2069",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066{aⁿbⁿcⁿdⁿ | n ≥ 1}\u2069"
+                    "text": "\u2066{aⁿbⁿcⁿdⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "o4",
-                    "text": "\u2066{aⁿbᵐcⁿdᵐ | n, m ≥ 1}\u2069"
+                    "text": "\u2066{aⁿbᵐcⁿdᵐ\u00a0|\u2060\u00a0n,\u00a0m\u00a0≥\u00a01}\u2069"
                   }
                 ],
                 "feedback": {
@@ -3611,12 +3620,12 @@ const m09: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066{aⁿbⁿcⁿ | n ≥ 1}\u2069",
+                    "text": "\u2066{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069",
                     "correct": true
                   },
                   {
                     "id": "o2",
-                    "text": "\u2066{aⁿbⁿcᵏ | n, k ≥ 1}\u2069"
+                    "text": "\u2066{aⁿbⁿcᵏ\u00a0|\u2060\u00a0n,\u00a0k\u00a0≥\u00a01}\u2069"
                   },
                   {
                     "id": "o3",
@@ -3624,7 +3633,7 @@ const m09: ContentModule = {
                   },
                   {
                     "id": "o4",
-                    "text": "\u2066{aⁿbᵐcᵏ | n, m, k ≥ 1}\u2069"
+                    "text": "\u2066{aⁿbᵐcᵏ\u00a0|\u2060\u00a0n,\u00a0m,\u00a0k\u00a0≥\u00a01}\u2069"
                   }
                 ],
                 "feedback": {
@@ -3671,7 +3680,7 @@ const m09: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "في المكدّس \u2066n + m\u2069 رمزًا قبل أول c، فيفرغ بعد \u2066n + m\u2069 مرة من c بالضبط.",
+                  "explanation": "في المكدّس \u2066n\u00a0+\u00a0m\u2069 رمزًا قبل أول c، فيفرغ بعد \u2066n\u00a0+\u00a0m\u2069 مرة من c بالضبط.",
                   "hints": [
                     "كم رمزًا نريد في المكدّس عندما نصل إلى c؟"
                   ]
@@ -3704,7 +3713,7 @@ const m09: ContentModule = {
                 ],
                 [
                   "مستوى البجروت",
-                  "\u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k < n + m\u2069 · كيف يخمّن أوتومات المكدّس؟ الكلمة abba · حل البند ج: نخمّن ماذا ندفع · تدريبات الوحدة \u2066(2)\u2069"
+                  "\u2066a²ⁿbᵐcᵏ\u2069 بحيث \u2066k\u00a0<\u00a0n\u00a0+\u00a0m\u2069 · كيف يخمّن أوتومات المكدّس؟ الكلمة abba · حل البند ج: نخمّن ماذا ندفع · تدريبات الوحدة \u2066(2)\u2069"
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -3720,7 +3729,7 @@ const m09: ContentModule = {
                   "text": "الكلمات "
                 },
                 {
-                  "text": "w c R(w)",
+                  "text": "w\u00a0c\u00a0R(w)",
                   "dir": "ltr"
                 },
                 {
@@ -3734,7 +3743,7 @@ const m09: ContentModule = {
                   "text": " في الوسط، والكلمات "
                 },
                 {
-                  "text": "w R(w)",
+                  "text": "w\u00a0R(w)",
                   "dir": "ltr"
                 },
                 {
@@ -3822,7 +3831,7 @@ const m09: ContentModule = {
                   "text": "التخمين هنا ضروري: للّغة "
                 },
                 {
-                  "text": "w R(w)",
+                  "text": "w\u00a0R(w)",
                   "dir": "ltr"
                 },
                 {
@@ -3908,7 +3917,7 @@ const m09: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "اللغة \u2066{aⁿbⁿcⁿ | n ≥ 1}\u2069 خالية من السياق.",
+                "prompt": "اللغة \u2066{aⁿbⁿcⁿ\u00a0|\u2060\u00a0n\u00a0≥\u00a01}\u2069 خالية من السياق.",
                 "answer": false,
                 "feedback": {
                   "explanation": "العدد n يلزم مرتين: مع b ثم مع c. بعد مقارنة a بـ b يفرغ المكدّس ولا يبقى فيه العدد. أما \u2066aⁿbᵐcⁿ⁺ᵐ\u2069 فيكفيها مكدّس واحد، مع أن فيها ثلاث قوى."
@@ -3972,7 +3981,7 @@ const m09: ContentModule = {
                 "items": [
                   {
                     "id": "s3",
-                    "text": "نحسب \u2066L1 ∩ L2 = {aⁿbⁿcⁿ}\u2069"
+                    "text": "نحسب \u2066L1\u00a0∩\u00a0L2\u00a0=\u00a0{aⁿbⁿcⁿ}\u2069"
                   },
                   {
                     "id": "s4",
@@ -3980,7 +3989,7 @@ const m09: ContentModule = {
                   },
                   {
                     "id": "s1",
-                    "text": "نأخذ \u2066L1 = {aⁿbⁿcᵐ}\u2069 و \u2066L2 = {aⁿbᵐcᵐ}\u2069"
+                    "text": "نأخذ \u2066L1\u00a0=\u00a0{aⁿbⁿcᵐ}\u2069 و \u2066L2\u00a0=\u00a0{aⁿbᵐcᵐ}\u2069"
                   },
                   {
                     "id": "s2",
@@ -4018,7 +4027,7 @@ const m09: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "أوتومات التمارين \u20666\u2069–\u20668\u2069 (\u2066a²ⁿbᵐcᵏ\u2069، \u2066k < n + m\u2069)",
+              "title": "أوتومات التمارين \u20666\u2069–\u20668\u2069 (\u2066a²ⁿbᵐcᵏ\u2069، \u2066k\u00a0<\u00a0n\u00a0+\u00a0m\u2069)",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -4187,7 +4196,7 @@ const m09: ContentModule = {
                 "prompt": "الأوتومات أعلاه يقبل الكلمة aabcc.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "\u2066n = 1\u2069، \u2066m = 1\u2069، \u2066k = 2\u2069: يجب \u2066k < 2\u2069. في المكدّس S ثم \u2066A\u2069: \u2066c\u2069 الأول يسحب A، و c الثاني يجد S في القمة فيعلق الأوتومات."
+                  "explanation": "\u2066n\u00a0=\u00a01\u2069، \u2066m\u00a0=\u00a01\u2069، \u2066k\u00a0=\u00a02\u2069: يجب \u2066k\u00a0<\u00a02\u2069. في المكدّس S ثم \u2066A\u2069: \u2066c\u2069 الأول يسحب A، و c الثاني يجد S في القمة فيعلق الأوتومات."
                 }
               },
               "origin": "teacher-enrichment"
@@ -4269,7 +4278,7 @@ const m09: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{wcR(w) | w فوق {a, b}}\u2069: كلمة، ثم c، ثم الكلمة معكوسة.",
+                  "intro": "صمّم أوتومات مكدّس حتميًا يقبل اللغة \u2066{wcR(w)\u00a0|\u2060\u00a0w\u00a0فوق\u00a0{a,\u00a0b}}\u2069: كلمة، ثم c، ثم الكلمة معكوسة.",
                   "machine": "PDA",
                   "alphabet": [
                     "a",
@@ -4477,7 +4486,7 @@ const m09: ContentModule = {
               "type": "simulation",
               "simulationType": "machine-design",
               "version": 1,
-              "title": "صمّم الآلة: \u2066a²ⁿbᵐcᵏ\u2069، \u2066k < n + m\u2069",
+              "title": "صمّم الآلة: \u2066a²ⁿbᵐcᵏ\u2069، \u2066k\u00a0<\u00a0n\u00a0+\u00a0m\u2069",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -4644,7 +4653,7 @@ const m09: ContentModule = {
                   "aaaabbccc"
                 ],
                 "feedback": {
-                  "explanation": "رمز لكل زوج a ولكل b، والأول S علامة لا يسحبها c: فيبقى عدد c أقل من \u2066n + m\u2069.",
+                  "explanation": "رمز لكل زوج a ولكل b، والأول S علامة لا يسحبها c: فيبقى عدد c أقل من \u2066n\u00a0+\u00a0m\u2069.",
                   "hints": [
                     "لكل زوج aa ادفع رمزًا واحدًا، ولكل b رمزًا.",
                     "k أصغر تمامًا: الرمز الأول \u2066(S)\u2069 لا يُسحب بـ c."
@@ -4662,10 +4671,10 @@ const m09: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "الكلمة الفارغة \u2066ε\u2069 في اللغة \u2066{a²ⁿbᵐcᵏ | k < n + m}\u2069.",
+                "prompt": "الكلمة الفارغة \u2066ε\u2069 في اللغة \u2066{a²ⁿbᵐcᵏ\u00a0|\u2060\u00a0k\u00a0<\u00a0n\u00a0+\u00a0m}\u2069.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "\u2066n = m = k = 0\u2069 يعطي \u20660 < 0\u2069، وهذا غير صحيح: \u2066ε\u2069 ليست في اللغة، و q0 ليست حالة قبول."
+                  "explanation": "\u2066n\u00a0=\u00a0m\u00a0=\u00a0k\u00a0=\u00a00\u2069 يعطي \u20660\u00a0<\u00a00\u2069، وهذا غير صحيح: \u2066ε\u2069 ليست في اللغة، و q0 ليست حالة قبول."
                 }
               },
               "origin": "teacher-enrichment"
@@ -4763,7 +4772,7 @@ const m09: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "\u2066L1 ∩ L2\u2069"
+                    "text": "\u2066L1\u00a0∩\u00a0L2\u2069"
                   },
                   {
                     "id": "o2",
@@ -4771,7 +4780,7 @@ const m09: ContentModule = {
                   },
                   {
                     "id": "o3",
-                    "text": "\u2066L1 ∪ L2\u2069",
+                    "text": "\u2066L1\u00a0∪\u00a0L2\u2069",
                     "correct": true
                   }
                 ],

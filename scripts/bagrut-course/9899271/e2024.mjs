@@ -6,7 +6,7 @@
 // "teacher-enrichment"); every program was compiled and run WITH the classes of مبنى المعطيات (scripts/prove-bagrut-csharp.mjs 9899271)
 // and prints what its `expect` says.
 import { STEM, TABLE, CS, MC, TF, INPUT, NOTE, HEAD, SOLUTION, Q } from "../dsl.mjs";
-import { ABOUT, TRY, CHAIN_HELPERS } from "./common.mjs";
+import { ABOUT_SHORT, TRY, CHAIN_HELPERS } from "./common.mjs";
 
 export default {
   n: 1,
@@ -25,7 +25,7 @@ export default {
             ["الفصل الثاني", "6 وما بعده", "ثلاثة مسارات: ألغوريثمات، موديلات حسابيّة، برمجة موجّهة كائنات (اختيار مسار واحد فقط)"],
           ]),
           STEM("البرامج تُكتب بلغة واحدة فقط: Java أو C#. في كل سؤال يُطلب فيه تطبيق، يمكن استعمال عمليّات الفئات: دَوْر وراصّة وشجرة بيناريّة وحلقة، بدون تطبيقها. إذا استُعملت عمليّات إضافيّة، يجب تطبيقها."),
-          ...ABOUT,
+          ...ABOUT_SHORT,
         ]),
       ],
     },
