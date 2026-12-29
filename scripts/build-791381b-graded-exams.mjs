@@ -50,6 +50,8 @@ export const EXAMS = Object.freeze([
   Object.freeze({ n: 1, module: "m10", source: "scripts/bagrut-course/791381b/p1.mjs", minutes: 90 }),
   Object.freeze({ n: 2, module: "m11", source: "scripts/bagrut-course/791381b/p2.mjs", minutes: 90 }),
 ]);
+/** Images of an earlier edition of an item. An exam already assigned was frozen with their paths, so they stay served when a drawing is replaced. */
+export const EARLIER_IMAGES = Object.freeze({ "BG791381-01": ["b214df068642a8fb.png"], "BG791381-02": ["9f151c2eb079de58.png"] });
 export const itemId = n => "BG791381-" + String(n).padStart(2, "0");
 export const questionId = (n, i) => `${itemId(n)}-Q${String(i + 1).padStart(2, "0")}`;
 
@@ -226,7 +228,8 @@ function main() {
   for (const { item, images } of built) {
     writeFileSync(join(items, item.libraryItemId + ".json"), JSON.stringify(item, null, 2));
     const dir = join(ASSETS_DIR, item.libraryItemId);
-    rmSync(dir, { recursive: true, force: true });
+    const earlier = EARLIER_IMAGES[item.libraryItemId] ?? [];
+    for (const f of existsSync(dir) ? readdirSync(dir) : []) if (!earlier.includes(f)) rmSync(join(dir, f));
     if (images.length) mkdirSync(dir, { recursive: true });
     for (const im of images) copyFileSync(im.file, join(dir, im.name));
   }
