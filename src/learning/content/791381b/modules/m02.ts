@@ -2667,7 +2667,8 @@ const m02: ContentModule = {
               "type": "diagram",
               "alt": "نافذة IP Configuration للمنفذ FastEthernet0، والاختيار Static وليس DHCP: IPv4 Address هو 15.3.2.1، وSubnet Mask هو 255.0.0.0، وDefault Gateway هو 15.3.2.254، وDNS Server هو 192.168.10.10.",
               "origin": "book",
-              "src": "/learning-assets/791381b/b8509f8ff49a13a7.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/166cbbc518c1bea9.png"
             },
             {
               "id": "m02-l02-p16-h01",
@@ -2813,7 +2814,8 @@ const m02: ContentModule = {
               "type": "diagram",
               "alt": "المفتاح Switch1 في الوسط. المنفذ Fa1/2 للمفتاح موصول بالمنفذ Gig0/1 للراوتر Router1 بالعنوان 192.168.8.254/24. المنفذ Fa1/4 موصول بالمنفذ Fa0 للحاسوب PC2 بالعنوان 192.168.8.1/24. المنفذ Fa1/3 موصول بالمنفذ Fa1 للحاسوب PC0 بالعنوان 192.168.8.2/24. المنفذ Fa1/1 موصول بالمنفذ Fa0 للحاسوب PC1 بالعنوان 192.168.8.3/24.",
               "origin": "book",
-              "src": "/learning-assets/791381b/d9d2dc19427c28f1.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/9101b7f463da9540.png"
             },
             {
               "id": "m02-l02-p17-b03",
@@ -4511,7 +4513,8 @@ const m02: ContentModule = {
               "type": "diagram",
               "alt": "المفتاح Switch1: المنفذ Gig0/1 موصول بالحاسوب PC1 الذي عنوانه MAC: 00:00:00:11:aa:aa، والمنفذ Gig0/3 موصول بالحاسوب PC2 الذي عنوانه MAC: 00:00:00:22:aa:aa، والمنفذ Gig0/2 موصول بالخادم Server الذي عنوانه MAC: 00:00:00:33:aa:aa.",
               "origin": "book",
-              "src": "/learning-assets/791381b/4ac1f7034572833f.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/30b95c126ef5ed4e.png"
             },
             {
               "id": "m02-l03-p04-b03",
@@ -4990,7 +4993,8 @@ const m02: ContentModule = {
               "type": "diagram",
               "alt": "الراوتر Router0 موصول من المنفذ Fa4/0 بالمنفذ Fa4/0 للراوتر Router1. المنفذ Fa0/0 للراوتر Router0 عنوانه MAC: AA:AA:AA:AA:AA:AA وعنوانه IP: 192.168.1.1/24، وهو موصول بالمفتاح Switch0. في المفتاح Switch0: المنفذ Fa0/1 موصول بالحاسوب PC0 بالعنوان 192.168.1.3/24، والمنفذ Fa1/1 موصول بالحاسوب PC1 بالعنوان 192.168.1.4/24، والمنفذ Fa2/1 موصول بالحاسوب PC2 بالعنوان 192.168.1.5/24. المنفذ Fa0/0 للراوتر Router1 موصول بخادم DNS Server عنوانه MAC: BB:BB:BB:BB:BB:BB وعنوانه IP: 8.8.8.8. المنفذ Fa1/0 للراوتر Router1 موصول بخادم الموقع www.tikshuv.co.il عنوانه MAC: CC:CC:CC:CC:CC:CC وعنوانه IP: 140.18.32.14/16.",
               "origin": "book",
-              "src": "/learning-assets/791381b/bd2d6d614eef0623.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/f815dc0afc56dd0a.png"
             },
             {
               "id": "m02-l03-p07-b03",
@@ -5165,7 +5169,8 @@ const m02: ContentModule = {
               "alt": "الراوتر Router0 موصول من المنفذ Fa4/0 بالمنفذ Fa4/0 للراوتر Router1. المنفذ Fa0/0 للراوتر Router0 عنوانه MAC: AA:AA:AA:AA:AA:AA وعنوانه IP: 192.168.1.1/24، وهو موصول بالمفتاح Switch0. في المفتاح Switch0: المنفذ Fa0/1 موصول بالحاسوب PC0 بالعنوان 192.168.1.3/24، والمنفذ Fa1/1 موصول بالحاسوب PC1 بالعنوان 192.168.1.4/24، والمنفذ Fa2/1 موصول بالحاسوب PC2 بالعنوان 192.168.1.5/24. المنفذ Fa0/0 للراوتر Router1 موصول بخادم DNS Server عنوانه MAC: BB:BB:BB:BB:BB:BB وعنوانه IP: 8.8.8.8. المنفذ Fa1/0 للراوتر Router1 موصول بخادم الموقع www.tikshuv.co.il عنوانه MAC: CC:CC:CC:CC:CC:CC وعنوانه IP: 140.18.32.14/16.",
               "origin": "teacher-enrichment",
               "revision": true,
-              "src": "/learning-assets/791381b/bd2d6d614eef0623.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/f815dc0afc56dd0a.png"
             },
             {
               "id": "m02-l03-p08-b02",
@@ -5759,7 +5764,8 @@ const m02: ContentModule = {
               "alt": "الراوتر Router0 موصول من المنفذ Fa4/0 بالمنفذ Fa4/0 للراوتر Router1. المنفذ Fa0/0 للراوتر Router0 عنوانه MAC: AA:AA:AA:AA:AA:AA وعنوانه IP: 192.168.1.1/24، وهو موصول بالمفتاح Switch0. في المفتاح Switch0: المنفذ Fa0/1 موصول بالحاسوب PC0 بالعنوان 192.168.1.3/24، والمنفذ Fa1/1 موصول بالحاسوب PC1 بالعنوان 192.168.1.4/24، والمنفذ Fa2/1 موصول بالحاسوب PC2 بالعنوان 192.168.1.5/24. المنفذ Fa0/0 للراوتر Router1 موصول بخادم DNS Server عنوانه MAC: BB:BB:BB:BB:BB:BB وعنوانه IP: 8.8.8.8. المنفذ Fa1/0 للراوتر Router1 موصول بخادم الموقع www.tikshuv.co.il عنوانه MAC: CC:CC:CC:CC:CC:CC وعنوانه IP: 140.18.32.14/16.",
               "origin": "teacher-enrichment",
               "revision": true,
-              "src": "/learning-assets/791381b/bd2d6d614eef0623.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/f815dc0afc56dd0a.png"
             },
             {
               "id": "m02-l03-p09-h01",
@@ -6141,7 +6147,8 @@ const m02: ContentModule = {
               "type": "diagram",
               "alt": "الراوتر Router0 في الوسط: منفذه Fa0/6 موصول بالمنفذ Fa4/0 للراوتر Router3، ومنفذه Fa0/4 موصول بالمنفذ Fa4/0 للراوتر Router4، ومنفذه Fa0/0 موصول بالمنفذ Fa0/1 للمفتاح Switch3 الذي يصل من المنفذ Fa1/1 الخادم Server0 بالعنوان 192.168.3.1/24. الراوتر Router3 من المنفذ Fa0/0 موصول بالمنفذ Fa0/1 للمفتاح Switch4، وفيه: المنفذ Fa2/1 نحو PC3 بالعنوان 192.168.1.3/24، والمنفذ Fa3/1 نحو PC2 بالعنوان 192.168.1.2/24، والمنفذ Fa1/1 نحو PC0 بالعنوان 192.168.1.1/24. الراوتر Router4 من المنفذ Fa0/0 موصول بالمنفذ Fa0/1 للمفتاح Switch5، وفيه: المنفذ Fa1/1 نحو PC1 بالعنوان 192.168.2.1/24، والمنفذ Fa2/1 نحو Server1 بالعنوان 192.168.2.2/24. لا تظهر في الرسم عناوين المنافذ بين الراوترات.",
               "origin": "book",
-              "src": "/learning-assets/791381b/bb387c9b29b20a04.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/bb8f3517539d5c98.png"
             },
             {
               "id": "m02-l03-p11-b03",
@@ -6599,7 +6606,8 @@ const m02: ContentModule = {
               "type": "diagram",
               "alt": "الراوتر Router0 في الوسط. المنفذ Fa0/0 بالعنوان 172.16.1.1/16 موصول بالمنفذ Fa0/1 للمفتاح Switch4، وفيه الحاسوب PC4 على المنفذ Fa1/1 والحاسوب PC3 على المنفذ Fa2/1. المنفذ Fa1/0 بالعنوان 172.17.1.1/16 موصول بالمنفذ Fa0/1 للمفتاح Switch3، وفيه الحاسوب PC2 على المنفذ Fa1/1. المنفذ Fa4/0 بالعنوان 172.18.1.1/16 موصول بالمنفذ Fa4/1 للمفتاح Switch2، وفيه الحاسوب PC0 على المنفذ Fa0/1 والحاسوب PC1 على المنفذ Fa1/1. المنفذ Fa5/0 بالعنوان 200.1.1.1/24 موصول بالمنفذ Fa5/0 للراوتر Router1. للراوتر Router1 أيضًا: المنفذ Fa0/1 نحو المنفذ Fa0/0 للمفتاح Switch1، والمنفذ Fa1/0 نحو المنفذ Fa0/1 للمفتاح Switch5 الذي فيه الحاسوب PC5 على المنفذ Fa1/1.",
               "origin": "book",
-              "src": "/learning-assets/791381b/1e267a4ea6b26016.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/f13171517e608691.png"
             },
             {
               "id": "m02-l03-p12-b03",
@@ -7160,7 +7168,8 @@ const m02: ContentModule = {
               "type": "diagram",
               "alt": "ثمانية راوترات. PC1 موصول بالراوتر R1 وPC2 موصول بالراوتر R8. كل خط عليه Hop=1 وCost كما يلي: R1–R2 Cost=20، R1–R4 Cost=5، R1–R3 Cost=4، R2–R5 Cost=20، R2–R4 Cost=5، R4–R5 Cost=5، R4–R7 Cost=20، R4–R3 Cost=10، R4–R6 Cost=6، R3–R6 Cost=15، R5–R7 Cost=3، R6–R7 Cost=4، R7–R8 Cost=4.",
               "origin": "book",
-              "src": "/learning-assets/791381b/67940dbad06f7517.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/eeb42d350236d5ce.png"
             },
             {
               "id": "m02-l03-p13-b03",

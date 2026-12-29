@@ -2749,6 +2749,7 @@ const m10: ContentModule = {
               "type": "diagram",
               "alt": "مفتاحان موصولان ببعضهما: Switch-1 وSwitch-2. إلى Switch-1 موصولة ثلاثة حواسيب: الطالب–1 في VLAN 10، والمعلّم–1 في VLAN 10، والطالب–2 في VLAN 20. إلى Switch-2 موصول حاسوبان: المعلّم–2 في VLAN 10، والطالب–3 في VLAN 20.",
               "origin": "teacher-enrichment",
+              "zoom": true,
               "src": "/learning-assets/791381b/190f9b2ffee2ef50.png"
             },
             {

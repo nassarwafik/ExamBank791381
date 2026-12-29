@@ -1326,7 +1326,8 @@ const m06: ContentModule = {
               "type": "diagram",
               "alt": "الراوتر R1: منفذه GigaEthernet0/1 موصول بسحابة ISP، ومنفذه GigaEthernet0/0 موصول بمفتاح Switch، والمفتاح موصول بثلاثة حواسيب PC0 وPC1 وPC2.",
               "origin": "book",
-              "src": "/learning-assets/791381b/252f735b95e7bd01.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/c11229645779e402.png"
             },
             {
               "id": "m06-l02-p07-b03",
@@ -2528,7 +2529,8 @@ const m06: ContentModule = {
               "type": "diagram",
               "alt": "راوتران موصولان بخط تسلسلي: Company-X ومنفذه نحو شبكته 192.168.1.150، وCompany-Y ومنفذه نحو شبكته 10.3.11.150. في شبكة Company-X مفتاح موصول به Mail Server X بالعنوان 192.168.1.4 والمستخدم X بالعنوان 192.168.1.102. في شبكة Company-Y مفتاح موصول به Mail Server Y بالعنوان 10.3.11.6 والمستخدم Y بالعنوان 10.3.11.70.",
               "origin": "book",
-              "src": "/learning-assets/791381b/ed375266bd87f001.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/8bb00646f4baa065.png"
             },
             {
               "id": "m06-l03-p03-h01",
@@ -2685,7 +2687,8 @@ const m06: ContentModule = {
               "type": "diagram",
               "alt": "راوتران موصولان بخط تسلسلي: Company-X ومنفذه نحو شبكته 192.168.1.150، وCompany-Y ومنفذه نحو شبكته 10.3.11.150. في شبكة Company-X مفتاح موصول به Mail Server X بالعنوان 192.168.1.4 والمستخدم X بالعنوان 192.168.1.102. في شبكة Company-Y مفتاح موصول به Mail Server Y بالعنوان 10.3.11.6 والمستخدم Y بالعنوان 10.3.11.70.",
               "origin": "book",
-              "src": "/learning-assets/791381b/ed375266bd87f001.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/8bb00646f4baa065.png"
             },
             {
               "id": "m06-l03-p04-h01",
@@ -5297,7 +5300,8 @@ const m06: ContentModule = {
               "type": "diagram",
               "alt": "الراوتر TIKSHUV في الوسط: منفذه Fa0/0 بالعنوان 192.168.24.1/24 موصول بالمفتاح Switch1، وبه الحاسوب user. منفذه Fa0/1 بالعنوان 192.168.25.1/24 موصول بالمفتاح Switch2، وبه حاسوب المدير Admin.",
               "origin": "book",
-              "src": "/learning-assets/791381b/b6409890271e6779.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/ad49ec353df95534.png"
             },
             {
               "id": "m06-l03-p18-b03",
