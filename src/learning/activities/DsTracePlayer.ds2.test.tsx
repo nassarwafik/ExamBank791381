@@ -5,8 +5,9 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, act, within } from "@testing-library/react";
 import DsTracePlayer from "./DsTracePlayer";
+import DsTraceView from "./DsTraceView";
 import { readDsTrace, type DsTrace } from "./ds";
-import { lineQuestion, treeWalkOf, withCalls } from "./dsWalk";
+import { callsOf, lineQuestion, treeWalkOf, withCalls } from "./dsWalk";
 import { callTreeOf } from "../../studentTools/callTree";
 import manifest from "../content/899271d/manifest";
 import { loadBundledModuleContent } from "../content/bundledModules";
@@ -22,6 +23,18 @@ const post = readDsTrace(make({ code: POST, run: treeOf("bt", [5, 3, 7]) + "\nPo
 const LOOP = "static void Main()\n{\n    int s = 0;\n    for (int i = 0; i < 2; i++)\n        s = s + i;\n    Console.WriteLine(s);\n}";
 const loop = readDsTrace(make({ code: LOOP }))!;
 
+/** Every recorded run of the course, the other inputs too. */
+async function courseTraces(): Promise<DsTrace[]> {
+  const out: DsTrace[] = [];
+  const walk = (x: unknown): void => {
+    if (!x || typeof x !== "object") return;
+    const o = x as Record<string, unknown>;
+    const t = Array.isArray(o.steps) && typeof o.code === "string" ? readDsTrace(o) : null;
+    if (t) out.push(t, ...(t.cases ?? []).map(c => c.trace)); else Object.values(o).forEach(walk);
+  };
+  for (const m of manifest.modules) walk(await loadBundledModuleContent("899271d", m.id));
+  return out;
+}
 const btn = (name: string | RegExp) => screen.getByRole("button", { name }) as HTMLButtonElement;
 const counter = () => document.querySelector(".learning-trace-controls .learning-trace-counter")!.textContent!.replace(/\s+/g, " ").trim();
 const mount = (cfg: DsTrace) => render(<DsTracePlayer cfg={cfg} epoch={0} />);
@@ -120,15 +133,8 @@ describe("«توقّع الخطوة التالية»", () => {
     for (let i = 0; i + 1 < t.steps.length; i++) expect(lineQuestion(t, i, i + 1)?.options ?? []).not.toContain(1);   // the header is no answer
   });
   it("the whole course: no question has a method's first line as an answer; before a call the right line names the method", async () => {
-    const HEAD = /^\s*(?:public |private |static )+[^=;]*\)\s*\{?\s*$/;
-    const traces: DsTrace[] = [];
-    const walk = (x: unknown): void => {
-      if (!x || typeof x !== "object") return;
-      const o = x as Record<string, unknown>;
-      const t = Array.isArray(o.steps) && typeof o.code === "string" ? readDsTrace(o) : null;
-      if (t) traces.push(t, ...(t.cases ?? []).map(c => c.trace)); else Object.values(o).forEach(walk);
-    };
-    for (const m of manifest.modules) walk(await loadBundledModuleContent("899271d", m.id));
+    const HEAD = /^\s*(?:public |private |static )+[^=;(]*\([^)]*\)\s*(?:\{.*)?$/;   // `{ return name; }` on the same line too
+    const traces = await courseTraces();
     let asked = 0, calls = 0;
     const wrong: string[] = [];
     for (const t of traces) for (let i = 0; i + 1 < t.steps.length; i++) {
@@ -137,7 +143,7 @@ describe("«توقّع الخطوة التالية»", () => {
       asked++;
       const next = t.steps[i + 1];
       if (q.options.some(l => HEAD.test(t.lines[l - 1]))) wrong.push("header offered: " + t.lines[0] + " @" + i);
-      if (HEAD.test(t.lines[next.line - 1]) !== (q.call !== undefined)) wrong.push("a call not told: " + t.lines[0] + " @" + i);
+      if (/تبدأ العملية/.test(next.note) !== (q.call !== undefined)) wrong.push("a call not told: " + t.lines[0] + " @" + i);
       if (q.call) { calls++; if (!t.lines[q.right - 1].includes(q.call + "(")) wrong.push("not a calling line: " + t.lines[0] + " @" + i); }
       else if (q.right !== next.line) wrong.push("not the next line: " + t.lines[0] + " @" + i);
     }
@@ -145,6 +151,20 @@ describe("«توقّع الخطوة التالية»", () => {
     expect(traces.length).toBeGreaterThan(250);
     expect(asked).toBeGreaterThan(2500);
     expect(calls).toBeGreaterThan(300);
+  });
+  it("the other method called in turn by the hidden program: the program returns to no line shown, so nothing is asked", () => {
+    const t = readDsTrace(make({ code: "public class P\n{\n    private int x;\n    public P(int x) { this.x = x; }\n    public int GetX() { return x; }\n    public void Up()\n    {\n        x = x + 1;\n    }\n}", run: "P p = new P(4);\np.Up();\nConsole.WriteLine(p.GetX());" }))!;
+    const up = t.steps.findIndex((s, i) => t.lines[s.line - 1]?.trim() === "}" && /تبدأ العملية/.test(t.steps[i + 1]?.note ?? ""));
+    expect(up).toBeGreaterThan(0);                         // Up ended, GetX starts
+    expect(lineQuestion(t, up, up + 1)).toBeNull();
+  });
+  it("after a call ended the question is where the program returns to, not which line runs", () => {
+    mount(fact);
+    const i = fact.steps.findIndex((_, k) => lineQuestion(fact, k, k + 1)?.back);
+    fireEvent.click(screen.getByRole("checkbox", { name: /توقّع/ }));
+    fireEvent.change(screen.getByRole("slider"), { target: { value: String(i + 1) } });
+    fireEvent.click(btn("الخطوة التالية"));
+    expect(screen.getByRole("region", { name: "توقّع الخطوة التالية" }).textContent).toContain("إلى أي سطر يعود البرنامج؟");
   });
   it("the student who chooses the calling line is told «صحيح», and that the next step is the call's start", () => {
     mount(fact);
@@ -220,6 +240,31 @@ describe("the call tree of a recursive run", () => {
     let said = 0;
     for (let i = 1; i < loop.steps.length; i++) { fireEvent.click(btn("الخطوة التالية")); if (screen.queryByTestId("lab-var-was")) said++; }
     expect(said).toBeGreaterThan(0);
+  });
+  it("the same without recursion: a second Insert in a row, and in the visual run, which numbers its frames itself", () => {
+    const put = readDsTrace(make({ code: "public static void Put(Queue<int> q, int x)\n{\n    q.Insert(x);\n}", run: "Queue<int> q = new Queue<int>();\nPut(q, 1);\nPut(q, 3);" }))!;
+    expect(put.flow).toBeUndefined();
+    const second = put.steps.findIndex((s, i) => i > 0 && /تبدأ العملية/.test(s.note));
+    const was = (cfg: DsTrace) => { const r = render(<DsTraceView cfg={cfg} epoch={0} at={second} controls={false} explain />); const n = r.queryAllByTestId("lab-var-was").length; r.unmount(); return n; };
+    expect(was(put)).toBe(0);
+    const numbered = (own: boolean): DsTrace => ({ ...put, steps: put.steps.map((s, i) => ({ ...s, note: "", frames: s.frames.map((f, d) => ({ ...f, call: d === 0 ? 1 : own && i >= second ? 3 : 2 })) })) });
+    expect(was(numbered(true))).toBe(0);
+    expect(was(numbered(false))).toBeGreaterThan(0);       // one call whose x did change still says so
+  });
+  it("the whole course: calls counted from the steps are the recorder's own calls, and every start of a call is a new one", async () => {
+    let compared = 0, starts = 0;
+    for (const t of await courseTraces()) {
+      const { flow, ...bare } = t, counted = callsOf(bare);
+      if (flow) {
+        compared++;
+        const names = new Map<number, unknown>();
+        flow.calls.forEach((c, i) => { expect(counted[i].length).toBe(c.length); c.forEach((id, d) => { if (!names.has(id)) names.set(id, counted[i][d]); expect(counted[i][d]).toBe(names.get(id)); }); });
+        expect(new Set(names.values()).size).toBe(names.size);
+      }
+      t.steps.forEach((s, i) => { if (i && /تبدأ العملية/.test(s.note)) { starts++; expect(counted.slice(0, i).flat()).not.toContain(counted[i].at(-1)); } });
+    }
+    expect(compared).toBeGreaterThan(100);
+    expect(starts).toBeGreaterThan(500);
   });
   it("shows beside the steps, can be hidden, and is not offered for a program without recursion", () => {
     const r = mount(fact);
