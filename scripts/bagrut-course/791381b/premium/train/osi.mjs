@@ -1,5 +1,5 @@
 // BNET5 — training on the OSI model: see index.mjs.
-import { STEM, TABLE, MC, INPUT, ORDER, DROPDOWNS } from "../../../dsl.mjs";
+import { STEM, MC, INPUT, ORDER, DROPDOWNS } from "../../../dsl.mjs";
 
 export default [
   { from: "بجروت صيف 2020، السؤال 4 هـ", title: "طبقة بروتوكول البريد", level: 1,

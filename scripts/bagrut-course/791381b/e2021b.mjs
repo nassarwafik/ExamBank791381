@@ -481,7 +481,7 @@ export default {
         ]),
         Q("السؤال 7 ب — show cdp neighbors في الراوتر R3", 19, [
           STEM("تمعَّن في الرسم التوضيحيّ التالي:"),
-          FIG("99d345ad6f2f1137", "ثلاثة راوترات في مثلّث: R1 وR2 في الأعلى وR3 في الأسفل، وكل راوترين موصولان بخط. R1 موصول بالمفتاح SW1 وبه الحاسوب PC1. R2 موصول بالمفتاح SW2 وبه الحاسوب PC2. R3 موصول بالمفتاح SW3 وبه الحاسوب PC3، وموصول مباشرة بالحاسوب المحمول LAPTOP-1."),
+          FIG("ec8365be4fbcd2a9", "ثلاثة راوترات في مثلّث: R1 وR2 في الأعلى وR3 في الأسفل، وكل راوترين موصولان بخط. R1 موصول بالمفتاح SW1 وبه الحاسوب PC1. R2 موصول بالمفتاح SW2 وبه الحاسوب PC2. R3 موصول بالمفتاح SW3 وبه الحاسوب PC3، وموصول مباشرة بالحاسوب المحمول LAPTOP-1."),
           MC("إذا تمّ إدخال الأمر show cdp neighbors إلى الراوتر R3، أيّ من الأجهزة التالية تُعرَض كمُخْرَج (output)؟", [
             "SW1, SW2, SW3, R1, R2",
             "SW3, R1, R2",
@@ -567,9 +567,18 @@ export default {
         Q("السؤال 7 و — كلمة المرور عند الاتصال بـ Telnet", 22, [
           STEM("(الأوامر في البند «هـ».) معلوم أنّ مدير الشبكة اتّصل بواسطة Telnet بالمفتاح SW1."),
           LISTING(`
+            SW1>enable
+            SW1#configure terminal
+            SW1(config)#enable password class
+            SW1(config)#enable secret cisco
+            SW1(config)#line console 0
+            SW1(config-line)#password password
+            SW1(config-line)#login
+            SW1(config-line)#exit
             SW1(config)#line vty 0 15
             SW1(config-line)#password class
-            SW1(config-line)#login`),
+            SW1(config-line)#login
+            SW1(config-line)#exit`),
           MC("ما هي كلمة المرور التي يجب على المستخدِم أن يُدخِلها إلى المفتاح؟", ["login", "class", "password", "cisco"], 1, `
             الفكرة: Telnet يدخل عبر خطوط vty، فنقرأ ما كُتب تحت \`line vty\`.
             1. \`line vty 0 15\` يفتح تعريف خطوط الدخول من بعيد.

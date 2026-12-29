@@ -4,7 +4,7 @@
 // worked solution was written for this book (origin "teacher-enrichment") and is marked «حل مقترح» until the owner approves it. This
 // exam has the OLD structure (owner decision D2): three chapters (28 / 56 / 16 points), seven questions of six items «أ–و» each.
 // It has no chapter of «التطبيقات الغرافية» (D1), so every question and every item is included.
-import { STEM, FIG, LISTING, AGAIN, TABLE, MC, TF, INPUT, NOTE, Q, TEACHER } from "../dsl.mjs";
+import { STEM, FIG, LISTING, AGAIN, TABLE, MC, INPUT, NOTE, Q, TEACHER } from "../dsl.mjs";
 import { DHCP, R4_STATIC, OSPF200, ACL_172 } from "./lab2021.mjs";
 
 // The term bank of question 4 «أ» (printed once in the exam, offered as the options of each of its five blanks).
@@ -126,7 +126,7 @@ export default {
         ]),
         Q("السؤال 2 أ — الأمر ip address dhcp", 6, [
           STEM("**السؤال 2 أ.** تَمَعَّن في الرسم التوضيحيّ التالي:"),
-          FIG("c11229645779e402", "الراوتر R1: منفذه GigaEthernet0/1 موصول بسحابة ISP، ومنفذه GigaEthernet0/0 موصول بمفتاح Switch، والمفتاح موصول بثلاثة حواسيب PC0 وPC1 وPC2."),
+          FIG("d3bb91c8e9806b63", "الراوتر R1: منفذه GigaEthernet0/1 موصول بسحابة ISP، ومنفذه GigaEthernet0/0 موصول بمفتاح Switch، والمفتاح موصول بثلاثة حواسيب PC0 وPC1 وPC2."),
           STEM("فيما يلي عدد من التعريفات التي حَدَّدها مدير الشبكة في الراوتر R1:"),
           LISTING(`
             R1(config)# interface GigaEthernet0/1
