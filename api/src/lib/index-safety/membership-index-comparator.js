@@ -1,0 +1,238 @@
+"use strict";
+// Phase H1-2 (docs/enterprise-h1-2-index-safety-framework.md; groundwork for PF-06, owner decision ق8) — the EQUIVALENCE COMPARATOR
+// of a membership index against the full scan. Pure functions: no storage access, no clock, no randomness. Nothing in a route calls
+// this module yet; H1-3 proves its member index with it, and H1-4 may use it for its shadow comparison.
+//
+//   computeMembershipTruth(scan)            the GROUND TRUTH from the full scan of the user and class documents:
+//                                             class → members  (class-membership.js: isStudentInClass, home and shared classes)
+//                                             teacher → classes (the class document's stamped ownerId; no owner → UNOWNED_KEY)
+//                                           plus every truth issue (an unreadable document, an identity that disagrees with its
+//                                           blob, a duplicated identity, a non-canonical id). A truth with an issue cannot prove
+//                                           anything: the verdict fails closed.
+//   compareMembershipIndex(truth, cand)     the verdict of a candidate index, per key:
+//                                             false negative  a member (or class) the full scan finds and the index omits — CRITICAL
+//                                             false positive  an extra entry the full scan does not find — allowed, but counted
+//                                             violation       an unreadable, malformed, duplicated or non-canonical entry, or a key
+//                                                             that only resembles a truth key (case / whitespace) — fails closed
+//   formatComparatorReport(report)          the report as deterministic JSON (sorted keys, sorted lists, no clock).
+//
+// THE INVARIANT («لا نتائج سلبية خاطئة»): `ok` is true only when there is no false negative, no violation and no truth issue. `exact`
+// is true when, in addition, there is no false positive (the index equals the truth). A missing entry for a key whose truth is EMPTY
+// omits nothing and is only counted (emptyNotIndexed). An entry that cannot be trusted never satisfies its key: its members are
+// counted as unverified and its violation fails the verdict, so an unreadable entry is never read as an empty one.
+const { isStudentInClass, studentClassIds } = require("../class-membership");
+
+const REPORT_SCHEMA_VERSION = 1;
+const ENTRY_SCHEMA_VERSION = 1;
+/** User and class ids: the repository's safe-id convention (class-membership SAFE_CLASS_ID, class-assignment-index isSafeId). */
+const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
+/** Teacher ids: the account-id convention of builder-users.js (managed ids t_<hex> match it too). */
+const TEACHER_ID = /^[A-Za-z0-9][A-Za-z0-9._@-]{0,127}$/;
+/** The teacher-index key of the classes WITHOUT an owner. It starts with «@», so it never equals an account id. */
+const UNOWNED_KEY = "@unowned";
+
+const INDEX_SPECS = Object.freeze({
+  classMembers: Object.freeze({ kind: "class-members", keyField: "classId", idsField: "memberIds", isKey: v => typeof v === "string" && SAFE_ID.test(v), isId: v => typeof v === "string" && SAFE_ID.test(v) }),
+  teacherClasses: Object.freeze({ kind: "teacher-classes", keyField: "teacherId", idsField: "classIds", isKey: v => v === UNOWNED_KEY || (typeof v === "string" && TEACHER_ID.test(v)), isId: v => typeof v === "string" && SAFE_ID.test(v) })
+});
+const INDEX_NAMES = Object.freeze(Object.keys(INDEX_SPECS));
+
+const isPlainObject = v => !!v && typeof v === "object" && !Array.isArray(v);
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const sortStrings = list => [...list].sort(cmp);
+/** The folded form used ONLY to recognise a near-miss key (never to match one): trimmed and lower-case. */
+const fold = v => String(v ?? "").trim().toLowerCase();
+
+function addTo(map, key, id) {
+  let set = map.get(key);
+  if (!set) { set = new Set(); map.set(key, set); }
+  if (id !== undefined) set.add(id);
+}
+
+/**
+ * The ground truth from a full scan. `scan` = { users: [record], classes: [record] }, a record being
+ * { name, id, doc } (id = the identity its blob name gives) or { name, id, unreadable: "reason" } (a document that could not be read).
+ * `options.memberPredicate(user, classId)` defaults to isStudentInClass; the candidate classes of a user are its studentClassIds.
+ */
+function computeMembershipTruth(scan, options = {}) {
+  const memberPredicate = typeof options.memberPredicate === "function" ? options.memberPredicate : isStudentInClass;
+  const classMembers = new Map(), teacherClasses = new Map(), issues = [];
+  const issue = (kind, name, detail) => issues.push({ kind, name: String(name ?? ""), detail: String(detail ?? "") });
+  const users = Array.isArray(scan && scan.users) ? scan.users : [];
+  const classes = Array.isArray(scan && scan.classes) ? scan.classes : [];
+
+  const seenUsers = new Map();
+  for (const rec of users) {
+    const name = rec && rec.name;
+    if (!rec || rec.unreadable !== undefined || !isPlainObject(rec.doc)) { issue("unreadableUser", name, rec && rec.unreadable !== undefined ? rec.unreadable : "not a JSON object"); continue; }
+    const doc = rec.doc;
+    const userId = doc.userId;
+    if (rec.id !== undefined && userId !== rec.id) { issue("identityMismatch", name, "userId " + JSON.stringify(userId) + " in the blob of " + JSON.stringify(rec.id)); continue; }
+    if (typeof userId === "string" && seenUsers.has(userId)) { issue("duplicateIdentity", name, "userId " + JSON.stringify(userId) + " is also " + seenUsers.get(userId)); continue; }
+    if (typeof userId === "string") seenUsers.set(userId, String(name ?? ""));
+    if (doc.role !== "student") continue;                       // only a student is a member of a class
+    const memberOf = studentClassIds(doc).filter(classId => memberPredicate(doc, classId));
+    if (!memberOf.length) continue;
+    if (!(typeof userId === "string" && SAFE_ID.test(userId))) { issue("nonCanonicalUserId", name, "userId " + JSON.stringify(userId)); continue; }
+    for (const classId of memberOf) {
+      if (!SAFE_ID.test(classId)) { issue("nonCanonicalClassId", name, "classId " + JSON.stringify(classId)); continue; }
+      addTo(classMembers, classId, userId);
+    }
+  }
+
+  const seenClasses = new Map();
+  for (const rec of classes) {
+    const name = rec && rec.name;
+    if (!rec || rec.unreadable !== undefined || !isPlainObject(rec.doc)) { issue("unreadableClass", name, rec && rec.unreadable !== undefined ? rec.unreadable : "not a JSON object"); continue; }
+    const doc = rec.doc;
+    const classId = doc.classId;
+    if (rec.id !== undefined && classId !== rec.id) { issue("identityMismatch", name, "classId " + JSON.stringify(classId) + " in the blob of " + JSON.stringify(rec.id)); continue; }
+    if (!(typeof classId === "string" && SAFE_ID.test(classId))) { issue("nonCanonicalClassId", name, "classId " + JSON.stringify(classId)); continue; }
+    if (seenClasses.has(classId)) { issue("duplicateIdentity", name, "classId " + JSON.stringify(classId) + " is also " + seenClasses.get(classId)); continue; }
+    seenClasses.set(classId, String(name ?? ""));
+    addTo(classMembers, classId);                                // a class with no member is a key too
+    const owner = typeof doc.ownerId === "string" && doc.ownerId ? doc.ownerId : null;
+    if (owner !== null && !TEACHER_ID.test(owner)) { issue("nonCanonicalOwner", name, "ownerId " + JSON.stringify(owner)); continue; }
+    addTo(teacherClasses, owner === null ? UNOWNED_KEY : owner, classId);
+  }
+  return { classMembers, teacherClasses, issues };
+}
+
+/** The claimed key of a candidate entry: where it is stored (its location key) — the document must agree with it. */
+function entryKey(entry) {
+  return entry && typeof entry.key === "string" ? entry.key : String(entry && entry.key !== undefined ? entry.key : "");
+}
+
+/** One index against its truth map → { counts, falseNegatives, falsePositives, violations }. */
+function compareOne(indexName, truthMap, entries) {
+  const spec = INDEX_SPECS[indexName];
+  const violations = [], falseNegatives = [], falsePositives = [];
+  const violation = (kind, key, name, detail) => violations.push({ kind, key, name: String(name ?? ""), detail: String(detail ?? "") });
+  const usable = new Map();                                      // key → Set of canonical ids
+  const untrusted = new Set();                                   // keys with an entry that cannot be trusted
+
+  // Every key an entry claims: its location key, and the key its document names when it names another one.
+  const claims = new Map();
+  const claim = (key, entry) => { const list = claims.get(key) || []; list.push(entry); claims.set(key, list); };
+  for (const entry of Array.isArray(entries) ? entries : []) {
+    const key = entryKey(entry);
+    claim(key, entry);
+    const named = entry && entry.state === "ok" && isPlainObject(entry.doc) ? entry.doc[spec.keyField] : undefined;
+    if (typeof named === "string" && named !== key) claim(named, entry);
+  }
+
+  for (const [key, list] of claims) {
+    if (list.length > 1) {
+      violation("duplicateKey", key, sortStrings(list.map(e => String(e && e.name !== undefined ? e.name : ""))).join(","), list.length + " entries claim this key");
+      untrusted.add(key);
+    }
+  }
+
+  for (const entry of Array.isArray(entries) ? entries : []) {
+    const key = entryKey(entry), name = entry && entry.name;
+    if (!spec.isKey(key)) { violation("nonCanonicalKey", key, name, "the key is not a canonical id"); untrusted.add(key); continue; }
+    if (!entry || entry.state !== "ok") { violation("unreadable", key, name, entry && entry.reason !== undefined ? entry.reason : "the entry could not be read"); untrusted.add(key); continue; }
+    const doc = entry.doc;
+    if (!isPlainObject(doc)) { violation("unreadable", key, name, "the entry is not a JSON object"); untrusted.add(key); continue; }
+    if (doc.schemaVersion !== ENTRY_SCHEMA_VERSION) { violation("malformed", key, name, "unsupported schemaVersion " + JSON.stringify(doc.schemaVersion)); untrusted.add(key); continue; }
+    if (doc.kind !== spec.kind) { violation("malformed", key, name, "kind " + JSON.stringify(doc.kind) + " is not " + spec.kind); untrusted.add(key); continue; }
+    if (doc[spec.keyField] !== key) { violation("keyMismatch", key, name, spec.keyField + " " + JSON.stringify(doc[spec.keyField]) + " is stored under " + JSON.stringify(key)); untrusted.add(key); continue; }
+    const ids = doc[spec.idsField];
+    if (!Array.isArray(ids)) { violation("malformed", key, name, spec.idsField + " is not a list"); untrusted.add(key); continue; }
+    if (ids.some(id => typeof id !== "string")) { violation("malformed", key, name, spec.idsField + " holds a value that is not a string"); untrusted.add(key); continue; }
+    const set = new Set();
+    for (const id of ids) {
+      if (!spec.isId(id)) { violation("nonCanonicalId", key, name, "id " + JSON.stringify(id) + " is not canonical"); continue; }
+      if (set.has(id)) { violation("duplicateId", key, name, "id " + JSON.stringify(id) + " appears more than once"); continue; }
+      set.add(id);
+    }
+    if (!untrusted.has(key)) usable.set(key, set);
+  }
+  for (const key of untrusted) usable.delete(key);
+
+  // A key of the index that is not a truth key but folds onto one (case, surrounding whitespace) is a near miss: the writer and the
+  // reader disagree on the key, so the reader of the true key would miss its entry.
+  const truthByFold = new Map();
+  for (const key of truthMap.keys()) { const list = truthByFold.get(fold(key)) || []; list.push(key); truthByFold.set(fold(key), list); }
+  for (const key of claims.keys()) {
+    if (truthMap.has(key)) continue;
+    const near = (truthByFold.get(fold(key)) || []).filter(k => k !== key);
+    if (near.length) violation("keyMismatch", key, "", "resembles the truth key " + sortStrings(near).map(k => JSON.stringify(k)).join(", "));
+  }
+
+  let unverified = 0, emptyNotIndexed = 0, orphanEntries = 0;
+  for (const [key, truthSet] of truthMap) {
+    if (untrusted.has(key)) { unverified += truthSet.size; continue; }
+    const indexed = usable.get(key);
+    if (!indexed) {
+      if (truthSet.size) falseNegatives.push({ key, entry: "missing", ids: sortStrings(truthSet) });
+      else emptyNotIndexed++;
+      continue;
+    }
+    const missing = [...truthSet].filter(id => !indexed.has(id));
+    const extra = [...indexed].filter(id => !truthSet.has(id));
+    if (missing.length) falseNegatives.push({ key, entry: "present", ids: sortStrings(missing) });
+    if (extra.length) falsePositives.push({ key, entry: "present", ids: sortStrings(extra) });
+  }
+  for (const [key, indexed] of usable) {
+    if (truthMap.has(key)) continue;
+    orphanEntries++;
+    if (indexed.size) falsePositives.push({ key, entry: "orphan", ids: sortStrings(indexed) });
+  }
+
+  falseNegatives.sort((a, b) => cmp(a.key, b.key));
+  falsePositives.sort((a, b) => cmp(a.key, b.key) || cmp(a.entry, b.entry));
+  violations.sort((a, b) => cmp(a.key, b.key) || cmp(a.kind, b.kind) || cmp(a.name, b.name) || cmp(a.detail, b.detail));
+  const sum = list => list.reduce((n, x) => n + x.ids.length, 0);
+  const counts = {
+    truthKeys: truthMap.size,
+    entries: Array.isArray(entries) ? entries.length : 0,
+    falseNegatives: sum(falseNegatives),
+    falsePositives: sum(falsePositives),
+    violations: violations.length,
+    unverified,
+    emptyNotIndexed,
+    orphanEntries
+  };
+  return { counts, falseNegatives, falsePositives, violations };
+}
+
+/**
+ * The verdict of a candidate index. `candidate` = { classMembers: [entry], teacherClasses: [entry] }, an entry being
+ * { key, name, state: "ok", doc } or { key, name, state: "unreadable", reason } — the key is the one the entry is STORED under.
+ * The document of an entry: { schemaVersion: 1, kind: "class-members", classId, memberIds: [userId] } or
+ * { schemaVersion: 1, kind: "teacher-classes", teacherId, classIds: [classId] }.
+ */
+function compareMembershipIndex(truth, candidate) {
+  const indexes = {};
+  for (const indexName of INDEX_NAMES) {
+    const truthMap = truth && truth[indexName] instanceof Map ? truth[indexName] : new Map();
+    indexes[indexName] = compareOne(indexName, truthMap, candidate && candidate[indexName]);
+  }
+  const truthIssues = [...(truth && Array.isArray(truth.issues) ? truth.issues : [])]
+    .map(i => ({ kind: String(i.kind), name: String(i.name), detail: String(i.detail) }))
+    .sort((a, b) => cmp(a.name, b.name) || cmp(a.kind, b.kind) || cmp(a.detail, b.detail));
+  const total = field => INDEX_NAMES.reduce((n, name) => n + indexes[name].counts[field], 0);
+  const counts = { falseNegatives: total("falseNegatives"), falsePositives: total("falsePositives"), violations: total("violations"), unverified: total("unverified"), truthIssues: truthIssues.length };
+  const ok = counts.falseNegatives === 0 && counts.violations === 0 && counts.truthIssues === 0;
+  const exact = ok && counts.falsePositives === 0;
+  return { schemaVersion: REPORT_SCHEMA_VERSION, verdict: exact ? "EQUIVALENT" : ok ? "SAFE_WITH_EXTRAS" : "VIOLATION", ok, exact, counts, indexes, truthIssues };
+}
+
+/** The full scan and the comparison in one call. */
+function compareMembership(scan, candidate, options) {
+  return compareMembershipIndex(computeMembershipTruth(scan, options), candidate);
+}
+
+/** JSON with the keys of every object sorted, so two equal reports are equal bytes. */
+function stableJson(value) {
+  if (Array.isArray(value)) return "[" + value.map(stableJson).join(",") + "]";
+  if (isPlainObject(value)) return "{" + Object.keys(value).sort(cmp).map(k => JSON.stringify(k) + ":" + stableJson(value[k])).join(",") + "}";
+  return JSON.stringify(value === undefined ? null : value);
+}
+function formatComparatorReport(report) { return stableJson(report) + "\n"; }
+
+module.exports = {
+  REPORT_SCHEMA_VERSION, ENTRY_SCHEMA_VERSION, UNOWNED_KEY, INDEX_SPECS, INDEX_NAMES,
+  computeMembershipTruth, compareMembershipIndex, compareMembership, formatComparatorReport, stableJson
+};
