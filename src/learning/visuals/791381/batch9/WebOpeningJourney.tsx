@@ -1,44 +1,40 @@
 import type { LearningVisualProps } from "../../types";
 
 /**
- * «فتح موقع — الرحلة الكاملة» (Book 791381, PDF 261) — the summary's integrative scenario in its EXACT printed order:
- * 1) DNS (UDP 53) to resolve the name, 2) ARP (Broadcast · L2) to find the gateway MAC, 3) the TCP three-way
- * handshake, then 4) HTTP/HTTPS (GET · TLS · 80/443). Motion TEACHES the causal chain: each stage lights up only
- * after the one before it. ONE-SHOT: the first stage begins at a fixed time and each freezes, so it plays once.
- * Reduced motion ⇒ all four stages shown still, in order. Book scope: exactly these four stages in this order.
+ * «سيناريو تكاملي: فتح موقع» (Book 791381, PDF 261) — the four stages in the printed order, from top to bottom with
+ * arrows: DNS, ARP, TCP Handshake, HTTP/HTTPS; each one with the question it answers. Motion: each stage appears
+ * after the previous one (one-shot, freeze). Still frame: the whole journey.
  */
-const STAGES: [string, string][] = [
-  ["DNS", "UDP 53"],
-  ["ARP", "Broadcast · L2"],
-  ["TCP Handshake", "SYN·SYN-ACK·ACK"],
-  ["HTTP/HTTPS", "GET · TLS · 80/443"],
+/** An arrowhead whose tip is at (x, y), pointing right and turned by `deg`. */
+const tip = (x: number, y: number, deg = 0, tone = "var(--eb-primary)") => (
+  <path d="M0 0l-10 -5.5v11z" transform={`translate(${x} ${y}) rotate(${deg})`} style={{ fill: tone }} />
+);
+const STAGES: [string, string, string][] = [
+  ["DNS", "UDP 53", "‏ما عنوان IP للموقع؟"],
+  ["ARP", "Broadcast", "‏ما عنوان MAC للبوابة؟"],
+  ["TCP Handshake", "SYN · SYN-ACK · ACK", "هل الخادم مستعدّ؟"],
+  ["HTTP/HTTPS", "GET · 80/443", "أعطني الصفحة"],
 ];
 export default function WebOpeningJourney({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const X0 = 16, CW = 82, GAP = 10, Y = 70, H = 66;
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 214"
+    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 240"
       role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="24" textAnchor="middle">‏فتح موقع: DNS ثم ARP ثم TCP ثم HTTP</text>
-
-      {/* the baseline the journey runs along */}
-      <line className="eb-visual-link is-faint" x1={X0} y1={Y + H + 14} x2={X0 + 4 * CW + 3 * GAP} y2={Y + H + 14} />
-
-      {STAGES.map(([title, note], i) => {
-        const x = X0 + i * (CW + GAP);
+      {STAGES.map(([title, note, ask], i) => {
+        const y = 4 + i * 62;
         return (
           <g key={title} data-stage={title} opacity={reducedMotion ? 1 : 0}>
-            {!reducedMotion && <animate id={`j${i}`} attributeName="opacity" from="0" to="1" dur="0.4s"
-              begin={i === 0 ? "0.3s" : `j${i - 1}.end`} fill="freeze" />}
-            <rect className="eb-visual-zone" x={x} y={Y} width={CW} height={H} rx="7" />
-            <text className="eb-visual-part-label" x={x + CW / 2} y={Y - 8} textAnchor="middle">{i + 1}</text>
-            <text className="eb-visual-node-label" x={x + CW / 2} y={Y + 24} textAnchor="middle" dominantBaseline="central" fontSize="11" direction="ltr">{title}</text>
-            <text className="eb-visual-meta" x={x + CW / 2} y={Y + 48} textAnchor="middle" direction="ltr">{note}</text>
-            {/* the connecting step to the next stage */}
-            <circle className="eb-visual-dot" cx={x + CW / 2} cy={Y + H + 14} r="4" />
+            {!reducedMotion && <animate id={`j${i}`} attributeName="opacity" from="0" to="1" dur="0.6s" begin={i === 0 ? "0.3s" : `j${i - 1}.end`} fill="freeze" />}
+            {i > 0 && <line className="eb-visual-link is-strong" x1="180" y1={y - 16} x2="180" y2={y - 9} />}
+            {i > 0 && tip(180, y - 1, 90)}
+            <rect className={"eb-visual-seg " + (i % 2 ? "is-v6" : "is-v4")} x="4" y={y} width="352" height="46" rx="8" />
+            <circle className="eb-visual-router" cx="27" cy={y + 23} r="14" />
+            <text className="eb-visual-node-label is-inverse" x="27" y={y + 23} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 15 }}>{i + 1}</text>
+            <text className="eb-visual-node-label" x="50" y={y + 15} dominantBaseline="central" style={{ fontSize: 14 }}>{title}</text>
+            <text className="eb-visual-caption-svg" x="50" y={y + 33} dominantBaseline="central">{note}</text>
+            <text className="eb-visual-node-label" x="346" y={y + 23} textAnchor="end" dominantBaseline="central">{ask}</text>
           </g>
         );
       })}
-      <text className="eb-visual-caption-svg" x="190" y="200" textAnchor="middle">‏كل خطوة تجيب سؤالًا: العنوان؟ البوابة؟ الخادم مستعدّ؟ الصفحة</text>
     </svg>
   );
 }

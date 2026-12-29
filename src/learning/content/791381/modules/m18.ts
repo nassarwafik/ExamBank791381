@@ -112,7 +112,7 @@ const m18: ContentModule = {
               visualId: "791381/m18/encapsulation-stack", motion: true,
               source: src(116),
               title: "مخطط: التغليف: Data ثم Segment ثم Packet ثم Frame",
-              alt: "مخطط تغليف متداخل يبيّن كل طبقة تضيف غلافًا حول ما قبله: Segment يغلّف Data ثم Packet يغلّف Segment ثم Frame يغلّف Packet.",
+              alt: "مخطط تغليف متداخل يبيّن كل طبقة تضيف غلافًا حول ما قبله: Segment يغلّف Data ثم Packet يغلّف Segment ثم Frame يغلّف Packet، ثم تخرج على الكابل بتات (Bits).",
               caption: "‏كل طبقة تضيف غلافًا حول الوحدة الأصغر.",
             },
           ],
@@ -275,7 +275,7 @@ const m18: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «الخلاصة».", "«قبل إرسال البيانات الفعلية»."],
-                  correctFeedback: "صحيح أنها خطأ — يتأكّد الطرفان أولًا، ثم تُرسل البيانات.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — يتأكّد الطرفان أولًا، ثم تُرسل البيانات.",
                   incorrectFeedback: "افحص صندوق «الخلاصة»: «الطرفان يتأكّدان أن الاتصال جاهز قبل إرسال البيانات الفعلية».",
                   explanation: "الخطوة 3 (ACK) هي التي بعدها يبدأ تبادل البيانات.",
                 },

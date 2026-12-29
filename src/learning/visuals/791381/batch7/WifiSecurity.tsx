@@ -1,39 +1,35 @@
 import type { LearningVisualProps } from "../../types";
 
 /**
- * «أمان الشبكة اللاسلكية» (Book 791381, PDF 163) — the GENERIC wireless-security concept on this page: wireless is
- * easier to target than wired; the risks are eavesdropping (التنصّت), unauthorized access and Spoofing (انتحال الهوية);
- * the remedy is encryption and a strong password, and the rule is to never leave a Wi-Fi network open without a
- * password. Static diagram (no motion): an OPEN network exposed to the named risks versus a PROTECTED network with
- * encryption + password. Book scope for PDF 163 ONLY — the generic concept and named risks; NO protection-technology
- * names (WEP / WPA / WPA2 / WPA3 arrive on PDF 164).
+ * «أمان الشبكة اللاسلكية» (Book 791381, PDF 163) — an OPEN network and the page's three risks (eavesdropping, entry
+ * without permission, Spoofing) against a PROTECTED one (encryption + strong password). The state is said by word,
+ * padlock and ✕ / ✓, not by the colour alone. Static. Scope of PDF 163 only: no protection-technology names (PDF
+ * 164).
  */
+const card = (key: string, x: number, open: boolean, title: string, head: string, lines: string[]) => {
+  const tone = open ? "var(--eb-danger-tx)" : "var(--eb-success-tx)";
+  return (
+    <g data-state={key}>
+      <rect x={x} y="4" width="172" height="178" rx="9" style={{ fill: open ? "var(--eb-danger-bg)" : "var(--eb-success-bg)", stroke: tone, strokeWidth: 1.5 }} />
+      <path d={`M ${x + 78} 28 v -7 a 8 8 0 0 1 16 0${open ? " v 2" : " v 7"}`} fill="none" style={{ stroke: tone, strokeWidth: 3 }} transform={open ? `rotate(-24 ${x + 78} 28)` : undefined} />
+      <rect x={x + 73} y="28" width="26" height="18" rx="3" style={{ fill: tone }} />
+      <text className="eb-visual-node-label" x={x + 86} y="62" textAnchor="middle" dominantBaseline="central" style={{ fontSize: 14, fill: tone }}>{title}</text>
+      <text className="eb-visual-caption-svg" x={x + 86} y="84" textAnchor="middle" dominantBaseline="central">{head}</text>
+      {lines.map((l, i) => (
+        <g key={l}>
+          <text className="eb-visual-node-label" x={x + 160} y={110 + i * 24} textAnchor="middle" dominantBaseline="central" style={{ fill: tone }}>{open ? "✕" : "✓"}</text>
+          <text className="eb-visual-node-label" x={x + 148} y={110 + i * 24} textAnchor="end" dominantBaseline="central" style={{ fontSize: 12 }}>{l}</text>
+        </g>
+      ))}
+    </g>
+  );
+};
 export default function WifiSecurity({ ariaLabel, className }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 200"
+    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 360 186"
       role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏أمان الشبكة اللاسلكية — مفتوحة مقابل محمية</text>
-
-      {/* OPEN network — exposed to the risks */}
-      <g data-state="open">
-        <rect className="eb-visual-seg" x="16" y="42" width="168" height="120" rx="8" stroke="var(--eb-danger)" />
-        <text className="eb-visual-node-label" x="100" y="62" textAnchor="middle" fill="var(--eb-danger)">شبكة مفتوحة</text>
-        <text className="eb-visual-meta" x="100" y="82" textAnchor="middle">بلا كلمة مرور — أسهل استهدافًا</text>
-        <text className="eb-visual-part-label" x="100" y="104" textAnchor="middle" fill="var(--eb-danger)">المخاطر:</text>
-        <text className="eb-visual-meta" x="100" y="122" textAnchor="middle">التنصّت على البيانات</text>
-        <text className="eb-visual-meta" x="100" y="138" textAnchor="middle">دخول دون إذن</text>
-        <text className="eb-visual-token" x="100" y="154" textAnchor="middle" fontSize="10">Spoofing (انتحال)</text>
-      </g>
-
-      {/* PROTECTED network — encryption + password */}
-      <g data-state="protected">
-        <rect className="eb-visual-seg is-v4" x="196" y="42" width="168" height="120" rx="8" stroke="var(--eb-success)" />
-        <text className="eb-visual-node-label" x="280" y="62" textAnchor="middle" fill="var(--eb-success)">شبكة محمية</text>
-        <text className="eb-visual-meta" x="280" y="86" textAnchor="middle">تشفير للبيانات</text>
-        <text className="eb-visual-meta" x="280" y="108" textAnchor="middle">كلمة مرور قوية</text>
-        <text className="eb-visual-meta" x="280" y="134" textAnchor="middle">يصعب التنصّت أو الدخول</text>
-      </g>
-      <text className="eb-visual-caption-svg" x="190" y="184" textAnchor="middle">‏لا تترك شبكة Wi-Fi مفتوحة دون كلمة مرور أبدًا</text>
+      {card("protected", 4, false, "شبكة محمية", "تشفير وكلمة مرور قوية", ["البيانات مشفّرة", "الدخول بكلمة مرور فقط", "يصعب التنصّت عليها"])}
+      {card("open", 184, true, "شبكة مفتوحة", "بلا كلمة مرور", ["التنصّت على البيانات", "الدخول دون إذن", "‏Spoofing: انتحال الهوية"])}
     </svg>
   );
 }

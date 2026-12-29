@@ -1,43 +1,44 @@
 import type { LearningVisualProps } from "../../types";
 
 /**
- * «استخدامات MAC Address» (Book 791381, PDF 65) — inside a local network the frame is delivered by MAC address: it
- * is bound to the device's network card, so it stays the same while the IP follows whatever network the device
- * joins. Faithful: a frame carrying «MAC الهدف» leaves PC1, passes the Switch, and is delivered to PC2's card.
- * Motion: the frame travels PC1 → Switch → PC2. Reduced motion ⇒ the frame rests on the PC1 → Switch leg.
+ * «استخدامات MAC Address» (Book 791381, PDF 65) — inside a local network the frame is delivered by MAC address: the
+ * Switch uses it to send the data to the intended device. Faithful: a frame that carries «إلى B4:11:C2:07:9E:31» leaves
+ * PC1, passes the Switch, and is delivered to PC2, whose network card has that same address. Motion: the frame travels
+ * PC1 → Switch → PC2. Reduced motion ⇒ the frame rests between the Switch and PC2.
  */
-const SW = { x: 190, y: 116 };
-const P1 = { x: 70, y: 46 };
-const P2 = { x: 310, y: 46 };
-const ROUTE_D = `M ${P1.x} ${P1.y + 16} L ${SW.x} ${SW.y - 14} L ${P2.x} ${P2.y + 16}`;
+const MAC1 = "A0:02:AF:2D:10:22", MAC2 = "B4:11:C2:07:9E:31";
+const Y = 82;
 export default function MacFrameDelivery({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const pc = (p: { x: number; y: number }, label: string, mac: string, tag: string) => (
+  const pc = (x: number, label: string, tag: string, target: boolean) => (
     <g>
-      <rect className="eb-visual-node" x={p.x - 34} y={p.y - 16} width="68" height="32" rx="6" />
-      <text className="eb-visual-node-label" x={p.x} y={p.y - 2} textAnchor="middle" dominantBaseline="central">{label}</text>
-      <text className="eb-visual-token" x={p.x} y={p.y + 30} textAnchor="middle" direction="ltr">{mac}</text>
-      <text className="eb-visual-part-label" x={p.x} y={p.y + 44} textAnchor="middle">{tag}</text>
+      <rect className={"eb-visual-node" + (target ? " is-target" : "")} x={x - 42} y={Y - 30} width="84" height="60" rx="8" />
+      <text className="eb-visual-node-label" x={x} y={Y - 11} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 16 }}>{label}</text>
+      <text className="eb-visual-caption-svg" x={x} y={Y + 12} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 13 }}>{tag}</text>
     </g>
   );
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 196"
+    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 188"
       role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <line className="eb-visual-link" x1={P1.x} y1={P1.y + 16} x2={SW.x} y2={SW.y - 14} />
-      <line className="eb-visual-link" x1={P2.x} y1={P2.y + 16} x2={SW.x} y2={SW.y - 14} />
-      <path id="mf-route" className="eb-visual-route" d={ROUTE_D} />
-      {pc(P1, "PC1", "A0:…:22", "المرسِل")}
-      {pc(P2, "PC2", "B4:…:31", "المستقبِل")}
-      {/* switch */}
-      <rect className="eb-visual-switch-box" x={SW.x - 34} y={SW.y - 14} width="68" height="30" rx="7" />
-      <text className="eb-visual-node-label is-inverse" x={SW.x} y={SW.y + 1} textAnchor="middle" dominantBaseline="central">Switch</text>
-      {/* the frame carrying the destination MAC */}
+      <path className="eb-visual-link is-strong" fill="none" d={`M 90 ${Y} H 150 m -9 -5 l 9 5 l -9 5`} />
+      <path className="eb-visual-link is-strong" fill="none" d={`M 190 ${Y} H 286 m -9 -5 l 9 5 l -9 5`} />
       {!reducedMotion ? (
-        <g className="eb-visual-packet"><rect x="-16" y="-9" width="32" height="18" rx="3" /><animateMotion dur="3s" repeatCount="indefinite" rotate="auto"><mpath href="#mf-route" /></animateMotion></g>
+        <g className="eb-visual-packet"><rect x="-12" y="-9" width="24" height="18" rx="3" /><animateMotion dur="3.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear" path={`M 76 ${Y} L 304 ${Y}`} /></g>
       ) : (
-        <rect className="eb-visual-packet-static" x={(P1.x + SW.x) / 2 - 16} y={(P1.y + 16 + SW.y - 14) / 2 - 9} width="32" height="18" rx="3" />
+        <rect className="eb-visual-packet-static" x="242" y={Y - 9} width="24" height="18" rx="3" />
       )}
-      <text className="eb-visual-part-label" x="190" y="176" textAnchor="middle">الإطار يحمل MAC الهدف = كرت شبكة PC2</text>
-      <text className="eb-visual-caption-svg" x="190" y="190" textAnchor="middle">‏MAC مرتبط بكرت الشبكة فيبقى ثابتًا · IP يتبع الشبكة فيتغيّر</text>
+      {/* each network card's address stands above its own computer */}
+      <text className="eb-visual-caption-svg" x="6" y="18" textAnchor="start" style={{ fontSize: 13 }}>MAC</text>
+      <text className="eb-visual-token" x="6" y="40" textAnchor="start" style={{ fontSize: 14 }}>{MAC1}</text>
+      <text className="eb-visual-caption-svg" x="374" y="18" textAnchor="end" style={{ fontSize: 13 }}>MAC</text>
+      <text className="eb-visual-token" x="374" y="40" textAnchor="end" style={{ fontSize: 14 }}>{MAC2}</text>
+      {pc(48, "PC1", "المرسِل", false)}
+      {pc(332, "PC2", "المستقبِل", true)}
+      <rect className="eb-visual-switch-box" x="152" y={Y - 26} width="76" height="52" rx="8" />
+      <text className="eb-visual-node-label is-inverse" x="190" y={Y} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 16 }}>Switch</text>
+      {/* what the frame carries, opened up */}
+      <rect className="eb-visual-seg is-v4" x="6" y="132" width="368" height="46" rx="8" />
+      <text className="eb-visual-caption-svg" x="364" y="155" textAnchor="end" dominantBaseline="central" style={{ fontSize: 14 }}>الإطار يحمل MAC الهدف</text>
+      <text className="eb-visual-token" x="16" y="155" textAnchor="start" dominantBaseline="central" style={{ fontSize: 15 }}>{MAC2}</text>
     </svg>
   );
 }

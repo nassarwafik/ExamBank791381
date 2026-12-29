@@ -142,7 +142,7 @@ const m24: ContentModule = {
             },
             {
               id: "m24-l01-p02-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("الأرقام في الأمرين هي أرقام الخطوط: "), L("line console 0"), T(" هو خط الكابل المباشر الوحيد، و "), L("line vty 0 4"), T(" يعني خمسة خطوط للدخول عن بُعد (من 0 إلى 4) تُضبط معًا، ويحتاج أن يكون للجهاز عنوان IP. أما "), L("Enable"), T(" فليس طريقة دخول ثالثة، بل وضع أعلى ننتقل إليه بعد الدخول. الصفحتان التاليتان تكملان أمري الخطوط بكلمة المرور.")],
+              spans: [T("الأرقام في الأمرين هي أرقام الخطوط: "), L("line console 0"), T(" هو خط الكابل المباشر الوحيد، و "), L("line vty 0 4"), T(" يعني خمسة خطوط للدخول عن بُعد (من 0 إلى 4) تُضبط معًا، والدخول عن بُعد يحتاج إلى عنوان IP على الجهاز. أما "), L("Enable"), T(" فليس طريقة دخول ثالثة، بل وضع أعلى ننتقل إليه بعد الدخول. الصفحتان التاليتان تكملان أمري الخطوط بكلمة المرور.")],
             },
             {
               id: "m24-l01-p02-ws", type: "practice-table", origin: "teacher-enrichment", caption: "ورقة عمل: اختر أمر كل طريقة دخول كما في بطاقات الكتاب",
@@ -206,7 +206,7 @@ const m24: ContentModule = {
             },
             {
               id: "m24-l02-p01-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تنبيه",
-              spans: [T("كلمة المرور مع "), L("login"), T(" في الصندوق تخدم "), L("Telnet"), T(". أما "), L("SSH"), T(" فيحتاج إعدادًا إضافيًا: اسم مستخدم وكلمة سر ("), L("username admin secret …"), T(")، واسم مجال ("), L("ip domain-name"), T(")، ومفتاح تشفير ("), L("crypto key generate rsa"), T(")، ثم داخل خطوط "), L("VTY"), T(" الأمران "), L("login local"), T(" و "), L("transport input ssh"), T(". ومن يدخل عن بُعد يحتاج أيضًا إلى "), L("enable secret"), T(" على الجهاز كي يصل إلى وضع الأوامر المتقدّم. في الواقع اختر كلمة مرور أقوى من مثال التدريب.")],
+              spans: [T("كلمة المرور مع "), L("login"), T(" في الصندوق تخدم "), L("Telnet"), T(". أما "), L("SSH"), T(" فيحتاج إعدادًا إضافيًا: اسم مستخدم وكلمة سر ("), L("username admin secret …"), T(")، واسم جهاز غير الاسم الافتراضي ("), L("hostname"), T(")، واسم مجال ("), L("ip domain-name"), T(")، ومفتاح تشفير ("), L("crypto key generate rsa"), T(")، ثم داخل خطوط "), L("VTY"), T(" الأمران "), L("login local"), T(" و "), L("transport input ssh"), T(". ومن يدخل عن بُعد يحتاج أيضًا إلى "), L("enable secret"), T(" على الجهاز كي يصل إلى وضع الأوامر المتقدّم. في الواقع اختر كلمة مرور أقوى من مثال التدريب.")],
             },
             {
               id: "m24-l02-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",

@@ -318,7 +318,7 @@ const m03: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «تذكّر».", "الجهاز الواحد … Access."],
-                  correctFeedback: "صحيح أنها خطأ — Access لجهاز واحد، و Trunk وصلة بين سويتشات.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — Access لجهاز واحد، و Trunk وصلة بين سويتشات.",
                   incorrectFeedback: "افحص صندوق «تذكّر»: «كل منفذ يخدم جهازًا واحدًا (Access) أو يكون وصلة بين سويتشات (Trunk)».",
                   explanation: "العبارة عكست النوعين.",
                 },
@@ -402,7 +402,7 @@ const m03: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص عنوان الرسم.", "«الكابلات لم تتغيّر»."],
-                  correctFeedback: "صحيح أنها خطأ — التقسيم منطقي والكابلات لم تتغيّر.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — التقسيم منطقي والكابلات لم تتغيّر.",
                   incorrectFeedback: "افحص القائمة: «التقسيم يكون افتراضيًا دون تغيير الكابلات».",
                   explanation: "الفائدة: أمان أفضل وتنظيم أسهل وتقليل ازدحام.",
                 },
@@ -476,7 +476,7 @@ const m03: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص بطاقة VLAN 1.", "السطر الصغير تحت البطاقة يتحدّث عن الأمان."],
-                  correctFeedback: "صحيح أنها خطأ — «لا يُفضّل استخدامها للأمان».",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — «لا يُفضّل استخدامها للأمان».",
                   incorrectFeedback: "افحص بطاقة VLAN 1: «الشبكة الافتراضية الموجودة على السويتش عند البداية. لا يُفضّل استخدامها للأمان».",
                   explanation: "كونها موجودة من البداية لا يجعلها الخيار المفضّل.",
                 },
@@ -489,7 +489,7 @@ const m03: ContentModule = {
               visualId: "791381/m03/vlan-access-trunk-terms", motion: true,
               source: src(126),
               title: "مخطط: Access مقابل Trunk",
-              alt: "مخطط يميّز منفذ Access الذي ينتمي إلى VLAN واحدة عن وصلة Trunk التي تحمل أكثر من VLAN عبر كابل واحد بين السويتشات.",
+              alt: "سويتشان بينهما Trunk واحد، وعلى كل سويتش جهاز في VLAN 10 وجهاز في VLAN 20 على منافذ Access؛ كل حركة تصل إلى VLAN نفسها فقط.",
               caption: "‏Access = VLAN واحدة · Trunk = عدة VLAN بين السويتشات.",
             },
           ],
@@ -633,7 +633,7 @@ const m03: ContentModule = {
               visualId: "791381/m03/vlan-example-topology", motion: true,
               source: src(128),
               title: "مخطط: جدول مثال VLAN — أي جهاز في أي VLAN",
-              alt: "مخطط يوزّع أجهزة المثال على شبكاتها: Pc1-ADMIN وPc2-ADMIN في VLAN 10 بعناوين 192.168.10.x، وPc1-GAZ وPc2-GAZ في VLAN 20 بعناوين 192.168.20.x.",
+              alt: "سويتش واحد: Pc1-ADMIN على F0/1 و Pc2-ADMIN على F0/2 في VLAN 10 بعناوين 192.168.10.x، و Pc1-GAZ على F0/11 و Pc2-GAZ على F0/12 في VLAN 20 بعناوين 192.168.20.x. أرقام المنافذ مثال.",
               caption: "‏كل VLAN لها شبكة IP مختلفة في هذا المثال.",
             },
           ],
@@ -768,7 +768,7 @@ const m03: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «تذكّر».", "«الاسم لا يغيّر …»."],
-                  correctFeedback: "صحيح أنها خطأ — الاسم يسهّل الإدارة والمتابعة فقط.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — الاسم يسهّل الإدارة والمتابعة فقط.",
                   incorrectFeedback: "افحص صندوق «تذكّر»: «الاسم لا يغيّر عمل الشبكة، لكنه يسهّل الإدارة والمتابعة».",
                   explanation: "ما يميّز VLAN هو رقمها.",
                 },
@@ -911,7 +911,7 @@ const m03: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص السطر الثالث في القائمة.", "من يحدّد VLAN؟"],
-                  correctFeedback: "صحيح أنها خطأ — الجهاز لا يحتاج أن يعرف رقم VLAN؛ السويتش يحدّدها.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — الجهاز لا يحتاج أن يعرف رقم VLAN؛ السويتش يحدّدها.",
                   incorrectFeedback: "افحص القائمة: «الجهاز لا يحتاج أن يعرف رقم VLAN» و«السويتش هو الذي يحدّد VLAN حسب إعداد المنفذ».",
                   explanation: "الإعداد على المنفذ لا على الجهاز.",
                 },
@@ -1128,7 +1128,7 @@ const m03: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص بطاقة Native VLAN كاملة.", "السطر الصغير تحت البطاقة."],
-                  correctFeedback: "صحيح أنها خطأ — الجزء الأول صحيح، لكن «يُفضّل تغييرها من VLAN 1».",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — الجزء الأول صحيح، لكن «يُفضّل تغييرها من VLAN 1».",
                   incorrectFeedback: "افحص بطاقة Native VLAN: «تمرّ عبر Trunk بدون Tag … يُفضّل تغييرها من VLAN 1».",
                   explanation: "تذكّر من صفحة المصطلحات: VLAN 1 لا يُفضّل استخدامها للأمان.",
                 },

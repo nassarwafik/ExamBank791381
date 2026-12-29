@@ -2,44 +2,39 @@ import type { LearningVisualProps } from "../../types";
 
 /**
  * «الكوابل: UTP و STP» (Book 791381, PDF 62) — the ONLY cables this page teaches are the twisted-pair pair: UTP with
- * NO shield and STP with a metallic shield; the point is protection against external interference. (Coaxial and Fiber
- * are introduced on PDF 63, which already carries the cable-comparison activity, so they are NOT shown here.)
- * Motion TEACHES the distinction: external interference approaches both — it reaches the pair inside UTP, but the
- * STP metallic shield blocks it before it reaches the pair. Reduced motion ⇒ still interference marks outside each
- * cable. Names render LTR.
+ * NO shield and STP with a metallic shield; the point is protection against external interference. (Other cable kinds are
+ * introduced on PDF 63 and are NOT shown here.) Motion TEACHES the distinction: interference comes down on both — it reaches
+ * the wires inside UTP, but the STP metallic shield stops it. Reduced motion ⇒ the same two end states, still.
  */
+const P = 26;   // length of one twist
 export default function UtpVsStp({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const midY = 74;
-  const panel = (ox: number, name: string, ar: string, shielded: boolean) => {
-    const innerX = ox + 30, innerW = 108;               // the twisted pair inside
-    const shieldX = ox + 24, shieldW = 120;             // the metal shield (STP only)
-    const noiseFrom = ox + 172, noiseToUtp = innerX + innerW / 2, noiseToStp = shieldX + shieldW + 6;
+  const panel = (ox: number, name: string, ar: string[], shielded: boolean) => {
+    const cx = ox + 88, y = 128, stop = shielded ? 84 : 116;
+    const wire = (k: number) => `M ${ox + 10} ${y + (k ? 9 : -9)}` + Array.from({ length: 6 }, (_, i) => ` q ${P / 2} ${(i + k) % 2 ? -28 : 28} ${P} 0`).join("");
+    const bolt = <path className="eb-visual-pin" d="M 3 -16 L -8 3 L -1 3 L -4 16 L 8 -4 L 1 -4 Z" />;
     return (
       <g>
-        <text className="eb-visual-row-label" x={ox + 84} y="26" textAnchor="middle" direction="ltr">{name}</text>
-        {/* metal shield (STP only) */}
-        {shielded && <rect className="eb-visual-seg is-v4" x={shieldX} y={midY - 22} width={shieldW} height="44" rx="7" />}
-        {shielded && <text className="eb-visual-part-label" x={ox + 84} y={midY - 28} textAnchor="middle">درع معدني</text>}
-        {/* the twisted pair (two intertwined strands, drawn as two wavy lines) */}
-        {[0, 1].map(k => (
-          <path key={k} className="eb-visual-link is-strong" fill="none"
-            d={`M ${innerX} ${midY + (k ? 6 : -6)} q 13 ${k ? -12 : 12} 27 0 q 13 ${k ? 12 : -12} 27 0 q 13 ${k ? -12 : 12} 27 0 q 13 ${k ? 12 : -12} 27 0`} />
-        ))}
-        {/* external interference marker approaching from the right */}
-        <path id={`nz-${name}`} className="eb-visual-route" d={`M ${noiseFrom} ${midY} L ${shielded ? noiseToStp : noiseToUtp} ${midY}`} />
+        <text className="eb-visual-row-label" x={cx} y="20" textAnchor="middle" style={{ fontSize: 18 }}>{name}</text>
+        <text className="eb-visual-caption-svg" x={cx + 18} y="72" textAnchor="start" style={{ fontSize: 14 }}>تشويش</text>
+        {/* outer plastic jacket, then the metal shield (STP only) */}
+        <rect className="eb-visual-node" x={ox} y={y - 34} width="176" height="68" rx="12" />
+        {shielded && <rect className="eb-visual-node" x={ox + 5} y={y - 29} width="166" height="58" rx="9" strokeDasharray="7 3" style={{ stroke: "var(--eb-primary)", strokeWidth: 5 }} />}
+        {/* the twisted pair (two intertwined wires) */}
+        {[0, 1].map(k => <path key={k} className="eb-visual-link is-strong" fill="none" d={wire(k)} style={{ strokeWidth: 3.5, stroke: k ? "var(--eb-info-tx)" : "var(--eb-success-tx)" }} />)}
+        {/* external interference, and how far it gets */}
+        <line className="eb-visual-divider" x1={cx} y1="32" x2={cx} y2={stop - 12} style={{ stroke: "var(--eb-danger)" }} />
         {!reducedMotion
-          ? <g className="eb-visual-pin"><path d="M0 -7 L4 0 L0 7 L-4 0 Z" /><animateMotion dur="1.9s" repeatCount="indefinite"><mpath href={`#nz-${name}`} /></animateMotion></g>
-          : <g className="eb-visual-pin" transform={`translate(${noiseFrom - 10} ${midY})`}><path d="M0 -7 L4 0 L0 7 L-4 0 Z" /></g>}
-        <text className="eb-visual-part-label" x={ox + 84} y={midY + 40} textAnchor="middle">{ar}</text>
+          ? <g>{bolt}<animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.6;1" calcMode="linear" path={`M ${cx} 46 L ${cx} ${stop}`} /></g>
+          : <g transform={`translate(${cx} ${stop})`}>{bolt}</g>}
+        {ar.map((l, k) => <text key={l} className="eb-visual-caption-svg" x={cx} y={y + 58 + k * 20} textAnchor="middle" style={{ fontSize: 14 }}>{l}</text>)}
       </g>
     );
   };
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 150"
+    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 216"
       role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      {panel(6, "UTP", "بلا درع — التشويش يصل إلى السلكين", false)}
-      {panel(196, "STP", "درع معدني — يصدّ التشويش", true)}
-      <text className="eb-visual-caption-svg" x="190" y="142" textAnchor="middle">الدرع المعدني في STP يزيد المقاومة للتشويش الخارجي</text>
+      {panel(6, "UTP", ["بلا درع:", "التشويش يصل إلى السلكين"], false)}
+      {panel(198, "STP", ["درع معدني:", "يصدّ التشويش قبل السلكين"], true)}
     </svg>
   );
 }

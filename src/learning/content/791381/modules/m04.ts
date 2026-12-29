@@ -78,7 +78,7 @@ const m04: ContentModule = {
               visualId: "791381/m04/inter-switch-trunk-ports", motion: false,
               source: src(146),
               title: "مخطط: منافذ الربط بين السويتشات",
-              alt: "مخطط للسويتشات الستة Sw1-HFA حتى Sw6-HFA مع المنافذ التي ستكون Trunk في كل منها؛ فقط Sw6-HFA يحمل المنفذ G0/0.",
+              alt: "مخطط للسويتشات الستة Sw1-HFA حتى Sw6-HFA مع المنافذ التي ستكون Trunk في كل منها؛ فقط Sw6-HFA يحمل المنفذ G0/0، وهو المنفذ المتجه إلى الراوتر.",
               caption: "‏المنافذ بين السويتشات تكون Trunk · فقط Sw6-HFA يحمل G0/0.",
             },
             {
@@ -232,7 +232,7 @@ const m04: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «تذكّر».", "«على كل سويتش»."],
-                  correctFeedback: "صحيح أنها خطأ — نكتب الأمر على كل سويتش في منافذ الربط.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — نكتب الأمر على كل سويتش في منافذ الربط.",
                   incorrectFeedback: "افحص صندوق «تذكّر»: «نكتب الأمر على كل سويتش في منافذ الربط بين السويتشات».",
                   explanation: "الصفحة التالية تشرح لماذا يجب أن يكون الطرفان Trunk.",
                 },
@@ -275,7 +275,7 @@ const m04: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «قاعدة».", "«متّفقًا من الجهتين»."],
-                  correctFeedback: "صحيح أنها خطأ — لن تمرّ VLAN بينهما.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — لن تمرّ VLAN بينهما.",
                   incorrectFeedback: "افحص صندوق «قاعدة»: «إذا كان أحد الطرفين Trunk والآخر ليس Trunk، لن تمرّ VLAN بينهما».",
                   explanation: "Trunk يجب أن يكون متّفقًا من الجهتين.",
                 },
@@ -357,7 +357,7 @@ const m04: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «تذكّر».", "«إلا إذا وصلته الحزم عبر …»."],
-                  correctFeedback: "صحيح أنها خطأ — لا يعرفها إلا عبر Trunk.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — لا يعرفها إلا عبر Trunk.",
                   incorrectFeedback: "افحص صندوق «تذكّر»: «الراوتر لا يعرف VLAN إلا إذا وصلته الحزم عبر Trunk».",
                   explanation: "رابط الراوتر يحتاج Trunk إذا كان Router on a Stick.",
                 },
@@ -472,7 +472,7 @@ const m04: ContentModule = {
               visualId: "791381/m04/dot1q-tag-frame", motion: true,
               source: src(152),
               title: "مخطط: Dot1Q يضع Tag يحمل رقم VLAN",
-              alt: "مخطط لإطار يُدرَج فيه حقل Tag يحمل رقم VLAN بمعيار Dot1Q، ليميّز عدة VLAN على نفس رابط Trunk.",
+              alt: "الإطار قبل الإضافة: MAC ثم Data، وعلى Trunk: MAC ثم Tag يحمل VLAN 10 ثم Data. حقل Tag بمعيار Dot1Q يميّز عدة VLAN على الرابط نفسه.",
               caption: "‏Dot1Q يضيف Tag يدلّ على VLAN التي تنتمي إليها الحزمة.",
             },
             {
@@ -673,7 +673,7 @@ const m04: ContentModule = {
               visualId: "791381/m04/subinterfaces-vlan30-40", motion: false,
               source: src(155),
               title: "مخطط: واجهات فرعية — VLAN 30 / 40",
-              alt: "مخطط يبيّن الواجهة g0/0 بواجهتين فرعيّتين: g0/0.30 (encapsulation dot1Q 30، البوابة 192.168.30.254) و g0/0.40 (encapsulation dot1Q 40، البوابة 192.168.40.254).",
+              alt: "مخطط يبيّن الواجهة g0/0 بواجهتين فرعيّتين: g0/0.30 (encapsulation dot1Q 30، البوابة 192.168.30.254) و g0/0.40 (encapsulation dot1Q 40، البوابة 192.168.40.254)، ويصل كابل Trunk واحد الراوتر بالسويتش وأجهزة VLAN 30 و VLAN 40.",
               caption: "‏g0/0.30 = بوابة VLAN 30 · g0/0.40 = بوابة VLAN 40 — رقم dot1Q يطابق رقم VLAN.",
             },
             {

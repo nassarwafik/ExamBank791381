@@ -2,50 +2,53 @@ import type { LearningVisualProps } from "../../types";
 
 /**
  * «أمر arp» (Book 791381, PDF 97) — ARP associates an IP address with the MAC address of the device that holds it;
- * `arp -a` lists the IP↔MAC pairs a device has learned on its network. Motion TEACHES the association forming: the
- * device asks "who has this IP?", the neighbour answers with its MAC, and the IP↔MAC pair is recorded. Reduced motion
- * ⇒ a still query marker. Addresses are illustrative examples (not captured command output). Values render LTR.
+ * `arp -a` lists the IP / MAC pairs a device has learned on its network. Motion TEACHES the association forming: the
+ * device asks "who has this IP?", the neighbour answers with its MAC, and the pair stands in the table below. Reduced
+ * motion ⇒ still markers on both arrows. Addresses are illustrative examples (not captured command output).
  */
-const A = { x: 58, y: 56 };
-const B = { x: 322, y: 56 };
+const A = { x: 48, y: 74 };
+const B = { x: 332, y: 74 };
 const IP = "192.168.1.20";
 const MAC = "B4:11:C2:07:9E:31";
 export default function ArpAssociation({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
   const node = (p: { x: number; y: number }, label: string) => (
     <g>
-      <rect className="eb-visual-node" x={p.x - 30} y={p.y - 20} width="60" height="40" rx="8" />
-      <text className="eb-visual-node-label" x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central">{label}</text>
+      <rect className="eb-visual-node" x={p.x - 42} y={p.y - 30} width="84" height="60" rx="8" />
+      <text className="eb-visual-node-label" x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 16 }}>{label}</text>
     </g>
   );
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 176"
+    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 210"
       role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="24" textAnchor="middle" direction="ltr">arp</text>
-      <line className="eb-visual-link is-strong" x1={A.x + 30} y1={A.y - 8} x2={B.x - 30} y2={A.y - 8} />
-      <line className="eb-visual-link is-faint" x1={B.x - 30} y1={A.y + 8} x2={A.x + 30} y2={A.y + 8} />
-      <text className="eb-visual-part-label" x="190" y={A.y - 16} textAnchor="middle">من له هذا الـ IP؟</text>
-      <text className="eb-visual-part-label" x="190" y={A.y + 30} textAnchor="middle">عنوان MAC الخاص بي</text>
-      {node(A, "جهازك")}
-      {node(B, "الجار")}
+      <text className="eb-visual-caption-svg" x="190" y="18" textAnchor="middle" style={{ fontSize: 14 }}>من صاحب هذا العنوان؟</text>
+      <text className="eb-visual-token" x="190" y="38" textAnchor="middle" style={{ fontSize: 14 }}>{IP}</text>
+      <path className="eb-visual-link is-strong" fill="none" d="M 90 56 H 286 m -9 -5 l 9 5 l -9 5" />
+      <path className="eb-visual-link is-strong" fill="none" d="M 290 92 H 94 m 9 -5 l -9 5 l 9 5" />
+      <text className="eb-visual-caption-svg" x="190" y="118" textAnchor="middle" style={{ fontSize: 14 }}>أنا، وهذا عنوان MAC الخاص بي</text>
       {!reducedMotion ? (
         // Sequenced: the "who has this IP?" query travels the FULL leg to the neighbour; the MAC response begins only
-        // when the query animation ENDS (arpQuery.end); the next query waits for the response to end. No overlap, so
-        // the response can never appear before the query is received.
+        // when the query animation ENDS (arpQuery.end); the next query waits for the response to end. A packet is shown
+        // only while it travels, so the response can never appear before the query is received.
         <>
-          <path id="arp-q" className="eb-visual-route" d={`M ${A.x + 30} ${A.y - 8} L ${B.x - 30} ${A.y - 8}`} />
-          <g data-mt="query" className="eb-visual-packet"><rect x="-6" y="-5" width="12" height="10" rx="2" /><animateMotion id="arpQuery" begin="0s;arpReply.end" dur="1.5s"><mpath href="#arp-q" /></animateMotion></g>
-          <path id="arp-r" className="eb-visual-route" d={`M ${B.x - 30} ${A.y + 8} L ${A.x + 30} ${A.y + 8}`} />
-          <g data-mt="reply" className="eb-visual-dot is-response"><circle r="5" /><animateMotion id="arpReply" begin="arpQuery.end" dur="1.5s"><mpath href="#arp-r" /></animateMotion></g>
+          <g data-mt="query" className="eb-visual-packet" opacity="0"><set attributeName="opacity" to="1" begin="0s;arpReply.end" dur="1.5s" /><rect x="-9" y="-7" width="18" height="14" rx="3" /><animateMotion id="arpQuery" begin="0s;arpReply.end" dur="1.5s" path="M 90 56 L 290 56" /></g>
+          <g data-mt="reply" className="eb-visual-dot is-response" opacity="0"><set attributeName="opacity" to="1" begin="arpQuery.end" dur="1.5s" /><circle r="7" /><animateMotion id="arpReply" begin="arpQuery.end" dur="1.5s" path="M 290 92 L 90 92" /></g>
         </>
       ) : (
-        <rect className="eb-visual-packet-static" x={A.x + 40} y={A.y - 13} width="12" height="10" rx="2" />
+        <>
+          <rect className="eb-visual-packet-static" x="150" y="49" width="18" height="14" rx="3" />
+          <circle className="eb-visual-dot is-response" cx="220" cy="92" r="7" />
+        </>
       )}
-      {/* the learned IP ↔ MAC association (what arp -a records) */}
-      <rect className="eb-visual-seg is-v4" x="40" y="112" width="300" height="34" rx="8" />
-      <text className="eb-visual-token" x="120" y="129" textAnchor="middle" dominantBaseline="central" direction="ltr">{IP}</text>
-      <text className="eb-visual-row-label" x="190" y="129" textAnchor="middle" dominantBaseline="central">↔</text>
-      <text className="eb-visual-token" x="266" y="129" textAnchor="middle" dominantBaseline="central" direction="ltr">{MAC}</text>
-      <text className="eb-visual-caption-svg" x="190" y="166" textAnchor="middle">ARP يربط عنوان IP بعنوان MAC · arp -a يعرض ما تعلّمه الجهاز</text>
+      {node(A, "جهازك")}
+      {node(B, "الجار")}
+      {/* the learned IP / MAC association (what arp -a shows) */}
+      <text className="eb-visual-caption-svg" x="372" y="150" textAnchor="end" style={{ fontSize: 13.5 }}>ما تعلّمه جهازك، ويعرضه الأمر arp -a</text>
+      <rect className="eb-visual-seg is-v4" x="6" y="160" width="368" height="44" rx="8" />
+      <line className="eb-visual-link" x1="160" y1="160" x2="160" y2="204" />
+      <text className="eb-visual-caption-svg" x="16" y="182" textAnchor="start" dominantBaseline="central" style={{ fontSize: 13 }}>IP</text>
+      <text className="eb-visual-token" x="40" y="182" textAnchor="start" dominantBaseline="central" style={{ fontSize: 14 }}>{IP}</text>
+      <text className="eb-visual-caption-svg" x="170" y="182" textAnchor="start" dominantBaseline="central" style={{ fontSize: 13 }}>MAC</text>
+      <text className="eb-visual-token" x="208" y="182" textAnchor="start" dominantBaseline="central" style={{ fontSize: 14 }}>{MAC}</text>
     </svg>
   );
 }

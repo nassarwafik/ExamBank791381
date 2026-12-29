@@ -675,7 +675,7 @@ const m12: ContentModule = {
               visualId: "791381/m12/message-structure", motion: true,
               source: src(73),
               title: "مخطط: مبنى رسالة Unicast",
-              alt: "إطار رسالة يبيّن حقول MAC الهدف وMAC المصدر وIP الهدف وIP المصدر ثم البيانات في مثال PC1 إلى PC2.",
+              alt: "رسالة Unicast من PC1 إلى PC2 بحقولها بالترتيب: MAC الهدف ثم MAC المصدر ثم IP المصدر ثم IP الهدف ثم البيانات.",
               caption: "العناوين تُكتب في الترويسة قبل البيانات، فتصل الرسالة إلى الجهاز الصحيح.",
             },
           ],
