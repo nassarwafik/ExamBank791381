@@ -226,7 +226,7 @@ function ReaderBody({ header, body, ctx }: { header: ReaderPageHeader; body: Rea
  * which remounts the questions empty. The score is this screen's state only: nothing is stored or sent from here (each
  * exercise talks to the study host itself, and the server decides any point).
  */
-const HINTED_INTRO = "أجب عن كل سؤال. إذا أخطأت، يظهر لك ما تفحصه، ثم تلميح أوّل وتلميح ثانٍ لتحاول من جديد. ويظهر الشرح بعد الإجابة الصحيحة.";
+const HINTED_INTRO = "أجب عن كل سؤال. إذا أخطأت، يظهر لك تلميح لتحاول من جديد. ويظهر الشرح بعد الإجابة الصحيحة.";
 function UnitPracticeBody({ page, ctx }: { page: ContentPage; ctx: ActivityRenderContext }) {
   const questionIds = page.blocks.filter(b => b.type === "practice").map(b => b.id);
   // Phase 8A: the Exam Library trainings of the unit (metadata-only cards) sit in their own section after the score — they
