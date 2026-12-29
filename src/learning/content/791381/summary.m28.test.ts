@@ -232,11 +232,11 @@ describe("Final summary — pedagogy, provenance, direction", () => {
     expect(first.type === "text" && first.origin === "book" && first.spans.map(sp => sp.text).join("")).toBe("الحمد لله الذي وفّقنا وأعاننا على إتمام هذا الكتاب.");
     expect(JSON.stringify(byPdf(263).blocks)).not.toContain("فالحمد");
   });
-  it("counts: 33 pages, 41 practices (21 MC / 6 TF / 14 shortInput / 0 fillBlank), 16 worksheets, 10 simulations, 9 code, 37 tables, 24 visual-enrichment blocks (Batch 9 after controlled sync), 93 book blocks, 125 enrichment, 218 blocks; every worksheet key is one of its options", () => {
+  it("counts: 33 pages, 41 practices (21 MC / 6 TF / 14 shortInput / 0 fillBlank), 16 worksheets, 10 simulations, 9 code, 37 tables, 24 visual-enrichment blocks (Batch 9 after controlled sync), 93 book blocks, 133 enrichment (125 + the 8 correction callouts of NET1), 226 blocks; every worksheet key is one of its options", () => {
     expect([pages.length, count(m28, b => b.type === "practice"), count(m28, b => b.type === "practice-table"), count(m28, b => b.type === "simulation"), count(m28, b => b.type === "code"), count(m28, b => b.type === "table")]).toEqual([33, 41, 16, 10, 9, 37]);
     expect(["multipleChoice", "trueFalse", "shortInput", "fillBlank"].map(k => count(m28, b => b.type === "practice" && b.question.kind === k))).toEqual([21, 6, 14, 0]);
     expect(count(m28, b => b.type === "visual")).toBe(24);
-    expect([count(m28, b => b.origin === "book"), count(m28, b => b.origin === "teacher-enrichment"), count(m28, () => true)]).toEqual([93, 125, 218]);
+    expect([count(m28, b => b.origin === "book"), count(m28, b => b.origin === "teacher-enrichment"), count(m28, () => true)]).toEqual([93, 133, 226]);
     for (const b of allBlocks) if (b.type === "practice-table") {
       let selects = 0;
       for (const row of b.rows) for (const cell of row) if (typeof cell !== "string") { selects++; expect(sel(cell).options, b.id).toContain(sel(cell).key); expect(new Set(sel(cell).options).size, b.id).toBe(sel(cell).options.length); }
@@ -298,13 +298,13 @@ describe("Final summary — the ten REAL book CLI exercises (simulation / cli-te
   });
   it("PDF 246 task: the book's range + trunk lines + native vlan 99 complete it; without the native VLAN, with edges-only ports, or with the wrong allowed list it stays open (exactly those goals unmet)", () => {
     const t = exOf("m28-l04-p02-sim");
-    expect(t.goals!.map(g => g.id)).toEqual(["g-vlan", "g-f1", "g-f2", "g-f3", "g-f4", "g-f5", "g-f6", "g-f7", "g-f8", "g-f9", "g-f10", "g-trunk", "g-allowed", "g-native"]);
+    expect(t.goals!.map(g => g.id)).toEqual(["g-vlan", "g-f1", "g-f2", "g-f3", "g-f4", "g-f5", "g-f6", "g-f7", "g-f8", "g-f9", "g-f10", "g-mode1", "g-mode10", "g-trunk", "g-allowed", "g-native"]);
     const book = ["vlan 10", "name SALES", "exit", "interface range fa0/1-10", "switchport mode access", "switchport access vlan 10", "exit", "interface fa0/24", "switchport mode trunk", "switchport trunk allowed vlan 10,20,30"];
     const noNative = drive(t, ...book);
     expect([noNative.completed, goalStatus(t, noNative.state).filter(g => !g.met).map(g => g.id)]).toEqual([false, ["g-native"]]);
     const done = submitCommand(t, noNative, "switchport trunk native vlan 99");
     expect([done.completed, last(done).feedback, done.state.interfaces["f0/24"].nativeVlan]).toEqual([true, t.completion, 99]);
-    const edges = drive(t, "vlan 10", "exit", "interface fa0/1", "switchport access vlan 10", "exit", "interface fa0/10", "switchport access vlan 10", "exit", "interface fa0/24", "switchport mode trunk", "switchport trunk allowed vlan 10,20,30", "switchport trunk native vlan 99");
+    const edges = drive(t, "vlan 10", "exit", "interface fa0/1", "switchport mode access", "switchport access vlan 10", "exit", "interface fa0/10", "switchport mode access", "switchport access vlan 10", "exit", "interface fa0/24", "switchport mode trunk", "switchport trunk allowed vlan 10,20,30", "switchport trunk native vlan 99");
     expect([edges.completed, goalStatus(t, edges.state).filter(g => !g.met).map(g => g.id)]).toEqual([false, ["g-f2", "g-f3", "g-f4", "g-f5", "g-f6", "g-f7", "g-f8", "g-f9"]]);
     const wrongList = drive(t, ...book.slice(0, -1), "switchport trunk allowed vlan 10,20", "switchport trunk native vlan 99");
     expect(goalStatus(t, wrongList.state).filter(g => !g.met).map(g => g.id)).toEqual(["g-allowed"]);

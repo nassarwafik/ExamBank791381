@@ -86,7 +86,7 @@ const m11: ContentModule = {
             },
             {
               id: "m11-l01-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("«زوج ملتوي» يعني أسلاكًا نحاسية ملفوفة معًا داخل الكابل. في مستوى هذه الوحدة، الفرق الذي نركّز عليه بين "), L("UTP"), T(" و "), L("STP"), T(" هو وجود طبقة الحماية المعدنية: بدونها الكابل أرخص، ومعها يصدّ التشويش الخارجي أفضل.")],
+              spans: [T("«زوج ملتوٍ» (ويسمّى أيضًا «الزوج المجدول») يعني سلكين نحاسيين ملفوفين معًا داخل الكابل، واللفّ يقلّل التشويش. في مستوى هذه الوحدة، الفرق الذي نركّز عليه بين "), L("UTP"), T(" و "), L("STP"), T(" هو وجود طبقة الحماية المعدنية: بدونها الكابل أرخص، ومعها يصدّ التشويش الخارجي أفضل.")],
             },
             {
               id: "m11-l01-p01-ex1", type: "example", origin: "teacher-enrichment", mode: "solved",
@@ -107,7 +107,7 @@ const m11: ContentModule = {
                 answer: true,
                 feedback: {
                   hints: ["افحص بطاقة STP: ما الذي يُضاف فوق الغلاف؟", "الحرف S في STP يدلّ على الحماية (Shielded)."],
-                  correctFeedback: "صحيح — STP = زوج ملتوي محمي بطبقة معدنية.",
+                  correctFeedback: "صحيح — STP = زوج ملتوٍ محمي بطبقة معدنية.",
                   incorrectFeedback: "افحص البطاقتين: أيهما يذكر «طبقة حماية معدنية»؟ ليس UTP.",
                   explanation: "STP: غلاف + طبقة حماية معدنية تصدّ التشويش الخارجي.",
                 },
@@ -122,7 +122,7 @@ const m11: ContentModule = {
                   hints: ["أي بطاقة تقول «غلاف بلاستيكي فقط»؟", "الحرف U يدلّ على غير محمي (Unshielded)."],
                   correctFeedback: "أحسنت — UTP بلا حماية، لذلك هو أرخص وأشيع.",
                   incorrectFeedback: "افحص كلمة «غير محمي» في البطاقات: الكابل غير المحمي هو الأرخص.",
-                  explanation: "UTP: زوج ملتوي غير محمي، شائع ورخيص. STP: محمي، أفضل ضد التشويش.",
+                  explanation: "UTP: زوج ملتوٍ غير محمي، شائع ورخيص. STP: محمي، أفضل ضد التشويش.",
                 },
               },
             },
@@ -158,6 +158,10 @@ const m11: ContentModule = {
               spans: [T("الألياف البصرية تستعمل الضوء لنقل البيانات، لذلك سرعتها عالية جدًا.")],
             },
             {
+              id: "m11-l01-p02-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "تصحيح",
+              spans: [T("السبب ليس أن الضوء يسير أسرع، بل أن الليف ينقل كمية بيانات أكبر بكثير في الثانية، ولا يضعف الضوء فيه إلا قليلًا مع المسافة، ولا يتأثر بالتشويش الكهربائي.")],
+            },
+            {
               // ENRICHMENT — interactive-diagram / cable-comparison / v1: placed here because all FOUR cables are now
               // introduced (PDF 62 + 63). The scenarios are teacher-enrichment; the traits are the book's own.
               id: "m11-l01-p02-chooser", type: "interactive-diagram", origin: "teacher-enrichment",
@@ -166,11 +170,11 @@ const m11: ContentModule = {
               description: "اضغط على كل كابل لتقرأ صفاته كما وردت في الصفحة، ثم اختر سيناريو وحدّد الكابل الأنسب له.",
               source: src(63, 63),
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "UTP: زوج ملتوي غير محمي، شائع ورخيص. STP: زوج ملتوي محمي بطبقة معدنية، أفضل ضد التشويش. Fiber Optic: لبّ زجاجي ينقل الضوء، سرعة عالية جدًا ومسافات طويلة. Coaxial: موصّل نحاسي في المنتصف، يُستعمل في التلفزيون والإنترنت عبر الكابل. القاعدة: كلما زادت الحماية والجودة، كان الكابل أفضل ضد التشويش وفقدان البيانات." },
+              fallback: { text: "UTP: زوج ملتوٍ غير محمي، شائع ورخيص. STP: زوج ملتوٍ محمي بطبقة معدنية، أفضل ضد التشويش. Fiber Optic: لبّ زجاجي ينقل الضوء، سرعة عالية جدًا ومسافات طويلة. Coaxial: موصّل نحاسي في المنتصف، يُستعمل في التلفزيون والإنترنت عبر الكابل. القاعدة: كلما زادت الحماية والجودة، كان الكابل أفضل ضد التشويش وفقدان البيانات." },
               config: {
                 cables: [
-                  { id: "utp", name: "UTP", title: "زوج ملتوي غير محمي", traits: ["غلاف بلاستيكي فقط، بدون طبقة حماية", "أرخص وأشيع"], shield: false, kind: "pair" },
-                  { id: "stp", name: "STP", title: "زوج ملتوي محمي", traits: ["غلاف + طبقة حماية معدنية", "الحماية تصدّ التشويش الخارجي"], shield: true, kind: "pair" },
+                  { id: "utp", name: "UTP", title: "زوج ملتوٍ غير محمي", traits: ["غلاف بلاستيكي فقط، بدون طبقة حماية", "أرخص وأشيع"], shield: false, kind: "pair" },
+                  { id: "stp", name: "STP", title: "زوج ملتوٍ محمي", traits: ["غلاف + طبقة حماية معدنية", "الحماية تصدّ التشويش الخارجي"], shield: true, kind: "pair" },
                   { id: "fiber", name: "Fiber Optic", title: "ألياف بصرية", traits: ["لبّ زجاجي ينقل الضوء", "سرعة عالية جدًا ومسافات طويلة"], shield: false, kind: "fiber" },
                   { id: "coaxial", name: "Coaxial", title: "كابل محوري", traits: ["موصّل نحاسي في المنتصف", "يُستعمل في التلفزيون والإنترنت عبر الكابل"], shield: false, kind: "coaxial" },
                 ],
@@ -191,9 +195,9 @@ const m11: ContentModule = {
               columnDirs: ["rtl", "ltr"],
               rows: [
                 ["لبّ زجاجي ينقل الضوء، سرعة عالية جدًا ومسافات طويلة.", CABLE("Fiber Optic")],
-                ["زوج ملتوي غير محمي، شائع ورخيص.", CABLE("UTP")],
+                ["زوج ملتوٍ غير محمي، شائع ورخيص.", CABLE("UTP")],
                 ["موصّل نحاسي في المنتصف، يُستعمل في التلفزيون.", CABLE("Coaxial")],
-                ["زوج ملتوي محمي بطبقة معدنية، أفضل ضد التشويش.", CABLE("STP")],
+                ["زوج ملتوٍ محمي بطبقة معدنية، أفضل ضد التشويش.", CABLE("STP")],
               ],
             },
             {
@@ -203,7 +207,7 @@ const m11: ContentModule = {
                 options: [opt("m11-l01-p02-q1-a", "UTP"), opt("m11-l01-p02-q1-b", "Coaxial"), opt("m11-l01-p02-q1-c", "Fiber Optic", true)],
                 feedback: {
                   hints: ["أي بطاقة تذكر «لبّ زجاجي»؟", "الضوء يمرّ في الزجاج."],
-                  correctFeedback: "أحسنت — الألياف البصرية تستعمل الضوء، لذلك سرعتها عالية جدًا.",
+                  correctFeedback: "أحسنت — الألياف البصرية تنقل البيانات بالضوء داخل لبّ زجاجي.",
                   incorrectFeedback: "افحص بطاقة كل كابل: النحاس ينقل الكهرباء، والزجاج ينقل الضوء.",
                   explanation: "Fiber Optic: لبّ زجاجي ينقل الضوء — سرعة عالية جدًا ومسافات طويلة.",
                 },
@@ -217,7 +221,7 @@ const m11: ContentModule = {
                 feedback: {
                   hints: ["كلمة «محوري» تعني موصّلًا واحدًا في المحور (المنتصف).", "الكابل الذي يصل التلفزيون."],
                   correctFeedback: "أحسنت — Coaxial كابل محوري بموصّل نحاسي في المنتصف.",
-                  incorrectFeedback: "افحص العبارة «موصّل نحاسي في المنتصف»: ليست في STP (زوج ملتوي) ولا في الألياف (زجاج).",
+                  incorrectFeedback: "افحص العبارة «موصّل نحاسي في المنتصف»: ليست في STP (زوج ملتوٍ) ولا في الألياف (زجاج).",
                   explanation: "Coaxial: موصّل نحاسي في المنتصف، يُستعمل في التلفزيون والإنترنت عبر الكابل.",
                 },
               },
@@ -379,8 +383,16 @@ const m11: ContentModule = {
               ],
             },
             {
+              id: "m11-l02-p02-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [T("«توجيه البيانات» هنا تعني أن "), L("Switch"), T(" يرسلها إلى المنفذ الصحيح داخل الشبكة. أما «التوجيه» كمصطلح ("), L("Routing"), T(") فهو عمل الراوتر: اختيار الطريق بين الشبكات.")],
+            },
+            {
               id: "m11-l02-p02-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [T("عنوان "), L("IP"), T(" قد يتغيّر، لكن "), L("MAC"), T(" غالبًا ثابت لأنه مرتبط بكرت الشبكة نفسه.")],
+            },
+            {
+              id: "m11-l02-p02-n02", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [T("للامتحان: "), L("MAC"), T(" غالبًا ثابت. في الواقع اليوم: الهواتف الحديثة تستعمل عادةً عنوان "), L("MAC"), T(" عشوائيًا لكل شبكة "), L("Wi-Fi"), T(" لحماية الخصوصية، ويمكن تغيير العنوان ببرنامج. لذلك منع الأجهزة بحسب "), L("MAC"), T(" وحده حماية ضعيفة.")],
             },
             {
               id: "m11-l02-p02-ex1", type: "example", origin: "teacher-enrichment", mode: "solved",
@@ -446,7 +458,7 @@ const m11: ContentModule = {
                   hints: ["أي كابل يجمع «سرعة عالية جدًا» و«مسافات طويلة»؟", "الكابل الذي ينقل الضوء."],
                   correctFeedback: "أحسنت — الألياف البصرية: سرعة عالية جدًا ومسافات طويلة.",
                   incorrectFeedback: "افحص الشرطين معًا: سرعة عالية جدًا + مسافة طويلة؛ أي بطاقة تذكرهما؟",
-                  explanation: "Fiber Optic ينقل الضوء، لذلك سرعته عالية جدًا ويصلح للمسافات الطويلة.",
+                  explanation: "Fiber Optic ينقل بيانات كثيرة جدًا في الثانية، ولا تضعف الإشارة فيه إلا قليلًا مع المسافة.",
                 },
               },
             },

@@ -74,7 +74,7 @@ const m19: ContentModule = {
             },
             {
               id: "m19-l01-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("في القسم السابق عرّفت "), L("VLAN"), T(" على سويتش واحد بالأوامر. عندما يكون في الشبكة عدة سويتشات، يوفّر "), L("VTP"), T(" كتابة التعريفات نفسها على كل سويتش: سويتش واحد ("), L("Server"), T(") يعرّفها ويرسلها، والباقي ("), L("Clients"), T(") يستقبلها. كلمة "), L("Trunk"), T(" هنا هي الوصلة التي عرفتها بين السويتشات، والتي تمرّ عبرها هذه التحديثات.")],
+              spans: [T("في القسم السابق عرّفت "), L("VLAN"), T(" على سويتش واحد بالأوامر. عندما يكون في الشبكة عدة سويتشات، يُغنينا "), L("VTP"), T(" عن كتابة التعريفات نفسها على كل سويتش: سويتش واحد ("), L("Server"), T(") يعرّفها ويرسلها، والباقي ("), L("Clients"), T(") يستقبلها. كلمة "), L("Trunk"), T(" هنا هي الوصلة التي عرفتها بين السويتشات، وتحديثات "), L("VTP"), T(" تنتقل عبرها فقط: إذا كانت الوصلة بين السويتشين "), L("Access"), T(" فلن تصل التحديثات.")],
             },
             {
               id: "m19-l01-p01-q1", type: "practice", origin: "teacher-enrichment",
@@ -98,7 +98,7 @@ const m19: ContentModule = {
                   hints: ["افحص صندوق «اختصار».", "افحص الصندوق الأول."],
                   correctFeedback: "صحيح — VTP = VLAN Trunking Protocol.",
                   incorrectFeedback: "افحص صندوق «اختصار»: «VTP = VLAN Trunking Protocol»، والصندوق الأول: «بروتوكول من Cisco لإدارة VLAN على عدة سويتشات».",
-                  explanation: "يعمل غالبًا عبر وصلات Trunk.",
+                  explanation: "تنتقل تحديثاته عبر وصلات Trunk.",
                 },
               },
             },
@@ -205,7 +205,7 @@ const m19: ContentModule = {
             },
             {
               id: "m19-l02-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("الأوامر الثلاثة الأولى تُكتب على سويتش السيرفر، والأمر الرابع على كل سويتش عميل. "), L("HFA"), T(" و "), L("123"), T(" هما اسم المجال وكلمة المرور في مثال الكتاب؛ المهم أن يُكتب الاسم وكلمة المرور نفسهما على كل السويتشات في المجال، كما يقول صندوق «انتبه».")],
+              spans: [T("لا تكتب الأوامر الأربعة على سويتش واحد. على السيرفر نكتب "), L("vtp mode server"), T(" ثم "), L("vtp domain HFA"), T(" ثم "), L("vtp password 123"), T(". وعلى كل سويتش عميل نكتب "), L("vtp mode client"), T(" ومعه "), L("vtp domain HFA"), T(" و "), L("vtp password 123"), T(" نفسيهما. "), L("HFA"), T(" و "), L("123"), T(" هما اسم المجال وكلمة المرور في مثال الكتاب؛ المهم أن يُكتب الاسم وكلمة المرور نفسهما على كل السويتشات في المجال، كما يقول صندوق «انتبه».")],
             },
             {
               id: "m19-l02-p01-match", type: "practice-table", origin: "teacher-enrichment",
@@ -276,13 +276,13 @@ const m19: ContentModule = {
             {
               id: "m19-l02-p02-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "trueFalse", prompt: "في شبكة VTP نضبط كل السويتشات كـ Server حتى تصبح VLAN موحّدة.",
+                kind: "trueFalse", prompt: "حسب خطوات الكتاب، نضبط كل السويتشات في شبكة VTP كـ Server.",
                 answer: false,
                 feedback: {
                   hints: ["افحص السطر الثالث في القائمة.", "«ما عدا السيرفر»."],
                   correctFeedback: "صحيح أنها خطأ — سيرفر واحد، والباقي Client.",
                   incorrectFeedback: "افحص القائمة: «نضبط كل سويتش كـ Client ما عدا السيرفر».",
-                  explanation: "التوحيد يأتي من كون الكل داخل نفس Domain.",
+                  explanation: "تقنيًا يمكن أن يكون في المجال أكثر من Server، لكن سيرفرًا واحدًا أسهل وأأمن في الإدارة.",
                 },
               },
             },
@@ -313,8 +313,12 @@ const m19: ContentModule = {
               spans: [T("إذا كان "), L("VTP"), T(" صحيحًا، ستظهر "), L("VLAN"), T(" على العملاء تلقائيًا.")],
             },
             {
+              id: "m19-l02-p03-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تنبيه",
+              spans: [L("VTP"), T(" ينقل رقم "), L("VLAN"), T(" واسمها فقط. ربط المنافذ بالأمر "), L("switchport access vlan"), T(" نكتبه على كل سويتش بنفسه. قبل وصل سويتش مستعمل بالشبكة افحص رقم المراجعة بالأمر "), L("show vtp status"), T(": سويتش في المجال نفسه برقم أعلى قد يمحو شبكات "), L("VLAN"), T(" الموجودة. لهذا السبب تتجنّب شبكات كثيرة اليوم استعمال "), L("VTP"), T(".")],
+            },
+            {
               id: "m19-l02-p03-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("الترتيب الكامل: إعداد "), L("VTP"), T(" على السيرفر والعملاء أولًا، ثم تعريف "), L("VLAN"), T(" على السيرفر بالأوامر التي تعرفها ("), L("vlan 10"), T(" ثم "), L("name"), T("). إذا لم تظهر "), L("VLAN"), T(" على العملاء، فالسبب الذي يذكره الكتاب هو اختلاف "), L("Domain"), T(" أو "), L("Password"), T(".")],
+              spans: [T("الترتيب الكامل: إعداد "), L("VTP"), T(" على السيرفر والعملاء أولًا، ثم تعريف "), L("VLAN"), T(" على السيرفر بالأوامر التي تعرفها ("), L("vlan 10"), T(" ثم "), L("name"), T("). إذا لم تظهر "), L("VLAN"), T(" على العملاء، فالسبب الذي يذكره الكتاب هو اختلاف "), L("Domain"), T(" أو "), L("Password"), T(". وافحص أيضًا أن الوصلة بين السويتشين "), L("Trunk"), T(".")],
             },
             {
               id: "m19-l02-p03-q1", type: "practice", origin: "teacher-enrichment",

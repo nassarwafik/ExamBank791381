@@ -132,12 +132,12 @@ const m26: ContentModule = {
             },
             {
               id: "m26-l01-p02-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [L("Packet Switching"), T(" يعني تقطيع البيانات إلى وحدات صغيرة تُرسل كلٌّ منها عبر الشبكة على حدة — الفكرة نفسها التي رأيتها في تجزئة البيانات؛ "), L("Frame Relay"), T(" يسمّي هذه الوحدات "), L("Frames"), T(".")],
+              spans: [L("Packet Switching"), T(" يعني تقطيع البيانات إلى وحدات صغيرة تُرسل كلٌّ منها عبر الشبكة على حدة — الفكرة نفسها التي رأيتها في تجزئة البيانات؛ "), L("Frame Relay"), T(" يسمّي هذه الوحدات "), L("Frames"), T(". للامتحان: اعرف وصف التقنيتين كما في البطاقات. في الواقع اليوم خرجتا تقريبًا من الاستعمال.")],
             },
             {
               id: "m26-l01-p02-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "multipleChoice", prompt: "أي تقنية ينقل صوتًا وفيديو وبيانات معًا بحسب الكتاب؟",
+                kind: "multipleChoice", prompt: "أي تقنية تنقل صوتًا وفيديو وبيانات معًا بحسب الكتاب؟",
                 options: [opt("m26-l01-p02-q1-a", "ATM", true), opt("m26-l01-p02-q1-b", "Frame Relay"), opt("m26-l01-p02-q1-c", "VLAN")],
                 feedback: {
                   hints: ["البطاقة الثانية.", "ثلاثة أحرف."],
@@ -179,6 +179,10 @@ const m26: ContentModule = {
                 { id: "m26-l01-p03-c1", term: "HDLC", text: [T("بروتوكول لربط الأجهزة عبر خطوط "), L("WAN"), T(".")] },
                 { id: "m26-l01-p03-c2", term: "Metro Ethernet", text: [T("ربط مواقع متعددة داخل مدينة. يمتاز بالسرعة والاستقرار وسهولة التوسعة.")] },
               ],
+            },
+            {
+              id: "m26-l01-p03-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تصحيح",
+              spans: [T("كلمة «أحدث» تنطبق على "), L("Metro Ethernet"), T(" فقط. "), L("HDLC"), T(" بروتوكول قديم من الطبقة الثانية، يعمل على الخطوط التسلسلية ("), L("Serial"), T(") بين راوترين، وهو الإعداد الافتراضي عليها في راوترات "), L("Cisco"), T(". في الواقع اليوم تربط الشركات فروعها غالبًا بالألياف عبر "), L("Metro Ethernet"), T(" أو "), L("MPLS"), T("، أو عبر "), L("VPN"), T(" فوق الإنترنت.")],
             },
             {
               id: "m26-l01-p03-common", type: "callout", origin: "book", kind: "tip", title: "شائع",

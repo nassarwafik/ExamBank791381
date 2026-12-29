@@ -164,13 +164,13 @@ const m18: ContentModule = {
             {
               id: "m18-l01-p02-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "multipleChoice", prompt: "أي وحدة تحتوي فحص الأخطاء حسب الكتاب؟",
+                kind: "multipleChoice", prompt: "أي وحدة تحمل عنواني MAC وفي نهايتها حقل لفحص الأخطاء؟",
                 options: [opt("m18-l01-p02-q1-a", "Frame", true), opt("m18-l01-p02-q1-b", "Segment"), opt("m18-l01-p02-q1-c", "Packet")],
                 feedback: {
-                  hints: ["افحص البطاقة التي فيها MAC.", "طبقة ربط البيانات «تساعد في كشف أخطاء الإرسال»."],
+                  hints: ["افحص البطاقات الثلاث وابحث عن عنوان MAC.", "طبقة ربط البيانات «تساعد في كشف أخطاء الإرسال»."],
                   correctFeedback: "أحسنت — Frame: MAC المصدر والهدف وفحص الأخطاء.",
                   incorrectFeedback: "افحص بطاقة Frame: «يحتوي MAC المصدر والهدف وفحص الأخطاء».",
-                  explanation: "Segment: منافذ وتحكّم. Packet: IP وتوجيه. Frame: MAC وفحص.",
+                  explanation: "Segment: منافذ وتحكّم. Packet: IP وتوجيه. Frame: MAC وفحص. في Segment و Packet يوجد أيضًا رقم للفحص (Checksum)، لكن حقل الفحص في النهاية خاص بـ Frame.",
                 },
               },
             },
@@ -180,7 +180,7 @@ const m18: ContentModule = {
               id: "m18-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
               visualId: "791381/m18/pdu-anatomy", motion: true,
               source: src(117),
-              title: "مخطط: مبنى Segment و Packet و Frame",
+              title: "مخطط: بنية Segment و Packet و Frame",
               alt: "مخطط يبيّن حقول كل وحدة: Segment فيه المنافذ والتحكّم، Packet يضيف عناوين IP حول Segment، وFrame يضيف عناوين MAC وفحص الأخطاء حول Packet.",
               caption: "‏Packet يغلّف Segment · Frame يغلّف Packet ويضيف فحص الأخطاء.",
             },
@@ -219,7 +219,7 @@ const m18: ContentModule = {
             },
             {
               id: "m18-l02-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("هذا هو معنى «موثوق» الذي قرأته عن "), L("TCP"), T(" في قسم نماذج الاتصال: قبل أي بيانات، طلبٌ من الأول، موافقةٌ وردٌّ من الثاني، ثم تأكيدٌ من الأول. الرسالة الثانية اسمها "), L("SYN-ACK"), T(" لأنها موافقة وردّ معًا.")],
+              spans: [T("المصافحة هي مرحلة فتح الاتصال فقط: طلبٌ من الأول، موافقةٌ وردٌّ من الثاني، ثم تأكيدٌ من الأول. الرسالة الثانية اسمها "), L("SYN-ACK"), T(" لأنها تجمع أمرين: "), L("ACK"), T(" تؤكّد وصول طلب الجهاز الأول، و "), L("SYN"), T(" تطلب بدء الاتصال من جهة الجهاز الثاني أيضًا، لذلك يلزم "), L("ACK"), T(" أخير من الأول. أما «موثوق» الذي قرأته عن "), L("TCP"), T(" في قسم نماذج الاتصال فمعناه أن المستقبِل يؤكّد ما وصله، وأن المرسِل يعيد إرسال ما ضاع، وأن البيانات تُرتَّب كما أُرسلت.")],
             },
             {
               // ENRICHMENT — interactive-diagram / tcp-handshake / v1: placed after the book's idea, the three steps and
@@ -258,13 +258,13 @@ const m18: ContentModule = {
             {
               id: "m18-l02-p01-q2", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "shortInput", prompt: "كم خطوة في المصافحة الثلاثية قبل تبادل البيانات؟ (اكتب الرقم)",
-                answer: "3",
+                kind: "shortInput", prompt: "اكتب اسم الرسالة التي يرسلها الجهاز الأول في الخطوة الأخيرة قبل أن يبدأ تبادل البيانات (بالأحرف اللاتينية).",
+                answer: "ACK",
                 feedback: {
-                  hints: ["افحص صندوق «الفكرة».", "الاسم نفسه يقول العدد."],
-                  correctFeedback: "صحيح — 3 خطوات.",
-                  incorrectFeedback: "افحص صندوق «الفكرة»: «عملية من … خطوات لإنشاء اتصال موثوق».",
-                  explanation: "SYN، SYN-ACK، ACK.",
+                  hints: ["افحص الخطوة الأخيرة في القائمة المرقّمة.", "الجهاز الأول «يؤكّد»."],
+                  correctFeedback: "صحيح — ACK.",
+                  incorrectFeedback: "افحص الخطوة الأخيرة: «الجهاز الأول يؤكّد، ثم يبدأ تبادل البيانات».",
+                  explanation: "الترتيب: SYN ثم SYN-ACK ثم ACK.",
                 },
               },
             },
@@ -317,7 +317,7 @@ const m18: ContentModule = {
             },
             {
               id: "m18-l03-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("رموز QR موجودة في الكتاب المطبوع. يمكن فتح التدريبات 13–18 من داخل المنصة عندما يصبح الجزء المرتبط بكل تدريب متاحًا، ثم راجع القسم من خلال المراجعة الختامية التالية.")],
+              spans: [T("القسم التالي في المنصة مادة جديدة: كتابة الأوامر في السويتش؛ أما المشاريع العملية فتأتي لاحقًا. رموز QR موجودة في الكتاب المطبوع. يمكن فتح التدريبات 13–18 من داخل المنصة عندما يصبح الجزء المرتبط بكل تدريب متاحًا، ثم راجع القسم من خلال المراجعة الختامية التالية.")],
             },
             // ── Learning Practice (Reader position 110): the platform's T13–T18, grouped as the book groups them.
             // Metadata only — the host / API decide availability and disclose the library title.
@@ -365,9 +365,9 @@ const m18: ContentModule = {
               id: "m18-l03-p01-r3", type: "practice", origin: "teacher-enrichment",
               question: {
                 kind: "multipleChoice", prompt: "سؤال بأسلوب الامتحان: لماذا يحتاج TCP إلى مصافحة ثلاثية قبل تبادل البيانات؟",
-                options: [opt("m18-l03-p01-r3-a", "ليتأكّد الطرفان أن الاتصال جاهز قبل إرسال البيانات الفعلية — وهذا معنى الاتصال الموثوق", true), opt("m18-l03-p01-r3-b", "لتسريع الإرسال كما في UDP"), opt("m18-l03-p01-r3-c", "لتوزيع عناوين IP")],
+                options: [opt("m18-l03-p01-r3-a", "ليتأكّد الطرفان أن الاتصال جاهز في الاتجاهين قبل إرسال البيانات الفعلية", true), opt("m18-l03-p01-r3-b", "لتسريع الإرسال كما في UDP"), opt("m18-l03-p01-r3-c", "لتوزيع عناوين IP")],
                 feedback: {
-                  hints: ["افحص صندوق «الخلاصة» في صفحة المصافحة.", "TCP موثوق، لا سريع."],
+                  hints: ["افحص صندوق «الخلاصة» في صفحة المصافحة.", "ماذا يجب أن يحدث قبل أول بيانات؟"],
                   correctFeedback: "أحسنت — المصافحة تضمن أن الاتصال جاهز قبل البيانات.",
                   incorrectFeedback: "افحص صندوق «الفكرة» و«الخلاصة»: «عملية من 3 خطوات لإنشاء اتصال موثوق قبل تبادل أي بيانات».",
                   explanation: "SYN ثم SYN-ACK ثم ACK، ثم البيانات.",

@@ -291,14 +291,14 @@ const m01: ContentModule = {
             {
               // ENRICHMENT: teacher-led "حل مع المعلم" reveal of the three fundamentals. Built-in guided/reveal/v1.
               id: "m01-l02-p02-guided", type: "guided", origin: "teacher-enrichment",
-              guidedType: "reveal", version: 1, title: "ما الذي نحتاجه لبناء شبكة؟",
+              guidedType: "reveal", version: 1, title: "أسس الشبكة في بيت فيه راوتر وهاتف وحاسوب",
               source: src(12, 10),
               capabilities: { fullscreen: true, reset: true },
-              prompt: [{ text: "قبل أن نكشف الإجابة: ما المكوّنات الأساسية التي نحتاجها لبناء شبكة؟ فكّر ثم اكشف الخطوات." }],
+              prompt: [{ text: "في بيت راوتر واحد متصل بالإنترنت، وحاسوب بكابل، وهاتف لاسلكي. ما الذي يمثّل كل أساس من الأسس الثلاثة؟ فكّر ثم اكشف الخطوات." }],
               steps: [
-                { id: "m01-l02-p02-g1", text: [{ text: "بنية تحتية: راوتر، سويتش، كابلات أو " }, { text: "Wi-Fi", dir: "ltr", style: "code" }, { text: "، واتصال إنترنت." }] },
-                { id: "m01-l02-p02-g2", text: [{ text: "عناوين " }, { text: "IP", dir: "ltr", style: "code" }, { text: ": كل جهاز يحتاج رقمًا خاصًا ليتواصل مع غيره." }] },
-                { id: "m01-l02-p02-g3", text: [{ text: "بروتوكول اتصال: لغة متّفق عليها لتبادل البيانات مثل " }, { text: "TCP/IP", dir: "ltr", style: "code" }, { text: "." }] },
+                { id: "m01-l02-p02-g1", text: [{ text: "البنية التحتية: الراوتر، وكابل الحاسوب، وإشارة " }, { text: "Wi-Fi", dir: "ltr", style: "code" }, { text: " للهاتف، واتصال الإنترنت." }] },
+                { id: "m01-l02-p02-g2", text: [{ text: "العناوين: للراوتر وللحاسوب وللهاتف ثلاثة عناوين " }, { text: "IP", dir: "ltr", style: "code" }, { text: " مختلفة." }] },
+                { id: "m01-l02-p02-g3", text: [{ text: "البروتوكول: الأجهزة كلها تتفاهم بـ " }, { text: "TCP/IP", dir: "ltr", style: "code" }, { text: "، مع أن الحاسوب بكابل والهاتف لاسلكي." }] },
               ],
               explanation: "أجهزة تربط، عناوين تميّز، وبروتوكول ينظّم الاتصال.",
             },

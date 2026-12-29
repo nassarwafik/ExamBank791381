@@ -128,6 +128,10 @@ const m09: ContentModule = {
               ],
             },
             {
+              id: "m09-l01-p02-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [T("«للجميع» تعني هنا: إلى كل المنافذ ما عدا المنفذ الذي جاءت منه البيانات.")],
+            },
+            {
               id: "m09-l01-p02-figure", type: "callout", origin: "book", kind: "remember",
               spans: [T("يصل إلى الجميع — والصحيح فقط يستعملها. (المرسل ← "), L("Hub"), T(" ← جهاز يستعملها، وجهازان يتجاهلانها.)")],
             },
@@ -141,7 +145,7 @@ const m09: ContentModule = {
                 kind: "trueFalse", prompt: "Hub يعرف الجهاز المقصود ويرسل البيانات إليه وحده.",
                 answer: false,
                 feedback: {
-                  correctFeedback: "صحيح أنها خطأ — Hub لا يعرف المقصود ويرسل للجميع.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — Hub لا يعرف المقصود ويرسل للجميع.",
                   incorrectFeedback: "افحص النقطة الثانية في الصفحة: «لا يعرف من هو الجهاز المقصود»، فكيف يرسل إليه وحده؟",
                   hints: ["اقرأ النقاط الأربع في الصفحة.", "الإرسال إلى الجميع هو صفة Hub."],
                 },
@@ -236,7 +240,7 @@ const m09: ContentModule = {
                 { text: "يرسل البيانات على المنفذ الموصول بـ PC3 فقط." },
               ],
               result: "PC1 → Switch → PC3",
-              explanation: "PC2 و PC4 لا تصلهما البيانات أصلًا؛ هذا سبب قلّة الازدحام وزيادة الأمان.",
+              explanation: "بعد أن يتعلّم Switch مكان PC3 لا تصل بياناته إلى PC2 و PC4، فيقلّ الازدحام ويزيد الأمان. أما إذا لم يعرف مكانه بعد، أو كانت الرسالة للجميع، فيرسلها إلى كل المنافذ ما عدا منفذ المرسل.",
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
@@ -367,13 +371,17 @@ const m09: ContentModule = {
               spans: [T("الراوتر يعمل غالبًا في طبقة الشبكة، ويتعامل مع عناوين "), L("IP"), T(" لا مع عناوين "), L("MAC"), T(".")],
             },
             {
+              id: "m09-l02-p02-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "تصحيح",
+              spans: [T("الراوتر يختار الطريق بحسب عنوان "), L("IP"), T(". لكن لكل منفذ فيه عنوان "), L("MAC"), T(" أيضًا، وهو يكتب على الرسالة عناوين "), L("MAC"), T(" جديدة قبل أن يرسلها إلى الشبكة التالية.")],
+            },
+            {
               id: "m09-l02-p02-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "trueFalse", prompt: "الراوتر يتعامل مع عناوين MAC لا مع عناوين IP.",
+                kind: "trueFalse", prompt: "الراوتر يختار الطريق بحسب عنوان MAC لا بحسب عنوان IP.",
                 answer: false,
                 feedback: {
-                  correctFeedback: "صحيح أنها خطأ — الراوتر يتعامل مع عناوين IP (أما MAC فهي شأن Switch).",
-                  incorrectFeedback: "افحص جملة «تذكّر» في الصفحة: مع أي نوع من العناوين يتعامل الراوتر؟",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — الراوتر يختار الطريق بحسب عنوان IP. أما Switch فيختار المنفذ بحسب عنوان MAC.",
+                  incorrectFeedback: "افحص جملة «تذكّر» في الصفحة: بحسب أي عنوان يختار الراوتر الطريق؟",
                   hints: ["الراوتر يعمل في طبقة الشبكة.", "Switch هو الذي يحفظ عناوين MAC (الصفحة السابقة)."],
                 },
               },
@@ -429,7 +437,7 @@ const m09: ContentModule = {
                 feedback: {
                   hints: ["من يحفظ عناوين MAC؟", "Switch للمقصود."],
                   correctFeedback: "أحسنت — Switch يحفظ MAC ويرسل للمقصود فقط.",
-                  incorrectFeedback: "افحص صفتين معًا: «يحفظ عناوين MAC» و«للمقصود فقط»؛ الراوتر يتعامل مع IP، و Hub لا يعرف المقصود.",
+                  incorrectFeedback: "افحص صفتين معًا: «يحفظ عناوين MAC» و«للمقصود فقط»؛ الراوتر يختار الطريق بحسب IP، و Hub لا يعرف المقصود.",
                   explanation: "Switch للمقصود فقط، ويحفظ عناوين MAC للأجهزة.",
                 },
               },

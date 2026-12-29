@@ -100,7 +100,7 @@ const m28: ContentModule = {
             },
             {
               id: "m28-l01-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("هذه الصفحة تجمع ما تفرّق في الوحدات الأولى: "), L("IP"), T(" منطقي ويتغيّر بتغيّر الشبكة، أما "), L("MAC"), T(" ففيزيائي مطبوع في البطاقة. القناع يفصل جزء الشبكة عن جزء الأجهزة، والبوابة هي الراوتر الذي تخرج منه إلى الإنترنت.")],
+              spans: [T("هذه الصفحة تجمع ما تفرّق في الوحدات الأولى: "), L("IP"), T(" منطقي ويتغيّر بتغيّر الشبكة، أما "), L("MAC"), T(" ففيزيائي مطبوع في البطاقة. القناع يفصل جزء الشبكة عن جزء الأجهزة، والبوابة هي الراوتر الذي تخرج منه إلى أي شبكة أخرى، ومنها الإنترنت.")],
             },
             {
               id: "m28-l01-p01-ws", type: "practice-table", origin: "teacher-enrichment", caption: "ورقة عمل: هل العنوان خاص أم عام؟",
@@ -330,11 +330,19 @@ const m28: ContentModule = {
               rows: [["UTP", "1 Gbps", "100 م"], ["Fiber", "100 Gbps", "عدّة كم"], ["Coaxial", "10 Mbps", "قصير"]],
             },
             {
+              id: "m28-l01-p05-n02", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "توضيح",
+              spans: [L("10 Mbps"), T(" هي سرعة شبكات "), L("Ethernet"), T(" القديمة على الكابل المحوري، ومداها كان من 185 إلى 500 متر، أي أطول من "), L("UTP"), T(". اليوم يُستعمل الكابل المحوري للتلفزيون والإنترنت عبر الكابل بسرعات أعلى بكثير، ولا يُستعمل في شبكات "), L("LAN"), T(" الجديدة.")],
+            },
+            {
               id: "m28-l01-p05-wiring", type: "table", origin: "book",
               caption: "توصيل الكابل",
               headers: ["الكابل", "الاستخدام"],
               columnDirs: ["ltr", "rtl"],
               rows: [["Straight", "جهاز — سويتش/راوتر"], ["Cross", "جهاز — جهاز"], ["Roll-over", "كونسول للإعداد"]],
+            },
+            {
+              id: "m28-l01-p05-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تصحيح",
+              spans: [T("الأجهزة مجموعتان: (حاسوب، خادم، راوتر) و(سويتش، "), L("Hub"), T("، نقطة وصول). بين المجموعتين نستعمل "), L("Straight"), T("، وداخل المجموعة الواحدة نستعمل "), L("Cross"), T(". لذلك حاسوب مع سويتش أو راوتر مع سويتش "), L("Straight"), T("، أما حاسوب مع راوتر مباشرة فيحتاج "), L("Cross"), T(". الأجهزة الحديثة تكتشف نوع الكابل وحدها ("), L("Auto-MDIX"), T(")، لكن في الامتحان نجيب بالقاعدة.")],
             },
             {
               id: "m28-l01-p05-remember", type: "callout", origin: "book", kind: "remember", title: "للتذكّر",
@@ -351,7 +359,7 @@ const m28: ContentModule = {
             },
             {
               id: "m28-l01-p05-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("ثلاث زوايا للكابل: نوعه (نحاسي أم ألياف)، وحدود وسيطه (سرعة ومدى)، وطريقة توصيله. "), L("Straight"), T(" بين جهازين مختلفين، و "), L("Cross"), T(" بين جهازين متشابهين، و "), L("Roll-over"), T(" لمنفذ الكونسول عند برمجة السويتش أو الراوتر.")],
+              spans: [T("ثلاث زوايا للكابل: نوعه (نحاسي أم ألياف)، وحدود وسيطه (سرعة ومدى)، وطريقة توصيله. "), L("Straight"), T(" بين مجموعتي الأجهزة، و "), L("Cross"), T(" داخل المجموعة الواحدة، و "), L("Roll-over"), T(" لمنفذ الكونسول عند برمجة السويتش أو الراوتر.")],
             },
             {
               id: "m28-l01-p05-ws", type: "practice-table", origin: "teacher-enrichment", caption: "ورقة عمل: أي كابل توصيل تختار؟",
@@ -367,8 +375,8 @@ const m28: ContentModule = {
                 feedback: {
                   hints: ["جدول «وسائط الاتصال»، عمود المدى.", "الوسيط الذي يصفه الكتاب بالأسرع والأبعد."],
                   correctFeedback: "صحيح — الألياف Fiber.",
-                  incorrectFeedback: "افحص جدول الوسائط: UTP مداه 100 م، و Coaxial مداه قصير.",
-                  explanation: "Fiber 100 Gbps لعدّة كم، UTP 1 Gbps لمئة متر، Coaxial 10 Mbps لمدى قصير.",
+                  incorrectFeedback: "افحص جدول الوسائط: UTP مداه 100 م، و Coaxial مداه مئات الأمتار وسرعته 10 Mbps.",
+                  explanation: "Fiber 100 Gbps لعدّة كم، UTP 1 Gbps لمئة متر، Coaxial 10 Mbps في الشبكات القديمة.",
                 },
               },
             },
@@ -712,11 +720,15 @@ const m28: ContentModule = {
               spans: [T("البروتوكولات التي تستخدم "), L("Broadcast"), T(": "), L("ARP · DHCP · RIP"), T(".")],
             },
             {
+              id: "m28-l03-p01-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "توضيح",
+              spans: [L("RIP"), T(" الإصدار 1 يرسل "), L("Broadcast"), T(". أما "), L("RIP"), T(" الإصدار 2، وهو المستعمل في تمارين المنصة، فيرسل "), L("Multicast"), T(" إلى العنوان "), L("224.0.0.9"), T(".")],
+            },
+            {
               id: "m28-l03-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
               spans: [T("إذا رأيت على جهاز عنوانًا يبدأ بـ "), L("169.254"), T(" فهذا ليس عنوانًا من الخادم بل "), L("APIPA"), T(": الجهاز أعطى نفسه عنوانًا لأن "), L("DHCP"), T(" لم يجب. و "), L("0.0.0.0"), T(" يظهر في المسار الافتراضي بمعنى «أي شبكة».")],
             },
             {
-              id: "m28-l03-p01-ws", type: "practice-table", origin: "teacher-enrichment", caption: "ورقة عمل: اختر العنوان الخاص المناسب لكل معنى",
+              id: "m28-l03-p01-ws", type: "practice-table", origin: "teacher-enrichment", caption: "ورقة عمل: اختر العنوان المحجوز المناسب لكل معنى («محجوز» هنا لا يعني Private)",
               headers: ["المعنى", "العنوان"],
               columnDirs: ["rtl", "ltr"],
               rows: [["الجهاز نفسه", SPECIAL("127.0.0.1")], ["Broadcast للجميع", SPECIAL("255.255.255.255")], ["APIPA عند فشل DHCP", SPECIAL("169.254.x.x")], ["لا يوجد عنوان", SPECIAL("0.0.0.0")]],
@@ -724,12 +736,12 @@ const m28: ContentModule = {
             {
               id: "m28-l03-p01-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "multipleChoice", prompt: "أي نوع رسائل يستخدمه ARP و DHCP و RIP بحسب الكتاب؟",
+                kind: "multipleChoice", prompt: "أي نوع رسائل يستخدمه ARP و DHCP و RIP الإصدار 1؟",
                 options: [opt("m28-l03-p01-q1-a", "Broadcast", true), opt("m28-l03-p01-q1-b", "Unicast"), opt("m28-l03-p01-q1-c", "Multicast")],
                 feedback: {
                   hints: ["صندوق «تذكّر» في أسفل الصفحة.", "الرسالة التي تصل إلى الجميع."],
                   correctFeedback: "صحيح — Broadcast.",
-                  incorrectFeedback: "افحص صندوق تذكّر: ARP · DHCP · RIP تستخدم Broadcast.",
+                  incorrectFeedback: "افحص صندوق تذكّر: ARP · DHCP · RIP (الإصدار 1) تستخدم Broadcast.",
                   explanation: "Unicast لجهاز واحد، Multicast لمجموعة، Broadcast للجميع.",
                 },
               },
@@ -963,7 +975,7 @@ const m28: ContentModule = {
             },
             {
               id: "m28-l04-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("ثلاث أفكار تتكامل: "), L("VLAN"), T(" تقسّم داخل السويتش الواحد، و "), L("Trunk"), T(" يحمل هذا التقسيم بين السويتشات، و "), L("VTP"), T(" ينشر تعريف الـ "), L("VLANs"), T(" نفسها بينها حتى لا تعرّفها يدويًّا في كل سويتش.")],
+              spans: [T("ثلاث أفكار تتكامل: "), L("VLAN"), T(" تقسّم داخل السويتش الواحد، و "), L("Trunk"), T(" يحمل هذا التقسيم بين السويتشات، و "), L("VTP"), T(" ينشر تعريف الـ "), L("VLANs"), T(" نفسها بينها حتى لا تعرّفها يدويًّا في كل سويتش."), T(" الأرقام من "), L("1002"), T(" إلى "), L("1005"), T(" محجوزة في أجهزة "), L("Cisco"), T("، فالأرقام التي نستعملها عادة هي من "), L("2"), T(" إلى "), L("1001"), T(".")],
             },
             {
               id: "m28-l04-p01-q1", type: "practice", origin: "teacher-enrichment",
@@ -1019,6 +1031,10 @@ const m28: ContentModule = {
               ],
             },
             {
+              id: "m28-l04-p02-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تنبيه",
+              spans: [T("صندوق الكتاب مختصر، فلا تكتبه كما هو. السطر الأول أمران: "), L("vlan 10"), T(" في "), L("(config)#"), T(" ثم "), L("name SALES"), T(" في "), L("(config-vlan)#"), T(". وقبل أوامر "), L("Trunk"), T(" انتقل إلى المنفذ الصاعد بالأمر "), L("interface fa0/24"), T("، وإلا طُبّقت على المنافذ "), L("fa0/1-10"), T(" نفسها.")],
+            },
+            {
               id: "m28-l04-p02-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [L("switchport trunk native vlan 99"), T(" لتغيير الـ "), L("Native"), T(" لأغراض الأمان.")],
             },
@@ -1030,7 +1046,7 @@ const m28: ContentModule = {
               id: "m28-l04-p02-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "مهمّة: VLAN و Trunk و Native VLAN",
-              description: "أنت في وضع الإعداد العام للسويتش. أنشئ VLAN 10 باسم SALES، اجعل fa0/1-10 منافذ وصول فيها، واجعل fa0/24 وصلة Trunk تسمح بـ 10,20,30 مع native vlan 99. تُقيَّم الحالة النهائية. محاكاة تعليمية مبسّطة.",
+              description: "أنت في وضع الإعداد العام للسويتش. أنشئ VLAN 10 باسم SALES، اجعل fa0/1-10 منافذ وصول فيها، واجعل fa0/24 وصلة Trunk تسمح بـ 10,20,30 مع native vlan 99. تُقيَّم الحالة النهائية؛ اسم الـ VLAN لا يفحصه المحاكي، فتأكّد منه بالأمر show vlan brief. محاكاة تعليمية مبسّطة.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
               fallback: { text: "المهمّة: vlan 10 / name SALES، ثم interface range fa0/1-10 مع switchport mode access و switchport access vlan 10، ثم interface fa0/24 مع switchport mode trunk و switchport trunk allowed vlan 10,20,30 و switchport trunk native vlan 99." },
               config: EX({
@@ -1042,6 +1058,8 @@ const m28: ContentModule = {
                 goals: [
                   { id: "g-vlan", label: "VLAN 10 معرّفة", condition: { kind: "vlan", vlanId: 10 } },
                   ...Array.from({ length: 10 }, (_, i) => ({ id: "g-f" + (i + 1), label: "المنفذ f0/" + (i + 1) + " في VLAN 10", condition: { kind: "interface" as const, name: "f0/" + (i + 1), prop: "accessVlan" as const, value: 10 } })),
+                  { id: "g-mode1", label: "المنفذ f0/1 في وضع Access", condition: { kind: "interface", name: "f0/1", prop: "switchportMode", value: "access" } },
+                  { id: "g-mode10", label: "المنفذ f0/10 في وضع Access", condition: { kind: "interface", name: "f0/10", prop: "switchportMode", value: "access" } },
                   { id: "g-trunk", label: "المنفذ f0/24 في وضع Trunk", condition: { kind: "interface", name: "f0/24", prop: "switchportMode", value: "trunk" } },
                   { id: "g-allowed", label: "المنفذ f0/24 يسمح بـ VLANs 10,20,30", condition: { kind: "interface", name: "f0/24", prop: "allowedVlans", value: [10, 20, 30] } },
                   { id: "g-native", label: "المنفذ f0/24 يستعمل Native VLAN 99", condition: { kind: "interface", name: "f0/24", prop: "nativeVlan", value: 99 } },
@@ -1165,7 +1183,7 @@ const m28: ContentModule = {
             },
             {
               id: "m28-l04-p04-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("الواجهة الفرعية "), L("gi0/0.10"), T(" هي «باب» الراوتر إلى "), L("VLAN 10"), T(": رقمها بعد النقطة اختيار للترتيب، أما الوسم الحقيقي فيحدّده "), L("encapsulation dot1Q 10"), T(". عنوانها هو البوابة التي تضعها أجهزة "), L("VLAN 10"), T(" في إعداداتها.")],
+              spans: [T("الواجهة الفرعية "), L("gi0/0.10"), T(" هي «باب» الراوتر إلى "), L("VLAN 10"), T(": رقمها بعد النقطة اختيار للترتيب، أما الوسم الحقيقي فيحدّده "), L("encapsulation dot1Q 10"), T(". عنوانها هو البوابة التي تضعها أجهزة "), L("VLAN 10"), T(" في إعداداتها."), T(" الشرطة المائلة في السطر الأول تعني أمرين متتاليين: "), L("interface gi0/0"), T(" ثم "), L("no shutdown"), T(".")],
             },
             {
               id: "m28-l04-p04-sim", type: "simulation", origin: "teacher-enrichment",
@@ -1243,13 +1261,13 @@ const m28: ContentModule = {
             {
               id: "m28-l04-p05-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "multipleChoice", prompt: "ما آخر حالة يصل إليها المنفذ في STP بحسب الجدول؟",
+                kind: "multipleChoice", prompt: "ما آخر حالة يصل إليها المنفذ الذي يختاره STP للتمرير، بحسب الجدول؟",
                 options: [opt("m28-l04-p05-q1-a", "Forwarding", true), opt("m28-l04-p05-q1-b", "Blocking"), opt("m28-l04-p05-q1-c", "Learning")],
                 feedback: {
                   hints: ["سطر «حالات المنافذ».", "الحالة التي يبدأ فيها المنفذ تمرير الإطارات."],
                   correctFeedback: "صحيح — Forwarding.",
                   incorrectFeedback: "افحص الترتيب: Blocking ثم Listening ثم Learning ثم Forwarding.",
-                  explanation: "المنفذ يبدأ محجوبًا وينتهي بالتمرير بعد الاستماع والتعلّم.",
+                  explanation: "المنفذ الذي يختاره STP للتمرير يمرّ بالحالات الأربع حتى Forwarding. أما المنفذ الزائد فيبقى في حالة Blocking، وهذا ما يمنع الحلقة.",
                 },
               },
             },
@@ -1385,7 +1403,7 @@ const m28: ContentModule = {
                 ],
                 hints: ["الأمر يبدأ بـ ip route ثم الشبكة ثم القناع ثم القفزة التالية.", "المسار الافتراضي: ip route 0.0.0.0 0.0.0.0 ثم القفزة التالية 10.0.0.2."],
                 allowed: ["ip-route"],
-                completion: "✓ أحسنت، الراوتر يعرف طريق 192.168.2.0/24 ويرسل كل ما هو غير معروف إلى 10.0.0.2. جرّب show ip route لترى المسارين S و S*.",
+                completion: "✓ أحسنت، الراوتر يعرف طريق 192.168.2.0/24 ويرسل كل ما هو غير معروف إلى 10.0.0.2. اكتب end ثم show ip route لترى المسارين S و S*. في راوتر حقيقي يظهر المسار فقط إذا كانت القفزة 10.0.0.2 في شبكة متصلة تعمل.",
               }),
             },
             {
@@ -1482,6 +1500,10 @@ const m28: ContentModule = {
               ],
             },
             {
+              id: "m28-l05-p03-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "توضيح",
+              spans: [T("لـ "), L("BGP"), T(" أيضًا قيمة "), L("AD"), T(": ‏20 بين نظامين مستقلين ("), L("eBGP"), T(") و 200 داخل النظام نفسه ("), L("iBGP"), T("). وهو لا يستعمل مقياسًا واحدًا، بل صفات للمسار أشهرها "), L("AS-Path"), T(": قائمة الأنظمة المستقلة في الطريق.")],
+            },
+            {
               id: "m28-l05-p03-cli", type: "code", origin: "book", language: "cli",
               code: "R(config)# router ospf 1 / network 192.168.1.0 0.0.0.255 area 0\nR(config)# router eigrp 100 / network 192.168.1.0 0.0.0.255",
             },
@@ -1501,7 +1523,7 @@ const m28: ContentModule = {
             },
             {
               id: "m28-l05-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("لاحظ الفرق الوحيد بين السطرين: في "), L("OSPF"), T(" لا بدّ من "), L("area 0"), T(" بعد الـ wildcard، وفي "), L("EIGRP"), T(" لا نكتب area. هنا يكتب الكتاب الـ wildcard مع EIGRP أيضًا ("), L("network 192.168.1.0 0.0.0.255"), T(")، والصيغة القصيرة "), L("network 192.168.1.0"), T(" من وحدة التوجيه ما زالت صحيحة.")],
+              spans: [T("الشرطة المائلة في السطرين تعني أمرين متتاليين. لاحظ ثلاثة فروق بينهما: رقم "), L("OSPF"), T(" محلي في كل راوتر وقد يختلف، أما رقم "), L("EIGRP"), T(" فهو رقم "), L("AS"), T(" ويجب أن يكون نفسه على كل الجيران. في "), L("OSPF"), T(" نكتب "), L("area 0"), T("، وفي "), L("EIGRP"), T(" لا نكتب area. الـ wildcard إلزامي في "), L("OSPF"), T(" واختياري في "), L("EIGRP"), T("، لذلك الصيغة القصيرة "), L("network 192.168.1.0"), T(" من وحدة التوجيه صحيحة أيضًا.")],
             },
             {
               id: "m28-l05-p03-sim", type: "simulation", origin: "teacher-enrichment",
@@ -1707,6 +1729,10 @@ const m28: ContentModule = {
               ],
             },
             {
+              id: "m28-l06-p03-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "توضيح",
+              spans: [L("service password-encryption"), T(" يخفي كلمات المرور في "), L("show running-config"), T(" فقط ("), L("Type 7"), T(")، ويمكن فكّ هذا الإخفاء بسهولة. الحماية القوية هي "), L("enable secret"), T(". وفي الواقع يكون الدخول عن بُعد بـ "), L("SSH"), T(" لا بـ "), L("Telnet"), T(".")],
+            },
+            {
               id: "m28-l06-p03-ssh", type: "callout", origin: "book", kind: "important", title: "SSH",
               spans: [T("بديل آمن ومشفّر لـ "), L("Telnet"), T(" لتسجيل الدخول إلى السويتش أو الراوتر عبر الشبكة (المنفذ "), L("22"), T(").")],
             },
@@ -1722,7 +1748,7 @@ const m28: ContentModule = {
             },
             {
               id: "m28-l06-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("كل شرطة مائلة في السطرين الأولين تعني أمرًا جديدًا: "), L("line console 0"), T(" يدخل خط الكونسول، ثم "), L("password cisco"), T("، ثم "), L("login"), T(" يجعل الخط يطلب الكلمة. اخرج بـ "), L("exit"), T(" قبل خط "), L("vty"), T("، والأمران الأخيران في وضع الإعداد العام.")],
+              spans: [T("كل شرطة مائلة في السطرين الأولين تعني أمرًا جديدًا: "), L("line console 0"), T(" يدخل خط الكونسول، ثم "), L("password cisco"), T("، ثم "), L("login"), T(" يجعل الخط يطلب الكلمة. اخرج بـ "), L("exit"), T(" قبل خط "), L("vty"), T(" في هذا المحاكي (الجهاز الحقيقي يقبل الانتقال مباشرة)، والأمران الأخيران في وضع الإعداد العام.")],
             },
             {
               id: "m28-l06-p03-sim", type: "simulation", origin: "teacher-enrichment",
@@ -1746,7 +1772,7 @@ const m28: ContentModule = {
                   { id: "g-enc", label: "تشفير كلمات المرور مفعّل", condition: { kind: "device", prop: "passwordEncryption", value: true } },
                 ],
                 hints: ["ادخل الخط بـ line console 0 ثم password cisco ثم login، واخرج بـ exit قبل line vty 0 4.", "الأمران الأخيران في وضع الإعداد العام: enable secret cisco123 ثم service password-encryption."],
-                completion: "✓ أحسنت، الوصول المحلي والبعيد والوضع المميّز كلها محمية، وكلمات المرور مشفّرة.",
+                completion: "✓ أحسنت، الوصول المحلي والبعيد والوضع المميّز كلها محمية، وكلمات مرور الخطوط مخفية في الإعدادات.",
               }),
             },
             {
@@ -1795,6 +1821,10 @@ const m28: ContentModule = {
               ],
             },
             {
+              id: "m28-l06-p04-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تنبيه",
+              spans: [T("الكلمتان "), L("(Standard)"), T(" و "), L("(Extended)"), T(" في الصندوق شرح للنوع ولا تُكتبان في الأمر. القائمة "), L("access-list"), T(" تُكتب في "), L("(config)#"), T(". أما "), L("ip access-group"), T(" فيُكتب داخل المنفذ في "), L("(config-if)#"), T("، أي بعد أمر مثل "), L("interface g0/0"), T(".")],
+            },
+            {
               id: "m28-l06-p04-rule", type: "callout", origin: "book", kind: "important", title: "القاعدة",
               spans: [L("Standard"), T(" قريبة من الوجهة (تفحص المصدر فقط)، و "), L("Extended"), T(" قريبة من المصدر (تفحص المصدر والوجهة والمنفذ).")],
             },
@@ -1810,7 +1840,7 @@ const m28: ContentModule = {
             },
             {
               id: "m28-l06-p04-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("الرقم يقرّر النوع قبل أي شيء: "), L("10"), T(" قياسية فلا تقبل إلا المصدر، و "), L("100"), T(" موسّعة فتطلب البروتوكول والمصدر والوجهة. في المهمّة أدناه سيناريو تعليمي: القائمة 10 تُطبَّق خروجًا على "), L("g0/0"), T(" والقائمة 100 دخولًا على "), L("g0/1"), T(" (الكتاب لا يسمّي المنافذ).")],
+              spans: [T("الرقم يقرّر النوع قبل أي شيء: "), L("10"), T(" قياسية فلا تقبل إلا المصدر، و "), L("100"), T(" موسّعة فتطلب البروتوكول والمصدر والوجهة. في المهمّة أدناه سيناريو تعليمي: القائمة 10 تُطبَّق خروجًا على "), L("g0/0"), T(" والقائمة 100 دخولًا على "), L("g0/1"), T(" (الكتاب لا يسمّي المنافذ)."), T(" في نهاية كل قائمة منع ضمني ("), L("deny"), T(") لا يظهر على الشاشة. لذلك تسمح القائمة 100 هنا بـ "), L("HTTP"), T(" فقط، وتمنع "), L("DNS"), T(" و "), L("HTTPS"), T(" و "), L("ping"), T(". للسماح بالباقي نضيف في آخرها: "), L("access-list 100 permit ip any any"), T(".")],
             },
             {
               id: "m28-l06-p04-sim", type: "simulation", origin: "teacher-enrichment",
@@ -1963,7 +1993,7 @@ const m28: ContentModule = {
             },
             {
               id: "m28-l07-p02-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("لاحظ الموجّه: السطر الأول والأخير في "), L("(config)#"), T(" والسطران الأوسطان في "), L("(dhcp-config)#"), T("، فالاستثناء "), L("excluded-address"), T(" يُكتب خارج المجموعة. أمرا "), L("ipconfig"), T(" يُكتبان في الحاسوب لا في الراوتر.")],
+              spans: [T("لاحظ الموجّه: السطر الأول والأخير في "), L("(config)#"), T(" والسطران الأوسطان في "), L("(dhcp-config)#"), T("، فالاستثناء "), L("excluded-address"), T(" يُكتب خارج المجموعة. أمرا "), L("ipconfig"), T(" يُكتبان في الحاسوب لا في الراوتر."), T(" وفي العمل الحقيقي اكتب الاستثناء أولًا ثم أنشئ المجموعة، حتى لا يوزّع الراوتر عنوانًا محجوزًا قبل كتابته.")],
             },
             {
               id: "m28-l07-p02-sim", type: "simulation", origin: "teacher-enrichment",
@@ -2057,7 +2087,7 @@ const m28: ContentModule = {
                   hints: ["الخطوة 3 في القائمة.", "ما الذي «يبدأ» بعد تأكيد الردّ؟"],
                   correctFeedback: "صحيح — بعد ACK يبدأ تبادل البيانات.",
                   incorrectFeedback: "افحص الخطوة 3: «تأكيد الردّ ويبدأ تبادل البيانات».",
-                  explanation: "المصافحة تسبق البيانات؛ هذا ما يجعل TCP موثوقًا.",
+                  explanation: "المصافحة تفتح الاتصال وتتّفق على أرقام التسلسل. الموثوقية تأتي أثناء النقل: لكل جزء رقم، والمستقبل يؤكّده بـ ACK، وما ضاع يُرسَل من جديد.",
                 },
               },
             },
@@ -2079,6 +2109,10 @@ const m28: ContentModule = {
                 { id: "m28-l07-p04-s3", term: "3 · TCP Handshake", text: [T("يبني اتصالًا موثوقًا: "), L("SYN"), T(" ثم "), L("SYN-ACK"), T(" ثم "), L("ACK"), T(".")], note: "ثلاث خطوات · App" },
                 { id: "m28-l07-p04-s4", term: "4 · HTTP/HTTPS", text: [T("يطلب الصفحة ("), L("GET"), T(") مع تشفير "), L("TLS"), T(" في "), L("HTTPS"), T(".")], note: "صفحة مشفّرة · 80/443" },
               ],
+            },
+            {
+              id: "m28-l07-p04-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تصحيح",
+              spans: [T("مصافحة "), L("TCP"), T(" تتم في طبقة النقل "), L("Transport"), T(" (الطبقة 4)، لا في طبقة التطبيقات. المنفذ "), L("80"), T(" هو "), L("HTTP"), T(" بلا تشفير، والمنفذ "), L("443"), T(" هو "), L("HTTPS"), T(": بعد مصافحة "), L("TCP"), T(" تتم مصافحة "), L("TLS"), T("، ثم يُرسَل الطلب مشفّرًا. وترتيب الكتاب ترتيب للشرح: على الشبكة فعلًا، إذا كان جدول "), L("ARP"), T(" فارغًا، يُرسَل طلب "), L("ARP"), T(" قبل سؤال "), L("DNS"), T(". في الامتحان نكتب ترتيب الكتاب: "), L("DNS"), T(" ثم "), L("ARP"), T(" ثم "), L("TCP"), T(" ثم "), L("HTTP"), T(".")],
             },
             {
               id: "m28-l07-p04-idea", type: "callout", origin: "book", kind: "tip", title: "الفكرة",
@@ -2161,13 +2195,13 @@ const m28: ContentModule = {
             },
             {
               id: "m28-l07-p05-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("الجدول الأول يُكتب في موجّه أوامر الحاسوب ("), L("CMD"), T(")، والثاني في موجّه السويتش أو الراوتر بعد "), L("enable"), T(". المحاكي أدناه سويتش معدّ مسبقًا؛ من أوامر الكتاب يدعم "), L("show vlan brief"), T(" و "), L("show vtp status"), T("، والبقية تجرّبها على جهاز حقيقي أو Packet Tracer.")],
+              spans: [T("الجدول الأول يُكتب في موجّه أوامر الحاسوب ("), L("CMD"), T(")، والثاني في موجّه السويتش بعد "), L("enable"), T(". لا تخلط بين جدولين: "), L("arp -a"), T(" يعرض أي "), L("MAC"), T(" يقابل كل "), L("IP"), T("، و "), L("show mac address-table"), T(" يعرض أي منفذ يقابل كل "), L("MAC"), T(". وللراوتر أوامر أخرى تعلّمتها مثل "), L("show ip route"), T(" و "), L("show ip interface brief"), T(". المحاكي أدناه سويتش معدّ مسبقًا؛ من أوامر الكتاب يدعم "), L("show vlan brief"), T(" و "), L("show vtp status"), T("، والبقية تجرّبها على جهاز حقيقي أو Packet Tracer.")],
             },
             {
               id: "m28-l07-p05-ws", type: "practice-table", origin: "teacher-enrichment", caption: "ورقة عمل: اختر أمر CMD المناسب لكل مهمّة",
               headers: ["المهمّة", "الأمر"],
               columnDirs: ["rtl", "ltr"],
-              rows: [["اختبار الاتصال بخادم 8.8.8.8", CMD("ping 8.8.8.8")], ["عرض تفاصيل كاملة عن إعدادات الشبكة", CMD("ipconfig /all")], ["فحص ترجمة DNS", CMD("nslookup")], ["عرض جدول MAC الذي يحفظه الحاسوب", CMD("arp -a")], ["معرفة مسار الوصول إلى الوجهة", CMD("tracert")]],
+              rows: [["اختبار الاتصال بخادم 8.8.8.8", CMD("ping 8.8.8.8")], ["عرض تفاصيل كاملة عن إعدادات الشبكة", CMD("ipconfig /all")], ["فحص ترجمة DNS", CMD("nslookup")], ["عرض جدول ARP في الحاسوب (أي MAC يقابل كل IP)", CMD("arp -a")], ["معرفة مسار الوصول إلى الوجهة", CMD("tracert")]],
             },
             {
               id: "m28-l07-p05-ws2", type: "practice-table", origin: "teacher-enrichment", caption: "ورقة عمل: اختر أمر Show المناسب لكل وظيفة",
@@ -2179,7 +2213,7 @@ const m28: ContentModule = {
               id: "m28-l07-p05-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "تحدٍّ: افحص السويتش بأوامر Show",
-              description: "سويتش معدّ مسبقًا (VLAN 10 SALES على f0/1-2، و VTP في المجال HFA). اعرض جدول الـ VLANs ثم حالة VTP. مخرجات المحاكاة مبسّطة وليست مخرجات جهاز حقيقي.",
+              description: "سويتش معدّ مسبقًا (VLAN 10 باسم SALES على f0/1-2، و VLAN 20 باسم HR، و f0/24 منفذ Trunk). لم يُضبط VTP عليه بعد. اعرض جدول الـ VLANs ثم حالة VTP. مخرجات المحاكاة مبسّطة وليست مخرجات جهاز حقيقي.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
               fallback: { text: "التحدّي: show vlan brief ثم show vtp status (بعد enable)." },
               config: EX({
@@ -2260,7 +2294,7 @@ const m28: ContentModule = {
             { id: "m28-l08-p01-author", type: "callout", origin: "book", kind: "summary", title: "المؤلف", spans: [T("الأستاذ وفيق نصار")] },
             {
               id: "m28-l08-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("هذه آخر صفحة في الكتاب التفاعلي. صفحات «الملخّص الشامل» السابقة مصمّمة للمراجعة السريعة قبل الامتحان: عُد إليها من الفهرس متى احتجت، وجرّب أوراق العمل والمحاكي مرة أخرى بعد أيام لتثبيت ما تعلّمته.")],
+              spans: [T("هذه آخر صفحة في مادة الكتاب المطبوع. بعدها وحدتا تمارين تبني فيهما الشبكات بيدك: «ابنِ الشبكة» و«ابنِ الشبكة: التوجيه والأمان». صفحات «الملخّص الشامل» السابقة مصمّمة للمراجعة السريعة قبل الامتحان: عُد إليها من الفهرس متى احتجت، وجرّب أوراق العمل والمحاكي مرة أخرى بعد أيام لتثبيت ما تعلّمته.")],
             },
           ],
         },
