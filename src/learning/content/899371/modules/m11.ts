@@ -3380,39 +3380,39 @@ const m11: ContentModule = {
               "caption": "المرور الثاني: قيمة k في نهاية كلّ دورة",
               "headers": [
                 "i",
+                "k",
                 "⁦GetName()⁩",
                 "⁦GetHours()⁩",
-                "⁦HasCertificate()⁩",
-                "k"
+                "⁦HasCertificate()⁩"
               ],
               "rows": [
                 [
                   "0",
+                  "1",
                   "Sami",
                   "30",
-                  "True",
-                  "1"
+                  "True"
                 ],
                 [
                   "1",
+                  "1",
                   "Huda",
                   "12",
-                  "False",
-                  "1"
+                  "False"
                 ],
                 [
                   "2",
+                  "2",
                   "Adam",
                   "45",
-                  "True",
-                  "2"
+                  "True"
                 ],
                 [
                   "3",
+                  "2",
                   "Nour",
                   "29",
-                  "False",
-                  "2"
+                  "False"
                 ]
               ],
               "columnDirs": [
