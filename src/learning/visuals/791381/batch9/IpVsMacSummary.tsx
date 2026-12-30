@@ -13,7 +13,7 @@ const SIDES = [
 ];
 export default function IpVsMacSummary(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 202">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 202">
       {SIDES.map((s, i) => {
         const x = 4 + i * 180, c = x + 86;
         return (

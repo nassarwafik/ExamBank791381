@@ -10,7 +10,7 @@ import { Base, Box, Fade, Frame, Mid, Start, Title } from "../../kit";
 const LINES = ["تعريف VLAN", "ضبط المنافذ", "كلمات المرور", "إعداد Trunk"];
 export default function CliInterface({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 218">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 218">
       <Title>‏CLI: واجهة الأوامر التي نبرمج منها السويتش</Title>
       <Box c="switch-box" x={30} y={34} w={320} h={150} r={10} />
       <Base c="token is-inverse" x={190} y={56} s={13}>CLI = Command Line Interface</Base>

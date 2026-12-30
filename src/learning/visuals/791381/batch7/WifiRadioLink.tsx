@@ -9,7 +9,7 @@ import { Box, Cell, Fade, Frame, Mid, Stroke } from "../../kit";
  */
 export default function WifiRadioLink({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 166">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 166">
       <Box c="zone" x={6} y={22} w={348} h={112} r={14} />
       <Cell x={126} y={12} w={108} h={20} r={0} f="surface-2">مدى التغطية</Cell>
 

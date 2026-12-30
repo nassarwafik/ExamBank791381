@@ -8,7 +8,7 @@ import { Box, Cell, Frame, Wire, Mid, Start } from "../../kit";
  */
 export default function Ipv6Anatomy(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 190">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 190">
       <g data-proto="ipv4">
         <Start x={8} y={12} s={14}>IPv4</Start>
         <Cell c="seg is-v4" x={8} y={24} w={86} h={30} r={5}>32 بت</Cell>

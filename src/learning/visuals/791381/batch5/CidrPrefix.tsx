@@ -14,7 +14,7 @@ const ROWS = [
 const octX = (o: number) => 60 + o * 50;
 export default function CidrPrefix({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 214">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 214">
       <Title>‏العنوان = 32 بت = أربعة أقسام، في كل قسم 8 بتات</Title>
       <Base c="caption-svg" x={160} y={42}>‏أقسام العنوان</Base>
       <Base c="caption-svg" x={316} y={42}>‏القناع</Base>

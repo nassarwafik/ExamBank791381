@@ -12,7 +12,7 @@ const PRINTER = { x: 322, y: 120 };
 
 export default function SharedPrinterDiagram({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 240">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 240">
       {PCS.map((y, i) => <Wire key={"pl" + i} x1={60} y1={y} x2={MID.x} y2={MID.y} />)}
       <Link d={`M ${MID.x} ${MID.y} H 272 m -9 -6 l 9 6 l -9 6`} />
       {/* print-job pulses (motion), under the boxes */}

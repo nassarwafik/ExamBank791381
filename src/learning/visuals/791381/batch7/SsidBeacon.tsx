@@ -15,7 +15,7 @@ const name = (
 );
 export default function SsidBeacon({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 164">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 164">
       <Mid x={190} y={14} s={14}>‏SSID = اسم الشبكة اللاسلكية</Mid>
 
       <Box c="server" x={6} y={AP.y - 22} w={88} h={44} r={7} />

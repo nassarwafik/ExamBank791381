@@ -17,7 +17,7 @@ export default function EncapsulationStack({ reducedMotion, ...svg }: LearningVi
     </g>
   );
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 266">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 266">
       <Title>‏كل طبقة تضيف غلافًا حول ما قبله</Title>
       {wrap("encFrame", 14, 32, 352, 160, "Frame", "ربط البيانات: عنوان MAC", "encPacket.end")}
       {wrap("encPacket", 34, 62, 312, 122, "Packet", "الشبكة: عنوان IP", "encSegment.end")}

@@ -22,7 +22,7 @@ const TOP = cy(0), BOTTOM = cy(6);
 const SEND = "var(--eb-primary-strong)", RECV = "var(--eb-success-tx)";
 export default function OsiSevenLayers({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 282">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 282">
       <Base x={345} y={17} style={{ fill: SEND }}>إرسال</Base>
       <Base x={345} y={34} s={12}>من 7 إلى 1</Base>
       <Base x={35} y={17} style={{ fill: RECV }}>استقبال</Base>

@@ -115,6 +115,7 @@ export const LEARNING_COURSES: LearningCourse[] = [
       { id: "b6", label: "WAN والتوجيه و ACL" },
       { id: "summary", label: "الملخص الشامل" },
       { id: "build", label: "ابنِ الشبكة" },   // the practice module «ابنِ الشبكة» (m37)
+      { id: "quick", label: "المراجعة السريعة" },   // the added revision modules (m39 …, SNET2)
     ],
   },
   /**

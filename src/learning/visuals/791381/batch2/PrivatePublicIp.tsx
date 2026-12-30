@@ -12,7 +12,7 @@ const Y = 108, RX = 196;   // the router, on the border
 
 export default function PrivatePublicIp({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 194">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 194">
       {/* the local network, with its title above the first computer */}
       <Box c="zone" x={4} y={6} w={136} h={180} r={12} />
       <Base c="zone-label" x={72} y={28} s={13}>شبكة محلية — خاصة</Base>

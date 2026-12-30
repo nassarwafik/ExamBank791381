@@ -12,7 +12,7 @@ const SRC = { x: 190, y: 212 };
 const TARGETS = [{ x: 55, y: 60 }, { x: 145, y: 60 }, { x: 235, y: 60 }, { x: 325, y: 60 }];
 export default function BroadcastDomain({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 250">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 250">
       <Box c="zone" x={4} y={4} w={372} h={242} r={16} />
       <Txt c="zone-label" x={362} y={26} textAnchor="end" s={16}>مجال بث واحد</Txt>
       {TARGETS.map((t, i) => <Arrow key={i} x1={SW.x} y1={SW.y} x2={t.x + (SW.x - t.x) * 0.32} y2={t.y + 24} />)}

@@ -14,7 +14,7 @@ const X0 = 58, CW = 72, GAP = 8;
 export default function SubnetMask({ reducedMotion, ...svg }: LearningVisualProps) {
   const netEnd = X0 + 3 * CW + 2 * GAP, hostX = X0 + 3 * (CW + GAP);
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 156">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 156">
       <Txt c="row-label" x={6} y={68} textAnchor="start" dominantBaseline="central" s={16}>IP</Txt>
       <Txt c="row-label" x={6} y={120} textAnchor="start" dominantBaseline="central" s={16}>Mask</Txt>
       {/* the two parts, bracketed */}

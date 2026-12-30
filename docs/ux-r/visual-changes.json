@@ -2647,6 +2647,16 @@
       "reason": "Project notices PN1 (owner request 2026-12-18) — the student profile's head gains «ذكّر بالمشروع» (this student's reminder) before the previous / next student navigation; nothing else on the page moves."
     },
     {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "«المراجعة السريعة» in the summary booklet (docs/enterprise-snet2-quick-revision.md) — the search for «الشبكة» also lists the pages of the booklet's added revision module 791381s-m39 (one more module group of results); the result list is taller, nothing else on the page moves."
+    },
+    {
+      "page": "learning",
+      "viewport": "all",
+      "reason": "«المراجعة السريعة» in the summary booklet (docs/enterprise-snet2-quick-revision.md) — the booklet 791381s has one more section, so its library card reads «10 أقسام» instead of «9 أقسام»; nothing else on the page moves."
+    },
+    {
       "page": "learning-reader",
       "viewport": "all",
       "reason": "NET3 (docs/enterprise-net3-visuals.md) — the drawings of book 791381 are redrawn, the one on the captured page of unit 1 among them; the rest of the page keeps its place."

@@ -14,7 +14,7 @@ const OUTSIDE = [
 ];
 export default function DhcpPoolExcluded(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 224">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 224">
       <Title>‏توزيع عناوين الشبكة 192.168.1.0/24</Title>
       {OUTSIDE.map(b => (
         <g key={b.id} data-band={b.id}>

@@ -26,7 +26,7 @@ export default function PhishingVsSpoofing({ reducedMotion, ...svg }: LearningVi
     );
   };
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 216">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 216">
       {/* ── Phishing — a fake message (an envelope) deceives the user ── */}
       {row(0, "Phishing", "تخدع المستخدم ليثق بها", "المستخدم", (
         <g data-phish="1">

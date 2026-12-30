@@ -21,7 +21,7 @@ export default function HalfFullDuplex({ reducedMotion, ...svg }: LearningVisual
   );
   const sq = <Msg />, dot = <circle r={7} />;
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 206">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 206">
       {/* ── HALF DUPLEX — one shared line, one direction at a time ── */}
       <Link d="M 66 60 H 314 m -10 -6 l 10 6 l -10 6 M 76 54 l -10 6 l 10 6" />
       {!reducedMotion ? (

@@ -18,7 +18,7 @@ const ROUTE_D = `M ${SW1.x + 20} ${SW1.y - 14} L ${ROUTER.x} ${ROUTER.y} L ${NET
 
 export default function RouterNetworks({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 246">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 246">
       {/* visible network links (topology), two-way */}
       <Link d={`M ${ROUTER.x} 90 V 62 m -6 8 l 6 -8 l 6 8 M ${ROUTER.x - 6} 82 l 6 8 l 6 -8`} />
       <Link d="M 104 169 L 150 142 m -10 0 h 10 l -4 9 M 114 169 h -10 l 4 -9" />

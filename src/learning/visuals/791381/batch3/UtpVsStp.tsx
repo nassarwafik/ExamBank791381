@@ -32,7 +32,7 @@ export default function UtpVsStp({ reducedMotion, ...svg }: LearningVisualProps)
     );
   };
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 216">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 216">
       {panel(6, "UTP", ["بلا درع:", "التشويش يصل إلى السلكين"], false)}
       {panel(198, "STP", ["درع معدني:", "يصدّ التشويش قبل السلكين"], true)}
     </Frame>

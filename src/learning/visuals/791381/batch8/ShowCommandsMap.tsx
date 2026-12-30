@@ -14,7 +14,7 @@ const GROUPS: [string, string, string, string[]][] = [
 ];
 export default function ShowCommandsMap(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 298">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 298">
       <End x={352} y={10} s={14}>ماذا أريد أن أفحص؟</End>
       {GROUPS.map(([key, title, ask, cmds], i) => {
         const y = 24 + i * 69;

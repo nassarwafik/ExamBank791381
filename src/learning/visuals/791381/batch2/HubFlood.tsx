@@ -16,7 +16,7 @@ const HUB = { x: 158, y: 106 }, PX = 264;   // PX = left edge of the receivers
 export default function HubFlood({ reducedMotion, ...svg }: LearningVisualProps) {
   const frame = <Msg />;
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 212">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 212">
       <Arrow x1={76} y1={HUB.y} x2={HUB.x - 34} y2={HUB.y} />
       {PORTS.map((p, i) => <Arrow key={"l" + i} x1={HUB.x} y1={HUB.y} x2={PX - 2} y2={p.y} />)}
       {!reducedMotion ? (

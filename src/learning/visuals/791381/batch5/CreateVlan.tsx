@@ -12,7 +12,7 @@ const CMDS = [
 ];
 export default function CreateVlan({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 210">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 210">
       <Title>‏كل أمر vlan يُنشئ VLAN داخل السويتش</Title>
       <Box c="switch-box" x={246} y={34} w={122} h={146} />
       <Mid c="node-label is-inverse" x={307} y={167}>Switch</Mid>

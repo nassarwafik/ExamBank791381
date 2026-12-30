@@ -25,7 +25,7 @@ const port = (p: string, x: number, y: number) => {
 };
 export default function InterSwitchTrunkPorts(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 240">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 240">
       {SWITCHES.map(([name, ports], i) => {
         const x = 4 + (i % 2) * 179, y = 4 + Math.floor(i / 2) * 65;
         return (

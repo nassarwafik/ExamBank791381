@@ -15,7 +15,7 @@ const PW = 104;
 
 export default function NetworkBuildingBlocks({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
       {/* the network bar the foundations carry */}
       <Cell c="hub" x={12} y={14} w={356} h={46} r={10} t="hub-label" s={17}>شبكة تعمل</Cell>
 

@@ -9,7 +9,7 @@ import { Box, End, Frame, Wire, Mid, Start, Tip } from "../../kit";
 const AD: [string, string][] = [["Connected", "0"], ["Static", "1"], ["EIGRP", "90"], ["OSPF", "110"], ["RIP", "120"]];
 export default function AdminDistanceSummary(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 190">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 190">
       <Mid x={180} y={11}>الرقم الأصغر أوثق، فيختاره الراوتر أولًا</Mid>
       {AD.map(([name, ad], i) => {
         const y = 24 + i * 33;
