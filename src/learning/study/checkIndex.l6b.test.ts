@@ -10,6 +10,9 @@ import type { ContentBlock, ContentModule, ContentPage, PracticeBlock, PracticeT
 import { buildCheckIndex, servedBlock, servedModuleBody, type CheckIndex } from "./checkIndex";
 import { studyActivityIds, studyActivityOf } from "./eligibility";
 import { readerCourse, ANSWER_KEY } from "../reader/readerFixtures";
+import { EXTRAS } from "../content/791381/extra";
+/** Practice the NET programme added (docs/enterprise-net5-practice.md): judged by the server, never a study point — so the study counts below stay as they were. */
+const ADDED = EXTRAS.flatMap(x => x.blocks).filter(b => b.type === "practice" || b.type === "practice-table" || (b.type === "simulation" && b.simulationType === "network-build"));
 
 const C = "791381";
 const data = (path: string) => JSON.parse(readFileSync(fileURLToPath(new URL("../../../api/src/data/" + path, import.meta.url)), "utf8"));
@@ -41,10 +44,10 @@ describe("L.6b — the served module bodies and the check index", () => {
         expect(ids, page.id).toEqual(Object.keys(STUDY_INDEX.pages[page.id]?.activities ?? {}));
       }
     }
-    expect(checkable).toBe(494);   // 479 + the 15 «ابنِ الشبكة» exercises
+    expect(checkable).toBe(494 + ADDED.length);   // 479 + the 15 «ابنِ الشبكة» exercises
   }, 30000);
 
-  it("the check index: 479 checkable blocks, the 475 study ones carry exactly the study index's key, 4 self-checks are study: false", () => {
+  it("the check index: 479 checkable blocks, the 475 study ones carry exactly the study index's key, 4 self-checks and the added practice are study: false", () => {
     let study = 0, self = 0;
     for (const [pageId, page] of Object.entries(CHECK_INDEX.pages)) {
       for (const [id, a] of Object.entries(page.activities)) {
@@ -54,7 +57,7 @@ describe("L.6b — the served module bodies and the check index", () => {
       }
     }
     for (const [pageId, page] of Object.entries(STUDY_INDEX.pages)) for (const id of Object.keys(page.activities)) expect(CHECK_INDEX.pages[pageId].activities[id]?.study, id).toBe(true);
-    expect([study, self]).toEqual([490, 4]);   // 475 + the 15 «ابنِ الشبكة» exercises (m29: 7, m30: 8) (study activities, owner decision 2026-11-26)
+    expect([study, self]).toEqual([490, 4 + ADDED.length]);   // 475 + the 15 «ابنِ الشبكة» exercises (m29: 7, m30: 8) (study activities, owner decision 2026-11-26)
   });
 
   it("the check index keeps every authored message, hint ladder and explanation (the server's feedback is the book's)", async () => {

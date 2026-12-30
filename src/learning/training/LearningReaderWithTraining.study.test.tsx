@@ -75,7 +75,7 @@ async function loadMcBlocks() {
   const { loadBundledModuleContent: loadModuleContent } = await import("../content/bundledModules");
   const mod = await loadModuleContent("791381", M08);
   const page = mod.lessons.flatMap(l => l.pages).find(p => p.id === PAGE_ID)!;
-  MC_BLOCKS = page.blocks.flatMap(b => (b.type === "practice" && b.question.kind === "multipleChoice" && b.question.options.some(o => o.correct === true))
+  MC_BLOCKS = page.blocks.flatMap(b => (b.type === "practice" && b.studyEligible !== false && b.question.kind === "multipleChoice" && b.question.options.some(o => o.correct === true))
     ? [{ id: b.id, prompt: b.question.prompt, correctText: b.question.options.find(o => o.correct === true)!.text }] : []);
   expect(MC_BLOCKS.map(b => b.id)).toEqual(MC.map(([id]) => id));                       // the Reader's blocks ARE the index's activities
 }
